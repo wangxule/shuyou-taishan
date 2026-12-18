@@ -11,6 +11,7 @@ import batch_common as BC
 DL = BC.begin()
 import kit
 from kit import *
+import bixia_m4 as M4
 
 
 def build():
@@ -95,7 +96,6 @@ def build():
     for k in range(8):
         ang = 2 * math.pi * k / 8 + math.pi / 8
         column(a, 3.35 * math.cos(ang), -13.8 + 3.35 * math.sin(ang), 1.5, 4.1, 0.16, seg=10, base=False)
-    incense_burner(a, 0, -10.9, s=0.55, mat='bronze', y0=1.5)
     # ---------------- 东西配殿: 3间 13 x 7.7, H 8.4, 硬山 铁瓦, rotated to face courtyard ------
     rot = []
     for sx, nm, deg in ((1, 'Structure_碧霞祠_配殿东', -90), (-1, 'Structure_碧霞祠_配殿西', 90)):
@@ -107,9 +107,26 @@ def build():
     # ---------------- 大殿 5间 24.7 x 15.1, H 13.7, 九脊歇山 铜瓦 ----------------
     DL.hall(a, 0, -26.6, 24.7, 15.1, 13.7, base=2.4, bays=5, roof='xieshan', tile='roof_bronze',
             ridge_mat='gold', door_bays=(1, 2, 3), door_tex='lattice', base_ext=(2.6, 3.0),
-            steps_w=10.5, eave_frac=0.56, dougong_s=0.74, col_r=0.36, ov=2.5)
-    # 福綏海宇 plaque (康熙; 正殿内) — inside the front eaves, facing south
-    plaque(a, 0, 8.55, -19.4, 3.0, 1.15, 'plaque_fusuihaiyu', 'south')
+            steps_w=10.5, eave_frac=0.56, dougong_s=0.74, col_r=0.36, ov=2.5, open_bays=(1, 2, 3))
+    # M4: 大殿 interior — 神台 + 碧霞元君 + 侍女 + 东/西次间神像 + 供桌五供 + 藻井 + 匾
+    top_deity = M4.build_hall_interior(a)
+    print('deity top y', round(top_deity, 2))
+    # M4: courtyard censers & lanterns
+    M4.build_courtyard_censers(a)
+    M4.build_lanterns(a)
+    M4.build_xiangting_shrine(a)
+    M4.build_extra_lanterns(a)
+    M4.build_extra_banners(a)
+    # interior point lights (scene only; export_lights=False)
+    import bpy as _bpy
+    for ln, lx, ly, lz, le, lc in [('Bixia_Int_Key', 0, 6.8, -21.0, 420, (1.0, 0.86, 0.64)),
+                                    ('Bixia_Int_Statue', 0, 6.4, -26.0, 520, (1.0, 0.84, 0.60)),
+                                    ('Bixia_Int_E', 4.2, 6.2, -29.0, 280, (1.0, 0.86, 0.66)),
+                                    ('Bixia_Int_W', -4.2, 6.2, -29.0, 280, (1.0, 0.86, 0.66)),
+                                    ('Bixia_Int_Front', 0, 5.4, -19.6, 160, (0.95, 0.93, 0.88))]:
+        ld = _bpy.data.lights.new(ln, 'POINT'); ld.energy = le; ld.color = lc; ld.shadow_soft_size = 1.0
+        lo = _bpy.data.objects.new(ln, ld); lo.location = (lx, -lz, ly)
+        _bpy.context.scene.collection.objects.link(lo)
     # stone railing / balustrade on terrace front edge (both sides of steps)
     for sx in (-1, 1):
         balustrade(a, [(sx * 6.3, 2.55), (sx * 17.8, 2.55)], 1.5, h=0.95)
@@ -121,7 +138,12 @@ def build():
     for i, (tx, tz, ss) in enumerate([(-16.5, 18.5, 1.0), (16.5, 18.5, 0.95), (-16.0, 5.5, 0.9), (16.0, 5.5, 0.9),
                                        (-16.2, -30.0, 1.1), (16.2, -30.0, 1.1), (-8.5, -34.5, 1.0), (8.5, -34.5, 1.0),
                                        (24.0, -8.0, 1.15), (-24.0, -8.0, 1.15), (25.0, 20.0, 1.05), (-25.0, 20.0, 1.05),
-                                       (12.0, 31.0, 0.95), (-12.0, 31.0, 0.95)]):
+                                       (12.0, 31.0, 0.95), (-12.0, 31.0, 0.95),
+                                       (-17.5, 8.5, 1.0), (17.5, 8.5, 1.0), (-17.5, -7.5, 0.95), (17.5, -7.5, 0.95),
+                                       (0, 24.5, 1.05), (-13.0, 24.5, 0.95), (13.0, 24.5, 0.95), (-21.5, -22.0, 1.0), (21.5, -22.0, 1.0),
+                                       (-31.0, -18.0, 1.15), (31.0, -18.0, 1.15), (-31.0, 12.0, 1.05), (31.0, 12.0, 1.05),
+                                       (-21.0, -43.0, 1.05), (21.0, -43.0, 1.05), (-30.0, 42.0, 1.0), (30.0, 43.0, 1.0),
+                                       (-10.0, 44.0, 0.95), (10.0, 44.0, 0.95), (0.0, -47.0, 1.15)]):
         tree(veg, tx, tz, kind='pine', s=ss, seed=20 + i, y0=0.0)
     for i, (rx, rz, rs) in enumerate([(-23, 27, 2.2), (23, 28, 2.0), (-27, -20, 3.0), (27, -20, 3.2),
                                        (-25, 5, 2.4), (25, 6, 2.4), (0, -42, 3.0), (-30, 36, 2.4), (30, 35, 2.6)]):
@@ -136,7 +158,7 @@ if __name__ == '__main__':
         {"id": "hero", "name": "碧霞祠 · 自南俯瞰中轴（照壁—火池—南神门—大山门—香亭—铜瓦大殿）", "position": [15, 26, 66], "target": [0, 3.0, -8], "fov": 30},
         {"id": "aerial", "name": "碧霞祠 · 东南俯瞰（铜瓦大殿/东西配殿/御碑亭/重檐香亭）", "position": [40, 40, 30], "target": [0, 3, -12], "fov": 32},
         {"id": "shanmen", "name": "大山门正面 · 竖匾「碧霞祠」· 石狮 · 双松", "position": [0, 11, 26], "target": [0, 4.5, 8.6], "fov": 33},
-        {"id": "hall", "name": "大殿近景 · 铜瓦歇山 · 福綏海宇匾 · 香亭屋脊", "position": [9.0, 9.5, -10.5], "target": [0, 6.5, -24], "fov": 32},
+        {"id": "hall", "name": "正殿内 · 碧霞元君神像（凤冠/莲台/侍女/背光）· 供桌五供 · 藻井", "position": [0, 6.35, -22.4], "target": [0, 5.8, -29.4], "fov": 46},
         {"id": "courtyard", "name": "香亭与御碑亭 · 重檐黄琉璃 · 院内石栏", "position": [6.5, 7.5, -2.0], "target": [0, 4.0, -14], "fov": 34},
     ]
     BC.dump_cams(CAMS, 'bixiaci')

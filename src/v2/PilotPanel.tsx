@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react'
 import { ArrowUpRight } from 'lucide-react'
 import { asset } from '../lib/asset'
-import { fmtBytes, fmtFixed, fmtInt, isNum, parsePilotProse, resolveAssetPath } from './data'
+import { fmtFixed, parsePilotProse, resolveAssetPath } from './data'
 import { PilotPending } from './PilotPending'
-import { PilotViewer, type PilotRuntimeStats } from './PilotViewer'
+import { PilotViewer } from './PilotViewer'
 import { PILOT_MODEL_IDS, type PilotDef } from './pilots'
 import type { Landmark, LayoutReference, PilotContentRecord, PilotLayout } from './types'
 
@@ -22,18 +22,15 @@ type LayoutState =
   | { status: 'missing'; layout: null }
   | { status: 'error'; layout: null; error: string }
 
-function dimValue(value: number | undefined): string {
-  if (!isNum(value)) return '—'
-  return value.toLocaleString('en-US', { maximumFractionDigits: 1 })
-}
+const noop = () => undefined
 
 function ReferenceCompare({ references, name }: { references: LayoutReference[]; name: string }) {
   const [active, setActive] = useState(0)
   if (references.length === 0) {
     return (
-      <section className="v2-refs v2-refs--empty" aria-label="参考图对照">
-        <p className="eyebrow">REFERENCE · 参考对照</p>
-        <p className="v2-refs__placeholder">暂无参考图。</p>
+      <section className="v2-refs v2-refs--empty" aria-label="实景照片">
+        <p className="eyebrow">PHOTOS · 实景对照</p>
+        <p className="v2-refs__placeholder">暂无实景照片。</p>
       </section>
     )
   }
@@ -41,22 +38,22 @@ function ReferenceCompare({ references, name }: { references: LayoutReference[];
   const current = references[index]
   const src = resolveAssetPath(current.file)
   return (
-    <section className="v2-refs" aria-label="参考图对照">
+    <section className="v2-refs" aria-label="实景照片">
       <header className="v2-refs__head">
         <div>
-          <p className="eyebrow">REFERENCE · 参考对照</p>
-          <h4>对照参考图</h4>
+          <p className="eyebrow">PHOTOS · 实景对照</p>
+          <h4>对照实景照片</h4>
         </div>
         <span className="v2-refs__count">{references.length} 张 · 点击缩略图切换</span>
       </header>
       <div className="v2-refs__body">
         <figure className="v2-refs__main">
-          <img key={src} src={src} alt={current.caption ?? name + ' 参考图'} />
+          <img key={src} src={src} alt={current.caption ?? name + ' 实景照片'} />
           <figcaption>
             <span className="v2-refs__num">
               {String(index + 1).padStart(2, '0')} / {String(references.length).padStart(2, '0')}
             </span>
-            <p>{current.caption ?? name + ' 参考图'}</p>
+            <p>{current.caption ?? name + ' 实景照片'}</p>
             {current.sourceUrl && (
               <a href={current.sourceUrl} target="_blank" rel="noreferrer">
                 来源 <ArrowUpRight size={11} />
@@ -64,7 +61,7 @@ function ReferenceCompare({ references, name }: { references: LayoutReference[];
             )}
           </figcaption>
         </figure>
-        <div className="v2-refs__list" role="tablist" aria-label="参考图列表">
+        <div className="v2-refs__list" role="tablist" aria-label="实景照片列表">
           {references.map((reference, itemIndex) => (
             <button
               key={reference.file + ':' + itemIndex}
@@ -75,7 +72,7 @@ function ReferenceCompare({ references, name }: { references: LayoutReference[];
               onClick={() => setActive(itemIndex)}
             >
               <img src={resolveAssetPath(reference.file)} alt="" loading="lazy" />
-              <span>{reference.caption ?? '参考 ' + (itemIndex + 1)}</span>
+              <span>{reference.caption ?? '实景 ' + (itemIndex + 1)}</span>
             </button>
           ))}
         </div>
@@ -84,18 +81,16 @@ function ReferenceCompare({ references, name }: { references: LayoutReference[];
   )
 }
 
-/** One featured 1:1 model: fetch its layout, show the stage, prose, data card and reference compare. */
+/** One stop's tourism page: 3D scene, story, visiting notes and real-world photos. */
 export function PilotPanel({ pilot, landmark, content, fallbackReferences = [], onLayoutResolved }: PilotPanelProps) {
   const [nonce, setNonce] = useState(0)
   const [state, setState] = useState<LayoutState>({ status: 'loading', layout: null })
-  const [runtimeStats, setRuntimeStats] = useState<PilotRuntimeStats | null>(null)
   const layoutPath = 'v2/layout/' + pilot.id + '.json'
   const glbPath = PILOT_MODEL_IDS.includes(pilot.id) ? 'v2/models/pilots/' + pilot.id + '.glb' : 'v2/models/landmarks/' + pilot.id + '.glb'
 
   useEffect(() => {
     let cancelled = false
     setState({ status: 'loading', layout: null })
-    setRuntimeStats(null)
     fetch(asset(layoutPath), { cache: 'no-store' })
       .then(async (response) => {
         if (response.status === 404) return null
@@ -133,21 +128,14 @@ export function PilotPanel({ pilot, landmark, content, fallbackReferences = [], 
     (reference): reference is LayoutReference => Boolean(reference && typeof reference.file === 'string' && reference.file),
   )
   const references = layoutReferences.length > 0 ? layoutReferences : fallbackReferences
-  const dims = layout?.dimensionsM
-  const stats = layout?.stats
-  const cleanNote = (text: string): string => text.replace(/[A-Za-z0-9_./*<>-]*\/v2\/[A-Za-z0-9_./*<>-]*/g, '模型档案')
-  const notes = (layout?.notes ?? []).filter((note) => typeof note === 'string' && note.trim()).map(cleanNote)
   const linkedSources = prose.sources.filter((source) => Boolean(source.url))
-  const retry = () => {
-    setNonce((value) => value + 1)
-    setRuntimeStats(null)
-  }
+  const retry = () => setNonce((value) => value + 1)
 
   return (
     <div className="v2-pilot">
       <header className="v2-pilothead">
         <div className="v2-pilothead__main">
-          <p className="eyebrow eyebrow--gold">全山25景 · {pilot.index} · {pilot.chapter}{pilot.id === 'daimiao' ? ' · 起点' : ''}</p>
+          <p className="eyebrow eyebrow--gold">泰山胜迹 · 第 {pilot.index} 站 · {pilot.chapter}{pilot.id === 'daimiao' ? ' · 起点' : ''}</p>
           <h3>
             {pilot.name}
             <span>{pilot.en}</span>
@@ -158,7 +146,7 @@ export function PilotPanel({ pilot, landmark, content, fallbackReferences = [], 
           {landmark && (
             <>
               <div><dt>海拔</dt><dd>{fmtFixed(landmark.elevationM, 1)} m</dd></div>
-              <div><dt>坐标</dt><dd>{landmark.lat.toFixed(5)}°N · {landmark.lon.toFixed(5)}°E</dd></div>
+              <div><dt>所在</dt><dd>{pilot.chapter}</dd></div>
               <div><dt>顺位</dt><dd>第 {landmark.order} / 26 站</dd></div>
             </>
           )}
@@ -171,14 +159,14 @@ export function PilotPanel({ pilot, landmark, content, fallbackReferences = [], 
           pilotId={pilot.id}
           layout={state.layout}
           def={pilot}
-          onRuntimeStats={setRuntimeStats}
+          onRuntimeStats={noop}
         />
       ) : state.status === 'loading' ? (
         <div className="v2-pview v2-pview--skeleton" role="status">
           <span className="v2-pview__spinner" aria-hidden="true" />
-          <p className="eyebrow eyebrow--gold">全山25景 · {pilot.index}</p>
-          <h3>读取 layout…</h3>
-          <p className="v2-pview__progress-text">正在读取 1:1 模型与机位…</p>
+          <p className="eyebrow eyebrow--gold">泰山胜迹 · {pilot.index}</p>
+          <h3>正在打开 {pilot.name} 的三维实景…</h3>
+          <p className="v2-pview__progress-text">请稍候，画面马上为您呈现。</p>
         </div>
       ) : state.status === 'missing' ? (
         <div className="v2-pview v2-pview--pending">
@@ -195,7 +183,7 @@ export function PilotPanel({ pilot, landmark, content, fallbackReferences = [], 
             def={pilot}
             expectedGlb={glbPath}
             expectedLayout={layoutPath}
-            detail={'layout 读取失败：' + state.error}
+            detail={'三维实景暂时没有打开：' + state.error}
             onRetry={retry}
           />
         </div>
@@ -203,7 +191,7 @@ export function PilotPanel({ pilot, landmark, content, fallbackReferences = [], 
 
       <div className="v2-detail">
         <article className="v2-prose">
-          <p className="eyebrow">NOTES · 胜迹释义</p>
+          <p className="eyebrow">STORY · 胜迹故事</p>
           <h4>{prose.title}</h4>
           {prose.paragraphs.map((paragraph, paragraphIndex) => (
             <p key={paragraphIndex} className="v2-prose__p">{paragraph}</p>
@@ -215,16 +203,6 @@ export function PilotPanel({ pilot, landmark, content, fallbackReferences = [], 
                 <li key={factIndex}>{fact}</li>
               ))}
             </ul>
-          )}
-          {prose.visitingNotes.length > 0 && (
-            <div className="v2-notes">
-              <h5>参观提示</h5>
-              <ul>
-                {prose.visitingNotes.map((note, noteIndex) => (
-                  <li key={noteIndex}>{note}</li>
-                ))}
-              </ul>
-            </div>
           )}
           {linkedSources.length > 0 && (
             <p className="v2-sources">
@@ -241,56 +219,31 @@ export function PilotPanel({ pilot, landmark, content, fallbackReferences = [], 
             </p>
           )}
           {!content && (
-            <p className="v2-prose__pending">文案生成中：以上为当前简述，完整内容写入后会自动替换。</p>
+            <p className="v2-prose__pending">更多介绍正在整理，先读这段简述。</p>
           )}
         </article>
 
-        <aside className="v2-specs" aria-label="胜迹数据卡">
-          <p className="eyebrow eyebrow--gold">DATA CARD · 尺度与数据</p>
-          {layout ? (
+        <aside className="v2-specs" aria-label="到访小贴士">
+          <p className="eyebrow eyebrow--gold">VISIT · 到访小贴士</p>
+          <dl className="v2-statgrid">
+            <div><dt>海拔</dt><dd>{landmark ? fmtFixed(landmark.elevationM, 1) + ' m' : '—'}</dd></div>
+            <div><dt>顺位</dt><dd>{landmark ? '第 ' + landmark.order + ' / 26 站' : '—'}</dd></div>
+            <div><dt>章节</dt><dd>{pilot.chapter || '—'}</dd></div>
+            <div><dt>所在</dt><dd>红门御道</dd></div>
+          </dl>
+          {prose.visitingNotes.length > 0 ? (
             <>
-              {dims && (
-                <div className="v2-dims">
-                  <div><span>东西 X</span><strong>{dimValue(dims.x)}<small> m</small></strong></div>
-                  <div><span>高程 Y</span><strong>{dimValue(dims.y)}<small> m</small></strong></div>
-                  <div><span>南北 Z</span><strong>{dimValue(dims.z)}<small> m</small></strong></div>
-                </div>
-              )}
-              <dl className="v2-statgrid">
-                <div><dt>三角面</dt><dd>{fmtInt(stats?.triangles)}</dd></div>
-                <div><dt>顶点</dt><dd>{fmtInt(stats?.vertices)}</dd></div>
-                <div><dt>对象</dt><dd>{fmtInt(stats?.objects)}</dd></div>
-                <div><dt>材质</dt><dd>{fmtInt(stats?.materials)}</dd></div>
-                <div><dt>文件</dt><dd>{fmtBytes(stats?.bytes)}</dd></div>
-                <div><dt>单位</dt><dd>{layout.units ?? 'm'}</dd></div>
-              </dl>
-              {runtimeStats && (
-                <p className="v2-specs__runtime">
-                  <span>GLB 载入实测</span>
-                  {fmtInt(runtimeStats.triangles)} 三角面 · {runtimeStats.meshes} 网格 · {runtimeStats.materials} 材质 · 参考网格 {runtimeStats.gridStepM} m
-                </p>
-              )}
-              {layout.originNote && <p className="v2-specs__note">{layout.originNote}</p>}
-              {notes.length > 0 && (
-                <ul className="v2-specs__notes">
-                  {notes.map((note, noteIndex) => <li key={noteIndex}>{note}</li>)}
-                </ul>
-              )}
-              {(layout.sourceProject || layout.bbox) && (
-                <details className="v2-specs__more">
-                  <summary>bbox 与来源</summary>
-                  {layout.bbox && (
-                    <p>
-                      min [{layout.bbox.min.map((value) => fmtFixed(value, 1)).join(', ')}] · max [{layout.bbox.max.map((value) => fmtFixed(value, 1)).join(', ')}]
-                    </p>
-                  )}
-                  {layout.sourceProject && <p>sourceProject: <code>{layout.sourceProject}</code></p>}
-                </details>
-              )}
+              <p className="v2-specs__note"><strong>参观提示</strong></p>
+              <ul className="v2-specs__notes">
+                {prose.visitingNotes.map((note, noteIndex) => (
+                  <li key={noteIndex}>{note}</li>
+                ))}
+              </ul>
             </>
           ) : (
-            <p className="v2-specs__pending">模型与机位就位后，这里显示 dimensionsM、三角面与文件统计。</p>
+            <p className="v2-specs__note">山高路远，量力而行；开放时间、票务与索道运行以景区当日公告为准。</p>
           )}
+          <p className="v2-specs__note">本页三维实景为艺术化呈现，供游览与文化了解，不作为导航或测绘依据。</p>
         </aside>
       </div>
 

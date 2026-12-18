@@ -74,12 +74,13 @@ function isInteriorCamera(camera: LayoutCamera): boolean {
 function displayLayoutName(layout: PilotLayout, def: PilotDef): string {
   const cleaned = (layout.name ?? '')
     .replace(/\bM1\b/g, '')
-    .replace(/样板/g, '精雕')
+    .replace(/1:1/g, '')
+    .replace(/样板|精雕/g, '')
     .replace(/\s{2,}/g, ' ')
     .replace(/\s*·\s*·\s*/g, ' · ')
     .replace(/\s*·\s*$/, '')
     .trim()
-  return cleaned || def.name + ' · 1:1 精雕'
+  return cleaned || def.name
 }
 
 function niceStep(raw: number): number {
@@ -304,7 +305,7 @@ export function PilotViewer({
       renderer.domElement.style.width = '100%'
       renderer.domElement.style.height = '100%'
       renderer.domElement.style.display = 'block'
-      renderer.domElement.setAttribute('aria-label', def.name + ' 1:1 三维视图，拖动旋转，滚轮缩放')
+      renderer.domElement.setAttribute('aria-label', def.name + ' 三维实景，拖动旋转，滚轮缩放')
       host.appendChild(renderer.domElement)
 
       scene = new THREE.Scene()
@@ -595,7 +596,7 @@ export function PilotViewer({
         const box = new THREE.Box3().setFromObject(root)
         if (box.isEmpty()) {
           setStatus('error')
-          setErrorMessage('GLB 内没有可渲染的几何体。')
+          setErrorMessage('画面内没有可显示的内容。')
           disposeObject(root)
           return
         }
@@ -837,7 +838,7 @@ export function PilotViewer({
   }
 
   const activeCamIndex = activeCamera ? cameras.findIndex((camera) => camera.id === activeCamera) : -1
-  const activeCamLabel = activeCamIndex >= 0 ? cameras[activeCamIndex].name ?? cameras[activeCamIndex].id : '自由视角 · 选择机位'
+  const activeCamLabel = activeCamIndex >= 0 ? cameras[activeCamIndex].name ?? cameras[activeCamIndex].id : '自由视角 · 选择观景视角'
   const stepCamera = (direction: 1 | -1) => {
     if (cameras.length === 0) return
     const nextIndex =
@@ -857,19 +858,18 @@ export function PilotViewer({
       <div className="v2-pview__canvas" ref={hostRef} />
       <div className="v2-pview__bar" style={hideChrome ? { display: 'none' } : undefined}>
         <div className="v2-pview__meta">
-          <p className="eyebrow eyebrow--gold">1:1 REAL SCALE · 原尺度</p>
+          <p className="eyebrow eyebrow--gold">TAISHAN · 三维实景</p>
           <h3>{displayLayoutName(layout, def)}</h3>
           <p className="v2-pview__tags">
-            <span>1 unit = 1 m</span>
-            <span>UTM 50N</span>
-            {gridStep !== null && <span>参考网格 {gridStep} m</span>}
-            {status === 'ready' && <span>layout 机位 {cameras.length}</span>}
-            {status === 'ready' && interiorActive && <span>室内氛围 · 暖光 / 香烟 / 微尘</span>}
+            <span>可拖动环视</span>
+            <span>滚轮缩放</span>
+            {status === 'ready' && <span>{cameras.length} 个观景视角</span>}
+            {status === 'ready' && interiorActive && <span>殿内 · 暖光与香火</span>}
           </p>
         </div>
         {status === 'ready' && (
-          <div className="v2-pview__cams" role="group" aria-label="layout 相机机位">
-            <button type="button" className="v2-cambtn v2-cambtn--icon" onClick={() => stepCamera(-1)} aria-label="上一机位" title="上一机位">
+          <div className="v2-pview__cams" role="group" aria-label="观景视角">
+            <button type="button" className="v2-cambtn v2-cambtn--icon" onClick={() => stepCamera(-1)} aria-label="上一视角" title="上一视角">
               <ChevronLeft size={14} />
             </button>
             <button
@@ -878,17 +878,17 @@ export function PilotViewer({
               onClick={() => setCamMenuOpen((value) => !value)}
               aria-haspopup="listbox"
               aria-expanded={camMenuOpen}
-              title="选择 layout 机位"
+              title="选择观景视角"
             >
               <span className="v2-camselect__kicker">
-                {activeCamIndex >= 0 ? '机位 ' + String(activeCamIndex + 1).padStart(2, '0') + ' / ' + cameras.length : 'layout 机位 ' + cameras.length}
+                {activeCamIndex >= 0 ? '视角 ' + String(activeCamIndex + 1).padStart(2, '0') + ' / ' + cameras.length : '观景视角 ' + cameras.length}
               </span>
               <span className="v2-camselect__name">
                 {activeCamLabel}
                 <ChevronDown size={13} className={camMenuOpen ? 'is-open' : ''} />
               </span>
             </button>
-            <button type="button" className="v2-cambtn v2-cambtn--icon" onClick={() => stepCamera(1)} aria-label="下一机位" title="下一机位">
+            <button type="button" className="v2-cambtn v2-cambtn--icon" onClick={() => stepCamera(1)} aria-label="下一视角" title="下一视角">
               <ChevronRight size={14} />
             </button>
             <button
@@ -913,7 +913,7 @@ export function PilotViewer({
             {camMenuOpen && (
               <>
                 <span className="v2-camscrim" aria-hidden="true" onClick={() => setCamMenuOpen(false)} />
-                <div className="v2-cam-menu" role="listbox" aria-label="选择机位">
+                <div className="v2-cam-menu" role="listbox" aria-label="选择观景视角">
                   {cameras.map((cam, index) => (
                     <button
                       key={cam.id}
@@ -928,7 +928,6 @@ export function PilotViewer({
                     >
                       <span className="v2-cam-menu__no">{String(index + 1).padStart(2, '0')}</span>
                       <span className="v2-cam-menu__name">{cam.name ?? cam.id}</span>
-                      {cam.fov ? <span className="v2-cam-menu__fov">FOV {cam.fov}°</span> : null}
                     </button>
                   ))}
                 </div>
@@ -940,18 +939,18 @@ export function PilotViewer({
       {status === 'ready' && !hideChrome && (
         <div className="v2-pview__foot">
           <span>拖动旋转 · 滚轮缩放 · 右键平移</span>
-          <span>1:1 原尺度 · 未缩放模型</span>
+          <span>泰山三维实景 · 随心环视</span>
         </div>
       )}
       {status === 'loading' && (
         <div className="v2-pview__overlay v2-pview__overlay--loading" role="status">
           <span className="v2-pview__spinner" aria-hidden="true" />
-          <p className="eyebrow eyebrow--gold">LOADING 1:1 PILOT</p>
-          <h3>正在载入 {def.name} 1:1 精雕…</h3>
+          <p className="eyebrow eyebrow--gold">TAISHAN · 三维实景</p>
+          <h3>正在打开 {def.name}…</h3>
           <div className="v2-pview__progress" aria-hidden="true">
             <span style={{ width: (progress ?? 12) + '%' }} />
           </div>
-          <p className="v2-pview__progress-text">{progress !== null ? progress + '%' : '正在读取 GLB'}</p>
+          <p className="v2-pview__progress-text">{progress !== null ? progress + '%' : '正在准备画面'}</p>
         </div>
       )}
       {(status === 'missing' || status === 'error') && (
@@ -961,16 +960,16 @@ export function PilotViewer({
               def={def}
               expectedGlb={glbPath}
               expectedLayout={layoutPath}
-              detail={errorMessage ? '模型文件尚未就绪：' + errorMessage : null}
+              detail={errorMessage ? '画面暂时没有打开：' + errorMessage : null}
               onRetry={retry}
               compact
             />
           ) : (
             <div className="v2-pending v2-pending--compact" role="alert">
               <span className="v2-pending__glyph" aria-hidden="true">{def.glyph}</span>
-              <p className="eyebrow eyebrow--gold">1:1 精雕 · 三维视图</p>
-              <h3>3D 视图未能启动</h3>
-              <p className="v2-pending__text">浏览器未能初始化 WebGL 或模型载入失败。</p>
+              <p className="eyebrow eyebrow--gold">三维实景</p>
+              <h3>三维画面未能开启</h3>
+              <p className="v2-pending__text">当前浏览器没有成功开启三维画面，请刷新或换一个浏览器再试。</p>
               {errorMessage && <p className="v2-pending__detail">{errorMessage}</p>}
               <button type="button" className="btn btn--ghost v2-pending__retry" onClick={retry}>再试一次</button>
             </div>

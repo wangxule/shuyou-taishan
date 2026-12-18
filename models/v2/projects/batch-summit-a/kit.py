@@ -447,7 +447,7 @@ def extrude_profile(acc, prof, y_axis, thickness, mat, axis='x'):
 # ------------------------------------------------------------------ roofs
 def _roof_ring(acc, cx, cz, W1, D1, y1, W2, D2, y2, mat='roof_yellow',
                nr=6, lift=0.9, power=1.5, uvm=2.6, vvm=3.0, ns=None,
-               add_eave_board=True, eave_mat='wood_dark', tiles=True, pitch=0.42, amp=0.085):
+               add_eave_board=True, eave_mat='wood_dark', tiles=True, pitch=0.16, amp=0.085):
     """Lofted ring roof (skirt / lower eave).  Outer rect (W1,D1) at y1 -> inner (W2,D2) at y2."""
     e = (D1 - D2) / 2.0
     if ns is None:
@@ -562,7 +562,7 @@ def roof_hip(acc, cx, cz, W, D, y_eave, y_ridge, mat='roof_yellow',
 
 def roof_xieshan(acc, cx, cz, W, D, y_eave, y_ridge, mat='roof_yellow',
                  ridge_mat='ridge_yellow', gable_mat='wood_red',
-                 setback=None, lift=0.9, power=1.45, nr=5, ornament=True, tiles=True, pitch=0.42, amp=0.08):
+                 setback=None, lift=0.9, power=1.45, nr=5, ornament=True, tiles=True, pitch=0.16, amp=0.08):
     """Hip-and-gable (歇山) roof.  W along X, D along Z."""
     if setback is None:
         setback = max(0.8, D * 0.24)
@@ -647,7 +647,7 @@ def roof_xieshan(acc, cx, cz, W, D, y_eave, y_ridge, mat='roof_yellow',
 
 def roof_gable(acc, cx, cz, W, D, y_eave, y_ridge, mat='roof_grey',
                gable_mat='wall_red', ridge_mat='ridge_grey', power=1.4,
-               ornament=False, curl=0.0, tiles=True, pitch=0.42, amp=0.08):
+               ornament=False, curl=0.0, tiles=True, pitch=0.16, amp=0.08):
     """Two-slope gable (硬山/悬山/卷棚) roof."""
     nz = max(4, min(16, int(round(D / 1.2))))
     def gy(z):
@@ -814,16 +814,27 @@ def balustrade(acc, pts, y, h=1.08, mat='marble', post_every=2.0, thick=0.16, pa
 
 
 def dougong(acc, x, y, z, s=1.0, turn='x'):
-    """Simplified cross bracket set (斗拱): 7 boxes, reads at 10m."""
-    obox(acc, x, y + 0.13 * s, z, 0.42 * s, 0.26 * s, 0.42 * s, 'paint_blue')
-    for k in range(3):
-        yy = y + 0.26 * s + k * 0.16 * s + 0.07 * s
-        L = (0.82 + 0.42 * k) * s
-        m = 'paint_teal' if k % 2 == 0 else 'paint_blue'
+    """Richer cross bracket set (斗拱): 大斗 + 斗耳 + 3 层十字拱 + 8 升 + 耍头 + 金饰 (M4)."""
+    obox(acc, x, y + 0.15 * s, z, 0.46 * s, 0.30 * s, 0.46 * s, 'paint_blue')
+    for dx in (-1, 1):
+        for dz in (-1, 1):
+            obox(acc, x + dx * 0.17 * s, y + 0.32 * s, z + dz * 0.17 * s, 0.10 * s, 0.10 * s, 0.10 * s, 'paint_teal')
+    for kk in range(3):
+        yy = y + 0.30 * s + kk * 0.16 * s + 0.07 * s
+        L = (0.82 + 0.42 * kk) * s
+        m = 'paint_teal' if kk % 2 == 0 else 'paint_blue'
         obox(acc, x, yy, z, L, 0.13 * s, 0.15 * s, m)
         obox(acc, x, yy + 0.02 * s, z, 0.15 * s, 0.13 * s, L, m)
-        if k == 2:
-            obox(acc, x, yy + 0.09 * s, z, 0.5 * s, 0.10 * s, 0.5 * s, 'gold')
+        for dd in (-1, 1):
+            obox(acc, x + dd * (L / 2 + 0.05 * s), yy + 0.11 * s, z, 0.20 * s, 0.14 * s, 0.20 * s, m)
+            obox(acc, x, yy + 0.11 * s, z + dd * (L / 2 + 0.05 * s), 0.20 * s, 0.14 * s, 0.20 * s, m)
+        if kk == 2:
+            obox(acc, x, yy + 0.11 * s, z, 0.5 * s, 0.10 * s, 0.5 * s, 'gold')
+    # 耍头 (projecting nose) + 昂尖 gold tip
+    yq = y + 0.30 * s + 3 * 0.16 * s + 0.06 * s
+    obox(acc, x, yq, z, 0.16 * s, 0.20 * s, 1.05 * s, 'paint_blue')
+    ico(acc, x, yq, z + 0.56 * s, 0.10 * s, 0.10 * s, 0.14 * s, 'gold', 1, True)
+    ico(acc, x, yq, z - 0.56 * s, 0.10 * s, 0.10 * s, 0.14 * s, 'gold', 1, True)
 
 
 def beam_band(acc, x0, x1, z, y0, y1, mat='caihua', facing='south', thick=0.12):

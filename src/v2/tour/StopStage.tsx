@@ -24,9 +24,9 @@ export function StopStage({ stop, asset, initialCamera, cameraRequest, onCameraC
     if (asset && asset.status === 'error') {
       return (
         <div className="tour-pilot tour-pilot--state" role="alert">
-          <p className="eyebrow eyebrow--gold">1:1 精雕 · {def.index}</p>
-          <h3>{stop.name} 的精雕暂时没有载入</h3>
-          <p className="tour-pilot__state-text">{asset.error ?? '模型文件读取失败。'}</p>
+          <p className="eyebrow eyebrow--gold">{stop.name} · 三维实景</p>
+          <h3>这一站的三维实景暂时没有打开</h3>
+          <p className="tour-pilot__state-text">{asset.error ?? '画面读取失败。'}</p>
           <button type="button" className="btn btn--ghost btn--small" onClick={onRetry}>
             <RefreshCw size={13} /> 重新载入
           </button>
@@ -36,9 +36,9 @@ export function StopStage({ stop, asset, initialCamera, cameraRequest, onCameraC
     return (
       <div className="tour-pilot tour-pilot--state" role="status">
         <span className="v2-pview__spinner" aria-hidden="true" />
-        <p className="eyebrow eyebrow--gold">1:1 精雕 · {def.index}</p>
-        <h3>正在载入 {stop.name}…</h3>
-        <p className="tour-pilot__state-text">按站预取 1:1 模型与 layout 机位，前一站的 GLB 已在切换时释放。</p>
+        <p className="eyebrow eyebrow--gold">{stop.name} · 三维实景</p>
+        <h3>正在打开 {stop.name} 的三维实景…</h3>
+        <p className="tour-pilot__state-text">请稍候，画面马上为您呈现。</p>
       </div>
     )
   }

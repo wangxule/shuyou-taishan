@@ -144,7 +144,7 @@ export function MediaPage({ stops, media }: MediaPageProps) {
       <section className="media-credits">
         <MapIcon size={20} strokeWidth={1.5} />
         <div><h3>关于影像与版权</h3><p>本站图片与视频来自泰山景区官方网站、新华社官方发布及哔哩哔哩公开内容，仅作非商业文化展示与学习引用，版权归原作者及原机构所有，不随本项目代码许可再授权。完整逐项来源与使用说明见 <a href={`${SOURCE_LINKS.appRepo}/blob/main/docs/CREDITS.md`} target="_blank" rel="noreferrer">CREDITS.md</a>。</p></div>
-        <button className="btn btn--ink" onClick={() => navigate('/making')}>看看它们如何变成模型 <ArrowUpRight size={16} /></button>
+        <button className="btn btn--ink" onClick={() => navigate('/tour')}>走进红门朝圣 <ArrowUpRight size={16} /></button>
       </section>
 
       {lightboxImage && (

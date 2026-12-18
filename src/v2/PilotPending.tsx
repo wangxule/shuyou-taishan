@@ -10,24 +10,22 @@ interface PilotPendingProps {
   compact?: boolean
 }
 
-/** Friendly placeholder while a pilot GLB or layout is still being generated. */
+/** Friendly placeholder while a stop's 3D scene is still being prepared. */
 export function PilotPending({ def, expectedGlb, expectedLayout, detail, onRetry, compact }: PilotPendingProps) {
+  void expectedGlb
+  void expectedLayout
   return (
     <div className={'v2-pending' + (compact ? ' v2-pending--compact' : '')} role="status">
       <span className="v2-pending__glyph" aria-hidden="true">{def.glyph}</span>
-      <p className="eyebrow eyebrow--gold">1:1 精雕 · {def.index} · 生成中</p>
-      <h3>精雕生成中</h3>
+      <p className="eyebrow eyebrow--gold">{def.name} · 三维实景</p>
+      <h3>这一站的三维实景正在准备</h3>
       <p className="v2-pending__text">
-        {def.name} 的 1:1 模型与机位文件还没有就位，稍后再来看看。
+        {def.name} 的三维画面还没有就绪，稍后再来看看；也可以先读一读下面的故事。
       </p>
-      <ul className="v2-pending__files">
-        <li><span>模型</span><code>{expectedGlb.split('/').pop()}</code></li>
-        <li><span>机位</span><code>{expectedLayout.split('/').pop()}</code></li>
-      </ul>
       {detail && <p className="v2-pending__detail">{detail}</p>}
       {onRetry && (
         <button type="button" className="btn btn--ghost v2-pending__retry" onClick={onRetry}>
-          <RefreshCw size={13} /> 重新检查
+          <RefreshCw size={13} /> 再试一次
         </button>
       )}
     </div>

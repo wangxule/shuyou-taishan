@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { ArrowDown, ArrowRight, ArrowUpRight, CableCar, Clock, Footprints, Mountain } from 'lucide-react'
+import { ArrowDown, ArrowRight, ArrowUpRight, CableCar, Clock, Compass, Footprints, Images, Mountain, Sunrise } from 'lucide-react'
 import { asset } from '../lib/asset'
 import { useJson } from '../lib/useJson'
 import { fmtInt } from '../v2/data'
@@ -19,40 +19,30 @@ function fmtDuration(totalSec: number): string {
   return Math.floor(whole / 60) + ':' + String(whole % 60).padStart(2, '0')
 }
 
-const METHOD_CARDS: Array<{ no: string; title: string; body: string; mono?: string }> = [
+const GUIDE_CARDS: Array<{ no: string; title: string; body: string }> = [
   {
     no: '01',
-    title: '中心线 · 873 点',
-    body: '从岱庙中轴到日观峰·拱北石，按 OSM 走线量测 10.41 km（含经石峪支线约 665 m）；官方口径 9.5 km、7,863 级台阶并存。去支线主线约 9.75 km，与官方相差 −0.5%。走线量测不是官方测绘，差值如实保留。',
-    mono: '红门御道中心线 · 873 点 · 10.41 km',
+    title: '起于岱庙，止于日观峰',
+    body: '从岱庙中轴出发，过岱宗坊、关帝庙、一天门，入红门，经中天门与十八盘直上南天门，再沿天街走到碧霞祠、玉皇顶与日观峰。封禅古建、摩崖题刻、松涛云海，都在这一条路上。',
   },
   {
     no: '02',
-    title: '时间 · 1× 全程 14:24',
-    body: '1× 是压缩后的游览节奏，不是真实步行时间：走线按章节 32 / 23 / 17.5 / 14.5 m/s 推进，十八盘三段降到 10 / 6.5 / 4.5 m/s；26 站停靠共 247 秒。速度按钮 0.5× / 1× / 2× 等比缩放，索道动画固定 36 秒。',
-    mono: '行程时间线 · 57 个 beat · 864 秒',
+    title: '十八盘，慢慢走',
+    body: '慢十八盘、不紧不慢又十八盘、紧十八盘——三段石阶愈走愈陡，是全程最费脚力、也最值得抬头多看几眼的一段。自动游览走到这里，会明显放慢脚步。',
   },
   {
     no: '03',
-    title: '海拔 · 154 → 1,534 m',
-    body: '屏幕上的海拔与剖面始终取中心线高程（控制点 + 0.2×DEM 残差）。行走相机以 max(中心线, DEM 网格) 的平滑包络 + 1.65 m 徒步眼高 + 0.55 m 网格安全余量为基准，再沿路线后移 16 m、抬高 5.5 m 作追随视角——46 m 网格下 1.65 m 眼高会被单个三角面挡住。DEM 个别路段最高比中心线高约 54 m，平滑后不穿模、不跳变。',
-    mono: 'max(centerlineY, sampledTerrainY) + 1.65 m',
+    title: '什么时候出发',
+    body: '红门游览路 24 小时开放（夜间票达到限量阈值时 0:00–5:00 停止入园）。想在山顶看日出，记得提前查好天气；中天门索道 6:00–18:30 运行，走累了可在此换乘索道下山。',
   },
   {
     no: '04',
-    title: '精雕 · 26 站 53 机位',
-    body: '停靠段直接加载该站 1:1 GLB，并切到其 layout 机位（hero / detail / interior 等，全山共 53 个）。进入时只取当前站与下一站，切换停靠即释放上一站的 GLB；首次进入不会一次加载 26 个模型。',
-    mono: '各站 layout · cameras[] · 53 个机位',
-  },
-  {
-    no: '05',
-    title: '索道 · 中天门索道下山',
-    body: '走完 26 站后，动画沿中天门索道真实 OSM 几何从月觀峰索道站下行至中天门索道站：OSM 量测 2,024 m，官方全长 2,078 m；动画 36 秒，官方单程约 8–15 分钟。吊厢、塔架与速度均为演示示意。',
-    mono: '中天门索道 · OSM aerialway 几何',
+    title: '带什么、穿什么',
+    body: '全程约 9.5 公里、7,863 级台阶，徒步登顶约需 4–6 小时。山顶风大、温差明显，带件外套、饮用水和小食；石阶湿滑时慢行，雨雪结冰天气请以景区临时管控为准。',
   },
 ]
 
-/** #/tour — 红门朝圣: 1:1 walk + 26 GLB dwell stops + Zhongtianmen cableway finale. */
+/** #/tour — 红门朝圣: a cinematic satellite walk, 26 stop stops and the Zhongtianmen cableway finale. */
 export function TourPage({ initialStopId = null, initialT = null }: TourPageProps) {
   const data = useV2Data()
   const tourState = useJson<TourData>(asset('v2/data/tours/hongmen.json'))
@@ -99,12 +89,11 @@ export function TourPage({ initialStopId = null, initialT = null }: TourPageProp
     document.getElementById('tour-player')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
   }
 
-  const lineKm = tour ? tour.centerline.lengthM / 1000 : 10.41
   const officialKm = tour ? (tour.centerline.officialLengthM ?? 9500) / 1000 : 9.5
+  const lineKm = tour ? tour.centerline.lengthM / 1000 : 10.41
   const steps = tour?.centerline.officialSteps ?? 7863
   const elevMin = tour?.centerline.elevationMinM ?? 154
   const elevMax = tour?.centerline.elevationMaxM ?? 1534
-  const cameraCount = typeof tour?.stats?.cameraCount === 'number' ? (tour.stats.cameraCount as number) : 53
   const totalSec = tour?.totalDurationSec ?? 864
 
   return (
@@ -120,7 +109,7 @@ export function TourPage({ initialStopId = null, initialT = null }: TourPageProp
               红门朝圣<span>一步一景，走到日观峰。</span>
             </h1>
             <p className="tour-hero__lede">
-              从岱庙中轴出发，沿 873 点 1:1 中心线，一站一停：26 站精雕在途中依次亮起，十八盘三段放慢脚步，最后由中天门索道下山。
+              从岱庙中轴出发，经红门、中天门、十八盘到达岱顶日观峰；二十六站胜迹一路相随，最后由中天门索道下山。云海、松涛、摩崖与古建，都在这一程里。
             </p>
             <div className="tour-hero__actions">
               <button type="button" className="btn btn--gold" onClick={scrollToPlayer}>
@@ -131,21 +120,21 @@ export function TourPage({ initialStopId = null, initialT = null }: TourPageProp
               </a>
             </div>
           </div>
-          <dl className="tour-hero__stats" aria-label="红门朝圣数据概览">
+          <dl className="tour-hero__stats" aria-label="红门朝圣概览">
             <div>
-              <dt>中心线量测</dt>
-              <dd>{lineKm.toFixed(2)}<small> km</small></dd>
-              <span>官方 {officialKm} km · {fmtInt(steps)} 级台阶</span>
+              <dt>御道里程</dt>
+              <dd>{officialKm}<small> km</small></dd>
+              <span>山道 {lineKm.toFixed(1)} km（含支线）· {fmtInt(steps)} 级台阶</span>
             </div>
             <div>
-              <dt>二十六站</dt>
+              <dt>沿途胜迹</dt>
               <dd>{tour?.stops.length ?? 26}<small> 站 · 四章</small></dd>
-              <span>{cameraCount} 个 1:1 机位</span>
+              <span>从岱庙到日观峰</span>
             </div>
             <div>
               <dt>海拔</dt>
               <dd>{fmtInt(elevMin)}<small> → </small>{fmtInt(elevMax)}<small> m</small></dd>
-              <span>垂直夸张 1.00×</span>
+              <span>山麓到岱顶</span>
             </div>
             <div>
               <dt>1× 全程</dt>
@@ -169,8 +158,8 @@ export function TourPage({ initialStopId = null, initialT = null }: TourPageProp
         />
       ) : loadError ? (
         <section id="tour-player" className="tour-loading tour-loading--error" role="alert">
-          <p className="eyebrow eyebrow--gold">LOAD ERROR</p>
-          <h2>红门朝圣的数据未能载入</h2>
+          <p className="eyebrow eyebrow--gold">泰山 · 红门朝圣</p>
+          <h2>红门朝圣的行程未能载入</h2>
           <p>{loadError}</p>
           <button type="button" className="btn btn--ghost" onClick={() => window.location.reload()}>
             重新载入
@@ -179,9 +168,9 @@ export function TourPage({ initialStopId = null, initialT = null }: TourPageProp
       ) : (
         <section id="tour-player" className="tour-loading" aria-busy="true" role="status">
           <span className="v2-pview__spinner" aria-hidden="true" />
-          <p className="eyebrow eyebrow--gold">LOADING THE PILGRIMAGE</p>
-          <h2>正在装载 1:1 山世界、中心线与 26 站行程…</h2>
-          <p>首次进入只预取岱庙与岱宗坊两站精雕，其余按停靠相邻预取。</p>
+          <p className="eyebrow eyebrow--gold">TAISHAN · 红门朝圣</p>
+          <h2>正在展开从岱庙到日观峰的山水长卷…</h2>
+          <p>云海、松涛与山城，马上与您相见。</p>
         </section>
       )}
 
@@ -195,7 +184,7 @@ export function TourPage({ initialStopId = null, initialT = null }: TourPageProp
               <h2 id="tour-chapters-title">四章，二十六站，一条御道</h2>
             </div>
             <p className="tour-sechead__lede">
-              按红门御道行进顺序分四章：山麓、红门幽境、中天云梯、岱顶天街。点任意一站，直接跳到播放器里的该站停靠；点站名右侧的小标，也能进入该站 1:1 精雕检视台。
+              按红门御道行进顺序分四章：山麓、红门幽境、中天云梯、岱顶天街。点任意一站，直接跳到播放器里的该站停靠；点站名右侧的小标，也能走进该站的三维实景。
             </p>
           </header>
 
@@ -228,7 +217,7 @@ export function TourPage({ initialStopId = null, initialT = null }: TourPageProp
                             <span className="tour-chaptercard__stopname">{stop.name}</span>
                             <span className="tour-chaptercard__elev">{Math.round(stop.elevationM)} m</span>
                           </a>
-                          <a className="tour-chaptercard__pilot" href={'#/pilot/' + id} title={'进入 ' + stop.name + ' 1:1 精雕检视台'} aria-label={'进入 ' + stop.name + ' 1:1 精雕检视台'}>
+                          <a className="tour-chaptercard__pilot" href={'#/pilot/' + id} title={'走进 ' + stop.name + ' 的三维实景'} aria-label={'走进 ' + stop.name + ' 的三维实景'}>
                             <ArrowUpRight size={12} />
                           </a>
                         </li>
@@ -239,48 +228,48 @@ export function TourPage({ initialStopId = null, initialT = null }: TourPageProp
               ))}
             </div>
           ) : (
-            <p className="tour-chapters__pending" role="status">行程数据载入后显示四章索引…</p>
+            <p className="tour-chapters__pending" role="status">行程载入后显示四章索引…</p>
           )}
         </div>
       </section>
 
-      <section className="tour-method" id="tour-method" aria-labelledby="tour-method-title">
+      <section className="tour-guide" id="tour-guide" aria-labelledby="tour-guide-title">
         <div className="tour-shell">
           <header className="tour-sechead">
             <div>
               <p className="eyebrow eyebrow--gold">
-                <span className="eyebrow__line" />METHOD &amp; SOURCES · 数据与方法
+                <span className="eyebrow__line" />TRAVEL NOTES · 行前小笺
               </p>
-              <h2 id="tour-method-title">一段可复核的行走</h2>
+              <h2 id="tour-guide-title">把一路山水，走成一段记忆</h2>
             </div>
             <p className="tour-sechead__lede">
-              中心线、海拔、时间线与 53 个机位都来自可复查的数据文件。下面写明哪些被压缩、哪些没有——以及它们各自的口径。
+              红门御道是泰山最经典的人文登山路。动身之前，先读几页行前小笺：什么时候走、路上看什么、该带些什么。
             </p>
           </header>
 
-          <div className="tour-method__grid">
-            {METHOD_CARDS.map((card) => (
-              <article key={card.no} className="tour-method__card">
-                <span className="tour-method__no">{card.no}</span>
-                <h3>{card.title}</h3>
-                <p>{card.body}</p>
-                {card.mono && <p className="tour-method__mono">{card.mono}</p>}
+          <div className="tour-guide__grid">
+            {GUIDE_CARDS.map((card) => (
+              <article key={card.no} className="tour-guide__card">
+                <span className="tour-guide__no">{card.no}</span>
+                <div className="tour-guide__copy">
+                  <h3>{card.title}</h3>
+                  <p>{card.body}</p>
+                </div>
               </article>
             ))}
           </div>
 
-          <div className="tour-method__source">
-            <div>
-              <p className="eyebrow">SOURCES · 数据来源</p>
+          <div className="tour-guide__foot">
+            <div className="tour-guide__about">
+              <p className="eyebrow eyebrow--gold">ABOUT · 关于这段游览</p>
               <p>
-                线路与站点：data/stops.json · landmarks.seed.json · routes.json（官方快照 {tour?.source?.officialSnapshot as string ?? '2026-04-29'}）。
-                走线几何：© OpenStreetMap contributors, ODbL 1.0。地形：data/terrain/heightmap.bin（512 × 512，约 46 m 格距）。索道：OSM 空中索道几何 + 泰山索道官网口径。
+                自动游览 1× 约 14 分 24 秒，是浓缩的观赏节奏，不是实际登山用时。沿途 26 站各有停靠：可随时暂停、拖动进度，或点选任意一站；走完全程后，中天门索道将带您缓缓下山。
               </p>
-              <p className="tour-method__fine">
-                数据生成于 {tour?.source?.generatedAt as string ?? '2026-12-18'}。本页为开源数字文旅演示，不是测绘产品，也不代表景区实时开放与运行状态；出行请以景区当日公告为准。
+              <p className="tour-guide__fine">
+                路线与开放信息依据泰山景区 2026-04-29 官方快照；山体影像与实景资料来自公开遥感影像、OpenStreetMap（© OpenStreetMap contributors, ODbL 1.0）与公开影像。本页为开源数字文旅演示，并非官方平台；票务、开放时间与索道运行以景区当日公告为准。
               </p>
             </div>
-            <div className="tour-method__links">
+            <div className="tour-guide__links">
               <a className="tour-explore" href="#/routes">
                 <span className="tour-explore__icon"><Mountain size={18} /></span>
                 <span><strong>全山路线</strong><small>7 条官方线路 · 3 条索道 · 10 个组合</small></span>
@@ -291,17 +280,23 @@ export function TourPage({ initialStopId = null, initialT = null }: TourPageProp
                 <span><strong>26 站景点志</strong><small>每站的故事、看点与到访提示</small></span>
                 <ArrowRight size={14} />
               </a>
-              <a className="tour-explore" href="#/making">
-                <span className="tour-explore__icon"><CableCar size={18} /></span>
-                <span><strong>模型档案</strong><small>1:1 精雕的尺度、面数与制作记录</small></span>
+              <a className="tour-explore" href="#/media">
+                <span className="tour-explore__icon"><Images size={18} /></span>
+                <span><strong>影像志</strong><small>走近泰山的山川、古建与四时</small></span>
                 <ArrowRight size={14} />
               </a>
               <a className="tour-explore" href="#/">
-                <span className="tour-explore__icon"><Clock size={18} /></span>
-                <span><strong>泰山世界</strong><small>1:1 DEM 全山地形与 26 站检视台</small></span>
+                <span className="tour-explore__icon"><Compass size={18} /></span>
+                <span><strong>泰山世界</strong><small>俯瞰全山与泰安城的卫星实景</small></span>
                 <ArrowRight size={14} />
               </a>
             </div>
+          </div>
+
+          <div className="tour-guide__ribbon" aria-hidden="true">
+            <Sunrise size={16} />
+            <span>会当凌绝顶，一览众山小</span>
+            <Sunrise size={16} />
           </div>
         </div>
       </section>

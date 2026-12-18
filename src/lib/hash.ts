@@ -1,12 +1,14 @@
 import { useEffect, useState } from 'react'
 import { isPilotId } from '../v2/pilots'
 
-export type RouteName = 'home' | 'tour' | 'routes' | 'atlas' | 'media' | 'making'
+export type RouteName = 'home' | 'tour' | 'routes' | 'atlas' | 'media' | 'pilot'
 
 export interface HashRoute {
   name: RouteName
   params: URLSearchParams
   raw: string
+  /** Set for `#/pilot/<id>` routes. */
+  pilotId?: string
   /** When set, App replaces the hash with this canonical path. */
   redirectTo?: string
 }
@@ -27,31 +29,35 @@ export function parseHash(hash: string): HashRoute {
   const path = pathPart.replace(/\/+$/, '') || ''
   const params = new URLSearchParams(queryPart)
 
-  // Old preview URL → the homepage / the matching pilot deep link.
+  // The model archive is retired: every old address lands back on the mountain home.
+  if (path === 'making') {
+    return { name: 'home', params: new URLSearchParams(), raw, redirectTo: '/' }
+  }
+  // Old preview URL → the homepage or the matching stop's detail page.
   if (path === 'v2') {
     const pilot = params.get('pilot')
     return { name: 'home', params, raw, redirectTo: pilot && isPilotId(pilot) ? '/pilot/' + pilot : '/' }
   }
   if (path === '' || path === 'home') {
+    // `#/?pilot=<id>` and `#/home?pilot=<id>` predate the dedicated stop page.
     const pilot = params.get('pilot')
-    if (path === 'home' || (pilot && !isPilotId(pilot))) {
-      return { name: 'home', params, raw, redirectTo: withQuery('/', params) }
+    if (pilot) {
+      params.delete('pilot')
+      return { name: 'home', params, raw, redirectTo: isPilotId(pilot) ? withQuery('/pilot/' + pilot, params) : withQuery('/', params) }
     }
+    if (path === 'home') return { name: 'home', params, raw, redirectTo: withQuery('/', params) }
     return { name: 'home', params, raw }
   }
   if (path.startsWith('pilot/')) {
     const id = decodeURIComponent(path.slice('pilot/'.length))
-    if (isPilotId(id)) {
-      params.set('pilot', id)
-      return { name: 'home', params, raw }
-    }
+    if (isPilotId(id)) return { name: 'pilot', params, raw, pilotId: id }
     return { name: 'home', params, raw, redirectTo: '/' }
   }
   // The old v1 route long-scroll now lives in the guided tour; keep ?stop deep links alive.
   if (path === 'route') {
     return { name: 'tour', params, raw, redirectTo: withQuery('/tour', params) }
   }
-  if (path === 'tour' || path === 'routes' || path === 'atlas' || path === 'media' || path === 'making') {
+  if (path === 'tour' || path === 'routes' || path === 'atlas' || path === 'media') {
     return { name: path, params, raw }
   }
   return { name: 'home', params, raw, redirectTo: withQuery('/', params) }

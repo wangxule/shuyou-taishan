@@ -74,10 +74,12 @@ def bay_xs(W, bays, center_boost=1.16):
 
 
 def facade_panels(acc, xs, z, floor, top, facing='south', door_bays=(), tile='lattice',
-                  rail=True, sill=0.75, grille_posts=False):
+                  rail=True, sill=0.75, grille_posts=False, open_bays=()):
     """Bay infill panels (lattice doors/windows) on the plane z; facing south(+z) or north(-z)."""
     b = len(xs) - 1
     for i in range(b):
+        if i in open_bays:
+            continue
         xa = xs[i] + 0.18; xb = xs[i + 1] - 0.18
         y0 = floor + sill
         mm = tile if i not in door_bays else 'lattice'
@@ -112,7 +114,7 @@ def hall(acc, cx, cz, W, D, H, base=1.0, make_base=True, bays=5, roof='xieshan',
          steps_w=7.0, steps_front=True, door_bays=None, door_tex=None,
          base_ext=(2.6, 2.6), col_r=None, eave_frac=0.58, ov=2.2,
          gable_mat='wall_red', dougong_s=0.70, panelled_sides=True,
-         back_panels=True, rail=True, front_only=False):
+         back_panels=True, rail=True, front_only=False, open_bays=()):
     """Generic Chinese hall / gate tower.  H = total height above ground (ridge)."""
     floor = base
     eave = floor + (H - floor) * eave_frac
@@ -157,7 +159,7 @@ def hall(acc, cx, cz, W, D, H, base=1.0, make_base=True, bays=5, roof='xieshan',
     # ---- back / front facade ----
     zf = cz + D / 2 - 0.26
     xs_abs = [cx + xx for xx in xs]
-    facade_panels(acc, xs_abs, zf, floor, col_top, 'south', set(door_bays), tile=door_tex or 'lattice', rail=rail)
+    facade_panels(acc, xs_abs, zf, floor, col_top, 'south', set(door_bays), tile=door_tex or 'lattice', rail=rail, open_bays=open_bays)
     if back_panels:
         zb = cz - D / 2 + 0.26
         facade_panels(acc, xs_abs, zb, floor, col_top, 'north', set(door_bays), tile=door_tex or 'lattice', rail=rail)

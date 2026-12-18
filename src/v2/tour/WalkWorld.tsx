@@ -1,10 +1,13 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import * as THREE from 'three'
 import { Line2 } from 'three/addons/lines/Line2.js'
 import { LineGeometry } from 'three/addons/lines/LineGeometry.js'
 import { LineMaterial } from 'three/addons/lines/LineMaterial.js'
 import { terrainFrame } from '../geo'
-import { applyContourShader, buildTerrainGeometry, disposeObject } from '../TerrainWorld'
+import { sampleGrandTerrainHeight } from '../grand/terrain'
+import { buildGrandAnchors, grandSitesFromSeed, grandSitesFromStops } from '../grand/anchors'
+import { createGrandStage, type GrandStage } from '../grand/stage'
+import type { GrandMood } from '../grand/types'
 import type { TerrainCorners } from '../useV2Data'
 import type { TerrainData, WorldData } from '../types'
 import type { CenterlineRuntime, TourStop } from './types'
@@ -22,31 +25,13 @@ export interface WalkWorldProps {
   /** 0..1 progress inside the intro / outro beat, used for the establishing drift. */
   beatProgress: number
   active: boolean
-}
-
-/** Soft glow sprite for stop beacons along the route. */
-function makeBeaconTexture(): THREE.CanvasTexture {
-  const canvas = document.createElement('canvas')
-  canvas.width = 128
-  canvas.height = 128
-  const ctx = canvas.getContext('2d')
-  if (ctx) {
-    const glow = ctx.createRadialGradient(64, 64, 0, 64, 64, 64)
-    glow.addColorStop(0, 'rgba(255, 241, 207, 1)')
-    glow.addColorStop(0.22, 'rgba(255, 214, 148, 0.82)')
-    glow.addColorStop(0.55, 'rgba(241, 181, 96, 0.24)')
-    glow.addColorStop(1, 'rgba(241, 181, 96, 0)')
-    ctx.fillStyle = glow
-    ctx.fillRect(0, 0, 128, 128)
-  }
-  const texture = new THREE.CanvasTexture(canvas)
-  texture.colorSpace = THREE.SRGBColorSpace
-  return texture
+  /** Optional mood override; default: intro=dawn, walk=day, outro=dusk. */
+  mood?: GrandMood
 }
 
 /** A ribbon that follows the centerline surface so the trail reads from eye height. */
 function buildRibbon(centerline: CenterlineRuntime, width: number, lift: number): THREE.BufferGeometry {
-  const { points, cumulative, totalM } = centerline
+  const { points } = centerline
   const count = points.length
   const positions = new Float32Array(count * 2 * 3)
   const indices: number[] = []
@@ -84,121 +69,117 @@ function buildRibbon(centerline: CenterlineRuntime, width: number, lift: number)
   geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3))
   geometry.setIndex(indices)
   geometry.computeBoundingSphere()
-  void totalM
-  void cumulative
   return geometry
 }
 
+function moodForMode(mode: WalkWorldProps['mode']): GrandMood {
+  return mode === 'intro' ? 'dawn' : mode === 'outro' ? 'dusk' : 'day'
+}
+
+/** Per-chapter aerial chase framing (metres relative to the centerline): back, up, look-ahead, fov, look lift. */
+interface WalkCamProfile {
+  back: number
+  up: number
+  ahead: number
+  fov: number
+  lift: number
+}
+
+const WALK_CAM: Record<string, WalkCamProfile> = {
+  shanlu: { back: 110, up: 70, ahead: 850, fov: 44, lift: 20 },
+  hongmen: { back: 90, up: 130, ahead: 700, fov: 44, lift: 20 },
+  zhongtian: { back: 70, up: 190, ahead: 560, fov: 46, lift: 22 },
+  daiding: { back: 50, up: 210, ahead: 420, fov: 46, lift: 36 },
+}
+
+
 /**
- * The 1:1 mountain world for the walking beats: terrain from the shared builder,
- * a gold trail ribbon, stop beacons, and a camera that hugs the centerline.
- * Camera eye = smoothed max(centerline, DEM mesh) + 1.65 m eye height (+0.55 m mesh margin).
+ * The 1:1 satellite mountain world for the walking beats. Shares the grand hero stage:
+ * satellite-draped DEM, sky/moods/fog, Tai'an city massing + lights, 26 station beacons and
+ * a lazy detailed GLB for the station being approached. The camera hugs the centerline; the
+ * props contract stays identical to the previous contour world.
  */
-export function WalkWorld({ world, terrain, terrainCorners, centerline, stops, distance, mode, beatProgress, active }: WalkWorldProps) {
+export function WalkWorld({
+  world,
+  terrain,
+  terrainCorners,
+  centerline,
+  stops,
+  distance,
+  mode,
+  beatProgress,
+  active,
+  mood,
+}: WalkWorldProps) {
   const hostRef = useRef<HTMLDivElement>(null)
   const liveRef = useRef({ distance, mode, beatProgress, active })
   liveRef.current = { distance, mode, beatProgress, active }
+  const stageRef = useRef<GrandStage | null>(null)
+  const moodRef = useRef<GrandMood>(mood ?? moodForMode(mode))
+  moodRef.current = mood ?? moodForMode(mode)
   const [error, setError] = useState<string | null>(null)
+
+  // Seed anchors (seed local x/z, terrain-adjusted y) are shared with GrandWorld; fall back to stop coords if a stop is not in the seed.
+  const anchors = useMemo(() => {
+    const seed = grandSitesFromSeed()
+    const known = new Set(seed.map((site) => site.id))
+    const sites = stops.some((stop) => !known.has(stop.id)) ? grandSitesFromStops(stops, centerline) : seed
+    return buildGrandAnchors(sites, terrain, world, terrainCorners)
+  }, [terrain, world, terrainCorners, stops, centerline])
+  const anchorsRef = useRef(anchors)
+  anchorsRef.current = anchors
+
+  useEffect(() => {
+    stageRef.current?.setMood(mood ?? moodForMode(mode))
+  }, [mode, mood])
 
   useEffect(() => {
     const host = hostRef.current
     if (!host) return
     let disposed = false
     let raf = 0
-    let renderer: THREE.WebGLRenderer | null = null
-    let resizeObserver: ResizeObserver | null = null
+    let cleanup: () => void = () => undefined
+
+    const fail = (message: string) => {
+      if (!disposed) setError(message)
+    }
 
     try {
       const width = Math.max(1, host.clientWidth)
       const height = Math.max(1, host.clientHeight)
       const frame = terrainFrame(world)
-
-      renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false, powerPreference: 'high-performance', logarithmicDepthBuffer: true })
+      const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false, powerPreference: 'high-performance', logarithmicDepthBuffer: true })
       renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75))
       renderer.setSize(width, height, false)
       renderer.outputColorSpace = THREE.SRGBColorSpace
       renderer.toneMapping = THREE.ACESFilmicToneMapping
-      renderer.toneMappingExposure = 0.78
+      renderer.toneMappingExposure = 1
+      renderer.setClearColor(0x08131a, 1)
       renderer.domElement.style.width = '100%'
       renderer.domElement.style.height = '100%'
       renderer.domElement.style.display = 'block'
-      renderer.domElement.setAttribute('aria-label', '红门御道 1:1 泰山地形行走视图')
+      renderer.domElement.setAttribute('aria-label', '红门御道 1:1 卫星实景泰山行走视图')
       host.appendChild(renderer.domElement)
 
-      const scene = new THREE.Scene()
-      scene.fog = new THREE.Fog(0x8fa6a0, 3200, 22000)
-
-      const camera = new THREE.PerspectiveCamera(62, width / height, 0.35, 70000)
+      const camera = new THREE.PerspectiveCamera(62, width / height, 0.5, 160000)
       camera.position.set(frame.centerX + 3600, 5400, frame.centerZ + 10600)
 
-      // Dawn sky dome.
-      const skyMaterial = new THREE.ShaderMaterial({
-        side: THREE.BackSide,
-        depthWrite: false,
-        fog: false,
-        uniforms: {
-          topColor: { value: new THREE.Color('#07171f') },
-          midColor: { value: new THREE.Color('#31525a') },
-          horizonColor: { value: new THREE.Color('#e6b17a') },
-          bottomColor: { value: new THREE.Color('#26322e') },
-        },
-        vertexShader: 'varying vec3 vDir; void main() { vDir = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
-        fragmentShader: [
-          'varying vec3 vDir;',
-          'uniform vec3 topColor;',
-          'uniform vec3 midColor;',
-          'uniform vec3 horizonColor;',
-          'uniform vec3 bottomColor;',
-          'void main() {',
-          '  vec3 d = normalize(vDir);',
-          '  float h = d.y;',
-          '  vec3 col = mix(horizonColor, midColor, smoothstep(0.0, 0.16, h));',
-          '  col = mix(col, topColor, smoothstep(0.12, 0.62, h));',
-          '  col = mix(col, bottomColor, smoothstep(0.0, 0.3, -h));',
-          '  gl_FragColor = vec4(col, 1.0);',
-          '  #include <tonemapping_fragment>',
-          '  #include <colorspace_fragment>',
-          '}',
-        ].join('\n'),
-      })
-      const sky = new THREE.Mesh(new THREE.SphereGeometry(42000, 32, 16), skyMaterial)
-      sky.frustumCulled = false
-      sky.renderOrder = -10
-      scene.add(sky)
-
-      // Terrain: same 1:1 DEM mesh and contour shader as the homepage world.
-      const geometry = buildTerrainGeometry(terrain, world, terrainCorners)
-      const contourMaterial = new THREE.MeshStandardMaterial({ color: 0xd8d5c2, vertexColors: true, roughness: 0.93, metalness: 0.02 })
-      applyContourShader(contourMaterial)
-      const terrainMesh = new THREE.Mesh(geometry, contourMaterial)
-      terrainMesh.frustumCulled = false
-      scene.add(terrainMesh)
-
-      const hemi = new THREE.HemisphereLight(0xa9c7d4, 0x1d2620, 0.86)
-      scene.add(hemi)
-      const sun = new THREE.DirectionalLight(0xffd9a8, 1.85)
-      sun.position.set(frame.centerX + frame.spanX * 0.5, 12500, frame.centerZ + frame.spanZ * 0.34)
-      sun.target.position.set(frame.centerX, 500, frame.centerZ)
-      scene.add(sun)
-      scene.add(sun.target)
-
-      // Trail ribbon: wide glow underlay + crisp gold path.
-      const glowMaterial = new THREE.MeshBasicMaterial({
+      // Trail ribbon: wide glow underlay + crisp gold path, following the centerline surface.
+      const glowRibbonGeometry = buildRibbon(centerline, 9, 0.55)
+      const ribbonGeometry = buildRibbon(centerline, 2.4, 0.75)
+      const glowRibbonMaterial = new THREE.MeshBasicMaterial({
         color: 0xf0c37a,
         transparent: true,
-        opacity: 0.16,
+        opacity: 0.18,
         depthWrite: false,
         side: THREE.DoubleSide,
         blending: THREE.AdditiveBlending,
         toneMapped: false,
       })
-      const glowRibbon = new THREE.Mesh(buildRibbon(centerline, 9, 0.55), glowMaterial)
-      glowRibbon.renderOrder = 2
-      scene.add(glowRibbon)
       const ribbonMaterial = new THREE.MeshBasicMaterial({
-        color: 0xe8c684,
+        color: 0xffe2a6,
         transparent: true,
-        opacity: 0.92,
+        opacity: 0.95,
         depthWrite: false,
         side: THREE.DoubleSide,
         polygonOffset: true,
@@ -206,46 +187,44 @@ export function WalkWorld({ world, terrain, terrainCorners, centerline, stops, d
         polygonOffsetUnits: -2,
         toneMapped: false,
       })
-      const ribbon = new THREE.Mesh(buildRibbon(centerline, 2.4, 0.75), ribbonMaterial)
+      const glowRibbon = new THREE.Mesh(glowRibbonGeometry, glowRibbonMaterial)
+      glowRibbon.renderOrder = 2
+      const ribbon = new THREE.Mesh(ribbonGeometry, ribbonMaterial)
       ribbon.renderOrder = 3
-      scene.add(ribbon)
 
       // Overview route line, shown for the intro and outro establishing shots.
       const linePositions: number[] = []
       for (let i = 0; i < centerline.points.length; i++) {
-        linePositions.push(centerline.points[i][0], centerline.cameraY[i] + 0.5, centerline.points[i][2])
+        linePositions.push(centerline.points[i][0], centerline.cameraY[i] + 1.5, centerline.points[i][2])
       }
-      const glowLineGeometry = new LineGeometry()
-      glowLineGeometry.setPositions(linePositions)
-      const lineGlowMaterial = new LineMaterial({ color: 0xf0c37a, linewidth: 9, transparent: true, opacity: 0.2, depthWrite: false })
+      const lineGeometry = new LineGeometry()
+      lineGeometry.setPositions(linePositions)
+      const lineGlowMaterial = new LineMaterial({ color: 0xf0c37a, linewidth: 9, transparent: true, opacity: 0.22, depthWrite: false })
       const lineMainMaterial = new LineMaterial({ color: 0xffe3ab, linewidth: 2.6, transparent: true, opacity: 0.96 })
       lineGlowMaterial.resolution.set(width, height)
       lineMainMaterial.resolution.set(width, height)
       const lineGroup = new THREE.Group()
-      lineGroup.add(new Line2(glowLineGeometry, lineGlowMaterial))
-      lineGroup.add(new Line2(glowLineGeometry, lineMainMaterial))
-      scene.add(lineGroup)
+      lineGroup.add(new Line2(lineGeometry, lineGlowMaterial))
+      lineGroup.add(new Line2(lineGeometry, lineMainMaterial))
+      lineGroup.visible = false
 
-      // Stop beacons (26 soft gold sprites).
-      const beaconTexture = makeBeaconTexture()
-      const beaconMaterial = new THREE.SpriteMaterial({
-        map: beaconTexture,
-        color: 0xffeecc,
-        transparent: true,
-        opacity: 0.9,
-        depthWrite: false,
-        blending: THREE.AdditiveBlending,
-        toneMapped: false,
-      })
-      const beacons = new THREE.Group()
-      for (const stop of stops) {
-        const sample = centerline.sample(stop.distM)
-        const sprite = new THREE.Sprite(beaconMaterial)
-        sprite.position.set(sample.x, centerline.cameraYAt(stop.distM) + 1.5, sample.z)
-        sprite.scale.set(26, 26, 1)
-        beacons.add(sprite)
+      const size = { w: width, h: height }
+      let resizeObserver: ResizeObserver | null = null
+      const resize = () => {
+        const w = Math.max(1, host.clientWidth)
+        const h = Math.max(1, host.clientHeight)
+        if (w === size.w && h === size.h) return
+        size.w = w
+        size.h = h
+        renderer.setSize(w, h, false)
+        camera.aspect = w / h
+        camera.updateProjectionMatrix()
+        lineGlowMaterial.resolution.set(w, h)
+        lineMainMaterial.resolution.set(w, h)
+        stageRef.current?.setViewport(w, h)
       }
-      scene.add(beacons)
+      resizeObserver = new ResizeObserver(resize)
+      resizeObserver.observe(host)
 
       const lookVec = new THREE.Vector3()
       const desired = new THREE.Vector3()
@@ -263,28 +242,35 @@ export function WalkWorld({ world, terrain, terrainCorners, centerline, stops, d
       let lookInit = false
       let lastFov = 0
       let lastNow = performance.now()
+      let detailId: string | null = null
+      let detailSignature = ''
+      let currentStage: GrandStage | null = null
+      let camBack = WALK_CAM.hongmen.back
+      let camUp = WALK_CAM.hongmen.up
+      let camAhead = WALK_CAM.hongmen.ahead
+      let camLift = WALK_CAM.hongmen.lift
+      let camFov = WALK_CAM.hongmen.fov
 
-      const size = { w: width, h: height }
-      const resize = () => {
-        const w = Math.max(1, host.clientWidth)
-        const h = Math.max(1, host.clientHeight)
-        if (w === size.w && h === size.h) return
-        size.w = w
-        size.h = h
-        renderer?.setSize(w, h, false)
-        camera.aspect = w / h
-        camera.updateProjectionMatrix()
-        lineGlowMaterial.resolution.set(w, h)
-        lineMainMaterial.resolution.set(w, h)
+      // Chapter intervals from the stop list (stop.chapterId), used to pick the chase framing.
+      const chapterRanges: Array<{ from: number; to: number; profile: WalkCamProfile }> = []
+      for (let i = 0; i < stops.length; i++) {
+        const chapterId = stops[i].chapterId
+        if (i > 0 && stops[i - 1].chapterId === chapterId) continue
+        let end = i
+        while (end + 1 < stops.length && stops[end + 1].chapterId === chapterId) end++
+        chapterRanges.push({
+          from: stops[i].distM,
+          to: end + 1 < stops.length ? stops[end + 1].distM : centerline.totalM,
+          profile: WALK_CAM[chapterId] ?? WALK_CAM.hongmen,
+        })
       }
-      resizeObserver = new ResizeObserver(resize)
-      resizeObserver.observe(host)
 
       const animate = (now: number) => {
         if (disposed) return
         raf = requestAnimationFrame(animate)
         const live = liveRef.current
-        if (!live.active) {
+        const stage = currentStage
+        if (!live.active || !stage) {
           lastNow = now
           return
         }
@@ -292,7 +278,8 @@ export function WalkWorld({ world, terrain, terrainCorners, centerline, stops, d
         lastNow = now
 
         if (live.mode === 'walk') {
-          if (lastMode !== 'walk' || !lookInit) {
+          const entering = lastMode !== 'walk' || !lookInit
+          if (entering) {
             curDist = live.distance
             lookInit = false
           }
@@ -300,26 +287,40 @@ export function WalkWorld({ world, terrain, terrainCorners, centerline, stops, d
           const target = live.distance
           if (Math.abs(target - curDist) > 260) curDist = target
           else curDist += (target - curDist) * (1 - Math.exp(-dt * 7))
-          // Trail-following chase camera: a few metres behind and above the route point,
-          // looking ahead along the centerline. At 46 m DEM resolution a 1.65 m eye-level
-          // view would sit inside a single raster triangle, so the walk view follows the
-          // route from a low ridge vantage instead (still 1:1 metres, elevation hugging).
-          const backDist = Math.max(0, curDist - 16)
+          // Chapter-framed aerial chase: a high cinematic vantage that looks far along the trail.
+          // (A near-eye camera fills the frame with 46 m DEM triangles and 15 m satellite texels.)
+          const range = chapterRanges.find((item) => curDist >= item.from && curDist < item.to) ?? chapterRanges[chapterRanges.length - 1]
+          const goal = range?.profile ?? WALK_CAM.hongmen
+          if (entering) {
+            camBack = goal.back
+            camUp = goal.up
+            camAhead = goal.ahead
+            camLift = goal.lift
+            camFov = goal.fov
+          } else {
+            const k = 1 - Math.exp(-dt * 1.1)
+            camBack += (goal.back - camBack) * k
+            camUp += (goal.up - camUp) * k
+            camAhead += (goal.ahead - camAhead) * k
+            camLift += (goal.lift - camLift) * k
+            camFov += (goal.fov - camFov) * k
+          }
+          const backDist = Math.max(0, curDist - camBack)
           const behind = centerline.sample(backDist)
-          camera.position.set(behind.x, centerline.cameraYAt(backDist) + 5.5, behind.z)
-          const aheadDist = Math.min(centerline.totalM, curDist + 26)
+          const floor = sampleGrandTerrainHeight(terrain, world, terrainCorners, behind.x, behind.z)
+          camera.position.set(behind.x, Math.max(centerline.cameraYAt(backDist) + camUp, floor + 34), behind.z)
+          const aheadDist = Math.min(centerline.totalM, curDist + camAhead)
           const ahead = centerline.sample(aheadDist)
-          desired.set(ahead.x, centerline.cameraYAt(aheadDist) + 0.6, ahead.z)
-          if (!lookInit) {
+          desired.set(ahead.x, centerline.cameraYAt(aheadDist) + camLift, ahead.z)
+          if (entering) {
             lookVec.copy(desired)
             lookInit = true
           } else {
-            lookVec.lerp(desired, 1 - Math.exp(-dt * 4.5))
+            lookVec.lerp(desired, 1 - Math.exp(-dt * 3.2))
           }
           camera.lookAt(lookVec)
-          if (lastFov !== 56) {
-            lastFov = 56
-            camera.fov = 56
+          if (Math.abs(camera.fov - camFov) > 0.01) {
+            camera.fov = camFov
             camera.updateProjectionMatrix()
           }
           lineGroup.visible = false
@@ -344,39 +345,96 @@ export function WalkWorld({ world, terrain, terrainCorners, centerline, stops, d
           lineGroup.visible = true
         }
 
-        sky.position.copy(camera.position)
-        renderer?.render(scene, camera)
-      }
-      raf = requestAnimationFrame(animate)
-      setError(null)
+        // Detail LOD: only the stop we are walking toward is loaded, and only once the camera
+        // is near enough for its detail to read; the old station fades out when the next one
+        // takes over. Never more than one detailed station is targeted at a time.
+        if (live.mode === 'walk') {
+          let next: TourStop | null = null
+          for (const stop of stops) {
+            if (stop.distM >= curDist + 8) {
+              next = stop
+              break
+            }
+          }
+          const anchor = next ? anchors.find((item) => item.id === next!.id) : undefined
+          if (anchor) {
+            const d = Math.hypot(anchor.x - camera.position.x, anchor.y - camera.position.y, anchor.z - camera.position.z)
+            detailId = d <= 620 ? anchor.id : null
+          } else {
+            detailId = null
+          }
+        } else {
+          detailId = null
+        }
 
-      return () => {
+        stage.update(dt, camera, null, detailId)
+        const stats = stage.stations.stats()
+        const signature = (stats.detailId ?? '') + '|' + stats.detailState
+        if (signature !== detailSignature) {
+          detailSignature = signature
+          host.dataset.grandDetail = stats.detailId ?? ''
+          host.dataset.grandDetailState = stats.detailState
+        }
+        renderer.render(stage.scene, camera)
+      }
+
+      cleanup = () => {
         disposed = true
         if (raf) cancelAnimationFrame(raf)
         resizeObserver?.disconnect()
-        disposeObject(scene)
-        geometry.dispose()
-        contourMaterial.dispose()
-        skyMaterial.dispose()
-        beacons.traverse((node) => {
-          const sprite = node as THREE.Sprite
-          if (sprite.isSprite) sprite.material.dispose()
-        })
-        beaconTexture.dispose()
-        renderer?.dispose()
-        renderer?.forceContextLoss()
-        if (renderer && renderer.domElement.parentElement === host) host.removeChild(renderer.domElement)
+        stageRef.current = null
+        currentStage?.dispose()
+        glowRibbonGeometry.dispose()
+        glowRibbonMaterial.dispose()
+        ribbonGeometry.dispose()
+        ribbonMaterial.dispose()
+        lineGeometry.dispose()
+        lineGlowMaterial.dispose()
+        lineMainMaterial.dispose()
+        renderer.dispose()
+        renderer.forceContextLoss()
+        if (renderer.domElement.parentElement === host) host.removeChild(renderer.domElement)
       }
+
+      void (async () => {
+        try {
+          const created = await createGrandStage({
+            renderer,
+            world,
+            terrain,
+            terrainCorners,
+            anchors: anchorsRef.current,
+            routeLine: null,
+            mood: moodRef.current,
+            detailRadius: 480,
+            showCity: false,
+          })
+          if (disposed) {
+            created.dispose()
+            return
+          }
+          currentStage = created
+          stageRef.current = created
+          created.scene.add(glowRibbon, ribbon, lineGroup)
+          created.setViewport(size.w, size.h)
+          lastNow = performance.now()
+          raf = requestAnimationFrame(animate)
+          setError(null)
+        } catch (err) {
+          fail(err instanceof Error ? err.message : String(err))
+        }
+      })()
     } catch (err) {
-      setError(err instanceof Error ? err.message : String(err))
+      fail(err instanceof Error ? err.message : String(err))
       disposed = true
       if (raf) cancelAnimationFrame(raf)
-      resizeObserver?.disconnect()
-      renderer?.dispose()
-      if (renderer && renderer.domElement.parentElement === host) host.removeChild(renderer.domElement)
-      return undefined
     }
-  }, [world, terrain, terrainCorners, centerline, stops])
+
+    return () => {
+      disposed = true
+      cleanup()
+    }
+  }, [world, terrain, terrainCorners, centerline, anchors])
 
   return (
     <div className="tour-walk" ref={hostRef}>

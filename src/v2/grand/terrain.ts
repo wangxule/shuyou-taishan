@@ -1,0 +1,163 @@
+/** Satellite-draped 1:1 DEM terrain: the 512x512 height raster is positioned in local
+ * UTM metres and UV-mapped onto the Web-Mercator satellite mosaic.
+ *
+ * The height raster is equirectangular in WGS84 lat/lon while media/terrain/satellite.jpg is
+ * the raw 6x6 z=13 tile mosaic, i.e. linear in Web-Mercator y. Latitude therefore has to be
+ * un-projected (asinh(tan(lat))) before it can be used as a texture coordinate; using a plain
+ * lat-fraction UV would slide the imagery by up to ~60 m across the 23.7 km frame.
+ */
+import * as THREE from 'three'
+import { lonLatToLocal, resolveOrigin, sampleTerrainAtXZ, terrainFrame } from '../geo'
+import type { TerrainCorners } from '../useV2Data'
+import type { TerrainData, WorldData } from '../types'
+
+const DEG = Math.PI / 180
+
+/** Web-Mercator row fraction (0 = north edge, 1 = south edge) for a WGS84 latitude. */
+export function satelliteMercatorV(lat: number, latMin: number, latMax: number): number {
+  const top = Math.asinh(Math.tan(latMax * DEG))
+  const bottom = Math.asinh(Math.tan(latMin * DEG))
+  const here = Math.asinh(Math.tan(lat * DEG))
+  return (top - here) / (top - bottom)
+}
+
+/** Build the 1:1 terrain mesh (same vertex ordering and triangulation as the DEM sampler in centerline.ts) with satellite UVs. */
+export function buildSatelliteTerrainGeometry(
+  terrain: TerrainData,
+  world: WorldData,
+  corners: TerrainCorners | null,
+): THREE.BufferGeometry {
+  const { width, height, heights, bbox } = terrain
+  const count = width * height
+  const positions = new Float32Array(count * 3)
+  const uvs = new Float32Array(count * 2)
+  const indices = new Uint32Array((width - 1) * (height - 1) * 6)
+  const origin = resolveOrigin(world)
+  for (let row = 0; row < height; row++) {
+    const v = (row + 0.5) / height
+    const lat = bbox.latMax - v * (bbox.latMax - bbox.latMin)
+    const satV = 1 - satelliteMercatorV(lat, bbox.latMin, bbox.latMax)
+    for (let col = 0; col < width; col++) {
+      const i = row * width + col
+      const u = (col + 0.5) / width
+      let x: number
+      let z: number
+      if (corners) {
+        const w00 = (1 - u) * (1 - v)
+        const w10 = u * (1 - v)
+        const w01 = (1 - u) * v
+        const w11 = u * v
+        x = corners.nw[0] * w00 + corners.ne[0] * w10 + corners.sw[0] * w01 + corners.se[0] * w11
+        z = corners.nw[1] * w00 + corners.ne[1] * w10 + corners.sw[1] * w01 + corners.se[1] * w11
+      } else {
+        const lon = bbox.lonMin + u * (bbox.lonMax - bbox.lonMin)
+        const pair = lonLatToLocal(lat, lon, origin)
+        x = pair[0]
+        z = pair[1]
+      }
+      positions[i * 3] = x
+      positions[i * 3 + 1] = heights[i]
+      positions[i * 3 + 2] = z
+      uvs[i * 2] = u
+      uvs[i * 2 + 1] = satV
+    }
+  }
+  let p = 0
+  for (let row = 0; row < height - 1; row++) {
+    for (let col = 0; col < width - 1; col++) {
+      const a = row * width + col
+      const b = a + 1
+      const c = a + width
+      const d = c + 1
+      indices[p++] = a
+      indices[p++] = c
+      indices[p++] = b
+      indices[p++] = b
+      indices[p++] = c
+      indices[p++] = d
+    }
+  }
+  const geometry = new THREE.BufferGeometry()
+  geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3))
+  geometry.setAttribute('uv', new THREE.BufferAttribute(uvs, 2))
+  geometry.setIndex(new THREE.BufferAttribute(indices, 1))
+  geometry.computeVertexNormals()
+  geometry.computeBoundingSphere()
+  return geometry
+}
+
+/** Inverse bilinear map from local XZ back to raster (u, v) for the four terrain corners. */
+function inverseCornerUV(corners: TerrainCorners, x: number, z: number): [number, number] | null {
+  const [nw, ne, sw, se] = [corners.nw, corners.ne, corners.sw, corners.se]
+  const bx = ne[0] - nw[0]
+  const bz = ne[1] - nw[1]
+  const cx = sw[0] - nw[0]
+  const cz = sw[1] - nw[1]
+  const dx = nw[0] - ne[0] - sw[0] + se[0]
+  const dz = nw[1] - ne[1] - sw[1] + se[1]
+  let u = 0.5
+  let v = 0.5
+  for (let k = 0; k < 12; k++) {
+    const px = nw[0] + bx * u + cx * v + dx * u * v
+    const pz = nw[1] + bz * u + cz * v + dz * u * v
+    const ex = x - px
+    const ez = z - pz
+    const au = bx + dx * v
+    const az = bz + dz * v
+    const bu = cx + dx * u
+    const bz2 = cz + dz * u
+    const det = au * bz2 - bu * az
+    if (Math.abs(det) < 1e-9) return null
+    u += (ex * bz2 - bu * ez) / det
+    v += (au * ez - ex * az) / det
+    if (!Number.isFinite(u) || !Number.isFinite(v)) return null
+  }
+  return [u, v]
+}
+
+/** Height of the rendered terrain triangle at local XZ (matches buildSatelliteTerrainGeometry's triangulation). */
+export function sampleGrandTerrainHeight(
+  terrain: TerrainData,
+  world: WorldData,
+  corners: TerrainCorners | null,
+  x: number,
+  z: number,
+): number {
+  if (!corners) return sampleTerrainAtXZ(terrain, world, x, z) ?? terrain.minElevation
+  const uv = inverseCornerUV(corners, x, z)
+  if (!uv) return sampleTerrainAtXZ(terrain, world, x, z) ?? terrain.minElevation
+  const { width, height, heights } = terrain
+  if (width < 2 || height < 2) return terrain.minElevation
+  const u = Math.min(1, Math.max(0, uv[0]))
+  const v = Math.min(1, Math.max(0, uv[1]))
+  const ci = Math.min(width - 1, Math.max(0, u * width - 0.5))
+  const cj = Math.min(height - 1, Math.max(0, v * height - 0.5))
+  const i0 = Math.min(width - 2, Math.max(0, Math.floor(ci)))
+  const j0 = Math.min(height - 2, Math.max(0, Math.floor(cj)))
+  const fx = Math.min(1, Math.max(0, ci - i0))
+  const fy = Math.min(1, Math.max(0, cj - j0))
+  const h00 = heights[j0 * width + i0]
+  const h10 = heights[j0 * width + i0 + 1]
+  const h01 = heights[(j0 + 1) * width + i0]
+  const h11 = heights[(j0 + 1) * width + i0 + 1]
+  if (fx + fy <= 1) return h00 + fx * (h10 - h00) + fy * (h01 - h00)
+  return h11 + (1 - fx) * (h01 - h11) + (1 - fy) * (h10 - h11)
+}
+
+/** Raster (u, v) for local XZ; v is linear in latitude (same convention as the DEM raster). */
+export function localToRasterUv(world: WorldData, corners: TerrainCorners | null, x: number, z: number): [number, number] {
+  if (corners) {
+    const uv = inverseCornerUV(corners, x, z)
+    if (uv) return [Math.min(1, Math.max(0, uv[0])), Math.min(1, Math.max(0, uv[1]))]
+  }
+  const frame = terrainFrame(world)
+  return [(x - frame.xMin) / frame.spanX, (z - frame.zMin) / frame.spanZ]
+}
+
+/** Satellite pixel fraction (u, v from top-left) for local XZ; v uses the Mercator un-projection. */
+export function localToSatelliteUv(world: WorldData, corners: TerrainCorners | null, x: number, z: number): [number, number] {
+  const frame = terrainFrame(world)
+  const [u, v] = localToRasterUv(world, corners, x, z)
+  const lat = frame.bbox.latMax - v * (frame.bbox.latMax - frame.bbox.latMin)
+  return [u, satelliteMercatorV(lat, frame.bbox.latMin, frame.bbox.latMax)]
+}

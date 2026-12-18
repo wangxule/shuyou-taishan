@@ -398,7 +398,7 @@ export function TourPlayer({
     readoutHint = (tour.cableway?.fromStation ?? '月觀峰') + ' → ' + (tour.cableway?.toStation ?? '中天门')
     contextLabel = '下山 · 中天门索道'
   } else if (phase === 'outro') {
-    readoutTitle = '行程完成'
+    readoutTitle = '山高水长'
     readoutHint = '全程 ' + (centerline.totalM / 1000).toFixed(2) + ' km · ' + fmtClock(total)
     contextLabel = '尾声 · 岱顶之后'
   }
@@ -410,9 +410,22 @@ export function TourPlayer({
       : tour.cableway?.name ?? '中天门索道'
     : null
   const nextIsCableway = nextTarget?.kind === 'cableway'
-  const isWalkPhase = phase === 'walk'
   const isWorldPhase = phase === 'intro' || phase === 'walk' || phase === 'outro'
   const walkMode = phase === 'walk' ? 'walk' : phase === 'outro' ? 'outro' : 'intro'
+
+  // Keep the world rendering for a moment after leaving it, so the outgoing zoom/fade
+  // actually crossfades with the incoming stop / cableway layer.
+  const [worldHold, setWorldHold] = useState(false)
+  useEffect(() => {
+    if (isWorldPhase) {
+      setWorldHold(false)
+      return
+    }
+    setWorldHold(true)
+    const timer = window.setTimeout(() => setWorldHold(false), 980)
+    return () => window.clearTimeout(timer)
+  }, [isWorldPhase, phase])
+  const worldActive = isWorldPhase || worldHold
 
   return (
     <section
@@ -421,7 +434,7 @@ export function TourPlayer({
       aria-label="红门朝圣自动游览播放器"
     >
       <div className="tour-player__stage">
-        <div className={'tour-player__world' + (isWorldPhase ? '' : ' is-covered')}>
+        <div className="tour-player__world">
           <WalkWorld
             world={world}
             terrain={terrain}
@@ -431,12 +444,12 @@ export function TourPlayer({
             distance={distance}
             mode={walkMode}
             beatProgress={phase === 'intro' || phase === 'outro' ? beatFraction : 0}
-            active={isWorldPhase}
+            active={worldActive}
           />
         </div>
 
         {phase === 'dwell' && dwellStop && (
-          <div className="tour-player__pilot">
+          <div className="tour-player__pilot" key={dwellStop.id}>
             <StopStage
               stop={dwellStop}
               asset={assets.get(dwellStop.id)}
@@ -449,7 +462,7 @@ export function TourPlayer({
         )}
 
         {phase === 'cableway' && (
-          <div className="tour-player__cable">
+          <div className="tour-player__cable" key={cableNonce}>
             <CablewayStage
               key={cableNonce}
               active={playing}
@@ -463,72 +476,78 @@ export function TourPlayer({
         {phase !== 'cableway' && (
           <>
             <div className="tour-stage__shade" aria-hidden="true" />
-            <div className="tour-hud tour-hud--top">
-              <div className="tour-hud__chapter">
-                <span className="tour-hud__chapno">
-                  {phase === 'intro' ? '序' : phase === 'outro' ? '尾声' : chapter ? '第 ' + chapter.order + ' 章' : '行走'}
-                </span>
-                <span className="tour-hud__chapname">
-                  {phase === 'intro' ? '岱庙 · 出发' : phase === 'outro' ? '岱顶之后' : chapter?.name ?? ''}
-                </span>
-              </div>
-              <div className="tour-hud__topright">
-                {phase === 'dwell' && dwellStop ? (
-                  <a className="tour-hud__link" href={'#/pilot/' + dwellStop.id}>
-                    进入该站精雕 <ArrowUpRight size={13} />
-                  </a>
-                ) : phase === 'walk' ? (
-                  <span className="tour-hud__scale">1:1 山世界 · 沿路线追随</span>
-                ) : phase === 'intro' ? (
-                  <span className="tour-hud__scale">1:1 山世界 · {centerline.points.length} 点中心线</span>
-                ) : (
-                  <span className="tour-hud__scale">1:1 山世界</span>
-                )}
-              </div>
-            </div>
 
-            <div className="tour-hud tour-hud--bottom">
-              <div className="tour-hud__title">
-                {phase === 'dwell' && dwellStop ? (
-                  <>
-                    <p className="tour-hud__kicker">第 {String(dwellStop.order).padStart(2, '0')} 站 / {tour.stops.length} 站 · {dwellStop.chapter}</p>
-                    <h2>{dwellStop.name}</h2>
-                  </>
-                ) : phase === 'walk' && toStop ? (
-                  <>
-                    <p className="tour-hud__kicker">行走中 · 距 {toStop.name} {fmtInt(remainingWalkM)} m</p>
-                    <h2>前往 {toStop.name}</h2>
-                  </>
-                ) : phase === 'intro' ? (
-                  <>
-                    <p className="tour-hud__kicker">岱庙 → 日观峰 · {tour.stops.length} 站自动游览</p>
-                    <h2>红门朝圣</h2>
-                  </>
-                ) : (
-                  <>
-                    <p className="tour-hud__kicker">尾声 · 岱顶之后</p>
-                    <h2>行程完成</h2>
-                  </>
-                )}
-              </div>
-              {phase === 'dwell' && dwellStop && dwellStop.cameras.length > 1 && (
-                <div className="tour-camchips" role="group" aria-label="本停机位">
-                  {dwellStop.cameras.map((id, index) => (
-                    <button
-                      key={id}
-                      type="button"
-                      className={'tour-camchip' + (index === cameraIndexForStop ? ' is-active' : '')}
-                      aria-pressed={index === cameraIndexForStop}
-                      title={cameraLabel(id)}
-                      onClick={() => chooseCamera(index)}
-                    >
-                      <span className="tour-camchip__no">机位 {String(index + 1).padStart(2, '0')}</span>
-                      <span className="tour-camchip__name">{cameraLabel(id)}</span>
-                    </button>
-                  ))}
+            {(phase === 'dwell' || phase === 'walk') && (
+              <>
+                <div className="tour-hud tour-hud--top" key={'top:' + phase + ':' + (dwellStop?.id ?? '')}>
+                  <div className="tour-hud__chapter">
+                    <span className="tour-hud__chapno">{chapter ? '第 ' + chapter.order + ' 章' : '行走'}</span>
+                    <span className="tour-hud__chapname">{chapter?.name ?? ''}</span>
+                  </div>
+                  <div className="tour-hud__topright">
+                    {phase === 'dwell' && dwellStop ? (
+                      <a className="tour-hud__link" href={'#/pilot/' + dwellStop.id}>
+                        细看这一站 <ArrowUpRight size={13} />
+                      </a>
+                    ) : (
+                      <span className="tour-hud__scale">泰山实景 · 沿御道而行</span>
+                    )}
+                  </div>
                 </div>
-              )}
-            </div>
+
+                <div className="tour-hud tour-hud--bottom" key={'bottom:' + phase + ':' + (dwellStop?.id ?? '')}>
+                  <div className="tour-hud__title">
+                    {phase === 'dwell' && dwellStop ? (
+                      <>
+                        <p className="tour-hud__kicker">第 {String(dwellStop.order).padStart(2, '0')} 站 / {tour.stops.length} 站 · {dwellStop.chapter}</p>
+                        <h2>{dwellStop.name}</h2>
+                      </>
+                    ) : (
+                      <>
+                        <p className="tour-hud__kicker">行走中 · 距 {toStop?.name ?? ''} {fmtInt(remainingWalkM)} m</p>
+                        <h2>前往 {toStop?.name ?? ''}</h2>
+                      </>
+                    )}
+                  </div>
+                  {phase === 'dwell' && dwellStop && dwellStop.cameras.length > 1 && (
+                    <div className="tour-camchips" role="group" aria-label="本站观景视角">
+                      {dwellStop.cameras.map((id, index) => (
+                        <button
+                          key={id}
+                          type="button"
+                          className={'tour-camchip' + (index === cameraIndexForStop ? ' is-active' : '')}
+                          aria-pressed={index === cameraIndexForStop}
+                          title={cameraLabel(id)}
+                          onClick={() => chooseCamera(index)}
+                        >
+                          <span className="tour-camchip__no">视角 {String(index + 1).padStart(2, '0')}</span>
+                          <span className="tour-camchip__name">{cameraLabel(id)}</span>
+                        </button>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              </>
+            )}
+
+            {phase === 'intro' && (
+              <div className="tour-cinema tour-cinema--intro">
+                <p className="tour-cinema__eyebrow"><span className="tour-cinema__line" />序 · 岱庙出发</p>
+                <h2 className="tour-cinema__title">红门朝圣</h2>
+                <p className="tour-cinema__poem">会当凌绝顶，一览众山小</p>
+                <p className="tour-cinema__sub">从岱庙中轴，到日观峰顶 · 二十六站，一程山水</p>
+                <p className="tour-cinema__hint">自动播放中 · 随时可暂停、拖动进度，或点选任意一站</p>
+              </div>
+            )}
+
+            {phase === 'outro' && (
+              <div className="tour-cinema tour-cinema--outro">
+                <p className="tour-cinema__eyebrow"><span className="tour-cinema__line" />尾声 · 岱顶之后</p>
+                <h2 className="tour-cinema__title">山高水长</h2>
+                <p className="tour-cinema__sub">从岱庙到日观峰，一程山水，后会有期</p>
+                <p className="tour-cinema__hint">可再走一遍，或前往全山路线继续探索</p>
+              </div>
+            )}
           </>
         )}
       </div>

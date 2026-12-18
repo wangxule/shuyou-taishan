@@ -3,15 +3,14 @@ import { ArrowUpRight, Menu, X } from 'lucide-react'
 import { navigate } from '../lib/hash'
 import { SOURCE_LINKS } from '../lib/constants'
 
-export type ViewName = 'home' | 'tour' | 'routes' | 'atlas' | 'media' | 'making'
+export type ViewName = 'home' | 'tour' | 'routes' | 'atlas' | 'media' | 'pilot'
 
 const LINKS: Array<{ view: ViewName; label: string; index: string; href: string }> = [
-  { view: 'home', label: '泰山世界', index: '01', href: '/' },
+  { view: 'home', label: '全景', index: '01', href: '/' },
   { view: 'tour', label: '红门朝圣', index: '02', href: '/tour' },
   { view: 'routes', label: '全山路线', index: '03', href: '/routes' },
   { view: 'atlas', label: '景点志', index: '04', href: '/atlas' },
   { view: 'media', label: '影像志', index: '05', href: '/media' },
-  { view: 'making', label: '模型档案', index: '06', href: '/making' },
 ]
 
 interface SiteHeaderProps { view: ViewName; overlay: boolean }
@@ -19,6 +18,9 @@ interface SiteHeaderProps { view: ViewName; overlay: boolean }
 export function SiteHeader({ view, overlay }: SiteHeaderProps) {
   const [scrolled, setScrolled] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
+
+  // A stop detail page belongs to the 景点志 section of the navigation.
+  const activeView: ViewName = view === 'pilot' ? 'atlas' : view
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24)
@@ -56,7 +58,7 @@ export function SiteHeader({ view, overlay }: SiteHeaderProps) {
         </button>
         <nav className="main-nav" aria-label="主导航">
           {LINKS.map((link) => (
-            <button key={link.view} className={'main-nav__link' + (view === link.view ? ' is-active' : '')} onClick={() => go(link.href)} aria-current={view === link.view ? 'page' : undefined}>
+            <button key={link.view} className={'main-nav__link' + (activeView === link.view ? ' is-active' : '')} onClick={() => go(link.href)} aria-current={activeView === link.view ? 'page' : undefined}>
               <span className="main-nav__index">{link.index}</span>{link.label}
             </button>
           ))}
@@ -74,12 +76,12 @@ export function SiteHeader({ view, overlay }: SiteHeaderProps) {
           </div>
           <nav className="mobile-menu__nav" aria-label="移动端导航">
             {LINKS.map((link) => (
-              <button key={link.view} className={'mobile-menu__link' + (view === link.view ? ' is-active' : '')} onClick={() => go(link.href)}>
+              <button key={link.view} className={'mobile-menu__link' + (activeView === link.view ? ' is-active' : '')} onClick={() => go(link.href)}>
                 <span>{link.index}</span><strong>{link.label}</strong><ArrowUpRight size={18} />
               </button>
             ))}
           </nav>
-          <p className="mobile-menu__note">1:1 米制泰山 · 全山25景 · 岱庙 → 红门 → 十八盘 → 岱顶<br />一山一米，可旋转、可检视。</p>
+          <p className="mobile-menu__note">岱庙 → 红门 → 十八盘 → 玉皇顶<br />四章二十六站 · 登泰山，见山河。</p>
         </div>
       )}
     </>
