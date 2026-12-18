@@ -1,0 +1,167 @@
+{
+ "id": "duisongshan",
+ "name": "对松山 · 双峰松海",
+ "glb": "v2/models/landmarks/duisongshan.glb",
+ "units": "m",
+ "dimensionsM": {
+  "x": 134.9,
+  "y": 94.52,
+  "z": 115.9
+ },
+ "bbox": {
+  "min": [
+   -68,
+   -1,
+   -58
+  ],
+  "max": [
+   66.9,
+   93.52,
+   57.9
+  ]
+ },
+ "originNote": "局部米制坐标：+X 东、+Y 上、+Z 南（北=−Z）。原点在谷底盘道中线、南段起点（z=+45，y=0）；盘道向北缓升（坡度 ≈0.2），两侧为东、西双峰崖壁（峰顶 ≈86 m）。",
+ "cameras": [
+  {
+   "id": "hero",
+   "name": "对松山 · 双峰松海",
+   "position": [
+    0,
+    46,
+    82
+   ],
+   "target": [
+    0,
+    40,
+    -8
+   ],
+   "fov": 55
+  },
+  {
+   "id": "hero_valley",
+   "name": "对松山 · 谷口侧望",
+   "position": [
+    30,
+    52,
+    40
+   ],
+   "target": [
+    0,
+    30,
+    -10
+   ],
+   "fov": 52
+  },
+  {
+   "id": "pines",
+   "name": "对松山 · 松林与对松亭",
+   "position": [
+    0,
+    18,
+    26
+   ],
+   "target": [
+    4.5,
+    9.5,
+    8
+   ],
+   "fov": 50
+  },
+  {
+   "id": "inscriptions",
+   "name": "崖刻 · 松雲絕壁",
+   "position": [
+    0,
+    13.8,
+    1.5
+   ],
+   "target": [
+    -3.75,
+    12.9,
+    -5
+   ],
+   "fov": 47
+  },
+  {
+   "id": "overlook",
+   "name": "对松山 · 西岭俯瞰",
+   "position": [
+    -45,
+    55,
+    25
+   ],
+   "target": [
+    0,
+    35,
+    0
+   ],
+   "fov": 52
+  }
+ ],
+ "defaultCamera": "hero",
+ "orbit": {
+  "target": [
+   0,
+   25,
+   0
+  ],
+  "minDistance": 4,
+  "maxDistance": 190
+ },
+ "references": [],
+ "inscriptions": [
+  {
+   "text": "松門",
+   "kind": "cliff",
+   "where": "谷口（盘道南段东侧）",
+   "evidence": "《泰山志·对松山》B"
+  },
+  {
+   "text": "松雲絕壁",
+   "kind": "cliff",
+   "where": "谷口（盘道中段西崖）",
+   "evidence": "《泰山志·对松山》B"
+  },
+  {
+   "text": "舉足騰雲",
+   "kind": "cliff",
+   "where": "谷口（盘道中段东侧）",
+   "evidence": "《泰山志·对松山》B"
+  },
+  {
+   "text": "永居九幽",
+   "kind": "cliff",
+   "where": "西崖（线刻）",
+   "evidence": "《泰山志·对松山》B"
+  },
+  {
+   "text": "發育萬物峻極于天",
+   "kind": "cliff",
+   "where": "谷口（盘道南段东侧）",
+   "evidence": "《泰山志·对松山》B"
+  }
+ ],
+ "stats": {
+  "triangles": 95508,
+  "vertices": 174363,
+  "nodes": 8,
+  "primitives": 23,
+  "materials": 22,
+  "images": 13,
+  "textures": 37,
+  "baseColorTextures": 20,
+  "normalTextures": 17,
+  "alphaMASK": 2,
+  "bytes": 10001144,
+  "sha256": "d2eaa89115a662a8f854db0142c7948ca0c3d4019b4f8bb15c0a1f5cc4c420fb"
+ },
+ "sourceProject": "models/v2/projects/batch-upper-a",
+ "notes": [
+  "对松山无专门实拍照片（research/v2/inscriptions-batch.md 登记：无照片，仅 B/C 级文献）。references 为空；外观依据《泰山志·对松山》文字与 R2 峡体语汇作艺术化推定，不冒充测绘。",
+  "「对松山」双峰对峙、松海：双峰高约 45–86 m（程序化；相对高差按意境推定，非实测）；120 株近景松（枝干 + 十字 alpha 针叶卡，约 300 tris/株）+ 260 株远景松 + 34 块落石；松树 4.4–9.4 m。",
+  "总 95,508 tris / 10.0 MB / 22 材质（20 baseColorTexture、17 normalTexture、2 alphaMode MASK）；崖壁=cliff 贴图×顶点色 tint，树皮 bark、铺地 granite；全部内嵌。",
+  "题刻（繁体，均据《泰山志·对松山》B 级文字）：松門、松雲絕壁、舉足騰雲、永居九幽（西崖）、發育萬物峻極于天（8 字）。位置按「谷口诸刻」「西崖线刻」的相对描述作示意排布，无坐标级证据。",
+  "对松亭：六柱六角小亭（灰瓦、朱柱、石基）为按题意所作示意性配景（不作为主景），无实测形制来源；盘道石径 2.8 m 宽铺石。",
+  "未做：云海/雾（EEVEE 尝试后回退）、对松山‑南天门之间的远景山脊（留白）、升仙坊方向；无碑记。"
+ ]
+}

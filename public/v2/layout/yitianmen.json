@@ -1,0 +1,172 @@
+{
+  "id": "yitianmen",
+  "name": "一天门·孔子登临处",
+  "glb": "v2/models/landmarks/yitianmen.glb",
+  "units": "m",
+  "dimensionsM": {
+    "x": 34.81,
+    "y": 13.94,
+    "z": 56.32
+  },
+  "bbox": {
+    "min": [
+      -17.399,
+      -2.1,
+      -32.317
+    ],
+    "max": [
+      17.415,
+      11.839,
+      24.0
+    ]
+  },
+  "originNote": "原点=孔子登临处坊中心、平台顶（y=0）；+X 东、+Y 上、+Z 南。一天门坊在南 +11.8 m（地面 −1.65 m），天阶坊在北 −14.2 m（地面 +1.8 m）；石阶高差 −1.65→0→1.8→2.45 m。",
+  "cameras": [
+    {
+      "id": "hero",
+      "name": "一天门—孔子登临处石坊群（南望北）",
+      "position": [
+        0.8,
+        1.6,
+        17.2
+      ],
+      "target": [
+        0.0,
+        0.0,
+        1.5
+      ],
+      "fov": 60
+    },
+    {
+      "id": "detail",
+      "name": "孔子登临处坊·『孔子登臨處』额板与柱联",
+      "position": [
+        1.2,
+        1.6,
+        5.8
+      ],
+      "target": [
+        0.0,
+        1.6,
+        0.0
+      ],
+      "fov": 52
+    },
+    {
+      "id": "tianjie",
+      "name": "天阶坊与北段石阶",
+      "position": [
+        1.0,
+        3.9,
+        -6.8
+      ],
+      "target": [
+        0.0,
+        3.4,
+        -14.2
+      ],
+      "fov": 55
+    },
+    {
+      "id": "aerial",
+      "name": "一天门石坊群·西南俯瞰",
+      "position": [
+        22.0,
+        18.0,
+        21.0
+      ],
+      "target": [
+        0.0,
+        0.5,
+        -2.0
+      ],
+      "fov": 45
+    }
+  ],
+  "defaultCamera": "hero",
+  "orbit": {
+    "target": [
+      0,
+      1.5,
+      0
+    ],
+    "minDistance": 2.5,
+    "maxDistance": 70
+  },
+  "references": [
+    {
+      "file": "media/images/yitianmen-1.jpg",
+      "caption": "一天门·孔子登临处石坊群实拍（第一山/登高必自碑、石坊与石阶）",
+      "credit": "泰山风景名胜区管理委员会",
+      "sourceUrl": "https://tsgw.taian.gov.cn/art/2021/5/26/art_363479_10320188.html"
+    }
+  ],
+  "stats": {
+    "triangles": 32356,
+    "vertices": 55557,
+    "meshObjects": 22,
+    "objects": 22,
+    "materials": 26,
+    "bytes": 7116572,
+    "textures": 62,
+    "images": 62,
+    "baseColorTextures": 26,
+    "normalTextures": 24,
+    "metallicRoughnessTextures": 12,
+    "alphaMask": 2,
+    "alphaBlend": 0
+  },
+  "sourceProject": "models/v2/projects/batch-lower-a",
+  "notes": [
+    "一天门坊：二柱单门石坊，通高 4.7 m（清康熙五十六年 1717 巡抚李树德重建）。孔子登临处坊：四柱三门，明嘉靖三十九年（1560）建，额「孔子登臨處」。天阶坊：二柱单门，额「天階」，柱联（高应芳，1564）人間靈應無雙境/天下巍巖第一山。尺寸与位置沿用 R2 红门宫石坊群同一套实测/推定。",
+    "匾额（繁体右起，左→右反序）：一天門→『門天一』；孔子登臨處→『處臨登子孔』；天階→『階天』。柱联上联在观者右（东）：「素王獨步傳千古」东/右，「聖主遙臨慶萬年」西/左；天阶坊联上联东、下联西。",
+    "碑：第一山（西，竖排）、登高必自（东，竖排）、第一山碑阴 入雲有路（北面）、一天门东侧 天下奇觀、西侧 盤路起工處。第一山碑在西/西南，登高必自在东/东南。",
+    "古藤：孔子登临处坊上覆藤蔓（tube+huai 叶卡）；周围古柏（cypress）与松。",
+    "ground：y=0 为孔子登临处平台顶；南侧地面 −1.65 m（一天门坊位于其上），北侧最高 +2.45 m；台阶段数 11→12→4。",
+    "本 GLB 独立导出自 R2 红门宫石坊群（同源 re-authored），不含红门宫坊、飞云阁、红墙建筑。"
+  ],
+  "inscriptions": [
+    {
+      "text": "一天門",
+      "place": "一天门坊额",
+      "reading": "右起",
+      "evidence": "泰山晚报 2025-04-10 B 级 + yitianmen-1 仅见「天」",
+      "confidence": "B / order推定"
+    },
+    {
+      "text": "孔子登臨處",
+      "place": "孔子登临处坊额",
+      "reading": "右起（照片左→右 處臨登子孔）",
+      "evidence": "A（yitianmen-1）+ tsgw 2021",
+      "confidence": "A"
+    },
+    {
+      "text": "素王獨步傳千古 / 聖主遙臨慶萬年",
+      "place": "孔子登临处坊柱联 上联东右/下联西左",
+      "reading": "竖排",
+      "evidence": "tsgw 2021 题联页；《泰山志》误作秦王并称 1967 被凿毁 → 据文献重书",
+      "confidence": "B"
+    },
+    {
+      "text": "天階 / 人間靈應無雙境 / 天下巍巖第一山",
+      "place": "天阶坊额与柱联",
+      "reading": "右起橫額；上联东/右，下联西/左",
+      "evidence": "《泰山志》B + 泰山晚报 2025-04-10（高应芳 1564）",
+      "confidence": "B"
+    },
+    {
+      "text": "第一山 / 入雲有路 / 登高必自",
+      "place": "第一山碑（西）及碑阴 / 登高必自碑（东）",
+      "reading": "竖排",
+      "evidence": "yitianmen-1 A + tsgw 2021 / 泰山晚报 2025-04-10",
+      "confidence": "A/B"
+    },
+    {
+      "text": "天下奇觀 / 盤路起工處",
+      "place": "一天门东/西侧碑",
+      "reading": "竖排",
+      "evidence": "泰山晚报 2025-04-10（明确东西）B",
+      "confidence": "B"
+    }
+  ]
+}

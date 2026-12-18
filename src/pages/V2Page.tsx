@@ -1,13 +1,16 @@
 import { useCallback, useEffect, useMemo, useState, type KeyboardEvent as ReactKeyboardEvent } from 'react'
-import { ArrowDown, ArrowRight, ArrowUpRight, ExternalLink, Sparkles } from 'lucide-react'
+import { ArrowDown, ArrowRight, ArrowUpRight, ChevronLeft, ChevronRight, ExternalLink, RefreshCw, Sparkles } from 'lucide-react'
 import { SOURCE_LINKS } from '../lib/constants'
+import { stops as legacyStops } from '../lib/data'
 import { navigate } from '../lib/hash'
 import { PilotPanel } from '../v2/PilotPanel'
 import { TerrainWorld } from '../v2/TerrainWorld'
 import { deriveWorldStats, fmtFixed, fmtInt, fmtKm } from '../v2/data'
-import { PILOTS, isPilotId, pilotDef } from '../v2/pilots'
+import { CHAPTERS, PILOTS, isPilotId, pilotDef } from '../v2/pilots'
+import { useStopAvailability } from '../v2/useStopAvailability'
 import { useV2Data } from '../v2/useV2Data'
-import type { PilotId } from '../v2/types'
+import type { LayoutReference, PilotContentRecord, PilotId } from '../v2/types'
+import type { Stop } from '../types'
 
 interface V2PageProps {
   initialPilot?: string | null
@@ -17,25 +20,51 @@ function scrollToSection(id: string): void {
   document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
 }
 
-/** `#/` — the main 1:1 Mount Tai world, three featured models, route summary and data notes. */
+/** Content fallback for stops without a dedicated pilot-landmarks entry. */
+function fallbackContentFor(stop: Stop | null): PilotContentRecord | null {
+  if (!stop) return null
+  return {
+    id: stop.id,
+    name: stop.name,
+    title: stop.name,
+    summary: [stop.description, stop.history].filter((text): text is string => Boolean(text && text.trim())),
+    facts: (stop.highlights ?? []).map((text) => ({ text })),
+    visitingNotes: stop.tips ? [stop.tips] : [],
+    sources: stop.sources ?? [],
+    quote: stop.quote ?? undefined,
+  }
+}
+
+/** `#/` — the main 1:1 Mount Tai world, all 26 Hongmen-route stops, route summary and data notes. */
 export function V2Page({ initialPilot }: V2PageProps) {
   const data = useV2Data()
   const [pilot, setPilot] = useState<PilotId>(() => (isPilotId(initialPilot) ? initialPilot : 'daimiao'))
+  const {
+    ready: layoutReady,
+    checked: availabilityChecked,
+    probing: availabilityProbing,
+    refresh: refreshAvailability,
+    mark: markLayout,
+  } = useStopAvailability()
 
   useEffect(() => {
-    if (isPilotId(initialPilot)) setPilot(initialPilot)
+    if (!isPilotId(initialPilot)) return
+    setPilot(initialPilot)
+    // Deep links (#/pilot/<id>, #/v2?pilot=<id>) land directly on that stop's viewer.
+    const timer = window.setTimeout(() => scrollToSection('v2-pilot-panel'), 350)
+    return () => window.clearTimeout(timer)
   }, [initialPilot])
 
-  const selectPilot = useCallback((id: PilotId, scroll = false) => {
+  const selectPilot = useCallback((id: PilotId, scrollTo?: string) => {
     setPilot(id)
     const nextHash = '#/pilot/' + id
     if (window.location.hash !== nextHash) window.history.replaceState(null, '', nextHash)
-    if (scroll) {
-      window.requestAnimationFrame(() => scrollToSection('v2-pilots'))
+    if (scrollTo) {
+      window.requestAnimationFrame(() => document.getElementById(scrollTo)?.scrollIntoView({ behavior: 'smooth', block: 'start' }))
     }
   }, [])
 
-  const openPilotFromWorld = useCallback((id: PilotId) => selectPilot(id, true), [selectPilot])
+  const openPilotFromWorld = useCallback((id: PilotId) => selectPilot(id, 'v2-pilot-panel'), [selectPilot])
 
   const stats = useMemo(() => {
     if (!data.world) return null
@@ -50,18 +79,43 @@ export function V2Page({ initialPilot }: V2PageProps) {
   const routeLine = data.routeLine
   const currentDef = pilotDef(pilot)
   const currentLandmark = data.landmarks.find((landmark) => landmark.id === pilot) ?? null
-  const currentContent = data.pilotContent[pilot] ?? null
+  const currentIndex = PILOTS.findIndex((item) => item.id === pilot)
+  const prevStop = currentIndex > 0 ? PILOTS[currentIndex - 1] : null
+  const nextStop = currentIndex >= 0 && currentIndex < PILOTS.length - 1 ? PILOTS[currentIndex + 1] : null
+  const legacyStop = legacyStops.find((stop) => stop.id === pilot) ?? null
+  const overrideContent = data.pilotContent[pilot] ?? null
+  const currentContent: PilotContentRecord | null = overrideContent
+    ? {
+        ...overrideContent,
+        quote:
+          typeof overrideContent.quote === 'string' && overrideContent.quote
+            ? overrideContent.quote
+            : legacyStop?.quote ?? undefined,
+      }
+    : fallbackContentFor(legacyStop)
+  const fallbackReferences: LayoutReference[] = (legacyStop?.images ?? []).map((file, imageIndex) => ({
+    file,
+    caption: (legacyStop?.name ?? currentDef.name) + ' · 实景参考 ' + (imageIndex + 1),
+  }))
+  const readyCount = PILOTS.reduce((count, item) => count + (layoutReady[item.id] ? 1 : 0), 0)
+  const pendingCount = PILOTS.length - readyCount
   const hasCenterline = routeLine?.kind === 'centerline'
   const routeKm = routeLine ? (routeLine.reportedLengthM ?? routeLine.lengthM) / 1000 : null
   const officialRouteKm = route?.lengthM ? route.lengthM / 1000 : 9.5
   const routeSteps = route?.steps ?? 7863
   const routeSections = (routeLine?.sections ?? []).filter((section) => section.name)
 
-  const onTabKey = (event: ReactKeyboardEvent<HTMLButtonElement>, index: number) => {
-    if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') return
+  const onStopKey = (event: ReactKeyboardEvent<HTMLButtonElement>, id: string) => {
+    const index = PILOTS.findIndex((item) => item.id === id)
+    if (index < 0) return
+    let nextIndex: number | null = null
+    if (event.key === 'ArrowRight' || event.key === 'ArrowDown') nextIndex = (index + 1) % PILOTS.length
+    else if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') nextIndex = (index - 1 + PILOTS.length) % PILOTS.length
+    else if (event.key === 'Home') nextIndex = 0
+    else if (event.key === 'End') nextIndex = PILOTS.length - 1
+    if (nextIndex === null) return
     event.preventDefault()
-    const step = event.key === 'ArrowRight' ? 1 : -1
-    const next = PILOTS[(index + step + PILOTS.length) % PILOTS.length]
+    const next = PILOTS[nextIndex]
     selectPilot(next.id)
     window.requestAnimationFrame(() => document.getElementById('v2-tab-' + next.id)?.focus())
   }
@@ -81,21 +135,21 @@ export function V2Page({ initialPilot }: V2PageProps) {
               <em>重写泰山。</em>
             </h1>
             <p className="v2-hero__lede">
-              数游泰山把整座山交给米制：UTM 50N 逐点投影、真实高程、不做垂直夸张。岱庙、红门宫、十八盘三处 1:1 精雕，与一座按米计的山体，落在同一张坐标网里。
+              数游泰山把整座山交给米制：UTM 50N 逐点投影、真实高程、不做垂直夸张。岱庙与红门御道 25 站——全山25景，与一座按米计的山体，落在同一张坐标网里。
             </p>
             <div className="v2-hero__actions">
               <button type="button" className="btn btn--gold" onClick={() => scrollToSection('v2-world')}>
                 检视 1:1 世界 <ArrowDown size={15} />
               </button>
               <button type="button" className="btn btn--ghost" onClick={() => scrollToSection('v2-pilots')}>
-                看首批三景
+                看全山25景
               </button>
               <button type="button" className="btn btn--ghost" onClick={() => navigate('/atlas')}>
                 读 26 站景点志 <ArrowUpRight size={14} />
               </button>
             </div>
             <p className="v2-hero__notice">
-              <Sparkles size={13} /> 首批开放 · 岱庙 / 红门宫 / 十八盘三段 · 更多胜迹陆续上线
+              <Sparkles size={13} /> 全山25景 · 25 站红门御道 + 起点岱庙 · 从山麓到岱顶
             </p>
           </div>
           <aside className="v2-hero__datum" aria-label="世界基准">
@@ -197,23 +251,23 @@ export function V2Page({ initialPilot }: V2PageProps) {
         <div className="v2-section__inner">
           <div className="v2-sechead">
             <div>
-              <p className="eyebrow"><span className="eyebrow__line" />02 · THE FIRST THREE IN 1:1</p>
-              <h2 id="v2-pilots-title">首批开放，三处 1:1 精雕</h2>
+              <p className="eyebrow"><span className="eyebrow__line" />02 · THE 25 STOPS IN 1:1</p>
+              <h2 id="v2-pilots-title">全山25景，从岱庙出发</h2>
             </div>
             <p className="v2-sechead__lede">
-              每一处都是一份独立的 1:1 模型与机位图版：同一套米制坐标、同一组相机机位。切换标签即可旋转、缩放，或按机位逐一定位对照。
+              按 26 站顺序与四章编排：山麓 → 红门幽境 → 中天云梯 → 岱顶天街。点选任意站点，即载入它的 1:1 精雕、机位与参考对照；尚未落盘的站点会显示「精雕中」。
             </p>
           </div>
 
           <div className="v2-gate" id="v2-gate">
             <div className="v2-gate__flag">
               <Sparkles size={16} />
-              <span>首批开放</span>
+              <span>全山25景</span>
             </div>
             <div className="v2-gate__text">
-              <h3>三处精雕先开放，其余胜迹陆续上线。</h3>
+              <h3>25 站红门御道，加上起点岱庙，一站不落。</h3>
               <p>
-                首批呈现岱庙（天贶殿 / 正阳门 / 中轴）、红门宫与十八盘三段：逐处 1:1 建模，附参考对照与机位。其余胜迹的位置已标在全山世界里，26 站完整资料可读景点志与影像志；精雕模型将按批次陆续上线。
+                从岱庙中轴到日观峰·拱北石：四章二十六站，一站一景，全部接入同一张 1:1 坐标网。选一站即可旋转、缩放、切机位、对照参考图；模型仍在落盘的站点显示「精雕中」，随时可以刷新上线状态。
               </p>
             </div>
             <div className="v2-gate__links">
@@ -223,28 +277,63 @@ export function V2Page({ initialPilot }: V2PageProps) {
             </div>
           </div>
 
-          <div className="v2-tabs" role="tablist" aria-label="首批开放精雕">
-            {PILOTS.map((item, index) => (
-              <button
-                key={item.id}
-                id={'v2-tab-' + item.id}
-                type="button"
-                role="tab"
-                aria-selected={pilot === item.id}
-                aria-controls="v2-pilot-panel"
-                tabIndex={pilot === item.id ? 0 : -1}
-                className={'v2-tab' + (pilot === item.id ? ' is-active' : '')}
-                onClick={() => selectPilot(item.id)}
-                onKeyDown={(event) => onTabKey(event, index)}
-              >
-                <span className="v2-tab__no">{item.index}</span>
-                <span className="v2-tab__main">
-                  <span className="v2-tab__name">{item.name}<small>{item.en}</small></span>
-                  <span className="v2-tab__scope">{item.scope}</span>
-                </span>
-                <span className="v2-tab__badge">首批</span>
-              </button>
-            ))}
+          <div className="v2-index" aria-label="全山25景章节索引">
+            <div className="v2-index__head">
+              <p className="eyebrow"><span className="eyebrow__line" />STOP INDEX · 四章二十六站</p>
+              <div className="v2-index__status">
+                {availabilityChecked ? (
+                  <>
+                    <span className="v2-index__count"><i className="v2-dot v2-dot--ready" /> 已上线 {readyCount} / {PILOTS.length}</span>
+                    {pendingCount > 0 && <span className="v2-index__count"><i className="v2-dot v2-dot--pending" /> 精雕中 {pendingCount}</span>}
+                  </>
+                ) : (
+                  <span className="v2-index__count">检测上线状态…</span>
+                )}
+                <button type="button" className="v2-index__refresh" onClick={refreshAvailability} disabled={availabilityProbing}>
+                  <RefreshCw size={12} className={availabilityProbing ? 'is-spinning' : ''} /> {availabilityChecked ? '刷新上线状态' : '检测中…'}
+                </button>
+              </div>
+            </div>
+            <div className="v2-index__chapters" role="tablist" aria-label="全山25景">
+              {CHAPTERS.map((chapter) => {
+                const chapterReady = chapter.stops.filter((item) => layoutReady[item.id]).length
+                return (
+                  <section key={chapter.name} className="v2-chapter" role="presentation">
+                    <header className="v2-chapter__head">
+                      <span className="v2-chapter__no">{chapter.index}</span>
+                      <h3>{chapter.name}</h3>
+                      <span className="v2-chapter__meta">{chapter.stops.length} 站 · {chapterReady} 已上线</span>
+                    </header>
+                    <div className="v2-chapter__stops">
+                      {chapter.stops.map((item) => {
+                        const isReady = layoutReady[item.id] === true
+                        const isActive = pilot === item.id
+                        return (
+                          <button
+                            key={item.id}
+                            id={'v2-tab-' + item.id}
+                            type="button"
+                            role="tab"
+                            aria-selected={isActive}
+                            aria-controls="v2-pilot-panel"
+                            tabIndex={isActive ? 0 : -1}
+                            className={'v2-stop' + (isActive ? ' is-active' : '') + (isReady ? ' is-ready' : ' is-pending')}
+                            onClick={() => selectPilot(item.id, 'v2-pilot-panel')}
+                            onKeyDown={(event) => onStopKey(event, item.id)}
+                            title={item.name + ' · ' + (isReady ? '精雕已上线' : '精雕中')}
+                          >
+                            <span className="v2-stop__order">{item.index}</span>
+                            <span className="v2-stop__name">{item.name}</span>
+                            {item.id === 'daimiao' && <span className="v2-stop__tag">起点</span>}
+                            <span className="v2-stop__dot" aria-hidden="true" />
+                          </button>
+                        )
+                      })}
+                    </div>
+                  </section>
+                )
+              })}
+            </div>
           </div>
 
           <div
@@ -254,7 +343,22 @@ export function V2Page({ initialPilot }: V2PageProps) {
             aria-labelledby={'v2-tab-' + pilot}
             key={pilot}
           >
-            <PilotPanel pilot={currentDef} landmark={currentLandmark} content={currentContent} />
+            <nav className="v2-stopnav" aria-label="上一景 / 下一景">
+              <button type="button" className="v2-stopnav__btn" disabled={!prevStop} onClick={() => prevStop && selectPilot(prevStop.id, 'v2-pilot-panel')}>
+                <ChevronLeft size={14} /> {prevStop ? prevStop.index + ' ' + prevStop.name : '已到起点'}
+              </button>
+              <span className="v2-stopnav__pos">第 {currentIndex + 1} / {PILOTS.length} 站 · {currentDef.chapter}{pilot === 'daimiao' ? ' · 起点' : ''}</span>
+              <button type="button" className="v2-stopnav__btn" disabled={!nextStop} onClick={() => nextStop && selectPilot(nextStop.id, 'v2-pilot-panel')}>
+                {nextStop ? nextStop.index + ' ' + nextStop.name : '已到终点'} <ChevronRight size={14} />
+              </button>
+            </nav>
+            <PilotPanel
+              pilot={currentDef}
+              landmark={currentLandmark}
+              content={currentContent}
+              fallbackReferences={fallbackReferences}
+              onLayoutResolved={markLayout}
+            />
           </div>
         </div>
       </section>
@@ -374,9 +478,9 @@ export function V2Page({ initialPilot }: V2PageProps) {
               <span className="v2-datacard__no">C</span>
               <h3>还在路上</h3>
               <ul className="v2-datacard__list">
-                <li>其余 22 处胜迹的精雕尚未上线——首批三处开放后，其余站点按批次更新。</li>
+                <li>全山 25 景 + 岱庙按 26 站顺序接入：模型已落盘的站点可直接检视，未落盘的显示「精雕中」，就绪后自动点亮。</li>
                 <li>控制点平滑校正（岱庙 154 / 中天门 843 / 南天门 1416 / 玉皇顶 1532.7）尚未作用于地形。</li>
-                <li>三处精雕的尺寸以各自的 dimensionsM 与 stats 为准；模型未就位时会明确显示「精雕生成中」，不拿占位体充数。</li>
+                <li>每站精雕的尺寸以各自的 dimensionsM 与 stats 为准；模型未就位时明确显示「精雕中」，不拿占位体充数。</li>
                 <li>路线当前呈现红门中心线；全山 7 条线路、3 条索道的目录与数据已收录，将在后续更新中逐步上线。</li>
               </ul>
             </article>
@@ -397,7 +501,7 @@ export function V2Page({ initialPilot }: V2PageProps) {
         <div className="v2-next__inner">
           <div>
             <p className="eyebrow eyebrow--gold">KEEP EXPLORING</p>
-            <h2>看完三处精雕，再读完整的泰山。</h2>
+            <h2>看完 25 景，再读完整的泰山。</h2>
             <p>26 处胜迹的景点志、实景与视频的影像志、以及一路走来的模型档案。</p>
           </div>
           <div className="v2-next__actions">

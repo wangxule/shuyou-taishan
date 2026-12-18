@@ -1,0 +1,145 @@
+{
+  "id": "daizongfang",
+  "name": "岱宗坊",
+  "glb": "v2/models/landmarks/daizongfang.glb",
+  "units": "m",
+  "dimensionsM": {
+    "x": 36.89,
+    "y": 12.05,
+    "z": 46.0
+  },
+  "bbox": {
+    "min": [
+      -18.441,
+      -0.4,
+      -23.0
+    ],
+    "max": [
+      18.448,
+      11.646,
+      23.0
+    ]
+  },
+  "originNote": "原点=岱宗坊中门中心（石台基顶面）；+X 东、+Y 上、+Z 南；台基顶 0.45 m，y=0 为坊前红门路路面。",
+  "cameras": [
+    {
+      "id": "hero",
+      "name": "岱宗坊·南面全景",
+      "position": [
+        6.8,
+        4.2,
+        17.6
+      ],
+      "target": [
+        0.0,
+        3.4,
+        0.0
+      ],
+      "fov": 46
+    },
+    {
+      "id": "detail",
+      "name": "岱宗坊·『岱宗坊』额板与斗拱",
+      "position": [
+        1.2,
+        5.3,
+        6.4
+      ],
+      "target": [
+        0.0,
+        5.1,
+        0.0
+      ],
+      "fov": 40
+    },
+    {
+      "id": "aerial",
+      "name": "岱宗坊·西南俯瞰",
+      "position": [
+        15.0,
+        12.0,
+        15.5
+      ],
+      "target": [
+        0.0,
+        2.8,
+        0.0
+      ],
+      "fov": 46
+    },
+    {
+      "id": "north",
+      "name": "岱宗坊·北面",
+      "position": [
+        -6.2,
+        4.4,
+        -16.5
+      ],
+      "target": [
+        0.0,
+        3.6,
+        0.0
+      ],
+      "fov": 46
+    }
+  ],
+  "defaultCamera": "hero",
+  "orbit": {
+    "target": [
+      0,
+      3.8,
+      0
+    ],
+    "minDistance": 4,
+    "maxDistance": 70
+  },
+  "references": [],
+  "stats": {
+    "triangles": 29818,
+    "vertices": 51473,
+    "meshObjects": 11,
+    "objects": 11,
+    "materials": 18,
+    "bytes": 6020584,
+    "textures": 48,
+    "images": 48,
+    "baseColorTextures": 18,
+    "normalTextures": 17,
+    "metallicRoughnessTextures": 13,
+    "alphaMask": 1,
+    "alphaBlend": 0
+  },
+  "sourceProject": "models/v2/projects/batch-lower-a",
+  "notes": [
+    "全石四柱三门式。据《泰安历史文化遗迹志·岱宗坊》：通高 7.5 m、宽 9.8 m、进深 4.41 m，中门宽 3.2 m、两次门各 1.77 m，置于 16.55×14.2 m 石台基上；方形柱、滚墩石、前后条石戗柱、额枋/额板/过梁、过梁上六大斗（一斗三升）、正间两次间五脊四柱顶（剑把螭吻、浮雕筒瓦、垂兽）。本模型按此 1:1 复刻。",
+    "额板「岱宗坊」三字：志书作篆书；无 A 级照片（media 无此站图片）。字序按传统横额右起（左→右 坊宗岱）推定；因系统无篆书字库，字形以隶书近似，标『无法确认/推定』。",
+    "落款据志书原文录为「雍正八年歲次庚戊季春谷旦奉敕敬建」；『庚戊』疑为『庚戌』之误，照录未改（audit-batch §2.1）。",
+    "坊前两碑：据《泰安历史文化遗迹志》为《重修岱宗坊記》《重修泰山記》；另有《重修泰山上諭碑》一说（C 级）。模型仅刻碑题名，碑文未录。",
+    "无可靠坊柱联录文，未造对联（audit-batch §2.1）。",
+    "树叶为 alpha 叶卡（MASK，双面），树为古柏；石面/砖木为嵌入 PBR（baseColor+normal，部分 roughness）。",
+    "references 为空：media/images 无岱宗坊实拍。模型依据方志尺寸与形制通例，标 estimated/按志书。"
+  ],
+  "inscriptions": [
+    {
+      "text": "岱宗坊",
+      "place": "坊额板（正面/背面）",
+      "reading": "右起横排（推定）·匾额作『坊宗岱』画面",
+      "evidence": "《泰安历史文化遗迹志·岱宗坊》B 级；无照片，字序推定",
+      "confidence": "text B / order推定 / style 近似"
+    },
+    {
+      "text": "雍正八年歲次庚戊季春谷旦奉敕敬建",
+      "place": "额板侧落款",
+      "reading": "竖排",
+      "evidence": "《泰安历史文化遗迹志》B 级（照录，庚戊疑误）",
+      "confidence": "B"
+    },
+    {
+      "text": "重修岱宗坊記 / 重修泰山記",
+      "place": "坊前两碑（碑题）",
+      "reading": "竖排",
+      "evidence": "《泰安历史文化遗迹志》B 级；碑文未录",
+      "confidence": "B（碑题）"
+    }
+  ]
+}

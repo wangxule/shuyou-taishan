@@ -4,13 +4,16 @@ import { asset } from '../lib/asset'
 import { fmtBytes, fmtFixed, fmtInt, isNum, parsePilotProse, resolveAssetPath } from './data'
 import { PilotPending } from './PilotPending'
 import { PilotViewer, type PilotRuntimeStats } from './PilotViewer'
-import type { PilotDef } from './pilots'
+import { PILOT_MODEL_IDS, type PilotDef } from './pilots'
 import type { Landmark, LayoutReference, PilotContentRecord, PilotLayout } from './types'
 
 interface PilotPanelProps {
   pilot: PilotDef
   landmark: Landmark | null
   content: PilotContentRecord | null
+  /** Fallback photos from data/stops.json when a layout has no references yet. */
+  fallbackReferences?: LayoutReference[]
+  onLayoutResolved?: (id: string, ready: boolean) => void
 }
 
 type LayoutState =
@@ -30,7 +33,7 @@ function ReferenceCompare({ references, name }: { references: LayoutReference[];
     return (
       <section className="v2-refs v2-refs--empty" aria-label="参考图对照">
         <p className="eyebrow">REFERENCE · 参考对照</p>
-        <p className="v2-refs__placeholder">layout.references 尚未提供参考图。</p>
+        <p className="v2-refs__placeholder">暂无参考图。</p>
       </section>
     )
   }
@@ -82,12 +85,12 @@ function ReferenceCompare({ references, name }: { references: LayoutReference[];
 }
 
 /** One featured 1:1 model: fetch its layout, show the stage, prose, data card and reference compare. */
-export function PilotPanel({ pilot, landmark, content }: PilotPanelProps) {
+export function PilotPanel({ pilot, landmark, content, fallbackReferences = [], onLayoutResolved }: PilotPanelProps) {
   const [nonce, setNonce] = useState(0)
   const [state, setState] = useState<LayoutState>({ status: 'loading', layout: null })
   const [runtimeStats, setRuntimeStats] = useState<PilotRuntimeStats | null>(null)
   const layoutPath = 'v2/layout/' + pilot.id + '.json'
-  const glbPath = 'v2/models/pilots/' + pilot.id + '.glb'
+  const glbPath = PILOT_MODEL_IDS.includes(pilot.id) ? 'v2/models/pilots/' + pilot.id + '.glb' : 'v2/models/landmarks/' + pilot.id + '.glb'
 
   useEffect(() => {
     let cancelled = false
@@ -107,8 +110,13 @@ export function PilotPanel({ pilot, landmark, content }: PilotPanelProps) {
       })
       .then((layout) => {
         if (cancelled) return
-        if (layout) setState({ status: 'ready', layout })
-        else setState({ status: 'missing', layout: null })
+        if (layout) {
+          setState({ status: 'ready', layout })
+          onLayoutResolved?.(pilot.id, true)
+        } else {
+          setState({ status: 'missing', layout: null })
+          onLayoutResolved?.(pilot.id, false)
+        }
       })
       .catch((error: unknown) => {
         if (cancelled) return
@@ -121,9 +129,10 @@ export function PilotPanel({ pilot, landmark, content }: PilotPanelProps) {
 
   const prose = parsePilotProse(content, pilot.name, [pilot.blurb])
   const layout = state.status === 'ready' ? state.layout : null
-  const references = (layout?.references ?? []).filter(
+  const layoutReferences = (layout?.references ?? []).filter(
     (reference): reference is LayoutReference => Boolean(reference && typeof reference.file === 'string' && reference.file),
   )
+  const references = layoutReferences.length > 0 ? layoutReferences : fallbackReferences
   const dims = layout?.dimensionsM
   const stats = layout?.stats
   const cleanNote = (text: string): string => text.replace(/[A-Za-z0-9_./*<>-]*\/v2\/[A-Za-z0-9_./*<>-]*/g, '模型档案')
@@ -138,7 +147,7 @@ export function PilotPanel({ pilot, landmark, content }: PilotPanelProps) {
     <div className="v2-pilot">
       <header className="v2-pilothead">
         <div className="v2-pilothead__main">
-          <p className="eyebrow eyebrow--gold">首批开放 · {pilot.index} · {pilot.chapter}</p>
+          <p className="eyebrow eyebrow--gold">全山25景 · {pilot.index} · {pilot.chapter}{pilot.id === 'daimiao' ? ' · 起点' : ''}</p>
           <h3>
             {pilot.name}
             <span>{pilot.en}</span>
@@ -167,7 +176,7 @@ export function PilotPanel({ pilot, landmark, content }: PilotPanelProps) {
       ) : state.status === 'loading' ? (
         <div className="v2-pview v2-pview--skeleton" role="status">
           <span className="v2-pview__spinner" aria-hidden="true" />
-          <p className="eyebrow eyebrow--gold">首批开放 · {pilot.index}</p>
+          <p className="eyebrow eyebrow--gold">全山25景 · {pilot.index}</p>
           <h3>读取 layout…</h3>
           <p className="v2-pview__progress-text">正在读取 1:1 模型与机位…</p>
         </div>
@@ -199,6 +208,7 @@ export function PilotPanel({ pilot, landmark, content }: PilotPanelProps) {
           {prose.paragraphs.map((paragraph, paragraphIndex) => (
             <p key={paragraphIndex} className="v2-prose__p">{paragraph}</p>
           ))}
+          {prose.quote && <blockquote className="v2-quote">{prose.quote}</blockquote>}
           {prose.facts.length > 0 && (
             <ul className="v2-facts">
               {prose.facts.map((fact, factIndex) => (
@@ -284,7 +294,7 @@ export function PilotPanel({ pilot, landmark, content }: PilotPanelProps) {
         </aside>
       </div>
 
-      {layout && <ReferenceCompare references={references} name={pilot.name} />}
+      {references.length > 0 && <ReferenceCompare references={references} name={pilot.name} />}
     </div>
   )
 }

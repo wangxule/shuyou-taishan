@@ -8,7 +8,7 @@ export function SiteFooter() {
       <div className="site-footer__inner">
         <div className="site-footer__brand">
           <div className="site-footer__brandline"><span className="brand__seal">岱</span><span className="brand__word">数游泰山</span></div>
-          <p>一座可旋转、可检视的数字泰山。<br />一山一米：从岱庙中轴到十八盘，首批开放三处 1:1 精雕，更多胜迹陆续上线。</p>
+          <p>一座可旋转、可检视的数字泰山。<br />一山一米：从岱庙中轴到日观峰，全山25景、26 站逐站 1:1 精雕。</p>
           <p className="site-footer__fine">非官方开源数字文旅演示 · 仅作文化与技术展示</p>
         </div>
         <div className="site-footer__col"><h4>游览</h4><button onClick={() => navigate('/')}>泰山世界</button><button onClick={() => navigate('/route')}>红门御道</button><button onClick={() => navigate('/atlas')}>景点志</button><button onClick={() => navigate('/media')}>影像志</button></div>

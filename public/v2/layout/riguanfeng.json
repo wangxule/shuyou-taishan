@@ -1,0 +1,204 @@
+{
+  "id": "riguanfeng",
+  "name": "日观峰·拱北石",
+  "glb": "v2/models/landmarks/riguanfeng.glb",
+  "units": "m",
+  "dimensionsM": {
+    "x": 825.12,
+    "y": 120,
+    "z": 825.12
+  },
+  "bbox": {
+    "min": [
+      -352.56,
+      -48,
+      -432.56
+    ],
+    "max": [
+      472.56,
+      72,
+      392.56
+    ]
+  },
+  "coreBBox": {
+    "min": [
+      -7.5,
+      -0.6,
+      -10.0
+    ],
+    "max": [
+      21.0,
+      8.0,
+      27.0
+    ]
+  },
+  "elevationM": 1534,
+  "originNote": "局部米制坐标：+X 东、+Y 上、+Z 南。原点在日观峰观日平台中心，y=0 为平台地面（海拔约 1534 m）。拱北石根在 (0.45, 0.92, −1.3)，向北偏西 8°、与地面夹角 30° 伸出；观日长廊沿东崖（x≈15.6–20.3）南北向 30 m。GLB 根节点无缩放，1 单位=1 米。",
+  "gongbeiRock": {
+    "lengthM": 6.5,
+    "tiltDeg": 30.0,
+    "azimuth": "N 8° W",
+    "source": "《泰山志·日观峰》/泰山景区官网：石长 6.5 m，北偏西 8 度，与地面夹角 30 度"
+  },
+  "corridor": {
+    "lengthM": 30.0,
+    "source": "《泰山志·日观峰》/百度百科：1984 年于峰东侧依崖筑观日长廊，全长 30 m，亭廊衔接；六角亭 1983–84 建"
+  },
+  "cameras": [
+    {
+      "id": "hero",
+      "name": "日观峰 · 拱北石",
+      "position": [
+        8.8,
+        2.9,
+        1.7
+      ],
+      "target": [
+        -0.2,
+        2.3,
+        -2.8
+      ],
+      "fov": 46
+    },
+    {
+      "id": "detail",
+      "name": "拱北石 · 探海近观",
+      "position": [
+        6.4,
+        2.8,
+        0.2
+      ],
+      "target": [
+        0.0,
+        2.6,
+        -3.0
+      ],
+      "fov": 42
+    },
+    {
+      "id": "sunrise",
+      "name": "观日长廊 · 日出云海",
+      "position": [
+        20.9,
+        2.5,
+        5.0
+      ],
+      "target": [
+        45.0,
+        1.7,
+        2.5
+      ],
+      "fov": 54
+    },
+    {
+      "id": "corridor",
+      "name": "观日长廊与六角亭",
+      "position": [
+        10.2,
+        2.8,
+        12.8
+      ],
+      "target": [
+        17.6,
+        2.4,
+        4.0
+      ],
+      "fov": 50
+    },
+    {
+      "id": "overview",
+      "name": "日观峰 · 岱顶全景",
+      "position": [
+        28.0,
+        22.0,
+        30.0
+      ],
+      "target": [
+        2.0,
+        1.5,
+        0.0
+      ],
+      "fov": 44
+    }
+  ],
+  "defaultCamera": "hero",
+  "orbit": {
+    "target": [
+      0.5,
+      2.2,
+      -0.5
+    ],
+    "minDistance": 1.5,
+    "maxDistance": 100
+  },
+  "references": [
+    {
+      "file": "media/images/riguanfeng-1.jpg",
+      "caption": "拱北石（泰山景区官网《地质遗产·拱北石》）：斜出巨石、根部乱石与铁艺围栏"
+    },
+    {
+      "file": "media/images/riguanfeng-2.jpg",
+      "caption": "拱北石日出云海（官网《泰山奇观》）：云海、日观平台、前景“雄峙天東”岩刻"
+    }
+  ],
+  "inscriptions": [
+    {
+      "text": "雄峙天東",
+      "layout": "观日平台西侧天然岩面，竖排单列红字",
+      "evidence": "riguanfeng-2 左下实拍；同 t306 玉皇顶一带（审计 §8.3）",
+      "note": "与玉皇顶条目同属一处，不重复计数。"
+    },
+    {
+      "text": "絕妙",
+      "layout": "拱北石上表面小刻（横排）",
+      "evidence": "《泰山志·日观峰》列“絕妙”“船石岩”“醉石”等题刻",
+      "note": "具体位置为推定（原刻位置未核）。"
+    },
+    {
+      "text": "船石岩",
+      "layout": "拱北石上表面小刻（竖排）",
+      "evidence": "同上",
+      "note": "具体位置为推定。"
+    },
+    {
+      "text": "醉石",
+      "layout": "拱北石上表面小刻（竖排）",
+      "evidence": "同上",
+      "note": "具体位置为推定。"
+    },
+    {
+      "text": "拱北石 / 探海石",
+      "layout": "平台入口旁现代标识石（横排）；非古刻",
+      "evidence": "《泰山志》只列石上旧刻，未录“拱北石”古刻；审计 §8.3 建议若做则标现代",
+      "note": "模型作为现代景名标识石，已在 research 说明。"
+    }
+  ],
+  "inscriptionsExcluded": [
+    "“日觀峰”未见独立匾额/刻石（无法确认）→ 不造字",
+    "臧克家、方毅等现当代题名（未录文，不刻）"
+  ],
+  "stats": {
+    "triangles": 62604,
+    "vertices": 89066,
+    "objects": 14,
+    "materials": 25,
+    "primitives": 41,
+    "bytes": 9113732,
+    "sha256": "4a96941b081301388a31bc65f7705232ddf0674644653fc926cd47742f7387cf",
+    "coloredPrimitives": 1,
+    "baseColorTex": 22,
+    "normalTex": 17,
+    "images": 32,
+    "alphaMASK": 2,
+    "alphaBLEND": 3
+  },
+  "sourceProject": "models/v2/projects/batch-summit-b",
+  "notes": [
+    "1:1 米制：拱北石长 6.5 m、横向约 3.1 m、厚约 1.7 m，北偏西 8°、仰角 30°（据《泰山志》）；根部乱石、铁艺围栏、观日平台与台阶、观日长廊（30 m）与六角亭、东侧气象站塔（背景）均为 1:1 建模。",
+    "取材：riguanfeng-1（拱北石、根部乱石、铁艺围栏）、riguanfeng-2（日出云海、前景“雄峙天東”岩刻）；观日长廊与六角亭按《泰山志》“1983–84 年峰东侧建六角亭及观日长廊”布置，具体柱网为推定。",
+    "日出来光：在东侧 120 m 处设发光日轮 + 柔光晕（emissive/alpha BLEND），并在东侧低处铺云海面片（-16.5 m / -23 m），用于 sunrise 机位；属氛围布置，不是测绘几何。",
+    "“拱北石”三字匾为现代标识石（非古刻）；古刻仅复刻《泰山志》所列“絕妙”“船石岩”“醉石”（位置推定）。不造“日觀峰”石刻。",
+    "铁艺围栏按 riguanfeng-1 的菱形花饰铁栏概括；长廊/六角亭/气象站为简化概括，不逐构件校核。",
+    "预算：约 63k 三角面 / 9.1 MB；GLB 自包含，无外部 URI；PBR baseColor+normal；针叶 alpha MASK，云海/雾/日晕 alpha BLEND，日轮 emissive。"
+  ]
+}

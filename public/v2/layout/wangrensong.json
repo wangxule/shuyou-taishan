@@ -1,0 +1,142 @@
+{
+  "id": "wangrensong",
+  "name": "望人松 · 招手枝",
+  "glb": "v2/models/landmarks/wangrensong.glb",
+  "units": "m",
+  "dimensionsM": {
+    "x": 128,
+    "y": 46.86,
+    "z": 122
+  },
+  "bbox": {
+    "min": [
+      -95,
+      -12.346,
+      -98
+    ],
+    "max": [
+      33,
+      34.515,
+      24
+    ]
+  },
+  "originNote": "局部米制坐标：+X 东、+Y 上、+Z 南。原点在望人松树根基岩（y=0，海拔约 920 m）；主干向东南倾斜，招手枝自 3 m 余高处斜伸向东南并下垂。东南侧观景台 y≈−4.4。",
+  "elevationM": 920,
+  "cameras": [
+    {
+      "id": "hero",
+      "name": "望人松 · 招手枝与华盖（观景台仰观）",
+      "position": [
+        10.6,
+        -2.4,
+        9.3
+      ],
+      "target": [
+        0.5,
+        3.6,
+        0.5
+      ],
+      "fov": 58
+    },
+    {
+      "id": "arm_detail",
+      "name": "望人松 · 招手枝近景",
+      "position": [
+        9.8,
+        0.6,
+        10
+      ],
+      "target": [
+        4.2,
+        2.8,
+        4.6
+      ],
+      "fov": 42
+    },
+    {
+      "id": "wide",
+      "name": "望人松与东麓远山（东南望西北）",
+      "position": [
+        19.5,
+        1,
+        17.5
+      ],
+      "target": [
+        0.5,
+        3.8,
+        0.5
+      ],
+      "fov": 46
+    },
+    {
+      "id": "path",
+      "name": "五松亭盘路旁远眺望人松",
+      "position": [
+        14.2,
+        -1.4,
+        5.8
+      ],
+      "target": [
+        0.3,
+        4.2,
+        0.3
+      ],
+      "fov": 52
+    },
+    {
+      "id": "overview",
+      "name": "拦住山东坡 · 东南俯瞰",
+      "position": [
+        23,
+        13.5,
+        21
+      ],
+      "target": [
+        0,
+        3,
+        0
+      ],
+      "fov": 52
+    }
+  ],
+  "defaultCamera": "hero",
+  "orbit": {
+    "target": [
+      0.8,
+      3.4,
+      0.8
+    ],
+    "minDistance": 2,
+    "maxDistance": 120
+  },
+  "references": [
+    {
+      "file": "media/images/wangrensong-1.jpg",
+      "caption": "望人松：主干向东南倾斜，一枝自 3 m 余高处斜伸下垂如臂，树冠如华盖",
+      "credit": "泰山风景名胜区管理委员会（泰山景区官网）",
+      "sourceUrl": "https://tsgw.taian.gov.cn/art/2021/5/26/art_363479_10320188.html"
+    }
+  ],
+  "stats": {
+    "triangles": 30368,
+    "vertices": 62718,
+    "objects": 8,
+    "materials": 12,
+    "textures": 19,
+    "images": 13,
+    "baseColorTextures": 12,
+    "normalTextures": 7,
+    "alphaMaskMaterials": 5,
+    "alphaBlendMaterials": 0,
+    "bytes": 6823832,
+    "glbVersion": 2
+  },
+  "sourceProject": "models/v2/projects/batch-mid-b",
+  "notes": [
+    "官方古树名木（2026）：高 7.52 m、胸径 77.1 cm、冠幅 14.8×15 m、树龄 500 余年；模型树高约 7.5 m、冠幅约 14 m。",
+    "主干略向东南倾斜，一枝自 3 m 余高处斜伸而出、下垂如臂（wudafusong-1 与官方描述）；华盖状树冠由 alpha 针叶卡 + 枝干管状网格构成。",
+    "望人松没有可靠的古匾/刻石录文：模型未造任何题刻文字。",
+    "东南侧观景台、石栏与盘道为示意（官方：「五松亭盘路旁远眺最神似」）；地形与远山为程序化示意，不是实测山体。",
+    "hero 机位为仰视（相机低于 target）；viewer 会按全部机位的最大极角动态放宽 maxPolarAngle。"
+  ]
+}

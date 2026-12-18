@@ -1,0 +1,168 @@
+{
+  "id": "huimaling",
+  "name": "回马岭 · 石坊与古石关盘道",
+  "glb": "v2/models/landmarks/huimaling.glb",
+  "units": "m",
+  "dimensionsM": {
+    "x": 396,
+    "y": 123.23,
+    "z": 414
+  },
+  "bbox": {
+    "min": [
+      -200,
+      -38.56,
+      -230
+    ],
+    "max": [
+      196,
+      84.68,
+      184
+    ]
+  },
+  "coreBBox": {
+    "min": [
+      -24,
+      -8,
+      -26
+    ],
+    "max": [
+      24,
+      12,
+      22
+    ]
+  },
+  "originNote": "局部米制：+X 东、+Y 上、+Z 南（北=−Z）。原点 = 回马岭石坊中心，y=0 为石坊下盘道平台（海拔 669 m，据《泰安历史文化遗迹志》）。南来石阶自 z=+16 的 −5.1 m 升至 z=+3 的 0 m；坊北石阶自 z=−3 的 0 m 升至 z=−15 的 +5.1 m。",
+  "elevationM": {
+    "base": 669,
+    "note": "海拔 669 m 据《泰安历史文化遗迹志》回马岭坊条（东经117°06′27.8″，北纬36°14′07.3″）；模型内部相对高差为设计推定。"
+  },
+  "cameras": [
+    {
+      "id": "hero",
+      "name": "回马岭石坊 · 自南来盘道仰看",
+      "position": [
+        0.7,
+        2.9,
+        12.2
+      ],
+      "target": [
+        0,
+        2,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "id": "arch_front",
+      "name": "回马岭石坊 · 正立面与「回馬嶺」额",
+      "position": [
+        0.7,
+        3.5,
+        9.5
+      ],
+      "target": [
+        0,
+        2.5,
+        0
+      ],
+      "fov": 56
+    },
+    {
+      "id": "plaque",
+      "name": "额板细部 · 回馬嶺（右起）",
+      "position": [
+        0.35,
+        4,
+        3.3
+      ],
+      "target": [
+        0,
+        3.8,
+        0.05
+      ],
+      "fov": 30
+    },
+    {
+      "id": "lookback",
+      "name": "坊北回望 · 石阶与山色",
+      "position": [
+        2,
+        7.75,
+        -18
+      ],
+      "target": [
+        0,
+        1.2,
+        -0.5
+      ],
+      "fov": 52
+    },
+    {
+      "id": "poem",
+      "name": "乾隆《回马岭》诗刻 · 坊西岩石",
+      "position": [
+        2.25,
+        1.9,
+        -1.9
+      ],
+      "target": [
+        -3.55,
+        1.55,
+        -2
+      ],
+      "fov": 48
+    }
+  ],
+  "defaultCamera": "hero",
+  "orbit": {
+    "target": [
+      0,
+      1.6,
+      0
+    ],
+    "minDistance": 2,
+    "maxDistance": 120
+  },
+  "references": [],
+  "inscriptions": [
+    {
+      "text": "回馬嶺",
+      "kind": "plaque",
+      "reading": "right-to-left",
+      "displayLeftToRight": "嶺馬回",
+      "where": "石坊额板",
+      "evidence": "《泰安历史文化遗迹志》回马岭坊条：「坊额书“回马岭”，1937年重建」；游记称 1937 年重修吴绍曾题额。无 A 级照片，字序按通例右起；字形作「回馬嶺」，文献亦作「迴馬嶺」（存异）。"
+    },
+    {
+      "text": "昔人回馬地，進馬跋巖扃。天子有明訓，功毋一簣停。",
+      "kind": "poem_stele",
+      "where": "坊西岩石上（本模型置于石坊西南侧岩面）",
+      "byline": "丁丑清和度回馬嶺作",
+      "evidence": "tsgw 2023-04-13「清乾隆题“迴馬岭”诗刻之一」录文；《御制诗集》二集卷七十二作「夫子有明训」，与 tsgw 碑刻录文「天子」异文，本模型从 tsgw 录文。"
+    }
+  ],
+  "notes": [
+    "石坊按《泰安历史文化遗迹志》尺寸建模：全石二柱单门式，宽 2.9 m、通高 5.0 m；方柱立于两层条石基上，前后施抱鼓石，柱上额枋、额板、过梁，梁上立七斗，斗上承五脊四注顶，四翼角飞翘；1937 年重建。",
+    "无实拍图入库（media/images 无 huimaling）：references 留空；文字与形制证据见 research/v2/batch-mid-a.md（方志录文 + 乾隆诗刻 + 相邻视频帧 t174 壶天阁、t180 中天门，仅作路线环境参考，不用于直接识别回马岭）。",
+    "古石关岩体、石阶步数/坡度、岩面题刻位置与视角均为按文献与地形推定（estimated）；未获可靠楹联录文，按 inscription-audit 意见不造联。",
+    "石阶：南 30 级（z +3→+16，降 5.1 m）、北 30 级（z −3→−15，升 5.1 m），单级约 0.17 m × 0.43 m；两侧岩体、松树、石凳及东侧观景台为艺术化布置。",
+    "南侧远山上的小型建筑为壶天阁方向示意（非实测位置）；背景山脊为程序化远景，不计入核心体量。",
+    "贴图内嵌：18 张图像 / 49 纹理引用；30 材质中 26 有 baseColorTexture、23 有 normalTexture（含 granite/inscr_rock/cliff/redwall/roofgrey/bark/metal 与 alpha MASK 松针）。"
+  ],
+  "stats": {
+    "triangles": 89870,
+    "vertices": 134944,
+    "objects": 14,
+    "materials": 30,
+    "primitives": 47,
+    "images": 18,
+    "textures": 49,
+    "baseColorTexturedMaterials": 26,
+    "normalTexturedMaterials": 23,
+    "bytes": 9390096,
+    "sha256": "c49245afdad6198792705ce2bf9d4835e7fed564e2a55ce6ab089cb3062f1fa4"
+  },
+  "sourceProject": "models/v2/projects/batch-mid-a",
+  "elevationNote": "石坊相对高差与坡度为设计推定；控制点海拔 669 m 来自 seed 与方志。"
+}

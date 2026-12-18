@@ -1,0 +1,180 @@
+{
+  "id": "guandimiao",
+  "name": "关帝庙",
+  "glb": "v2/models/landmarks/guandimiao.glb",
+  "units": "m",
+  "dimensionsM": {
+    "x": 47.03,
+    "y": 13.32,
+    "z": 57.89
+  },
+  "bbox": {
+    "min": [
+      -29.025,
+      -0.4,
+      -30.89
+    ],
+    "max": [
+      18.0,
+      12.923,
+      27.0
+    ]
+  },
+  "originNote": "原点=关帝庙前院中轴铺地（拜棚前，y=0 场地地面）；+X 东、+Y 上、+Z 南（山门/影壁在南，正殿/后院在北）。",
+  "cameras": [
+    {
+      "id": "hero",
+      "name": "关帝庙·山门与露台（南望北）",
+      "position": [
+        1.6,
+        5.0,
+        19.6
+      ],
+      "target": [
+        0.0,
+        4.6,
+        12.8
+      ],
+      "fov": 66
+    },
+    {
+      "id": "gate",
+      "name": "山门·『關帝廟』匾与戏台",
+      "position": [
+        -4.6,
+        5.0,
+        18.2
+      ],
+      "target": [
+        0.0,
+        4.4,
+        12.8
+      ],
+      "fov": 58
+    },
+    {
+      "id": "detail",
+      "name": "影壁·『神威巨鎮』",
+      "position": [
+        0.8,
+        3.2,
+        26.6
+      ],
+      "target": [
+        0.0,
+        2.8,
+        20.2
+      ],
+      "fov": 42
+    },
+    {
+      "id": "courtyard",
+      "name": "正殿·五脊硬山（越拜棚俯瞰）",
+      "position": [
+        3.0,
+        8.6,
+        -4.5
+      ],
+      "target": [
+        0.0,
+        4.8,
+        -15.6
+      ],
+      "fov": 52
+    },
+    {
+      "id": "aerial",
+      "name": "关帝庙·西南俯瞰",
+      "position": [
+        22.0,
+        18.0,
+        25.0
+      ],
+      "target": [
+        0.0,
+        3.0,
+        -5.0
+      ],
+      "fov": 50
+    }
+  ],
+  "defaultCamera": "hero",
+  "orbit": {
+    "target": [
+      0,
+      3.4,
+      3.0
+    ],
+    "minDistance": 4,
+    "maxDistance": 130
+  },
+  "references": [
+    {
+      "file": "media/images/guandimiao-2.jpg",
+      "caption": "关帝庙山门：阁楼、红墙、石狮与露台石阶（实拍参考）",
+      "credit": "泰山风景名胜区管理委员会",
+      "sourceUrl": "https://tsgw.taian.gov.cn/art/2026/3/23/art_363608_10320986.html"
+    },
+    {
+      "file": "media/images/guandimiao-1.jpg",
+      "caption": "关帝庙殿前石阶、石栏与古柏（实拍参考）",
+      "credit": "泰山风景名胜区管理委员会",
+      "sourceUrl": "https://tsgw.taian.gov.cn/art/2026/3/23/art_363608_10320986.html"
+    }
+  ],
+  "stats": {
+    "triangles": 117954,
+    "vertices": 223077,
+    "meshObjects": 37,
+    "objects": 37,
+    "materials": 29,
+    "bytes": 13809196,
+    "textures": 71,
+    "images": 71,
+    "baseColorTextures": 27,
+    "normalTextures": 24,
+    "metallicRoughnessTextures": 20,
+    "alphaMask": 2,
+    "alphaBlend": 0
+  },
+  "sourceProject": "models/v2/projects/batch-lower-a",
+  "notes": [
+    "布局：山门（二层阁楼+拱门）南向 → 戏台（四柱方亭式卷棚顶，接山门北）→ 拜棚（3 间 9.56×7.1×6.4，单脊悬山，四角方石柱）→ 东西配殿（各 3 间 10.75×7.7×7.0）→ 正殿（3 间 12.05×11.2×10.0，五脊硬山，前后廊）→ 后院（后殿 10.15×6.0×7.3 + 东西厢房）→ 西院·山西会馆（示意）。尺寸取《泰安市情》2016-2 关帝庙文。",
+    "门前影壁 10×4.55 m，青砖、单脊筒瓦硬山顶；题「神威巨鎮」（按通例右起 → 画面左→右 鎮巨威神）。",
+    "山门匾「關帝廟」：audit-batch §2.2 判为 C 级『照片未逐字读出 → 无法确认』；本模型仅作建筑名标签使用，不作为已证匾文。",
+    "「漢柏第一」为 B 级名号，载体/版式无法确认 → 模型作石碑示意。「龍鳳槐」「靈井」等只作景观名，未刻字。",
+    "树木：汉柏第一（古柏，cypress）、龙凤槐 2 株（huai 叶卡）、配殿前后古柏；alpha 叶卡双面 MASK。",
+    "西院·山西会馆仅示意（原大部分建筑已改建）；后院/配殿/戏台细节按志书尺寸简化为程序化斗拱彩画；屋面为灰筒瓦（硬山/悬山/卷棚），未作歇山。",
+    "未建模：东侧憩厅（在盘道对面）、灵井、凌霄花、碑刻 23 通只立 4 通示意碑（无文）。"
+  ],
+  "inscriptions": [
+    {
+      "text": "神威巨鎮",
+      "place": "庙门前影壁（南/北面）",
+      "reading": "右起横排（按通例）",
+      "evidence": "tsgw 2021《红门游览线》B 级；无特写照片可辨字序",
+      "confidence": "B / order推定"
+    },
+    {
+      "text": "關帝廟",
+      "place": "山门阁楼匾",
+      "reading": "右起横排",
+      "evidence": "C 级：照片未逐字读出 → 仅作建筑名标签，无法确认",
+      "confidence": "C / 无法确认"
+    },
+    {
+      "text": "漢柏第一",
+      "place": "汉柏旁石碑",
+      "reading": "竖排",
+      "evidence": "tsgw 2021 B 级名号；载体/版式无法确认",
+      "confidence": "B 名号 / 载体推定"
+    },
+    {
+      "text": "山西會館",
+      "place": "西院示意匾",
+      "reading": "右起横排",
+      "evidence": "关帝庙别称（B 级）；匾额本身无法确认",
+      "confidence": "C / 推定"
+    }
+  ]
+}

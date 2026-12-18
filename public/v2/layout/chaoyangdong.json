@@ -1,0 +1,142 @@
+{
+  "id": "chaoyangdong",
+  "name": "朝阳洞 · 御风崖万丈碑",
+  "glb": "v2/models/landmarks/chaoyangdong.glb",
+  "units": "m",
+  "dimensionsM": {
+    "x": 56.22,
+    "y": 37.3,
+    "z": 55.49
+  },
+  "bbox": {
+    "min": [
+      -27,
+      -3.1,
+      -30
+    ],
+    "max": [
+      29.221,
+      34.197,
+      25.493
+    ]
+  },
+  "originNote": "局部米制坐标：+X 东、+Y 上、+Z 南。原点在朝阳洞洞口中心、洞前平台地面（y=0，海拔约 1000 m）；洞口朝南，洞深约 11 m；御风崖立面约 z≈0.3，崖顶 y≈20.8；万丈碑在洞口东侧崖面（x≈14.3，y≈11.4）。",
+  "elevationM": 1000,
+  "cameras": [
+    {
+      "id": "hero",
+      "name": "朝阳洞 · 御风崖与万丈碑（南望北）",
+      "position": [
+        1.5,
+        3,
+        21.5
+      ],
+      "target": [
+        3,
+        6.2,
+        1
+      ],
+      "fov": 62
+    },
+    {
+      "id": "cave_front",
+      "name": "朝阳洞洞口与洞前平台",
+      "position": [
+        0.2,
+        1.5,
+        9
+      ],
+      "target": [
+        0,
+        2,
+        0.5
+      ],
+      "fov": 52
+    },
+    {
+      "id": "interior",
+      "name": "朝阳洞内 · 碧霞元君神龛与线刻",
+      "position": [
+        0,
+        1.45,
+        -0.2
+      ],
+      "target": [
+        0,
+        1.8,
+        -10.2
+      ],
+      "fov": 62
+    },
+    {
+      "id": "stele",
+      "name": "万丈碑 · 乾隆《咏朝阳洞》诗刻",
+      "position": [
+        14,
+        13,
+        22
+      ],
+      "target": [
+        14.3,
+        11.6,
+        1
+      ],
+      "fov": 50
+    },
+    {
+      "id": "overview",
+      "name": "朝阳洞与御风崖 · 东南俯瞰",
+      "position": [
+        15,
+        23,
+        23
+      ],
+      "target": [
+        4,
+        8,
+        0
+      ],
+      "fov": 56
+    }
+  ],
+  "defaultCamera": "hero",
+  "orbit": {
+    "target": [
+      2,
+      5.5,
+      0
+    ],
+    "minDistance": 2,
+    "maxDistance": 130
+  },
+  "references": [
+    {
+      "file": "media/images/chaoyangdong-1.jpg",
+      "caption": "朝阳洞东御风崖乾隆《咏朝阳洞》诗刻（俗称「万丈碑」）远眺（泰山景区官网《题诗、题联石刻》）",
+      "credit": "泰山风景名胜区管理委员会（泰山景区官网）",
+      "sourceUrl": "https://tsgw.taian.gov.cn/art/2021/6/16/art_162237_10286433.html"
+    }
+  ],
+  "stats": {
+    "triangles": 99648,
+    "vertices": 152390,
+    "objects": 10,
+    "materials": 23,
+    "textures": 28,
+    "images": 18,
+    "baseColorTextures": 17,
+    "normalTextures": 11,
+    "alphaMaskMaterials": 5,
+    "alphaBlendMaterials": 0,
+    "bytes": 11685312,
+    "glbVersion": 2
+  },
+  "sourceProject": "models/v2/projects/batch-mid-b",
+  "notes": [
+    "朝阳洞：天然石洞，坐北朝南，洞深约十几米、宽约四五米（data/stops.json 引官方/方志）；模型洞口宽约 4.4 m、洞深约 11 m。",
+    "万丈碑：乾隆十三年（1748）御制《咏朝阳洞》五言诗，刻于洞东御风崖；诗 6 句 30 字 + 款「乾隆戊辰春仲御筆」，据泰山管委 2023 官方录文；异文「窗牖/窗牅」「戒株守/戎株守」从官方 2023 页作「窗牖」「戒株守」。文献称 6 行、满行 12 字、字径近米（另一说字径 3 尺、高约 30 m、宽约 12 m）—— 本模型碑面约 10.8×14.2 m、字径约 1.0 m，排布为按文献的近似示意。",
+    "洞口「朝陽洞」三字无法确认古刻，模型仅以「示意题名」小碑标示（非古刻）；未把它当作已证实题刻。",
+    "洞内线刻碧霞元君像为按记载绘制的示意线刻画（非原刻摹本）；神龛、供桌、香炉为示意陈设。",
+    "洞前平台、石阶、石栏、崖壁地形、松/阔叶植被为程序化示意。"
+  ]
+}

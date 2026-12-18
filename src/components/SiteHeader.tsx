@@ -78,7 +78,7 @@ export function SiteHeader({ view, overlay }: SiteHeaderProps) {
               </button>
             ))}
           </nav>
-          <p className="mobile-menu__note">1:1 米制泰山 · 首批开放岱庙 / 红门宫 / 十八盘<br />一山一米，可旋转、可检视。</p>
+          <p className="mobile-menu__note">1:1 米制泰山 · 全山25景 · 岱庙 → 红门 → 十八盘 → 岱顶<br />一山一米，可旋转、可检视。</p>
         </div>
       )}
     </>

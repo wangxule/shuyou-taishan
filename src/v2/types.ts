@@ -1,6 +1,7 @@
 /** Data types for the #/v2 preview: world seed, terrain raster, route line, pilot layouts and content. */
 
-export type PilotId = 'daimiao' | 'hongmengong' | 'shibapan'
+/** Any stop id from landmarks.seed.json (daimiao + 25 route stops). */
+export type PilotId = string
 
 export interface WorldBBox {
   latMin: number
@@ -186,6 +187,7 @@ export interface PilotProse {
   facts: string[]
   visitingNotes: string[]
   sources: Array<{ title: string; url?: string }>
+  quote?: string
 }
 
 export interface RouteRef {

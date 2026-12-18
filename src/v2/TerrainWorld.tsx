@@ -677,17 +677,15 @@ export function TerrainWorld({ world, terrain, landmarks, routeLine, terrainCorn
             <X size={14} />
           </button>
           <p className="v2-world__card-kicker">
-            {selectedMarker.pilot ? '首批开放 · ' : ''}第 {selectedMarker.order} 站 · {selectedMarker.chapter}
+            第 {selectedMarker.order} 站 · {selectedMarker.chapter}
           </p>
           <h3>{selectedMarker.name}</h3>
           <p className="v2-world__card-meta">
             {selectedMarker.type} · 海拔 {elevText(selectedMarker.elevationM)} m
           </p>
-          {selectedMarker.pilot && (
-            <button className="btn btn--gold v2-world__card-btn" type="button" onClick={() => openPilot(selectedMarker.id)}>
-              查看 1:1 精雕 <ArrowRight size={14} />
-            </button>
-          )}
+          <button className="btn btn--gold v2-world__card-btn" type="button" onClick={() => openPilot(selectedMarker.id)}>
+            查看 1:1 精雕 <ArrowRight size={14} />
+          </button>
         </aside>
       )}
       {sceneError && (

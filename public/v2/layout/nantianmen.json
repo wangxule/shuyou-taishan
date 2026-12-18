@@ -1,0 +1,185 @@
+{
+ "id": "nantianmen",
+ "name": "南天门 · 摩空阁与天街门户",
+ "glb": "v2/models/landmarks/nantianmen.glb",
+ "units": "m",
+ "dimensionsM": {
+  "x": 87,
+  "y": 65.52,
+  "z": 90.3
+ },
+ "bbox": {
+  "min": [
+   -44,
+   -22.36,
+   -52
+  ],
+  "max": [
+   43,
+   43.16,
+   38.3
+  ]
+ },
+ "originNote": "局部米制坐标：+X 东、+Y 上、+Z 南（北=−Z）。原点在南天门城台中心、城台地面（y=0）；门洞正面在 z≈+3.13，台地向北（z<0）至 z≈−36，紧十八盘石阶自 z≈6.2 向南下（至 z≈38）。",
+ "elevationM": 1416,
+ "cameras": [
+  {
+   "id": "hero",
+   "name": "南天门 · 紧十八仰望",
+   "position": [
+    0,
+    -6.49,
+    18
+   ],
+   "target": [
+    0,
+    4.6,
+    0
+   ],
+   "fov": 46
+  },
+  {
+   "id": "detail_plaque",
+   "name": "南天门 · 匾额与楹联",
+   "position": [
+    0,
+    -1.32,
+    10.5
+   ],
+   "target": [
+    0,
+    4,
+    3.3
+   ],
+   "fov": 34
+  },
+  {
+   "id": "detail_mokongge",
+   "name": "摩空阁 · 重檐歇山",
+   "position": [
+    5.5,
+    8.5,
+    10.5
+   ],
+   "target": [
+    0,
+    8,
+    0
+   ],
+   "fov": 36
+  },
+  {
+   "id": "overview",
+   "name": "南天门 · 城台、翼墙与关帝庙",
+   "position": [
+    26,
+    30,
+    42
+   ],
+   "target": [
+    0,
+    4.5,
+    -4
+   ],
+   "fov": 50
+  },
+  {
+   "id": "three_quarter",
+   "name": "南天门 · 东南俯瞰",
+   "position": [
+    12,
+    15,
+    22
+   ],
+   "target": [
+    0,
+    5,
+    -2
+   ],
+   "fov": 44
+  }
+ ],
+ "defaultCamera": "hero",
+ "orbit": {
+  "target": [
+   0,
+   4.5,
+   0
+  ],
+  "minDistance": 3,
+  "maxDistance": 90
+ },
+ "references": [
+  {
+   "file": "media/images/nantianmen-1.jpg",
+   "caption": "南天门城台与摩空阁（仰视）"
+  },
+  {
+   "file": "media/images/nantianmen-2.jpg",
+   "caption": "南天门正立面与券门"
+  },
+  {
+   "file": "media/images/nantianmen-3.jpg",
+   "caption": "南天门与摩空阁侧望"
+  },
+  {
+   "file": "media/images/nantianmen-4.jpg",
+   "caption": "门额「門 天 南」与楹联（右起阅读）"
+  }
+ ],
+ "inscriptions": [
+  {
+   "text": "南天門",
+   "kind": "plaque",
+   "reading": "right-to-left",
+   "displayLeftToRight": "門天南",
+   "where": "南天門城台券門上青底金字匾",
+   "evidence": "nantianmen-4 照片；tsgw 石刻库 1936 年 284×53cm"
+  },
+  {
+   "text": "門闢九霄 仰步三天勝跡",
+   "kind": "couplet_upper",
+   "where": "南天門右柱（觀者右）",
+   "evidence": "nantianmen-4；tsgw 2021 题联页"
+  },
+  {
+   "text": "階崇萬級 俯臨千嶂奇觀",
+   "kind": "couplet_lower",
+   "where": "南天門左柱（觀者左）",
+   "note": "tsgw 2026 南天门页作「千障奇觀」，无法确认",
+   "evidence": "nantianmen-4；tsgw 2021 题联页"
+  },
+  {
+   "text": "摩空閣",
+   "kind": "plaque",
+   "reading": "right-to-left (通例)",
+   "displayLeftToRight": "閣空摩",
+   "where": "摩空閣明間上",
+   "note": "照片过曝，字序无法确认，按通例右起；繁体",
+   "evidence": "tsgw 石刻库：民国王易门书刻 1936 年 67×145cm"
+  }
+ ],
+ "stats": {
+  "triangles": 45473,
+  "vertices": 76535,
+  "nodes": 10,
+  "primitives": 54,
+  "materials": 42,
+  "images": 17,
+  "textures": 65,
+  "baseColorTextures": 34,
+  "normalTextures": 31,
+  "alphaMASK": 2,
+  "bytes": 6971500,
+  "sha256": "90d284960f150e5456028f470685137f9b5de615cbb11d36984c4a6be6f32942"
+ },
+ "sourceProject": "models/v2/projects/batch-upper-a",
+ "notes": [
+  "1:1 米制：城台 9.65×6.26×4.7 m、椭圆券门 3.7×3.25 m、摩空阁重檐（下檐裙坡+上檐庑殿坡，金瓦）、两侧红翼墙、台地 34×36 m、关帝庙与台地石栏——完整复用 R2 审计通过的南天门建筑群。",
+  "门额「南天門」右起繁体（观者左→右 門 天 南）；楹联上联在观者右「門闢九霄 仰步三天勝跡」、下联左「階崇萬級 俯臨千嶂奇觀」（千嶂/千障有异说，采用 2021 题联页「千嶂」并注）；摩空阁额「摩空閣」右起繁体（照片过曝，字序按通例）；均据 research/v2/inscriptions.md §4。",
+  "细节：重檐上下檐 108 个瓦當、38 组斗拱带（蓝/金/赭）、瓦垄、戗脊、正脊吻、券圈 18 段石券、窗洞、红柱红墙、石基与台地石栏；贴图 17 images / 65 textures，42 材质（34 baseColorTexture、31 normalTexture、2 alphaMode MASK）。",
+  "未做：元《天門銘》碑（西南石棚）、清光緒柳堂《南天門銘》刻石、清乾隆《十八盤》詩刻、天街方向远景（留白）；雾/云未做。",
+  "场景两侧为 1.5 m 网格程序化崖壁（含针叶松、落石），非测绘；地形以本地点位局部推定。",
+  "注：摩空阁牌匾字序无法由照片确认（过曝），按传统通例右起；千嶂/千障、升/昇等异文详见 research."
+ ]
+}

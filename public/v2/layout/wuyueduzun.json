@@ -1,0 +1,182 @@
+{
+  "id": "wuyueduzun",
+  "name": "五岳独尊",
+  "glb": "v2/models/landmarks/wuyueduzun.glb",
+  "units": "m",
+  "dimensionsM": {
+    "x": 730.82,
+    "y": 46.15,
+    "z": 730.82
+  },
+  "bbox": {
+    "min": [
+      -335.41,
+      -31.36,
+      -385.41
+    ],
+    "max": [
+      395.41,
+      14.79,
+      345.41
+    ]
+  },
+  "coreBBox": {
+    "min": [
+      -11.8,
+      -0.6,
+      -8.5
+    ],
+    "max": [
+      13.0,
+      6.6,
+      17.0
+    ]
+  },
+  "elevationM": 1511,
+  "originNote": "局部米制坐标：+X 东、+Y 上、+Z 南。原点在五岳独尊石刻前石铺平台中心（主刻岩正面以南约 8.5 m），y=0 为平台地面，海拔约 1511 m（landmarks.seed.json）。GLB 根节点无缩放，1 单位=1 米。bbox 含四周 300–700 m 的远山与云海；coreBBox 为核心岩群与平台。",
+  "cameras": [
+    {
+      "id": "hero",
+      "name": "五岳独尊 · 正面人视",
+      "position": [
+        4.2,
+        2.0,
+        8.6
+      ],
+      "target": [
+        0.1,
+        2.0,
+        -2.6
+      ],
+      "fov": 50
+    },
+    {
+      "id": "detail",
+      "name": "五嶽獨尊 · 题刻近景",
+      "position": [
+        0.35,
+        1.92,
+        1.15
+      ],
+      "target": [
+        0.0,
+        1.86,
+        -2.8
+      ],
+      "fov": 32
+    },
+    {
+      "id": "group",
+      "name": "景观石群 · 东南侧",
+      "position": [
+        8.6,
+        3.4,
+        5.6
+      ],
+      "target": [
+        0.4,
+        1.8,
+        -2.6
+      ],
+      "fov": 46
+    },
+    {
+      "id": "clouds",
+      "name": "岱顶云海 · 东南远眺",
+      "position": [
+        8.4,
+        2.4,
+        5.0
+      ],
+      "target": [
+        42.0,
+        0.7,
+        26.0
+      ],
+      "fov": 56
+    },
+    {
+      "id": "aerial",
+      "name": "岱顶岩群 · 俯瞰",
+      "position": [
+        14.0,
+        13.5,
+        17.5
+      ],
+      "target": [
+        0.0,
+        1.2,
+        -2.0
+      ],
+      "fov": 42
+    }
+  ],
+  "defaultCamera": "hero",
+  "orbit": {
+    "target": [
+      0.2,
+      1.8,
+      -1.6
+    ],
+    "minDistance": 1.3,
+    "maxDistance": 90
+  },
+  "references": [],
+  "inscriptions": [
+    {
+      "text": "五嶽獨尊",
+      "layout": "楷书，竖排单列，字径约 55×42 cm，摩崖高 210 cm、宽 65 cm",
+      "evidence": "泰山景区官网《清光绪宗室玉构题“五岳独尊”刻石》；video frame t208；百度百科“五岳独尊石”",
+      "note": "清光绪丁未（1907）泰安府宗室玉构题；上款“光緒丁未孟夏”，下款“泰安府宗室玉構題”（款识位置为推定，照片不可辨）。"
+    },
+    {
+      "text": "昂頭天外",
+      "layout": "楷书，竖排单列，位于主刻右侧相邻岩面",
+      "evidence": "video frame t208（画面右侧）；百度百科“昂头天外”：光绪戊申（1908）五月顺德辛跃文（一作耀文）书，95×30 cm",
+      "note": "左右以 t208 为准（画面右侧）；有“在左侧”异说。"
+    },
+    {
+      "text": "登高壯觀天地寬",
+      "layout": "竖排单列，位于右侧大岩面（t208 可见）",
+      "evidence": "video frame t208；齐鲁晚报 2026 周边刻石名录",
+      "note": "逐字依 t208 与审计 §8.1 录文。"
+    },
+    {
+      "text": "絕頂",
+      "layout": "竖排，位于右侧岩面",
+      "evidence": "video frame t208",
+      "note": ""
+    },
+    {
+      "text": "仰觀俯察",
+      "layout": "竖排，位于主刻左侧岩面",
+      "evidence": "齐鲁晚报 2026 周边刻石名录（审计 §8.1）",
+      "note": "模型布置位置为推定。"
+    }
+  ],
+  "stats": {
+    "triangles": 37616,
+    "vertices": 44022,
+    "objects": 10,
+    "materials": 16,
+    "primitives": 18,
+    "bytes": 7736780,
+    "sha256": "4f88681f0020c9987834602edf998ba81634743811dfc7bd697dae2ee8612398",
+    "coloredPrimitives": 1,
+    "baseColorTex": 16,
+    "normalTex": 11,
+    "images": 22,
+    "alphaMASK": 3,
+    "alphaBLEND": 2
+  },
+  "sourceProject": "models/v2/projects/batch-summit-b",
+  "notes": [
+    "1:1 米制，无垂直夸张、无放大：主刻岩通高约 3.3 m（石群主石文献称 3.19 m），五嶽獨尊刻面 0.68×2.18 m（文献摩崖 2.10×0.65 m），字径约 0.55×0.42 m。",
+    "“五嶽獨尊”四字竖排单列、楷书繁体；“昂頭天外”在主刻右侧相邻岩面（以 video frame t208 为准），非“五岳之尊”（快活三里 1921 王普另刻），亦非“五岳独尊”简体。",
+    "周边岩面另刻“登高壯觀天地寬”“絕頂”“仰觀俯察”（t208 / 齐鲁晚报 2026 名录），位置为推定；其余“奇觀”“登峰造極”等未逐一核，不刻。",
+    "岩群形态、石台、台阶、栏边、松树为按 t208 与官网冬季照片（references/wuyueduzun-official.jpg）的推定复原，非测绘级；测量数据以文献尺寸为准，地形/树石为估算。",
+    "无专属实拍站图：data/media.json 无 wuyueduzun 条目，故 references 留空；核对用官方石刻页图与 t208 视频帧见 research/v2/batch-summit-b.md。",
+    "GLB 自包含：嵌入 baseColor + normal 贴图（题刻面为 720×2304/512×1536 独立贴图），无外部 URI；针叶为 alpha MASK 卡片，云海/雾气/日晕为 alpha BLEND 面片。",
+    "远山云海为氛围背景，不在实测范围；bbox 远大于核心石群。四个题刻面贴图为平面法线自发光感较弱的石面嵌板，与岩体交接处有轻微边界。"
+  ]
+}

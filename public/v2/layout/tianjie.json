@@ -1,0 +1,135 @@
+{
+ "id": "tianjie",
+ "name": "天街 · 岱顶崖上街市（天街坊 · 仿古街肆 · 云海石栏）",
+ "glb": "v2/models/landmarks/tianjie.glb",
+ "units": "m",
+ "dimensionsM": {
+  "x": 233.39,
+  "y": 65.56,
+  "z": 235.96
+ },
+ "bbox": {
+  "min": [
+   -83.39,
+   -37.39,
+   -24.93
+  ],
+  "max": [
+   150,
+   28.18,
+   211.03
+  ]
+ },
+ "originNote": "本地原点 = 天街坊（x=0）街心；街轴为 X 轴，+X 向东（往碧霞祠），+Z 向南（崖边/云海），+Y 上。y=0 为街面石铺。西端 x≈−22 为下 5 级石阶（−0.9 m）。",
+ "cameras": [
+  {
+   "id": "hero",
+   "name": "天街 · 天街坊（四柱三间三楼）与崖边街肆",
+   "position": [
+    -16,
+    7.2,
+    5
+   ],
+   "target": [
+    12,
+    2.6,
+    -2
+   ],
+   "fov": 42
+  },
+  {
+   "id": "aerial",
+   "name": "天街 · 俯瞰街肆—北崖—南栏—云海",
+   "position": [
+    -26,
+    30,
+    46
+   ],
+   "target": [
+    28,
+    0,
+    -3
+   ],
+   "fov": 36
+  },
+  {
+   "id": "street",
+   "name": "天街街心 · 仿古商铺/茶楼/招幌/石栏",
+   "position": [
+    20,
+    5.2,
+    2
+   ],
+   "target": [
+    52,
+    2.6,
+    -3
+   ],
+   "fov": 38
+  },
+  {
+   "id": "sea",
+   "name": "天街南栏 · 俯瞰云海与远山",
+   "position": [
+    30,
+    4.6,
+    4.4
+   ],
+   "target": [
+    48,
+    -6,
+    46
+   ],
+   "fov": 46
+  },
+  {
+   "id": "fang",
+   "name": "天街坊近景 · 盘龙石柱 · 武中奇题额「天街」右起",
+   "position": [
+    -13.5,
+    5.6,
+    2.6
+   ],
+   "target": [
+    0,
+    4.6,
+    0
+   ],
+   "fov": 42
+  }
+ ],
+ "defaultCamera": "hero",
+ "orbit": {
+  "target": [
+   20,
+   2,
+   -2
+  ],
+  "minDistance": 2,
+  "maxDistance": 300
+ },
+ "references": [],
+ "stats": {
+  "triangles": 65924,
+  "vertices": 105243,
+  "objects": 4,
+  "meshObjects": 4,
+  "materials": 20,
+  "textures": 39,
+  "images": 39,
+  "bytes": 5826740,
+  "normalTextureMaterials": 13,
+  "metallicRoughnessMaterials": 10,
+  "glbVersion": 2
+ },
+ "sourceProject": "models/v2/projects/batch-summit-a",
+ "notes": [
+  "无 media/images 专拍图（审计列入无实拍站）；参考为 research/v2/video-frames t206s-tianjiefang（天街坊）、t216s-tianjie-aerial、t318s-tianjie。故 references 留空。",
+  "天街坊：四柱三间三楼冲天式花岗岩石坊，1986 年在原坊旧址重建，武中奇题额「天街」二字（横额右起，t206 照片左→右「街 天」；《泰山区年鉴》）；4 根通天盘龙石柱、8 座戗柱石麒麟、正脊中央圆雕火焰 — 本模型逐项建模（盘龙柱为管状螺旋浮雕，石麒麟为简化石兽）。",
+  "天街：西起南天门、东止碧霞祠，长约 1 km（年鉴作 1 公里，另有 600 m 说）；本模型取 100 m 代表性街段 + 8 间仿古商铺/茶楼（北侧依崖，南侧石栏临云海），非全 1 km。",
+  "题刻：仅天街坊额「天街」（【A】t206 +【B】年鉴）。北侧岩壁题刻按审计「无具体录文→不要造」未刻字（岩壁仅做 rock_cliff 体块）。",
+  "商铺招牌/招幌未写字（无依据），以空白木牌 + 红灯笼示意；史志记明清商贩以笊篱、双升、棒槌为招牌，本模型未逐件制作。",
+  "南侧石栏（石望柱+栏板，post 2.4 m）沿崖边；崖下 rock_cliff 岩体 + cloud_sea alpha 云海 + 远山剪影。",
+  "体量：包络约 140 × 46 × 170 m（含云海/远山），街段本体 x −22..100、z −16..12；树 15 株（pine）。"
+ ]
+}

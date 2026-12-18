@@ -1,0 +1,161 @@
+{
+  "id": "hutian",
+  "name": "壶天阁",
+  "glb": "v2/models/landmarks/hutian.glb",
+  "units": "m",
+  "dimensionsM": {
+    "x": 84.0,
+    "y": 19.94,
+    "z": 69.0
+  },
+  "bbox": {
+    "min": [
+      -42.0,
+      -3.613,
+      -40.0
+    ],
+    "max": [
+      42.0,
+      16.323,
+      29.0
+    ]
+  },
+  "originNote": "本地原点 = 壶天阁拱洞中心门洞内盘道地面（y=0）；+X 东、+Y 上、+Z 南。南侧踏跺下至 y≈−2.4 m 前庭，北侧后院地面 y≈0；上层殿阁位于 y=4.75 墙顶之上。1 单位=1 m。",
+  "cameras": [
+    {
+      "id": "hero",
+      "name": "壶天阁·盘道仰望（略俯）",
+      "position": [
+        1.4,
+        5.6,
+        23.5
+      ],
+      "target": [
+        0.0,
+        4.3,
+        0.0
+      ],
+      "fov": 50
+    },
+    {
+      "id": "detail",
+      "name": "壶天阁·石匾与内联（近景）",
+      "position": [
+        0.5,
+        3.9,
+        10.0
+      ],
+      "target": [
+        0.0,
+        2.9,
+        3.95
+      ],
+      "fov": 54
+    },
+    {
+      "id": "oblique",
+      "name": "壶天阁·西南侧望（双柏与踏跺）",
+      "position": [
+        -13.5,
+        8.2,
+        15.5
+      ],
+      "target": [
+        0.2,
+        4.5,
+        1.2
+      ],
+      "fov": 45
+    },
+    {
+      "id": "yuanjun",
+      "name": "壶天阁·后院元君殿（瓊霄珠照）",
+      "position": [
+        2.8,
+        5.2,
+        -5.6
+      ],
+      "target": [
+        1.5,
+        3.2,
+        -14.6
+      ],
+      "fov": 56
+    },
+    {
+      "id": "aerial",
+      "name": "壶天阁·山门与元君殿全景",
+      "position": [
+        25.0,
+        21.0,
+        24.0
+      ],
+      "target": [
+        0.5,
+        4.0,
+        -4.0
+      ],
+      "fov": 42
+    }
+  ],
+  "defaultCamera": "hero",
+  "orbit": {
+    "target": [
+      0.0,
+      4.2,
+      0.0
+    ],
+    "minDistance": 4.0,
+    "maxDistance": 120.0
+  },
+  "references": [
+    {
+      "file": "media/images/hutian-1.jpg",
+      "caption": "壶天阁山门：壺天閣石匾、内联、拱券与双柏",
+      "credit": "泰山风景名胜区管理委员会",
+      "sourceUrl": "https://tsgw.taian.gov.cn/art/2018/5/5/art_363469_10321318.html"
+    },
+    {
+      "file": "media/images/hutian-2.jpg",
+      "caption": "盘路石阶仰视壶天阁：十字孔砖花墙与上层殿阁",
+      "credit": "泰山风景名胜区管理委员会",
+      "sourceUrl": "https://tsgw.taian.gov.cn/art/2018/5/5/art_363469_10321318.html"
+    },
+    {
+      "file": "media/images/hutian-3.jpg",
+      "caption": "壶天阁拱洞与石阶（全石拱门）",
+      "credit": "泰山风景名胜区管理委员会",
+      "sourceUrl": "https://tsgw.taian.gov.cn/art/2021/6/16/art_162237_10286433.html"
+    }
+  ],
+  "stats": {
+    "triangles": 47936,
+    "vertices": 66910,
+    "objects": 27,
+    "materials": 32,
+    "bytes": 12637608,
+    "meshObjects": 20,
+    "gltfAccessorVertices": 79914,
+    "textures": 68,
+    "images": 68,
+    "glbVersion": 2,
+    "normalTextures": 21,
+    "metallicRoughnessTextures": 17,
+    "baseColorTextures": 30,
+    "emissiveMaterials": 0,
+    "alphaMASK": 2,
+    "alphaBLEND": 0,
+    "externalImageUris": 0
+  },
+  "sourceProject": "models/v2/projects/batch-lower-b",
+  "notes": [
+    "1:1 米制：+X 东 / +Y 上 / +Z 南；原点 = 拱洞中心门洞内地坪（y = 0）。南侧踏跺下至 y ≈ −2.4 m，北侧后院地面 y ≈ 0。",
+    "实测形制（《泰安历史文化遗迹志》壶天阁条）：下层 12 层条石，东西 14.5 m × 高 4.75 m × 进深 7.95 m（北 2.4 m 后拓）；拱形门洞宽 3.5 m × 高 3.1 m；上层殿阁 3 间 10×5.4 m、通高 5.9 m、九脊歇山、黄琉璃瓦；正北元君殿 3 间 11.5×7.2 m、通高 7.46 m、台基 0.8 m。",
+    "匾联：石匾「壺天閣」右起（hutian-1 照片左→右 閣 天 壺；《泰安历史文化遗迹志》记为乾隆题）。内联（hutian-1 裁切核对）：观者右「登此山一半已是壺天」、观者左「造極頂千重尚多福地」；平仄与通常上仄下平相反，照实物。外联：右「壺天日月開靈境」、左「盤路風雲入翠微」（据《泰安历史文化遗迹志》，左右按仄起平收推定）。",
+    "上层「三清殿」为楼殿名称（百度百科，1993 年重修改建，C 级），非已证古匾；元君殿额「瓊霄珠照」取《泰山道里记》所记乾隆题额（《泰安历史文化遗迹志》引，无照片）。",
+    "双柏：照片 hutian-1/2/3 可见两株古柏生自墙顶石缝、根沿条石下垂；本模型以程序化柏树 + 根系表现（estimated，非测绘）。十字孔砖花墙据「阁楼前面有南向廊，前砌十字孔砖墙」制作，排布为示意。",
+    "上层 1980 年复原重建（1979 设计）；「九脊歇山」与百度百科「重檐歇山」异文，本模型取单檐歇山。东侧小台阶、石阶数量、山石与树木位置为示意。",
+    "PBR：嵌入 baseColor + normal；条石墙 ashlar_blue 贴图 + 材质内嵌；拱券橙红为褪色朱漆（stone_cinnabar）。",
+    "相机 fov 为垂直视场角；成图在 models/v2/projects/batch-lower-b/hutian/renders/（1280×720 EEVEE）。"
+  ]
+}

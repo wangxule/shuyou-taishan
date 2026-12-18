@@ -53,7 +53,7 @@ for (const id of pilotIds) {
   if (existsSync(gp)) {
     const g = parseGlb(gp); let tris = 0
     for (const m of g.meshes || []) for (const p of m.primitives || []) {
-      if ((p.mode ?? 4) !== 4 || !p.attributes?.POSITION) continue
+      if ((p.mode ?? 4) !== 4 || p.attributes?.POSITION === undefined) continue
       tris += Math.floor((p.indices !== undefined ? g.accessors[p.indices].count : g.accessors[p.attributes.POSITION].count) / 3)
     }
     ok(tris > 50000, id + ': GLB triangle count >50k (got ' + tris + ')')

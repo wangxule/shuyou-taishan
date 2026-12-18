@@ -371,12 +371,14 @@ export function parsePilotProse(
       }
     }
   }
+  const quote = rec ? str(rec.quote) : undefined
   return {
     title: (rec && (str(rec.title) ?? str(rec.name))) ?? fallbackTitle,
     paragraphs: paragraphs.length ? paragraphs : fallbackParagraphs,
     facts,
     visitingNotes: notes,
     sources,
+    quote,
   }
 }
 
