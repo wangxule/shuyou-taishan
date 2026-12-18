@@ -1,0 +1,114 @@
+{
+  "id": "taishan-panorama",
+  "title": "泰山 · 全景数字沙盘",
+  "subtitle": "300×300 DEM 地形 · 1536² 卫星影像 · 红门御道金线",
+  "file": "models/taishan-panorama.glb",
+  "layout": "models/panorama-layout.json",
+  "reviewImage": "models/panorama-review.jpg",
+  "triangles": 184882,
+  "vertices": 94370,
+  "objects": 17,
+  "materials": 7,
+  "bytes": 6227316,
+  "builtAt": "2026-12-18T06:12:00.989Z",
+  "iterations": 7,
+  "planParts": 11,
+  "evidence": 11,
+  "referenceCount": 5,
+  "notes": [
+    "真实 DEM：data/terrain.json 512×512 uint16 LE（118–1521 m，约 46 m/px，bbox 23.7×23.6 km）。σ=0.65 px 轻高斯平滑后采样为 300×300 顶点 / 178,802 三角面；垂直夸张 5.91×，y = 0.15 + (elev−118)×9.8/1403，地形 y 0.157–9.890。",
+    "1536×1536 Esri World Imagery 卫星影像以同一 bbox 线性 UV 内嵌 GLB（933,293 B JPEG）；另内嵌 256×512 岩层裙边 PNG（99,477 B）。方向已验证：最高顶点 UV→lon 117.10588, lat 36.25594，与 highestDemPoint 一致；北=-Z（three.js Y-up）。",
+    "26 个 hotspots 为 glTF/three.js 坐标（X 东、Y 上、Z 南）的三角网格地表 +0.42 u 锚点；6 个相机预设（overview / summit / nantianmen / zhongtianmen / hongmen / daimiao），默认 overview=全景总览。",
+    "红门御道金线沿 26 站经纬度 centripetal Catmull-Rom 样条贴 DEM 取高（半径 0.04 u 发光金管，9 颗金珠）；它是站点连线近似，不是实测步道中心线或台阶折返。",
+    "双层深色石质台座 31.1×30.98×1.45 u + 岩层切面裙边 + 3 道细金镶边；EEVEE 预览用 1024×512 暮色天空 + 3 Sun + 6 相机（不导出 GLB）。",
+    "DEM 最高 1521 m 比玉皇顶官方 1532.7 m 低 18.6 m（玉皇顶采样 1514.1 m）；模型未虚构抬升到官方海拔。",
+    "本会话的 blender_anything_run 工具未转发 engine 参数（render.log 无 --engine），EEVEE 预览由同一 plugins 的 ba_blender.py 以 --engine eevee 直接渲染（renders/iter-07-eevee、renders/presets-v7、renders/hero）；review compare 与 export 均通过插件工具完成。"
+  ],
+  "projectDir": "models/projects/taishan-panorama",
+  "projectDirAbs": "D:\\project\\opensource\\shuyou-taishan\\models\\projects\\taishan-panorama",
+  "sha256": "d1d1fe13e2c9caa1d0a85599007fa7bd77c19fce804f36eb878ccc51bf96c912",
+  "hotspots": 26,
+  "cameraPresets": 6,
+  "defaultPreset": "overview",
+  "bbox": {
+    "min": [
+      -15.55,
+      -1.45,
+      -15.4909
+    ],
+    "max": [
+      15.55,
+      10.0331,
+      15.4909
+    ]
+  },
+  "terrain": {
+    "gridVertices": 300,
+    "triangleCount": 178802,
+    "demWidth": 512,
+    "demHeight": 512,
+    "demElevationMinM": 118,
+    "demElevationMaxM": 1521,
+    "smoothedGridMaxY": 9.8902,
+    "yBase": 0.1569,
+    "footprintX": 28,
+    "footprintZ": 27.8819,
+    "metresPerUnit": 846.43,
+    "metresPerUnitVertical": 143.16,
+    "verticalExaggeration": 5.912,
+    "demSmoothingSigmaPx": 0.65,
+    "lonLatToXZ": {
+      "x": "(lon - 117.114257815) / 0.26367187 * 28.0",
+      "z": "(36.244200865 - lat) / 0.21265229 * 27.8819",
+      "north": "-Z (so latMax is at z = -13.9409; south at +13.9409)"
+    }
+  },
+  "textures": [
+    {
+      "name": "satellite",
+      "role": "terrain baseColor",
+      "mime": "image/jpeg",
+      "width": 1536,
+      "height": 1536,
+      "bytes": 933293,
+      "embedded": true
+    },
+    {
+      "name": "skirt_strata",
+      "role": "cut-block strata baseColor",
+      "mime": "image/png",
+      "width": 256,
+      "height": 512,
+      "bytes": 99477,
+      "embedded": true
+    }
+  ],
+  "extensionsUsed": [
+    "KHR_materials_emissive_strength"
+  ],
+  "glb": {
+    "gltfVersion": "2.0",
+    "generator": "Khronos glTF Blender I/O v5.2.40",
+    "nodes": 17,
+    "meshes": 17,
+    "primitives": 17,
+    "hasCameras": false,
+    "hasLights": false,
+    "animations": 0,
+    "scene": 1
+  },
+  "compareSheet": "models/projects/taishan-panorama/reviews/compare-02.jpg",
+  "report": "models/projects/taishan-panorama/deliverables/REPORT.md",
+  "scene": "models/projects/taishan-panorama/scene.blend",
+  "buildScript": "models/projects/taishan-panorama/build.py",
+  "attribution": {
+    "elevation": "Terrain Tiles by Mapzen/Tilezen via AWS Open Data (SRTM, NASA)",
+    "imagery": "Esri, Maxar, Earthstar Geographics, and the GIS User Community",
+    "note": "Official guide map and real photos were used as references only and are not embedded in the GLB."
+  },
+  "limits": [
+    "DEM 1521 m vs official 1532.7 m; vertical exaggeration 5.91×.",
+    "Route gold line follows the stop chain, not the surveyed footpath; 4 stop coordinates are placeholders.",
+    "No buildings, trees, signs or labels; satellite texture is 15.4 m/px and gets soft at close-ups."
+  ]
+}

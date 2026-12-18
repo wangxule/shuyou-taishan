@@ -1,7 +1,66 @@
 {
-  "models": [],
+  "generatedAt": "2026-12-18T06:25:34.912Z",
   "plugin": {
     "name": "dsh-blender-anything",
-    "repo": "https://github.com/wangxule/dsh-blender-anything"
+    "version": "0.2.0",
+    "repo": "https://github.com/wangxule/dsh-blender-anything",
+    "release": "https://github.com/wangxule/dsh-blender-anything/releases/tag/v0.2.0",
+    "pr": "https://github.com/awesome-dsh-plugin/awesome-dsh-plugin/pull/24208",
+    "caseStudy": "https://github.com/wangxule/dsh-blender-anything/blob/main/docs/case-study-shuyou-taishan.md"
+  },
+  "models": [
+    {
+      "id": "taishan-panorama",
+      "title": "泰山 · 全景数字沙盘",
+      "subtitle": "300×300 DEM 地形 · 1536² 卫星影像 · 红门御道金线",
+      "description": "以 512×512 SRTM 高程生成 300×300 的地形网格，并把 1536×1536 卫星影像贴回山体；含岩层裙边、双层石质台座、红门御道金线与 26 个坐标锚点。真实 DEM 垂直夸张 5.91×。",
+      "file": "models/taishan-panorama.glb",
+      "layout": "models/panorama-layout.json",
+      "reviewImage": "models/panorama-review.jpg",
+      "triangles": 184882,
+      "vertices": 94370,
+      "objects": 17,
+      "materials": 7,
+      "bytes": 6227316,
+      "builtAt": "2026-12-18T06:12:00.989Z",
+      "iterations": 7,
+      "planParts": 11,
+      "evidence": 11,
+      "referenceCount": 5,
+      "projectDir": "models/projects/taishan-panorama",
+      "notes": [
+        "真实 DEM：data/terrain.json 512×512 uint16 LE（118–1521 m，约 46 m/px，bbox 23.7×23.6 km）。σ=0.65 px 轻高斯平滑后采样为 300×300 顶点 / 178,802 三角面；垂直夸张 5.91×，y = 0.15 + (elev−118)×9.8/1403，地形 y 0.157–9.890。",
+        "1536×1536 Esri World Imagery 卫星影像以同一 bbox 线性 UV 内嵌 GLB（933,293 B JPEG）；另内嵌 256×512 岩层裙边 PNG（99,477 B）。方向已验证：最高顶点 UV→lon 117.10588, lat 36.25594，与 highestDemPoint 一致；北=-Z（three.js Y-up）。",
+        "26 个 hotspots 为 glTF/three.js 坐标（X 东、Y 上、Z 南）的三角网格地表 +0.42 u 锚点；6 个相机预设（overview / summit / nantianmen / zhongtianmen / hongmen / daimiao），默认 overview=全景总览。",
+        "红门御道金线沿 26 站经纬度 centripetal Catmull-Rom 样条贴 DEM 取高（半径 0.04 u 发光金管，9 颗金珠）；它是站点连线近似，不是实测步道中心线或台阶折返。",
+        "双层深色石质台座 31.1×30.98×1.45 u + 岩层切面裙边 + 3 道细金镶边；EEVEE 预览用 1024×512 暮色天空 + 3 Sun + 6 相机（不导出 GLB）。",
+        "DEM 最高 1521 m 比玉皇顶官方 1532.7 m 低 18.6 m（玉皇顶采样 1514.1 m）；模型未虚构抬升到官方海拔。",
+        "本会话的 blender_anything_run 工具未转发 engine 参数（render.log 无 --engine），EEVEE 预览由同一 plugins 的 ba_blender.py 以 --engine eevee 直接渲染（renders/iter-07-eevee、renders/presets-v7、renders/hero）；review compare 与 export 均通过插件工具完成。"
+      ]
+    },
+    {
+      "id": "hongmen-route",
+      "title": "红门御道 · 二十六站 — 泰山长卷沙盘",
+      "subtitle": "",
+      "description": "沿真实站点相对位置与海拔抬升的 26 站数字长卷沙盘：从岱庙到日观峰·拱北石，包含 26 处可辨识的胜迹模型、连续石阶盘道、松林、云带与题刻匾额。",
+      "file": "models/hongmen-route.glb",
+      "layout": "models/route-layout.json",
+      "reviewImage": "models/route-review.jpg",
+      "triangles": 181449,
+      "vertices": 192277,
+      "objects": 33,
+      "materials": 33,
+      "bytes": 6157964,
+      "builtAt": "2026-12-18T14:22:29+08:00",
+      "iterations": 4,
+      "planParts": 32,
+      "evidence": 22,
+      "referenceCount": 19,
+      "projectDir": "models/projects/hongmen-route",
+      "notes": "EEVEE hero preview at public/models/route-review.jpg; 26 stop cameras validated in models/projects/hongmen-route/renders/cam-check/contact-sheet.jpg; 787 stair treads; vertex-coloured terrain (COLOR_0); 0 textures; 26 stations. GLB 6.16 MB (<15 MB target — efficient, no textures)."
+    }
+  ],
+  "verification": {
+    "note": "Counts come from the modelers' records and the app validation script re-parses the exported GLBs."
   }
 }

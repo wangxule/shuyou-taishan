@@ -31,7 +31,9 @@ export function SiteHeader({ view, overlay }: SiteHeaderProps) {
     if (!menuOpen) return
     const onKey = (event: KeyboardEvent) => { if (event.key === 'Escape') setMenuOpen(false) }
     window.addEventListener('keydown', onKey)
-    return () => window.removeEventListener('keydown', onKey)
+    const previousOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    return () => { window.removeEventListener('keydown', onKey); document.body.style.overflow = previousOverflow }
   }, [menuOpen])
 
   const go = (href: string) => { setMenuOpen(false); navigate(href) }

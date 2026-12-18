@@ -22,7 +22,8 @@ const PIPELINE = [
 const IMPROVEMENTS = [
   { tag: 'renderEngine', title: 'EEVEE 纹理预览', text: 'Workbench 看不见贴图与灯光；新增 renderEngine 配置与 run 的 engine 参数，让山体卫星影像、金属屋顶与阴影都能进入预览。' },
   { tag: 'max_video_frames', title: '长视频按需抽帧', text: '六分钟的参考视频默认 12 帧容易漏掉细节；ingest 现在支持单次覆盖 1–60 帧，长视频也能抽到关键节点。' },
-  { tag: 'case-study', title: '从一次真实大型项目反哺插件', text: '泰山项目暴露出的纹理预览、长视频抽样与布局导出需求，都已回到 dsh-blender-anything 的工具、测试与文档里。' },
+  { tag: 'lossless-json', title: '修掉 −0.0 的序列化陷阱', text: '地形视图的相机旋转值出现 −0.0，被 DSH 的 lossless JSON 校验拒绝；在取整路径中统一归一为 0.0，并加了回归测试。' },
+  { tag: 'case-study', title: '从一次真实大型项目反哺插件', text: '泰山项目暴露出的纹理预览、长视频抽样与负零序列化等需求，都已回到 dsh-blender-anything 的工具、测试与文档里。' },
 ]
 
 export function MakingPage({ stops, media, modelMeta }: MakingPageProps) {
@@ -97,7 +98,7 @@ export function MakingPage({ stops, media, modelMeta }: MakingPageProps) {
                 </div>
                 <div className="model-card__actions">
                   <button className="btn btn--ink" onClick={() => navigate(index === 0 ? '/home' : '/route')}>{index === 0 ? '看全景' : '走御道'} <ArrowUpRight size={15} /></button>
-                  <a className="btn btn--ghost-dark" href={asset(model.file)} download>下载 GLB <Boxes size={14} /></a>
+                  <a className="btn btn--ghost" href={asset(model.file)} download>下载 GLB <Boxes size={14} /></a>
                 </div>
               </div>
             </article>
@@ -111,7 +112,7 @@ export function MakingPage({ stops, media, modelMeta }: MakingPageProps) {
           <h2>山是真的，<br />建筑是「读」出来的。</h2>
           <p>全景地形使用 SRTM 高程（约 46 m 栅格）与 Esri World Imagery 卫星影像（约 15 m 像素），按经纬度与海拔一一对应。玉皇顶一带的 DEM 最高点约 1521 m，与通行海拔 1532.7 m 的差异来自 30 m 级 DEM 的平滑效应——我们在展示中保留了资料海拔，而不假装 DEM 是测绘图。</p>
           <p>红门御道的 26 站建筑没有测绘级图纸可依。我们用公开照片、官方导览图、地方志记载与类型学常识，把每座牌坊、殿宇、桥亭、石刻做成可辨识的数字沙盘意象：位置与海拔取自可查坐标，建筑尺度为可读性放大。它适合认识泰山，不可用于施工、导航或测量。</p>
-          <div className="making-craft__chips"><span>512 × 512 DEM 栅格</span><span>1536 × 1536 卫星贴图</span><span>26 站 · 4 章</span><span>{stops.length} 条景点档案</span><span>24 张实景图</span></div>
+          <div className="making-craft__chips"><span>512 × 512 DEM 栅格</span><span>1536 × 1536 卫星贴图</span><span>26 站 · 4 章</span><span>{stops.length} 条景点档案</span><span>{media?.images?.length || 39} 张实景图</span></div>
         </div>
         <div className="making-craft__visual">
           <div className="making-craft__frame"><img src={asset('models/panorama-review.jpg')} alt="泰山全景 DEM 模型预览" loading="lazy" onError={(event) => { (event.target as HTMLImageElement).style.display = 'none' }} /><span>全景 · 卫星影像贴图的 DEM 山体</span></div>

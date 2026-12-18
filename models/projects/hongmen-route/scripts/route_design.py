@@ -51,7 +51,7 @@ WAYPOINTS = [
 LON0, LAT0, XS, ZS = 117.115, 36.224, 400.0, 460.0
 Y0, KY = 0.80, 0.0120
 XMIN, XMAX = -13.5, 9.5
-ZMIN, ZMAX = -21.0, 17.5
+ZMIN, ZMAX = -23.0, 17.0
 
 # ---------------------------------------------------------------- path
 def catmull_rom_2d(P, n=18):
@@ -166,7 +166,9 @@ def build_height(x, z, hm=None, bbox=None):
     w = np.exp(-(d / 4.0) ** 2)
     hdem_w = hdem + (ypath - hdem) * w
     # --- dragon-spine: a crest that follows the imperial walkway and falls away on both flanks
-    fall = 0.10 + 0.58 * d ** 1.30 + 0.40 * np.maximum(d - 2.0, 0.0) ** 1.5
+    dwarp = 0.78 + 0.50 * fbm(x, z, 2.6, 3, 41)
+    dw = d * dwarp
+    fall = 0.10 + 0.58 * dw ** 1.30 + 0.40 * np.maximum(dw - 2.0, 0.0) ** 1.5
     h_ridge = ypath - fall
     # carry a fraction of the real DEM residual so local knolls / hollows still read
     resid = np.clip(hdem_w - ypath, -2.4, 2.4) * 0.42 * np.clip((d - 0.6) / 1.4, 0, 1)
@@ -174,10 +176,10 @@ def build_height(x, z, hm=None, bbox=None):
     # rocky relief: stronger away from the walkway; fluted gullies on the flanks
     rugged = fbm(x, z, 2.4, 4, 7, True) - 0.55
     fine = fbm(x, z, 0.72, 3, 23, False) - 0.5
-    amp = 0.30 + 1.05 * np.clip((d - 0.6) / 3.5, 0, 1)
-    h = h + rugged * amp + fine * 0.20 * np.clip(d / 1.5, 0, 1)
-    gul = np.abs(np.sin((x * 0.9 + z * 0.45) + 2.2 * value_noise(x, z, 2.1, 31)))
-    h = h - 0.50 * (1 - gul) ** 2 * np.clip((d - 1.1) / 2.0, 0, 1) * np.clip(1 - (d - 4.5) / 5.0, 0, 1)
+    amp = 0.32 + 1.15 * np.clip((d - 0.6) / 3.5, 0, 1)
+    h = h + rugged * amp + fine * 0.22 * np.clip(d / 1.5, 0, 1)
+    gul = np.abs(np.sin((x * 0.55 + z * 0.30) + 3.0 * value_noise(x, z, 2.4, 31)))
+    h = h - 0.22 * (1 - gul) ** 2 * np.clip((d - 1.3) / 2.5, 0, 1) * np.clip(1 - (d - 5.0) / 5.0, 0, 1)
     # far field: relax back into the real DEM so the massif keeps its natural shoulders
     wd = np.clip((d - 5.2) / 3.2, 0, 1) ** 2 * (3 - 2 * np.clip((d - 5.2) / 3.2, 0, 1))
     h = h * (1 - wd) + hdem_w * wd

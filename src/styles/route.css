@@ -104,7 +104,7 @@
   .route-rail { position: relative; inset: auto; width: auto; margin: 0 14px; max-height: none; flex: none; }
   .route-rail--left { display: none; }
   .route-rail--right { max-height: none; overflow: visible; }
-  .route-controls { position: absolute; top: calc(var(--header-h) + 10px); left: 14px; z-index: 12; }
+  .route-controls { position: absolute; top: calc(var(--header-h) + 86px); left: 14px; z-index: 12; }
   .route-view-tools { top: auto; bottom: 14px; right: 14px; }
   .route-bottom { position: relative; inset: auto; margin: 0 14px 20px; padding: 12px 10px 4px; }
   .elevation__title small { display: none; }
@@ -120,4 +120,11 @@
   .route-stage { height: 52svh; min-height: 350px; }
   .route-view-tools .btn--glass { min-height: 34px; padding: 0 10px; font-size: .68rem; }
   .route-rail__head h1 { font-size: 2.1rem; }
+}
+/* Mobile-only route heading (the left rail is hidden at this breakpoint). */
+.route-mobile-head { display: none; }
+@media (max-width: 860px) {
+  .route-mobile-head { display: flex; flex-direction: column; gap: 2px; padding: 6px 16px 0; }
+  .route-mobile-head strong { font-family: var(--serif); font-size: 1.8rem; letter-spacing: .08em; line-height: 1.25; }
+  .route-mobile-head small { font-size: .68rem; color: var(--muted); }
 }

@@ -74,6 +74,11 @@ export function RoutePage({ stops, routeInfo, layout, initialStopId }: RoutePage
 
   return (
     <main className="route-page">
+      <div className="route-mobile-head">
+        <p className="eyebrow eyebrow--gold">ROUTE 01 · THE HONGMEN WAY</p>
+        <strong>红门御道</strong>
+        <small>岱庙 → 玉皇顶 · {fmt(totalKm, 1)} km · {fmt(totalSteps)} + 级台阶</small>
+      </div>
       <div className="route-stage">
         <RouteScene stops={ordered} layout={layout} selectedId={selectedId} onSelect={(id) => { setAutoplay(false); selectStop(id) }} />
       </div>

@@ -52,7 +52,7 @@ export function RouteScene({ stops, layout, selectedId, onSelect }: RouteScenePr
     let sun: THREE.DirectionalLight | null = null
     let hemi: THREE.HemisphereLight | null = null
     let modelRoot: THREE.Object3D | null = null
-    let labels: Array<{ id: string; vector: THREE.Vector3 }> = []
+    let labels: Array<{ id: string; vector: THREE.Vector3; order: number }> = []
     let tween: { start: number; duration: number; fromPos: THREE.Vector3; toPos: THREE.Vector3; fromTarget: THREE.Vector3; toTarget: THREE.Vector3 } | null = null
     let worldRadius = 18
 
@@ -68,7 +68,7 @@ export function RouteScene({ stops, layout, selectedId, onSelect }: RouteScenePr
       renderer.toneMapping = THREE.ACESFilmicToneMapping
       renderer.toneMappingExposure = 1.12
       renderer.shadowMap.enabled = true
-      renderer.shadowMap.type = THREE.PCFSoftShadowMap
+      renderer.shadowMap.type = THREE.PCFShadowMap
       renderer.domElement.style.display = 'block'
       renderer.domElement.style.width = '100%'
       renderer.domElement.style.height = '100%'
@@ -81,7 +81,7 @@ export function RouteScene({ stops, layout, selectedId, onSelect }: RouteScenePr
     }
 
     scene = new THREE.Scene()
-    scene.fog = new THREE.FogExp2(0x091215, 0.012)
+    scene.fog = new THREE.FogExp2(0x091215, 0.006)
     camera = new THREE.PerspectiveCamera(34, 1, 0.05, 400)
     camera.position.set(13, 9, 19)
     scene.add(camera)
@@ -176,7 +176,7 @@ export function RouteScene({ stops, layout, selectedId, onSelect }: RouteScenePr
       const anchors = new Map(routeStops.map((stop) => [stop.id, stop]))
       labels = stops.map((stop) => {
         const anchor = anchors.get(stop.id)
-        return { id: stop.id, vector: anchor ? new THREE.Vector3(anchor.x, anchor.y, anchor.z) : new THREE.Vector3(0, 0, 0) }
+        return { id: stop.id, vector: anchor ? new THREE.Vector3(anchor.x, anchor.y, anchor.z) : new THREE.Vector3(0, 0, 0), order: stop.order }
       })
       const initialCamera = (layout?.overviewCamera as { position: [number, number, number]; target: [number, number, number] } | undefined) || routeStops[0]?.camera
       if (initialCamera) {
@@ -210,7 +210,14 @@ export function RouteScene({ stops, layout, selectedId, onSelect }: RouteScenePr
       const w = container.clientWidth
       const h = container.clientHeight
       const projected = new THREE.Vector3()
-      for (const label of labels) {
+      const selectedNow = selectedRef.current
+      const markerOrder = [...labels].sort((a, b) => {
+        if (a.id === selectedNow) return -1
+        if (b.id === selectedNow) return 1
+        return a.order - b.order
+      })
+      const placedMarkers: Array<{ x: number; y: number }> = []
+      for (const label of markerOrder) {
         const el = labelRefs.current.get(label.id)
         if (!el) continue
         projected.copy(label.vector).project(camera)
@@ -218,6 +225,11 @@ export function RouteScene({ stops, layout, selectedId, onSelect }: RouteScenePr
         if (!inView) { el.style.opacity = '0'; el.style.pointerEvents = 'none'; continue }
         const px = (projected.x * 0.5 + 0.5) * w
         const py = (-projected.y * 0.5 + 0.5) * h
+        const isSelected = label.id === selectedNow
+        const nearEdge = px < 16 || px > w - 16 || py < 86 || py > h - 18
+        const collides = placedMarkers.some((other) => Math.hypot(other.x - px, other.y - py) < 27)
+        if ((nearEdge || collides) && !isSelected) { el.style.opacity = '0'; el.style.pointerEvents = 'none'; continue }
+        placedMarkers.push({ x: px, y: py })
         el.style.opacity = '1'
         el.style.pointerEvents = 'auto'
         el.style.transform = `translate3d(${px.toFixed(1)}px, ${py.toFixed(1)}px, 0) translate(-50%, -50%)`

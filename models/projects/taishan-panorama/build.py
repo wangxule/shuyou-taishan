@@ -208,13 +208,6 @@ u_lin = np.linspace(0.0, 1.0, GRID_N)
 v_lin = np.linspace(0.0, 1.0, GRID_N)
 UU, VV = np.meshgrid(u_lin, v_lin)   # row = v (north -> south), col = u (west -> east)
 
-dx = np.clip(UU * DEM_W - 0.5, 0.0, DEM_W - 1.0)
-dy = np.clip(VV * DEM_H - 0.5, 0.0, DEM_H - 1.0)
-x0 = np.floor(dx).astype(np.int32); y0 = np.floor(dy).astype(np.int32)
-x1 = np.minimum(x0 + 1, DEM_W - 1); y1 = np.minimum(y0 + 1, DEM_H - 1)
-fx = dx - x0; fy = dy - y0
-ELEV = ((1 - fx) * (1 - fy) * hm[y0, x0] + fx * (1 - fy) * hm[y0, x1]
-        + (1 - fx) * fy * hm[y1, x0] + fx * fy * hm[y1, x1])
 SMOOTH_SIGMA = 0.65
 if SMOOTH_SIGMA > 0:
     _r = max(1, int(math.ceil(SMOOTH_SIGMA * 3)))
@@ -224,6 +217,14 @@ if SMOOTH_SIGMA > 0:
     _tmp = sum(_k[i] * _p[:, i:i + hm.shape[1]] for i in range(len(_k)))
     hm = sum(_k[i] * _tmp[i:i + hm.shape[0], :] for i in range(len(_k)))
     print("DEM gaussian smoothed sigma=%.2f px; elev range now %.1f..%.1f" % (SMOOTH_SIGMA, hm.min(), hm.max()))
+
+dx = np.clip(UU * DEM_W - 0.5, 0.0, DEM_W - 1.0)
+dy = np.clip(VV * DEM_H - 0.5, 0.0, DEM_H - 1.0)
+x0 = np.floor(dx).astype(np.int32); y0 = np.floor(dy).astype(np.int32)
+x1 = np.minimum(x0 + 1, DEM_W - 1); y1 = np.minimum(y0 + 1, DEM_H - 1)
+fx = dx - x0; fy = dy - y0
+ELEV = ((1 - fx) * (1 - fy) * hm[y0, x0] + fx * (1 - fy) * hm[y0, x1]
+        + (1 - fx) * fy * hm[y1, x0] + fx * fy * hm[y1, x1])
 ZGRID = BASE_Y + (ELEV - ELEV_MIN) * K        # Blender / glTF Y (up)
 XGRID = (UU - 0.5) * W
 ZGL = (VV - 0.5) * D                          # glTF Z (south positive)
@@ -599,8 +600,8 @@ cam_specs = [
     },
     {
         "id": "hongmen", "name": "红门 · 山麓",
-        "position": layout_pt(6.0, 12.8, 10.4),
-        "target": layout_pt(0.8, 2.5, -3.6),
+        "position": layout_pt(6.0, 12.5, 13.0),
+        "target": layout_pt(0.8, 2.3, 4.4),
     },
     {
         "id": "daimiao", "name": "岱庙 · 山城",
@@ -732,6 +733,7 @@ layout = {
             "metresPerUnitVertical": round((ELEV_MAX - ELEV_MIN) / (TOP_Y - BASE_Y), 2),
             "verticalExaggeration": round(EXAGGERATION, 3),
             "elevationToY": "y = 0.15 + (elevation_m - 118) * 9.8 / 1403",
+            "demSmoothing": "gaussian sigma 0.65 DEM px (~30 m) before 300-grid resampling",
         },
         "lonLatToXZ": {
             "x": "(lon - %.9f) / %.8f * %.1f" % (LON_MID, LON_SPAN, W),
@@ -747,6 +749,7 @@ layout = {
         "northNote": "North is -Z; the app default camera sits on +Z (south) and looks north. Overview camera is on +Z.",
         "datum": "SRTM / Mapzen terrain tiles; DEM max 1521 m vs official Yuhuangding 1532.7 m (-18.6 m).",
         "attribution": terrain.get("attribution", {}),
+        "preview": "EEVEE only: 1024x512 equirect dawn sky + 3 suns + 6 cameras; not exported to GLB",
     },
 }
 

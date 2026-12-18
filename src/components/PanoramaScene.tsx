@@ -17,6 +17,7 @@ export const MOOD_PALETTE: Record<Mood, { sun: number; sunIntensity: number; sky
 }
 
 const HOTSPOT_IDS = ['daimiao', 'daizongfang', 'hongmengong', 'zhongtianmen', 'shibapan', 'nantianmen', 'bixiaci', 'yuhuangding', 'riguanfeng']
+const HOTSPOT_PRIORITY = ['yuhuangding', 'nantianmen', 'shibapan', 'zhongtianmen', 'hongmengong', 'daimiao', 'bixiaci', 'daizongfang', 'riguanfeng']
 
 function makeCloudTexture(): THREE.CanvasTexture {
   const canvas = document.createElement('canvas')
@@ -101,7 +102,7 @@ export function PanoramaScene({ stops, layout, selectedId, onSelect, mood }: Pan
     let clouds: THREE.Sprite[] = []
     let cloudTexture: THREE.CanvasTexture | null = null
     let modelRoot: THREE.Object3D | null = null
-    let labels: Array<{ id: string; vector: THREE.Vector3 }> = []
+    let labels: Array<{ id: string; vector: THREE.Vector3; priority: number }> = []
     let tween: { start: number; duration: number; fromPos: THREE.Vector3; toPos: THREE.Vector3; fromTarget: THREE.Vector3; toTarget: THREE.Vector3 } | null = null
     let worldRadius = 16
     let destroyed = false
@@ -237,7 +238,7 @@ export function PanoramaScene({ stops, layout, selectedId, onSelect, mood }: Pan
       const anchors = new Map((layout?.hotspots || []).map((h) => [h.id, h]))
       labels = hotspotStops.map((stop) => {
         const anchor = anchors.get(stop.id)
-        return { id: stop.id, vector: anchor ? new THREE.Vector3(anchor.x, anchor.y, anchor.z) : new THREE.Vector3(0, 0, 0) }
+        return { id: stop.id, vector: anchor ? new THREE.Vector3(anchor.x, anchor.y, anchor.z) : new THREE.Vector3(0, 0, 0), priority: HOTSPOT_PRIORITY.indexOf(stop.id) }
       })
       setActivePreset(initial?.id || null)
       setLoading(false)
@@ -287,7 +288,22 @@ export function PanoramaScene({ stops, layout, selectedId, onSelect, mood }: Pan
       const w = container.clientWidth
       const h = container.clientHeight
       const projected = new THREE.Vector3()
-      for (const label of labels) {
+      const selectedNow = selectedIdRef.current
+      const order = [...labels].sort((a, b) => {
+        if (a.id === selectedNow) return -1
+        if (b.id === selectedNow) return 1
+        return a.priority - b.priority
+      })
+      const placed: Array<{ left: number; right: number; top: number; bottom: number }> = []
+      let copyBox: { left: number; right: number; top: number; bottom: number } | null = null
+      if (window.innerWidth <= 860) {
+        const copyEl = document.querySelector('.hero__copy')
+        if (copyEl) {
+          const rect = copyEl.getBoundingClientRect()
+          copyBox = { left: rect.left - 6, right: rect.right + 6, top: rect.top - 4, bottom: rect.bottom + 8 }
+        }
+      }
+      for (const label of order) {
         const el = labelRefs.current.get(label.id)
         if (!el) continue
         projected.copy(label.vector).project(camera)
@@ -295,9 +311,31 @@ export function PanoramaScene({ stops, layout, selectedId, onSelect, mood }: Pan
         if (!inView) { el.style.opacity = '0'; el.style.pointerEvents = 'none'; continue }
         const px = (projected.x * 0.5 + 0.5) * w
         const py = (-projected.y * 0.5 + 0.5) * h
+        const bw = el.offsetWidth || 110
+        const bh = el.offsetHeight || 32
+        const pad = 5
+        const attempts = [
+          { dx: 0, dy: -8, shift: 'translate(-50%, -100%)', left: px - bw / 2, top: py - bh - 8 },
+          { dx: 13, dy: -4, shift: 'translate(0, -50%)', left: px + 13, top: py - bh / 2 - 4 },
+          { dx: -13, dy: -4, shift: 'translate(-100%, -50%)', left: px - bw - 13, top: py - bh / 2 - 4 },
+          { dx: 0, dy: 15, shift: 'translate(-50%, 0)', left: px - bw / 2, top: py + 15 },
+        ]
+        let chosen: { shift: string; left: number; top: number } | null = null
+        for (const attempt of attempts) {
+          const box = { left: attempt.left - pad, right: attempt.left + bw + pad, top: attempt.top - pad, bottom: attempt.top + bh + pad }
+          const overlaps = placed.some((other) => box.left < other.right && box.right > other.left && box.top < other.bottom && box.bottom > other.top)
+          const outOfBounds = box.left < 8 || box.right > w - 8 || box.top < 80 || box.bottom > h - 10
+          const hidesCopy = Boolean(copyBox && box.left < copyBox.right && box.right > copyBox.left && box.top < copyBox.bottom && box.bottom > copyBox.top)
+          if (!overlaps && !outOfBounds && !hidesCopy) { chosen = attempt; placed.push(box); break }
+        }
+        if (!chosen && label.id === selectedNow) {
+          chosen = attempts[0]
+          placed.push({ left: chosen.left - pad, right: chosen.left + bw + pad, top: chosen.top - pad, bottom: chosen.top + bh + pad })
+        }
+        if (!chosen) { el.style.opacity = '0'; el.style.pointerEvents = 'none'; continue }
         el.style.opacity = '1'
         el.style.pointerEvents = 'auto'
-        el.style.transform = `translate3d(${px.toFixed(1)}px, ${py.toFixed(1)}px, 0) translate(-50%, -100%)`
+        el.style.transform = `translate3d(${px.toFixed(1)}px, ${py.toFixed(1)}px, 0) ${chosen.shift}`
       }
       renderer.render(scene, camera)
       raf = requestAnimationFrame(frame)

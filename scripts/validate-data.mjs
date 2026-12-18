@@ -63,7 +63,8 @@ media.videos.forEach((video) => {
 })
 ok(Boolean(media.officialMap?.file) && exists(media.officialMap.file), 'official map file missing')
 ok(exists('media/video/tsgw-xinhua-world-heritage.mp4'), 'official Xinhua video missing')
-ok(exists('research/video/reference-bv1vx1gycepf.mp4'), 'reference Bilibili download missing')
+if (exists('research/video/reference-bv1vx1gycepf.mp4')) ok(true, 'reference Bilibili download present')
+else console.log('  note: research/video reference download is gitignored (optional local research file)')
 
 ok(Number.isFinite(terrain.minElevation) && Number.isFinite(terrain.maxElevation), 'terrain stats')
 ok(exists('data/terrain/heightmap.bin') && exists('media/terrain/satellite.jpg'), 'terrain binaries')
@@ -85,8 +86,9 @@ for (const [glbRel, layoutRel] of requiredModels) {
     const gltf = JSON.parse(buf.subarray(20, 20 + jsonLen).toString('utf8').replace(/\0+$/, ''))
     const tri = (gltf.meshes || []).reduce((sum, mesh) => sum + (mesh.primitives || []).reduce((s, primitive) => { const accessor = gltf.accessors?.[primitive.indices ?? primitive.attributes?.POSITION]; return s + (accessor?.count ? Math.floor(accessor.count / 3) : 0) }, 0), 0)
     ok(tri > 100_000, `${glbRel} triangle count too low: ${tri}`)
-    ok((gltf.images || []).length > 0, `${glbRel} has no embedded image texture`)
-    console.log(`  ${glbRel}: ${(buf.length / 1048576).toFixed(2)} MB, ${tri.toLocaleString()} triangles, ${(gltf.nodes || []).length} nodes, ${(gltf.images || []).length} images`)
+    const vertexColored = (gltf.meshes || []).some((mesh) => (mesh.primitives || []).some((primitive) => primitive.attributes?.COLOR_0 !== undefined))
+    ok((gltf.images || []).length > 0 || vertexColored, `${glbRel} has neither embedded image texture nor vertex colours`)
+    console.log(`  ${glbRel}: ${(buf.length / 1048576).toFixed(2)} MB, ${tri.toLocaleString()} triangles, ${(gltf.nodes || []).length} nodes, ${(gltf.images || []).length} images, vertexColors=${vertexColored}`)
   }
   if (exists(layoutRel)) {
     const layout = read(layoutRel)

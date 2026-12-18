@@ -32,7 +32,7 @@ export const CHAPTER_META: ChapterMeta[] = [
     index: '03',
     name: '中天云梯',
     subtitle: '问天 · 松涛十八盘',
-    description: '中天门一分为二，云步桥的水声、五大夫松的旧事与十八盘的天梯，在此叠成泰山最陡峭的一段。',
+    description: '从中天门往上，云步桥的水声、五大夫松的旧事与十八盘的天梯，在此叠成泰山最陡峭的一段。',
     accent: '#dd8c60',
     glyph: '梯',
   },
