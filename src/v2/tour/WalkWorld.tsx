@@ -242,7 +242,6 @@ export function WalkWorld({
       let lookInit = false
       let lastFov = 0
       let lastNow = performance.now()
-      let detailId: string | null = null
       let detailSignature = ''
       let currentStage: GrandStage | null = null
       let camBack = WALK_CAM.hongmen.back
@@ -345,29 +344,14 @@ export function WalkWorld({
           lineGroup.visible = true
         }
 
-        // Detail LOD: only the stop we are walking toward is loaded, and only once the camera
-        // is near enough for its detail to read; the old station fades out when the next one
-        // takes over. Never more than one detailed station is targeted at a time.
-        if (live.mode === 'walk') {
-          let next: TourStop | null = null
-          for (const stop of stops) {
-            if (stop.distM >= curDist + 8) {
-              next = stop
-              break
-            }
-          }
-          const anchor = next ? anchors.find((item) => item.id === next!.id) : undefined
-          if (anchor) {
-            const d = Math.hypot(anchor.x - camera.position.x, anchor.y - camera.position.y, anchor.z - camera.position.z)
-            detailId = d <= 620 ? anchor.id : null
-          } else {
-            detailId = null
-          }
-        } else {
-          detailId = null
-        }
-
-        stage.update(dt, camera, null, detailId)
+        // Station-detail LOD is OFF in the walk beats (M5 regression fix). Several station GLBs
+        // carry large clipped terrain shells (e.g. 升仙坊's 76 m cliff patch) that read as
+        // floating dark shards from the aerial chase camera, and masking them is not reliable
+        // across all 26 models. Walk beats therefore keep only the 26 beacon sprites + gold trail;
+        // detailed GLBs stay on home selection (GrandWorld) and at dwell stops (StopStage).
+        // Passing preferredId = null (and detailRadius: 0) guarantees the station layer never
+        // auto-loads a nearest anchor during a walk.
+        stage.update(dt, camera, null, null)
         const stats = stage.stations.stats()
         const signature = (stats.detailId ?? '') + '|' + stats.detailState
         if (signature !== detailSignature) {
@@ -406,7 +390,7 @@ export function WalkWorld({
             anchors: anchorsRef.current,
             routeLine: null,
             mood: moodRef.current,
-            detailRadius: 480,
+            detailRadius: 0,
             showCity: false,
           })
           if (disposed) {

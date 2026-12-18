@@ -18,7 +18,7 @@
 | `src/v2/grand/views.ts` | 全山 / 山顶 / 红门 / 岱庙 四个机位 `grandViewPoses` |
 | `src/v2/grand/types.ts` | `GrandMood`、`GrandViewId`、`GRAND_MOODS`、`GRAND_VIEWS` |
 | `src/v2/grand/preview.tsx` + `grand-preview.html`（根目录临时文件） | 开发/自测用独立预览页（`/grand-preview.html?view=summit&mood=day&select=bixiaci`）；不属于构建入口 |
-| `src/v2/tour/WalkWorld.tsx` | 新版行走世界：同一 satellite stage + 章节跟拍机位 + 路线丝带 + 到站精模淡入 |
+| `src/v2/tour/WalkWorld.tsx` | 新版行走世界：同一 satellite stage + 章节跟拍机位 + 路线丝带（M5 起行走段不加载站精模，见 §8） |
 | `src/styles/grand.css` | `.gw-root`、`.gw-marker*` 标记、加载/错误/署名样式（GrandWorld 自身 import） |
 | `docs/v2/world-shots/*.png` | 本轮验证截图（见文末） |
 
@@ -81,7 +81,7 @@
 - **占位（永远都有，26 个）**：每个锚点上方 16 m 一个叠加发光 Sprite（按相机距离缩放，约恒为小光点）+ `GrandWorld` 里的 DOM 标记按钮（名称/海拔标签，自动避让；密集时屏幕空间螺旋散开，见 §6）。不做 26 个 GLB 的预加载。
 - **精模同一时刻最多 1 个目标**（`GrandStationLayer`）：
   - `GrandWorld`：有 `selectedId` → 选中站；否则 → 距相机 3D 距离 ≤ **5200 m** 的最近锚点；再否则无精模。`全山` 视角（≈14 km）所以只有光点；`山顶/岱庙` 视角或点标记选站后会加载一个精模。
-  - `WalkWorld`：只看**前方下一站**（`stops` 中 `distM ≥ curDist + 8` 的第一个），相机到其锚点的 3D 距离 ≤ **620 m** 时加载；走过后换下一站，旧站淡出。`intro/outro` 不加载（`preferredId = null`）。
+  - `WalkWorld`：**M5 起关闭**（`detailRadius: 0`、`preferredId = null`）。行走段只保留 26 个光点占位 + 金线；精模只在首页选站（`GrandWorld`）与停靠段 `StopStage` 展示。原因见 §8 M5 回归（部分站模型自带的高大、裁切生硬的场地地形壳在航拍机位下像漂浮碎片，无法可靠遮蔽）。
 - 加载：`fetch(asset(modelPath), { signal })` → `GLTFLoader.parseAsync(arrayBuffer)`；用 `AbortController` 取消过期请求；同一时刻只有一个请求；`parseAsync` 回来若已不是目标就丢弃并 `dispose`。
 - 淡入 0.6 s / 淡出 0.35 s：对 GLB 的（去重）材质记录原 `opacity/transparent`，淡入期间临时 `transparent = true`、`opacity = base × t`，到 1 后恢复；淡出到 0 后移除并释放 geometry / material / 内嵌纹理。
 - 精模根节点 `position = (anchor.x, anchor.y, anchor.z)`（不旋转、不缩放；布局机位同样以锚点平移）。加载后端到端显示状态写到 DOM 供 QA：`data-grand-detail`（站 id 或空）、`data-grand-detail-state`（`idle|loading|ready|error`）、`data-grand-loaded`（当前在场景里的详细站 id）、`data-grand-detail-state` 在 `WalkWorld` 的 `.tour-walk` 上同样存在。
@@ -167,7 +167,7 @@ import type { GrandWorldProps, GrandMood, GrandViewId } from '../v2/grand/GrandW
 | `daiding` 岱顶天街 | 50 | 210 | 420 | 46 | 天庭屋脊俯瞰 |
 
 - 相机 y = `max(centerline.cameraYAt(backDist) + up, 地面网格高 + 34)`，朝 `centerline` 前方 `ahead` 处（y = `cameraYAt + lift`）看；`lookVec` 用 `lerp` 平滑，`curDist` 用 7/s 平滑，章节切换时 `camUp/back/ahead/fov` 以 1.1/s 过渡；`fov` 从 56→章节值。
-- 到站精模：见 §3（下一站 ≤ 620 m 3D 距离时加载，一次一个）；`data-grand-detail*` 写在 `.tour-walk`。`#/tour` 的 `intro/outro` 不加载；`dwell` 由 `StopStage` 的 `PilotViewer` 展示真模型。
+- 到站精模：M5 起行走段**不加载**（`data-grand-detail=""`、`data-grand-detail-state="idle"`）；`dwell` 由 `StopStage` 的 `PilotViewer` 展示真模型（停靠过渡由 tour-ui 的叠化/推进处理）。首页 `GrandWorld` 的选站精模不受影响。
 - 保留：`centerline` 采样/海拔读数（tour-ui）、`curDist` 平滑/`>260 m` 跳变重置、`lookVec` 平滑、intro/outro 机位与 fov 34、`tour-walk__error` 结构、canvas 尺寸自适应。
 
 ## 8. 验证（2026-12-18）
@@ -189,11 +189,18 @@ Playwright（Chromium + SwiftShader，1440×900）实测：
 - `#/tour`：`t=314` → `huimaling/ready`；`t=340` → `zhongtianmen/ready`；`t=420` → `yunbuqiao/ready`；`t=690` → `bixiaci/ready`（截图 `world-shots/walk-314.png`、`walk-340.png`、`walk-690.png`；`walk-690` 可见碧霞祠精模嵌在山脊上）。全程 console error 0。
 - 截图清单（`docs/v2/world-shots/`）：`home-hero-dawn.png`、`grand-full-dawn.png`、`grand-hongmen-dawn.png`、`grand-daimiao-day.png`、`grand-summit-dawn.png`、`walk-314.png`、`walk-340.png`、`walk-690.png`。
 
+## 8. M5 回归修复（2026-12-18 23:34）
+
+- **现象**：`#/tour` 行走段 `t=551–560`（十八盘 → 升仙坊）时，`data-grand-detail='shengxianfang'`、`state=ready`，升仙坊模型自带的 76 m 高 `Shengxianfang_Terrain` 崖壁补片在航拍机位里成为画面中央一大块漂浮的深色锯齿碎片（`.tmp/m5-shibapan-probe.png`）。同理风险存在于其它自带地形壳的站（huimaling / shibapan / zhongtianmen / shengxianfang 等），无法对 26 个模型可靠地逐站遮蔽。
+- **修复（最小补丁，仅 `src/v2/tour/WalkWorld.tsx`）**：关闭行走段的站精模 LOD —— 不再挑选 `next stop`，`stage.update(dt, camera, null, null)`，`createGrandStage({ detailRadius: 0 })`。行走段保留卫星地形、天空/雾、章节航拍机位、金线丝带与 26 个光点占位。`GrandWorld` / `stations.ts` 未改，首页选站精模照旧。
+- **复测**（Playwright 1440×900，SwiftShader，`#/tour?t=…` 等 3.5 s）：`t=551` 距升仙坊 14 m、`t=560` 距升仙坊 209 m、`t=314` 回马岭、`t=340` 中天门、`t=420` 云步桥、`t=690` 碧霞祠 —— 全部 `data-grand-detail=""` / `state=idle`，画面只有卫星地形+金线+光点（无碎片），console error 0。截图：`docs/v2/world-shots/walk-551.png`、`walk-314.png`、`walk-690.png`。
+- `npx tsc --noEmit` = 0，`npm run build` = 0。
+
 ### 已知限制
 
 - 卫星影像 1536² ≈ 15.4 m/px，DEM 46 m；近景仍会偏软，这是数据分辨率上限（旧等高线版靠线稿掩盖了这一点，卫星版用航拍机位规避）。
 - 精模自带的地形壳与 DEM 可能有 10–100 m 级高差（如十八盘模型的岩壁），属模型本身的设计；只在这一站靠近/选中时出现。
 - 没有实时阴影（24 km 尺度 shadow map 无意义）；山体明暗来自 DEM 法线 + 太阳/半球光。
 - 城区是体量示意（不追求逐栋正确），灯点只在 dawn/dusk 显示；WalkWorld 关闭体量，只留卫星影像。
-- 详细 GLB 的加载耗时 ≈ 文件大小 + 解码/上传（bixiaci 17 MB 在 SwiftShader 下 ~4–6 s）；`loading` 期间显示占位光点，无错误。
+- 详细 GLB 的加载耗时 ≈ 文件大小 + 解码/上传（bixiaci 17 MB 在 SwiftShader 下 ~4–6 s）；`loading` 期间显示占位光点，无错误。行走段已于 M5 关闭精模加载（§8），所以途中只看到占位光点，精模在停靠段/首页选站出现。
 - 影像版权：Esri World Imagery（Esri, Maxar, Earthstar Geographics, and the GIS User Community）；高程 SRTM / AWS Terrain Tiles。`GrandWorld` 默认渲染一行小署名；home 传入 `attribution={false}` 并在页脚署名（已保留）。

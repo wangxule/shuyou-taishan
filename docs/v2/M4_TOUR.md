@@ -49,7 +49,7 @@
 - **开场**：`tour-cinema--intro` brush 大字「红门朝圣」+「会当凌绝顶，一览众山小」+「从岱庙中轴，到日观峰顶 · 二十六站，一程山水」+「自动播放中 · 随时可暂停、拖动进度，或点选任意一站」；world 1.7 s scale 1.09→1；上下 dark shade + 暗角 vignette + 金边。
 - **尾声**：`tour-cinema--outro`「山高水长」+「从岱庙到日观峰，一程山水，后会有期」。
 - HUD 0.6 s `tour-hud-in`；`prefers-reduced-motion` 下动画/过渡压到 0.01 ms。
-- 与 grand-world 的卫星大世界（新 WalkWorld 内部：卫星铺地、泰安城区、26 站 LOD、天空/光照）自动叠加生效；本文件仅传原 props。
+- 与 grand-world 的卫星大世界（新 WalkWorld 内部：卫星铺地、泰安城区、天空/光照、路线与站点光点；walk 阶段不再加载站点细节 GLB）自动叠加生效；本文件仅传原 props。
 
 ## 3. 验证（2026-12-18，最终集成树）
 
@@ -61,7 +61,13 @@
   - 390：`scrollWidth === innerWidth`（无横向溢出）；cinema / dwell / guide 可读。
   - 可见文本扫描：`#/tour` → M1/v2/v1/preview/1:1/精雕/机位/三角面/tris/layout/DATA CARD/模型档案/建模/中心线/尺度 **全部 false**；`#/pilot/zhongtianmen`、`#/pilot/daimiao` 同样 none；`a[href="#/making"]` = 0。
   - console error 0 / pageerror 0 / HTTP≥400 0（除无 favicon 的测试 harness）。
-- WalkWorld FINAL（23:02:12；章节化航拍追随：山麓 110/70/850/44°、红门 90/130/700/44°、中天 70/190/560/46°、岱顶 50/210/420/46°；LOD 仅下一站、620 m 内淡入）就是本轮截图所用版本。追加验证：`?t=314` → 前往回马岭、`?t=340` → 前往中天门、`?t=690` → 前往碧霞祠（碧霞祠 LOD 进入画面），console 0；intro/walk/dwell/cableway/outro/深链/390 复测通过。
+- WalkWorld FINAL（23:34:57：章节化航拍追随 山麓 110/70/850/44°、红门 90/130/700/44°、中天 70/190/560/46°、岱顶 50/210/420/46°；**walk 阶段站点细节 LOD 已关闭**——修复升仙坊 t=551–560 悬浮碎片后，行走只显示卫星地形、金路线与站点光点；停靠由 StopStage 负责）。M4 walk 截图已按该版重拍（walk t=150 / 530），t=551 复核无碎片；intro/walk/dwell/cableway/outro/深链/390 复测通过，console 0。
+
+## M5 更新（详见 M5_CINEMA.md）
+
+- 停靠镜头升级为「俯瞰 → 推近 → 穿门 / 入殿 / 登阶」序列：26 站、149 个 layout 镜头全部入镜；HUD 显示当前镜头标签与 `镜头 n/N`，底部为可点的镜头序列；可手动选镜并可「自动」恢复。
+- 十八盘：14 镜（俯瞰 → 9 段登阶 → 2 处刻石细看 → 回望），登阶镜头叠加第一人称步频起伏；TourPage hero 与 特别镜头 band 新增「第一人称·登十八盘」CTA。
+- 截图：`m5-tour-1440-cine-daimiao.png`、`m5-tour-1440-climb-shibapan.png`、`m5-tour-1440-cinecall.png`、`m5-tour-1440-hero-cta.png`、`m5-tour-390-climb.png`、`m5-cine-contact-26.jpg`（26 站联系表）。
 
 ## 4. 截图（`docs/v2/screenshots/`）
 

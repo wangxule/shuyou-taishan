@@ -5,6 +5,7 @@ import { fmtInt } from '../data'
 import type { TerrainCorners } from '../useV2Data'
 import type { TerrainData, WorldData } from '../types'
 import { ElevationProfile } from './ElevationProfile'
+import { CLIMB_STOP_ID, shortCameraName, shotsForStop } from './cinema'
 import { StopStage } from './StopStage'
 import { TourNarration } from './TourNarration'
 import { TourRoster } from './TourRoster'
@@ -152,53 +153,75 @@ export function TourPlayer({
   }
   const remainingWalkM = phase === 'walk' ? Math.max(0, walkEnd - distance) : 0
 
-  // ── dwell camera switching (auto-cycle + manual chips) ──
+  // ── dwell cinematic shots: all layout cameras, 俯瞰 → 推近 → 穿门 / 入殿 ──
+  const dwellLayout = dwellStop ? assets.get(dwellStop.id)?.layout : undefined
+  const shots = useMemo(() => {
+    if (!dwellStop) return []
+    const available = dwellLayout?.cameras?.map((camera) => camera.id) ?? null
+    return shotsForStop(dwellStop.id, dwellStop.cameras, available)
+  }, [dwellStop, dwellLayout])
   const [cameraState, setCameraState] = useState<{ stopId: string; index: number } | null>(null)
   const [cameraRequest, setCameraRequest] = useState<{ stopId: string; id: string; seq: number } | null>(null)
   const cameraSeqRef = useRef(0)
   const manualStopRef = useRef<string | null>(null)
-  const cameraIndexForStop =
-    dwellStop && cameraState?.stopId === dwellStop.id
-      ? Math.min(cameraState.index, Math.max(0, dwellStop.cameras.length - 1))
+  const dwellSpan = dwellStop ? Math.max(0.1, dwellStop.departT - dwellStop.arriveT) : 1
+  const autoShotIndex =
+    dwellStop && shots.length > 0
+      ? Math.min(shots.length - 1, Math.floor(clamp((now - dwellStop.arriveT) / dwellSpan, 0, 1) * shots.length))
       : 0
-  const activeCamId = dwellStop ? dwellStop.cameras[cameraIndexForStop] ?? dwellStop.cameras[0] : undefined
+  const shotIndex =
+    dwellStop && cameraState?.stopId === dwellStop.id
+      ? Math.min(cameraState.index, Math.max(0, shots.length - 1))
+      : autoShotIndex
+  const currentShot = shots[shotIndex] ?? null
   const cameraRequestForStop =
     dwellStop && cameraRequest && cameraRequest.stopId === dwellStop.id
       ? { id: cameraRequest.id, seq: cameraRequest.seq }
       : null
-  const dwellLayout = dwellStop ? assets.get(dwellStop.id)?.layout : undefined
   const cameraLabel = (id: string): string => dwellLayout?.cameras?.find((camera) => camera.id === id)?.name ?? id
+  const shortShotName = currentShot ? shortCameraName(cameraLabel(currentShot.camera)) : ''
+  const isClimbStop = dwellStop?.id === CLIMB_STOP_ID
+  const isClimbing = phase === 'dwell' && isClimbStop && currentShot?.role === '登阶'
+  const isManualShot = Boolean(dwellStop && manualStopRef.current === dwellStop.id)
 
-  const chooseCamera = (index: number) => {
-    if (!dwellStop) return
-    const cameras = dwellStop.cameras
-    if (cameras.length === 0) return
-    const nextIndex = clamp(index, 0, cameras.length - 1)
-    manualStopRef.current = dwellStop.id
+  const landOnShot = (index: number, markManual: boolean) => {
+    if (!dwellStop || shots.length === 0) return
+    const nextIndex = clamp(index, 0, shots.length - 1)
+    if (markManual) manualStopRef.current = dwellStop.id
     setCameraState({ stopId: dwellStop.id, index: nextIndex })
     cameraSeqRef.current += 1
-    setCameraRequest({ stopId: dwellStop.id, id: cameras[nextIndex], seq: cameraSeqRef.current })
+    setCameraRequest({ stopId: dwellStop.id, id: shots[nextIndex].camera, seq: cameraSeqRef.current })
+  }
+  const chooseShot = (index: number) => landOnShot(index, true)
+  const resumeAuto = () => {
+    manualStopRef.current = null
+    if (dwellStop) landOnShot(autoShotIndex, false)
   }
 
+  // Reset a manual choice when leaving the dwell so a later revisit starts from the sequence again.
   useEffect(() => {
-    if (phase !== 'dwell' || !dwellStop) return
-    const cameras = dwellStop.cameras
-    if (cameras.length < 2 || manualStopRef.current === dwellStop.id) return
-    const fraction = (now - dwellStop.arriveT) / Math.max(0.1, dwellStop.departT - dwellStop.arriveT)
-    let target = 0
-    if (cameras.length === 2) {
-      if (fraction >= 0.56) target = 1
-    } else {
-      if (fraction >= 0.32) target = 1
-      if (fraction >= 0.66) target = 2
+    if (phase !== 'dwell') {
+      manualStopRef.current = null
+      setCameraState(null)
     }
-    target = Math.min(target, cameras.length - 1)
-    if (target !== cameraIndexForStop) {
-      setCameraState({ stopId: dwellStop.id, index: target })
+  }, [phase])
+
+  // Advance the cinematic shot list with the dwell clock. The first frame adopts the shot
+  // matching the current time via initialCamera (no request), then each boundary requests
+  // the next layout camera through PilotViewer's tween.
+  useEffect(() => {
+    if (phase !== 'dwell' || !dwellStop || shots.length < 2) return
+    if (manualStopRef.current === dwellStop.id) return
+    if (cameraState?.stopId !== dwellStop.id) {
+      setCameraState({ stopId: dwellStop.id, index: autoShotIndex })
+      return
+    }
+    if (autoShotIndex !== cameraState.index) {
+      setCameraState({ stopId: dwellStop.id, index: autoShotIndex })
       cameraSeqRef.current += 1
-      setCameraRequest({ stopId: dwellStop.id, id: cameras[target], seq: cameraSeqRef.current })
+      setCameraRequest({ stopId: dwellStop.id, id: shots[autoShotIndex].camera, seq: cameraSeqRef.current })
     }
-  }, [now, phase, dwellStop, cameraIndexForStop])
+  }, [phase, dwellStop, shots, autoShotIndex, cameraState])
 
   // ── seeking ──
   const seekTo = useCallback(
@@ -430,7 +453,7 @@ export function TourPlayer({
   return (
     <section
       id="tour-player"
-      className={'tour-player tour-player--' + phase + (phase === 'cableway' ? ' tour-player--cableway' : '')}
+      className={'tour-player tour-player--' + phase + (phase === 'cableway' ? ' tour-player--cableway' : '') + (isClimbing ? ' tour-player--climb' : '')}
       aria-label="红门朝圣自动游览播放器"
     >
       <div className="tour-player__stage">
@@ -453,8 +476,9 @@ export function TourPlayer({
             <StopStage
               stop={dwellStop}
               asset={assets.get(dwellStop.id)}
-              initialCamera={dwellStop.cameras[0]}
+              initialCamera={currentShot?.camera ?? dwellStop.cameras[0]}
               cameraRequest={cameraRequestForStop}
+              climbing={isClimbing}
               onCameraChange={() => undefined}
               onRetry={() => retryAsset(dwellStop.id)}
             />
@@ -480,9 +504,26 @@ export function TourPlayer({
             {(phase === 'dwell' || phase === 'walk') && (
               <>
                 <div className="tour-hud tour-hud--top" key={'top:' + phase + ':' + (dwellStop?.id ?? '')}>
-                  <div className="tour-hud__chapter">
-                    <span className="tour-hud__chapno">{chapter ? '第 ' + chapter.order + ' 章' : '行走'}</span>
-                    <span className="tour-hud__chapname">{chapter?.name ?? ''}</span>
+                  <div className="tour-hud__topleft">
+                    <div className="tour-hud__chapter">
+                      <span className="tour-hud__chapno">{chapter ? '第 ' + chapter.order + ' 章' : '行走'}</span>
+                      <span className="tour-hud__chapname">{chapter?.name ?? ''}</span>
+                    </div>
+                    {phase === 'dwell' && currentShot && (
+                      <div
+                        key={shotIndex}
+                        className={'tour-shotnow' + (isClimbStop ? ' tour-shotnow--climb' : '')}
+                        data-shot-index={shotIndex}
+                        data-shot-camera={currentShot.camera}
+                        data-shot-role={currentShot.role}
+                        data-shot-count={shots.length}
+                      >
+                        <span className="tour-shotnow__role">{currentShot.role}</span>
+                        <span className="tour-shotnow__no">镜头 {String(shotIndex + 1).padStart(2, '0')} / {String(shots.length).padStart(2, '0')}</span>
+                        {shortShotName && <span className="tour-shotnow__name">{shortShotName}</span>}
+                        {isClimbStop && <span className="tour-shotnow__climb">第一人称 · 登十八盘</span>}
+                      </div>
+                    )}
                   </div>
                   <div className="tour-hud__topright">
                     {phase === 'dwell' && dwellStop ? (
@@ -509,21 +550,25 @@ export function TourPlayer({
                       </>
                     )}
                   </div>
-                  {phase === 'dwell' && dwellStop && dwellStop.cameras.length > 1 && (
-                    <div className="tour-camchips" role="group" aria-label="本站观景视角">
-                      {dwellStop.cameras.map((id, index) => (
+                  {phase === 'dwell' && dwellStop && shots.length > 1 && (
+                    <div className={'tour-shots' + (shots.length > 6 ? ' tour-shots--dense' : '')} role="group" aria-label="本站镜头序列：俯瞰到入殿">
+                      {shots.map((shot, index) => (
                         <button
-                          key={id}
+                          key={shot.camera + ':' + index}
                           type="button"
-                          className={'tour-camchip' + (index === cameraIndexForStop ? ' is-active' : '')}
-                          aria-pressed={index === cameraIndexForStop}
-                          title={cameraLabel(id)}
-                          onClick={() => chooseCamera(index)}
+                          className={'tour-shot' + (index === shotIndex ? ' is-active' : '')}
+                          aria-pressed={index === shotIndex}
+                          aria-label={'镜头 ' + (index + 1) + '：' + shot.role + ' · ' + cameraLabel(shot.camera)}
+                          title={shot.role + ' · ' + cameraLabel(shot.camera)}
+                          onClick={() => chooseShot(index)}
                         >
-                          <span className="tour-camchip__no">视角 {String(index + 1).padStart(2, '0')}</span>
-                          <span className="tour-camchip__name">{cameraLabel(id)}</span>
+                          <span className="tour-shot__no">{String(index + 1).padStart(2, '0')}</span>
+                          <span className="tour-shot__role">{shot.role}</span>
                         </button>
                       ))}
+                      {isManualShot && (
+                        <button type="button" className="tour-shot tour-shot--auto" onClick={resumeAuto} title="继续自动镜头">自动</button>
+                      )}
                     </div>
                   )}
                 </div>

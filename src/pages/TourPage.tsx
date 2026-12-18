@@ -115,6 +115,9 @@ export function TourPage({ initialStopId = null, initialT = null }: TourPageProp
               <button type="button" className="btn btn--gold" onClick={scrollToPlayer}>
                 开始游览 <ArrowDown size={15} />
               </button>
+              <a className="btn btn--ghost tour-hero__climb" href="#/tour?stop=shibapan" onClick={() => jumpFromPage('shibapan')}>
+                <Footprints size={14} /> 第一人称·登十八盘
+              </a>
               <a className="btn btn--ghost" href="#/routes">
                 全山路线 <ArrowUpRight size={14} />
               </a>
@@ -230,6 +233,26 @@ export function TourPage({ initialStopId = null, initialT = null }: TourPageProp
           ) : (
             <p className="tour-chapters__pending" role="status">行程载入后显示四章索引…</p>
           )}
+        </div>
+      </section>
+
+      <section className="tour-cinecall" aria-labelledby="tour-cinecall-title">
+        <div className="tour-shell">
+          <div className="tour-cinecall__inner">
+            <div className="tour-cinecall__copy">
+              <p className="eyebrow eyebrow--gold"><span className="eyebrow__line" />SPECIAL SHOT · 特别镜头</p>
+              <h2 id="tour-cinecall-title">一步一阶，<em>登十八盘。</em></h2>
+              <p>
+                从「开山」到「南天门」，九段登阶镜头贴着一级级石阶往上走：慢十八盘、不紧不慢又十八盘、紧十八盘——抬头是南天门，回头是来路。
+              </p>
+            </div>
+            <div className="tour-cinecall__action">
+              <a className="btn btn--gold" href="#/tour?stop=shibapan" onClick={() => jumpFromPage('shibapan')}>
+                <Footprints size={15} /> 第一人称·登十八盘
+              </a>
+              <span>跳到第 18 站，开始登阶</span>
+            </div>
+          </div>
         </div>
       </section>
 

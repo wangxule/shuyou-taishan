@@ -315,6 +315,60 @@
 .tour-camchip.is-active { border-color: var(--gold); background: rgba(227, 191, 128, 0.17); }
 .tour-camchip.is-active .tour-camchip__no { color: var(--gold-strong); }
 
+/* ── M5: per-stop cinematic shot label, shot rail, 十八盘 climb cadence ── */
+.tour-hud__topleft { display: flex; flex-direction: column; align-items: flex-start; gap: 7px; min-width: 0; }
+.tour-shotnow {
+  display: inline-flex; align-items: center; flex-wrap: wrap; gap: 4px 8px;
+  padding: 4px 9px 4px 4px; border: 1px solid rgba(240, 232, 215, 0.2); border-radius: 2px;
+  background: rgba(6, 12, 14, 0.58); backdrop-filter: blur(10px);
+  font-size: 0.58rem; letter-spacing: 0.06em; color: rgba(241, 235, 220, 0.72);
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.8);
+  animation: tour-shot-in 0.35s ease both;
+}
+@keyframes tour-shot-in { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: translateY(0); } }
+.tour-shotnow__role {
+  display: inline-flex; align-items: center; height: 22px; padding: 0 7px;
+  background: var(--gold); color: #141a12; font-family: var(--serif); font-weight: 600;
+  font-size: 0.66rem; letter-spacing: 0.12em; text-shadow: none;
+}
+.tour-shotnow__no { color: var(--gold-strong); font-variant-numeric: tabular-nums; letter-spacing: 0.1em; }
+.tour-shotnow__name { max-width: 190px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tour-shotnow__climb {
+  padding: 2px 6px; border: 1px solid rgba(189, 72, 45, 0.65); background: rgba(189, 72, 45, 0.22);
+  color: #f3d4c2; font-size: 0.52rem; letter-spacing: 0.08em; white-space: nowrap;
+}
+.tour-shotnow--climb { border-color: rgba(189, 72, 45, 0.55); }
+
+.tour-shots { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 4px; max-width: 68%; }
+.tour-shot {
+  display: inline-flex; align-items: center; gap: 4px; padding: 4px 7px;
+  border: 1px solid rgba(240, 232, 215, 0.2); border-radius: 2px;
+  background: rgba(6, 12, 14, 0.62); backdrop-filter: blur(10px);
+  color: rgba(241, 235, 220, 0.62); font-size: 0.58rem; letter-spacing: 0.05em; line-height: 1.2;
+  transition: border-color 0.2s, background 0.2s, color 0.2s;
+}
+.tour-shot:hover { border-color: rgba(227, 191, 128, 0.65); color: var(--cream); }
+.tour-shot__no { font-size: 0.48rem; opacity: 0.68; font-variant-numeric: tabular-nums; }
+.tour-shot__role { font-family: var(--serif); font-size: 0.64rem; letter-spacing: 0.06em; white-space: nowrap; }
+.tour-shot.is-active { border-color: var(--gold); background: rgba(227, 191, 128, 0.22); color: var(--gold-strong); }
+.tour-shot.is-active .tour-shot__no { opacity: 1; color: var(--gold-strong); }
+.tour-shot--auto { color: var(--gold-strong); border-style: dashed; }
+.tour-shots--dense .tour-shot { padding: 4px 5px; }
+.tour-shots--dense .tour-shot__role { display: none; }
+
+/* 十八盘 first-person climb: step cadence on the stop layer */
+.tour-pilot--climb {
+  animation: tour-climb-bob 0.4s ease-in-out infinite alternate;
+  will-change: transform;
+}
+@keyframes tour-climb-bob {
+  from { transform: translate3d(0, 0, 0) rotate(0deg) scale(1); }
+  to { transform: translate3d(0, -4px, 0) rotate(-0.18deg) scale(1.012); }
+}
+.tour-player--climb .tour-stage__shade {
+  background: linear-gradient(to bottom, rgba(4, 9, 11, 0.56) 0%, rgba(4, 9, 11, 0) 22%, rgba(4, 9, 11, 0) 50%, rgba(4, 9, 11, 0.88) 100%);
+}
+
 /* ── aside: narration + roster ── */
 .tour-player__nowwrap {
   flex: none; overflow: visible;
@@ -544,6 +598,28 @@
 }
 .tour-guide__ribbon svg { color: rgba(227, 191, 128, 0.55); flex: none; }
 
+/* ── M5 特别镜头 CTA band ── */
+.tour-cinecall { padding: 8px 0 0; }
+.tour-cinecall__inner {
+  position: relative; overflow: hidden;
+  display: flex; align-items: center; justify-content: space-between; gap: 22px 48px; flex-wrap: wrap;
+  padding: 24px 28px; border: 1px solid rgba(227, 191, 128, 0.26);
+  background:
+    radial-gradient(640px 240px at 92% 10%, rgba(227, 191, 128, 0.16), transparent 70%),
+    linear-gradient(110deg, rgba(189, 72, 45, 0.18), rgba(18, 36, 38, 0.62) 46%, rgba(7, 16, 18, 0.78));
+}
+.tour-cinecall__copy { min-width: 0; flex: 1 1 520px; }
+.tour-cinecall__copy .eyebrow { font-size: 0.6rem; }
+.tour-cinecall__copy h2 {
+  margin-top: 8px; font-family: var(--serif); font-weight: 600;
+  font-size: clamp(1.6rem, 2.5vw, 2.2rem); letter-spacing: 0.04em; line-height: 1.25;
+}
+.tour-cinecall__copy h2 em { font-family: var(--brush); font-style: normal; font-weight: 400; color: var(--gold); font-size: 0.95em; }
+.tour-cinecall__copy p { margin-top: 8px; max-width: 720px; font-size: 0.84rem; line-height: 1.9; color: rgba(241, 235, 220, 0.7); }
+.tour-cinecall__action { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; flex: none; }
+.tour-cinecall__action span { font-size: 0.56rem; letter-spacing: 0.08em; color: var(--muted); }
+.tour-hero__climb { border-color: rgba(227, 191, 128, 0.42); color: var(--gold-strong); }
+
 /* ── responsive ── */
 @media (max-width: 1180px) {
   .tour-hero__inner { grid-template-columns: minmax(0, 1.25fr) minmax(330px, 0.95fr); gap: 18px 28px; }
@@ -605,6 +681,15 @@
   .tour-chaptercard__stops { grid-template-columns: minmax(0, 1fr); }
   .tour-guide { padding: 44px 0 60px; }
   .tour-guide__grid { grid-template-columns: minmax(0, 1fr); }
+  .tour-shotnow { gap: 2px 6px; padding: 3px 6px 3px 3px; font-size: 0.54rem; }
+  .tour-shotnow__role { height: 20px; padding: 0 5px; font-size: 0.6rem; }
+  .tour-shotnow__name { display: none; }
+  .tour-shots { max-width: 100%; justify-content: flex-start; }
+  .tour-shot { padding: 4px 6px; }
+  .tour-cinecall { padding-top: 4px; }
+  .tour-cinecall__inner { padding: 20px 18px; gap: 16px; }
+  .tour-cinecall__action { align-items: flex-start; }
+  .tour-hero__climb { order: 3; }
   .tour-cinema { padding: 0 18px 18px; }
   .tour-cinema__title { font-size: clamp(2.6rem, 12vw, 3.6rem); }
   .tour-cinema__poem { font-size: 0.82rem; letter-spacing: 0.14em; }
