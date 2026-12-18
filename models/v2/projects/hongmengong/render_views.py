@@ -23,6 +23,8 @@ scene.view_settings.exposure = 0.25
 out = os.path.join(os.path.dirname(bpy.data.filepath), 'renders', 'cameras')
 os.makedirs(out, exist_ok=True)
 names = ['hero', 'detail', 'overview', 'archways', 'aerial', 'interior']
+if '--' in sys.argv:
+    names = sys.argv[sys.argv.index('--') + 1:] or names
 for n in names:
     cam = bpy.data.objects.get('Camera_' + n)
     if cam is None:

@@ -112,7 +112,7 @@ def look_at(cam, pos, target):
 
 def make_cam(name, pos, target, fov):
     cd = bpy.data.cameras.new(name)
-    cd.sensor_fit = 'HORIZONTAL'
+    cd.sensor_fit = 'VERTICAL'
     cd.angle = math.radians(fov)
     cd.clip_start = 0.3
     cd.clip_end = 2000
@@ -122,34 +122,42 @@ def make_cam(name, pos, target, fov):
     return c
 
 SHOTS = [
-    # name, position, target, fov, resolution
-    ('01_hero_axis_from_south', [0, 62, 372], [0, 6, 65], 34, (1600, 1000)),
-    ('02_hero_iso_southeast', [151, 80, 322], [0, 5, 55], 38, (1600, 1000)),
-    ('03_zhengyangmen_front', [24, 9.5, 250], [0, 9.2, 194], 42, (1600, 900)),
-    ('04_tiankuang_front', [9, 12.5, -13], [0, 11.0, -80.8], 44, (1600, 900)),
-    ('05_tiankuang_threequarter', [36, 16, -18], [0, 10.5, -81], 40, (1600, 900)),
-    ('06_tiankuang_close', [12, 8.0, -52], [0, 11.5, -80.8], 46, (1600, 900)),
-    ('07_tiankuang_interior', [0, 4.55, -72.4], [0, 6.2, -84.5], 68, (1600, 900)),
-    ('08_hanbaiyuan', [64, 4.5, 122], [71, 4.8, 96], 46, (1400, 800)),
-    ('09_daimiaofang', [0, 4.6, 245], [0, 6.2, 228], 42, (1400, 800)),
-    ('10_yaocan_forecourt', [0, 8, 356], [0, 5.5, 300], 44, (1400, 800)),
-    ('11_corridor_steles', [24.5, 3.2, 24], [31.4, 2.0, -14], 52, (1400, 800)),
-    ('12_north_gate_houzai', [0, 8.0, -243], [0, 9.0, -194], 38, (1400, 800)),
-    ('13_east_overview', [161, 62, 172], [18, 5, 40], 40, (1600, 900)),
-    ('14_peitianmen', [0, 6.5, 130], [0, 7.0, 96.3], 40, (1400, 800)),
-    ('15_bronze_pavilion', [58, 5.0, -144], [48, 4.4, -160], 40, (1400, 800)),
+    ('01_hero_axis_from_south', [0,62,372], [0,6,65], 21.7, (1600, 1000)),
+    ('02_hero_iso_southeast', [151,80,322], [0,5,55], 24.3, (1600, 1000)),
+    ('03_zhengyangmen_front', [24,11.5,250], [0,9.2,194], 24.4, (1600, 900)),
+    ('04_tiankuang_front', [9,12.5,-13], [0,11,-80.8], 25.6, (1600, 900)),
+    ('05_tiankuang_threequarter', [36,16,-18], [0,10.5,-81], 23.1, (1600, 900)),
+    ('06_tiankuang_close', [12,12.6,-52], [0,11.5,-80.8], 26.8, (1600, 900)),
+    ('07_tiankuang_interior', [0,6.65,-72.4], [0,6.2,-84.5], 41.6, (1600, 900)),
+    ('08_hanbaiyuan', [64,5.8,122], [71,4.8,96], 27.3, (1400, 800)),
+    ('09_daimiaofang', [0,6.8,245], [0,6.2,228], 24.8, (1400, 800)),
+    ('10_yaocan_forecourt', [0,8,356], [0,5.5,300], 26, (1400, 800)),
+    ('11_corridor_steles', [24.5,3.2,24], [31.4,2,-14], 31.1, (1400, 800)),
+    ('12_north_gate_houzai', [0,10.7,-243], [0,9,-194], 22.2, (1400, 800)),
+    ('13_east_overview', [161,62,172], [18,5,40], 23.1, (1600, 900)),
+    ('14_peitianmen', [0,8.2,130], [0,7,96.3], 23.6, (1400, 800)),
+    ('15_bronze_pavilion', [58,5,-144], [48,4.4,-160], 23.6, (1400, 800)),
+    ('16_tiankuang_deity_close', [0,7.25,-77.3], [0,6.75,-84.5], 29, (1600, 900)),
+    ('17_tiankuang_deity_threequarter', [2.7,7.2,-78.2], [0,6.8,-84.6], 33, (1600, 900)),
 ]
 
+ONLY_FILTER = None
+for _a in sys.argv:
+    if _a.startswith('--only='):
+        ONLY_FILTER = _a.split('=', 1)[1].split(',')
 for (nm, pos, tgt, fov, res) in SHOTS:
-    use_int = ('interior' in nm)
+    if ONLY_FILTER and not any(o in nm for o in ONLY_FILTER):
+        continue
+    use_int = ('interior' in nm or 'deity' in nm)
     if use_int:
         for L in int_lights: L.hide_render = False
         if not int_lights:
-            add_int_light('Int_Key', (0, 8.8, -79.0), 420, (1.0, 0.86, 0.68), 2.0)
-            add_int_light('Int_SideL', (-10, 7.2, -80.0), 300, (1.0, 0.80, 0.6), 2.0)
-            add_int_light('Int_SideR', (10, 7.2, -80.0), 300, (1.0, 0.80, 0.6), 2.0)
-            add_int_light('Int_Front', (0, 6.0, -74.5), 180, (0.9, 0.9, 1.0), 2.0)
-            add_int_light('Int_Shrine', (0, 6.5, -83.2), 260, (1.0, 0.84, 0.6), 1.5)
+            add_int_light('Int_Key', (0, 8.8, -79.0), 300, (1.0, 0.86, 0.68), 2.0)
+            add_int_light('Int_SideL', (-10, 7.2, -80.0), 200, (1.0, 0.80, 0.6), 2.0)
+            add_int_light('Int_SideR', (10, 7.2, -80.0), 200, (1.0, 0.80, 0.6), 2.0)
+            add_int_light('Int_Front', (0, 6.0, -74.5), 110, (0.9, 0.9, 1.0), 2.0)
+            add_int_light('Int_Shrine', (0, 6.5, -83.2), 170, (1.0, 0.84, 0.6), 1.5)
+            add_int_light('Int_Halo', (0, 7.7, -85.9), 45, (1.0, 0.82, 0.5), 0.8)
     else:
         for L in int_lights: L.hide_render = True
     cam = make_cam('cam_' + nm, pos, tgt, fov)

@@ -204,3 +204,100 @@ research/v2/hongmengong-model.md          # 本文件
 plan 的 `dimensions_m` 读成 [x, y(水平), z(垂直)]，而本 plan 依 PILOT_CONTRACT 使用 [E-W, 垂直, N-S]（+Y 向上）的
 顺序，故 per-axis 比对出现 6.374 倍失配；这是**坐标约定差异的已知误报**，不是几何问题。实际 GLB bbox 与 layout.bbox、
 build_meta.json 完全一致，并以 GLB 节点 translation（如 Portal_KongziPaifang z=44.2 正南、y=1.4 向上）复核了轴约定。
+
+
+---
+
+# Round 2 返修（M1-R2 · 2026-12-18 晚）
+
+用户对 M1 的反馈（见 `docs/v2/M1_ROUND2_BRIEF.md`）：材质要更精细逼真（真 PBR、风化）、树木要逼真（分叉/树皮/层叠叶簇，不用团块或剪纸）、建筑更精致、碑记题刻严格还原、红门宫碧霞元君与侍者要精致有「仙气」。本轮按此对 `build.py` / `make_textures.py` / `make_surf_textures.py` 做大改，并读取独立审计 `research/v2/inscriptions.md` 逐条改正。
+
+## R2.1 最终数字（iter-12，GLB）
+
+| 项 | R1 | R2 |
+| --- | --- | --- |
+| GLB 字节 | 13,060,864 | **22,721,980**（21.7 MiB，≤35 MB） |
+| SHA-256 | 54C6A910… | **14F9EEC98474006FB09552CE39DBC213473C7B069F7EAAE0A817E300F32CD8DA**（deliverables == public） |
+| 三角面 | 187,496 | **176,938** |
+| 顶点（Blender / glTF accessor） | 257,917 / 299,919 | **277,439 / 308,438** |
+| 节点 / 网格 / primitive | 81 / 69 / 250 | **111 / 99 / 291** |
+| 材质 | 52 | **84** |
+| 贴图 / 图像 | 77 / 49 | **162 / 157**（全部嵌入 PNG） |
+| baseColorTexture | 49 | **70** |
+| normalTexture | 28 | **60** |
+| metallicRoughnessTexture（roughness 贴图） | 0 | **28** |
+| emissive 材质 | 0 | **6**（halo Fx、halo_gold、candle_flame、smoke） |
+| alphaMode | 0 | **MASK ×3**（柏/松/槐叶卡）+ **BLEND ×4**（光晕/烟） |
+| 扩展 | KHR_materials_specular | KHR_materials_specular + **KHR_materials_emissive_strength** |
+| Mesh QA | clean | **clean**（0 non-manifold / 0 degenerate / 0 negative volume） |
+
+包围盒 `[-46, -7.95, -46] → [40, 12.96, 70]`（86.0 × 20.90 × 116.0 m）；1:1 尺度事实、坐标系、原点不变。
+新增/改动相机：`archways` 退到 z=60.8 / target y=−0.7 / fov 60（纳入一天门、侧碑与孔子登临处）；`interior` 改 [−20,2.45,−1.55]→[−20,3.55,−8.8], fov 68。
+新节点：`Interior_YuanjunHall_Floor`、`Interior_Mural_{W,E,N}`、`Interior_Banner_{W,E}`、`Interior_HaloGlow(2)`、`Interior_CandleGlow_*`、`Interior_Smoke_*`、`Couplet_ShangLian_East` / `Couplet_XiaLian_West`、`Couplet_Tianjie_ShangLian_East` / `_XiaLian_West`、`Couplet_Fang_ShangLian_North` / `_XiaLian_South`、`Inscription_Fang_Luokuan`、`Stele_TianxiaQiguan`、`Stele_PanluQigongchu`、`Stele_Diyishan_Back`、`Plaque_Tiyun`、`Plaque_PengyuanDongtian`、`Plaque_PumenYuanying`、`Vegetation_LeafCards_{cypress,pine,huai}`。
+
+## R2.2 材质（PBR + 风化）
+
+- `make_surf_textures.py` 重写为 **FFT 周期噪声**（可无缝平铺）生成 33 套 × 3 图：`surf_<name>.png`（sRGB albedo）、`_n.png`（切线法线，265²，由高度场梯度）、`_r.png`（粗糙度）。
+  风格分支：plaster（雨痕/裂纹/剥落/白华）、stone（颗粒/地衣苔斑/水渍）、tile（积尘/苔）、brick、wood（纹理/节疤）、paving、grass、earth、leaf、bark（纵向开裂+苔）、rock（层理+苔）、metal（铜绿）、paint（剥漆）、cloth（织纹）。
+- `mat()`：Base Color ← albedo；Normal Map ← `_n`；Roughness ← `_r`（均为 Non-Color）。glTF 导出读取三者，得到 baseColor/normal/metallicRoughness 纹理。徽匾/柱联/碑也生成了 ink→浮雕法线（`_n.png`），由 `texmat()` 接到 Normal。
+- 保留 11+ 匾额/碑 + 彩画带（重绘为「旋子+枋心」蓝绿金）+ 新增多块。
+- 材质色调整体降低对比（首轮 R2 花纹过强已回退），并修掉 mesh QA 的 blob 反向与退化面（R1 已修）。
+- 未做：AO/遮挡贴图（glTF occlusionTexture 未接）、三平面世界投影的 UV 接缝仍按面法线盒投影（大面基本连续，转角处有接缝）；roughness 映射只覆盖 28 个材质（叶卡/FX/雕塑等平涂材质无 roughness 图）。
+
+## R2.3 树木（古柏 / 松 / 槐）
+
+- 旧 blob 树冠全部移除（`tree2` 重定义为 `new_tree2`，旧函数仅保留定义）。每棵：多段弯曲主干（7 段 tube）+ 6 板根 + 3 树瘤；主枝 → 二级枝 → 细枝；新 `LeafAcc` 生成带 UV 的四边面「叶卡」若干（每簇 2–3 张随机 yaw/tilt/翻转），按树种累计到 `Vegetation_LeafCards_{cypress,pine,huai}` 三个 mesh。
+- 三种叶卡 RGBA（512²，alpha clip）：柏 = 密集羽状鳞叶扇（两层 frond + apex）；松 = 5 主枝 + 密集针叶束；槐 = 5 羽状复叶（对生椭圆小叶 + 顶生小叶）。
+- `leaf_material()`：Image α → Math(ROUND) → Alpha；导出为 alphaMode MASK（默认 cutoff 0.5），双面。`Leaf_cypress/Leaf_huai/Leaf_pine` 三个材质。
+- 树种分配：`PINE_SEEDS={14,15,16,22,23,27,28,29}`、`HUAI_SEEDS={10,11,21,26,30}`，其余柏；院中小树与牡丹丛保留（叶卡+blob 混用）。古藤= tube + 叶团 + 26 簇 huai 叶卡。
+- 未做：LOD/实例化（每个 GLB 独立，30 棵各带独立几何；1 个 GLB 内共 ~2 万张叶卡与分枝）。
+
+## R2.4 元君殿室内 / 碧霞元君造像（艺术复原）
+
+- 台基重做为须弥座（束腰、金线、雕花板）；**莲台**：鼓 + 16/12 瓣双层莲瓣 + 金座。坐像自台面至冠顶约 3.1 m：椭圆环放样下身/躯干、两膝、蔽膝红裙+金线、9 条衣褶、腰带、交领（红/金边）、璎珞胸饰、肩/大袖/前臂/腕环/手（指节用旋转小盒）、执**如意**。
+- **脸**：椭球头 + 下颌，眉（旋转盒）、闭目眼睑、鼻梁+鼻头+鼻翼、上下唇、耳垂+耳珰、白毫；发髻/鬓发。
+- **凤冠**：金冠箍、三羽冠饰（金+红宝）、两侧步摇垂珠、额前珠帘、冠顶珠、**金面框环**。
+- **背光**：双金环（R 1.24 / 1.55）+ 32 道火焰光条 + 16 外焰瓣 + `fx_halo` 发光片（低强度 emissive BLEND）+ 顶光。
+- **侍者** ×2（绿/红袍）：莲座、长袍放样、腰带、交领、袖/合手、发髻、鬓发、五官（同套 `_face_features`）、小光环、飘带。
+- **五供**：供桌（雕花裙板/金线）、铜香炉（三足+双耳）、三炷香+香头（emissive 小点）、烛台×2（白烛+焰+光晕片）、绿瓶花×2、供果。
+- **气氛**：深红云山壁画 ×3（`mural_clouds` 1024×512）、金线、幡 2（`banner_red`）、帷幔+流苏+侧帘、两盏吊灯、梁/檩、金面框…；暖色点光 5 盏（主 48 W、坛 13 W、门口 22 W、烛 2×4 W），`candle_flame`/`halo_gold` 自发光；`fx_smoke` 香烟 3 片、`fx_halo` 烛晕。
+- **地面**：专用方砖 `floor_flag.png`（0.75 m 级）+ 法线 + 单独 UV 网格（`Interior_YuanjunHall_Floor`，UV 1.35 m/重复）+ 红地毯 + 金边。
+- 近景：`_face_features` 用于元君（sc=1.0）与侍者（0.66），并使用 20/12 段球与 24 段放样→比 R1 blob 平滑。
+- 标注：无实拍造像/殿内照片；形制按碧霞元君造像通例（凤冠、莲座、背光、如意）推定，全文标「艺术复原 / 推断」，不称还原实测。
+
+## R2.5 碑记/匾额审计响应（`research/v2/inscriptions.md`）
+
+已按审计 H-01…H-21 执行（R2 版）：
+
+| audit | 处理 |
+| --- | --- |
+| H-01 紅門 RTL | ✔（照片确认） |
+| H-02 飛雲閣 RTL | 文本按志书；**字序照片不能确认**（照片过曝）→ 按通例 RTL，文档标注推定 |
+| H-03 紅門宮 RTL | ✔（照片确认） |
+| H-04 瞻巖初步 RTL 白底红字 | ✔（照片确认；用「巖」不用「岩」） |
+| H-05 落款 | ✔ 新增：`Inscription_Fang_Luokuan`（康熙癸己秋月吉立 / 山西汾州府汾阳县，据 tsgw 2023；照片未逐字核 → B 级） |
+| H-06 红门宫坊联 | ✔ 新增：上联北柱（面西右）萬壑泉聲沉寶磬；下联南柱 千峰雲影護禪關（官方「禪關」，非「禪天」） |
+| H-07 孔子登臨處 RTL | ✔ |
+| H-08 孔子登臨處柱联 | ✔ 上联东/右 素王獨步傳千古；下联西/左 聖主遙臨慶萬年（原 R1 左右颠倒已改；1967 被凿毁，据文献重书） |
+| H-09 天階 RTL | ✔（低清但字序可辨） |
+| H-10 一天門 | ✔ 傳統字 RTL；照片只局部确认「天」，方向按通例 |
+| H-11 泰山聖母 / 顯佑萬方 | 文本有据，**左右分侧无证据** → 保留东=泰山圣母 / 西=显佑万方，文档标「未证」 |
+| H-13/14 元君殿/彌勒殿/且止亭/合雲亭/更衣亭/南穿堂/彌勒院 | 系志书**建筑名**，非已证匾额 → 作为「推定标牌」保留并在 layout.inscriptions.unverified 与本文标注；不是实测匾文 |
+| H-15 天阶坊联 | ✔ 新增：上联东 人間靈應無雙境；下联西 天下巍巖第一山（高应芳 1564） |
+| H-16 一天门东西碑 | ✔ 新增：东 天下奇觀；西 盤路起工處（`Stele_TianxiaQiguan`/`Stele_PanluQigongchu`） |
+| H-17 第一山碑阴 | ✔ 新增 `Stele_Diyishan_Back` = 入雲有路（北面） |
+| H-18 飞云阁三额 | ✔ 新增 梯雲（竖匾，西侧）、蓬元洞天（石刻）、普門圓應（北面上方；位置为推定） |
+| H-20 外围（小泰山/汉柏第一/合山会记碑26通等） | 未做，不声称已做（本模型仅 4 通无名示意碑 + 2 通侧碑） |
+| H-21 现代文保碑 | 未做（非古刻） |
+
+`public/v2/layout/hongmengong.json` 新增 `inscriptions` 字段（audit 路径、RTL 匾额、三段柱联的左右/上下联、碑、新增匾、落款、unverified 清单），正文与 docs 可引用。未证事项不写成事实。
+
+## R2.6 复核
+
+- `reviews/compare-02.jpg`（5 对：image-05↔hero、image-04↔detail、image-08↔archways、image-03↔overview、image-06↔aerial）。
+- `reviews/iterations.json` iter-12：5 条 fixed（P1 室内/材质/树/碑记、P2 地面）+ 4 条 accepted（P2 造像艺术复原、碑记不确定项、叶卡风格化、场地推定；P3 外围未做）。
+- `blender_anything_review action=status`：六项验收全 true（plan / buildMatchesScript / meshAudit / reviewAfterBuild / exportAfterReview / glbReadback）；mesh QA clean。见 §8 关于 planReconciliation 的已知弱校验提示。
+- GLB 自检（`_glbcheck.py`）：见 §R2.1；alpha 与 emissive 已验；node names 已验（新联/碑/匾节点见上）。
+- 相机：`renders/cameras/{hero,detail,overview,archways,aerial,interior}.png` 重渲（1400×800, EEVEE, AgX, exposure 0.25）；`archways` 与 `interior` 为 R2 新机位；layout.cameras 与 build_meta 一致。
+- 文件：`_glbcheck.py`、`make_interior_tex.py`、`_interior_v2.txt`、`_tree_code.txt` 为 R2 期间脚本/中间稿，保留于项目内可追溯；正式入口仍是 `build.py`（含新树/新室内/新碑记） + `make_textures.py` + `make_surf_textures.py` + `make_interior_tex.py` + `render_views.py`。
+

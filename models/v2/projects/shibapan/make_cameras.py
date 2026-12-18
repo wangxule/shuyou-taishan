@@ -78,10 +78,10 @@ cams = [
          position=eye(790.5, up=1.7), target=mid(676, up=3.0), fov=55),
     dict(id="downlook", name="紧十八 · 回望来路",
          position=eye(752, up=1.75), target=mid(678, up=2.0), fov=55),
-    dict(id="tianmen_yunti", name="题刻 · 天门云梯（紧十八东崖）",
-         position=eye(652, up=1.65), target=panel_center(660, 1, 0.95, 4.1), fov=46),
-    dict(id="ruden_tianji", name="题刻 · 如登天际（不紧不慢西崖）",
-         position=eye(447, up=1.65), target=panel_center(455, -1, 0.95, 3.95), fov=46),
+    dict(id="tianmen_yunti", name="题刻 · 天門雲梯（升仙坊东南崖）",
+         position=eye(633, up=1.65), target=panel_center(642.0, 1, 0.95, 4.1), fov=46),
+    dict(id="ruden_tianji", name="题刻 · 如登天（紧十八西崖）",
+         position=eye(671, up=1.65), target=panel_center(680.0, -1, 0.95, 3.4), fov=46),
 ]
 with open(os.path.join(HERE, "cameras.json"), "w", encoding="utf-8") as f:
     json.dump(cams, f, ensure_ascii=False, indent=1)

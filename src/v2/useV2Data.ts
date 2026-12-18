@@ -141,7 +141,7 @@ const INITIAL: Omit<V2DataState, 'reload'> = {
   terrainCorners: null,
 }
 
-/** Load and normalise every data file the v2 preview reads. Missing optional files fall back quietly. */
+/** Load and normalise every data file the homepage reads. Missing optional files fall back quietly. */
 export function useV2Data(): V2DataState {
   const [nonce, setNonce] = useState(0)
   const [state, setState] = useState<V2DataState>(() => ({ ...INITIAL, reload: () => undefined }))
@@ -157,7 +157,7 @@ export function useV2Data(): V2DataState {
         setState((previous) => ({
           ...previous,
           loading: false,
-          error: '无法载入 v2/data/world.json。请先运行 node scripts/sync-public.mjs（npm run dev / build 会自动执行）。',
+          error: '无法载入泰山世界数据。请先运行 node scripts/sync-public.mjs（npm run dev / build 会自动执行）。',
         }))
         return
       }

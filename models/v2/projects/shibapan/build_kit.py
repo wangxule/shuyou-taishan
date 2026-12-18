@@ -5,6 +5,8 @@ from mathutils import Vector
 
 FONT_KAI = r"C:\Windows\Fonts\simkai.ttf"
 FONT_SONG = r"C:\Windows\Fonts\simsun.ttc"
+UV_TILE = {}
+UV_DEFAULT = 2.0
 _FONT_CACHE = {}
 
 
@@ -39,6 +41,40 @@ def make_material(name, hexcol, metallic=0.0, rough=0.8, emission=0.0, vertex_co
             bsdf.inputs["Emission Strength"].default_value = emission
     m.use_backface_culling = False
     return m
+
+
+def add_box_uv(me, tiles=None, default=None):
+    """Box-projected UVs in world-scale metres (Blender coords x east, y north, z up)."""
+    tiles = UV_TILE if tiles is None else tiles
+    if default is None:
+        default = UV_DEFAULT
+    while me.uv_layers:
+        me.uv_layers.remove(me.uv_layers[0])
+    uvl = me.uv_layers.new(name="UVMap")
+    data = uvl.data
+    mnames = [m.name if m else "" for m in me.materials]
+    vs = me.vertices
+    loops = me.loops
+    for poly in me.polygons:
+        mi = poly.material_index
+        mn = mnames[mi] if mi < len(mnames) else ""
+        tile = float(tiles.get(mn, default))
+        n = poly.normal
+        ax = 2
+        if abs(n.x) > abs(n.y) and abs(n.x) >= abs(n.z):
+            ax = 0
+        elif abs(n.y) > abs(n.z) and abs(n.y) > abs(n.x):
+            ax = 1
+        off = (sum(ord(c) for c in mn) % 53) * 0.043
+        for li in range(poly.loop_start, poly.loop_start + poly.loop_total):
+            co = vs[loops[li].vertex_index].co
+            if ax == 2:
+                u, v = co.x, co.y
+            elif ax == 0:
+                u, v = co.y, co.z
+            else:
+                u, v = co.x, co.z
+            data[li].uv = (u / tile + off, v / tile + off * 0.7)
 
 
 class MB:
@@ -101,6 +137,8 @@ class MB:
         mi = {n: i for i, n in enumerate(names)}
         me.polygons.foreach_set("material_index", [mi[m] for m in self.fmats])
         me.polygons.foreach_set("use_smooth", self.fsmooth)
+        me.update()
+        add_box_uv(me)
         if self.has_vcol:
             attr = me.color_attributes.new(name="Col", type="FLOAT_COLOR", domain="CORNER")
             flat = []

@@ -296,9 +296,13 @@ def build_zhengyang():
                  [(0, 1), (1, 1), (1, 0), (0, 0)])
     # ---- 五凤楼: 5-bay gate tower ----
     hall(a, 0, zc - 1.0, 24.0, 9.5, 19.0, base=8.2, make_base=False, bays=5,
-         roof='xieshan', tile='roof_yellow', plaque_tex='plaque_zhengyang',
-         plaque_size=(2.6, 1.0), door_bays=(0, 1, 2, 3, 4), door_tex='lattice',
+         roof='xieshan', tile='roof_yellow', plaque_tex='plaque_daimiao',
+         plaque_size=(2.4, 1.05), door_bays=(0, 1, 2, 3, 4), door_tex='lattice',
          eave_frac=0.58, ov=2.1, dougong_s=0.68)
+    # 门洞正上方石额「正陽門」(右起, audit D-02)
+    box(a, -1.3, 1.3, 5.64, 6.44, zc + 10.0, zc + 10.08, 'stone_plain')
+    add_quad(a, (-1.22, 5.70, zc + 10.10), (1.22, 5.70, zc + 10.10), (1.22, 6.38, zc + 10.10), (-1.22, 6.38, zc + 10.10),
+             'plaque_zhengyang', [(0, 0), (1, 0), (1, 1), (0, 1)])
     # balustrade to either side of the tower on platform
     for sx in (-1, 1):
         balustrade(a, [(sx * 12.3, zc + 8.6), (sx * 23.3, zc + 8.6)], 8.2, h=0.95)
@@ -360,14 +364,19 @@ def build_yaocan():
             _wall_cap(a, zz, xa, xb, 2.9, along='x')
     # south gate (南山门) 3 bay, 12.95 x 5.8, 7.6 m
     hall(a, 0, 312.0, 12.95, 5.8, 7.6, base=0.55, bays=3, roof='xieshan', tile='roof_grey',
-         plaque_tex='plaque_yaocan', plaque_size=(1.9, 0.8), door_bays=(1,),
+         plaque_tex='plaque_taishanxinggong', plaque_size=(2.7, 0.82), door_bays=(1,),
          base_ext=(1.4, 1.6), steps_w=4.8, eave_frac=0.60, ov=1.8, dougong_s=0.58)
+    # 山门内柱联 (audit D-13, B: 倚山踞城無雙地／奉神祈福第一宮; 上联在观者右=东)
+    for sx, ct in ((1, 'couplet_yaocan_a'), (-1, 'couplet_yaocan_b')):
+        add_quad(a, (sx * 3.05 - 0.24, 1.25, 314.86), (sx * 3.05 + 0.24, 1.25, 314.86),
+                 (sx * 3.05 + 0.24, 3.75, 314.86), (sx * 3.05 - 0.24, 3.75, 314.86), ct,
+                 [(0, 0), (1, 0), (1, 1), (0, 1)])
     # north gate same size
     hall(a, 0, 250.6, 12.95, 5.8, 7.6, base=0.55, bays=3, roof='xieshan', tile='roof_grey',
          door_bays=(1,), base_ext=(1.4, 1.6), steps_w=4.8, eave_frac=0.60, ov=1.8, dougong_s=0.58)
     # main hall 5-bay 19.15 x 11.4 x 11.9 on 21.5 x 14.4 x 0.65 platform
     hall(a, 0, cz, 19.15, 11.4, 11.9, base=0.65, bays=5, roof='xieshan', tile='roof_yellow',
-         plaque_tex='plaque_yaocan', plaque_size=(2.2, 0.9), door_bays=(1, 2, 3),
+         plaque_tex='plaque_zishengpurun', plaque_size=(2.5, 0.9), door_bays=(1, 2, 3),
          base_ext=(1.2, 1.5), steps_w=6.0, eave_frac=0.57, ov=2.0, dougong_s=0.66)
     # east & west 配殿: 3 bays, 10.8 x 7.75, 7.9 m, hard gable, grey tile
     for sx in (-1, 1):
@@ -425,9 +434,17 @@ def build_archway(acc, cx, cz, width=9.8, depth=3.0, height=11.3, style='stone',
     for yy, hh in ((H * 0.60, 0.55), (H * 0.74, 0.62)):
         obox(acc, cx, yy, cz, width + 0.8, hh, 0.42, 'stone_plain')
     # central bay: 匾板
-    _pt = 'plaque_daimiaofang' if variant == 'daimiaofang' else 'plaque_yaocan'
-    plaque(acc, cx, H * 0.67, cz + 0.3, 2.6, 0.8, _pt, 'south')
-    plaque(acc, cx, H * 0.67, cz - 0.3, 2.6, 0.8, _pt, 'north')
+    # audit D-09: 岱庙坊中央是透雕龙纹石额板，无题名匾；遥参坊额「遙參亭」
+    if variant == 'daimiaofang':
+        add_quad(acc, (cx - 1.38, H * 0.67 - 0.42, cz + 0.28), (cx + 1.38, H * 0.67 - 0.42, cz + 0.28),
+                 (cx + 1.38, H * 0.67 + 0.42, cz + 0.28), (cx - 1.38, H * 0.67 + 0.42, cz + 0.28), 'relief_dragon',
+                 [(0, 0), (1, 0), (1, 1), (0, 1)])
+        add_quad(acc, (cx + 1.38, H * 0.67 - 0.42, cz - 0.28), (cx - 1.38, H * 0.67 - 0.42, cz - 0.28),
+                 (cx - 1.38, H * 0.67 + 0.42, cz - 0.28), (cx + 1.38, H * 0.67 + 0.42, cz - 0.28), 'relief_dragon',
+                 [(0, 0), (1, 0), (1, 1), (0, 1)])
+    else:
+        plaque(acc, cx, H * 0.67, cz + 0.3, 2.6, 0.8, 'plaque_yaocan', 'south')
+        plaque(acc, cx, H * 0.67, cz - 0.3, 2.6, 0.8, 'plaque_yaocan', 'north')
     # 匾额 above central bay
     # roofs: 3 small 歇山-ish (楼) — use roof_gable-ish slabs with ridge ornaments
     for (ll, rr, ytop, rh) in ((-width / 2 - 0.8, -width / 6 - 0.2, H * 0.83, 1.25),
@@ -471,9 +488,11 @@ def build_peitian():
 def build_renan():
     a = acc('Structure_仁安门', 'Structure_MainAxis')
     hall(a, 0, Z_RENAN, 25.25, 11.15, 11.0, base=1.0, bays=5, roof='xieshan',
-         tile='roof_yellow', plaque_tex='plaque_renan', plaque_size=(2.6, 1.0),
+         tile='roof_yellow', plaque_tex='plaque_renan', plaque_size=(0.98, 1.9),
          door_bays=(1, 2, 3), base_ext=(2.4, 2.7), steps_w=7.4, eave_frac=0.57,
          ov=2.15, dougong_s=0.68)
+    # 门楣横匾「天下歸仁」(audit D-06)
+    plaque(a, 0, 4.35, Z_RENAN + 11.15 / 2 + 0.62, 2.6, 0.82, 'plaque_tianxiaguiren', 'south')
     for sx in (-1, 1):
         lion(a, sx * 5.2, Z_RENAN + 10.6, s=1.0, mat='stone_plain', face=1, pedestal_h=0.95)
     return a
@@ -685,11 +704,16 @@ TK_XS = [-21.835, -17.398, -13.019, -8.348, -3.094, 3.094, 8.348, 13.019, 17.398
 TK_Z = [-89.39, -85.5, -81.6, -77.7, -73.7, -72.21]
 
 
-def loft_ellipse(acc, cx, cz, rows, mat, seg=16, smooth=True):
-    """Loft elliptical rings: rows = [(y, rx, rz), ...]."""
+def loft_ellipse(acc, cx, cz, rows, mat, seg=16, smooth=True, fold=0.0, nfold=10, phase=0.0):
+    """Loft elliptical rings: rows = [(y, rx, rz), ...]; optional radial fold (pleats)."""
     rings = []
     for (yy, rx, rz) in rows:
-        rings.append([(cx + rx * math.cos(2 * math.pi * k / seg), yy, cz + rz * math.sin(2 * math.pi * k / seg)) for k in range(seg)])
+        ring = []
+        for k in range(seg):
+            aa = 2 * math.pi * k / seg
+            ff = 1.0 + fold * math.cos(nfold * aa + phase)
+            ring.append((cx + rx * ff * math.cos(aa), yy, cz + rz * ff * math.sin(aa)))
+        rings.append(ring)
     for i in range(len(rings) - 1):
         for k in range(seg):
             k2 = (k + 1) % seg
@@ -835,7 +859,7 @@ def build_tiankuang():
     # ---------------- 御碑亭 (2), 香炉, 铁桶, 扶桑石, 阁老池 ----------------
     for sx in (-1, 1):
         pavilion(a, sx * 24.6, -21.0, 6.2, 6.2, 1.0, 7.9, tile='roof_yellow', double=True,
-                 stele_h=3.0, stele_w=0.95, stele_tex='stele_fengsi')
+                 stele_h=3.0, stele_w=0.95, stele_tex='stele_weathered')
     # large incense burner on the terrace; two iron vats
     incense_burner(a, 0, -48.2, s=1.05, mat='iron', y0=2.45)
     for sx in (-1, 1):
@@ -845,10 +869,10 @@ def build_tiankuang():
     rock(a, 0, -57.5, s=1.25, seed=3, mat='stone_dark')
     _geisao_pool(a, 0, -66.0)
     # a pair of stone steles in courtyard (e.g. 大观圣作之碑)
-    stele(a, 14.0, -52.0, w=1.1, h=3.4, tex='stele_xuanhe')
-    stele(a, -14.0, -52.0, w=1.1, h=3.4, tex='stele_fengsi')
-    stele(a, 16.0, -78.0, w=1.0, h=2.8, tex=None)
-    stele(a, -16.0, -78.0, w=1.0, h=2.8, tex=None)
+    stele(a, 14.0, -52.0, w=1.1, h=3.4, tex='stele_fengsi')   # 大宋封祀壇頌 (天贶殿前东碑台)
+    stele(a, -14.0, -52.0, w=1.1, h=3.4, tex='stele_weathered')
+    stele(a, 16.0, -78.0, w=1.0, h=2.8, tex='stele_weathered')
+    stele(a, -16.0, -78.0, w=1.0, h=2.8, tex='stele_weathered')
 
     # =============== INTERIOR ===============
     # floor
@@ -880,68 +904,261 @@ def build_tiankuang():
     caisson(it, -5.72, -81.5, 4.4, 9.5, 0.95)
     caisson(it, 5.72, -81.5, 4.4, 9.5, 0.95)
 
-    # --- shrine ---
-    box(it, -3.5, 3.5, fy, 8.45, -87.4, -86.9, 'wood_dark')          # back screen
-    box(it, -3.5, 3.5, 8.45, 8.75, -87.5, -86.7, 'gold')
-    for xx in (-3.2, 3.2):
-        for zz in (-85.2, -86.6):
-            column(it, xx, zz, fy, 8.4, 0.17, mat='gold', seg=10, base=False)
-    # canopy top
-    box(it, -3.6, 3.6, 8.35, 8.8, -87.2, -84.9, 'wood_dark')
-    box(it, -3.8, 3.8, 8.8, 8.95, -87.4, -84.7, 'gold')
-    # pedestal + throne
-    box(it, -2.9, 2.9, fy, 3.55, -87.0, -83.0, 'wood_dark')
-    box(it, -2.95, 2.95, 3.55, 3.72, -87.05, -82.95, 'gold')
-    box(it, -2.2, 2.2, 3.72, 4.75, -86.6, -84.0, 'wood_dark')
-    box(it, -2.2, 2.2, 4.75, 4.9, -86.6, -84.0, 'robe_red')
-    # statue: seated 泰山神, 4.4 m tall from pedestal top (3.72 -> ~8.1)
-    loft_ellipse(it, 0, -84.7, [
-        (4.7, 1.72, 1.06), (5.1, 1.62, 1.0), (5.7, 1.46, 0.92), (6.2, 1.28, 0.84),
-        (6.65, 1.13, 0.74), (6.95, 0.95, 0.6), (7.12, 0.72, 0.48), (7.22, 0.42, 0.36)], 'robe_gold', seg=18)
-    # robe collar / front panel
-    add_quad(it, (-0.42, 4.8, -83.7), (0.42, 4.8, -83.7), (0.3, 7.1, -84.0), (-0.3, 7.1, -84.0), 'robe_red')
-    # shoulders / sleeves
+    # ================= ROUND-2: sculpted 泰山神 / 神龛 / 侍从 / 背光 / 香烟 / 光晕 =================
+    rngd = random.Random(2026)
+
+    def ribbon(p0, p1, w, mat):
+        d = Vector((p1[0] - p0[0], p1[1] - p0[1], 0.0))
+        if d.length < 1e-6:
+            return
+        d.normalize()
+        nx, ny = -d.y * w / 2, d.x * w / 2
+        add_quad(it, (p0[0] - nx, p0[1] - ny, p0[2]), (p0[0] + nx, p0[1] + ny, p0[2]),
+                 (p1[0] + nx, p1[1] + ny, p1[2]), (p1[0] - nx, p1[1] - ny, p1[2]), mat)
+
+    # ---------- 须弥座 + 宝座 + 靠背 ----------
+    box(it, -3.05, 3.05, fy, fy + 0.22, -87.15, -82.85, 'wood_dark')
+    box(it, -2.75, 2.75, fy + 0.22, fy + 0.62, -86.95, -83.05, 'wood_dark')
+    box(it, -3.05, 3.05, fy + 0.62, fy + 0.82, -87.15, -82.85, 'robe_red')
+    box(it, -3.1, 3.1, fy + 0.80, fy + 0.88, -87.2, -82.8, 'gold')
+    box(it, -2.35, 2.35, fy + 0.88, fy + 2.05, -86.75, -84.05, 'wood_dark')          # seat
+    box(it, -2.42, 2.42, fy + 2.0, fy + 2.18, -86.85, -83.95, 'robe_red')
+    box(it, -2.48, 2.48, fy + 2.16, fy + 2.26, -86.9, -83.9, 'gold')
+    # backrest + carved frame
+    box(it, -2.35, 2.35, fy + 2.2, 8.55, -87.1, -86.82, 'wood_dark')
+    box(it, -2.45, 2.45, 8.55, 8.7, -87.15, -86.75, 'gold')
     for sx in (-1, 1):
-        ico(it, sx * 1.05, 6.35, -84.55, 0.52, 0.46, 0.55, 'robe_gold', 1, True)
-        ico(it, sx * 0.52, 6.15, -84.0, 0.30, 0.32, 0.30, 'robe_red', 1, True)
-        ico(it, sx * 0.33, 6.25, -83.72, 0.14, 0.16, 0.14, 'skin', 1, True)
-    # 圭 board
-    box(it, -0.13, 0.13, 6.2, 7.05, -83.86, -83.76, 'white')
-    # neck + head
-    cyl(it, 0, -84.6, 7.1, 7.28, 0.28, 'skin', 12)
-    ico(it, 0, 7.55, -84.6, 0.44, 0.5, 0.43, 'skin', 2, True)
-    # beard
-    ico(it, 0, 7.15, -84.24, 0.22, 0.28, 0.16, 'wood_dark', 1, True)
-    # crown: 冕冠
-    cyl(it, 0, -84.6, 7.95, 8.08, 0.34, 'black', 12, rtop=0.40)
-    box(it, -0.82, 0.82, 8.08, 8.2, -85.08, -84.08, 'black')
-    box(it, -0.86, 0.86, 8.08, 8.13, -85.12, -84.04, 'gold')
-    for k in range(5):
-        bx = -0.58 + 0.29 * k
-        for bz in (-84.02, -85.14):
-            for yy in (7.92, 7.78, 7.64):
-                ico(it, bx, yy, bz, 0.045, 0.045, 0.045, 'gold', 0, True)
-    # 供桌 + 五供
-    box(it, -2.25, 2.25, 2.65, 3.78, -82.2, -81.1, 'wood_dark')
-    box(it, -2.4, 2.4, 3.78, 3.88, -82.35, -80.95, 'wood_dark')
-    box(it, -2.4, 2.4, 3.86, 3.90, -82.36, -80.94, 'gold')
+        box(it, sx * 2.3 - 0.1, sx * 2.3 + 0.1, fy + 2.2, 8.55, -86.95, -86.7, 'gold')
+        # dragon-head armrest
+        tube(it, [(sx * 2.15, 4.95, -86.6), (sx * 2.22, 4.95, -85.7), (sx * 2.12, 5.15, -85.0), (sx * 1.98, 5.42, -84.55)],
+             0.12, 'gold', sides=6, smooth=True)
+        ico(it, sx * 1.96, 5.46, -84.48, 0.17, 0.19, 0.22, 'gold', 2, True)
+        ico(it, sx * 1.96, 5.52, -84.28, 0.09, 0.08, 0.11, 'gold', 1, True)
+    # step in front
+    box(it, -2.0, 2.0, fy, fy + 0.24, -82.85, -82.15, 'stone_plain')
+
+    # ---------- 背光 (halo mandorla) + aura ----------
+    halo_z = -86.66
+    add_quad(it, (-2.5, 4.6, halo_z), (2.5, 4.6, halo_z), (2.5, 9.4, halo_z), (-2.5, 9.4, halo_z),
+             'fx_halo', [(0, 0), (1, 0), (1, 1), (0, 1)])
+    add_quad(it, (-3.4, 3.6, halo_z - 0.04), (3.4, 3.6, halo_z - 0.04), (3.4, 9.4, halo_z - 0.04), (-3.4, 9.4, halo_z - 0.04),
+             'fx_aura', [(0, 0), (1, 0), (1, 1), (0, 1)])
+
+    # ---------- 神像: 坐姿泰山神, 4.4 m (y 4.75..8.2) ----------
+    # lower robe (red hem) + gold upper robe, with 12 radial pleats
+    loft_ellipse(it, 0, -84.75, [(4.82, 1.86, 1.12), (5.05, 1.80, 1.08), (5.32, 1.70, 1.02), (5.62, 1.60, 0.96)],
+                 'robe_red', seg=28, fold=0.055, nfold=12, phase=0.2)
+    loft_ellipse(it, 0, -84.75, [(5.60, 1.60, 0.96), (5.88, 1.50, 0.92), (6.15, 1.40, 0.87), (6.40, 1.30, 0.82),
+                                  (6.62, 1.20, 0.76), (6.82, 1.08, 0.68), (6.98, 0.94, 0.60), (7.12, 0.72, 0.48),
+                                  (7.22, 0.48, 0.36), (7.28, 0.34, 0.30)],
+                 'robe_gold', seg=28, fold=0.045, nfold=12, phase=0.2)
+    # gold trim at hem boundary + sash
+    loft_ellipse(it, 0, -84.75, [(5.56, 1.66, 1.0), (5.64, 1.64, 0.99)], 'gold', seg=28, fold=0.05, nfold=12)
+    loft_ellipse(it, 0, -84.75, [(6.14, 1.44, 0.90), (6.24, 1.42, 0.89)], 'robe_red', seg=28, fold=0.045, nfold=12)
+    # lap / knees (seated, knees forward)
+    for sx in (-1, 1):
+        ico(it, sx * 0.95, 5.28, -83.78, 0.68, 0.60, 0.66, 'robe_gold', 2, True)
+        ico(it, sx * 0.95, 5.20, -83.34, 0.43, 0.36, 0.32, 'robe_red', 2, True)
+    # 蔽膝 (front apron panel) + gold edges
+    add_quad(it, (-0.44, 4.95, -83.66), (0.44, 4.95, -83.66), (0.30, 6.1, -83.68), (-0.30, 6.1, -83.68), 'caihua',
+             [(0, 0), (1, 0), (1, 1), (0, 1)])
+    ribbon((-0.435, 4.96, -83.65), (-0.31, 6.08, -83.67), 0.055, 'gold')
+    ribbon((0.435, 4.96, -83.65), (0.31, 6.08, -83.67), 0.055, 'gold')
+    # chest medallion (团龙) + necklace/璎珞
+    ico(it, 0, 6.72, -83.72, 0.30, 0.30, 0.05, 'gold', 2, True)
+    ico(it, 0, 6.72, -83.68, 0.20, 0.20, 0.04, 'robe_red', 1, True)
+    for sx in (-1, 1):
+        for k in range(4):
+            ico(it, sx * (0.55 + 0.12 * k), 6.92 - 0.11 * k, -83.78, 0.05, 0.05, 0.04, 'gold', 0, True)
+    # lapels (交领) crossing chest
+    ribbon((-0.62, 7.12, -84.0), (0.12, 5.95, -83.74), 0.16, 'robe_red')
+    ribbon((0.62, 7.12, -84.0), (-0.12, 5.95, -83.74), 0.16, 'robe_red')
+    ribbon((-0.58, 7.10, -83.99), (0.14, 5.97, -83.73), 0.035, 'gold')
+    ribbon((0.58, 7.10, -83.99), (-0.14, 5.97, -83.73), 0.035, 'gold')
+    # 云肩 (cloud collar, pleated)
+    loft_ellipse(it, 0, -84.65, [(6.80, 1.22, 0.78), (6.90, 1.14, 0.74), (7.02, 0.9, 0.62)], 'gold',
+                 seg=24, fold=0.16, nfold=10, phase=0.3)
+    # shoulders, upper arms, sleeves, hands holding 圭
+    for sx in (-1, 1):
+        ico(it, sx * 1.16, 6.72, -84.45, 0.42, 0.36, 0.46, 'robe_gold', 3, True)
+        ico(it, sx * 1.24, 6.2, -84.3, 0.29, 0.42, 0.34, 'robe_gold', 3, True)
+        ico(it, sx * 0.90, 5.98, -83.98, 0.30, 0.38, 0.32, 'robe_red', 3, True)
+        ico(it, sx * 0.68, 6.05, -83.8, 0.22, 0.26, 0.22, 'robe_gold', 2, True)
+        # palm + fingers gripping the tablet
+        ico(it, sx * 0.30, 6.28, -83.66, 0.135, 0.17, 0.11, 'skin', 2, True)
+        for k in range(4):
+            ico(it, sx * (0.18 + 0.055 * k), 6.24 + 0.065 * (k - 1.5), -83.62, 0.05, 0.03, 0.05, 'skin', 1, True)
+        ico(it, sx * 0.20, 6.10, -83.62, 0.055, 0.07, 0.05, 'skin', 1, True)   # thumb
+    # 圭 (jade tablet) with gold grip
+    box(it, -0.115, 0.115, 5.92, 6.72, -83.68, -83.58, 'jade_white')
+    add_quad(it, (-0.115, 6.72, -83.68), (0.115, 6.72, -83.68), (0.115, 6.72, -83.58), (-0.115, 6.72, -83.58), 'jade_white')
+    # pointed tip (ends below chin so it never hides the face)
+    tip = (0, 6.90, -83.63)
+    for a0, b0 in (((-0.115, 6.72, -83.68), (0.115, 6.72, -83.68)), ((0.115, 6.72, -83.58), (-0.115, 6.72, -83.58))):
+        it.face([a0, b0, tip], 'jade_white', None, False)
+    for a0, b0 in (((-0.115, 6.72, -83.68), (-0.115, 6.72, -83.58)), ((0.115, 6.72, -83.58), (0.115, 6.72, -83.68))):
+        it.face([a0, b0, tip], 'jade_white', None, False)
+    box(it, -0.14, 0.14, 5.88, 6.02, -83.70, -83.56, 'gold')
+    # neck
+    cyl(it, 0, -84.48, 7.12, 7.34, 0.25, 'skin', 16)
+    # head: skull + jaw
+    ico(it, 0, 7.60, -84.56, 0.40, 0.43, 0.41, 'skin', 3, True)
+    ico(it, 0, 7.42, -84.42, 0.325, 0.30, 0.31, 'skin', 3, True)
+    # ears
+    for sx in (-1, 1):
+        ico(it, sx * 0.405, 7.57, -84.54, 0.055, 0.13, 0.11, 'skin', 2, True)
+    # brows (angled)
+    for sx in (-1, 1):
+        ico(it, sx * 0.175, 7.66, -84.17, 0.115, 0.022, 0.030, 'wood_dark', 2, True, rot=(0, sx * 0.22, 0))
+    # eyes: sclera + iris + upper lid
+    for sx in (-1, 1):
+        ico(it, sx * 0.172, 7.575, -84.168, 0.056, 0.026, 0.020, 'white', 2, True)
+        ico(it, sx * 0.166, 7.573, -84.146, 0.026, 0.027, 0.020, 'black', 1, True)
+        ico(it, sx * 0.172, 7.606, -84.164, 0.080, 0.016, 0.024, 'skin', 1, True)
+        ico(it, sx * 0.172, 7.548, -84.166, 0.070, 0.010, 0.020, 'skin', 1, True)
+    # nose: bridge + tip + wings
+    ico(it, 0, 7.535, -84.13, 0.045, 0.145, 0.065, 'skin', 3, True)
+    ico(it, 0, 7.448, -84.035, 0.058, 0.050, 0.070, 'skin', 3, True)
+    for sx in (-1, 1):
+        ico(it, sx * 0.056, 7.43, -84.08, 0.036, 0.032, 0.045, 'skin', 2, True)
+    # cheeks
+    for sx in (-1, 1):
+        ico(it, sx * 0.205, 7.43, -84.19, 0.10, 0.115, 0.085, 'skin', 3, True)
+    # lips
+    ico(it, 0, 7.325, -84.125, 0.10, 0.022, 0.045, 'robe_red', 2, True)
+    ico(it, 0, 7.295, -84.125, 0.085, 0.025, 0.04, 'robe_red', 2, True)
+    # moustache (two curved strands per side) + chin beard
+    for sx in (-1, 1):
+        tube(it, [(sx * 0.025, 7.365, -84.12), (sx * 0.12, 7.34, -84.12), (sx * 0.23, 7.28, -84.11), (sx * 0.28, 7.20, -84.1)],
+             0.012, 'wood_dark', sides=5, smooth=True)
+        tube(it, [(sx * 0.02, 7.34, -84.105), (sx * 0.10, 7.31, -84.11), (sx * 0.19, 7.24, -84.11)],
+             0.010, 'wood_dark', sides=4, smooth=True)
+    ico(it, 0, 7.17, -84.18, 0.16, 0.20, 0.13, 'wood_dark', 2, True)
+    tube(it, [(0, 7.26, -84.15), (0, 7.05, -84.16), (0, 6.86, -84.17), (0, 6.68, -84.18)],
+         0.085, 'wood_dark', sides=6, smooth=True, radii=[0.11, 0.115, 0.07, 0.02])
+    for sx in (-0.11, 0.11):
+        tube(it, [(sx, 7.22, -84.17), (sx * 1.2, 7.0, -84.18), (sx * 1.25, 6.78, -84.18)],
+             0.05, 'wood_dark', sides=5, smooth=True, radii=[0.06, 0.05, 0.015])
+    # hair sideburns
+    for sx in (-1, 1):
+        ico(it, sx * 0.33, 7.66, -84.42, 0.09, 0.17, 0.13, 'black', 1, True)
+    # ---------- 冕冠 ----------
+    cyl(it, 0, -84.56, 7.86, 7.99, 0.405, 'black', 18, rtop=0.42)
+    cyl(it, 0, -84.56, 7.80, 7.86, 0.43, 'gold', 18, rtop=0.43)
+    ico(it, 0, 8.0, -84.16, 0.10, 0.10, 0.06, 'gold', 2, True)
+    # 綖板 + gold edging
+    box(it, -0.84, 0.84, 8.02, 8.13, -85.12, -84.0, 'black')
+    box(it, -0.86, 0.86, 8.0, 8.05, -85.14, -83.98, 'gold')
+    box(it, -0.85, 0.85, 8.115, 8.16, -85.13, -83.99, 'gold')
+    # 簪 (pin)
+    tube(it, [(-0.56, 7.99, -84.56), (0.56, 7.99, -84.56)], 0.022, 'gold', sides=5, smooth=True)
+    # 旒 (bead strings, front 6 x 4 beads, back 6 x 3)
+    for k in range(6):
+        bx = -0.625 + 0.25 * k
+        for j, yy in enumerate((7.96, 7.855, 7.75, 7.645)):
+            ico(it, bx, yy, -84.11, 0.030, 0.030, 0.030, ('gold' if j % 2 == 0 else 'jade_green'), 1, True)
+        for yy in (7.96, 7.87, 7.78):
+            ico(it, bx, yy, -85.01, 0.030, 0.030, 0.030, ('gold' if yy > 7.9 else 'jade_green'), 1, True)
+
+    # ---------- 供桌 / 五供 / 香炉 / 烛焰 ----------
+    box(it, -2.3, 2.3, fy, 3.78, -82.3, -81.05, 'wood_dark')
+    box(it, -2.45, 2.45, 3.78, 3.88, -82.45, -80.9, 'wood_dark')
+    box(it, -2.47, 2.47, 3.87, 3.92, -82.47, -80.88, 'gold')
+    # yellow table runner
+    add_quad(it, (-1.4, 3.925, -82.4), (1.4, 3.925, -82.4), (1.4, 3.925, -80.95), (-1.4, 3.925, -80.95), 'gold')
     incense_burner(it, 0, -81.65, s=0.42, mat='bronze', y0=3.9)
     for sx in (-1, 1):
-        # candlesticks
         cyl(it, sx * 1.55, -81.65, 3.9, 4.05, 0.2, 'bronze', 10, rtop=0.12)
-        cyl(it, sx * 1.55, -81.65, 4.05, 4.55, 0.06, 'bronze', 8)
-        cyl(it, sx * 1.55, -81.65, 4.55, 4.62, 0.18, 'bronze', 10)
-        cyl(it, sx * 1.55, -81.65, 4.62, 4.85, 0.07, 'white', 8)
-        # vase
+        cyl(it, sx * 1.55, -81.65, 4.05, 4.5, 0.055, 'bronze', 8)
+        cyl(it, sx * 1.55, -81.65, 4.5, 4.57, 0.18, 'bronze', 10)
+        cyl(it, sx * 1.55, -81.65, 4.57, 4.82, 0.075, 'white', 8)
+        ico(it, sx * 1.55, 4.90, -81.65, 0.032, 0.075, 0.032, 'flame_glow', 1, True)
         loft_ellipse(it, sx * 0.85, -81.65, [(3.9, 0.12, 0.12), (4.12, 0.21, 0.21), (4.4, 0.16, 0.16), (4.58, 0.1, 0.1)], 'bronze', 12)
+        # offering plates with fruit
+        for kx in (-0.3, 0.3):
+            cyl(it, sx * 0.85 + kx, -81.65, 3.9, 3.96, 0.12, 'gold', 10)
+            ico(it, sx * 0.85 + kx, 4.03, -81.65, 0.085, 0.085, 0.085, 'robe_red', 1, True)
     # 拜垫
     box(it, -0.95, 0.95, 2.66, 2.78, -80.1, -79.2, 'robe_red')
     box(it, -1.05, 1.05, 2.64, 2.7, -80.25, -79.05, 'gold')
-    # 大德曰生 plaque hanging inside above the door (facing north, seen from inside)
+    # plaques
     plaque(it, 0, 8.35, -72.75, 2.3, 0.88, 'plaque_dadeyuesheng', 'north')
-    # 配天作镇 plaque above the shrine
     plaque(it, 0, 8.62, -84.15, 2.4, 0.78, 'plaque_peitianzuozhen', 'south')
+
+    # ---------- 侍从 4 尊 ----------
+    def attendant(ax, az, s=1.0, robe='robe_red', beard=True, cap='wings'):
+        y0a = fy
+        box(it, ax - 0.45 * s, ax + 0.45 * s, y0a, y0a + 0.16, az - 0.45 * s, az + 0.45 * s, 'stone_plain')
+        yb = y0a + 0.16
+        hh = 2.85 * s
+        loft_ellipse(it, ax, az, [(yb, 0.36 * s, 0.26 * s), (yb + hh * 0.18, 0.40 * s, 0.29 * s),
+                                   (yb + hh * 0.40, 0.34 * s, 0.25 * s), (yb + hh * 0.55, 0.33 * s, 0.24 * s),
+                                   (yb + hh * 0.70, 0.38 * s, 0.27 * s), (yb + hh * 0.83, 0.42 * s, 0.28 * s),
+                                   (yb + hh * 0.90, 0.24 * s, 0.20 * s), (yb + hh * 0.95, 0.15 * s, 0.14 * s)],
+                     robe, seg=14, fold=0.05, nfold=8)
+        hy = yb + hh * 0.99
+        ico(it, ax, hy, az, 0.19 * s, 0.22 * s, 0.195 * s, 'skin', 2, True)
+        # eyes
+        for sx in (-1, 1):
+            ico(it, ax + sx * 0.075 * s, hy + 0.02 * s, az + 0.17 * s, 0.03 * s, 0.015 * s, 0.015 * s, 'black', 0, True)
+        if beard:
+            ico(it, ax, hy - 0.16 * s, az + 0.13 * s, 0.10 * s, 0.16 * s, 0.08 * s, 'wood_dark', 1, True)
+        if cap == 'wings':
+            box(it, ax - 0.16 * s, ax + 0.16 * s, hy + 0.16 * s, hy + 0.30 * s, az - 0.15 * s, az + 0.15 * s, 'black')
+            for sx in (-1, 1):
+                box(it, ax + sx * 0.33 * s - 0.16 * s, ax + sx * 0.33 * s + 0.16 * s, hy + 0.20 * s, hy + 0.24 * s,
+                    az - 0.035 * s, az + 0.035 * s, 'black')
+        else:
+            ico(it, ax, hy + 0.20 * s, az, 0.13 * s, 0.12 * s, 0.13 * s, 'black', 1, True)
+        # sleeves + hands in front holding a 笏
+        for sx in (-1, 1):
+            ico(it, ax + sx * 0.41 * s, yb + hh * 0.69, az + 0.03 * s, 0.17 * s, 0.36 * s, 0.17 * s, robe, 2, True)
+            ico(it, ax + sx * 0.28 * s, yb + hh * 0.60, az + 0.28 * s, 0.11 * s, 0.13 * s, 0.11 * s, 'skin', 1, True)
+        box(it, ax - 0.045 * s, ax + 0.045 * s, yb + hh * 0.58, yb + hh * 0.83, az + 0.30 * s, az + 0.34 * s, 'jade_white')
+        # sash
+        loft_ellipse(it, ax, az, [(yb + hh * 0.56, 0.355 * s, 0.26 * s), (yb + hh * 0.60, 0.345 * s, 0.25 * s)], 'gold', seg=14)
+
+    attendant(-3.55, -82.6, 1.06, 'robe_red', True, 'wings')
+    attendant(3.55, -82.6, 1.06, 'robe_red', True, 'wings')
+    attendant(-5.8, -81.8, 0.90, 'robe_gold', False, 'bun')
+    attendant(5.8, -81.8, 0.90, 'robe_gold', False, 'bun')
+
+    # ---------- 幡 (hanging banners) / 宫灯 ----------
+    for bx, bz in ((-8.6, -80.6), (8.6, -80.6), (-10.6, -76.0), (10.6, -76.0)):
+        bw = 0.55
+        by0, by1 = 5.0, 9.35
+        add_quad(it, (bx - bw / 2, by0, bz), (bx + bw / 2, by0, bz), (bx + bw / 2, by1, bz), (bx - bw / 2, by1, bz), 'robe_red',
+                 [(0, 0), (1, 0), (1, 1), (0, 1)])
+        add_quad(it, (bx - bw / 2 - 0.02, by0, bz - 0.02), (bx - bw / 2 + 0.06, by0, bz - 0.02), (bx - bw / 2 + 0.06, by1, bz - 0.02), (bx - bw / 2 - 0.02, by1, bz - 0.02), 'gold')
+        add_quad(it, (bx + bw / 2 - 0.06, by0, bz - 0.02), (bx + bw / 2 + 0.02, by0, bz - 0.02), (bx + bw / 2 + 0.02, by1, bz - 0.02), (bx + bw / 2 - 0.06, by1, bz - 0.02), 'gold')
+        box(it, bx - bw / 2 - 0.06, bx + bw / 2 + 0.06, by1, by1 + 0.1, bz - 0.05, bz + 0.05, 'gold')
+        for k in range(3):
+            tube(it, [(bx - 0.15 + 0.15 * k, by0, bz), (bx - 0.15 + 0.15 * k, by0 - 0.35, bz)], 0.02, 'gold', sides=4)
+    for lx, lz in ((-8.2, -77.4), (8.2, -77.4)):
+        tube(it, [(lx, 9.4, lz), (lx, 7.3, lz)], 0.02, 'wood_dark', sides=4)
+        ico(it, lx, 6.95, lz, 0.30, 0.36, 0.30, 'robe_red', 2, True)
+        ico(it, lx, 7.31, lz, 0.20, 0.06, 0.20, 'gold', 1, True)
+        ico(it, lx, 6.58, lz, 0.20, 0.06, 0.20, 'gold', 1, True)
+        ico(it, lx, 6.95, lz, 0.14, 0.18, 0.14, 'mote_glow', 1, True)
+
+    # ---------- 香烟 (smoke cards) + 光点 motes ----------
+    for (scx, scz, sw, sh, ang) in ((0.0, -81.6, 1.5, 3.2, 0.0), (0.05, -81.55, 1.1, 2.8, 1.1), (-0.05, -81.6, 1.2, 3.0, 2.2)):
+        ca, sa = math.cos(ang), math.sin(ang)
+        ux = (ca * sw / 2, 0, sa * sw / 2)
+        c0 = (scx, 4.4, scz)
+        add_quad(it, (c0[0] - ux[0], c0[1], c0[2] - ux[2]), (c0[0] + ux[0], c0[1], c0[2] + ux[2]),
+                 (c0[0] + ux[0], c0[1] + sh, c0[2] + ux[2]), (c0[0] - ux[0], c0[1] + sh, c0[2] - ux[2]),
+                 'fx_smoke', [(0, 0), (1, 0), (1, 1), (0, 1)])
+    for i in range(46):
+        mx = rngd.uniform(-5.0, 5.0)
+        my = rngd.uniform(4.2, 8.8)
+        mz = rngd.uniform(-86.0, -78.0)
+        rr = rngd.uniform(0.008, 0.028)
+        ico(it, mx, my, mz, rr, rr, rr, 'mote_glow', 0, True)
+
     return a
+
+
 
 
 # =====================================================================
@@ -1079,7 +1296,7 @@ def build_hanbaiyuan():
     pavilion(a, 87.0, 118.0, 3.3, 3.3, 0.35, 4.2, tile='roof_grey', double=False)
     # stele row (碑廊) along east wall
     for i in range(8):
-        stele(a, 97.0, 78.0 + i * 5.5, w=0.85, h=2.1, tex='stele_xuanhe' if i % 2 == 0 else 'stele_fengsi')
+        stele(a, 97.0, 78.0 + i * 5.5, w=0.85, h=2.1, tex='stele_weathered')
     for i in range(4):
         stele(a, 48.0 + i * 0.0, 112.0 + i * 0.0001, w=0.7, h=1.8) if False else None
     return a
@@ -1098,11 +1315,11 @@ def build_dongyuzuo():
     # 垂花门 on south wall
     _small_gate(a, 78.0, -95.4, W=3.4, D=2.0, H=4.5)
     # 秦刻石 stele inside (small)
-    stele(a, 77.0, -122.0, w=0.62, h=1.35)
+    stele(a, 77.0, -122.0, w=0.62, h=1.35, tex='stele_qin')   # 秦泰山刻石十字
     obox(a, 77.0, 0.25, -122.0, 1.5, 0.5, 0.8, 'marble')
     # steles in courtyard
     for i, xx in enumerate((58.0, 62.0, 94.0, 98.0)):
-        stele(a, xx, -100.0, w=0.7, h=2.1, tex='stele_xuanhe' if i % 2 == 0 else None)
+        stele(a, xx, -100.0, w=0.7, h=2.1, tex='stele_weathered')
     return a
 
 
@@ -1116,8 +1333,8 @@ def build_tanghuaiyuan():
     hall(a, -70.0, 118.0, 12.8, 8.6, 7.4, base=0.6, bays=3, roof='gable', tile='roof_grey',
          door_bays=(1,), base_ext=(1.2, 1.4), steps_w=4.4, eave_frac=0.60, ov=1.6, dougong_s=0.5)
     # stele + stone
-    stele(a, -84.0, 110.0, w=0.9, h=2.4, tex='stele_fengsi')
-    stele(a, -48.0, 118.0, w=0.8, h=2.2)
+    stele(a, -84.0, 110.0, w=0.9, h=2.4, tex='stele_weathered')
+    stele(a, -48.0, 118.0, w=0.8, h=2.2, tex='stele_weathered')
     rock(a, -88.0, 88.0, s=0.8, seed=7)
     tree(a, -88.0, 76.0, 'cypress', s=0.85, seed=33)
     tree(a, -48.0, 80.0, 'cypress', s=0.9, seed=34)
@@ -1133,7 +1350,7 @@ def build_yuhuadaoyuan():
     for i, (tx, tz) in enumerate(((-92, -104), (-64, -104), (-90, -138), (-67, -136), (-88, -124))):
         tree(a, tx, tz, 'cypress', s=0.9 + 0.05 * i, seed=40 + i)
     for i in range(3):
-        stele(a, -86.0 + i * 6.0, -101.0, w=0.75, h=2.0)
+        stele(a, -86.0 + i * 6.0, -101.0, w=0.75, h=2.0, tex='stele_weathered')
     return a
 
 
@@ -1229,17 +1446,16 @@ def build_props_extra():
     a = acc('Props_碑刻香炉石狮', 'Props')
     # 宣和碑 & 封东岳碑 in front of 配天门 (southeast / southwest)
     stele(a, 18.0, 105.0, w=1.2, h=4.4, tex='stele_xuanhe')
-    stele(a, -18.0, 105.0, w=1.2, h=4.4, tex='stele_fengsi')
+    stele(a, -18.0, 105.0, w=1.2, h=4.4, tex='stele_weathered')
     # 碑林 in front courtyard east side
     for i in range(4):
         for j in range(3):
-            stele(a, 34.0 + i * 5.0, 132.0 + j * 7.5, w=0.85, h=2.3,
-                  tex='stele_xuanhe' if (i + j) % 3 == 0 else None)
+            stele(a, 34.0 + i * 5.0, 132.0 + j * 7.5, w=0.85, h=2.3, tex='stele_weathered')
     # 环廊 steles (east & west corridor, facing the courtyard)
     for i in range(11):
         zz = -108.0 + i * 12.5
-        stele(a, 31.6, zz, w=0.8, h=2.2, tex='stele_xuanhe' if i % 2 == 0 else 'stele_fengsi')
-        stele(a, -31.6, zz, w=0.8, h=2.2, tex='stele_xuanhe' if i % 2 else 'stele_fengsi')
+        stele(a, 31.6, zz, w=0.8, h=2.2, tex='stele_weathered')
+        stele(a, -31.6, zz, w=0.8, h=2.2, tex='stele_weathered')
     return a
 
 

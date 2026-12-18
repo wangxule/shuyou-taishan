@@ -1,0 +1,242 @@
+
+
+# ============================================================================
+# R2: realistic old trees — gnarled trunks, tiered branches, alpha leaf cards
+# ============================================================================
+LEAF_MAT = {}
+LEAF_ACC = {}
+PINE_SEEDS = {14, 15, 16, 22, 23, 27, 28, 29}
+HUAI_SEEDS = {10, 11, 21, 26, 30}
+
+
+def leaf_material(key):
+    if key in LEAF_MAT:
+        return LEAF_MAT[key]
+    m = bpy.data.materials.new("Leaf_" + key)
+    m.use_nodes = True
+    nt = m.node_tree
+    b = nt.nodes.get("Principled BSDF")
+    b.inputs["Roughness"].default_value = 0.72
+    try:
+        b.inputs["Specular IOR Level"].default_value = 0.22
+    except Exception:
+        pass
+    t = nt.nodes.new("ShaderNodeTexImage")
+    t.image = bpy.data.images.load(os.path.join(TEX_DIR, "leaf_" + key + ".png"))
+    t.extension = 'CLIP'
+    nt.links.new(t.outputs["Color"], b.inputs["Base Color"])
+    rnd = nt.nodes.new("ShaderNodeMath")
+    rnd.operation = 'ROUND'
+    nt.links.new(t.outputs["Alpha"], rnd.inputs[0])
+    nt.links.new(rnd.outputs[0], b.inputs["Alpha"])
+    m.use_backface_culling = False
+    try:
+        m.surface_render_method = 'DITHERED'
+    except Exception:
+        pass
+    try:
+        m.use_transparent_shadow = True
+    except Exception:
+        pass
+    m.diffuse_color = (0.12, 0.22, 0.08, 1.0)
+    LEAF_MAT[key] = m
+    return m
+
+
+class LeafAcc:
+    def __init__(self, key):
+        self.key = key
+        self.v = []
+        self.f = []
+        self.uv = []
+
+    def card(self, c, size, yaw, tilt=0.0, stretch=1.0, flip=False):
+        rx, rz = math.cos(yaw), math.sin(yaw)
+        nx, nz = -math.sin(yaw), math.cos(yaw)
+        ct, st = math.cos(tilt), math.sin(tilt)
+        # right vector (horizontal), up vector tilted from +Y toward card normal
+        r = (rx, 0.0, rz)
+        u = (nx * st, ct, nz * st)
+        w = size * 0.5
+        hh = size * 0.5 * stretch
+        cx, cy, cz = c
+        p = [(cx - r[0] * w - u[0] * hh, cy - r[1] * w - u[1] * hh, cz - r[2] * w - u[2] * hh),
+             (cx + r[0] * w - u[0] * hh, cy + r[1] * w - u[1] * hh, cz + r[2] * w - u[2] * hh),
+             (cx + r[0] * w + u[0] * hh, cy + r[1] * w + u[1] * hh, cz + r[2] * w + u[2] * hh),
+             (cx - r[0] * w + u[0] * hh, cy - r[1] * w + u[1] * hh, cz - r[2] * w + u[2] * hh)]
+        i0 = len(self.v)
+        self.v += p
+        self.f.append((i0, i0 + 1, i0 + 2, i0 + 3))
+        if flip:
+            self.uv += [(1, 0), (0, 0), (0, 1), (1, 1)]
+        else:
+            self.uv += [(0, 0), (1, 0), (1, 1), (0, 1)]
+
+    def cluster(self, c, r, rnd, ncard=3, stretch=1.0):
+        for k in range(ncard):
+            yaw = rnd.uniform(0, math.tau)
+            tilt = rnd.uniform(-0.55, 0.55)
+            off = (rnd.uniform(-0.25, 0.25) * r, rnd.uniform(-0.2, 0.25) * r, rnd.uniform(-0.25, 0.25) * r)
+            self.card((c[0] + off[0], c[1] + off[1], c[2] + off[2]),
+                      max(0.9, r * rnd.uniform(2.0, 2.7)), yaw, tilt, stretch,
+                      flip=(k % 2 == 1))
+
+
+def _leafacc(key):
+    if key not in LEAF_ACC:
+        LEAF_ACC[key] = LeafAcc(key)
+    return LEAF_ACC[key]
+
+
+def _gnarl_trunk(mb, x, z, gy, h, frac, trunk_r, rnd, nseg=7, sides=10):
+    """Twisted tapered trunk through slight S-curve; returns (points, radius at top)."""
+    leanx = rnd.uniform(-0.9, 0.9)
+    leanz = rnd.uniform(-0.9, 0.9)
+    pts = []
+    for i in range(nseg + 1):
+        f = i / nseg
+        px = x + leanx * f ** 1.7 + 0.20 * math.sin(f * 5.2 + rnd.uniform(0, 2)) * f
+        py = gy + h * frac * f
+        pz = z + leanz * f ** 1.7 + 0.20 * math.cos(f * 4.1 + rnd.uniform(0, 2)) * f
+        pts.append((px, py, pz))
+    for i in range(nseg):
+        r0 = trunk_r * (1.0 - 0.66 * i / nseg)
+        r1 = trunk_r * (1.0 - 0.66 * (i + 1) / nseg)
+        tube(mb, pts[i], pts[i + 1], r0, r1, "bark", n=sides if i < 3 else 8)
+    # buttress roots
+    for k in range(6):
+        ang = math.tau * k / 6 + rnd.uniform(-0.25, 0.25)
+        ln = trunk_r * rnd.uniform(2.0, 3.0)
+        tube(mb, (x, gy + 0.30, z),
+             (x + math.cos(ang) * ln, gy - 0.05, z + math.sin(ang) * ln),
+             trunk_r * 0.55, 0.06, "bark", n=7)
+    # burls / knots
+    for k in range(3):
+        f = rnd.uniform(0.08, 0.5)
+        px = x + (pts[int(f * nseg)][0] - x) + rnd.uniform(-0.15, 0.15)
+        py = gy + h * frac * f
+        pz = z + (pts[int(f * nseg)][2] - z) + rnd.uniform(-0.15, 0.15)
+        blob(mb, px, py, pz, trunk_r * 0.55, trunk_r * 0.4, trunk_r * 0.5, "bark", n=7, rings=4,
+             jitter=0.22, seed=int(rnd.random() * 9999))
+    return pts
+
+
+def _limb(mb, p0, az, length, lift, droop, r0, r1, rnd, n=7, curl=0.0):
+    """Two-segment curved limb from p0 in azimuth az; returns end point."""
+    dx, dz = math.cos(az), math.sin(az)
+    p1 = (p0[0] + dx * length * 0.52, p0[1] + lift * 0.62, p0[2] + dz * length * 0.52)
+    p2 = (p0[0] + dx * length + rnd.uniform(-0.2, 0.2), p0[1] + lift - droop,
+          p0[2] + dz * length + rnd.uniform(-0.2, 0.2))
+    tube(mb, p0, p1, r0, r1 * 1.7, "bark", n=n)
+    tube(mb, p1, p2, r1 * 1.7, r1, "bark", n=max(5, n - 1))
+    return p1, p2
+
+
+def new_tree2(mb, x, z, gy, h=9.0, seed=0, crown=3.0, kind="cypress", trunk_r=0.36):
+    """R2 old tree: species chosen by seed; adds wood to mb and leaf cards to LEAF_ACC."""
+    rnd = random.Random(seed * 7919 + 17)
+    species = "pine" if seed in PINE_SEEDS else ("huai" if seed in HUAI_SEEDS else "cypress")
+    acc = _leafacc(species)
+
+    if species == "cypress":
+        frac = 0.93
+        pts = _gnarl_trunk(mb, x, z, gy, h, frac, trunk_r, rnd, nseg=7, sides=10)
+        nb = 11
+        for k in range(nb):
+            f = 0.30 + 0.66 * k / (nb - 1) + rnd.uniform(-0.03, 0.03)
+            idx = min(len(pts) - 2, int(f * (len(pts) - 1)))
+            p0 = pts[idx]
+            az = k * 2.399963 + rnd.uniform(-0.25, 0.25)
+            ln = crown * rnd.uniform(0.55, 1.05) * (1.0 - 0.35 * (f - 0.3) / 0.66)
+            lift = rnd.uniform(0.25, 1.1)
+            droop = rnd.uniform(0.0, 0.5)
+            p1, p2 = _limb(mb, p0, az, ln, lift, droop, 0.115, 0.028, rnd, n=7)
+            # twigs
+            for t in range(2):
+                az2 = az + rnd.uniform(-0.8, 0.8)
+                q1, q2 = _limb(mb, p1, az2, ln * rnd.uniform(0.35, 0.6), rnd.uniform(0.2, 0.6),
+                               0.1, 0.035, 0.015, rnd, n=5)
+                acc.cluster(q2, rnd.uniform(0.62, 0.95) * crown / 3.0, rnd, ncard=3)
+            acc.cluster(p2, rnd.uniform(0.65, 0.95) * crown / 3.0, rnd, ncard=3)
+            acc.cluster((p1[0], p1[1] + 0.25, p1[2]), rnd.uniform(0.45, 0.7) * crown / 3.0, rnd, ncard=2)
+        # top spire
+        top = pts[-1]
+        for k in range(3):
+            acc.cluster((top[0] + rnd.uniform(-0.4, 0.4), top[1] + rnd.uniform(-0.4, 0.3),
+                         top[2] + rnd.uniform(-0.4, 0.4)), rnd.uniform(0.55, 0.8) * crown / 3.0, rnd, ncard=3, stretch=1.15)
+    elif species == "pine":
+        frac = 0.82
+        pts = _gnarl_trunk(mb, x, z, gy, h, frac, trunk_r, rnd, nseg=6, sides=10)
+        tiers = [0.40, 0.54, 0.68, 0.80, 0.90]
+        for ti, tf in enumerate(tiers):
+            idx = min(len(pts) - 2, int(tf * (len(pts) - 1)))
+            p0 = pts[idx]
+            nlimb = 5 if ti < 3 else 4
+            for k in range(nlimb):
+                az = math.tau * k / nlimb + ti * 0.65 + rnd.uniform(-0.2, 0.2)
+                ln = crown * rnd.uniform(0.9, 1.35) * (1.0 - 0.18 * ti)
+                p1, p2 = _limb(mb, p0, az, ln, rnd.uniform(0.1, 0.5),
+                               -rnd.uniform(0.0, 1.1) * ln * 0.3, 0.12, 0.03, rnd, n=7)
+                # needles along the top of the limb
+                for t in (0.35, 0.65, 0.9, 1.0):
+                    cx = p0[0] + (p2[0] - p0[0]) * t + rnd.uniform(-0.25, 0.25)
+                    cz = p0[2] + (p2[2] - p0[2]) * t + rnd.uniform(-0.25, 0.25)
+                    cy = p0[1] + (p2[1] - p0[1]) * t + 0.25 + rnd.uniform(0.0, 0.3)
+                    acc.cluster((cx, cy, cz), rnd.uniform(0.7, 1.05) * crown / 3.0, rnd, ncard=3, stretch=0.95)
+        top = pts[-1]
+        acc.cluster((top[0], top[1] + 0.4, top[2]), 0.8 * crown / 3.0, rnd, ncard=3)
+    else:  # huai — broad dome, compound leaves
+        frac = 0.58
+        pts = _gnarl_trunk(mb, x, z, gy, h, frac, trunk_r, rnd, nseg=6, sides=10)
+        p0 = pts[-1]
+        nlimb = 5
+        for k in range(nlimb):
+            az = math.tau * k / nlimb + rnd.uniform(-0.25, 0.25)
+            ln = crown * rnd.uniform(0.85, 1.2)
+            p1, p2 = _limb(mb, p0, az, ln * 0.55, h * rnd.uniform(0.2, 0.32),
+                           0.0, 0.16, 0.055, rnd, n=8)
+            # second-order limbs
+            for t in range(3):
+                az2 = az + rnd.uniform(-0.9, 0.9)
+                q1, q2 = _limb(mb, p2, az2, ln * rnd.uniform(0.45, 0.75), rnd.uniform(0.3, 1.0),
+                               0.2, 0.055, 0.02, rnd, n=6)
+                for s in range(2):
+                    r1_, r2_ = _limb(mb, q1, az2 + rnd.uniform(-0.8, 0.8), ln * 0.32,
+                                     rnd.uniform(0.15, 0.5), 0.15, 0.028, 0.01, rnd, n=5)
+                    acc.cluster(r2_, rnd.uniform(0.55, 0.85) * crown / 3.0, rnd, ncard=3)
+                acc.cluster(q2, rnd.uniform(0.6, 0.9) * crown / 3.0, rnd, ncard=3)
+        # crown top fill
+        for k in range(5):
+            acc.cluster((p0[0] + rnd.uniform(-1.2, 1.2), gy + h * rnd.uniform(0.8, 0.95),
+                         p0[2] + rnd.uniform(-1.2, 1.2)), rnd.uniform(0.65, 0.9) * crown / 3.0, rnd, ncard=3)
+
+
+def tree2(mb, x, z, gy, h=9.0, seed=0, crown=3.0, kind="cypress", trunk_r=0.36):
+    new_tree2(mb, x, z, gy, h=h, seed=seed, crown=crown, kind=kind, trunk_r=trunk_r)
+
+
+def realize_leaf_meshes():
+    """Commit alpha-card foliage accumulators to meshes + add wisteria cards."""
+    # extra wisteria cards over the 孔子登临处 arch (with existing tube + small leaf blobs)
+    acc = _leafacc("huai")
+    rnd = random.Random(4242)
+    for k in range(26):
+        xx = -2.8 + 5.6 * k / 25.0 + rnd.uniform(-0.15, 0.15)
+        yy = Y_PLAT + 5.45 + rnd.uniform(0.0, 0.85)
+        zz = 44.1 + rnd.uniform(-0.5, 0.3)
+        acc.cluster((xx, yy, zz), rnd.uniform(0.42, 0.72), rnd, ncard=2)
+    for key, a in LEAF_ACC.items():
+        if not a.v:
+            continue
+        me = bpy.data.meshes.new("Vegetation_LeafCards_" + key)
+        me.from_pydata(a.v, [], a.f)
+        me.update()
+        uvl = me.uv_layers.new(name="UVMap")
+        for i, (u, v) in enumerate(a.uv):
+            uvl.data[i].uv = (u, v)
+        me.materials.append(leaf_material(key))
+        ob = bpy.data.objects.new("Vegetation_LeafCards_" + key, me)
+        C_DETAIL.objects.link(ob)
+        print("leafcards", key, len(a.f), "cards", len(a.v), "verts")
+
+

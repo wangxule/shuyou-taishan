@@ -76,16 +76,16 @@ Confidence legend: **measured** — directly observed or fixed by a known dimens
 
 - Objects: 33
 - Mesh objects: 20
-- Vertices: 640546
-- Triangles: 281748
-- Materials: 53
+- Vertices: 349560
+- Triangles: 467081
+- Materials: 68
 - Collections: 10
 
 ## GLB readback
 
 - Container: glTF 2; generator: Khronos glTF Blender I/O v5.2.40
-- Scenes: 1; nodes: 32; meshes: 20; primitives: 243; indexed triangles: 281748
-- Materials: 53; textures: 30; images: 30; binary payload: 24907868 bytes
+- Scenes: 1; nodes: 32; meshes: 20; primitives: 252; indexed triangles: 467081
+- Materials: 68; textures: 115; images: 112; binary payload: 30960252 bytes
 
 ## Reference inputs
 

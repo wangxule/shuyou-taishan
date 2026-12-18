@@ -38,12 +38,13 @@ interface ViewportRuntime {
   goToCamera: (id: string) => void
   goToDefault: () => void
   setAutoRotate: (value: boolean) => void
+  setInteriorAtmosphere: (active: boolean) => void
 }
 
 function disposeObject(root: THREE.Object3D): void {
   root.traverse((node) => {
-    const mesh = node as THREE.Mesh & { isLine?: boolean; isLineSegments?: boolean }
-    if (!mesh.isMesh && !mesh.isLine && !mesh.isLineSegments) return
+    const mesh = node as THREE.Mesh & { isLine?: boolean; isLineSegments?: boolean; isPoints?: boolean; isSprite?: boolean }
+    if (!mesh.isMesh && !mesh.isLine && !mesh.isLineSegments && !mesh.isPoints && !mesh.isSprite) return
     mesh.geometry?.dispose()
     const material = mesh.material
     const list = Array.isArray(material) ? material : material ? [material] : []
@@ -54,6 +55,21 @@ function disposeObject(root: THREE.Object3D): void {
       item.dispose()
     }
   })
+}
+
+function isInteriorCamera(camera: LayoutCamera): boolean {
+  return camera.id === 'interior' || /interior|deity/.test(camera.id) || /室内|殿内|神像/.test(camera.name ?? '')
+}
+
+function displayLayoutName(layout: PilotLayout, def: PilotDef): string {
+  const cleaned = (layout.name ?? '')
+    .replace(/\bM1\b/g, '')
+    .replace(/样板/g, '精雕')
+    .replace(/\s{2,}/g, ' ')
+    .replace(/\s*·\s*·\s*/g, ' · ')
+    .replace(/\s*·\s*$/, '')
+    .trim()
+  return cleaned || def.name + ' · 1:1 精雕'
 }
 
 function niceStep(raw: number): number {
@@ -83,6 +99,91 @@ function makeGroundTexture(): THREE.CanvasTexture {
   return texture
 }
 
+function canvasTexture(width: number, height: number, paint: (ctx: CanvasRenderingContext2D) => void): THREE.CanvasTexture {
+  const canvas = document.createElement('canvas')
+  canvas.width = width
+  canvas.height = height
+  const ctx = canvas.getContext('2d')
+  if (ctx) paint(ctx)
+  const texture = new THREE.CanvasTexture(canvas)
+  texture.colorSpace = THREE.SRGBColorSpace
+  return texture
+}
+
+function makeHaloTexture(): THREE.CanvasTexture {
+  return canvasTexture(256, 256, (ctx) => {
+    const gradient = ctx.createRadialGradient(128, 128, 0, 128, 128, 128)
+    gradient.addColorStop(0, 'rgba(255, 246, 222, 1)')
+    gradient.addColorStop(0.18, 'rgba(255, 228, 174, 0.72)')
+    gradient.addColorStop(0.42, 'rgba(255, 198, 112, 0.28)')
+    gradient.addColorStop(0.72, 'rgba(255, 172, 80, 0.08)')
+    gradient.addColorStop(1, 'rgba(255, 160, 70, 0)')
+    ctx.fillStyle = gradient
+    ctx.fillRect(0, 0, 256, 256)
+  })
+}
+
+function makeShaftTexture(): THREE.CanvasTexture {
+  return canvasTexture(128, 512, (ctx) => {
+    const vertical = ctx.createLinearGradient(0, 0, 0, 512)
+    vertical.addColorStop(0, 'rgba(255, 232, 184, 0)')
+    vertical.addColorStop(0.12, 'rgba(255, 232, 184, 0.6)')
+    vertical.addColorStop(0.48, 'rgba(255, 224, 168, 0.34)')
+    vertical.addColorStop(1, 'rgba(255, 214, 146, 0)')
+    ctx.fillStyle = vertical
+    ctx.fillRect(0, 0, 128, 512)
+    ctx.globalCompositeOperation = 'destination-in'
+    const horizontal = ctx.createLinearGradient(0, 0, 128, 0)
+    horizontal.addColorStop(0, 'rgba(0, 0, 0, 0)')
+    horizontal.addColorStop(0.34, 'rgba(0, 0, 0, 0.82)')
+    horizontal.addColorStop(0.66, 'rgba(0, 0, 0, 0.82)')
+    horizontal.addColorStop(1, 'rgba(0, 0, 0, 0)')
+    ctx.fillStyle = horizontal
+    ctx.fillRect(0, 0, 128, 512)
+  })
+}
+
+function makeSmokeTexture(): THREE.CanvasTexture {
+  return canvasTexture(64, 64, (ctx) => {
+    const gradient = ctx.createRadialGradient(32, 32, 0, 32, 32, 32)
+    gradient.addColorStop(0, 'rgba(255, 244, 224, 0.62)')
+    gradient.addColorStop(0.45, 'rgba(255, 240, 216, 0.28)')
+    gradient.addColorStop(1, 'rgba(255, 236, 208, 0)')
+    ctx.fillStyle = gradient
+    ctx.fillRect(0, 0, 64, 64)
+  })
+}
+
+function makeMoteTexture(): THREE.CanvasTexture {
+  return canvasTexture(32, 32, (ctx) => {
+    const gradient = ctx.createRadialGradient(16, 16, 0, 16, 16, 16)
+    gradient.addColorStop(0, 'rgba(255, 247, 224, 1)')
+    gradient.addColorStop(0.35, 'rgba(255, 234, 190, 0.65)')
+    gradient.addColorStop(1, 'rgba(255, 224, 160, 0)')
+    ctx.fillStyle = gradient
+    ctx.fillRect(0, 0, 32, 32)
+  })
+}
+
+interface SmokeSeed { age: number; life: number; x: number; z: number; rise: number; phase: number; drift: number }
+interface MoteSeed { x: number; y: number; z: number; phase: number; speed: number; amp: number }
+interface AtmosphereState {
+  group: THREE.Group
+  materials: Array<{ material: THREE.Material; base: number }>
+  light: THREE.PointLight
+  lightBase: number
+  smoke: THREE.Points
+  smokeSeeds: SmokeSeed[]
+  smokePositions: Float32Array
+  smokeColors: Float32Array
+  motes: THREE.Points
+  moteSeeds: MoteSeed[]
+  motePositions: Float32Array
+  anchor: THREE.Vector3
+  strength: number
+  target: number
+}
+
 /** Pilot model stage: loads the real GLB at 1 unit = 1 m, moves through layout.cameras and orbits freely. */
 export function PilotViewer({ pilotId, layout, def, onRuntimeStats }: PilotViewerProps) {
   const stageRef = useRef<HTMLDivElement>(null)
@@ -108,9 +209,16 @@ export function PilotViewer({ pilotId, layout, def, onRuntimeStats }: PilotViewe
       camera.target.length >= 3,
   )
 
+  const activeCameraDef = activeCamera ? cameras.find((camera) => camera.id === activeCamera) ?? null : null
+  const interiorActive = Boolean(activeCameraDef && isInteriorCamera(activeCameraDef))
+
   useEffect(() => {
     runtimeRef.current?.setAutoRotate(autoRotate)
   }, [autoRotate])
+
+  useEffect(() => {
+    runtimeRef.current?.setInteriorAtmosphere(interiorActive)
+  }, [interiorActive])
 
   useEffect(() => {
     if (!camMenuOpen) return
@@ -136,6 +244,9 @@ export function PilotViewer({ pilotId, layout, def, onRuntimeStats }: PilotViewe
     let needsRender = true
     let gridStepValue = 10
     let fallbackCamera: { position: [number, number, number]; target: [number, number, number]; fov: number } | null = null
+    let atmosphere: AtmosphereState | null = null
+    let atmosphereActive = false
+    let lastTick = performance.now()
 
     setStatus('loading')
     setProgress(null)
@@ -161,7 +272,7 @@ export function PilotViewer({ pilotId, layout, def, onRuntimeStats }: PilotViewe
       renderer.domElement.style.width = '100%'
       renderer.domElement.style.height = '100%'
       renderer.domElement.style.display = 'block'
-      renderer.domElement.setAttribute('aria-label', def.name + ' 1:1 样板三维视图，拖动旋转，滚轮缩放')
+      renderer.domElement.setAttribute('aria-label', def.name + ' 1:1 三维视图，拖动旋转，滚轮缩放')
       host.appendChild(renderer.domElement)
 
       scene = new THREE.Scene()
@@ -172,9 +283,34 @@ export function PilotViewer({ pilotId, layout, def, onRuntimeStats }: PilotViewe
       orbit.rotateSpeed = 0.72
       orbit.zoomSpeed = 0.9
       orbit.panSpeed = 0.8
-      orbit.maxPolarAngle = Math.PI * 0.495
-      orbit.minDistance = 1
-      orbit.maxDistance = 5000
+      // OrbitControls clamps to its limits on every update; widen the limits so that every
+      // layout camera (including low-angle / close-up interior cameras) is reachable exactly.
+      const cameraSpheres = cameras.map((cam) => {
+        const dx = cam.position[0] - cam.target[0]
+        const dy = cam.position[1] - cam.target[1]
+        const dz = cam.position[2] - cam.target[2]
+        const radius = Math.hypot(dx, dy, dz) || 1
+        const polar = Math.acos(Math.max(-1, Math.min(1, dy / radius)))
+        return { radius, polar }
+      })
+      const minCameraRadius = cameraSpheres.length ? Math.min(...cameraSpheres.map((item) => item.radius)) : null
+      const maxCameraRadius = cameraSpheres.length ? Math.max(...cameraSpheres.map((item) => item.radius)) : null
+      const maxCameraPolar = cameraSpheres.length ? Math.max(...cameraSpheres.map((item) => item.polar)) : null
+      const orbitMinDistance = Math.min(
+        layout.orbit && Number.isFinite(layout.orbit.minDistance) ? (layout.orbit.minDistance as number) : 1,
+        minCameraRadius !== null ? minCameraRadius * 0.95 : Infinity,
+      )
+      const orbitMaxDistance = Math.max(
+        layout.orbit && Number.isFinite(layout.orbit.maxDistance) ? (layout.orbit.maxDistance as number) : 5000,
+        maxCameraRadius !== null ? maxCameraRadius * 1.05 : 5000,
+      )
+      const orbitMaxPolar = Math.max(
+        Math.PI * 0.495,
+        maxCameraPolar !== null ? Math.min(Math.PI - 0.02, maxCameraPolar + 0.03) : 0,
+      )
+      orbit.maxPolarAngle = orbitMaxPolar
+      orbit.minDistance = orbitMinDistance
+      orbit.maxDistance = orbitMaxDistance
 
       const hemi = new THREE.HemisphereLight(0xdde8e4, 0x24231d, 0.68)
       scene.add(hemi)
@@ -244,6 +380,138 @@ export function PilotViewer({ pilotId, layout, def, onRuntimeStats }: PilotViewe
         needsRender = true
       })
 
+      // 室内氛围：暖色背光、柔和光柱、香烟与微光尘粒（仅在室内机位淡入）。
+      const interiorCamera = cameras.find(isInteriorCamera) ?? null
+      if (interiorCamera) {
+        const anchor = new THREE.Vector3().fromArray(interiorCamera.target)
+        const group = new THREE.Group()
+        group.visible = false
+        const materials: Array<{ material: THREE.Material; base: number }> = []
+        const addSprite = (texture: THREE.Texture, color: number, opacity: number, x: number, y: number, z: number, sx: number, sy: number, rotation = 0) => {
+          const material = new THREE.SpriteMaterial({ map: texture, color, transparent: true, opacity, blending: THREE.AdditiveBlending, depthWrite: false, depthTest: true, toneMapped: false })
+          materials.push({ material, base: opacity })
+          const sprite = new THREE.Sprite(material)
+          sprite.position.set(x, y, z)
+          sprite.scale.set(sx, sy, 1)
+          sprite.material.rotation = rotation
+          group.add(sprite)
+          return sprite
+        }
+        const haloTexture = makeHaloTexture()
+        addSprite(haloTexture, 0xffc37a, 0.34, anchor.x, anchor.y + 0.2, anchor.z - 0.35, 9.6, 8.4)
+        addSprite(haloTexture, 0xfff0cf, 0.2, anchor.x, anchor.y + 0.35, anchor.z - 0.2, 4.8, 4.8)
+        const shaftTexture = makeShaftTexture()
+        addSprite(shaftTexture, 0xffe1ae, 0.15, anchor.x - 1.7, anchor.y + 2.7, anchor.z + 0.6, 2.6, 8.4, 0.16)
+        addSprite(shaftTexture, 0xffe1ae, 0.2, anchor.x - 0.15, anchor.y + 2.9, anchor.z + 0.55, 3.2, 9.2, -0.05)
+        addSprite(shaftTexture, 0xffe1ae, 0.13, anchor.x + 1.8, anchor.y + 2.7, anchor.z + 0.6, 2.4, 8.0, -0.18)
+
+        const light = new THREE.PointLight(0xffb066, 0, 26, 2)
+        light.position.set(anchor.x, anchor.y + 1.5, anchor.z + 2.2)
+        group.add(light)
+
+        const smokeCount = 96
+        const smokeSeeds: SmokeSeed[] = []
+        const smokePositions = new Float32Array(smokeCount * 3)
+        const smokeColors = new Float32Array(smokeCount * 3)
+        for (let i = 0; i < smokeCount; i++) {
+          smokeSeeds.push({
+            age: Math.random() * 8,
+            life: 5.5 + Math.random() * 5,
+            x: (Math.random() - 0.5) * 0.5,
+            z: (Math.random() - 0.5) * 0.3,
+            rise: 0.26 + Math.random() * 0.4,
+            phase: Math.random() * Math.PI * 2,
+            drift: 0.14 + Math.random() * 0.22,
+          })
+        }
+        const smokeGeometry = new THREE.BufferGeometry()
+        smokeGeometry.setAttribute('position', new THREE.BufferAttribute(smokePositions, 3))
+        smokeGeometry.setAttribute('color', new THREE.BufferAttribute(smokeColors, 3))
+        const smokeMaterial = new THREE.PointsMaterial({
+          map: makeSmokeTexture(),
+          size: 0.42,
+          sizeAttenuation: true,
+          transparent: true,
+          opacity: 0.6,
+          depthWrite: false,
+          blending: THREE.AdditiveBlending,
+          vertexColors: true,
+          toneMapped: false,
+        })
+        materials.push({ material: smokeMaterial, base: 0.6 })
+        const smoke = new THREE.Points(smokeGeometry, smokeMaterial)
+        smoke.frustumCulled = false
+        smoke.renderOrder = 3
+        group.add(smoke)
+
+        const moteCount = 110
+        const moteSeeds: MoteSeed[] = []
+        const motePositions = new Float32Array(moteCount * 3)
+        const moteColors = new Float32Array(moteCount * 3)
+        for (let i = 0; i < moteCount; i++) {
+          moteSeeds.push({
+            x: anchor.x + (Math.random() - 0.5) * 8.5,
+            y: anchor.y + 0.2 + (Math.random() - 0.5) * 4.2,
+            z: anchor.z + 0.7 + (Math.random() - 0.5) * 3.6,
+            phase: Math.random() * Math.PI * 2,
+            speed: 0.18 + Math.random() * 0.32,
+            amp: 0.12 + Math.random() * 0.34,
+          })
+          motePositions[i * 3] = moteSeeds[i].x
+          motePositions[i * 3 + 1] = moteSeeds[i].y
+          motePositions[i * 3 + 2] = moteSeeds[i].z
+          const warmth = 0.55 + Math.random() * 0.45
+          moteColors[i * 3] = warmth
+          moteColors[i * 3 + 1] = 0.88 * warmth
+          moteColors[i * 3 + 2] = 0.62 * warmth
+        }
+        const moteGeometry = new THREE.BufferGeometry()
+        moteGeometry.setAttribute('position', new THREE.BufferAttribute(motePositions, 3))
+        moteGeometry.setAttribute('color', new THREE.BufferAttribute(moteColors, 3))
+        const moteMaterial = new THREE.PointsMaterial({
+          map: makeMoteTexture(),
+          size: 0.07,
+          sizeAttenuation: true,
+          transparent: true,
+          opacity: 0.55,
+          depthWrite: false,
+          blending: THREE.AdditiveBlending,
+          vertexColors: true,
+          toneMapped: false,
+        })
+        materials.push({ material: moteMaterial, base: 0.55 })
+        const motes = new THREE.Points(moteGeometry, moteMaterial)
+        motes.frustumCulled = false
+        motes.renderOrder = 4
+        group.add(motes)
+
+        scene.add(group)
+        atmosphere = {
+          group,
+          materials,
+          light,
+          lightBase: 24,
+          smoke,
+          smokeSeeds,
+          smokePositions,
+          smokeColors,
+          motes,
+          moteSeeds,
+          motePositions,
+          anchor,
+          strength: 0,
+          target: 0,
+        }
+      }
+
+      const debugWindow = window as Window & {
+        __pilotViewer?: () => { camera: number[]; target: number[]; fov: number; minDistance: number; maxDistance: number; maxPolarAngle: number } | null
+      }
+      debugWindow.__pilotViewer = () =>
+        camera && orbit
+          ? { camera: camera.position.toArray(), target: orbit.target.toArray(), fov: camera.fov, minDistance: orbit.minDistance, maxDistance: orbit.maxDistance, maxPolarAngle: orbit.maxPolarAngle }
+          : null
+
       runtimeRef.current = {
         goToCamera: (id: string) => {
           const cam = cameras.find((item) => item.id === id)
@@ -276,6 +544,10 @@ export function PilotViewer({ pilotId, layout, def, onRuntimeStats }: PilotViewe
             orbit.autoRotateSpeed = 0.55
             needsRender = true
           }
+        },
+        setInteriorAtmosphere: (active: boolean) => {
+          atmosphereActive = active
+          if (atmosphere) atmosphere.target = active ? 1 : 0
         },
       }
 
@@ -379,10 +651,13 @@ export function PilotViewer({ pilotId, layout, def, onRuntimeStats }: PilotViewe
         rim.position.set(center.x + span, center.y + span * 0.5, center.z - span * 0.8)
         rim.target = sun.target
 
-        if (layout.orbit && Number.isFinite(layout.orbit.minDistance)) orbit.minDistance = layout.orbit.minDistance as number
-        else orbit.minDistance = Math.max(span * 0.02, 0.5)
-        if (layout.orbit && Number.isFinite(layout.orbit.maxDistance)) orbit.maxDistance = layout.orbit.maxDistance as number
-        else orbit.maxDistance = Math.max(span * 5, 200)
+        // Orbit limits were already widened to admit every layout camera and the default
+        // camera was applied against those limits in setup. With no layout cameras or orbit
+        // values, fall back to a span-based range for free orbiting.
+        if (cameraSpheres.length === 0 && !(layout.orbit && Number.isFinite(layout.orbit.minDistance))) {
+          orbit.minDistance = Math.min(orbit.minDistance, Math.max(span * 0.02, 0.5))
+          orbit.maxDistance = Math.max(orbit.maxDistance, Math.max(span * 5, 200))
+        }
 
         if (!defaultCamera) {
           fallbackCamera = {
@@ -428,17 +703,67 @@ export function PilotViewer({ pilotId, layout, def, onRuntimeStats }: PilotViewe
       const tick = (now: number) => {
         if (disposed) return
         raf = requestAnimationFrame(tick)
+        const dt = Math.min(0.05, Math.max(0, (now - lastTick) / 1000))
+        lastTick = now
         if (tween && camera && orbit) {
           const t = Math.min(1, (now - tween.start) / 900)
           const k = t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2
-          camera.position.lerpVectors(tween.fromPos, tween.toPos, k)
-          orbit.target.lerpVectors(tween.fromTarget, tween.toTarget, k)
-          camera.fov = tween.fromFov + (tween.toFov - tween.fromFov) * k
+          if (t >= 1) {
+            camera.position.copy(tween.toPos)
+            orbit.target.copy(tween.toTarget)
+            camera.fov = tween.toFov
+            tween = null
+          } else {
+            camera.position.lerpVectors(tween.fromPos, tween.toPos, k)
+            orbit.target.lerpVectors(tween.fromTarget, tween.toTarget, k)
+            camera.fov = tween.fromFov + (tween.toFov - tween.fromFov) * k
+          }
           camera.updateProjectionMatrix()
           needsRender = true
-          if (t >= 1) tween = null
         }
         if (orbit && orbit.update()) needsRender = true
+        if (atmosphere) {
+          const goal = atmosphereActive ? 1 : 0
+          atmosphere.strength += (goal - atmosphere.strength) * Math.min(1, dt * 4.2)
+          if (Math.abs(goal - atmosphere.strength) < 0.003) atmosphere.strength = goal
+          if (atmosphere.strength > 0.002 || goal > 0) {
+            atmosphere.group.visible = true
+            for (const entry of atmosphere.materials) entry.material.opacity = entry.base * atmosphere.strength
+            atmosphere.light.intensity = atmosphere.lightBase * atmosphere.strength
+            const time = now / 1000
+            const smokeBaseY = atmosphere.anchor.y - 1.85
+            const smokeBaseZ = atmosphere.anchor.z + 1.4
+            for (let i = 0; i < atmosphere.smokeSeeds.length; i++) {
+              const seed = atmosphere.smokeSeeds[i]
+              seed.age += dt
+              if (seed.age > seed.life) seed.age = 0
+              const progress = seed.age / seed.life
+              atmosphere.smokePositions[i * 3] = atmosphere.anchor.x + seed.x + Math.sin(seed.age * 1.7 + seed.phase) * seed.drift * (0.35 + progress * 1.7)
+              atmosphere.smokePositions[i * 3 + 1] = smokeBaseY + seed.age * seed.rise
+              atmosphere.smokePositions[i * 3 + 2] = smokeBaseZ + seed.z + Math.cos(seed.age * 1.15 + seed.phase) * seed.drift * 0.7
+              const fade = Math.pow(Math.sin(Math.PI * Math.min(1, progress)), 0.7) * (1 - progress * 0.55)
+              atmosphere.smokeColors[i * 3] = 0.46 * fade
+              atmosphere.smokeColors[i * 3 + 1] = 0.34 * fade
+              atmosphere.smokeColors[i * 3 + 2] = 0.2 * fade
+            }
+            const smokePosAttr = atmosphere.smoke.geometry.getAttribute('position') as THREE.BufferAttribute
+            const smokeColAttr = atmosphere.smoke.geometry.getAttribute('color') as THREE.BufferAttribute
+            smokePosAttr.needsUpdate = true
+            smokeColAttr.needsUpdate = true
+            for (let i = 0; i < atmosphere.moteSeeds.length; i++) {
+              const seed = atmosphere.moteSeeds[i]
+              atmosphere.motePositions[i * 3] = seed.x + Math.sin(time * seed.speed + seed.phase) * seed.amp
+              atmosphere.motePositions[i * 3 + 1] = seed.y + Math.sin(time * seed.speed * 0.7 + seed.phase * 1.7) * seed.amp * 0.8
+              atmosphere.motePositions[i * 3 + 2] = seed.z + Math.cos(time * seed.speed * 0.8 + seed.phase) * seed.amp * 0.7
+            }
+            const motePosAttr = atmosphere.motes.geometry.getAttribute('position') as THREE.BufferAttribute
+            motePosAttr.needsUpdate = true
+            needsRender = true
+          } else if (atmosphere.group.visible) {
+            atmosphere.group.visible = false
+            needsRender = true
+          }
+        }
         if (needsRender && renderer && scene && camera) {
           renderer.render(scene, camera)
           needsRender = false
@@ -453,6 +778,7 @@ export function PilotViewer({ pilotId, layout, def, onRuntimeStats }: PilotViewe
         orbit?.removeEventListener('start', onControlStart)
         orbit?.dispose()
         runtimeRef.current = null
+        if (debugWindow.__pilotViewer) delete debugWindow.__pilotViewer
         if (scene) disposeObject(scene)
         envRT?.dispose()
         renderer?.dispose()
@@ -502,13 +828,14 @@ export function PilotViewer({ pilotId, layout, def, onRuntimeStats }: PilotViewe
       <div className="v2-pview__canvas" ref={hostRef} />
       <div className="v2-pview__bar">
         <div className="v2-pview__meta">
-          <p className="eyebrow eyebrow--gold">M1 PILOT · REAL SCALE 1:1</p>
-          <h3>{layout.name ?? def.name}</h3>
+          <p className="eyebrow eyebrow--gold">1:1 REAL SCALE · 原尺度</p>
+          <h3>{displayLayoutName(layout, def)}</h3>
           <p className="v2-pview__tags">
             <span>1 unit = 1 m</span>
             <span>UTM 50N</span>
             {gridStep !== null && <span>参考网格 {gridStep} m</span>}
             {status === 'ready' && <span>layout 机位 {cameras.length}</span>}
+            {status === 'ready' && interiorActive && <span>室内氛围 · 暖光 / 香烟 / 微尘</span>}
           </p>
         </div>
         {status === 'ready' && (
@@ -591,7 +918,7 @@ export function PilotViewer({ pilotId, layout, def, onRuntimeStats }: PilotViewe
         <div className="v2-pview__overlay v2-pview__overlay--loading" role="status">
           <span className="v2-pview__spinner" aria-hidden="true" />
           <p className="eyebrow eyebrow--gold">LOADING 1:1 PILOT</p>
-          <h3>正在载入{def.name}样板…</h3>
+          <h3>正在载入 {def.name} 1:1 精雕…</h3>
           <div className="v2-pview__progress" aria-hidden="true">
             <span style={{ width: (progress ?? 12) + '%' }} />
           </div>
@@ -612,7 +939,7 @@ export function PilotViewer({ pilotId, layout, def, onRuntimeStats }: PilotViewe
           ) : (
             <div className="v2-pending v2-pending--compact" role="alert">
               <span className="v2-pending__glyph" aria-hidden="true">{def.glyph}</span>
-              <p className="eyebrow eyebrow--gold">M1 PILOT · 三维视图</p>
+              <p className="eyebrow eyebrow--gold">1:1 精雕 · 三维视图</p>
               <h3>3D 视图未能启动</h3>
               <p className="v2-pending__text">浏览器未能初始化 WebGL 或模型载入失败。</p>
               {errorMessage && <p className="v2-pending__detail">{errorMessage}</p>}

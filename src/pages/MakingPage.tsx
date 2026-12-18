@@ -98,7 +98,7 @@ export function MakingPage({ stops, media, modelMeta }: MakingPageProps) {
                   {model.iterations ? <span><Scan size={13} /> {model.iterations} 轮迭代</span> : null}
                 </div>
                 <div className="model-card__actions">
-                  <button className="btn btn--ink" onClick={() => navigate(index === 0 ? '/home' : '/route')}>{index === 0 ? '看全景' : '走御道'} <ArrowUpRight size={15} /></button>
+                  <button className="btn btn--ink" onClick={() => navigate(index === 0 ? '/' : '/route')}>{index === 0 ? '回泰山世界' : '走御道'} <ArrowUpRight size={15} /></button>
                   <a className="btn btn--ghost" href={asset(model.file)} download>下载 GLB <Boxes size={14} /></a>
                 </div>
               </div>

@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState, type KeyboardEvent as ReactKeyboardEvent } from 'react'
-import { ArrowDown, ArrowRight, ArrowUpRight, ExternalLink, ShieldAlert } from 'lucide-react'
+import { ArrowDown, ArrowRight, ArrowUpRight, ExternalLink, Sparkles } from 'lucide-react'
 import { SOURCE_LINKS } from '../lib/constants'
 import { navigate } from '../lib/hash'
 import { PilotPanel } from '../v2/PilotPanel'
@@ -17,7 +17,7 @@ function scrollToSection(id: string): void {
   document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
 }
 
-/** `#/v2` — M1 preview: true 1:1 terrain world, three pilot viewers, route summary and data notes. */
+/** `#/` — the main 1:1 Mount Tai world, three featured models, route summary and data notes. */
 export function V2Page({ initialPilot }: V2PageProps) {
   const data = useV2Data()
   const [pilot, setPilot] = useState<PilotId>(() => (isPilotId(initialPilot) ? initialPilot : 'daimiao'))
@@ -28,7 +28,7 @@ export function V2Page({ initialPilot }: V2PageProps) {
 
   const selectPilot = useCallback((id: PilotId, scroll = false) => {
     setPilot(id)
-    const nextHash = '#/v2?pilot=' + id
+    const nextHash = '#/pilot/' + id
     if (window.location.hash !== nextHash) window.history.replaceState(null, '', nextHash)
     if (scroll) {
       window.requestAnimationFrame(() => scrollToSection('v2-pilots'))
@@ -73,7 +73,7 @@ export function V2Page({ initialPilot }: V2PageProps) {
         <div className="v2-hero__inner">
           <div className="v2-hero__copy">
             <p className="eyebrow eyebrow--gold">
-              <span className="eyebrow__line" />SHUYOU TAISHAN 2.0 · M1 PREVIEW
+              <span className="eyebrow__line" />SHUYOU TAISHAN · ONE METRE, ONE MOUNTAIN
             </p>
             <h1>
               按米，
@@ -81,21 +81,21 @@ export function V2Page({ initialPilot }: V2PageProps) {
               <em>重写泰山。</em>
             </h1>
             <p className="v2-hero__lede">
-              v2 把整个世界交给米制：UTM 50N 逐点投影、真实高程、不做垂直夸张。三件 M1 样板——岱庙、红门宫、十八盘——与一座按米计的山体，第一次落在同一张坐标网里。
+              数游泰山把整座山交给米制：UTM 50N 逐点投影、真实高程、不做垂直夸张。岱庙、红门宫、十八盘三处 1:1 精雕，与一座按米计的山体，落在同一张坐标网里。
             </p>
             <div className="v2-hero__actions">
               <button type="button" className="btn btn--gold" onClick={() => scrollToSection('v2-world')}>
                 检视 1:1 世界 <ArrowDown size={15} />
               </button>
               <button type="button" className="btn btn--ghost" onClick={() => scrollToSection('v2-pilots')}>
-                看三件样板
+                看首批三景
               </button>
-              <button type="button" className="btn btn--ghost" onClick={() => navigate('/home')}>
-                回到 v1 全景 <ArrowUpRight size={14} />
+              <button type="button" className="btn btn--ghost" onClick={() => navigate('/atlas')}>
+                读 26 站景点志 <ArrowUpRight size={14} />
               </button>
             </div>
             <p className="v2-hero__notice">
-              <ShieldAlert size={13} /> M1 样板预览 · 不是 v2.0 成品 · 25 景尚未铺开
+              <Sparkles size={13} /> 首批开放 · 岱庙 / 红门宫 / 十八盘三段 · 更多胜迹陆续上线
             </p>
           </div>
           <aside className="v2-hero__datum" aria-label="世界基准">
@@ -135,7 +135,7 @@ export function V2Page({ initialPilot }: V2PageProps) {
             </div>
           ) : data.error ? (
             <div className="v2-error" role="alert">
-              <strong>v2 数据未能载入</strong>
+              <strong>泰山世界数据未能载入</strong>
               <p>{data.error}</p>
               <button type="button" className="btn btn--ghost" onClick={data.reload}>重新载入</button>
             </div>
@@ -179,8 +179,8 @@ export function V2Page({ initialPilot }: V2PageProps) {
                 </div>
               </div>
               <p className="v2-footnote">
-                地形网格 {fmtInt(stats.vertexCount)} 顶点 / {fmtInt(stats.triangleCount)} 三角面 · DEM 格距约 {fmtFixed(stats.cellM, 1)} m · 垂直方向 = 海拔差（1:1）。{hasCenterline ? '路线使用 data/v2/geo/hongmen-centerline.json 连续中心线。' : '路线暂为 26 站弦线 fallback，不代表实际步道。'}
-                {data.terrainCorners ? ' 网格角点使用 data/v2/geo/terrain-corners.json。' : ''}
+                地形网格 {fmtInt(stats.vertexCount)} 顶点 / {fmtInt(stats.triangleCount)} 三角面 · DEM 格距约 {fmtFixed(stats.cellM, 1)} m · 垂直方向 = 海拔差（1:1）。{hasCenterline ? '路线为红门御道连续中心线（OSM 走线量测）。' : '路线暂为 26 站弦线 fallback，不代表实际步道。'}
+                {data.terrainCorners ? ' 地形网格按四角双线性展开，逐点落在同一套 UTM 坐标里。' : ''}
               </p>
             </>
           ) : (
@@ -197,33 +197,33 @@ export function V2Page({ initialPilot }: V2PageProps) {
         <div className="v2-section__inner">
           <div className="v2-sechead">
             <div>
-              <p className="eyebrow"><span className="eyebrow__line" />02 · M1 PILOTS</p>
-              <h2 id="v2-pilots-title">三件样板，摆在真实尺度上</h2>
+              <p className="eyebrow"><span className="eyebrow__line" />02 · THE FIRST THREE IN 1:1</p>
+              <h2 id="v2-pilots-title">首批开放，三处 1:1 精雕</h2>
             </div>
             <p className="v2-sechead__lede">
-              按 data/v2/PILOT_CONTRACT.md 交付：每件一份 GLB、一份 layout，同一套米制与相机机位。切换标签即可旋转、缩放，或按 layout.cameras 的机位逐一定位对照。
+              每一处都是一份独立的 1:1 模型与机位图版：同一套米制坐标、同一组相机机位。切换标签即可旋转、缩放，或按机位逐一定位对照。
             </p>
           </div>
 
           <div className="v2-gate" id="v2-gate">
             <div className="v2-gate__flag">
-              <ShieldAlert size={16} />
-              <span>M1 闸门</span>
+              <Sparkles size={16} />
+              <span>首批开放</span>
             </div>
             <div className="v2-gate__text">
-              <h3>样板未过验收，不铺开 25 景。</h3>
+              <h3>三处精雕先开放，其余胜迹陆续上线。</h3>
               <p>
-                这一页只呈现 M1 的三件 1:1 样板与 1:1 世界底座：岱庙（天贶殿 / 正阳门）、红门宫、十八盘三段。它们是「先样板、后批量」的验收物——形态、比例、材质与参考对照通过后，才进入 M2 的 25 景；v1 保持完整可用。
+                首批呈现岱庙（天贶殿 / 正阳门 / 中轴）、红门宫与十八盘三段：逐处 1:1 建模，附参考对照与机位。其余胜迹的位置已标在全山世界里，26 站完整资料可读景点志与影像志；精雕模型将按批次陆续上线。
               </p>
             </div>
             <div className="v2-gate__links">
-              <button type="button" onClick={() => navigate('/home')}>v1 全景 <ArrowUpRight size={13} /></button>
-              <button type="button" onClick={() => navigate('/route')}>v1 红门御道 <ArrowUpRight size={13} /></button>
-              <button type="button" onClick={() => navigate('/atlas')}>v1 景点志 <ArrowUpRight size={13} /></button>
+              <button type="button" onClick={() => navigate('/atlas')}>26 站景点志 <ArrowUpRight size={13} /></button>
+              <button type="button" onClick={() => navigate('/media')}>影像志 <ArrowUpRight size={13} /></button>
+              <button type="button" onClick={() => navigate('/route')}>红门御道长卷 <ArrowUpRight size={13} /></button>
             </div>
           </div>
 
-          <div className="v2-tabs" role="tablist" aria-label="M1 样板">
+          <div className="v2-tabs" role="tablist" aria-label="首批开放精雕">
             {PILOTS.map((item, index) => (
               <button
                 key={item.id}
@@ -242,7 +242,7 @@ export function V2Page({ initialPilot }: V2PageProps) {
                   <span className="v2-tab__name">{item.name}<small>{item.en}</small></span>
                   <span className="v2-tab__scope">{item.scope}</span>
                 </span>
-                <span className="v2-tab__badge">M1</span>
+                <span className="v2-tab__badge">首批</span>
               </button>
             ))}
           </div>
@@ -267,7 +267,7 @@ export function V2Page({ initialPilot }: V2PageProps) {
               <h2 id="v2-route-title">红门御道，九点五公里</h2>
             </div>
             <p className="v2-sechead__lede">
-              {data.routes.hasFile ? '路线摘要来自 data/v2/routes.json；' : '路线摘要来自 routes.seed.json（完整路线目录尚未就位）；'}
+              {data.routes.hasFile ? '路线摘要取自线路目录数据；' : '路线摘要取自基础路线数据；'}
               里程、台阶与开放口径以 2026-04-29 官方快照为准，出行以景区当日公告为准。
             </p>
           </div>
@@ -374,20 +374,21 @@ export function V2Page({ initialPilot }: V2PageProps) {
               <span className="v2-datacard__no">C</span>
               <h3>还在路上</h3>
               <ul className="v2-datacard__list">
-                <li>25 景未开始——M1 三件样板通过验收后才进入 M2。</li>
+                <li>其余 22 处胜迹的精雕尚未上线——首批三处开放后，其余站点按批次更新。</li>
                 <li>控制点平滑校正（岱庙 154 / 中天门 843 / 南天门 1416 / 玉皇顶 1532.7）尚未作用于地形。</li>
-                <li>三件样板以 layout 的 dimensionsM 与 stats 为准；GLB 未到时会明确显示「样板生成中」，不拿占位体充数。</li>
-                <li>路线仅保证红门中心线可检视；全山 7 线 / 3 索道在 routes.json 与后续里程碑中展开。</li>
+                <li>三处精雕的尺寸以各自的 dimensionsM 与 stats 为准；模型未就位时会明确显示「精雕生成中」，不拿占位体充数。</li>
+                <li>路线当前呈现红门中心线；全山 7 条线路、3 条索道的目录与数据已收录，将在后续更新中逐步上线。</li>
               </ul>
             </article>
           </div>
 
           <div className="v2-datalinks">
-            <button type="button" className="text-link" onClick={() => navigate('/home')}>回到 v1 全景 <ArrowUpRight size={12} /></button>
-            <button type="button" className="text-link" onClick={() => navigate('/route')}>v1 红门御道 <ArrowUpRight size={12} /></button>
-            <button type="button" className="text-link" onClick={() => navigate('/making')}>v1 模型档案 <ArrowUpRight size={12} /></button>
+            <button type="button" className="text-link" onClick={() => scrollToSection('v2-world')}>回到 1:1 世界 <ArrowUpRight size={12} /></button>
+            <button type="button" className="text-link" onClick={() => navigate('/atlas')}>景点志 <ArrowUpRight size={12} /></button>
+            <button type="button" className="text-link" onClick={() => navigate('/media')}>影像志 <ArrowUpRight size={12} /></button>
+            <button type="button" className="text-link" onClick={() => navigate('/making')}>模型档案 <ArrowUpRight size={12} /></button>
             <a className="text-link" href={SOURCE_LINKS.appRepo} target="_blank" rel="noreferrer">GitHub 仓库 <ArrowUpRight size={12} /></a>
-            <span className="v2-datalinks__note">数据契约：data/v2/PILOT_CONTRACT.md · 方案：docs/v2/PLAN.md · 本页说明：docs/v2/PREVIEW.md</span>
+            <span className="v2-datalinks__note">数据口径与实现说明见仓库 docs 目录。</span>
           </div>
         </div>
       </section>
@@ -395,13 +396,14 @@ export function V2Page({ initialPilot }: V2PageProps) {
       <div className="v2-next">
         <div className="v2-next__inner">
           <div>
-            <p className="eyebrow eyebrow--gold">CONTINUE IN V1</p>
-            <h2>v2 是样板，v1 仍是完整的山。</h2>
-            <p>26 处景点、红门御道沙盘、全景与影像志——v1 的完整游览还在原处。</p>
+            <p className="eyebrow eyebrow--gold">KEEP EXPLORING</p>
+            <h2>看完三处精雕，再读完整的泰山。</h2>
+            <p>26 处胜迹的景点志、实景与视频的影像志、以及一路走来的模型档案。</p>
           </div>
           <div className="v2-next__actions">
-            <button type="button" className="btn btn--gold" onClick={() => navigate('/route')}>进入 v1 红门御道 <ArrowRight size={15} /></button>
-            <button type="button" className="btn btn--ghost" onClick={() => navigate('/home')}>v1 全景 <ArrowUpRight size={14} /></button>
+            <button type="button" className="btn btn--gold" onClick={() => navigate('/atlas')}>读 26 站景点志 <ArrowRight size={15} /></button>
+            <button type="button" className="btn btn--ghost" onClick={() => navigate('/media')}>影像志 <ArrowUpRight size={14} /></button>
+            <button type="button" className="btn btn--ghost" onClick={() => navigate('/making')}>模型档案 <ArrowUpRight size={14} /></button>
           </div>
         </div>
       </div>

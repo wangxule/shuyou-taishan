@@ -71,11 +71,25 @@ def mat(name, rgb, rough=0.8, metal=0.0, emit=None, spec=0.35):
         tn.image = bpy.data.images.load(tp)
         tn.extension = 'REPEAT'
         m.node_tree.links.new(tn.outputs["Color"], b.inputs["Base Color"])
-        bp = m.node_tree.nodes.new("ShaderNodeBump")
-        bp.inputs["Strength"].default_value = 0.30
-        bp.inputs["Distance"].default_value = 0.12
-        m.node_tree.links.new(tn.outputs["Color"], bp.inputs["Height"])
-        m.node_tree.links.new(bp.outputs["Normal"], b.inputs["Normal"])
+        npth = os.path.join(TEX_DIR, "surf_" + name + "_n.png")
+        if os.path.exists(npth):
+            imn = bpy.data.images.load(npth)
+            imn.colorspace_settings.name = 'Non-Color'
+            nn = m.node_tree.nodes.new("ShaderNodeTexImage")
+            nn.image = imn
+            nn.extension = 'REPEAT'
+            nmap = m.node_tree.nodes.new("ShaderNodeNormalMap")
+            nmap.inputs["Strength"].default_value = 1.0
+            m.node_tree.links.new(nn.outputs["Color"], nmap.inputs["Color"])
+            m.node_tree.links.new(nmap.outputs["Normal"], b.inputs["Normal"])
+        rpth = os.path.join(TEX_DIR, "surf_" + name + "_r.png")
+        if os.path.exists(rpth):
+            imr = bpy.data.images.load(rpth)
+            imr.colorspace_settings.name = 'Non-Color'
+            rn = m.node_tree.nodes.new("ShaderNodeTexImage")
+            rn.image = imr
+            rn.extension = 'REPEAT'
+            m.node_tree.links.new(rn.outputs["Color"], b.inputs["Roughness"])
     m.diffuse_color = (rgb[0], rgb[1], rgb[2], 1.0)
     MAT[name] = m
     return m
@@ -131,6 +145,17 @@ def texmat(key):
     t.image = bpy.data.images.load(os.path.join(TEX_DIR, key + ".png"))
     t.extension = 'CLIP'
     m.node_tree.links.new(t.outputs["Color"], b.inputs["Base Color"])
+    npath = os.path.join(TEX_DIR, key + "_n.png")
+    if os.path.exists(npath):
+        imn = bpy.data.images.load(npath)
+        imn.colorspace_settings.name = 'Non-Color'
+        nn = m.node_tree.nodes.new("ShaderNodeTexImage")
+        nn.image = imn
+        nn.extension = 'CLIP'
+        nmap = m.node_tree.nodes.new("ShaderNodeNormalMap")
+        nmap.inputs["Strength"].default_value = 1.0
+        m.node_tree.links.new(nn.outputs["Color"], nmap.inputs["Color"])
+        m.node_tree.links.new(nmap.outputs["Normal"], b.inputs["Normal"])
     m.diffuse_color = (0.45, 0.42, 0.36, 1.0)
     TEXMAT[key] = m
     return m
@@ -1004,8 +1029,11 @@ def build_feiyun():
 
     # --- 匾额 红门 -------------------------------------------------------------
     plaque("01_FeiyunPavilion", "Plaque_Hongmen", 0.0, 3.86, zS + 0.055, 1.42, 0.62, "S", "plaque_hongmen")
-    # small stone plaque at left of arch
-    mb.box(-3.0, -2.2, 1.75, 2.25, zS - 0.02, zS + 0.04, "stone_dark")
+    # 飞云阁另外三处有据题刻：蓬元洞天（石刻）、梯雲（匾）、普門圓應（乾隆十三年赐额，北面）
+    plaque("01_FeiyunPavilion", "Plaque_PengyuanDongtian", -2.62, 2.02, zS + 0.035, 1.08, 0.46, "S", "plaque_pengyuan")
+    mb.box(-3.94, -3.30, 2.36, 3.46, zS - 0.01, zS + 0.06, "wood_dark")
+    textured_quad("01_FeiyunPavilion", "Plaque_Tiyun", -3.62, 2.91, zS + 0.068, 0.40, 1.00, "S", "plaque_tiyun")
+    plaque("01_FeiyunPavilion", "Plaque_PumenYuanying", 0.0, 3.86, zN - 0.005, 1.42, 0.56, "N", "plaque_pumen")
 
     # --- upper pavilion: 3 bays, 8.1 m wide, 6.82 m deep, front porch ---------
     mb.set_xf(0.0, -0.15, 0.0)
@@ -1135,8 +1163,9 @@ def build_kongzi():
     # ---- 匾额 + 柱联 ----
     textured_quad("04_ArchGroup", "Plaque_Kongzi", 0, gy + 4.78, zc + 0.295, 3.05, 0.52, "S", "plaque_kongzi")
     # couplets on the two inner columns' south faces
-    textured_quad("04_ArchGroup", "Couplet_South", -1.72, gy + 2.55, zc + 0.21, 0.30, 1.88, "S", "couplet_south")
-    textured_quad("04_ArchGroup", "Couplet_North", 1.72, gy + 2.55, zc + 0.21, 0.30, 1.88, "S", "couplet_north")
+    # 上联 素王獨步傳千古 on the RIGHT (east) column, 下联 聖主遙臨慶萬年 on the LEFT (west)
+    textured_quad("04_ArchGroup", "Couplet_ShangLian_East", 1.72, gy + 2.55, zc + 0.21, 0.30, 1.88, "S", "couplet_south")
+    textured_quad("04_ArchGroup", "Couplet_XiaLian_West", -1.72, gy + 2.55, zc + 0.21, 0.30, 1.88, "S", "couplet_north")
     # platform
     mb.box(-3.8, 3.8, gy - 0.15, gy + 0.06, zc - 0.75, zc + 0.75, "stone_grey")
     realize(mb, C_ARCH)
@@ -1158,6 +1187,9 @@ def build_tianjie():
         mb.box(dx - 0.14, dx + 0.14, gy + 4.94, gy + 5.15, zc - 0.17, zc + 0.17, "stone_grey")
     _stone_roof(mb, zc, 4.18, 1.15, gy + 5.14, gy + 6.0)
     textured_quad("04_ArchGroup", "Plaque_Tianjie", 0, gy + 4.74, zc + 0.255, 1.42, 0.72, "S", "plaque_tianjie")
+    # 天阶坊柱联（高应芳，明嘉靖四十三年）：上聯在東（右），下聯在西（左）
+    textured_quad("04_ArchGroup", "Couplet_Tianjie_ShangLian_East", 1.42, gy + 2.15, zc + 0.235, 0.27, 1.86, "S", "couplet_tj_upper")
+    textured_quad("04_ArchGroup", "Couplet_Tianjie_XiaLian_West", -1.42, gy + 2.15, zc + 0.235, 0.27, 1.86, "S", "couplet_tj_lower")
     mb.box(-2.2, 2.2, gy - 0.12, gy + 0.05, zc - 0.60, zc + 0.60, "stone_grey")
     realize(mb, C_ARCH)
 
@@ -1182,6 +1214,12 @@ def build_hongmengong_fang():
     # two-tier plaque (红门宫 above; 瞻岩初步 below on the lintel)
     plaque_local(mb, "04_ArchGroup", "Plaque_HongmengongFang", 0, gy + 3.54, 0.235, 1.95, 0.55, "plaque_hongmengong", border=0.035)
     plaque_local(mb, "04_ArchGroup", "Plaque_ZhanyanChubu", 0, gy + 2.96, 0.225, 1.62, 0.40, "plaque_zhanyan", border=0.03)
+    # 红门宫坊御制联（康熙五十二年）：上聯在北（面西时右）、下聯在南（左）
+    _tex_quad_local(mb, "04_ArchGroup", "Couplet_Fang_ShangLian_North", -1.26, gy + 1.62, 0.185, 0.25, 1.62, "couplet_fang_upper")
+    _tex_quad_local(mb, "04_ArchGroup", "Couplet_Fang_XiaLian_South", 1.26, gy + 1.62, 0.185, 0.25, 1.62, "couplet_fang_lower")
+    # 落款: 康熙癸己秋月吉立 / 山西汾州府汾阳县 (tsgw 2023)
+    mb.box(0.60, 1.02, gy + 2.74, gy + 3.20, 0.20, 0.27, "wood_dark")
+    _tex_quad_local(mb, "04_ArchGroup", "Inscription_Fang_Luokuan", 0.81, gy + 2.97, 0.278, 0.36, 0.42, "fang_luokuan")
     mb.clear_xf()
     realize(mb, C_ARCH)
 
@@ -1207,7 +1245,18 @@ def build_arch_group():
         pts += [(cx + 0.55, gy + 2.45), (cx + 0.55, gy + 0.24)]
         _extrude_ngon_xy(mb2, pts, cz - 0.19, cz + 0.19, "stone_light")
         textured_quad("04_ArchGroup", nm, cx, gy + 1.48, cz + 0.196, 0.96, 1.92, "S", tex)
+    # 第一山碑陰: 入雲有路 (明隆庆四年)
+    textured_quad("04_ArchGroup", "Stele_Diyishan_Back", -6.2, Y_PLAT + 1.48, 42.6 - 0.196, 0.96, 1.92, "N", "stele_ruyunyoulu")
     realize(mb2, C_ARCH)
+
+    # ---- 一天门坊侧碑：東『天下奇觀』(明隆庆六年)，西『盤路起工處』(明嘉靖三十四年) ----
+    mb3 = MB("Structure_Yitianmen_SideSteles")
+    for (sx, tk, nm) in [(1, "stele_tianxiaqiguan", "Stele_TianxiaQiguan"),
+                          (-1, "stele_panluqigongchu", "Stele_PanluQigongchu")]:
+        cx = sx * 2.95; cz = 57.55; gy = Y_SOUTH
+        small_stele(mb3, cx, cz, gy, w=0.86, h=2.12)
+        textured_quad("04_ArchGroup", nm, cx, gy + 1.16, cz + 0.180, 0.76, 1.62, "S", tk)
+    realize(mb3, C_ARCH)
 
 
 
@@ -1693,7 +1742,7 @@ def build_details():
 # ----------------------------------------------------------------------------
 # 元君殿 interior (artistic reconstruction, enterable)
 # ----------------------------------------------------------------------------
-def build_yuanjun_interior():
+def build_yuanjun_interior_legacy():
     mb = MB("Interior_YuanjunHall")
     fy = 1.16
     x = -20.0
@@ -1788,12 +1837,12 @@ CAMERAS = [
      "target": [0.0, 4.1, 0.0], "fov": 53},
     {"id": "overview", "name": "红门宫全景·西南俯瞰", "position": [-25.5, 17.5, 32.0],
      "target": [0.0, 3.2, 3.0], "fov": 46},
-    {"id": "archways", "name": "孔子登临处·一天门石坊群", "position": [0.6, 1.75, 55.2],
-     "target": [0.0, 1.0, 44.0], "fov": 62},
+    {"id": "archways", "name": "一天门—孔子登临处石坊群", "position": [0.8, 1.5, 60.8],
+     "target": [0.0, -0.7, 45.5], "fov": 60},
     {"id": "aerial", "name": "东西两院鸟瞰", "position": [42.0, 38.0, 44.0],
      "target": [0.0, 2.0, 0.0], "fov": 45},
-    {"id": "interior", "name": "元君殿室内（艺术复原）", "position": [-20.0, 2.75, -1.9],
-     "target": [-20.0, 2.4, -8.8], "fov": 70},
+    {"id": "interior", "name": "元君殿室内·碧霞元君（艺术复原）", "position": [-20.0, 2.45, -1.55],
+     "target": [-20.0, 3.55, -8.8], "fov": 68},
 ]
 
 
@@ -1999,12 +2048,756 @@ def main():
     build_east_court()
     build_arch_group()
     build_details()
+    realize_leaf_meshes()
     build_yuanjun_interior()
     build_portals()
     to_blender_axes()
     add_world_uvs()
     setup_scene()
     write_meta()
+
+
+
+
+# ============================================================================
+# R2: realistic old trees — gnarled trunks, tiered branches, alpha leaf cards
+# ============================================================================
+LEAF_MAT = {}
+LEAF_ACC = {}
+PINE_SEEDS = {14, 15, 16, 22, 23, 27, 28, 29}
+HUAI_SEEDS = {10, 11, 21, 26, 30}
+
+
+def leaf_material(key):
+    if key in LEAF_MAT:
+        return LEAF_MAT[key]
+    m = bpy.data.materials.new("Leaf_" + key)
+    m.use_nodes = True
+    nt = m.node_tree
+    b = nt.nodes.get("Principled BSDF")
+    b.inputs["Roughness"].default_value = 0.72
+    try:
+        b.inputs["Specular IOR Level"].default_value = 0.22
+    except Exception:
+        pass
+    t = nt.nodes.new("ShaderNodeTexImage")
+    t.image = bpy.data.images.load(os.path.join(TEX_DIR, "leaf_" + key + ".png"))
+    t.extension = 'CLIP'
+    nt.links.new(t.outputs["Color"], b.inputs["Base Color"])
+    rnd = nt.nodes.new("ShaderNodeMath")
+    rnd.operation = 'ROUND'
+    nt.links.new(t.outputs["Alpha"], rnd.inputs[0])
+    nt.links.new(rnd.outputs[0], b.inputs["Alpha"])
+    m.use_backface_culling = False
+    try:
+        m.surface_render_method = 'DITHERED'
+    except Exception:
+        pass
+    try:
+        m.use_transparent_shadow = True
+    except Exception:
+        pass
+    m.diffuse_color = (0.12, 0.22, 0.08, 1.0)
+    LEAF_MAT[key] = m
+    return m
+
+
+class LeafAcc:
+    def __init__(self, key):
+        self.key = key
+        self.v = []
+        self.f = []
+        self.uv = []
+
+    def card(self, c, size, yaw, tilt=0.0, stretch=1.0, flip=False):
+        rx, rz = math.cos(yaw), math.sin(yaw)
+        nx, nz = -math.sin(yaw), math.cos(yaw)
+        ct, st = math.cos(tilt), math.sin(tilt)
+        # right vector (horizontal), up vector tilted from +Y toward card normal
+        r = (rx, 0.0, rz)
+        u = (nx * st, ct, nz * st)
+        w = size * 0.5
+        hh = size * 0.5 * stretch
+        cx, cy, cz = c
+        p = [(cx - r[0] * w - u[0] * hh, cy - r[1] * w - u[1] * hh, cz - r[2] * w - u[2] * hh),
+             (cx + r[0] * w - u[0] * hh, cy + r[1] * w - u[1] * hh, cz + r[2] * w - u[2] * hh),
+             (cx + r[0] * w + u[0] * hh, cy + r[1] * w + u[1] * hh, cz + r[2] * w + u[2] * hh),
+             (cx - r[0] * w + u[0] * hh, cy - r[1] * w + u[1] * hh, cz - r[2] * w + u[2] * hh)]
+        i0 = len(self.v)
+        self.v += p
+        self.f.append((i0, i0 + 1, i0 + 2, i0 + 3))
+        if flip:
+            self.uv += [(1, 0), (0, 0), (0, 1), (1, 1)]
+        else:
+            self.uv += [(0, 0), (1, 0), (1, 1), (0, 1)]
+
+    def cluster(self, c, r, rnd, ncard=3, stretch=1.0):
+        for k in range(ncard):
+            yaw = rnd.uniform(0, math.tau)
+            tilt = rnd.uniform(-0.55, 0.55)
+            off = (rnd.uniform(-0.25, 0.25) * r, rnd.uniform(-0.2, 0.25) * r, rnd.uniform(-0.25, 0.25) * r)
+            self.card((c[0] + off[0], c[1] + off[1], c[2] + off[2]),
+                      max(0.9, r * rnd.uniform(2.0, 2.7)), yaw, tilt, stretch,
+                      flip=(k % 2 == 1))
+
+
+def _leafacc(key):
+    if key not in LEAF_ACC:
+        LEAF_ACC[key] = LeafAcc(key)
+    return LEAF_ACC[key]
+
+
+def _gnarl_trunk(mb, x, z, gy, h, frac, trunk_r, rnd, nseg=7, sides=10):
+    """Twisted tapered trunk through slight S-curve; returns (points, radius at top)."""
+    leanx = rnd.uniform(-0.9, 0.9)
+    leanz = rnd.uniform(-0.9, 0.9)
+    pts = []
+    for i in range(nseg + 1):
+        f = i / nseg
+        px = x + leanx * f ** 1.7 + 0.20 * math.sin(f * 5.2 + rnd.uniform(0, 2)) * f
+        py = gy + h * frac * f
+        pz = z + leanz * f ** 1.7 + 0.20 * math.cos(f * 4.1 + rnd.uniform(0, 2)) * f
+        pts.append((px, py, pz))
+    for i in range(nseg):
+        r0 = trunk_r * (1.0 - 0.66 * i / nseg)
+        r1 = trunk_r * (1.0 - 0.66 * (i + 1) / nseg)
+        tube(mb, pts[i], pts[i + 1], r0, r1, "bark", n=sides if i < 3 else 8)
+    # buttress roots
+    for k in range(6):
+        ang = math.tau * k / 6 + rnd.uniform(-0.25, 0.25)
+        ln = trunk_r * rnd.uniform(2.0, 3.0)
+        tube(mb, (x, gy + 0.30, z),
+             (x + math.cos(ang) * ln, gy - 0.05, z + math.sin(ang) * ln),
+             trunk_r * 0.55, 0.06, "bark", n=7)
+    # burls / knots
+    for k in range(3):
+        f = rnd.uniform(0.08, 0.5)
+        px = x + (pts[int(f * nseg)][0] - x) + rnd.uniform(-0.15, 0.15)
+        py = gy + h * frac * f
+        pz = z + (pts[int(f * nseg)][2] - z) + rnd.uniform(-0.15, 0.15)
+        blob(mb, px, py, pz, trunk_r * 0.55, trunk_r * 0.4, trunk_r * 0.5, "bark", n=7, rings=4,
+             jitter=0.22, seed=int(rnd.random() * 9999))
+    return pts
+
+
+def _limb(mb, p0, az, length, lift, droop, r0, r1, rnd, n=7, curl=0.0):
+    """Two-segment curved limb from p0 in azimuth az; returns end point."""
+    dx, dz = math.cos(az), math.sin(az)
+    p1 = (p0[0] + dx * length * 0.52, p0[1] + lift * 0.62, p0[2] + dz * length * 0.52)
+    p2 = (p0[0] + dx * length + rnd.uniform(-0.2, 0.2), p0[1] + lift - droop,
+          p0[2] + dz * length + rnd.uniform(-0.2, 0.2))
+    tube(mb, p0, p1, r0, r1 * 1.7, "bark", n=n)
+    tube(mb, p1, p2, r1 * 1.7, r1, "bark", n=max(5, n - 1))
+    return p1, p2
+
+
+def new_tree2(mb, x, z, gy, h=9.0, seed=0, crown=3.0, kind="cypress", trunk_r=0.36):
+    """R2 old tree: species chosen by seed; adds wood to mb and leaf cards to LEAF_ACC."""
+    rnd = random.Random(seed * 7919 + 17)
+    species = "pine" if seed in PINE_SEEDS else ("huai" if seed in HUAI_SEEDS else "cypress")
+    acc = _leafacc(species)
+
+    if species == "cypress":
+        frac = 0.93
+        pts = _gnarl_trunk(mb, x, z, gy, h, frac, trunk_r, rnd, nseg=7, sides=10)
+        nb = 11
+        for k in range(nb):
+            f = 0.30 + 0.66 * k / (nb - 1) + rnd.uniform(-0.03, 0.03)
+            idx = min(len(pts) - 2, int(f * (len(pts) - 1)))
+            p0 = pts[idx]
+            az = k * 2.399963 + rnd.uniform(-0.25, 0.25)
+            ln = crown * rnd.uniform(0.55, 1.05) * (1.0 - 0.35 * (f - 0.3) / 0.66)
+            lift = rnd.uniform(0.25, 1.1)
+            droop = rnd.uniform(0.0, 0.5)
+            p1, p2 = _limb(mb, p0, az, ln, lift, droop, 0.115, 0.028, rnd, n=7)
+            # twigs
+            for t in range(2):
+                az2 = az + rnd.uniform(-0.8, 0.8)
+                q1, q2 = _limb(mb, p1, az2, ln * rnd.uniform(0.35, 0.6), rnd.uniform(0.2, 0.6),
+                               0.1, 0.035, 0.015, rnd, n=5)
+                acc.cluster(q2, rnd.uniform(0.62, 0.95) * crown / 3.0, rnd, ncard=3)
+            acc.cluster(p2, rnd.uniform(0.65, 0.95) * crown / 3.0, rnd, ncard=3)
+            acc.cluster((p1[0], p1[1] + 0.25, p1[2]), rnd.uniform(0.45, 0.7) * crown / 3.0, rnd, ncard=2)
+        # top spire
+        top = pts[-1]
+        for k in range(3):
+            acc.cluster((top[0] + rnd.uniform(-0.4, 0.4), top[1] + rnd.uniform(-0.4, 0.3),
+                         top[2] + rnd.uniform(-0.4, 0.4)), rnd.uniform(0.55, 0.8) * crown / 3.0, rnd, ncard=3, stretch=1.15)
+    elif species == "pine":
+        frac = 0.82
+        pts = _gnarl_trunk(mb, x, z, gy, h, frac, trunk_r, rnd, nseg=6, sides=10)
+        tiers = [0.40, 0.54, 0.68, 0.80, 0.90]
+        for ti, tf in enumerate(tiers):
+            idx = min(len(pts) - 2, int(tf * (len(pts) - 1)))
+            p0 = pts[idx]
+            nlimb = 5 if ti < 3 else 4
+            for k in range(nlimb):
+                az = math.tau * k / nlimb + ti * 0.65 + rnd.uniform(-0.2, 0.2)
+                ln = crown * rnd.uniform(0.9, 1.35) * (1.0 - 0.18 * ti)
+                p1, p2 = _limb(mb, p0, az, ln, rnd.uniform(0.1, 0.5),
+                               -rnd.uniform(0.0, 1.1) * ln * 0.3, 0.12, 0.03, rnd, n=7)
+                # needles along the top of the limb
+                for t in (0.35, 0.65, 0.9, 1.0):
+                    cx = p0[0] + (p2[0] - p0[0]) * t + rnd.uniform(-0.25, 0.25)
+                    cz = p0[2] + (p2[2] - p0[2]) * t + rnd.uniform(-0.25, 0.25)
+                    cy = p0[1] + (p2[1] - p0[1]) * t + 0.25 + rnd.uniform(0.0, 0.3)
+                    acc.cluster((cx, cy, cz), rnd.uniform(0.7, 1.05) * crown / 3.0, rnd, ncard=3, stretch=0.95)
+        top = pts[-1]
+        acc.cluster((top[0], top[1] + 0.4, top[2]), 0.8 * crown / 3.0, rnd, ncard=3)
+    else:  # huai — broad dome, compound leaves
+        frac = 0.58
+        pts = _gnarl_trunk(mb, x, z, gy, h, frac, trunk_r, rnd, nseg=6, sides=10)
+        p0 = pts[-1]
+        nlimb = 5
+        for k in range(nlimb):
+            az = math.tau * k / nlimb + rnd.uniform(-0.25, 0.25)
+            ln = crown * rnd.uniform(0.85, 1.2)
+            p1, p2 = _limb(mb, p0, az, ln * 0.55, h * rnd.uniform(0.2, 0.32),
+                           0.0, 0.16, 0.055, rnd, n=8)
+            # second-order limbs
+            for t in range(3):
+                az2 = az + rnd.uniform(-0.9, 0.9)
+                q1, q2 = _limb(mb, p2, az2, ln * rnd.uniform(0.45, 0.75), rnd.uniform(0.3, 1.0),
+                               0.2, 0.055, 0.02, rnd, n=6)
+                for s in range(2):
+                    r1_, r2_ = _limb(mb, q1, az2 + rnd.uniform(-0.8, 0.8), ln * 0.32,
+                                     rnd.uniform(0.15, 0.5), 0.15, 0.028, 0.01, rnd, n=5)
+                    acc.cluster(r2_, rnd.uniform(0.55, 0.85) * crown / 3.0, rnd, ncard=3)
+                acc.cluster(q2, rnd.uniform(0.6, 0.9) * crown / 3.0, rnd, ncard=3)
+        # crown top fill
+        for k in range(5):
+            acc.cluster((p0[0] + rnd.uniform(-1.2, 1.2), gy + h * rnd.uniform(0.8, 0.95),
+                         p0[2] + rnd.uniform(-1.2, 1.2)), rnd.uniform(0.65, 0.9) * crown / 3.0, rnd, ncard=3)
+
+
+def tree2(mb, x, z, gy, h=9.0, seed=0, crown=3.0, kind="cypress", trunk_r=0.36):
+    new_tree2(mb, x, z, gy, h=h, seed=seed, crown=crown, kind=kind, trunk_r=trunk_r)
+
+
+def realize_leaf_meshes():
+    """Commit alpha-card foliage accumulators to meshes + add wisteria cards."""
+    # extra wisteria cards over the 孔子登临处 arch (with existing tube + small leaf blobs)
+    acc = _leafacc("huai")
+    rnd = random.Random(4242)
+    for k in range(26):
+        xx = -2.8 + 5.6 * k / 25.0 + rnd.uniform(-0.15, 0.15)
+        yy = Y_PLAT + 5.45 + rnd.uniform(0.0, 0.85)
+        zz = 44.1 + rnd.uniform(-0.5, 0.3)
+        acc.cluster((xx, yy, zz), rnd.uniform(0.42, 0.72), rnd, ncard=2)
+    for key, a in LEAF_ACC.items():
+        if not a.v:
+            continue
+        me = bpy.data.meshes.new("Vegetation_LeafCards_" + key)
+        me.from_pydata(a.v, [], a.f)
+        me.update()
+        uvl = me.uv_layers.new(name="UVMap")
+        for i, (u, v) in enumerate(a.uv):
+            uvl.data[i].uv = (u, v)
+        me.materials.append(leaf_material(key))
+        ob = bpy.data.objects.new("Vegetation_LeafCards_" + key, me)
+        C_DETAIL.objects.link(ob)
+        print("leafcards", key, len(a.f), "cards", len(a.v), "verts")
+
+
+
+
+
+
+
+
+# --- R2 interior materials (plain PBR colours; statue / cloth / halo) --------
+mat("skin", (0.41, 0.235, 0.145), 0.64, 0.0, None, 0.14)
+mat("lip", (0.30, 0.030, 0.025), 0.46)
+mat("hair", (0.017, 0.014, 0.012), 0.42)
+mat("robe_gold", (0.50, 0.30, 0.055), 0.42, 0.35)
+mat("robe_red", (0.24, 0.028, 0.018), 0.56)
+mat("robe_green", (0.045, 0.13, 0.075), 0.58)
+mat("halo_gold", (0.90, 0.62, 0.20), 0.28, 0.8, emit=(0.95, 0.62, 0.2))
+mat("candle_flame", (1.0, 0.72, 0.30), 0.2, 0.0, emit=(1.0, 0.62, 0.22))
+mat("pearl", (0.72, 0.69, 0.60), 0.22, 0.15)
+mat("jade", (0.08, 0.26, 0.19), 0.32)
+mat("lotus_pink", (0.46, 0.20, 0.14), 0.6)
+
+
+def _make_floor_mat():
+    fm = bpy.data.materials.new("M_floor_flag")
+    fm.use_nodes = True
+    nt = fm.node_tree
+    b = nt.nodes.get("Principled BSDF")
+    b.inputs["Roughness"].default_value = 0.80
+    t = nt.nodes.new("ShaderNodeTexImage")
+    t.image = bpy.data.images.load(os.path.join(TEX_DIR, "floor_flag.png"))
+    t.extension = 'REPEAT'
+    nt.links.new(t.outputs["Color"], b.inputs["Base Color"])
+    imn = bpy.data.images.load(os.path.join(TEX_DIR, "floor_flag_n.png"))
+    imn.colorspace_settings.name = 'Non-Color'
+    nn = nt.nodes.new("ShaderNodeTexImage")
+    nn.image = imn
+    nn.extension = 'REPEAT'
+    nm = nt.nodes.new("ShaderNodeNormalMap")
+    nm.inputs["Strength"].default_value = 0.8
+    nt.links.new(nn.outputs["Color"], nm.inputs["Color"])
+    nt.links.new(nm.outputs["Normal"], b.inputs["Normal"])
+    fm.diffuse_color = (0.30, 0.28, 0.24, 1.0)
+    return fm
+
+
+_make_floor_mat()
+
+# ============================================================================
+# R2: 元君殿 interior — refined 碧霞元君 sculpture, attendants, halo, warm light
+# ============================================================================
+FXMAT = {}
+
+
+def _fxmat(key, emis=0.0):
+    ck = (key, emis)
+    if ck in FXMAT:
+        return FXMAT[ck]
+    m = bpy.data.materials.new("FX_" + key + "_" + str(emis).replace(".", "_"))
+    m.use_nodes = True
+    nt = m.node_tree
+    b = nt.nodes.get("Principled BSDF")
+    b.inputs["Roughness"].default_value = 0.9
+    t = nt.nodes.new("ShaderNodeTexImage")
+    t.image = bpy.data.images.load(os.path.join(TEX_DIR, key + ".png"))
+    t.extension = 'CLIP'
+    nt.links.new(t.outputs["Color"], b.inputs["Base Color"])
+    nt.links.new(t.outputs["Alpha"], b.inputs["Alpha"])
+    if emis > 0:
+        nt.links.new(t.outputs["Color"], b.inputs["Emission Color"])
+        b.inputs["Emission Strength"].default_value = emis
+    try:
+        m.surface_render_method = 'BLENDED'
+    except Exception:
+        pass
+    m.use_backface_culling = False
+    try:
+        m.use_transparent_shadow = True
+    except Exception:
+        pass
+    m.diffuse_color = (0.9, 0.7, 0.3, 1.0)
+    FXMAT[ck] = m
+    return m
+
+
+def _fxquad(name, cx, cy, cz, w, h, facing, key, emis=0.0):
+    if facing == "S":
+        corners = [(cx - w / 2, cy - h / 2, cz), (cx + w / 2, cy - h / 2, cz),
+                   (cx + w / 2, cy + h / 2, cz), (cx - w / 2, cy + h / 2, cz)]
+    elif facing == "N":
+        corners = [(cx + w / 2, cy - h / 2, cz), (cx - w / 2, cy - h / 2, cz),
+                   (cx - w / 2, cy + h / 2, cz), (cx + w / 2, cy + h / 2, cz)]
+    elif facing == "E":
+        corners = [(cx, cy - h / 2, cz + w / 2), (cx, cy - h / 2, cz - w / 2),
+                   (cx, cy + h / 2, cz - w / 2), (cx, cy + h / 2, cz + w / 2)]
+    else:
+        corners = [(cx, cy - h / 2, cz - w / 2), (cx, cy - h / 2, cz + w / 2),
+                   (cx, cy + h / 2, cz + w / 2), (cx, cy + h / 2, cz - w / 2)]
+    me = bpy.data.meshes.new(name)
+    me.from_pydata(corners, [], [(0, 1, 2, 3)])
+    me.update()
+    uv = me.uv_layers.new(name="UVMap")
+    for li, (u, v) in enumerate([(0, 0), (1, 0), (1, 1), (0, 1)]):
+        uv.data[li].uv = (u, v)
+    me.materials.append(_fxmat(key, emis))
+    ob = bpy.data.objects.new(name, me)
+    C_WEST.objects.link(ob)
+    return ob
+
+
+def _floor_uv(name, x0, x1, z0, z1, y, tile=1.2):
+    nx, nz = max(1, int(round((x1 - x0) / tile))), max(1, int(round((z1 - z0) / tile)))
+    verts = []; uvs = []; faces = []
+    for j in range(nz + 1):
+        for i in range(nx + 1):
+            x = x0 + (x1 - x0) * i / nx; z = z0 + (z1 - z0) * j / nz
+            verts.append((x, y, z)); uvs.append(((x - x0) / tile, (z - z0) / tile))
+    for j in range(nz):
+        for i in range(nx):
+            a = j * (nx + 1) + i
+            faces.append((a, a + 1, a + nx + 2, a + nx + 1))
+    me = bpy.data.meshes.new(name)
+    me.from_pydata(verts, [], faces); me.update()
+    uv = me.uv_layers.new(name="UVMap")
+    for li, (u, v) in enumerate(uvs):
+        uv.data[li].uv = (u, v)
+    mm = bpy.data.materials.get("M_floor_flag")
+    me.materials.append(mm)
+    ob = bpy.data.objects.new(name, me)
+    C_WEST.objects.link(ob)
+    return ob
+
+
+def _lop(mb, cx, cz, rings, m, n=20, smooth=True):
+    """Loft of elliptical rings: rings = [(y, rx, rz), ...] around (cx, cz)."""
+    verts = []
+    for (y, rx, rz) in rings:
+        for i in range(n):
+            a = math.tau * i / n
+            verts.append((cx + rx * math.cos(a), y, cz + rz * math.sin(a)))
+    faces = []
+    for k in range(len(rings) - 1):
+        for i in range(n):
+            j = (i + 1) % n
+            faces.append((k * n + i, k * n + j, (k + 1) * n + j, (k + 1) * n + i))
+    mb.add_indexed(verts, faces, m, smooth)
+
+
+def _torus(mb, cx, cy, cz, R, r, m, nmaj=28, nmin=8):
+    """Torus in the X-Y plane (faces +Z / south), centred at (cx,cy,cz)."""
+    verts = []
+    for i in range(nmaj):
+        a = math.tau * i / nmaj
+        ca, sa = math.cos(a), math.sin(a)
+        for j in range(nmin):
+            b = math.tau * j / nmin
+            rr = R + r * math.cos(b)
+            verts.append((cx + rr * ca, cy + rr * sa, cz + r * math.sin(b)))
+    faces = []
+    for i in range(nmaj):
+        for j in range(nmin):
+            i2 = (i + 1) % nmaj; j2 = (j + 1) % nmin
+            faces.append((i * nmin + j, i2 * nmin + j, i2 * nmin + j2, i * nmin + j2))
+    mb.add_indexed(verts, faces, m, True)
+
+
+def _ptlight(name, loc, color, energy, radius=0.3):
+    ld = bpy.data.lights.new(name, 'POINT')
+    ld.energy = energy
+    ld.color = color
+    ld.shadow_soft_size = radius
+    ob = bpy.data.objects.new(name, ld)
+    scene.collection.objects.link(ob)
+    ob.location = loc
+    return ob
+
+
+def _face_features(mb, cx, cy, cz, sc=1.0, m_skin="skin", m_hair="hair"):
+    """Eyes (closed, gentle), brows, nose, lips, ears, urna — facing -Z? front is +Z here.
+    cz is the face plane (front of head)."""
+    # brows
+    for sx in (-1, 1):
+        rot_box(mb, cx + sx * 0.115 * sc, cy + 0.115 * sc, cz + 0.005, 0.185 * sc, 0.030 * sc, 0.028 * sc,
+                m_hair, ry_deg=0, rz_deg=sx * -14)
+        # closed eyes (thin curved lids)
+        blob(mb, cx + sx * 0.115 * sc, cy + 0.045 * sc, cz - 0.005, 0.098 * sc, 0.024 * sc, 0.024 * sc, m_hair, n=10, rings=4)
+        blob(mb, cx + sx * 0.115 * sc, cy + 0.060 * sc, cz + 0.004, 0.062 * sc, 0.010 * sc, 0.012 * sc, m_skin, n=8, rings=3)
+    # nose bridge + tip
+    tube(mb, (cx, cy + 0.10 * sc, cz - 0.005), (cx, cy - 0.035 * sc, cz + 0.045 * sc),
+         0.030 * sc, 0.055 * sc, m_skin, n=8)
+    blob(mb, cx, cy - 0.055 * sc, cz + 0.048 * sc, 0.052 * sc, 0.036 * sc, 0.045 * sc, m_skin, n=10, rings=5)
+    for sx in (-1, 1):
+        blob(mb, cx + sx * 0.038 * sc, cy - 0.070 * sc, cz + 0.040 * sc, 0.020 * sc, 0.015 * sc, 0.02 * sc, m_skin, n=8, rings=4)
+    # lips
+    blob(mb, cx, cy - 0.135 * sc, cz + 0.028 * sc, 0.062 * sc, 0.020 * sc, 0.030 * sc, "lip", n=10, rings=4)
+    blob(mb, cx, cy - 0.158 * sc, cz + 0.025 * sc, 0.045 * sc, 0.015 * sc, 0.024 * sc, "lip", n=10, rings=4)
+    # urna
+    blob(mb, cx, cy + 0.185 * sc, cz + 0.026 * sc, 0.022 * sc, 0.022 * sc, 0.015 * sc, "gold", n=8, rings=4)
+    # ears + long lobes + earrings
+    for sx in (-1, 1):
+        blob(mb, cx + sx * 0.300 * sc, cy + 0.03 * sc, cz - 0.06 * sc, 0.045 * sc, 0.135 * sc, 0.075 * sc, m_skin, n=8, rings=5)
+        blob(mb, cx + sx * 0.305 * sc, cy - 0.115 * sc, cz - 0.05 * sc, 0.030 * sc, 0.065 * sc, 0.035 * sc, m_skin, n=8, rings=4)
+        blob(mb, cx + sx * 0.310 * sc, cy - 0.185 * sc, cz - 0.045 * sc, 0.034 * sc, 0.050 * sc, 0.030 * sc, "gold", n=8, rings=4)
+
+
+def _lotus_ring(mb, cx, cz, y, R, n, rx, ry, rz, m="lotus_pink", tilt=0.0):
+    for k in range(n):
+        a = math.tau * k / n
+        px = cx + R * math.cos(a); pz = cz + R * math.sin(a)
+        blob(mb, px, y + (0.06 if k % 2 else 0.0), pz, rx, ry, rz, m, n=8, rings=4, jitter=0.12, seed=k)
+
+
+def _attendant(mb, ax, az, gy=1.16, sc=1.0, m_robe="robe_green", seed=1):
+    """Standing attendant (1.95 m) with face, hair bun, small halo, clasped hands."""
+    base_top = gy + 0.30
+    cylinder(mb, ax, az, gy, gy + 0.22, 0.48 * sc, 0.44 * sc, "stone_grey", 16)
+    cylinder(mb, ax, az, gy + 0.22, gy + 0.30, 0.50 * sc, 0.46 * sc, "stone_light", 16)
+    _lotus_ring(mb, ax, az, gy + 0.31, 0.40 * sc, 10, 0.16 * sc, 0.09 * sc, 0.16 * sc, "gold")
+    # robe: long standing body
+    _lop(mb, ax, az, [(base_top + 0.05, 0.34 * sc, 0.27 * sc), (base_top + 0.35, 0.38 * sc, 0.30 * sc),
+                      (base_top + 0.80, 0.34 * sc, 0.27 * sc), (base_top + 1.15, 0.28 * sc, 0.22 * sc),
+                      (base_top + 1.38, 0.32 * sc, 0.24 * sc), (base_top + 1.55, 0.24 * sc, 0.20 * sc),
+                      (base_top + 1.64, 0.15 * sc, 0.14 * sc)], m_robe, n=16)
+    # belt / sash
+    _lop(mb, ax, az, [(base_top + 0.80, 0.35 * sc, 0.28 * sc), (base_top + 0.86, 0.36 * sc, 0.29 * sc),
+                      (base_top + 0.92, 0.35 * sc, 0.28 * sc)], "gold", n=16)
+    # crossed collar
+    for sx in (-1, 1):
+        tube(mb, (ax + sx * 0.13 * sc, base_top + 1.62, az + 0.12 * sc),
+             (ax - sx * 0.10 * sc, base_top + 1.30, az + 0.24 * sc), 0.035 * sc, 0.045 * sc, "gold", 6)
+    # sleeves (classic folded hands in front)
+    for sx in (-1, 1):
+        tube(mb, (ax + sx * 0.30 * sc, base_top + 1.35, az), (ax + sx * 0.34 * sc, base_top + 0.98, az + 0.10 * sc),
+             0.16 * sc, 0.19 * sc, m_robe, 8)
+        tube(mb, (ax + sx * 0.34 * sc, base_top + 0.98, az + 0.10 * sc),
+             (ax + sx * 0.10 * sc, base_top + 0.98, az + 0.26 * sc), 0.19 * sc, 0.10 * sc, m_robe, 8)
+        blob(mb, ax + sx * 0.075 * sc, base_top + 0.98, az + 0.29 * sc, 0.085 * sc, 0.07 * sc, 0.085 * sc, "skin", n=8, rings=4)
+    # neck + head
+    cylinder(mb, ax, az, base_top + 1.64, base_top + 1.74, 0.095 * sc, 0.10 * sc, "skin", 10)
+    hx, hy, hz = ax, base_top + 1.86 * sc, az
+    blob(mb, hx, hy, hz, 0.205 * sc, 0.245 * sc, 0.20 * sc, "skin", n=14, rings=8)
+    # hair cap + bun
+    blob(mb, hx, hy + 0.06 * sc, hz - 0.06 * sc, 0.215 * sc, 0.235 * sc, 0.195 * sc, "hair", n=12, rings=6)
+    blob(mb, hx, hy + 0.25 * sc, hz - 0.03 * sc, 0.12 * sc, 0.13 * sc, 0.12 * sc, "hair", n=10, rings=5)
+    # side locks
+    for sx in (-1, 1):
+        tube(mb, (hx + sx * 0.18 * sc, hy + 0.02 * sc, hz - 0.06 * sc),
+             (hx + sx * 0.22 * sc, hy - 0.30 * sc, hz - 0.02 * sc), 0.045 * sc, 0.028 * sc, "hair", 6)
+    # face
+    _face_features(mb, hx, hy + 0.02 * sc, hz + 0.185 * sc, sc=0.66)
+    # small halo behind head
+    _torus(mb, hx, hy + 0.03 * sc, hz - 0.24 * sc, 0.36 * sc, 0.028 * sc, "halo_gold", 24, 6)
+    # dangling ribbon
+    for sx in (-1, 1):
+        tube(mb, (hx + sx * 0.25 * sc, hy - 0.2, hz - 0.1), (hx + sx * 0.42 * sc, base_top + 0.5, hz - 0.05),
+             0.04 * sc, 0.07 * sc, m_robe, 5)
+
+
+def build_yuanjun_interior():
+    """R2: refined interior with sculpture, throne, halo, lamps, incense and murals."""
+    mb = MB("Interior_YuanjunHall")
+    fy = 1.16
+    cx = -20.0
+    sz = -8.55                     # statue axis
+    # ---------------- floor: proper flagstones (own UV scale, ~0.75 m flags) ----
+    _floor_uv("Interior_YuanjunHall_Floor", -24.72, -15.28, -10.25, -2.02, fy + 0.035, tile=1.35)
+    # red carpet runner from door to altar, gold edges
+    mb.box(-21.25, -18.75, fy + 0.03, fy + 0.055, -7.05, -1.95, "red_cloth")
+    for sx in (-1, 1):
+        mb.box(cx + sx * 1.25 - 0.045, cx + sx * 1.25 + 0.045, fy + 0.03, fy + 0.06, -7.05, -1.95, "gold")
+    # ---------------- walls: warm mural panels + gold trim -------------------
+    for sx, facing in ((-1, "E"), (1, "W")):
+        wx = cx + sx * 4.70
+        textured_quad("02_WestCourt", "Interior_Mural_" + ("W" if sx < 0 else "E"),
+                      wx, fy + 2.30, -6.0, 7.6, 3.9, facing, "mural_clouds")
+        for yy in (fy + 0.28, fy + 4.28):
+            mb.box(wx - 0.03 if sx < 0 else wx - 0.03, wx + 0.03, yy - 0.07, yy + 0.07,
+                   -9.9, -2.1, "gold")
+    # back wall mural behind the throne
+    textured_quad("02_WestCourt", "Interior_Mural_N", cx, fy + 2.3, -10.46, 6.6, 3.9, "S", "mural_clouds")
+    mb.box(-23.55, -16.45, fy + 4.28, fy + 4.42, -10.5, -10.35, "gold")
+    # ---------------- 神龛 / canopy --------------------------------------------
+    # hanging canopy above the statue
+    mb.box(-23.5, -16.5, 6.02, 6.16, -10.4, -6.9, "wood_dark")
+    mb.box(-23.6, -16.4, 6.16, 6.26, -10.5, -6.8, "gold")
+    for i in range(17):
+        xx = -23.4 + i * 0.42
+        blob(mb, xx, 5.98, -6.86, 0.05, 0.07, 0.05, "gold", n=6, rings=4)
+    # side curtains (draped) with gold tie-backs
+    for sx in (-1, 1):
+        xx = cx + sx * 3.55
+        mb.box(xx - 0.32, xx + 0.32, 3.55, 6.02, -7.6, -7.52, "red_cloth")
+        mb.box(xx - 0.34, xx + 0.34, 3.55, 3.78, -7.62, -7.50, "gold")
+        mb.box(xx - 0.04, xx + 0.04, 4.3, 5.9, -7.51, -7.47, "gold")
+        for k in range(3):
+            blob(mb, xx + sx * (0.12 + 0.08 * k), 5.5 - k * 0.15, -7.54, 0.12, 0.42, 0.05, "red_cloth", n=8, rings=4)
+    # two hanging red banners (幡) inside: texture with cloud roundels
+    for sx in (-1, 1):
+        bx = cx + sx * 2.65
+        mb.box(bx - 0.42, bx + 0.42, 5.38, 5.46, -5.72, -5.62, "wood_dark")
+        textured_quad("02_WestCourt", "Interior_Banner_" + ("W" if sx < 0 else "E"),
+                      bx, 4.35, -5.66, 0.62, 1.95, "S", "banner_red")
+        mb.box(bx - 0.035, bx + 0.035, 3.35, 3.55, -5.69, -5.62, "gold")
+    # ---------------- altar: 须弥座 + 莲台 --------------------------------------
+    mb.box(-22.0, -18.0, fy, fy + 0.34, -10.15, -7.45, "stone_light")
+    mb.box(-21.75, -18.25, fy + 0.34, fy + 0.50, -9.95, -7.65, "stone_grey")
+    mb.box(-21.5, -18.5, fy + 0.50, fy + 0.74, -9.85, -7.75, "red_dark")      # 束腰
+    for i in range(5):
+        mb.box(-21.3 + i * 0.54, -21.3 + i * 0.54 + 0.42, fy + 0.54, fy + 0.70, -7.76, -7.72, "gold")
+    mb.box(-21.9, -18.1, fy + 0.74, fy + 0.92, -10.05, -7.55, "stone_light")
+    mb.box(-21.9, -18.1, fy + 0.92, fy + 0.98, -10.05, -7.55, "gold")
+    # lotus throne: drum + two petal rings
+    cylinder(mb, cx, sz, fy + 0.98, fy + 1.18, 1.00, 0.96, "gold", 24)
+    _lotus_ring(mb, cx, sz, fy + 1.22, 1.02, 16, 0.30, 0.17, 0.30, "lotus_pink")
+    _lotus_ring(mb, cx, sz, fy + 1.36, 0.86, 12, 0.26, 0.15, 0.26, "lotus_pink")
+    cylinder(mb, cx, sz, fy + 1.38, fy + 1.50, 0.82, 0.76, "gold", 20)
+    top = fy + 1.50     # 2.66 — seat surface
+
+    # ---------------- 碧霞元君: seated, 3.1 m to crown ------------------------
+    # lower robe / skirt (folded over legs)
+    _lop(mb, cx, sz, [(top, 1.00, 0.78), (top + 0.18, 1.05, 0.85), (top + 0.55, 0.98, 0.78),
+                      (top + 0.95, 0.84, 0.67), (top + 1.20, 0.70, 0.57), (top + 1.36, 0.62, 0.51)],
+         "robe_gold", 24)
+    # knees (under robe)
+    for sx in (-1, 1):
+        blob(mb, cx + sx * 0.42, top + 0.28, sz + 0.52, 0.42, 0.25, 0.34, "robe_gold", n=12, rings=6)
+    # front robe panel / 蔽膝 with red and gold border
+    _lop(mb, cx, sz + 0.60, [(top + 0.04, 0.30, 0.10), (top + 0.6, 0.26, 0.10), (top + 1.05, 0.20, 0.09)], "robe_red", 14)
+    for k in range(5):
+        xx = cx - 0.22 + k * 0.11
+        tube(mb, (xx, top + 1.05, sz + 0.70), (xx, top + 0.10, sz + 0.68), 0.024, 0.03, "gold", 5)
+    # robe folds: raised vertical ridges
+    for k in range(9):
+        ang = -0.95 + 1.9 * k / 8.0
+        x0 = cx + math.sin(ang) * 0.62
+        z0 = sz + math.cos(ang) * 0.52 + 0.28
+        tube(mb, (x0, top + 1.15, z0), (x0 + math.sin(ang) * 0.18, top + 0.20, z0 + math.cos(ang) * 0.16),
+             0.045, 0.07, "robe_gold" if k % 2 else "gold", 5)
+    # sash / belt at waist
+    _lop(mb, cx, sz, [(top + 1.28, 0.69, 0.57), (top + 1.35, 0.72, 0.59), (top + 1.46, 0.70, 0.58)], "gold", 24)
+    # torso
+    _lop(mb, cx, sz, [(top + 1.36, 0.64, 0.51), (top + 1.58, 0.72, 0.55), (top + 1.86, 0.79, 0.56),
+                      (top + 2.08, 0.76, 0.51), (top + 2.24, 0.55, 0.42), (top + 2.34, 0.34, 0.30)],
+         "robe_gold", 24)
+    # crossed collar (交领) — red borders
+    for sx in (-1, 1):
+        tube(mb, (cx + sx * 0.30, top + 2.30, sz + 0.30), (cx - sx * 0.12, top + 1.70, sz + 0.52),
+             0.055, 0.07, "robe_red", 7)
+        tube(mb, (cx + sx * 0.33, top + 2.31, sz + 0.30), (cx - sx * 0.095, top + 1.70, sz + 0.54),
+             0.022, 0.032, "gold", 5)
+    # central chest ornament (璎珞)
+    for k in range(3):
+        blob(mb, cx, top + 2.02 - k * 0.14, sz + 0.55 + k * 0.02, 0.085 - k * 0.012, 0.07, 0.035, "gold", n=8, rings=4)
+        blob(mb, cx, top + 2.02 - k * 0.14, sz + 0.575 + k * 0.02, 0.035, 0.035, 0.02, "jade", n=8, rings=4)
+
+    # shoulders / upper arms / sleeves: hands folded in lap
+    for sx in (-1, 1):
+        # shoulder cap
+        blob(mb, cx + sx * 0.74, top + 2.04, sz - 0.02, 0.33, 0.30, 0.33, "robe_gold", n=12, rings=6)
+        # upper sleeve
+        tube(mb, (cx + sx * 0.78, top + 2.00, sz), (cx + sx * 1.00, top + 1.50, sz + 0.18),
+             0.28, 0.31, "robe_gold", 10)
+        # elbow / big hanging sleeve
+        blob(mb, cx + sx * 1.02, top + 1.42, sz + 0.20, 0.30, 0.36, 0.28, "robe_gold", n=12, rings=6)
+        blob(mb, cx + sx * 1.08, top + 1.10, sz + 0.14, 0.26, 0.34, 0.24, "robe_red", n=10, rings=5)
+        # forearm to the lap
+        tube(mb, (cx + sx * 1.02, top + 1.42, sz + 0.24), (cx + sx * 0.32, top + 1.28, sz + 0.52),
+             0.22, 0.15, "robe_gold", 9)
+        # wrist cuff gold
+        _torus(mb, cx + sx * 0.34, top + 1.29, sz + 0.55, 0.14, 0.035, "gold", 16, 6)
+        # hand
+        blob(mb, cx + sx * 0.24, top + 1.27, sz + 0.58, 0.145, 0.095, 0.15, "skin", n=10, rings=5)
+        for f in range(3):
+            rot_box(mb, cx + sx * 0.16, top + 1.26, sz + 0.68 + f * 0.035, 0.06, 0.05, 0.14,
+                    "skin", ry_deg=0, rz_deg=sx * (8 + f * 6))
+    # 如意 scepter resting across the hands
+    tube(mb, (cx - 0.62, top + 1.30, sz + 0.62), (cx + 0.48, top + 1.31, sz + 0.62), 0.035, 0.03, "gold", 8)
+    blob(mb, cx + 0.56, top + 1.31, sz + 0.62, 0.15, 0.115, 0.075, "gold", n=10, rings=5)
+    blob(mb, cx - 0.66, top + 1.30, sz + 0.62, 0.085, 0.075, 0.055, "jade", n=8, rings=4)
+
+    # neck + collar + head
+    cylinder(mb, cx, sz - 0.03, top + 2.32, top + 2.54, 0.19, 0.20, "skin", 14)
+    _torus(mb, cx, top + 2.33, sz - 0.02, 0.26, 0.035, "gold", 20, 6)
+    hy = top + 2.66
+    hz = sz + 0.08
+    blob(mb, cx, hy, hz, 0.325, 0.375, 0.315, "skin", n=20, rings=12)
+    # cheeks / jaw fill
+    blob(mb, cx, hy - 0.13, hz + 0.10, 0.25, 0.24, 0.24, "skin", n=16, rings=8)
+    _face_features(mb, cx, hy, hz + 0.29, sc=1.0)
+    # hair: cap behind/top, sideburns
+    blob(mb, cx, hy + 0.10, hz - 0.075, 0.335, 0.33, 0.30, "hair", n=18, rings=8)
+    blob(mb, cx, hy + 0.30, hz - 0.10, 0.25, 0.20, 0.24, "hair", n=14, rings=6)
+    for sx in (-1, 1):
+        tube(mb, (cx + sx * 0.30, hy + 0.06, hz - 0.08), (cx + sx * 0.32, hy - 0.36, hz - 0.01),
+             0.05, 0.028, "hair", 6)
+    # ---- 凤冠 (phoenix crown): band, crest, wings, pearls, 璎珞 -------------
+    _lop(mb, cx, hz - 0.02, [(hy + 0.24, 0.335, 0.325), (hy + 0.34, 0.35, 0.34), (hy + 0.42, 0.33, 0.32)], "gold", 24)
+    # front crest (three phoenix plumes) — leaf-like gold shapes
+    for k, (dx, dy, rx, ry) in enumerate([(0.0, 0.62, 0.17, 0.26), (-0.28, 0.54, 0.14, 0.22), (0.28, 0.54, 0.14, 0.22)]):
+        blob(mb, cx + dx, hy + dy, hz + 0.16, rx, ry, 0.075, "halo_gold", n=12, rings=6)
+        blob(mb, cx + dx, hy + dy + 0.10, hz + 0.20, rx * 0.45, ry * 0.5, 0.05, "robe_red", n=8, rings=4)
+    # side wings (步摇) and dangling pearls
+    for sx in (-1, 1):
+        blob(mb, cx + sx * 0.42, hy + 0.44, hz + 0.02, 0.20, 0.16, 0.085, "halo_gold", n=10, rings=5)
+        tube(mb, (cx + sx * 0.46, hy + 0.34, hz + 0.06), (cx + sx * 0.56, hy + 0.10, hz + 0.06), 0.026, 0.018, "gold", 5)
+        for k in range(3):
+            blob(mb, cx + sx * 0.56, hy + 0.02 - k * 0.10, hz + 0.05, 0.038, 0.045, 0.03, "pearl", n=8, rings=4)
+    # brow beads (珠帘) — single row above the brow line
+    for k in range(-2, 3):
+        blob(mb, cx + k * 0.105, hy + 0.355, hz + 0.31, 0.024, 0.026, 0.023,
+             "pearl" if k % 2 else "gold", n=8, rings=4)
+    # gold face-frame ring (凤冠垂环/面光)
+    _torus(mb, cx, hy + 0.03, hz + 0.10, 0.345, 0.020, "gold", 28, 6)
+    # crown top pearl & small halo ring
+    blob(mb, cx, hy + 0.86, hz + 0.04, 0.085, 0.10, 0.07, "pearl", n=10, rings=5)
+    # ---- 背光 halo: torus rings + flame rays + glow card ---------------------
+    hy_halo = hy + 0.12
+    _torus(mb, cx, hy_halo, sz - 0.62, 1.24, 0.075, "halo_gold", 40, 8)
+    _torus(mb, cx, hy_halo, sz - 0.62, 1.55, 0.028, "halo_gold", 40, 6)
+    for k in range(32):
+        a = math.tau * k / 32
+        rr = 1.36
+        px = cx + math.cos(a) * rr; py = hy_halo + math.sin(a) * rr
+        if k % 2 == 0:
+            rot_box(mb, px + math.cos(a) * 0.12, py + math.sin(a) * 0.12, sz - 0.62,
+                    0.24, 0.075, 0.035, "halo_gold", rz_deg=math.degrees(a) - 90)
+        else:
+            blob(mb, px, py, sz - 0.62, 0.05, 0.05, 0.03, "gold", n=8, rings=4)
+    # 火焰纹 outer petals (16)
+    for k in range(16):
+        a = math.tau * k / 16 + 0.1
+        px = cx + math.cos(a) * 1.78; py = hy_halo + math.sin(a) * 1.78
+        rot_box(mb, px, py, sz - 0.64, 0.30, 0.11, 0.035, "halo_gold", rz_deg=math.degrees(a) - 90)
+    # glow cards behind statue
+    _fxquad("Interior_HaloGlow", cx, hy_halo, sz - 0.72, 4.4, 4.4, "S", "fx_halo", emis=0.7)
+    _fxquad("Interior_HaloGlow2", cx, hy_halo, sz - 0.70, 2.4, 2.4, "S", "fx_halo", emis=1.1)
+
+    # ---------------- attendants -------------------------------------------------
+    _attendant(mb, cx - 2.42, sz - 0.05, gy=fy + 0.98, sc=0.95, m_robe="robe_green", seed=1)
+    _attendant(mb, cx + 2.42, sz - 0.05, gy=fy + 0.98, sc=0.95, m_robe="robe_red", seed=2)
+
+    # ---------------- offering table + 五供 + incense + candles --------------
+    mb.box(-21.15, -18.85, fy, fy + 0.88, -7.05, -6.52, "wood_dark")
+    mb.box(-21.35, -18.65, fy + 0.88, fy + 0.98, -7.12, -6.45, "wood_dark")
+    mb.box(-21.35, -18.65, fy + 0.98, fy + 1.02, -7.12, -6.45, "gold")
+    mb.box(-21.25, -18.75, fy + 0.10, fy + 0.20, -6.55, -6.48, "gold")
+    # carved apron cloud loops
+    for k in range(5):
+        blob(mb, -20.92 + k * 0.46, fy + 0.55, -6.53, 0.14, 0.10, 0.04, "gold", n=8, rings=4)
+    # incense burner (bronze tripod) + sticks + embers
+    cylinder(mb, cx, -6.82, fy + 1.02, fy + 1.20, 0.20, 0.24, "bronze", 14)
+    blob(mb, cx, fy + 1.36, -6.82, 0.26, 0.22, 0.26, "bronze", n=14, rings=7)
+    cylinder(mb, cx, -6.82, fy + 1.52, fy + 1.60, 0.27, 0.29, "bronze", 16)
+    for sx in (-1, 1):
+        mb.box(cx + sx * 0.28 - 0.035, cx + sx * 0.28 + 0.035, fy + 1.56, fy + 1.88, -6.90, -6.74, "bronze")
+    for k in range(3):
+        xk = cx + (k - 1) * 0.09
+        tube(mb, (xk, fy + 1.60, -6.82), (xk + (k - 1) * 0.05, fy + 2.22, -6.80), 0.012, 0.012, "stone_red", 5)
+        blob(mb, xk + (k - 1) * 0.05, fy + 2.24, -6.80, 0.022, 0.03, 0.022, "candle_flame", n=8, rings=4)
+    # candle stands (2) + flames + vases
+    for sx in (-1, 1):
+        xx = cx + sx * 0.72
+        cylinder(mb, xx, -6.80, fy + 1.02, fy + 1.20, 0.14, 0.10, "bronze", 12)
+        cylinder(mb, xx, -6.80, fy + 1.20, fy + 1.55, 0.035, 0.04, "bronze", 8)
+        cylinder(mb, xx, -6.80, fy + 1.55, fy + 1.62, 0.14, 0.15, "bronze", 12)
+        cylinder(mb, xx, -6.80, fy + 1.62, fy + 1.86, 0.055, 0.05, "pearl", 10)
+        # flame: teardrop blob + glow card
+        blob(mb, xx, fy + 1.98, -6.80, 0.05, 0.10, 0.05, "candle_flame", n=8, rings=5)
+        _fxquad("Interior_CandleGlow_%d" % sx, xx, fy + 1.98, -6.76, 0.55, 0.55, "S", "fx_halo", emis=2.5)
+    for sx in (-1, 1):
+        xx = cx + sx * 1.28
+        cylinder(mb, xx, -6.82, fy + 1.02, fy + 1.10, 0.10, 0.14, "jade", 12)
+        _lop(mb, xx, -6.82, [(fy + 1.10, 0.11, 0.11), (fy + 1.32, 0.18, 0.18), (fy + 1.46, 0.10, 0.10)], "jade", 14)
+        for k in range(3):
+            tube(mb, (xx + (k - 1) * 0.03, fy + 1.42, -6.82), (xx + (k - 1) * 0.10, fy + 1.78, -6.80), 0.012, 0.008, "leaf_mid", 5)
+            blob(mb, xx + (k - 1) * 0.10, fy + 1.80, -6.80, 0.05, 0.06, 0.05, "lotus_pink" if k != 1 else "gold", n=8, rings=4)
+    # smoke wisps
+    for k in range(3):
+        _fxquad("Interior_Smoke_%d" % k, cx + (k - 1) * 0.12, fy + 2.72 + k * 0.15, -6.82 + k * 0.03,
+                0.65 + 0.12 * k, 1.7, "S", "fx_smoke", emis=0.35)
+    # (doorway light shafts removed in R2b: the FX quads read as rectangles)
+
+    # ---------------- beams / purlins / ceiling shadow ------------------------
+    for zz in (-2.3, -4.1, -5.9, -7.7, -9.5):
+        mb.box(-24.8, -15.2, 6.42, 6.86, zz - 0.16, zz + 0.16, "wood_dark")
+        mb.box(-24.8, -15.2, 6.86, 6.92, zz - 0.20, zz + 0.20, "gold")
+    for xx in (-24.2, -22.0, -20.0, -18.0, -15.8):
+        mb.box(xx - 0.13, xx + 0.13, 6.30, 6.62, -10.25, -2.0, "wood_dark")
+    # warm ceiling strip (so up-looking shots are not black)
+    mb.box(-24.8, -15.2, 7.5, 7.56, -10.3, -2.0, "red_dark")
+
+    # ---------------- walls: old dark red already behind; floor edging ---------
+    for sx in (-1, 1):
+        mb.box(cx + sx * 4.70 - 0.06, cx + sx * 4.70 + 0.06, fy + 1.15, fy + 1.28, -10.0, -2.1, "gold")
+    realize(mb, C_WEST)
+
+    # ---------------- warm lighting -------------------------------------------
+    _ptlight("Interior_KeyWarm", (cx, 5.5, -5.1), (1.0, 0.66, 0.36), 48.0, 0.7)
+    _ptlight("Interior_AltarGlow", (cx, 3.4, -7.4), (1.0, 0.60, 0.30), 13.0, 0.4)
+    _ptlight("Interior_DoorFill", (cx, 3.2, -1.9), (0.95, 0.84, 0.70), 22.0, 0.5)
+    _ptlight("Interior_CandleL", (cx - 0.72, 3.2, -6.7), (1.0, 0.55, 0.25), 4.0, 0.12)
+    _ptlight("Interior_CandleR", (cx + 0.72, 3.2, -6.7), (1.0, 0.55, 0.25), 4.0, 0.12)
 
 
 if __name__ == "__main__":

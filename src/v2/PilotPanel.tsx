@@ -81,7 +81,7 @@ function ReferenceCompare({ references, name }: { references: LayoutReference[];
   )
 }
 
-/** One M1 pilot: fetch its layout, show the 1:1 model stage, prose, data card and reference compare. */
+/** One featured 1:1 model: fetch its layout, show the stage, prose, data card and reference compare. */
 export function PilotPanel({ pilot, landmark, content }: PilotPanelProps) {
   const [nonce, setNonce] = useState(0)
   const [state, setState] = useState<LayoutState>({ status: 'loading', layout: null })
@@ -126,7 +126,9 @@ export function PilotPanel({ pilot, landmark, content }: PilotPanelProps) {
   )
   const dims = layout?.dimensionsM
   const stats = layout?.stats
-  const notes = (layout?.notes ?? []).filter((note) => typeof note === 'string' && note.trim())
+  const cleanNote = (text: string): string => text.replace(/[A-Za-z0-9_./*<>-]*\/v2\/[A-Za-z0-9_./*<>-]*/g, '模型档案')
+  const notes = (layout?.notes ?? []).filter((note) => typeof note === 'string' && note.trim()).map(cleanNote)
+  const linkedSources = prose.sources.filter((source) => Boolean(source.url))
   const retry = () => {
     setNonce((value) => value + 1)
     setRuntimeStats(null)
@@ -136,7 +138,7 @@ export function PilotPanel({ pilot, landmark, content }: PilotPanelProps) {
     <div className="v2-pilot">
       <header className="v2-pilothead">
         <div className="v2-pilothead__main">
-          <p className="eyebrow eyebrow--gold">M1 PILOT · {pilot.index} · {pilot.chapter}</p>
+          <p className="eyebrow eyebrow--gold">首批开放 · {pilot.index} · {pilot.chapter}</p>
           <h3>
             {pilot.name}
             <span>{pilot.en}</span>
@@ -165,9 +167,9 @@ export function PilotPanel({ pilot, landmark, content }: PilotPanelProps) {
       ) : state.status === 'loading' ? (
         <div className="v2-pview v2-pview--skeleton" role="status">
           <span className="v2-pview__spinner" aria-hidden="true" />
-          <p className="eyebrow eyebrow--gold">M1 PILOT · {pilot.index}</p>
+          <p className="eyebrow eyebrow--gold">首批开放 · {pilot.index}</p>
           <h3>读取 layout…</h3>
-          <p className="v2-pview__progress-text">正在检查 {layoutPath}</p>
+          <p className="v2-pview__progress-text">正在读取 1:1 模型与机位…</p>
         </div>
       ) : state.status === 'missing' ? (
         <div className="v2-pview v2-pview--pending">
@@ -192,7 +194,7 @@ export function PilotPanel({ pilot, landmark, content }: PilotPanelProps) {
 
       <div className="v2-detail">
         <article className="v2-prose">
-          <p className="eyebrow">PILOT NOTES · 样板释义</p>
+          <p className="eyebrow">NOTES · 胜迹释义</p>
           <h4>{prose.title}</h4>
           {prose.paragraphs.map((paragraph, paragraphIndex) => (
             <p key={paragraphIndex} className="v2-prose__p">{paragraph}</p>
@@ -214,10 +216,10 @@ export function PilotPanel({ pilot, landmark, content }: PilotPanelProps) {
               </ul>
             </div>
           )}
-          {prose.sources.length > 0 && (
+          {linkedSources.length > 0 && (
             <p className="v2-sources">
               <span>来源</span>
-              {prose.sources.map((source, sourceIndex) =>
+              {linkedSources.map((source, sourceIndex) =>
                 source.url ? (
                   <a key={sourceIndex} href={source.url} target="_blank" rel="noreferrer">
                     {source.title || source.url} <ArrowUpRight size={10} />
@@ -229,12 +231,12 @@ export function PilotPanel({ pilot, landmark, content }: PilotPanelProps) {
             </p>
           )}
           {!content && (
-            <p className="v2-prose__pending">样板文案生成中：以上为 M1 简述，完整内容写入 data/v2/content/pilot-landmarks.json 后自动替换。</p>
+            <p className="v2-prose__pending">文案生成中：以上为当前简述，完整内容写入后会自动替换。</p>
           )}
         </article>
 
-        <aside className="v2-specs" aria-label="样板数据卡">
-          <p className="eyebrow eyebrow--gold">M1 DATA CARD</p>
+        <aside className="v2-specs" aria-label="胜迹数据卡">
+          <p className="eyebrow eyebrow--gold">DATA CARD · 尺度与数据</p>
           {layout ? (
             <>
               {dims && (
@@ -277,7 +279,7 @@ export function PilotPanel({ pilot, landmark, content }: PilotPanelProps) {
               )}
             </>
           ) : (
-            <p className="v2-specs__pending">layout 就位后，这里显示 dimensionsM、三角面与文件统计。</p>
+            <p className="v2-specs__pending">模型与机位就位后，这里显示 dimensionsM、三角面与文件统计。</p>
           )}
         </aside>
       </div>

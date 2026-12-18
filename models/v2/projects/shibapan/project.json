@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "title": "泰山十八盘 · 三段盘道 1:1 样板 (M1)",
   "createdAt": "2026-12-18T10:40:44.510Z",
-  "updatedAt": "2026-12-18T12:27:26.229Z",
-  "iteration": 10,
+  "updatedAt": "2026-12-18T13:02:33.828Z",
+  "iteration": 24,
   "references": {
     "manifest": "references/reference.json",
     "evidence": "references/EVIDENCE.md",
@@ -50,17 +50,17 @@
     "scaleStatus": "known"
   },
   "latestBuild": {
-    "runId": "build-20261218122525-f42d",
-    "iteration": 10,
+    "runId": "build-20261218125823-a41b",
+    "iteration": 24,
     "script": "build.py",
-    "scriptSha256": "cb7cf4906553a5cad3a6ef859eeb354ffdd20a74a427bffaebe74d86d54c1bbb",
-    "scriptSnapshot": "runs/build-20261218122525-f42d/build.py",
+    "scriptSha256": "237884e4f62d07034c5c1e8ea64abe0b483f8ac3436d3efef2a473f47b3f9f37",
+    "scriptSnapshot": "runs/build-20261218125823-a41b/build.py",
     "ok": true,
     "exitCode": 0,
     "timedOut": false,
-    "at": "2026-12-18T12:25:29.648Z",
-    "durationMs": 4231,
-    "logPath": "runs/build-20261218122525-f42d/build.log",
+    "at": "2026-12-18T12:58:32.377Z",
+    "durationMs": 8843,
+    "logPath": "runs/build-20261218125823-a41b/build.log",
     "renderDir": null,
     "reportPath": null,
     "renders": [],
@@ -68,12 +68,12 @@
       "ok": true,
       "blenderVersion": "5.2.1 LTS",
       "blendFile": "D:\\project\\opensource\\shuyou-taishan\\models\\v2\\projects\\shibapan\\scene.blend",
-      "objectCount": 18,
-      "meshCount": 16,
-      "vertexCount": 442077,
-      "polygonCount": 166615,
-      "triangleCount": 287203,
-      "materialCount": 57,
+      "objectCount": 19,
+      "meshCount": 17,
+      "vertexCount": 485547,
+      "polygonCount": 180364,
+      "triangleCount": 324673,
+      "materialCount": 62,
       "materials": [
         {
           "name": "autumn_gold",
@@ -104,6 +104,22 @@
             0.323143,
             0.068478,
             0.023153,
+            1
+          ]
+        },
+        {
+          "name": "autumn_spray",
+          "viewportColor": [
+            0.8,
+            0.8,
+            0.8,
+            1
+          ],
+          "useNodes": true,
+          "baseColor": [
+            0.8,
+            0.8,
+            0.8,
             1
           ]
         },
@@ -328,6 +344,54 @@
             0.028426,
             0.068478,
             0.039546,
+            1
+          ]
+        },
+        {
+          "name": "mist",
+          "viewportColor": [
+            0.8,
+            0.8,
+            0.8,
+            1
+          ],
+          "useNodes": true,
+          "baseColor": [
+            0.8,
+            0.8,
+            0.8,
+            1
+          ]
+        },
+        {
+          "name": "needles_dark",
+          "viewportColor": [
+            0.8,
+            0.8,
+            0.8,
+            1
+          ],
+          "useNodes": true,
+          "baseColor": [
+            0.8,
+            0.8,
+            0.8,
+            1
+          ]
+        },
+        {
+          "name": "needles_light",
+          "viewportColor": [
+            0.8,
+            0.8,
+            0.8,
+            1
+          ],
+          "useNodes": true,
+          "baseColor": [
+            0.8,
+            0.8,
+            0.8,
             1
           ]
         },
@@ -940,6 +1004,22 @@
           ]
         },
         {
+          "name": "terrain_vc.001",
+          "viewportColor": [
+            0.8,
+            0.8,
+            0.8,
+            1
+          ],
+          "useNodes": true,
+          "baseColor": [
+            0.8,
+            0.8,
+            0.8,
+            1
+          ]
+        },
+        {
           "name": "text_red",
           "viewportColor": [
             0.629556,
@@ -1006,7 +1086,7 @@
             151.593277
           ],
           "materials": [
-            "terrain_vc"
+            "terrain_vc.001"
           ],
           "hidden": false
         },
@@ -1101,18 +1181,18 @@
         {
           "name": "Inscriptions_Cliff",
           "type": "MESH",
-          "vertices": 31588,
-          "polygons": 23037,
-          "triangles": 30934,
+          "vertices": 42008,
+          "polygons": 30672,
+          "triangles": 41174,
           "location": [
             0,
             0,
             0
           ],
           "dimensions": [
-            39.021908,
-            684.984375,
-            228.725998
+            34.331013,
+            334.280579,
+            143.908844
           ],
           "materials": [
             "inscr_rock",
@@ -1149,9 +1229,9 @@
         {
           "name": "Nantianmen_GateTower",
           "type": "MESH",
-          "vertices": 21203,
-          "polygons": 11794,
-          "triangles": 16989,
+          "vertices": 31491,
+          "polygons": 16394,
+          "triangles": 24485,
           "location": [
             0,
             0,
@@ -1159,7 +1239,7 @@
           ],
           "dimensions": [
             31.622345,
-            23.197693,
+            23.330353,
             10.471832
           ],
           "materials": [
@@ -1180,6 +1260,7 @@
             "roof_gold",
             "roof_gold_d",
             "roof_ridge",
+            "blue_band",
             "pave_b",
             "roof_grey",
             "roof_grey_d"
@@ -1217,9 +1298,9 @@
         {
           "name": "Shengxianfang_Archway",
           "type": "MESH",
-          "vertices": 4062,
-          "polygons": 1687,
-          "triangles": 2596,
+          "vertices": 4710,
+          "polygons": 1831,
+          "triangles": 2956,
           "location": [
             0,
             0,
@@ -1375,34 +1456,51 @@
             424.06189
           ],
           "materials": [
-            "terrain_vc"
+            "terrain_vc.001"
           ],
           "hidden": false
         },
         {
-          "name": "Vegetation_Pines",
+          "name": "Vegetation_Needles",
           "type": "MESH",
-          "vertices": 155030,
-          "polygons": 43758,
-          "triangles": 67514,
+          "vertices": 56352,
+          "polygons": 14088,
+          "triangles": 28176,
           "location": [
             0,
             0,
             0
           ],
           "dimensions": [
-            183.307983,
-            766.858398,
-            362.893372
+            194.291016,
+            791.065918,
+            369.177887
           ],
           "materials": [
-            "trunk",
-            "pine_mid",
-            "pine_light",
-            "pine_dark",
-            "pine_far",
-            "autumn_gold",
-            "autumn_red"
+            "needles_light",
+            "needles_dark",
+            "autumn_spray"
+          ],
+          "hidden": false
+        },
+        {
+          "name": "Vegetation_Pines",
+          "type": "MESH",
+          "vertices": 120792,
+          "polygons": 31040,
+          "triangles": 58712,
+          "location": [
+            0,
+            0,
+            0
+          ],
+          "dimensions": [
+            188.704315,
+            786.53064,
+            368.406281
+          ],
+          "materials": [
+            "trunk"
           ],
           "hidden": false
         },
@@ -1418,14 +1516,12 @@
             0
           ],
           "dimensions": [
-            85.748398,
-            766.056641,
-            290.487244
+            84.284073,
+            771.083008,
+            298.811707
           ],
           "materials": [
             "shrub_dark",
-            "autumn_red",
-            "autumn_gold",
             "shrub_green"
           ],
           "hidden": false
@@ -1564,8 +1660,9 @@
         {
           "name": "Shibapan_Vegetation",
           "path": "Scene Collection/Shibapan_Vegetation",
-          "objectCount": 2,
+          "objectCount": 3,
           "objects": [
+            "Vegetation_Needles",
             "Vegetation_Pines",
             "Vegetation_Shrubs"
           ],
@@ -1576,9 +1673,9 @@
       "meshAudit": {
         "ok": false,
         "topologyOk": false,
-        "checkedMeshObjects": 16,
+        "checkedMeshObjects": 17,
         "counts": {
-          "boundaryEdges": 405219,
+          "boundaryEdges": 448689,
           "nonManifoldEdges": 0,
           "degenerateFaces": 1,
           "looseVertices": 0,
@@ -1587,7 +1684,7 @@
           "negativeVolumeObjects": 0,
           "objectsWithoutMaterial": 0,
           "emptyMaterialSlots": 0,
-          "openSurfaceObjects": 16,
+          "openSurfaceObjects": 17,
           "missingImageTextures": 0
         },
         "objects": [
@@ -1657,10 +1754,10 @@
           },
           {
             "name": "Inscriptions_Cliff",
-            "vertices": 31588,
-            "edges": 54298,
-            "faces": 23037,
-            "boundaryEdges": 31588,
+            "vertices": 42008,
+            "edges": 72263,
+            "faces": 30672,
+            "boundaryEdges": 42008,
             "nonManifoldEdges": 0,
             "degenerateFaces": 0,
             "looseVertices": 0,
@@ -1689,10 +1786,10 @@
           },
           {
             "name": "Nantianmen_GateTower",
-            "vertices": 21203,
-            "edges": 30890,
-            "faces": 11794,
-            "boundaryEdges": 21203,
+            "vertices": 31491,
+            "edges": 44382,
+            "faces": 16394,
+            "boundaryEdges": 31491,
             "nonManifoldEdges": 0,
             "degenerateFaces": 1,
             "looseVertices": 0,
@@ -1700,7 +1797,7 @@
             "closed": false,
             "negativeVolume": false,
             "negativeScale": false,
-            "materialSlots": 20,
+            "materialSlots": 21,
             "emptyMaterialSlots": 0
           },
           {
@@ -1721,10 +1818,10 @@
           },
           {
             "name": "Shengxianfang_Archway",
-            "vertices": 4062,
-            "edges": 5016,
-            "faces": 1687,
-            "boundaryEdges": 4062,
+            "vertices": 4710,
+            "edges": 5664,
+            "faces": 1831,
+            "boundaryEdges": 4710,
             "nonManifoldEdges": 0,
             "degenerateFaces": 0,
             "looseVertices": 0,
@@ -1816,11 +1913,11 @@
             "emptyMaterialSlots": 0
           },
           {
-            "name": "Vegetation_Pines",
-            "vertices": 155030,
-            "edges": 155030,
-            "faces": 43758,
-            "boundaryEdges": 155030,
+            "name": "Vegetation_Needles",
+            "vertices": 56352,
+            "edges": 56352,
+            "faces": 14088,
+            "boundaryEdges": 56352,
             "nonManifoldEdges": 0,
             "degenerateFaces": 0,
             "looseVertices": 0,
@@ -1828,7 +1925,23 @@
             "closed": false,
             "negativeVolume": false,
             "negativeScale": false,
-            "materialSlots": 7,
+            "materialSlots": 3,
+            "emptyMaterialSlots": 0
+          },
+          {
+            "name": "Vegetation_Pines",
+            "vertices": 120792,
+            "edges": 120792,
+            "faces": 31040,
+            "boundaryEdges": 120792,
+            "nonManifoldEdges": 0,
+            "degenerateFaces": 0,
+            "looseVertices": 0,
+            "nonFiniteVertices": 0,
+            "closed": false,
+            "negativeVolume": false,
+            "negativeScale": false,
+            "materialSlots": 1,
             "emptyMaterialSlots": 0
           },
           {
@@ -1844,7 +1957,7 @@
             "closed": false,
             "negativeVolume": false,
             "negativeScale": false,
-            "materialSlots": 4,
+            "materialSlots": 2,
             "emptyMaterialSlots": 0
           }
         ],
@@ -1860,27 +1973,27 @@
           {
             "id": "empty-scene",
             "ok": true,
-            "detail": "18 object(s) in the active scene."
+            "detail": "19 object(s) in the active scene."
           },
           {
             "id": "no-mesh",
             "ok": true,
-            "detail": "16 mesh object(s) in the active scene."
+            "detail": "17 mesh object(s) in the active scene."
           },
           {
             "id": "no-materials",
             "ok": true,
-            "detail": "57 material(s) for 16 mesh object(s); 0 mesh object(s) without a material."
+            "detail": "62 material(s) for 17 mesh object(s); 0 mesh object(s) without a material."
           },
           {
             "id": "triangles-high",
             "ok": true,
-            "detail": "287203 evaluated triangle(s) (high-count threshold 2000000)."
+            "detail": "324673 evaluated triangle(s) (high-count threshold 2000000)."
           },
           {
             "id": "triangles-zero",
             "ok": true,
-            "detail": "287203 evaluated triangle(s) from 16 mesh object(s)."
+            "detail": "324673 evaluated triangle(s) from 17 mesh object(s)."
           },
           {
             "id": "bounds-zero-size",
@@ -1895,7 +2008,7 @@
           {
             "id": "unlinked-objects",
             "ok": true,
-            "detail": "all 18 object(s) are linked to the active scene."
+            "detail": "all 19 object(s) are linked to the active scene."
           }
         ],
         "thresholds": {
@@ -1920,9 +2033,9 @@
     ]
   },
   "latestReview": {
-    "sheet": "reviews/compare-01.jpg",
-    "report": "reviews/compare-01.json",
-    "at": "2026-12-18T12:27:26.220Z",
+    "sheet": "reviews/compare-02.jpg",
+    "report": "reviews/compare-02.json",
+    "at": "2026-12-18T13:02:33.815Z",
     "pairs": 6,
     "iteration": 2
   },
@@ -1932,28 +2045,28 @@
     "glb": "deliverables/shibapan.glb",
     "manifest": "deliverables/manifest.json",
     "report": "deliverables/REPORT.md",
-    "at": "2026-12-18T12:26:24.328Z",
-    "glbBytes": 14551636,
-    "blendBytes": 6837410,
+    "at": "2026-12-18T13:01:40.612Z",
+    "glbBytes": 25870364,
+    "blendBytes": 9987816,
     "glbReadback": {
       "ok": true,
       "version": 2,
-      "declaredLength": 14551636,
-      "actualLength": 14551636,
+      "declaredLength": 25870364,
+      "actualLength": 25870364,
       "generator": "Khronos glTF Blender I/O v5.2.40",
       "assetVersion": "2.0",
       "sceneCount": 1,
       "defaultScene": 0,
-      "nodeCount": 16,
-      "meshCount": 16,
-      "primitiveCount": 83,
-      "triangleCount": 287203,
-      "materialCount": 50,
-      "textureCount": 0,
-      "imageCount": 0,
-      "accessorCount": 245,
-      "bufferViewCount": 245,
-      "binBytes": 14490800,
+      "nodeCount": 17,
+      "meshCount": 17,
+      "primitiveCount": 79,
+      "triangleCount": 324673,
+      "materialCount": 48,
+      "textureCount": 72,
+      "imageCount": 20,
+      "accessorCount": 316,
+      "bufferViewCount": 336,
+      "binBytes": 25795112,
       "warnings": []
     }
   },
@@ -2094,6 +2207,288 @@
       "data": {
         "mode": "pairs",
         "sheetPath": "D:\\project\\opensource\\shuyou-taishan\\models\\v2\\projects\\shibapan\\reviews\\compare-01.jpg",
+        "pairCount": 6
+      }
+    },
+    {
+      "id": "08877c29-f8bb-4d46-978b-ab36687c4066",
+      "seq": 9,
+      "at": "2026-12-18T12:49:26.858Z",
+      "kind": "build",
+      "ok": true,
+      "summary": "Build iteration 11 succeeded in 5.4 s. 18 objects, 287203 triangles. Mesh QA: 1 warning(s). Automatic preview render was skipped.",
+      "runId": "build-20261218124921-3973",
+      "iteration": 11,
+      "durationMs": 5404,
+      "data": {
+        "engine": "workbench",
+        "viewCount": 0,
+        "objectCount": 18,
+        "triangleCount": 287203,
+        "scriptSha256": "790c615579228e05ac36e8af9adeafe8375c3bdd48bb529609d1a3ade5bd5a86"
+      }
+    },
+    {
+      "id": "aaa9211b-56e2-4ef4-8a55-7c02247a706e",
+      "seq": 10,
+      "at": "2026-12-18T12:49:58.864Z",
+      "kind": "build",
+      "ok": true,
+      "summary": "Build iteration 12 succeeded in 7.9 s. 18 objects, 287203 triangles. Mesh QA: 1 warning(s). Automatic preview render was skipped.",
+      "runId": "build-20261218124950-a7f5",
+      "iteration": 12,
+      "durationMs": 7900,
+      "data": {
+        "engine": "workbench",
+        "viewCount": 0,
+        "objectCount": 18,
+        "triangleCount": 287203,
+        "scriptSha256": "c8ba6044bde664e9310905ca069426fe2963bb908c8a8d23a9e008111c5dd9df"
+      }
+    },
+    {
+      "id": "ebc218df-7d22-4663-a76f-c0c7ad50c37e",
+      "seq": 11,
+      "at": "2026-12-18T12:50:29.282Z",
+      "kind": "build",
+      "ok": true,
+      "summary": "Build iteration 13 succeeded in 11.2 s. 18 objects, 287203 triangles. Mesh QA: 1 warning(s). Automatic preview render was skipped.",
+      "runId": "build-20261218125017-9ea3",
+      "iteration": 13,
+      "durationMs": 11245,
+      "data": {
+        "engine": "workbench",
+        "viewCount": 0,
+        "objectCount": 18,
+        "triangleCount": 287203,
+        "scriptSha256": "29e743db78133b4bc8b00dfc741ce864170fff89229b3dad449a48caed8041fd"
+      }
+    },
+    {
+      "id": "6f4ce121-82c3-478f-a89d-467e2f29c45a",
+      "seq": 12,
+      "at": "2026-12-18T12:50:55.755Z",
+      "kind": "build",
+      "ok": true,
+      "summary": "Build iteration 14 succeeded in 9.4 s. 18 objects, 287203 triangles. Mesh QA: 1 warning(s). Automatic preview render was skipped.",
+      "runId": "build-20261218125046-0610",
+      "iteration": 14,
+      "durationMs": 9404,
+      "data": {
+        "engine": "workbench",
+        "viewCount": 0,
+        "objectCount": 18,
+        "triangleCount": 287203,
+        "scriptSha256": "a90b4ed8909ddec49355bbeb4e51822acf9224c5f96bf56f1331f4dd7fc810e6"
+      }
+    },
+    {
+      "id": "e9977d6f-abbf-4f6b-b30f-c223b8953537",
+      "seq": 13,
+      "at": "2026-12-18T12:51:33.472Z",
+      "kind": "build",
+      "ok": true,
+      "summary": "Build iteration 15 succeeded in 9.8 s. 18 objects, 287203 triangles. Mesh QA: 1 warning(s). Automatic preview render was skipped.",
+      "runId": "build-20261218125123-1824",
+      "iteration": 15,
+      "durationMs": 9815,
+      "data": {
+        "engine": "workbench",
+        "viewCount": 0,
+        "objectCount": 18,
+        "triangleCount": 287203,
+        "scriptSha256": "6a6f13c830e7b65d2b985abb05ef4e09d4c26f0137e6e09c63835a0de6e10153"
+      }
+    },
+    {
+      "id": "55a94c7c-170e-4cc7-a604-771ead640d2b",
+      "seq": 14,
+      "at": "2026-12-18T12:51:56.493Z",
+      "kind": "build",
+      "ok": true,
+      "summary": "Build iteration 16 succeeded in 7.8 s. 18 objects, 287203 triangles. Mesh QA: 1 warning(s). Automatic preview render was skipped.",
+      "runId": "build-20261218125148-f904",
+      "iteration": 16,
+      "durationMs": 7845,
+      "data": {
+        "engine": "workbench",
+        "viewCount": 0,
+        "objectCount": 18,
+        "triangleCount": 287203,
+        "scriptSha256": "f74dc17a31e599341c3b5adfe59b92d0a7eb2bdab2b63df5e017fec02417a7bb"
+      }
+    },
+    {
+      "id": "8f3d902e-0d41-4aaf-ab03-40d86b7b1b88",
+      "seq": 15,
+      "at": "2026-12-18T12:52:22.289Z",
+      "kind": "build",
+      "ok": true,
+      "summary": "Build iteration 17 succeeded in 6.5 s. 18 objects, 287203 triangles. Mesh QA: 1 warning(s). Automatic preview render was skipped.",
+      "runId": "build-20261218125215-7790",
+      "iteration": 17,
+      "durationMs": 6549,
+      "data": {
+        "engine": "workbench",
+        "viewCount": 0,
+        "objectCount": 18,
+        "triangleCount": 287203,
+        "scriptSha256": "1b6f08fbb123fa60729a00824c5fa9cb486f056aa601205b4e95048079cb51ea"
+      }
+    },
+    {
+      "id": "1e439f4b-18c8-47e3-b6de-912db984b0c0",
+      "seq": 16,
+      "at": "2026-12-18T12:53:17.719Z",
+      "kind": "build",
+      "ok": true,
+      "summary": "Build iteration 18 succeeded in 7.3 s. 19 objects, 306577 triangles. Mesh QA: 1 warning(s). Automatic preview render was skipped.",
+      "runId": "build-20261218125310-c1f9",
+      "iteration": 18,
+      "durationMs": 7322,
+      "data": {
+        "engine": "workbench",
+        "viewCount": 0,
+        "objectCount": 19,
+        "triangleCount": 306577,
+        "scriptSha256": "338d5806ddc4bab185169a0c3fe3d7989c6ae9b058690f6ddb891742cedb80db"
+      }
+    },
+    {
+      "id": "9bdad9c5-852d-4553-8e93-0594938d57d0",
+      "seq": 17,
+      "at": "2026-12-18T12:54:27.736Z",
+      "kind": "build",
+      "ok": true,
+      "summary": "Build iteration 19 succeeded in 12.4 s. 19 objects, 306577 triangles. Mesh QA: 1 warning(s). Automatic preview render was skipped.",
+      "runId": "build-20261218125415-17d3",
+      "iteration": 19,
+      "durationMs": 12352,
+      "data": {
+        "engine": "workbench",
+        "viewCount": 0,
+        "objectCount": 19,
+        "triangleCount": 306577,
+        "scriptSha256": "338d5806ddc4bab185169a0c3fe3d7989c6ae9b058690f6ddb891742cedb80db"
+      }
+    },
+    {
+      "id": "c73ad389-fa7a-491e-8472-f5a440937cde",
+      "seq": 18,
+      "at": "2026-12-18T12:55:08.286Z",
+      "kind": "build",
+      "ok": true,
+      "summary": "Build iteration 20 succeeded in 7.6 s. 19 objects, 306577 triangles. Mesh QA: 1 warning(s). Automatic preview render was skipped.",
+      "runId": "build-20261218125500-71a6",
+      "iteration": 20,
+      "durationMs": 7615,
+      "data": {
+        "engine": "workbench",
+        "viewCount": 0,
+        "objectCount": 19,
+        "triangleCount": 306577,
+        "scriptSha256": "15a279ae871f40d80dde8451f7f281f04286e68f6cca32ea11dde82260eb3b03"
+      }
+    },
+    {
+      "id": "56eb65d2-c902-4db4-8235-b5b3dddf1c5a",
+      "seq": 19,
+      "at": "2026-12-18T12:55:57.964Z",
+      "kind": "build",
+      "ok": true,
+      "summary": "Build iteration 21 succeeded in 10.3 s. 19 objects, 321025 triangles. Mesh QA: 1 warning(s). Automatic preview render was skipped.",
+      "runId": "build-20261218125547-0ea3",
+      "iteration": 21,
+      "durationMs": 10268,
+      "data": {
+        "engine": "workbench",
+        "viewCount": 0,
+        "objectCount": 19,
+        "triangleCount": 321025,
+        "scriptSha256": "6cc978adf1db89aa37b92136c72dc806232d190f90d872e69fc827b09cea4312"
+      }
+    },
+    {
+      "id": "e3d8f265-871c-4dc0-9364-9a312988ae6b",
+      "seq": 20,
+      "at": "2026-12-18T12:57:03.064Z",
+      "kind": "build",
+      "ok": true,
+      "summary": "Build iteration 22 succeeded in 9.6 s. 20 objects, 321061 triangles. Mesh QA: 1 warning(s). Automatic preview render was skipped.",
+      "runId": "build-20261218125653-7608",
+      "iteration": 22,
+      "durationMs": 9556,
+      "data": {
+        "engine": "workbench",
+        "viewCount": 0,
+        "objectCount": 20,
+        "triangleCount": 321061,
+        "scriptSha256": "b5258ef5ebc7ca5d2c9f97237c0ab084209cd85baacf0e15e72f8d980144d961"
+      }
+    },
+    {
+      "id": "4a1111d7-631c-4213-ac5c-2cd72f4f7eb8",
+      "seq": 21,
+      "at": "2026-12-18T12:58:11.397Z",
+      "kind": "build",
+      "ok": true,
+      "summary": "Build iteration 23 succeeded in 8.4 s. 19 objects, 324673 triangles. Mesh QA: 1 warning(s). Automatic preview render was skipped.",
+      "runId": "build-20261218125803-a7db",
+      "iteration": 23,
+      "durationMs": 8357,
+      "data": {
+        "engine": "workbench",
+        "viewCount": 0,
+        "objectCount": 19,
+        "triangleCount": 324673,
+        "scriptSha256": "514d8b442a8c480d37c28ff545c9d70339f2417f158e46142392fe3733ce653c"
+      }
+    },
+    {
+      "id": "68609b25-c39c-4a08-9a78-0237b7228271",
+      "seq": 22,
+      "at": "2026-12-18T12:58:32.391Z",
+      "kind": "build",
+      "ok": true,
+      "summary": "Build iteration 24 succeeded in 8.8 s. 19 objects, 324673 triangles. Mesh QA: 1 warning(s). Automatic preview render was skipped.",
+      "runId": "build-20261218125823-a41b",
+      "iteration": 24,
+      "durationMs": 8843,
+      "data": {
+        "engine": "workbench",
+        "viewCount": 0,
+        "objectCount": 19,
+        "triangleCount": 324673,
+        "scriptSha256": "237884e4f62d07034c5c1e8ea64abe0b483f8ac3436d3efef2a473f47b3f9f37"
+      }
+    },
+    {
+      "id": "eecbb6d6-fb4e-48fc-a6b8-17b589ca029d",
+      "seq": 23,
+      "at": "2026-12-18T13:01:40.670Z",
+      "kind": "export",
+      "ok": true,
+      "summary": "Exported shibapan.glb (25264.0 KiB) and shibapan.blend to D:\\project\\opensource\\shuyou-taishan\\models\\v2\\projects\\shibapan\\deliverables.",
+      "runId": "export-20261218130135-2719",
+      "durationMs": 4962,
+      "data": {
+        "glb": "D:\\project\\opensource\\shuyou-taishan\\models\\v2\\projects\\shibapan\\deliverables\\shibapan.glb",
+        "report": "D:\\project\\opensource\\shuyou-taishan\\models\\v2\\projects\\shibapan\\deliverables\\REPORT.md",
+        "glbReadbackOk": true
+      }
+    },
+    {
+      "id": "067e98d0-904f-404c-9ba0-5b189f11e54c",
+      "seq": 24,
+      "at": "2026-12-18T13:02:33.828Z",
+      "kind": "compare",
+      "ok": true,
+      "summary": "Built comparison sheet D:\\project\\opensource\\shuyou-taishan\\models\\v2\\projects\\shibapan\\reviews\\compare-02.jpg with 6 reference/render pair(s). Pixel metrics are heuristic diagnostics, not an accuracy score.",
+      "iteration": 2,
+      "durationMs": 3525,
+      "data": {
+        "mode": "pairs",
+        "sheetPath": "D:\\project\\opensource\\shuyou-taishan\\models\\v2\\projects\\shibapan\\reviews\\compare-02.jpg",
         "pairCount": 6
       }
     }

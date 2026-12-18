@@ -1,467 +1,501 @@
 {
- "id": "daimiao",
- "name": "岱庙 · M1 1:1 泰山古建筑群样板",
- "glb": "v2/models/pilots/daimiao.glb",
- "units": "m",
- "dimensionsM": {
-  "x": 236.7,
-  "y": 24.55,
-  "z": 527.3
- },
- "bbox": {
-  "min": [
-   -118.35,
-   -0.35,
-   -203.9
+  "id": "daimiao",
+  "name": "岱庙 · M1 1:1 泰山古建筑群样板",
+  "glb": "v2/models/pilots/daimiao.glb",
+  "units": "m",
+  "dimensionsM": {
+    "x": 236.7,
+    "y": 24.55,
+    "z": 527.3
+  },
+  "bbox": {
+    "min": [
+      -118.35,
+      -0.35,
+      -203.9
+    ],
+    "max": [
+      118.35,
+      24.2,
+      323.4
+    ]
+  },
+  "originNote": "本地原点 = 岱庙城垣矩形中心（中轴线 × 城垣南北中点）；y=0 为院落地坪。+X 东、+Y 上、+Z 南（north = −Z），1 unit = 1 m，无缩放、无垂直夸张。实测主轴线相对真北偏西约 7.2°（Esri World Imagery z19 量测），按合同局部轴约定把中轴对齐 −Z（场地整体纯旋转 7.2°，建筑本体尺寸不变）。",
+  "cameras": [
+    {
+      "id": "hero",
+      "name": "中轴全景 · 自南向北（遥参亭→厚载门）",
+      "position": [
+        0,
+        62,
+        372
+      ],
+      "target": [
+        0,
+        6,
+        65
+      ],
+      "fov": 21.7,
+      "hFov": 34.1
+    },
+    {
+      "id": "iso",
+      "name": "东南俯瞰 · 城垣与三路院落",
+      "position": [
+        151,
+        80,
+        322
+      ],
+      "target": [
+        0,
+        5,
+        55
+      ],
+      "fov": 24.3,
+      "hFov": 38
+    },
+    {
+      "id": "zhengyangmen",
+      "name": "正阳门 · 城台与五凤楼",
+      "position": [
+        24,
+        11.5,
+        250
+      ],
+      "target": [
+        0,
+        9.2,
+        194
+      ],
+      "fov": 24.4,
+      "hFov": 42.1
+    },
+    {
+      "id": "tiankuang",
+      "name": "天贶殿 · 重檐庑殿正面",
+      "position": [
+        9,
+        12.5,
+        -13
+      ],
+      "target": [
+        0,
+        11,
+        -80.8
+      ],
+      "fov": 25.6,
+      "hFov": 44
+    },
+    {
+      "id": "tiankuang_3q",
+      "name": "天贶殿 · 东南 3/4 视角",
+      "position": [
+        36,
+        16,
+        -18
+      ],
+      "target": [
+        0,
+        10.5,
+        -81
+      ],
+      "fov": 23.1,
+      "hFov": 39.9
+    },
+    {
+      "id": "tiankuang_close",
+      "name": "天贶殿 · 檐下斗拱/彩画/匾额近景",
+      "position": [
+        12,
+        12.6,
+        -52
+      ],
+      "target": [
+        0,
+        11.5,
+        -80.8
+      ],
+      "fov": 26.8,
+      "hFov": 45.9
+    },
+    {
+      "id": "interior",
+      "name": "天贶殿室内 · 泰山神像/藻井/壁画",
+      "position": [
+        0,
+        6.65,
+        -72.4
+      ],
+      "target": [
+        0,
+        6.2,
+        -84.5
+      ],
+      "fov": 41.6,
+      "hFov": 68.1
+    },
+    {
+      "id": "hanbaiyuan",
+      "name": "汉柏院 · 汉柏亭与古柏",
+      "position": [
+        64,
+        5.8,
+        122
+      ],
+      "target": [
+        71,
+        4.8,
+        96
+      ],
+      "fov": 27.3,
+      "hFov": 46
+    },
+    {
+      "id": "daimiaofang",
+      "name": "岱庙坊 · 四柱三间三楼石坊",
+      "position": [
+        0,
+        6.8,
+        245
+      ],
+      "target": [
+        0,
+        6.2,
+        228
+      ],
+      "fov": 24.8,
+      "hFov": 42.1
+    },
+    {
+      "id": "yaocan",
+      "name": "遥参亭前庭 · 遥参坊与山门",
+      "position": [
+        0,
+        8,
+        356
+      ],
+      "target": [
+        0,
+        5.5,
+        300
+      ],
+      "fov": 26,
+      "hFov": 44
+    },
+    {
+      "id": "peitianmen",
+      "name": "配天门 · 单檐歇山",
+      "position": [
+        0,
+        8.2,
+        130
+      ],
+      "target": [
+        0,
+        7,
+        96.3
+      ],
+      "fov": 23.6,
+      "hFov": 40.2
+    },
+    {
+      "id": "corridor",
+      "name": "环廊 · 碑刻与廊庑",
+      "position": [
+        24.5,
+        3.2,
+        24
+      ],
+      "target": [
+        31.4,
+        2,
+        -14
+      ],
+      "fov": 31.1,
+      "hFov": 51.9
+    },
+    {
+      "id": "houzai",
+      "name": "厚载门 · 望岳阁（重檐歇山）",
+      "position": [
+        0,
+        10.7,
+        -243
+      ],
+      "target": [
+        0,
+        9,
+        -194
+      ],
+      "fov": 22.2,
+      "hFov": 37.9
+    },
+    {
+      "id": "east_overview",
+      "name": "东部俯瞰 · 汉柏院/东御座/后花园",
+      "position": [
+        161,
+        62,
+        172
+      ],
+      "target": [
+        18,
+        5,
+        40
+      ],
+      "fov": 23.1,
+      "hFov": 39.9
+    },
+    {
+      "id": "bronze_pavilion",
+      "name": "后花园 · 铜亭（金阙）",
+      "position": [
+        58,
+        5,
+        -144
+      ],
+      "target": [
+        48,
+        4.4,
+        -160
+      ],
+      "fov": 23.6,
+      "hFov": 40.2
+    },
+    {
+      "id": "tiankuang_deity",
+      "name": "天贶殿神像近景 · 泰山神/冕冠/背光/侍从",
+      "position": [
+        0,
+        7.25,
+        -77.3
+      ],
+      "target": [
+        0,
+        6.75,
+        -84.5
+      ],
+      "fov": 29,
+      "hFov": 49.4
+    },
+    {
+      "id": "tiankuang_deity_3q",
+      "name": "天贶殿神像 3/4 近景",
+      "position": [
+        2.7,
+        7.2,
+        -78.2
+      ],
+      "target": [
+        0,
+        6.8,
+        -84.6
+      ],
+      "fov": 33,
+      "hFov": 55.5
+    }
   ],
-  "max": [
-   118.35,
-   24.2,
-   323.4
+  "defaultCamera": "hero",
+  "orbit": {
+    "target": [
+      0,
+      6,
+      30
+    ],
+    "minDistance": 2,
+    "maxDistance": 900
+  },
+  "interior": {
+    "enter": [
+      0,
+      2.65,
+      -73.2
+    ],
+    "eyeHeightM": 1.65,
+    "eyePosition": [
+      0,
+      4.3,
+      -73.2
+    ],
+    "note": "天贶殿明间门洞内（中轴 x=0, z≈−73.2），内地面绝对高程 y=2.65 m；眼高 1.65 → 眼点 y=4.30。R2 室内为艺术复原：sculpted 泰山神坐像（五官/须髯/冕冠冕旒/层叠袍褶/云肩/持圭）、`配天作鎮`匾、`大德曰生`匾、3 藻井+金龙天花板、3.3 m 程序壁画带、供桌铜五供、烛焰；新增 4 尊侍从（文官 2 + 侍者 2）、金色背光（fx_halo 发光贴图 5×4.8 m）+ fx_aura 光晕、3 道香烟（fx_smoke）、46 个金色光点（mote_glow）、4 幅幡、2 盏宫灯。可经 Portal_天贶殿 [0,2.65,−72] 进入；Interior_天贶殿 独立节点。"
+  },
+  "references": [
+    {
+      "file": "media/images/daimiao-1.jpg",
+      "caption": "岱庙全景鸟瞰：遥参亭—岱庙坊—正阳门—天贶殿—后寝宫中轴与城垣（参考主图）"
+    },
+    {
+      "file": "media/images/daimiao-2.jpg",
+      "caption": "岱庙坊（玲珑坊）：四柱三间三楼石坊与柱础抱鼓石"
+    },
+    {
+      "file": "media/images/daimiao-3.jpg",
+      "caption": "岱庙坊近景：柱联、匾额与石狮"
+    },
+    {
+      "file": "media/images/daimiao-4.jpg",
+      "caption": "正阳门城台与五凤楼：城堞、三券门、黄琉璃瓦单檐歇山"
+    },
+    {
+      "file": "media/images/daimiao-5.jpg",
+      "caption": "汉柏院汉柏：扭结上耸、枯干新枝"
+    },
+    {
+      "file": "media/images/daimiao-6.jpg",
+      "caption": "后花园铜亭（金阙）：重檐歇山、仿木铜铸"
+    },
+    {
+      "file": "media/images/daimiao-7.jpg",
+      "caption": "秦泰山刻石（东御座）与残石拓片、碑亭"
+    },
+    {
+      "file": "media/images/daimiao-8.jpg",
+      "caption": "宋天贶殿正面：重檐庑殿黄琉璃瓦、九间隔扇门、露台香炉与御碑亭"
+    }
+  ],
+  "portals": [
+    {
+      "id": "Portal_遥参亭",
+      "name": "遥参亭南山门",
+      "position": [
+        0,
+        0,
+        312
+      ],
+      "outward": "south"
+    },
+    {
+      "id": "Portal_岱庙坊",
+      "name": "岱庙坊中门",
+      "position": [
+        0,
+        0,
+        228
+      ],
+      "outward": "south"
+    },
+    {
+      "id": "Portal_正阳门",
+      "name": "正阳门中券门",
+      "position": [
+        0,
+        0,
+        193.9
+      ],
+      "outward": "south"
+    },
+    {
+      "id": "Portal_配天门",
+      "name": "配天门明间",
+      "position": [
+        0,
+        0,
+        96.3
+      ],
+      "outward": "south"
+    },
+    {
+      "id": "Portal_仁安门",
+      "name": "仁安门明间",
+      "position": [
+        0,
+        0,
+        35.9
+      ],
+      "outward": "south"
+    },
+    {
+      "id": "Portal_天贶殿",
+      "name": "天贶殿明间门洞",
+      "position": [
+        0,
+        2.65,
+        -72
+      ],
+      "outward": "south"
+    },
+    {
+      "id": "Portal_后寝宫",
+      "name": "后寝宫明间",
+      "position": [
+        0,
+        0,
+        -126.5
+      ],
+      "outward": "south"
+    },
+    {
+      "id": "Portal_厚载门",
+      "name": "厚载门券门",
+      "position": [
+        0,
+        0,
+        -193.9
+      ],
+      "outward": "north"
+    },
+    {
+      "id": "Portal_东华门",
+      "name": "东华门（青阳门）",
+      "position": [
+        109.4,
+        0,
+        -70
+      ],
+      "outward": "east"
+    },
+    {
+      "id": "Portal_西华门",
+      "name": "西华门（素景门）",
+      "position": [
+        -109.4,
+        0,
+        -70
+      ],
+      "outward": "west"
+    },
+    {
+      "id": "Portal_汉柏院",
+      "name": "汉柏院炳灵门",
+      "position": [
+        71,
+        0,
+        128
+      ],
+      "outward": "south"
+    },
+    {
+      "id": "Portal_东御座",
+      "name": "东御座垂花门",
+      "position": [
+        77,
+        0,
+        -95.4
+      ],
+      "outward": "south"
+    }
+  ],
+  "stats": {
+    "triangles": 467081,
+    "vertices": 652164,
+    "objects": 32,
+    "meshObjects": 20,
+    "materials": 68,
+    "textures": 112,
+    "images": 112,
+    "bytes": 31171452,
+    "glbVersion": 2
+  },
+  "sourceProject": "models/v2/projects/daimiao",
+  "notes": [
+    "尺度：城垣本体 405.7 m（南北）× 236.7 m（东西），与官方/《泰山志》一致，按 1:1 原样（未压缩院内纵深）。遥参亭（志书 66.2 m 南北）与岱庙坊/前导段位于城垣南端之外，故模型总包络 z = 527.3 m（城垣 + 南向前导段）；《泰安市志》旧记含遥参亭南北 465.7 m。x 包络 236.7 m。建筑本体全部按志书实测尺寸：天贶殿 43.67×17.18 m/通高 22.3 m（重檐庑殿）、台基 49.82×35.2 m、露台 29.5×21.85 m；配天门 25.35×10.5×11.1 m；仁安门 25.25×11.15×11 m；后寝宫 23.1×13.27×11.7 m；东西寝殿 12.7×9.45×9.6 m；正阳门总高 19 m/五凤楼 5 间；遥参亭正殿 19.15×11.4×11.9 m；岱庙坊 9.8×3×11.3 m；铜亭 4.45×3.27×5.6 m；御碑亭 6.2×6.2×7.9 m。",
+    "精度：官方/志书数值为 measured；院落到建筑中心的相对位置由 Esri World Imagery z19 正射配准（0.241 m/px，±3 m），标注 estimated；侧院配殿/廊庑/树石/香炉/内部装修为形制推定（estimated），天贶殿神像/藻井/壁画为艺术复原（非文物扫描）。详见 research/daimiao-model.md。",
+    "模型要素（程序化 bpy 生成，无外部模型/贴图）：城垣（下宽 17.9/上宽 10.8/高 8.2 m、城堞）、四角楼、南 5 门（正阳门+2 掖门+仰高/见大）、东/西华门、厚载门望岳阁；主轴上 遥参亭（山门/正殿/配殿/仪门/遥参坊）→岱庙坊→正阳门（五凤楼）→配天门→仁安门→天贶殿（外+内）→后寝宫+东西寝殿→厚载门；环廊（三面环抱 天贶殿院）、御碑亭×2、露台石栏、香炉/铁桶、孤忠柏/扶桑石/阁老池；汉柏院（炳灵门、汉柏亭、5 株汉柏、南茶亭、碑列）、东御座、唐槐院、雨花道院、后花园（铜亭/铁塔）；80+ 株古柏/古槐、30+ 石碑、石狮/铜狮、12 处 Portal 锚点、Interior_天贶殿 独立节点。",
+    "GLB 自包含：30 张嵌入贴图（屋瓦、砖、红墙、彩画、格扇、天花板、壁画、匾额 14、柱联 4、碑 2 等全部程序生成）；glTF 2.0，281,748 三角面 / 640,546 顶点（accessor 口径） / 53 材质；25.10 MB（25,095,088 B）（≤35 MB 限制）。",
+    "稳定节点命名：Structure_*（20 网格中 17 个结构）、Interior_天贶殿、Corridors_环廊、Props_碑刻香炉石狮、Vegetation_古柏古槐、Ground_岱庙、Portal_*（12 个空节点）。",
+    "相机 fov 为 THREE.PerspectiveCamera 垂直视场角（以 16:9 或 16:10 画面换算；hFov 为渲染时的水平视场）。对应 EEVEE 成图：models/projects/daimiao/renders/hero/01..15_*.png。",
+    "已知局限：屋面瓦垄用程序瓦纹贴图 + 正脊/垂脊/脊兽几何，不是逐瓦几何；树冠为低面数团块（subdiv 2 icosphere）；天贶殿室内为艺术复原，人物/神像简化；侧院部分配殿与廊庑为推定；未做 LOD/碰撞。",
+    "本轮 升级：PBR 通道（normalTexture 44 个材质 + metallicRoughness 15 个 + KHR_materials_emissive_strength 发光：fx_halo/fx_aura/fx_smoke/mote_glow/flame_glow）；新贴图 112 张（含 512² 法线/ORM、叶片 alpha、背光/烟）。3D 瓦垄（屋面几何波浪，pitch 0.42 m）+ 雀替/斗拱等保留；树改为枝干+alpha 叶簇卡（leaf_cypress/huai/pine, alphaMode MASK）；天贶殿神像/侍从/背光/香烟/光点全面重做；碑记按 research/inscriptions.md 审计改正（岱廟匾右起、正陽門石额、宋天貺殿、繁体、天下歸仁、遥参亭改名、碑文只留可证录文并标注）。",
+    "本轮 复核图：reviews/compare-03.jpg；新机位 16_tiankuang_deity_close.png / 17_tiankuang_deity_threequarter.png。"
   ]
- },
- "originNote": "本地原点 = 岱庙城垣矩形中心（中轴线 × 城垣南北中点）；y=0 为院落地坪。+X 东、+Y 上、+Z 南（north = −Z），1 unit = 1 m，无缩放、无垂直夸张。实测主轴线相对真北偏西约 7.2°（Esri World Imagery z19 量测），按合同局部轴约定把中轴对齐 −Z（场地整体纯旋转 7.2°，建筑本体尺寸不变）。",
- "cameras": [
-  {
-   "id": "hero",
-   "name": "中轴全景 · 自南向北（遥参亭→厚载门）",
-   "position": [
-    0,
-    62,
-    372
-   ],
-   "target": [
-    0,
-    6,
-    65
-   ],
-   "fov": 21.7,
-   "hFov": 34
-  },
-  {
-   "id": "iso",
-   "name": "东南俯瞰 · 城垣与三路院落",
-   "position": [
-    151,
-    80,
-    322
-   ],
-   "target": [
-    0,
-    5,
-    55
-   ],
-   "fov": 24.3,
-   "hFov": 38
-  },
-  {
-   "id": "zhengyangmen",
-   "name": "正阳门 · 城台与五凤楼",
-   "position": [
-    24,
-    9.5,
-    250
-   ],
-   "target": [
-    0,
-    9.2,
-    194
-   ],
-   "fov": 24.4,
-   "hFov": 42
-  },
-  {
-   "id": "tiankuang",
-   "name": "天贶殿 · 重檐庑殿正面",
-   "position": [
-    9,
-    12.5,
-    -13
-   ],
-   "target": [
-    0,
-    11,
-    -80.8
-   ],
-   "fov": 25.6,
-   "hFov": 44
-  },
-  {
-   "id": "tiankuang_3q",
-   "name": "天贶殿 · 东南 3/4 视角",
-   "position": [
-    36,
-    16,
-    -18
-   ],
-   "target": [
-    0,
-    10.5,
-    -81
-   ],
-   "fov": 23.1,
-   "hFov": 40
-  },
-  {
-   "id": "tiankuang_close",
-   "name": "天贶殿 · 檐下斗拱/彩画/匾额近景",
-   "position": [
-    12,
-    8,
-    -52
-   ],
-   "target": [
-    0,
-    11.5,
-    -80.8
-   ],
-   "fov": 26.8,
-   "hFov": 46
-  },
-  {
-   "id": "interior",
-   "name": "天贶殿室内 · 泰山神像/藻井/壁画",
-   "position": [
-    0,
-    4.55,
-    -72.4
-   ],
-   "target": [
-    0,
-    6.2,
-    -84.5
-   ],
-   "fov": 41.6,
-   "hFov": 68
-  },
-  {
-   "id": "hanbaiyuan",
-   "name": "汉柏院 · 汉柏亭与古柏",
-   "position": [
-    64,
-    4.5,
-    122
-   ],
-   "target": [
-    71,
-    4.8,
-    96
-   ],
-   "fov": 27.3,
-   "hFov": 46
-  },
-  {
-   "id": "daimiaofang",
-   "name": "岱庙坊 · 四柱三间三楼石坊",
-   "position": [
-    0,
-    4.6,
-    245
-   ],
-   "target": [
-    0,
-    6.2,
-    228
-   ],
-   "fov": 24.8,
-   "hFov": 42
-  },
-  {
-   "id": "yaocan",
-   "name": "遥参亭前庭 · 遥参坊与山门",
-   "position": [
-    0,
-    8,
-    356
-   ],
-   "target": [
-    0,
-    5.5,
-    300
-   ],
-   "fov": 26,
-   "hFov": 44
-  },
-  {
-   "id": "peitianmen",
-   "name": "配天门 · 单檐歇山",
-   "position": [
-    0,
-    6.5,
-    130
-   ],
-   "target": [
-    0,
-    7,
-    96.3
-   ],
-   "fov": 23.6,
-   "hFov": 40
-  },
-  {
-   "id": "corridor",
-   "name": "环廊 · 碑刻与廊庑",
-   "position": [
-    24.5,
-    3.2,
-    24
-   ],
-   "target": [
-    31.4,
-    2,
-    -14
-   ],
-   "fov": 31.1,
-   "hFov": 52
-  },
-  {
-   "id": "houzai",
-   "name": "厚载门 · 望岳阁（重檐歇山）",
-   "position": [
-    0,
-    8,
-    -243
-   ],
-   "target": [
-    0,
-    9,
-    -194
-   ],
-   "fov": 22.2,
-   "hFov": 38
-  },
-  {
-   "id": "east_overview",
-   "name": "东部俯瞰 · 汉柏院/东御座/后花园",
-   "position": [
-    161,
-    62,
-    172
-   ],
-   "target": [
-    18,
-    5,
-    40
-   ],
-   "fov": 23.1,
-   "hFov": 40
-  },
-  {
-   "id": "bronze_pavilion",
-   "name": "后花园 · 铜亭（金阙）",
-   "position": [
-    58,
-    5,
-    -144
-   ],
-   "target": [
-    48,
-    4.4,
-    -160
-   ],
-   "fov": 23.6,
-   "hFov": 40
-  }
- ],
- "defaultCamera": "hero",
- "orbit": {
-  "target": [
-   0,
-   6,
-   30
-  ],
-  "minDistance": 15,
-  "maxDistance": 900
- },
- "interior": {
-  "enter": [
-   0,
-   2.65,
-   -73.2
-  ],
-  "eyeHeightM": 1.65,
-  "eyePosition": [
-   0,
-   4.3,
-   -73.2
-  ],
-  "note": "天贶殿明间门洞内（中轴 x=0, z≈−73.2），内地面绝对高程 y=2.65 m；眼高 1.65 → 眼点 y=4.30。走进明间即为「Interior_天贶殿」节点（独立网格）：60 柱柱网内侧、泰山神坐像 4.4 m（艺术复原）、神龛与「配天作镇」匾、供桌五供、三面《泰山神启跸回銮图》壁画带（高 3.3 m，程序生成示意纹样）、藻井 3 座与天花板。可经 Portal_天贶殿 [0,2.65,−72] 进入；室内四壁/顶/地全天候封闭（除明间门洞）。"
- },
- "references": [
-  {
-   "file": "media/images/daimiao-1.jpg",
-   "caption": "岱庙全景鸟瞰：遥参亭—岱庙坊—正阳门—天贶殿—后寝宫中轴与城垣（参考主图）"
-  },
-  {
-   "file": "media/images/daimiao-2.jpg",
-   "caption": "岱庙坊（玲珑坊）：四柱三间三楼石坊与柱础抱鼓石"
-  },
-  {
-   "file": "media/images/daimiao-3.jpg",
-   "caption": "岱庙坊近景：柱联、匾额与石狮"
-  },
-  {
-   "file": "media/images/daimiao-4.jpg",
-   "caption": "正阳门城台与五凤楼：城堞、三券门、黄琉璃瓦单檐歇山"
-  },
-  {
-   "file": "media/images/daimiao-5.jpg",
-   "caption": "汉柏院汉柏：扭结上耸、枯干新枝"
-  },
-  {
-   "file": "media/images/daimiao-6.jpg",
-   "caption": "后花园铜亭（金阙）：重檐歇山、仿木铜铸"
-  },
-  {
-   "file": "media/images/daimiao-7.jpg",
-   "caption": "秦泰山刻石（东御座）与残石拓片、碑亭"
-  },
-  {
-   "file": "media/images/daimiao-8.jpg",
-   "caption": "宋天贶殿正面：重檐庑殿黄琉璃瓦、九间隔扇门、露台香炉与御碑亭"
-  }
- ],
- "portals": [
-  {
-   "id": "Portal_遥参亭",
-   "name": "遥参亭南山门",
-   "position": [
-    0,
-    0,
-    312
-   ],
-   "outward": "south"
-  },
-  {
-   "id": "Portal_岱庙坊",
-   "name": "岱庙坊中门",
-   "position": [
-    0,
-    0,
-    228
-   ],
-   "outward": "south"
-  },
-  {
-   "id": "Portal_正阳门",
-   "name": "正阳门中券门",
-   "position": [
-    0,
-    0,
-    193.9
-   ],
-   "outward": "south"
-  },
-  {
-   "id": "Portal_配天门",
-   "name": "配天门明间",
-   "position": [
-    0,
-    0,
-    96.3
-   ],
-   "outward": "south"
-  },
-  {
-   "id": "Portal_仁安门",
-   "name": "仁安门明间",
-   "position": [
-    0,
-    0,
-    35.9
-   ],
-   "outward": "south"
-  },
-  {
-   "id": "Portal_天贶殿",
-   "name": "天贶殿明间门洞",
-   "position": [
-    0,
-    2.65,
-    -72
-   ],
-   "outward": "south"
-  },
-  {
-   "id": "Portal_后寝宫",
-   "name": "后寝宫明间",
-   "position": [
-    0,
-    0,
-    -126.5
-   ],
-   "outward": "south"
-  },
-  {
-   "id": "Portal_厚载门",
-   "name": "厚载门券门",
-   "position": [
-    0,
-    0,
-    -193.9
-   ],
-   "outward": "north"
-  },
-  {
-   "id": "Portal_东华门",
-   "name": "东华门（青阳门）",
-   "position": [
-    109.4,
-    0,
-    -70
-   ],
-   "outward": "east"
-  },
-  {
-   "id": "Portal_西华门",
-   "name": "西华门（素景门）",
-   "position": [
-    -109.4,
-    0,
-    -70
-   ],
-   "outward": "west"
-  },
-  {
-   "id": "Portal_汉柏院",
-   "name": "汉柏院炳灵门",
-   "position": [
-    71,
-    0,
-    128
-   ],
-   "outward": "south"
-  },
-  {
-   "id": "Portal_东御座",
-   "name": "东御座垂花门",
-   "position": [
-    77,
-    0,
-    -95.4
-   ],
-   "outward": "south"
-  }
- ],
- "stats": {
-  "triangles": 281748,
-  "vertices": 640546,
-  "objects": 32,
-  "meshObjects": 20,
-  "materials": 53,
-  "textures": 30,
-  "images": 30,
-  "bytes": 25095088,
-  "glbVersion": 2
- },
- "sourceProject": "models/v2/projects/daimiao",
- "notes": [
-  "尺度：城垣本体 405.7 m（南北）× 236.7 m（东西），与官方/《泰山志》一致，按 1:1 原样（未压缩院内纵深）。遥参亭（志书 66.2 m 南北）与岱庙坊/前导段位于城垣南端之外，故模型总包络 z = 527.3 m（城垣 + 南向前导段）；《泰安市志》旧记含遥参亭南北 465.7 m。x 包络 236.7 m。建筑本体全部按志书实测尺寸：天贶殿 43.67×17.18 m/通高 22.3 m（重檐庑殿）、台基 49.82×35.2 m、露台 29.5×21.85 m；配天门 25.35×10.5×11.1 m；仁安门 25.25×11.15×11 m；后寝宫 23.1×13.27×11.7 m；东西寝殿 12.7×9.45×9.6 m；正阳门总高 19 m/五凤楼 5 间；遥参亭正殿 19.15×11.4×11.9 m；岱庙坊 9.8×3×11.3 m；铜亭 4.45×3.27×5.6 m；御碑亭 6.2×6.2×7.9 m。",
-  "精度：官方/志书数值为 measured；院落到建筑中心的相对位置由 Esri World Imagery z19 正射配准（0.241 m/px，±3 m），标注 estimated；侧院配殿/廊庑/树石/香炉/内部装修为形制推定（estimated），天贶殿神像/藻井/壁画为艺术复原（非文物扫描）。详见 research/v2/daimiao-model.md。",
-  "模型要素（程序化 bpy 生成，无外部模型/贴图）：城垣（下宽 17.9/上宽 10.8/高 8.2 m、城堞）、四角楼、南 5 门（正阳门+2 掖门+仰高/见大）、东/西华门、厚载门望岳阁；主轴上 遥参亭（山门/正殿/配殿/仪门/遥参坊）→岱庙坊→正阳门（五凤楼）→配天门→仁安门→天贶殿（外+内）→后寝宫+东西寝殿→厚载门；环廊（三面环抱 天贶殿院）、御碑亭×2、露台石栏、香炉/铁桶、孤忠柏/扶桑石/阁老池；汉柏院（炳灵门、汉柏亭、5 株汉柏、南茶亭、碑列）、东御座、唐槐院、雨花道院、后花园（铜亭/铁塔）；80+ 株古柏/古槐、30+ 石碑、石狮/铜狮、12 处 Portal 锚点、Interior_天贶殿 独立节点。",
-  "GLB 自包含：30 张嵌入贴图（屋瓦、砖、红墙、彩画、格扇、天花板、壁画、匾额 14、柱联 4、碑 2 等全部程序生成）；glTF 2.0，281,748 三角面 / 640,546 顶点（accessor 口径） / 53 材质；25.10 MB（25,095,088 B）（≤35 MB 限制）。",
-  "稳定节点命名：Structure_*（20 网格中 17 个结构）、Interior_天贶殿、Corridors_环廊、Props_碑刻香炉石狮、Vegetation_古柏古槐、Ground_岱庙、Portal_*（12 个空节点）。",
-  "相机 fov 为 THREE.PerspectiveCamera 垂直视场角（以 16:9 或 16:10 画面换算；hFov 为渲染时的水平视场）。对应 EEVEE 成图：models/v2/projects/daimiao/renders/hero/01..15_*.png。",
-  "已知局限：屋面瓦垄用程序瓦纹贴图 + 正脊/垂脊/脊兽几何，不是逐瓦几何；树冠为低面数团块（subdiv 2 icosphere）；天贶殿室内为艺术复原，人物/神像简化；侧院部分配殿与廊庑为推定；未做 LOD/碰撞。"
- ]
 }

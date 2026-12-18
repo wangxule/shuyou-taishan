@@ -13,7 +13,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 if HERE not in sys.path:
     sys.path.insert(0, HERE)
 from build_kit import (MB, make_material, obox, bar, add_text_mb, add_text_column, blob, rock,
-                       hex_lin, FONT_KAI, FONT_SONG)
+                       hex_lin, FONT_KAI, FONT_SONG, add_box_uv)
+import build_kit as BK
 
 T0 = time.time()
 RNG = random.Random(20261218)
@@ -98,21 +99,166 @@ for _n, _d in MATDEF.items():
     MATS[_n] = make_material(_n, _d[0], _d[1], _d[2], vertex_color=(_n == "terrain_vc"))
 
 
-# procedural bump for EEVEE lookdev on the cliff material (GLB keeps vertex colours)
-try:
-    _tnt = MATS["terrain_vc"].node_tree
-    _tbsdf = _tnt.nodes.get("Principled BSDF")
-    _tnoise = _tnt.nodes.new("ShaderNodeTexNoise")
-    _tnoise.inputs["Scale"].default_value = 420.0
-    _tnoise.inputs["Detail"].default_value = 9.0
-    _tnoise.inputs["Roughness"].default_value = 0.72
-    _tbump = _tnt.nodes.new("ShaderNodeBump")
-    _tbump.inputs["Strength"].default_value = 0.55
-    _tbump.inputs["Distance"].default_value = 0.9
-    _tnt.links.new(_tnoise.outputs[0], _tbump.inputs["Height"])
-    _tnt.links.new(_tbump.outputs["Normal"], _tbsdf.inputs["Normal"])
-except Exception as _exc:
-    print("[bump] skipped:", _exc)
+# =====================================================================
+# 1b. ROUND-2 PBR TEXTURES (embedded in GLB: base colour + normal map)
+# =====================================================================
+UV_TILE = {
+    "step_top_a": 1.9, "step_top_b": 1.9, "step_top_c": 1.9, "step_top_warm": 1.9, "step_top_dark": 1.9,
+    "step_riser_a": 1.3, "step_riser_b": 1.3,
+    "pave_a": 2.5, "pave_b": 2.5, "pave_c": 2.5, "pave_warm": 2.5, "pave_dark": 2.5,
+    "parapet": 1.6, "parapet_dark": 1.6, "coping": 1.2, "coping_dark": 1.2,
+    "stone_trim": 1.1, "stone_trim_d": 1.1, "stone_base": 1.3,
+    "inscr_rock": 1.25, "inscr_rock_d": 1.25,
+    "boulder_a": 4.2, "boulder_b": 4.2, "boulder_c": 4.2,
+    "terrain_vc": 9.0, "skirt_rock": 16.0,
+    "trunk": 1.35, "red_wall": 2.8, "red_wall_dark": 2.8, "red_column": 1.0,
+    "roof_gold": 2.6, "roof_gold_d": 2.6, "roof_ridge": 1.5, "roof_gold_l": 2.6,
+    "roof_grey": 2.6, "roof_grey_d": 2.6,
+    "metal_green": 0.7, "metal_dark": 0.7,
+}
+BK.UV_TILE = UV_TILE
+TEXDIR = os.path.join(HERE, "textures")
+_TEX_CACHE = {}
+
+
+def _tex(fn, noncolor=False):
+    key = (fn, noncolor)
+    if key not in _TEX_CACHE:
+        im = bpy.data.images.load(os.path.join(TEXDIR, fn), check_existing=True)
+        try:
+            im.colorspace_settings.name = "Non-Color" if noncolor else "sRGB"
+        except Exception:
+            pass
+        _TEX_CACHE[key] = im
+    return _TEX_CACHE[key]
+
+
+def _apply_tex(mn, base, normal=None, nstr=1.0):
+    """Rewire an existing Principled material to use an image base colour + tangent normal map."""
+    m = MATS[mn]
+    nt = m.node_tree
+    bs = nt.nodes.get("Principled BSDF")
+    ti = nt.nodes.new("ShaderNodeTexImage")
+    ti.image = _tex(base)
+    ti.interpolation = "Linear"
+    nt.links.new(ti.outputs["Color"], bs.inputs["Base Color"])
+    if normal:
+        ni = nt.nodes.new("ShaderNodeTexImage")
+        ni.image = _tex(normal, True)
+        ni.interpolation = "Linear"
+        nmn = nt.nodes.new("ShaderNodeNormalMap")
+        nmn.inputs["Strength"].default_value = float(nstr)
+        nt.links.new(ni.outputs["Color"], nmn.inputs["Color"])
+        nt.links.new(nmn.outputs["Normal"], bs.inputs["Normal"])
+
+
+def _build_terrain_material():
+    """cliff texture * vertex-colour tint, plus normal map (glTF: baseColorTexture + COLOR_0 + normalTexture)."""
+    m = bpy.data.materials.new("terrain_vc")
+    m.use_nodes = True
+    m.use_backface_culling = False
+    nt = m.node_tree
+    bs = nt.nodes.get("Principled BSDF")
+    bs.inputs["Roughness"].default_value = 0.93
+    ti = nt.nodes.new("ShaderNodeTexImage"); ti.image = _tex("cliff_base.jpg")
+    vc = nt.nodes.new("ShaderNodeVertexColor"); vc.layer_name = "Col"
+    mix = nt.nodes.new("ShaderNodeMixRGB"); mix.blend_type = "MULTIPLY"; mix.inputs[0].default_value = 1.0
+    nt.links.new(ti.outputs["Color"], mix.inputs[1])
+    nt.links.new(vc.outputs["Color"], mix.inputs[2])
+    nt.links.new(mix.outputs[0], bs.inputs["Base Color"])
+    ni = nt.nodes.new("ShaderNodeTexImage"); ni.image = _tex("cliff_normal.jpg", True)
+    nmn = nt.nodes.new("ShaderNodeNormalMap"); nmn.inputs["Strength"].default_value = 0.0
+    nt.links.new(ni.outputs["Color"], nmn.inputs["Color"])
+    nt.links.new(nmn.outputs["Normal"], bs.inputs["Normal"])
+    MATS["terrain_vc"] = m
+
+
+# stone family (granite tiles)
+for _mn in ("step_top_a", "step_top_b", "step_top_c", "step_top_warm", "step_top_dark", "pave_a", "pave_b", "pave_c",
+            "pave_warm", "pave_dark", "parapet", "coping", "stone_trim", "stone_base"):
+    _apply_tex(_mn, "granite_base.jpg", "granite_normal.jpg", 1.05)
+for _mn in ("step_riser_a", "step_riser_b", "parapet_dark", "coping_dark", "stone_trim_d"):
+    _apply_tex(_mn, "granite_dark_base.jpg", "granite_normal.jpg", 1.05)
+for _mn in ("inscr_rock", "inscr_rock_d"):
+    _apply_tex(_mn, "inscr_base.jpg", "inscr_normal.jpg", 0.9)
+for _mn in ("boulder_a", "boulder_b", "boulder_c"):
+    _apply_tex(_mn, "cliff_base.jpg", "cliff_normal.jpg", 0.9)
+for _mn in ("red_wall", "red_wall_dark"):
+    _apply_tex(_mn, "redwall_base.jpg", "redwall_normal.jpg", 0.8)
+for _mn in ("red_column",):
+    _apply_tex(_mn, "redwall_base.jpg", None)
+for _mn in ("roof_gold", "roof_gold_d", "roof_gold_l", "roof_ridge"):
+    _apply_tex(_mn, "roofgold_base.jpg", "roofgold_normal.jpg", 0.8)
+for _mn in ("roof_grey", "roof_grey_d"):
+    _apply_tex(_mn, "roofgrey_base.jpg", "roofgrey_normal.jpg", 0.8)
+for _mn in ("metal_green", "metal_dark"):
+    _apply_tex(_mn, "metal_base.jpg", "metal_normal.jpg", 0.7)
+for _mn in ("trunk",):
+    _apply_tex(_mn, "bark_base.jpg", "bark_normal.jpg", 1.3)
+for _mn in ("skirt_rock",):
+    _apply_tex(_mn, "cliff_base.jpg", "cliff_normal.jpg", 1.0)
+_build_terrain_material()
+
+TEX_INFO = {}
+
+
+def _make_needle_mat(name, pngfile):
+    """Alpha-tested needle-spray material (glTF: baseColorTexture + alphaMode MASK)."""
+    m = bpy.data.materials.new(name)
+    m.use_nodes = True
+    m.use_backface_culling = False
+    nt = m.node_tree
+    bs = nt.nodes.get("Principled BSDF")
+    im = _tex(pngfile)
+    ti = nt.nodes.new("ShaderNodeTexImage"); ti.image = im; ti.interpolation = "Linear"
+    nt.links.new(ti.outputs["Color"], bs.inputs["Base Color"])
+    rnd = nt.nodes.new("ShaderNodeMath"); rnd.operation = "ROUND"
+    nt.links.new(ti.outputs["Alpha"], rnd.inputs[0])
+    nt.links.new(rnd.outputs[0], bs.inputs["Alpha"])
+    bs.inputs["Roughness"].default_value = 0.82
+    try:
+        m.surface_render_method = "DITHERED"
+    except Exception:
+        pass
+    try:
+        m.alpha_threshold = 0.45
+    except Exception:
+        pass
+    return m
+
+
+for _nm, _pf in (("needles_dark", "needle_spray.png"), ("needles_light", "needle_spray_l.png"), ("autumn_spray", "autumn_spray.png")):
+    MATS[_nm] = _make_needle_mat(_nm, _pf)
+
+
+def _make_mist_mat():
+    m = bpy.data.materials.new("mist")
+    m.use_nodes = True
+    m.use_backface_culling = False
+    nt = m.node_tree
+    bs = nt.nodes.get("Principled BSDF")
+    im = _tex("mist.png")
+    ti = nt.nodes.new("ShaderNodeTexImage"); ti.image = im; ti.interpolation = "Linear"
+    nt.links.new(ti.outputs["Color"], bs.inputs["Base Color"])
+    nt.links.new(ti.outputs["Alpha"], bs.inputs["Alpha"])
+    bs.inputs["Roughness"].default_value = 1.0
+    try:
+        bs.inputs["Emission Color"].default_value = (0.78, 0.84, 0.9, 1.0)
+        bs.inputs["Emission Strength"].default_value = 0.55
+    except Exception:
+        pass
+    try:
+        m.surface_render_method = "BLENDED"
+    except Exception:
+        pass
+    try:
+        m.blend_method = "BLEND"
+    except Exception:
+        pass
+    return m
+
+
+MATS["mist"] = _make_mist_mat()
 
 
 def new_coll(name, parent=None):
@@ -453,57 +599,122 @@ def _scatter_xz(entries):
     return xs, zs, yy
 
 
-def add_pine(mb, x, y, z, h, rng, light=False):
-    """Tiered pine: tapered trunk, branch rods, layered needle pads (7-sided, smooth)."""
+class NeedleBuilder:
+    """Alpha-tested pine-needle card builder (full-texture UVs)."""
+    def __init__(self):
+        self.verts = []; self.faces = []; self.uvs = []; self.mats = []
+
+    def quad(self, a, b, c, d, mat):
+        i = len(self.verts)
+        self.verts.extend([a, b, c, d])
+        self.faces.append((i, i + 1, i + 2, i + 3))
+        self.uvs.extend([(0.0, 0.0), (1.0, 0.0), (1.0, 1.0), (0.0, 1.0)])
+        self.mats.append(mat)
+
+    def finalize(self, coll, mats):
+        me = bpy.data.meshes.new("Vegetation_Needles")
+        bv = [(p[0], -p[2], p[1]) for p in self.verts]
+        me.from_pydata(bv, [], [list(f) for f in self.faces])
+        names = []
+        for mn in self.mats:
+            if mn not in names:
+                names.append(mn)
+        for mn in names:
+            me.materials.append(mats[mn])
+        mi = {n: i for i, n in enumerate(names)}
+        me.polygons.foreach_set("material_index", [mi[m] for m in self.mats])
+        me.polygons.foreach_set("use_smooth", [False] * len(me.polygons))
+        uvl = me.uv_layers.new(name="UVMap")
+        uvl.data.foreach_set("uv", [c for uv in self.uvs for c in uv])
+        me.update()
+        ob = bpy.data.objects.new("Vegetation_Needles", me)
+        coll.objects.link(ob)
+        return ob
+
+
+def add_cross_spray(nb, cx, cy, cz, size, yaw, mat, tilt=0.18):
+    """Two crossed upright needle-spray cards (alpha-tested) anchored at a branch point."""
+    w = size * 0.40
+    e1x, e1z = math.cos(yaw), math.sin(yaw)
+    e2x, e2z = -math.sin(yaw), math.cos(yaw)
+    for ex, ez in ((e1x, e1z), (e2x, e2z)):
+        a = (cx - ex * w, cy, cz - ez * w)
+        b = (cx + ex * w, cy, cz + ez * w)
+        c = (cx + ex * w + ex * tilt * size, cy + size, cz + ez * w + ez * tilt * size)
+        d = (cx - ex * w + ex * tilt * size, cy + size, cz - ez * w + ez * tilt * size)
+        nb.quad(a, b, c, d, mat)
+
+
+def add_pine(mb, nb, x, y, z, h, rng, light=False):
+    """Pine: tapered trunk, radiating branches, twigs + crossed alpha needle-spray cards."""
     base = y - 0.3
-    n = 5
-    leanx = rng.uniform(-0.16, 0.16) * h
-    leanz = rng.uniform(-0.16, 0.16) * h
-    r0 = 0.040 * h + 0.10
-    rings = []
-    for t in (0.0, 0.35, 0.68, 0.92):
-        cx = x + leanx * t; cz = z + leanz * t
-        cy = base + h * t
-        rr = r0 * (1.0 - 0.72 * t)
-        ring = []
-        for k in range(n):
-            a = 2 * math.pi * k / n
-            ring.append((cx + math.cos(a) * rr, cy, cz + math.sin(a) * rr))
-        rings.append(ring)
-    for j in range(len(rings) - 1):
-        for k in range(n):
-            k2 = (k + 1) % n
-            mb.quad(rings[j][k], rings[j][k2], rings[j + 1][k2], rings[j + 1][k], "trunk")
-    mat_lo = "pine_mid" if light else "pine_dark"
-    mat_hi = "pine_light" if light else "pine_mid"
-    npads = 6 if h > 5.0 else 5
-    for k in range(npads):
-        t = 0.42 + 0.55 * k / (npads - 1)
-        ang = k * 2.39996 + rng.uniform(-0.5, 0.5)
-        rad = (1.0 - 0.42 * t) * h * 0.22 + 0.15
-        cx = x + leanx * t + math.cos(ang) * rad
-        cz = z + leanz * t + math.sin(ang) * rad
-        cy = base + h * t + rng.uniform(-0.05, 0.05) * h
-        r = h * (0.205 - 0.085 * t) + 0.22
-        tx = x + leanx * t; tz = z + leanz * t
-        bar(mb, (tx, base + h * t - 0.12, tz), (cx, cy - 0.1, cz), max(0.035, 0.012 * h), "trunk", sides=4)
-        blob(mb, (cx, cy, cz), r, r * 0.46, r * rng.uniform(0.82, 1.12),
-             mat_hi if k >= npads - 2 else mat_lo, seg=7, rings=3, jitter=0.22, rng=rng, smooth=True)
-    blob(mb, (x + leanx, base + h * 1.02, z + leanz), h * 0.14 + 0.2, h * 0.15 + 0.14, h * 0.14 + 0.2,
-         mat_hi, seg=6, rings=2, jitter=0.18, rng=rng, smooth=True)
+    leanx = rng.uniform(-0.14, 0.14) * h
+    leanz = rng.uniform(-0.14, 0.14) * h
+    npts = 5
+    tp = []
+    for i in range(npts):
+        t = i / (npts - 1)
+        tp.append((x + leanx * t + rng.uniform(-0.04, 0.04), base + h * 0.98 * t, z + leanz * t + rng.uniform(-0.04, 0.04)))
+    for i in range(npts - 1):
+        r = (0.085 * h * (1.0 - 0.78 * i / (npts - 1))) + 0.035
+        bar(mb, tp[i], tp[i + 1], r, "trunk", sides=5)
+    # top leader sprays
+    top = tp[-1]
+    for k in range(3):
+        add_cross_spray(nb, top[0], top[1] - h * 0.26, top[2], h * 0.55, rng.uniform(0, math.pi),
+                        "needles_light" if light else "needles_dark")
+    nbranch = 8 if h > 5.2 else 6
+    for k in range(nbranch):
+        t = 0.28 + 0.64 * k / max(1, nbranch - 1)
+        ang = k * 2.39996 + rng.uniform(-0.45, 0.45)
+        L = h * (0.32 - 0.13 * t) * rng.uniform(0.82, 1.25) + 0.5
+        bx0 = x + leanx * t; by0 = base + h * t; bz0 = z + leanz * t
+        ex = bx0 + math.cos(ang) * L
+        ez = bz0 + math.sin(ang) * L
+        ey = by0 + L * rng.uniform(0.16, 0.42)
+        mx = (bx0 + ex) * 0.5; my = (by0 + ey) * 0.5 + 0.12; mz = (bz0 + ez) * 0.5
+        bar(mb, (bx0, by0, bz0), (mx, my, mz), 0.035 + 0.022 * h * (1 - t), "trunk", sides=4)
+        bar(mb, (mx, my, mz), (ex, ey, ez), 0.025 + 0.012 * h * (1 - t), "trunk", sides=4)
+        # second-level twigs
+        for sw in (-1, 1):
+            tw_ang = ang + sw * rng.uniform(0.5, 0.9)
+            tl = L * rng.uniform(0.35, 0.55)
+            twx = mx + math.cos(tw_ang) * tl; twz = mz + math.sin(tw_ang) * tl; twy = my + tl * 0.3
+            bar(mb, (mx, my, mz), (twx, twy, twz), 0.022 + 0.01 * h * (1 - t), "trunk", sides=3)
+            sz = (1.35 + 1.05 * (1 - t)) * rng.uniform(0.85, 1.2)
+            add_cross_spray(nb, twx, twy - sz * 0.22, twz, sz, rng.uniform(0, math.pi),
+                            "needles_light" if (light and rng.random() < 0.6) else
+                            ("needles_light" if rng.random() < 0.25 else "needles_dark"))
+        for j, tt in enumerate((0.55, 0.78, 1.0)):
+            px = bx0 + (ex - bx0) * tt; py = by0 + (ey - by0) * tt; pz = bz0 + (ez - bz0) * tt
+            sz = (1.55 + 1.35 * (1 - t)) * rng.uniform(0.85, 1.25) * (0.86 if j == 0 else 1.0)
+            add_cross_spray(nb, px, py - sz * 0.22, pz, sz, rng.uniform(0, math.pi),
+                            "needles_light" if (rng.random() < 0.22) else "needles_dark")
 
 
-def add_far_pine(mb, x, y, z, h, rng, mat):
-    blob(mb, (x, y + h * 0.45, z), h * 0.24, h * 0.42, h * 0.24, mat, seg=5, rings=2, jitter=0.2, rng=rng, smooth=True)
-    alt = "pine_far" if mat == "pine_mid" else "pine_mid"
-    blob(mb, (x + rng.uniform(-0.3, 0.3), y + h * 0.85, z + rng.uniform(-0.3, 0.3)), h * 0.14, h * 0.30, h * 0.14, alt,
-         seg=5, rings=2, jitter=0.2, rng=rng, smooth=True)
+def add_far_pine(mb, nb, x, y, z, h, rng, mat):
+    """Cheap distant pine: single trunk bar + 3 crossed needle cards."""
+    base = y - 0.25
+    top = (x + rng.uniform(-0.3, 0.3), base + h * 0.96, z + rng.uniform(-0.3, 0.3))
+    bar(mb, (x, base, z), top, 0.07 + 0.012 * h, "trunk", sides=4)
+    for k in range(3):
+        add_cross_spray(nb, x + rng.uniform(-0.3, 0.3), base + h * rng.uniform(0.25, 0.55), z + rng.uniform(-0.3, 0.3),
+                        h * rng.uniform(0.78, 1.0), rng.uniform(0, math.pi), mat)
+
+
+def add_autumn_tree(mb, nb, x, y, z, h, rng):
+    base = y - 0.2
+    bar(mb, (x, base, z), (x + rng.uniform(-0.4, 0.4), base + h, z + rng.uniform(-0.4, 0.4)), 0.08, "trunk", sides=4)
+    for k in range(4):
+        sx = x + rng.uniform(-0.9, 0.9); sy = base + h * rng.uniform(0.4, 0.9); sz2 = z + rng.uniform(-0.9, 0.9)
+        add_cross_spray(nb, sx, sy, sz2, rng.uniform(1.8, 3.0), rng.uniform(0, math.pi), "autumn_spray", tilt=0.05)
 
 
 def build_vegetation(coll):
     rng = random.Random(77123)
     mb = MB("Vegetation_Pines")
     ms = MB("Vegetation_Shrubs")
+    nb = NeedleBuilder()
     entries = []
     for k in range(150):
         s = rng.uniform(2, 797)
@@ -513,7 +724,7 @@ def build_vegetation(coll):
     xs, zs, yy = _scatter_xz(entries)
     for i in range(len(entries)):
         h = rng.uniform(4.2, 9.5)
-        add_pine(mb, float(xs[i]), float(yy[i]), float(zs[i]), h, rng, light=(rng.random() < 0.28))
+        add_pine(mb, nb, float(xs[i]), float(yy[i]), float(zs[i]), h, rng, light=(rng.random() < 0.28))
 
     ent2 = []
     for k in range(260):
@@ -524,7 +735,8 @@ def build_vegetation(coll):
     x2, z2, y2 = _scatter_xz(ent2)
     for i in range(len(ent2)):
         h = rng.uniform(4.0, 9.0)
-        add_far_pine(mb, float(x2[i]), float(y2[i]), float(z2[i]), h, rng, rng.choice(("pine_far", "pine_mid", "pine_far")))
+        add_far_pine(mb, nb, float(x2[i]), float(y2[i]), float(z2[i]), h, rng,
+                     rng.choice(("needles_dark", "needles_dark", "needles_light")))
 
     ent3 = []
     for k in range(150):
@@ -535,7 +747,7 @@ def build_vegetation(coll):
     x3, z3, y3 = _scatter_xz(ent3)
     for i in range(len(ent3)):
         r = rng.uniform(0.5, 1.5)
-        mat = rng.choice(("shrub_green", "shrub_dark", "shrub_green", "autumn_gold", "autumn_red"))
+        mat = rng.choice(("shrub_green", "shrub_dark", "shrub_green", "shrub_dark"))
         blob(ms, (float(x3[i]), float(y3[i]) + r * 0.45, float(z3[i])), r, r * 0.55, r, mat,
              seg=5, rings=2, jitter=0.25, rng=rng, smooth=True)
 
@@ -547,15 +759,11 @@ def build_vegetation(coll):
         ent4.append((s, side, de))
     x4, z4, y4 = _scatter_xz(ent4)
     for i in range(len(ent4)):
-        h = rng.uniform(2.6, 5.0)
-        base = float(y4[i]) - 0.2
-        bar(mb, (float(x4[i]), base, float(z4[i])), (float(x4[i]) + rng.uniform(-0.5, 0.5), base + h, float(z4[i]) + rng.uniform(-0.5, 0.5)), 0.09, "trunk", sides=4)
-        for k in range(3):
-            rr = rng.uniform(0.9, 1.7)
-            blob(mb, (float(x4[i]) + rng.uniform(-0.8, 0.8), base + h * rng.uniform(0.65, 1.05), float(z4[i]) + rng.uniform(-0.8, 0.8)),
-                 rr, rr * 0.65, rr, rng.choice(("autumn_red", "autumn_gold", "autumn_red")), seg=5, rings=2, jitter=0.25, rng=rng, smooth=True)
+        add_autumn_tree(mb, nb, float(x4[i]), float(y4[i]), float(z4[i]), rng.uniform(2.6, 4.6), rng)
+
     mb.finalize(coll, MATS)
     ms.finalize(coll, MATS)
+    nb.finalize(coll, MATS)
 
 
 # =====================================================================
@@ -677,6 +885,11 @@ def build_shengxianfang(coll):
         bar(mb, F.p(sgn * ridge_half, ry + 0.16, 0), F.p(sgn * (ridge_half + 0.16), ry + 0.34, 0), 0.055, "stone_trim_d", sides=4)
         for sw in (-1, 1):
             bar(mb, F.p(sgn * a_e, e + 0.03, sw * b_e), F.p(sgn * ridge_half, ry + 0.05, 0), 0.05, "stone_trim_d", sides=4)
+
+    for sw in (-1, 1):
+        for i in range(9):
+            u = -a_e + 2 * a_e * i / 8
+            bar(mb, F.p(u, e + 0.015, sw * b_e), F.p(u, e + 0.015, sw * (b_e + 0.12)), 0.07, "stone_trim_d", sides=6)
 
     # inscription 升仙坊 (traditional right-to-left: 坊 仙 升)
     ax = U; ay = UP; az = (-FW[0], 0.0, -FW[2])
@@ -802,12 +1015,13 @@ def build_nantianmen(coll):
     obox(mb, F.p(0, 3.99, -HD - 0.15), U, UP, FW, 0.98, 0.39, 0.05, "gold_trim")
     obox(mb, F.p(0, 3.99, -HD - 0.20), U, UP, FW, 0.90, 0.31, 0.045, "plaque_teal")
     ax = U; ayv = UP; az = (-FW[0], 0.0, -FW[2])
-    for i, ch in enumerate("南天门"):
+    # 南天門匾額：傳統右起橫讀 -> 畫面自左至右為 門 天 南（nantianmen-4 照片）
+    for i, ch in enumerate("門天南"):
         add_text_mb(mb, ch, 0.47, F.p(-0.58 + i * 0.58, 3.99, -HD - 0.26), ax, ayv, az, "gold_text", extrude=0.018)
 
     # couplets
-    couplet_r = "门辟九霄仰步三天胜迹"
-    couplet_l = "阶崇万级俯临千嶂奇观"
+    couplet_r = "門闢九霄仰步三天勝跡"
+    couplet_l = "階崇萬級俯臨千嶂奇觀"
     for sgn, txt in ((1, couplet_r), (-1, couplet_l)):
         u = sgn * 2.62
         obox(mb, F.p(u, 2.30, -HD - 0.13), U, UP, FW, 0.20, 1.32, 0.04, "gold_trim")
@@ -830,7 +1044,7 @@ def build_nantianmen(coll):
     bx(-4.10, 4.10, WTOP - 0.34, WTOP - 0.18, -2.63, -2.59, "ochre_band")
     obox(mb, F.p(0, BOT + 3.35, -2.66), U, UP, FW, 0.52, 0.19, 0.035, "gold_trim")
     obox(mb, F.p(0, BOT + 3.35, -2.69), U, UP, FW, 0.46, 0.145, 0.035, "plaque_teal")
-    for i, ch in enumerate("摩空阁"):
+    for i, ch in enumerate("閣空摩"):
         add_text_mb(mb, ch, 0.215, F.p(-0.30 + i * 0.30, BOT + 3.35, -2.73), ax, ayv, az, "gold_text", extrude=0.012)
 
     eave_low_y = 7.28; eave_hi_y = 7.86
@@ -883,6 +1097,25 @@ def build_nantianmen(coll):
     for su in (-1, 1):
         for sw in (-1, 1):
             bar(mb, F.p(su * 5.45, eave_low_y + 0.05, sw * 3.85), F.p(su * 4.30, eave_hi_y + 0.03, sw * 2.70), 0.05, "roof_ridge", sides=4)
+
+    # --- round eave tile ends (瓦當) along front/back eaves of main + lower roofs ---
+    for (aa, bb, yy, rr, nn) in ((4.75, 2.95, m_eave + 0.01, 0.105, 26), (5.45, 3.85, eave_low_y + 0.02, 0.095, 28)):
+        for sw in (-1, 1):
+            for i in range(nn):
+                u = -aa + 2 * aa * i / (nn - 1)
+                c0 = F.p(u, yy, sw * bb)
+                c1 = F.p(u, yy, sw * (bb + 0.16))
+                bar(mb, c0, c1, rr, "roof_ridge", sides=6)
+    # --- dougong bracket band (斗拱) under the main upper eave and the lower eave (front) ---
+    for i in range(18):
+        u = -3.85 + i * 0.455
+        bx(u - 0.13, u + 0.13, 8.26, 8.46, -2.62, -2.28, "blue_band")
+        bx(u - 0.19, u + 0.19, 8.46, 8.585, -2.73, -2.24, "gold_trim")
+        bx(u - 0.16, u + 0.16, 8.14, 8.26, -2.56, -2.30, "ochre_band")
+    for i in range(20):
+        u = -4.5 + i * 0.474
+        bx(u - 0.14, u + 0.14, 7.34, 7.54, -2.64, -2.30, "blue_band")
+        bx(u - 0.20, u + 0.20, 7.54, 7.67, -2.76, -2.27, "gold_trim")
 
     for u in np.arange(-4.8, 4.81, 1.2):
         bx(float(u) - 0.6, float(u) + 0.6, TOP, TOP + 0.28, -HD - 0.42, -HD - 0.26, "stone_trim_d")
@@ -1031,24 +1264,29 @@ def add_inscription(mb, s, side, text, char_size, y0, H, W, step=None, orientati
 
 
 def build_inscriptions(coll):
+    """Round-2 audit-corrected cliff inscriptions: traditional glyphs, sites from 泰山石刻 registry
+    (distances from 升仙坊 s=649.85 / 南天门 s=799.85; see research/v2/inscriptions.md).
+    Provenance: research/v2/inscriptions.md + research/v2/shibapan-model.md."""
     mb = MB("Inscriptions_Cliff")
-    add_inscription(mb, 660.0, 1, "天门云梯", 0.74, 0.95, 4.1, 1.35)
-    add_inscription(mb, 455.0, -1, "如登天际", 0.70, 0.95, 3.95, 1.30)
-    add_inscription(mb, 397.0, 1, "天门长啸", 0.70, 0.95, 3.95, 1.30)
-    add_inscription(mb, 520.0, -1, "层崖空谷", 0.70, 0.95, 3.95, 1.30)
-    add_inscription(mb, 337.0, -1, "龙门", 1.95, 0.75, 5.0, 2.6, small="清道光年间 魏祥摹刻")
-    add_inscription(mb, 712.0, 1, "神贶崇朝", 0.60, 0.95, 3.4, 1.15)
-    add_inscription(mb, 566.0, 1, "天地交泰", 0.60, 0.95, 3.4, 1.15)
-
-    # stone steles (marker slabs) — standing on a low base
-    def stele(s, side, text, cs, W=1.0, H=1.9, small=None):
-        add_inscription(mb, s, side, text, cs, 0.30, H, W, small=small, front_de=0.92, slab_depth=0.26)
-    stele(5.5, -1, "十八盘", 0.50, 1.15, 2.2, "泰山")
-    stele(343.0, 1, "龙门坊", 0.44, 0.95, 1.8, "遗址")
-    stele(650.0, -1, "升仙坊", 0.42, 0.95, 1.8, "明建")
-    stele(316.0, -1, "乾隆末年改建盘道", 0.21, 1.2, 1.8)
+    # (s, side, text, char_size, y0, H, W)
+    add_inscription(mb, 642.0, 1, "天門雲梯", 0.74, 0.95, 4.1, 1.35)           # 升仙坊東南約10m（蕭嫻 1983）
+    add_inscription(mb, 637.0, 1, "絕頂雲峰", 0.62, 0.95, 3.4, 1.15)           # 升仙坊東南約10m
+    add_inscription(mb, 639.5, -1, "天地交泰", 0.60, 0.95, 3.35, 1.15)          # 升仙坊西約10m
+    add_inscription(mb, 631.0, -1, "層崖空谷", 0.70, 0.95, 3.95, 1.30)          # 升仙坊南約19m（蘇進）
+    add_inscription(mb, 629.0, 1, "東皇天路", 0.62, 0.95, 3.4, 1.15)           # 升仙坊南約20m
+    add_inscription(mb, 620.5, 1, "崧高峻極", 0.62, 0.95, 3.4, 1.15)           # 升仙坊東南約30m
+    add_inscription(mb, 614.0, 1, "神功利濟", 0.60, 0.95, 3.35, 1.15)          # 升仙坊東南約36m
+    add_inscription(mb, 600.0, 1, "天門長嘯", 0.70, 0.95, 3.95, 1.30)          # 升仙坊南約50m（side estimated）
+    add_inscription(mb, 650.5, 1, "神貺崇朝", 0.60, 0.95, 3.35, 1.15)          # 升仙坊東約6m
+    add_inscription(mb, 653.5, 1, "唯天為大", 0.62, 0.95, 3.4, 1.15)           # 升仙坊東約7m
+    add_inscription(mb, 656.5, 1, "知止觀止", 0.60, 0.95, 3.35, 1.15)          # 升仙坊北約7m
+    add_inscription(mb, 659.0, 1, "飛龍岩", 0.80, 0.95, 3.55, 1.25)            # 升仙坊北約9m
+    add_inscription(mb, 662.0, -1, "翔鳳嶺", 0.80, 0.95, 3.55, 1.25)           # 升仙坊北約12m
+    add_inscription(mb, 680.0, -1, "如登天", 0.74, 0.95, 3.4, 1.35)            # 升仙坊北約30m 盤道西側；《泰山志》作“如登天際”（存異）
+    add_inscription(mb, 341.5, -1, "龍門", 1.95, 0.75, 5.0, 2.6,
+                    small="清道光年間 魏祥摹刻")                              # 龍門坊西南約8m 西岩；清道光魏祥摹刻
+    # 注：未经证据确证的“十八盘/龙门坊遗址/升仙坊明建/乾隆末年改建盘道”石碑已移除（见 research/v2/inscriptions.md）
     mb.finalize(coll, MATS)
-
 
 
 # =====================================================================
@@ -1070,9 +1308,11 @@ def build_backdrop(coll):
     y = np.maximum(y, -24.0)
     g1 = np.array(hex_lin("#2f3d2c")); g2 = np.array(hex_lin("#46543a")); rk = np.array(hex_lin("#6c6350"))
     tf = np.clip((n2 - 0.35) * 2.6, 0, 1)
-    col = g1[None, None, :] * (1 - tf[:, :, None]) + g2[None, None, :] * tf[:, :, None]
-    rf = np.clip((n3 - 0.57) * 3.5, 0, 1) * 0.6
-    col = col * (1 - rf[:, :, None]) + rk[None, None, :] * rf[:, :, None]
+    # tint only (multiplied with cliff texture): medium-bright, slightly green
+    tb = 0.52 + 0.24 * tf
+    col = np.stack([tb * 0.90, tb * 1.0, tb * 0.82], axis=-1)
+    rf = np.clip((n3 - 0.57) * 3.5, 0, 1) * 0.5
+    col = col * (1 - rf[:, :, None]) + 0.82 * rf[:, :, None]
     nz, nx = y.shape
     verts = [(float(BX[j, i]), -float(BZ[j, i]), float(y[j, i])) for j in range(nz) for i in range(nx)]
     faces = []
@@ -1084,6 +1324,14 @@ def build_backdrop(coll):
     me.from_pydata(verts, [], faces)
     me.materials.append(MATS["terrain_vc"])
     me.polygons.foreach_set("use_smooth", [True] * len(me.polygons))
+    me.update()
+    _uvl = me.uv_layers.new(name="UVMap")
+    _vi = np.empty(len(me.loops), dtype=np.int32)
+    me.loops.foreach_get("vertex_index", _vi)
+    _bx = np.asarray(BX, dtype=np.float32).ravel(); _bz = np.asarray(BZ, dtype=np.float32).ravel()
+    _uv = np.empty((len(_vi), 2), dtype=np.float32)
+    _uv[:, 0] = _bx[_vi] / 16.0; _uv[:, 1] = _bz[_vi] / 16.0
+    _uvl.data.foreach_set("uv", _uv.ravel())
     att = me.color_attributes.new(name="Col", type="FLOAT_COLOR", domain="POINT")
     ccolor = np.zeros((nz * nx, 4), dtype=np.float32)
     ccolor[:, :3] = col.reshape(-1, 3); ccolor[:, 3] = 1.0
@@ -1115,6 +1363,43 @@ def build_skirt(coll, tinfo):
             x0 = float(XX[j, i]); z0 = float(ZZ[j, i]); y0 = float(Y[j, i])
             x1 = float(XX[j + 1, i]); z1 = float(ZZ[j + 1, i]); y1 = float(Y[j + 1, i])
             mb.quad((x0, y0, z0), (x1, y1, z1), (x1, bot, z1), (x0, bot, z0), "skirt_rock")
+    mb.finalize(coll, MATS)
+
+
+def build_mist(coll):
+    """Soft mist banks + low cloud sea: alpha-blended quads (glTF alphaMode BLEND)."""
+    mb = MB("Mist_Layers")
+    rng = random.Random(31337)
+
+    def cloud_quad(x0, x1, y0, y1, z0, z1, flip=False):
+        if flip:
+            a = (x0, y0, z0); b = (x1, y0, z0); c = (x1, y1, z0); d = (x0, y1, z0)
+        else:
+            a = (x0, y0, z0); b = (x1, y0, z0); c = (x1, y1, z0); d = (x0, y1, z0)
+        mb.quad(a, b, c, d, "mist")
+
+    # vertical mist banks across the gorge (perpendicular to the climb), facing down-valley
+    for (s, hgt, halfw, lift) in ((560, 26, 34, 2), (618, 30, 36, 2), (676, 34, 40, 2), (724, 36, 42, 2), (762, 38, 46, 1)):
+        x, z, y, hd, w = station(s)
+        a = math.radians(hd)
+        tx, tz = math.cos(a), math.sin(a)   # right
+        fx, fz = math.sin(a), -math.cos(a)  # forward
+        # build a gently billowed 2-quad strip
+        for k, (u0, u1) in enumerate(((-halfw, -halfw * 0.1), (-halfw * 0.1, halfw))):
+            pa = (x + tx * u0, y + lift, z + tz * u0)
+            pb = (x + tx * u1, y + lift, z + tz * u1)
+            pc = (x + tx * u1, y + lift + hgt, z + tz * u1)
+            pd = (x + tx * u0, y + lift + hgt, z + tz * u0)
+            mb.quad(pa, pb, pc, pd, "mist")
+
+    # low cloud sea: broad nearly-horizontal sheets floating in the lower valley
+    for (yc, zc, hw, hl, amp) in ((70, 170, 90, 70, 0.01), (95, 80, 100, 80, 0.008), (120, -20, 90, 70, 0.01), (150, -140, 80, 60, 0.012)):
+        for (dx, dz) in ((-hw * 0.5, 0), (hw * 0.2, -hl * 0.4)):
+            a = (dx - hw, yc + amp * 30, zc + dz)
+            b = (dx + hw, yc - amp * 30, zc + dz)
+            c = (dx + hw, yc - amp * 30, zc + dz + hl)
+            d = (dx - hw, yc + amp * 30, zc + dz + hl)
+            mb.quad(a, b, c, d, "mist")
     mb.finalize(coll, MATS)
 
 
@@ -1270,7 +1555,11 @@ def terrain_field(x, z):
     pave_c = np.array(hex_lin("#8b8678"))
     col = col * (1 - mg[:, None]) + pave_c[None, :] * mg[:, None]
     col = col * (1 - ma[:, None]) + np.array(hex_lin("#7c7566"))[None, :] * ma[:, None]
-    col = np.where(under[:, None], np.array(hex_lin("#35332b"))[None, :], col)
+    # vertex colour is now mostly a light/dark mask: texture carries the granite+moss colour
+    lum = col.mean(axis=1)
+    tint = np.clip(0.88 + 0.35 * (lum - 0.12), 0.80, 1.0)
+    col = np.stack([tint, tint, tint], axis=1)
+    col = np.where(under[:, None], np.array([0.30, 0.30, 0.28])[None, :], col)
     return y.reshape(shp), np.clip(col, 0, 1).reshape(shp + (3,)), dict(de=de.reshape(shp), sn=sn.reshape(shp), yp=yp.reshape(shp), wn=wn.reshape(shp), h=h.reshape(shp))
 
 def build_terrain(coll):
@@ -1292,6 +1581,16 @@ def build_terrain(coll):
     me.from_pydata(verts, [], faces)
     me.materials.append(MATS["terrain_vc"])
     me.polygons.foreach_set("use_smooth", [True] * len(me.polygons))
+    me.update()
+    _uvl = me.uv_layers.new(name="UVMap")
+    _vi = np.empty(len(me.loops), dtype=np.int32)
+    me.loops.foreach_get("vertex_index", _vi)
+    _sn = np.asarray(info["sn"], dtype=np.float32).ravel()
+    _yy = np.asarray(Y, dtype=np.float32).ravel()
+    _uv = np.empty((len(_vi), 2), dtype=np.float32)
+    _uv[:, 0] = _sn[_vi] / 12.0
+    _uv[:, 1] = _yy[_vi] / 12.0
+    _uvl.data.foreach_set("uv", _uv.ravel())
     att = me.color_attributes.new(name="Col", type="FLOAT_COLOR", domain="POINT")
     cc = np.zeros((nz * nx, 4), dtype=np.float32)
     cc[:, 0:3] = COL.reshape(-1, 3)

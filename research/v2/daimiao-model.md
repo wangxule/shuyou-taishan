@@ -3,22 +3,65 @@
 > 任务：M1 1:1 岱庙 pilot（task-9）· 模型：`public/v2/models/pilots/daimiao.glb` · 布局：`public/v2/layout/daimiao.json` · 工程：`models/v2/projects/daimiao/` · 2026-12-18
 > 工具链：dsh-blender-anything v0.7.0（ingest → plan → build → EEVEE render/review → export）+ Blender 5.2.1 headless。
 
+## R2 更新（2026-12-18 晚 · task-14 · 用户视觉否决后的返修）
+
+> 用户以「不够真实」否决 M1，Round-2 聚焦：PBR 材质、真实古树、精细建筑构件、碑记文本审计落实、天贶殿神像/侍从/背光「仙气」。**1:1 尺度与结构不变**。
+
+### R2 数字（当前 GLB，以此为准）
+
+| 指标 | R1 | **R2** |
+| --- | ---: | ---: |
+| GLB bytes | 25,095,088 | **31,171,452**（29.7 MiB，≤35 MB） |
+| triangles | 281,748 | **467,081** |
+| vertices (accessor) | 640,546 | **652,164**（焊接共享顶点后；导出后因法线/UV 拆点回升） |
+| materials | 53 | **68** |
+| images/textures | 30 | **112**（base + normal + ORM + alpha + fx） |
+| normalTexture materials | 0 | **44** |
+| metallicRoughnessTexture | 0 | **15**（ORM：G=rough, B=metal） |
+| emissive（KHR_materials_emissive_strength） | 0 | **5**（fx_halo / fx_aura / fx_smoke / mote_glow / flame_glow） |
+| nodes / meshes | 32 / 20 | 32 / 20（结构不变） |
+| bbox | 236.7 × 24.55 × 527.3 | 不变（236.7 × 24.55 × 527.3） |
+| acceptance | 6/6 | **6/6（plan/buildMatchesScript/meshAudit/reviewAfterBuild/exportAfterReview/glbReadback）** |
+
+> 说明：导出后对 GLB JSON 做了一处后处理 —— `leaf_*` 三材质的 `alphaMode` 从 BLEND 改为 **MASK**（`alphaCutoff=0.4`），其余 112 张图 / 材质通道不变；之后重新解析验证（trimesh 无关，Node GLB parser）。GLB 内证据：normalTexture 44、metallicRoughnessTexture 15、emissiveTexture+emissiveFactor（fx_halo）/KHR_materials_emissive_strength 5 项、alphaMode MASK 3 项（leaf_huai/cypress/pine）。
+
+### R2 改动清单
+
+1. **PBR 贴图（`scripts/gen_pbr.py`，numpy+PIL）**：为 16 个主材质重绘 basecolor + 生成 512² normal 与 ORM(G=rough,B=metal)：屋瓦黄/灰、灰砖、红墙、石铺、石地、石材、汉白玉、木红/深/浅、金、铜、铁、树皮、草地；再为格扇、门上钉、彩画、天花、匾额 16、柱联 6、碑 4 生成 normal（文字/线脚浮雕）。共 112 张嵌入贴图（含 fx）。`kit._attach_pbr()` 用 Image(Non-Color)→NormalMap→BSDF Normal；Separate Color G→Roughness、B→Metallic → 导出器识别为 normalTexture / metallicRoughnessTexture。
+2. **古树（`kit.tree` 全重写）**：不再用 icosphere 团块。新流程为弯曲锥形树干（8 边 tube、根部外扩根爪）+ 2–3 级分枝（tube + bark PBR）+ 沿枝末分布的 **alpha 叶簇卡片**（`leaf_cypress/leaf_huai/leaf_pine`，512² RGBA 程序叶片，`_leaf_card` 随机朝向、大小 1.2–2.8 m，`alphaMode MASK`）。柏/国槐/唐槐/汉柏（双干、枯枝、稀疏冠）/松 5 型；80+ 株。
+3. **3D 瓦垄**：`_roof_ring` / `roof_xieshan` 上坡 / `roof_gable` 的屋面沿檐长按 0.42 m 瓦垄间距加密采样并交替 ±0.08 m 起伏 → 真实几何瓦垄（非贴图条纹）；瓦面纹理改低对比底纹 + 瓦块色差/烟渍/苔/鸟粪；正脊/垂脊/鸱吻/脊兽/翼角起翘沿用。屋脊、瓦当仍几何。`roof` 面数增加 ~10 万三角。
+4. **平滑着色 + 顶点焊接**：Acc 累积的逐面独立顶点导致 smooth flags 无效（normals 仍 flat）。`Acc.build_object` 末尾 bmesh `remove_doubles(dist=0.6 mm)` 焊接共享顶点；随后对 >2 面共享边 `split_edges` 恢复流形/边界合规（meshAudit 0 warnings）。→ 神像/树叶/柱身等真正平滑；顶点 97万→35万（Blender 口径）。
+5. **天贶殿神像/室内「仙气」**（`build_tiankuang` 室内段重写；`Interior_天贶殿`）：
+   - 坐像 4.4 m（y 4.82..8.2）：袍身 loft 28 边 × 20 环 + `fold=0.045–0.055, nfold=12` 放射袍褶；下摆 robe_red、上身 robe_gold、金边、腰带、云肩（褶边金）、蔽膝（caihua+金边）、团龙胸饰、璎珞 8 枚；
+   - 头：颅+下颌两椭球（subdiv 3）、眉（倾角）、眼（巩膜/瞳/上睑/下睑）、鼻梁/鼻头/鼻翼、颧、耳、唇（上下）、八字须（4 束 tube）、颏须（主须 tube + 两侧）、鬓发；冕冠（冠武黑+金箍、綖板 + 金边、金博山、玉簪、前 6×4 后 6×3 珠旒 subdiv1 珠）、颈；
+   - 手臂：肩/上臂/袖/袖口/掌/4 指/拇指；**圭**（玉板 0.23 宽×0.8+尖 0.18，金握），下移至颊下不遮面；
+   - **背光**：`fx_halo.png`（金莲瓣+火焰光轮 512² RGBA，emissiveTexture + 1.0 强度）5.0×4.8 m 于身后；`fx_aura` 6.8×5.8 m 柔光；另加 `Int_Halo` 暖光（渲染灯）；
+   - **侍从 4 尊**：文官 2（±3.55, −82.6，h≈3.0，幞头翼、袍褶 loft、笏、须）+ 侍者 2（±5.8, −81.8, h≈2.56）；各带台座/袖/手/笏/腰带；
+   - **香烟**：3 张 `fx_smoke` 交叠面片（自香炉升起 4.4→7.4 m）；**光点** 46 颗 `mote_glow` 0.008–0.028 m；**幡** 4 幅（红底金边+流苏）；**宫灯** 2 盏；烛焰 2（flame_glow）；供桌金案、果盘 4、铜五供；
+   - 神龛：须弥座 3 层+金线、宝座、靠背、龙首扶手×2、台阶；匾「配天作鎮」「大德曰生」（按审计繁体右起）；藻井/天花/壁画/柱网沿用。
+6. **碑记按独立审计改正**（详见 `research/v2/daimiao-inscriptions.md`）：五凤楼挂右起「岱廟」+ 门洞石额「正陽門」；「宋天貺殿」；配天門/厚載門/後寢宮/東御座/炳靈門/配天作鎮 繁体右起；仁安門改竖匾 + 新增「天下歸仁」；遥参亭山门「泰山第一行宮」、正殿「資生普潤」、山门内联 2 条；岱庙坊中央删「岱庙坊」匾改**云龙石雕板**，柱联 4 条繁体；新增秦刻石 10 字、宣和碑只剩《泰山志》节录、封祀坛颂只留题名、其它碑统一改 `stele_weathered` 无字示意；新增 `relief_dragon.png`。
+7. **其它**：`render_hero.py` 新增 16/17 神像近景机位、光轮光强调低、室内灯重配；`layout` 17 相机；`notes` 加 R2；`textures/` 新增 gen_pbr/gen_leaves/gen_fx/gen_inscriptions 脚本。
+8. R2 build 轮次：从 build iteration 5 → **13**（每次改 kit/build 后 rebuild；含 weld 试验 1 轮 + 神像 3 轮 + audit 2 轮）。最后 build iteration 13 = 467,081 tris；compare-03（6 组）；export 后 patch alpha MASK；review status all pass（6/6）。
+9. 已知遗留（仍诚实标注）：神像为**程序化艺术复原**（不是文物原样）；脸部细节为 stylised sculpt（眉/眼/须/冠/袍褶均已个件建模，但非真人级）；瓦垄只做起伏几何+脊线，未逐瓦片；斗拱仍为 3 层十字拱几何简化（未逐跳重昂）；树干未有真实根系细节；碑文仅 3 种可证录文，其余为风化示意。另：R2 未重做 ortho 插件自动视图（`renders/iter-04` 为 R1 图），最终复核以 `renders/hero/01..17` 为准。
+
+---
+
 ## 0. 一句话结论
 
-按 1:1 米制从零程序化生成岱庙中轴 + 城垣 + 三路侧院 + 天贶殿可走入室内：**城垣本体 405.7 m（南北）× 236.7 m（东西）原样不压缩**；因遥参亭（66.2 m）与岱庙坊在城垣以南，整包络为 **236.7 × 527.3 m**（详见 §2）。GLB **281,748 三角面 / 640,546 顶点 / 53 材质 / 30 张自包含贴图 / 25,095,088 B（23.9 MiB）**；稳定节点含 `Structure_*`、`Interior_天贶殿`、`Portal_*` 12 个。全流程 6 轮 build，自动验收 6/6 通过。
+按 1:1 米制从零程序化生成岱庙中轴 + 城垣 + 三路侧院 + 天贶殿可走入室内：**城垣本体 405.7 m（南北）× 236.7 m（东西）原样不压缩**；因遥参亭（66.2 m）与岱庙坊在城垣以南，整包络为 **236.7 × 527.3 m**（详见 §2）。GLB（R1 数字）281,748 三角面 / 640,546 顶点 / 53 材质 / 30 张贴图 / 25,095,088 B → **R2 见上：467,081 tris / 68 材质 / 112 贴图 / 31,171,452 B**；稳定节点含 `Structure_*`、`Interior_天贶殿`、`Portal_*` 12 个。全流程 6 轮 build，自动验收 6/6 通过。
 
 ## 1. 交付物清单
 
 | 产物 | 路径 | 备注 |
 | --- | --- | --- |
-| 最终 GLB | `public/v2/models/pilots/daimiao.glb` | 25,095,088 B；glTF 2.0；Y-up |
-| 布局清单 | `public/v2/layout/daimiao.json` | 15 相机 + interior + references + portals + stats |
+| 最终 GLB | `public/v2/models/pilots/daimiao.glb` | **31,171,452 B（R2）**；glTF 2.0；Y-up |
+| 布局清单 | `public/v2/layout/daimiao.json` | **17 相机**（R2 加 2 神像近景）+ interior + references + portals + stats |
 | 工程 | `models/v2/projects/daimiao/` | project.json / plan.json / plan.md / build.py / kit.py / scene.blend / render_hero.py |
-| 证据 | `references/reference.json`、`references/EVIDENCE.md`、`references/satellite/` | 10 张参考图（8 张官方实景 + 2 张 z19 卫星量测图） |
-| 贴图 | `textures/`（33 文件） | 全部由 `scripts/gen_textures.py` 程序生成，无外部版权图 |
-| EEVEE hero | `renders/hero/01..15_*.png` | 15 张 1600×1000 / 1600×900 / 1400×800，见 `render_hero.py` |
+| 证据 | `references/reference.json`、`references/EVIDENCE.md`、`references/satellite/`、`research/v2/inscriptions.md` | 10 张参考图 + 独立碑记审计 |
+| 贴图 | `textures/`（R2: 112 张嵌入；脚本 gen_textures/gen_pbr/gen_leaves/gen_fx/gen_inscriptions） | 全部程序生成，无外部版权图 |
+| EEVEE hero | `renders/hero/01..17_*.png` | **17 张（R2 重渲）**：1600×1000 / 1600×900 / 1400×800；16=神像近景、17=3/4；见 `render_hero.py` |
 | 插件自动视图 | `renders/iter-04/{front,iso,top,right}.png` | 插件 ortho 机位，1400² |
-| 复核 | `reviews/compare-01.jpg`、`reviews/compare-02.jpg`、`reviews/iterations.json` | 6 组 reference↔render 对比 + P2/P3 缺陷台账 |
+| 复核 | `reviews/compare-01/02/03.jpg`、`reviews/iterations.json` | R2: compare-03（6 组，含神像近景）；P2/P3 ledger |
 | 导出 | `deliverables/daimiao.{glb,blend}`、`manifest.json`、`REPORT.md`、`export-report.json` | 来自 `blender_anything_run export`（basename=daimiao） |
 
 **节点结构（GLB 32 nodes = 20 mesh + 12 Portal empty）**
@@ -194,3 +237,19 @@ python models/v2/projects/daimiao/scripts/gen_textures.py
 - `dimensionsM` = {x:236.7,y:24.55,z:527.3}；`bbox` = {min:[-118.35,-0.35,-203.9],max:[118.35,24.2,323.4]}。
 
 （全文完）
+
+
+### R2.1 相机 / OrbitControls 约束修正（web-v2 反馈，2026-12-18 21:10）
+
+**问题**：web viewer 载入 layout 后，`tiankuang_deity`（16）与 `tiankuang_deity_3q`（17）在画面上半被正面格扇/额枋遮挡，而 EEVEE 16 无遮挡。
+
+**根因**（非隐藏网格、非 GLB 差异）：viewer 的 OrbitControls 固定 `maxPolarAngle = π×0.495 (89.1°)`，并读取 layout 的 `orbit.minDistance`(原 15)。相机在 target 下方 → polar 99°（被子）被 clamp；同时 (target→相机) 距离 6.7m < 15 → 被 minDistance 沿视线推远到 15m → 相机落到 [0,7.24,−69.5]（正阳门城台/正面格扇外 2.5m，y≈7.2），视线穿过明间门洞看神像 → 上半正是正面格扇腰板/额枋。05_tiankuang_close、07_interior、08/09/12/14 等也有同类（较轻）的 clamp：interior 被推到门外 3m。
+
+**修正**（只改 layout + 重渲，GLB 不变）：
+- `orbit.minDistance`: 15 → **2.0**；`maxDistance` 900 不变。
+- 9 个 polar>89.1° 机位改为「相机略高于 target」的等效构图并同步 `render_hero.py`：`zhengyangmen` y 9.5→11.5；`tiankuang_close` y 8→12.6；`interior` y 4.55→6.65（仍从明间门洞看，target 6.2）；`hanbaiyuan` y 4.5→5.8；`daimiaofang` y 4.6→6.8；`peitianmen` y 6.5→8.2；`houzai` y 8→10.7；`tiankuang_deity` → pos [0,7.25,−77.3] target [0,6.75,−84.5] fov 29.0；`tiankuang_deity_3q` → pos [2.7,7.2,−78.2] target [0,6.8,−84.6] fov 33.0。
+- `render_hero` 改用 `sensor_fit='VERTICAL'`，SHOTS 的 fov 全部换成 layout 的垂直 fov（此前是水平 fov 再换算）。重渲 9 张（03/06/07/08/09/12/14/16/17）；其余 8 张不变（同一视场换算）。
+- 校验：用 three.js OrbitControls 公式逐机位算 polar & r：**17/17 全部满足 polar < 89.1° 且 r ≥ 2.0**。
+- 结果：deity 近景从原 6.7m（正面平视）改为 7.2m 略俯 4°（0.5m 高差），fov 29°；构图仍为头部—冠—袍—圭—供桌全景，无遮挡；interior 7°俯；03/14 等略抬高但目标不变。
+
+无 GLB 改动（bytes 31,171,452 不变，tri/材质/贴图等统计同前）。

@@ -1,17 +1,16 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useState, type MouseEvent as ReactMouseEvent } from 'react'
 import { ArrowUpRight, Menu, X } from 'lucide-react'
 import { navigate } from '../lib/hash'
 import { SOURCE_LINKS } from '../lib/constants'
 
-export type ViewName = 'home' | 'route' | 'atlas' | 'media' | 'making' | 'v2'
+export type ViewName = 'home' | 'route' | 'atlas' | 'media' | 'making'
 
 const LINKS: Array<{ view: ViewName; label: string; index: string; href: string }> = [
-  { view: 'home', label: '全景', index: '01', href: '/home' },
+  { view: 'home', label: '泰山世界', index: '01', href: '/' },
   { view: 'route', label: '红门御道', index: '02', href: '/route' },
   { view: 'atlas', label: '景点志', index: '03', href: '/atlas' },
   { view: 'media', label: '影像志', index: '04', href: '/media' },
   { view: 'making', label: '模型档案', index: '05', href: '/making' },
-  { view: 'v2', label: 'v2 预览', index: '06', href: '/v2' },
 ]
 
 interface SiteHeaderProps { view: ViewName; overlay: boolean }
@@ -38,12 +37,18 @@ export function SiteHeader({ view, overlay }: SiteHeaderProps) {
   }, [menuOpen])
 
   const go = (href: string) => { setMenuOpen(false); navigate(href) }
+  const skipToMain = (event: ReactMouseEvent<HTMLAnchorElement>) => {
+    event.preventDefault()
+    const main = document.getElementById('main-content')
+    main?.scrollIntoView()
+    main?.focus({ preventScroll: true })
+  }
 
   return (
     <>
-      <a className="skip-link" href="#main-content">跳到主要内容</a>
+      <a className="skip-link" href="#main-content" onClick={skipToMain}>跳到主要内容</a>
       <header className={'site-header' + (overlay ? ' site-header--overlay' : ' site-header--solid') + (scrolled ? ' is-scrolled' : '')}>
-        <button className="brand" onClick={() => go('/home')} aria-label="数游泰山 首页">
+        <button className="brand" onClick={() => go('/')} aria-label="数游泰山 首页">
           <span className="brand__seal">岱</span>
           <span className="brand__word">数游泰山</span>
           <span className="brand__en">SHUYOU TAISHAN</span>
@@ -73,7 +78,7 @@ export function SiteHeader({ view, overlay }: SiteHeaderProps) {
               </button>
             ))}
           </nav>
-          <p className="mobile-menu__note">泰山全景 · 红门御道 · 二十六处胜迹<br />一个可旋转、可穿行的数字泰山。</p>
+          <p className="mobile-menu__note">1:1 米制泰山 · 首批开放岱庙 / 红门宫 / 十八盘<br />一山一米，可旋转、可检视。</p>
         </div>
       )}
     </>

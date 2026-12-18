@@ -4,7 +4,7 @@ Units: metres. Axes: +X east, +Y up, +Z south. Ground y=0.
 All geometry is generated at build time; no external assets except generated textures.
 """
 import bpy, math, bmesh, random, os
-from mathutils import Vector, Matrix
+from mathutils import Vector, Matrix, Euler
 
 # ------------------------------------------------------------------ colour
 def _lin(c):
@@ -26,27 +26,27 @@ MAT_SPEC = {
     'stone_paving': ('#9C9789', 'stone_paving.png', 0.0, 0.8),
     'stone_floor':  ('#78746C', 'stone_floor.png', 0.0, 0.62),
     'brick_ground': ('#7E786C', 'brick_ground.png', 0.0, 0.85),
-    'stone_plain': ('#B5B0A4', None, 0.0, 0.8),
+    'stone_plain': ('#B5B0A4', 'stone_plain.png', 0.0, 0.8),
     'stone_dark':  ('#77756B', None, 0.0, 0.85),
-    'marble':      ('#D8D4C8', None, 0.0, 0.55),
-    'wood_red':    ('#9B3326', None, 0.0, 0.55),
-    'wood_dark':   ('#4A3024', None, 0.0, 0.65),
-    'wood_light':  ('#B08D5A', None, 0.0, 0.6),
+    'marble':      ('#D8D4C8', 'marble.png', 0.0, 0.55),
+    'wood_red':    ('#9B3326', 'wood_red.png', 0.0, 0.55),
+    'wood_dark':   ('#4A3024', 'wood_dark.png', 0.0, 0.65),
+    'wood_light':  ('#B08D5A', 'wood_light.png', 0.0, 0.6),
     'caihua':      ('#1C5A54', 'caihua.png', 0.0, 0.55),
     'paint_teal':  ('#2C6A66', None, 0.0, 0.6),
     'paint_blue':  ('#2A4A76', None, 0.0, 0.6),
-    'gold':        ('#D0A650', None, 0.75, 0.3),
-    'bronze':      ('#5E503A', None, 0.8, 0.38),
-    'iron':        ('#3A3C3E', None, 0.7, 0.45),
+    'gold':        ('#D0A650', 'gold.png', 0.75, 0.3),
+    'bronze':      ('#5E503A', 'bronze.png', 0.8, 0.38),
+    'iron':        ('#3A3C3E', 'iron.png', 0.7, 0.45),
     'lattice':     ('#7E3326', 'lattice.png', 0.0, 0.6),
     'door_red':    ('#8C2A22', 'door_red.png', 0.0, 0.55),
     'ceiling':     ('#1A3E36', 'ceiling.png', 0.0, 0.7),
     'mural':       ('#B69C6C', 'mural_taishan.jpg', 0.0, 0.85),
-    'bark':        ('#5A4634', None, 0.0, 0.9),
+    'bark':        ('#5A4634', 'bark.png', 0.0, 0.9),
     'foliage_a':   ('#2C472A', None, 0.0, 0.9),
     'foliage_b':   ('#3A5A34', None, 0.0, 0.9),
     'foliage_c':   ('#4C6B3C', None, 0.0, 0.9),
-    'grass':       ('#5B6B3C', None, 0.0, 0.95),
+    'grass':       ('#5B6B3C', 'grass.png', 0.0, 0.95),
     'soil':        ('#7C6E58', None, 0.0, 0.95),
     'water':       ('#425F66', None, 0.25, 0.15),
     'skin':        ('#C89E6E', None, 0.0, 0.6),
@@ -55,9 +55,15 @@ MAT_SPEC = {
     'white':       ('#E0DCD0', None, 0.0, 0.6),
     'black':       ('#1A1A1A', None, 0.0, 0.8),
     'jade_green':  ('#3F6A4A', None, 0.1, 0.45),
+    'jade_white':  ('#BFD2B8', None, 0.05, 0.36),
+    'mote_glow':   ('#FFE2A0', None, 0.0, 0.3),
+    'flame_glow':  ('#FFD068', None, 0.0, 0.25),
+    'halo_gold':   ('#E8B552', None, 0.4, 0.3),
 }
 
 UVS = {
+    'stone_plain': 1.6, 'marble': 1.4, 'wood_red': 1.0, 'wood_dark': 1.0, 'wood_light': 1.0,
+    'gold': 0.8, 'bronze': 0.9, 'iron': 0.9, 'bark': 1.0, 'grass': 2.0,
     'brick_grey': 3.0, 'wall_red': 3.2, 'stone_paving': 4.0,
     'stone_floor': 3.0, 'brick_ground': 3.5, 'caihua': 2.0,
     'lattice': 1.0, 'door_red': 1.0, 'ceiling': 1.0, 'mural': 1.0,
@@ -68,7 +74,33 @@ MATERIALS = {}
 TEXDIR = os.path.join(os.environ.get('BA_PROJECT_DIR', os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), 'textures')
 
 
-def _make_material(name, spec):
+def _attach_pbr(m, name):
+    """Attach normal + roughness/metallic (ORM: G=rough, B=metal) maps if present."""
+    nt = m.node_tree
+    bs = nt.nodes.get('Principled BSDF')
+    if bs is None:
+        return
+    np_ = os.path.join(TEXDIR, name + '_n.jpg')
+    if os.path.exists(np_):
+        img = bpy.data.images.load(np_, check_existing=True)
+        img.colorspace_settings.name = 'Non-Color'
+        tn = nt.nodes.new('ShaderNodeTexImage'); tn.image = img
+        nm = nt.nodes.new('ShaderNodeNormalMap')
+        nm.inputs['Strength'].default_value = 1.0
+        nt.links.new(tn.outputs['Color'], nm.inputs['Color'])
+        nt.links.new(nm.outputs['Normal'], bs.inputs['Normal'])
+    rp = os.path.join(TEXDIR, name + '_r.jpg')
+    if os.path.exists(rp):
+        img2 = bpy.data.images.load(rp, check_existing=True)
+        img2.colorspace_settings.name = 'Non-Color'
+        tn2 = nt.nodes.new('ShaderNodeTexImage'); tn2.image = img2
+        sep = nt.nodes.new('ShaderNodeSeparateColor')
+        nt.links.new(tn2.outputs['Color'], sep.inputs['Color'])
+        nt.links.new(sep.outputs['Green'], bs.inputs['Roughness'])
+        nt.links.new(sep.outputs['Blue'], bs.inputs['Metallic'])
+
+
+def _make_material(name, spec, alpha=False):
     color, tex, metal, rough = spec
     m = bpy.data.materials.new(name)
     m.use_nodes = True
@@ -90,8 +122,21 @@ def _make_material(name, spec):
             tn.interpolation = 'Linear'
             m.node_tree.links.new(tn.outputs['Color'], bs.inputs['Base Color'])
             bs.inputs['Base Color'].default_value = hexlin(color)
+            if alpha:
+                m.node_tree.links.new(tn.outputs['Alpha'], bs.inputs['Alpha'])
+                try:
+                    m.blend_method = 'CLIP'
+                    m.alpha_threshold = 0.38
+                    m.surface_render_method = 'DITHERED'
+                except Exception:
+                    pass
+                bs.inputs['Roughness'].default_value = 0.72
+            else:
+                _attach_pbr(m, name)
         else:
             print('WARN missing texture', tex)
+    else:
+        _attach_pbr(m, name)
     m.diffuse_color = hexlin(color)
     return m
 
@@ -107,10 +152,28 @@ def init_materials():
             if not fn.lower().endswith('.png'):
                 continue
             stem = fn[:-4]
-            if stem.startswith(('plaque_', 'stele_', 'couplet_')):
+            if stem.startswith(('plaque_', 'stele_', 'couplet_', 'relief_')):
                 if stem in MATERIALS:
                     continue
                 MATERIALS[stem] = _make_material(stem, ('#C0A060', fn, 0.0, 0.55))
+    # leaf-card alpha materials
+    if os.path.isdir(TEXDIR):
+        for fn in os.listdir(TEXDIR):
+            if fn.lower().endswith('.png') and fn.startswith(('leaf_', 'fx_')):
+                stem = fn[:-4]
+                MATERIALS[stem] = _make_material(stem, ('#4F6B3A', fn, 0.0, 0.72), alpha=True)
+    EMISSIVE = {'fx_halo': 1.0, 'fx_aura': 0.4, 'fx_smoke': 0.22, 'mote_glow': 2.6, 'flame_glow': 3.0}
+    for nm, st in EMISSIVE.items():
+        mm = MATERIALS.get(nm)
+        if mm is None:
+            continue
+        b = mm.node_tree.nodes.get('Principled BSDF')
+        b.inputs['Emission Strength'].default_value = st
+        txn = next((nn for nn in mm.node_tree.nodes if nn.type == 'TEX_IMAGE'), None)
+        if txn is not None:
+            mm.node_tree.links.new(txn.outputs['Color'], b.inputs['Emission Color'])
+        else:
+            b.inputs['Emission Color'].default_value = (1.0, 0.82, 0.5, 1.0)
     # extra alias
     if 'mural_taishan' in MATERIALS and 'mural' not in MATERIALS:
         MATERIALS['mural'] = MATERIALS['mural_taishan']
@@ -168,6 +231,17 @@ class Acc:
                     continue
                 for k, li in enumerate(p.loop_indices):
                     uvl.data[li].uv = us[k] if k < len(us) else us[-1]
+        # ---- weld coincident vertices: required for smooth shading across our per-face geometry ----
+        try:
+            import bmesh as _bm
+            bm = _bm.new(); bm.from_mesh(me)
+            _bm.ops.remove_doubles(bm, verts=bm.verts[:], dist=0.0006)
+            nm_e = [e for e in bm.edges if len(e.link_faces) > 2]
+            if nm_e:
+                _bm.ops.split_edges(bm, edges=nm_e)
+            bm.to_mesh(me); bm.free(); me.update()
+        except Exception as ex:
+            print('weld failed:', ex)
         ob = bpy.data.objects.new(self.name, me)
         (self.coll or bpy.context.scene.collection).objects.link(ob)
         return ob
@@ -241,10 +315,12 @@ def cyl(acc, cx, cz, y0, y1, r, mat='wood_red', seg=12, rtop=None, smooth=True, 
     if rtop is None: rtop = r
     ring0 = [(cx + r * math.cos(2 * math.pi * i / seg), y0, cz + r * math.sin(2 * math.pi * i / seg)) for i in range(seg)]
     ring1 = [(cx + rtop * math.cos(2 * math.pi * i / seg), y1, cz + rtop * math.sin(2 * math.pi * i / seg)) for i in range(seg)]
+    uc = 1.8
     for i in range(seg):
         j = (i + 1) % seg
         add_quad(acc, ring0[i], ring0[j], ring1[j], ring1[i], mat,
-                 [(i / seg, 0), ((i + 1) / seg, 0), ((i + 1) / seg, 1), (i / seg, 1)] if uvs else None, smooth)
+                 [(i / seg * uc, y0 / 1.5), ((i + 1) / seg * uc, y0 / 1.5),
+                  ((i + 1) / seg * uc, y1 / 1.5), (i / seg * uc, y1 / 1.5)], smooth)
     if caps:
         # top cap (fan)
         for i in range(1, seg - 1):
@@ -272,7 +348,7 @@ def uvsphere(acc, cx, cy, cz, rx, ry, rz, mat, seg=10, rings=6, smooth=True):
 
 
 _ICO_CACHE = {}
-def ico(acc, cx, cy, cz, rx, ry, rz, mat, subdiv=1, smooth=True, jitter=0.0, rnd=None):
+def ico(acc, cx, cy, cz, rx, ry, rz, mat, subdiv=1, smooth=True, jitter=0.0, rnd=None, rot=None):
     """Low-poly icosphere, scaled."""
     key = subdiv
     if key not in _ICO_CACHE:
@@ -284,11 +360,20 @@ def ico(acc, cx, cy, cz, rx, ry, rz, mat, subdiv=1, smooth=True, jitter=0.0, rnd
         _ICO_CACHE[key] = (vs, fs)
     vs, fs = _ICO_CACHE[key]
     pts = []
-    for v in vs:
-        j = 1.0
-        if rnd is not None and jitter:
-            j = 1.0 + rnd.uniform(-jitter, jitter)
-        pts.append((cx + v[0] * rx * j, cy + v[1] * ry * j, cz + v[2] * rz * j))
+    if rot is not None:
+        R = Euler(rot, 'XYZ').to_matrix()
+        for v in vs:
+            j = 1.0
+            if rnd is not None and jitter:
+                j = 1.0 + rnd.uniform(-jitter, jitter)
+            q = R @ Vector((v[0] * rx * j, v[1] * ry * j, v[2] * rz * j))
+            pts.append((cx + q.x, cy + q.y, cz + q.z))
+    else:
+        for v in vs:
+            j = 1.0
+            if rnd is not None and jitter:
+                j = 1.0 + rnd.uniform(-jitter, jitter)
+            pts.append((cx + v[0] * rx * j, cy + v[1] * ry * j, cz + v[2] * rz * j))
     for f in fs:
         acc.face([pts[i] for i in f], mat, None, smooth)
 
@@ -323,10 +408,16 @@ def tube(acc, pts, r, mat, sides=4, smooth=False, caps=True, radii=None):
             a = 2 * math.pi * k / sides
             ring.append(tuple(p + n1 * (rr * math.cos(a)) + n2 * (rr * math.sin(a))))
         rings.append(ring)
+    cum = [0.0]
+    for i in range(1, len(P)):
+        cum.append(cum[-1] + (P[i] - P[i - 1]).length)
     for i in range(len(rings) - 1):
+        v0 = cum[i] / 1.15; v1 = cum[i + 1] / 1.15
         for k in range(sides):
             k2 = (k + 1) % sides
-            add_quad(acc, rings[i][k], rings[i][k2], rings[i + 1][k2], rings[i + 1][k], mat, None, smooth)
+            u0 = k / sides * 1.6; u1 = (k + 1) / sides * 1.6
+            add_quad(acc, rings[i][k], rings[i][k2], rings[i + 1][k2], rings[i + 1][k],
+                     mat, [(u0, v0), (u1, v0), (u1, v1), (u0, v1)], smooth)
     if caps:
         acc.face([rings[0][k] for k in range(sides)][::-1], mat, None, smooth)
         acc.face(rings[-1], mat, None, smooth)
@@ -356,12 +447,15 @@ def extrude_profile(acc, prof, y_axis, thickness, mat, axis='x'):
 # ------------------------------------------------------------------ roofs
 def _roof_ring(acc, cx, cz, W1, D1, y1, W2, D2, y2, mat='roof_yellow',
                nr=6, lift=0.9, power=1.5, uvm=2.6, vvm=3.0, ns=None,
-               add_eave_board=True, eave_mat='wood_dark'):
+               add_eave_board=True, eave_mat='wood_dark', tiles=True, pitch=0.42, amp=0.085):
     """Lofted ring roof (skirt / lower eave).  Outer rect (W1,D1) at y1 -> inner (W2,D2) at y2."""
     e = (D1 - D2) / 2.0
     if ns is None:
-        ns = max(4, min(40, int(round(W1 / 1.4))))
-    nsz = max(4, min(30, int(round(D1 / 1.4))))
+        ns = max(8, int(round(W1 / pitch))) if tiles else max(4, min(40, int(round(W1 / 1.4))))
+    nsz = max(8, int(round(D1 / pitch))) if tiles else max(4, min(30, int(round(D1 / 1.4))))
+    if tiles:
+        if ns % 2: ns += 1
+        if nsz % 2: nsz += 1
     # approximate slope length for v coordinate
     slope = math.hypot(e, y2 - y1) + 0.01
 
@@ -394,6 +488,9 @@ def _roof_ring(acc, cx, cz, W1, D1, y1, W2, D2, y2, mat='roof_yellow',
                 t1 = -1 + 2.0 * (k + 1) / nsd
                 p00 = rp(i, t0, side); p01 = rp(i, t1, side)
                 p10 = rp(i + 1, t0, side); p11 = rp(i + 1, t1, side)
+                if tiles and (k % 2 == 1):
+                    p00 = (p00[0], p00[1] + amp, p00[2]); p01 = (p01[0], p01[1] + amp, p01[2])
+                    p10 = (p10[0], p10[1] + amp, p10[2]); p11 = (p11[0], p11[1] + amp, p11[2])
                 if side in 'SN':
                     u0 = (cx + t0 * (W1 / 2)) / uvm; u1 = (cx + t1 * (W1 / 2)) / uvm
                 else:
@@ -465,7 +562,7 @@ def roof_hip(acc, cx, cz, W, D, y_eave, y_ridge, mat='roof_yellow',
 
 def roof_xieshan(acc, cx, cz, W, D, y_eave, y_ridge, mat='roof_yellow',
                  ridge_mat='ridge_yellow', gable_mat='wood_red',
-                 setback=None, lift=0.9, power=1.45, nr=5, ornament=True):
+                 setback=None, lift=0.9, power=1.45, nr=5, ornament=True, tiles=True, pitch=0.42, amp=0.08):
     """Hip-and-gable (歇山) roof.  W along X, D along Z."""
     if setback is None:
         setback = max(0.8, D * 0.24)
@@ -480,16 +577,21 @@ def roof_xieshan(acc, cx, cz, W, D, y_eave, y_ridge, mat='roof_yellow',
     def gy(z):
         t = abs(z) / (D2 / 2)
         return y_ridge - (y_ridge - y_g) * (t ** power)
+    _nt = max(6, int(round(W2 / pitch))) if tiles else 1
+    if tiles and _nt % 2: _nt += 1
     for i in range(nz):
         z0 = -D2 / 2 + D2 * i / nz
         z1 = -D2 / 2 + D2 * (i + 1) / nz
         y0 = gy(z0); y1 = gy(z1)
         v0 = (i / nz) * math.hypot(D2 / 2, y_ridge - y_g) / 3.0
         v1 = ((i + 1) / nz) * math.hypot(D2 / 2, y_ridge - y_g) / 3.0
-        u0 = (cx - W2 / 2) / 2.6; u1 = (cx + W2 / 2) / 2.6
-        add_quad(acc, (cx - W2 / 2, y0, cz + z0), (cx + W2 / 2, y0, cz + z0),
-                 (cx + W2 / 2, y1, cz + z1), (cx - W2 / 2, y1, cz + z1), mat,
-                 [(u0, v0), (u1, v0), (u1, v1), (u0, v1)], smooth=True)
+        for kk in range(_nt):
+            xa = cx - W2 / 2 + W2 * kk / _nt
+            xb = cx - W2 / 2 + W2 * (kk + 1) / _nt
+            bump = amp if (tiles and kk % 2 == 1) else 0.0
+            add_quad(acc, (xa, y0 + bump, cz + z0), (xb, y0 + bump, cz + z0),
+                     (xb, y1 + bump, cz + z1), (xa, y1 + bump, cz + z1), mat,
+                     [(xa / 2.6, v0), (xb / 2.6, v0), (xb / 2.6, v1), (xa / 2.6, v1)], smooth=True)
     # gable triangles at x=±W2/2
     for sx in (-1, 1):
         gx = cx + sx * W2 / 2
@@ -545,22 +647,27 @@ def roof_xieshan(acc, cx, cz, W, D, y_eave, y_ridge, mat='roof_yellow',
 
 def roof_gable(acc, cx, cz, W, D, y_eave, y_ridge, mat='roof_grey',
                gable_mat='wall_red', ridge_mat='ridge_grey', power=1.4,
-               ornament=False, curl=0.0):
+               ornament=False, curl=0.0, tiles=True, pitch=0.42, amp=0.08):
     """Two-slope gable (硬山/悬山/卷棚) roof."""
     nz = max(4, min(16, int(round(D / 1.2))))
     def gy(z):
         t = min(1.0, abs(z) / (D / 2))
         return y_ridge - (y_ridge - y_eave) * (t ** power)
+    _nt = max(6, int(round(W / pitch))) if tiles else 1
+    if tiles and _nt % 2: _nt += 1
     for i in range(nz):
         z0 = -D / 2 + D * i / nz
         z1 = -D / 2 + D * (i + 1) / nz
         y0 = gy(z0); y1 = gy(z1)
         v0 = (i / nz) * math.hypot(D / 2, y_ridge - y_eave) / 3.0
         v1 = ((i + 1) / nz) * math.hypot(D / 2, y_ridge - y_eave) / 3.0
-        u0 = (cx - W / 2) / 2.6; u1 = (cx + W / 2) / 2.6
-        add_quad(acc, (cx - W / 2, y0, cz + z0), (cx + W / 2, y0, cz + z0),
-                 (cx + W / 2, y1, cz + z1), (cx - W / 2, y1, cz + z1), mat,
-                 [(u0, v0), (u1, v0), (u1, v1), (u0, v1)], smooth=True)
+        for kk in range(_nt):
+            xa = cx - W / 2 + W * kk / _nt
+            xb = cx - W / 2 + W * (kk + 1) / _nt
+            bump = amp if (tiles and kk % 2 == 1) else 0.0
+            add_quad(acc, (xa, y0 + bump, cz + z0), (xb, y0 + bump, cz + z0),
+                     (xb, y1 + bump, cz + z1), (xa, y1 + bump, cz + z1), mat,
+                     [(xa / 2.6, v0), (xb / 2.6, v0), (xb / 2.6, v1), (xa / 2.6, v1)], smooth=True)
     # gable end walls
     for sx in (-1, 1):
         gx = cx + sx * (W / 2 - 0.02)
@@ -843,84 +950,162 @@ def stele(acc, x, z, w=1.05, h=3.4, tex=None, facing='south', plain_mat='stone_d
                      tex, [(0, 0), (1, 0), (1, 0.94), (0, 0.94)])
 
 
+_LEAF_MAT = {'cypress': 'leaf_cypress', 'huai': 'leaf_huai', 'tanghuai': 'leaf_huai',
+             'hanbai': 'leaf_cypress', 'pine': 'leaf_pine'}
+
+
+def _leaf_card(acc, c, size, mat, rnd, elong=1.0):
+    """One alpha-textured leaf spray card with a random orientation."""
+    n = Vector((rnd.uniform(-1, 1), rnd.uniform(-0.35, 1.1), rnd.uniform(-1, 1)))
+    if n.length < 1e-3:
+        n = Vector((0, 1, 0))
+    n.normalize()
+    a = n.cross(Vector((0.0, 1.0, 0.0)))
+    if a.length < 1e-3:
+        a = Vector((1.0, 0.0, 0.0))
+    a.normalize()
+    bb = n.cross(a); bb.normalize()
+    w = size * 0.5; h = size * 0.5 * elong
+    c = Vector(c)
+    p0 = c - a * w - bb * h; p1 = c + a * w - bb * h; p2 = c + a * w + bb * h; p3 = c - a * w + bb * h
+    add_quad(acc, tuple(p0), tuple(p1), tuple(p2), tuple(p3), mat,
+             [(0, 0), (1, 0), (1, 1), (0, 1)], smooth=False)
+
+
 def tree(acc, x, z, kind='cypress', s=1.0, seed=0, y0=0.0):
-    """Procedural ancient tree: cypress / huai / hanbai / tanghuai."""
+    """Round-2 realistic ancient tree: curved trunk + branches (bark PBR) + alpha leaf-spray cards."""
     rnd = random.Random(seed)
-    if kind == 'cypress':
-        h = (10.5 + rnd.random() * 2.5) * s
-        r0 = 0.42 * s
-        seg = 6
-        pts = [(x, y0, z)]
-        lean = rnd.uniform(-0.8, 0.8) * s
-        lean2 = rnd.uniform(-0.8, 0.8) * s
-        for k in range(1, seg + 1):
-            t = k / seg
-            pts.append((x + lean * t * t + rnd.uniform(-0.25, 0.25) * s, y0 + h * 0.72 * t,
-                        z + lean2 * t * t + rnd.uniform(-0.25, 0.25) * s))
-        radii = [r0 * (1 - 0.78 * k / seg) for k in range(seg + 1)]
-        tube(acc, pts, r0, 'bark', sides=7, smooth=True, radii=radii)
-        # main branches
-        nb = 4
-        for b in range(nb):
-            t = 0.35 + 0.5 * b / (nb - 1)
-            i = min(seg - 1, int(t * seg))
-            base = pts[i]
-            ang = rnd.uniform(0, 2 * math.pi)
-            bl = rnd.uniform(1.6, 2.8) * s
-            bpts = [base, (base[0] + math.cos(ang) * bl * 0.5, base[1] + rnd.uniform(0.3, 0.8) * s, base[2] + math.sin(ang) * bl * 0.5),
-                    (base[0] + math.cos(ang) * bl, base[1] + rnd.uniform(0.6, 1.6) * s, base[2] + math.sin(ang) * bl)]
-            tube(acc, bpts, 0.13 * s, 'bark', sides=5, radii=[0.16 * s, 0.10 * s, 0.05 * s])
-        # foliage clumps
-        nc = 7
-        for c in range(nc):
-            t = 0.55 + 0.45 * c / (nc - 1)
-            i = min(seg, max(1, int(t * seg)))
-            bx, by, bz = pts[i]
-            rx = rnd.uniform(1.3, 2.0) * s; ry = rnd.uniform(1.5, 2.6) * s
-            ico(acc, bx + rnd.uniform(-1.3, 1.3) * s, by + rnd.uniform(0.2, 1.2) * s,
-                bz + rnd.uniform(-1.3, 1.3) * s, rx, ry, rx,
-                rnd.choice(['foliage_a', 'foliage_b', 'foliage_b']), 2, True, 0.15, rnd)
-    elif kind in ('huai', 'tanghuai'):
-        h = (10.0 + rnd.random() * 2.0) * s
-        # thick gnarled trunk
-        r0 = 0.62 * s if kind == 'huai' else 0.8 * s
-        pts = [(x, y0, z), (x + 0.2 * s, y0 + 1.5 * s, z - 0.15 * s),
-               (x - 0.1 * s, y0 + 3.0 * s, z + 0.1 * s), (x + 0.25 * s, y0 + 4.4 * s, z)]
-        tube(acc, pts, r0, 'bark', sides=8, smooth=True, radii=[r0, r0 * 0.85, r0 * 0.72, r0 * 0.55])
-        for b in range(4):
-            ang = 0.7 + b * 1.6 + rnd.uniform(-0.2, 0.2)
-            bx = x + math.cos(ang) * 2.4 * s; bz = z + math.sin(ang) * 2.4 * s
-            by = y0 + (4.6 + rnd.uniform(0, 1.2)) * s
-            tube(acc, [pts[-1], (x + math.cos(ang) * 1.2 * s, by, z + math.sin(ang) * 1.2 * s), (bx, by + 1.4 * s, bz)],
-                 0.26 * s, 'bark', sides=6, radii=[0.32 * s, 0.2 * s, 0.1 * s])
-            for k in range(3):
-                ico(acc, bx + rnd.uniform(-1.6, 1.6) * s, by + rnd.uniform(1.4, 2.6) * s,
-                    bz + rnd.uniform(-1.6, 1.6) * s, rnd.uniform(2.0, 3.2) * s, rnd.uniform(1.5, 2.2) * s,
-                    rnd.uniform(2.0, 3.2) * s, rnd.choice(['foliage_b', 'foliage_c']), 2, True, 0.18, rnd)
-        ico(acc, x, y0 + 7.6 * s, z, 3.3 * s, 2.0 * s, 3.3 * s, 'foliage_b', 2, True, 0.18, rnd)
+    leaf = _LEAF_MAT.get(kind, 'leaf_cypress')
+    leafscale = 1.0
+    if kind == 'huai':
+        leafscale = 1.35
     elif kind == 'hanbai':
-        # gnarled, partly hollow, leaning twin 汉柏
-        h = (11.0 + rnd.random() * 1.5) * s
-        pts = [(x, y0, z), (x + 0.45 * s, y0 + 1.6 * s, z - 0.25 * s), (x + 0.2 * s, y0 + 3.4 * s, z),
-               (x + 1.3 * s, y0 + 5.4 * s, z + 0.4 * s), (x + 1.9 * s, y0 + 7.2 * s, z + 0.2 * s)]
-        tube(acc, pts, 0.62 * s, 'bark', sides=8, smooth=True, radii=[0.72 * s, 0.58 * s, 0.45 * s, 0.32 * s, 0.16 * s])
-        pts2 = [(x + 0.15 * s, y0 + 2.2 * s, z), (x - 0.9 * s, y0 + 4.2 * s, z - 0.3 * s), (x - 1.2 * s, y0 + 6.4 * s, z - 0.5 * s)]
-        tube(acc, pts2, 0.34 * s, 'bark', sides=6, smooth=True, radii=[0.34 * s, 0.24 * s, 0.1 * s])
-        for i in range(5):
-            ang = i * 1.4 + 0.4
-            cx0 = x + math.cos(ang) * 2.3 * s; cz0 = z + math.sin(ang) * 2.3 * s
-            ico(acc, cx0, y0 + (7.2 + rnd.uniform(0, 1.6)) * s, cz0, rnd.uniform(1.5, 2.3) * s,
-                rnd.uniform(1.0, 1.6) * s, rnd.uniform(1.5, 2.3) * s, 'foliage_a', 2, True, 0.2, rnd)
+        leafscale = 1.15
+
+    def card(c, size):
+        _leaf_card(acc, c, size * leafscale, leaf, rnd, rnd.uniform(0.85, 1.2))
+
+    def make_branch(p0, dirv, length, r0, r1, depth, maxdepth):
+        pts = [Vector(p0)]
+        d = Vector(dirv).normalized()
+        p = Vector(p0)
+        ng = 3
+        for i in range(ng):
+            d = (d + Vector((rnd.uniform(-0.30, 0.30), rnd.uniform(-0.10, 0.28), rnd.uniform(-0.30, 0.30)))).normalized()
+            p = p + d * (length / ng)
+            pts.append(p.copy())
+        radii = [r0 + (r1 - r0) * i / ng for i in range(ng + 1)]
+        tube(acc, [tuple(q) for q in pts], r0, 'bark', sides=6 if depth == 0 else 5, smooth=True, radii=radii)
+        if depth < maxdepth:
+            nchild = 2 + (1 if rnd.random() < 0.45 else 0)
+            for c in range(nchild):
+                t = 0.42 + 0.52 * c / max(1, nchild - 1)
+                idx = min(ng, max(1, int(t * ng)))
+                cp = pts[idx]
+                cd = (d + Vector((rnd.uniform(-0.85, 0.85), rnd.uniform(0.0, 0.65), rnd.uniform(-0.85, 0.85)))).normalized()
+                make_branch(cp, cd, length * rnd.uniform(0.42, 0.68), max(0.02, radii[idx] * 0.72),
+                            0.015, depth + 1, maxdepth)
+        # leaf sprays: denser on terminal branches
+        if depth >= maxdepth - 1:
+            nc = 3 + (1 if depth == maxdepth else 0)
+            for k in range(nc):
+                t = rnd.uniform(0.35, 1.0)
+                idx = min(ng, int(t * ng))
+                c = pts[idx] + Vector((rnd.uniform(-0.55, 0.55), rnd.uniform(-0.25, 0.55), rnd.uniform(-0.55, 0.55))) * s
+                card(c, rnd.uniform(1.25, 2.05) * s)
+        else:
+            for k in range(2):
+                c = pts[-1] + Vector((rnd.uniform(-0.5, 0.5), rnd.uniform(-0.2, 0.5), rnd.uniform(-0.5, 0.5))) * s
+                card(c, rnd.uniform(1.15, 1.8) * s)
+        return pts[-1]
+
+    def root_flare(rad):
+        for k in range(4):
+            ang = rnd.uniform(0, 2 * math.pi) if k else 0.6
+            p1 = Vector((x + math.cos(ang) * 0.5 * s, y0 + 0.5 * s, z + math.sin(ang) * 0.5 * s))
+            p2 = Vector((x + math.cos(ang) * 1.0 * s, y0 + 0.18 * s, z + math.sin(ang) * 1.0 * s))
+            p3 = Vector((x + math.cos(ang) * 1.5 * s, y0 - 0.05, z + math.sin(ang) * 1.5 * s))
+            tube(acc, [(x, y0 + 0.02, z), tuple(p1), tuple(p2), tuple(p3)], rad * 0.55, 'bark',
+                 sides=6, smooth=True, radii=[rad * 0.8, rad * 0.55, rad * 0.28, rad * 0.08])
+
+    if kind == 'cypress':
+        h = (10.2 + rnd.random() * 2.4) * s
+        lean = Vector((rnd.uniform(-0.7, 0.7) * s, 0, rnd.uniform(-0.7, 0.7) * s))
+        tp = [Vector((x, y0, z))]
+        for i in range(1, 6):
+            t = i / 5.0
+            tp.append(Vector((x + lean.x * t * t + rnd.uniform(-0.18, 0.18) * s, y0 + h * 0.70 * t,
+                              z + lean.z * t * t + rnd.uniform(-0.18, 0.18) * s)))
+        radii = [0.46 * s * (1 - 0.72 * i / 5.0) for i in range(6)]
+        tube(acc, [tuple(q) for q in tp], radii[0], 'bark', sides=8, smooth=True, radii=radii)
+        root_flare(0.46 * s)
+        nb = rnd.randint(6, 9)
+        for bi in range(nb):
+            t = 0.30 + 0.66 * bi / max(1, nb - 1)
+            idx = min(5, max(1, int(t * 5)))
+            ang = rnd.uniform(0, 2 * math.pi)
+            el = rnd.uniform(0.12, 0.62)
+            dv = Vector((math.cos(ang) * math.cos(el), math.sin(el), math.sin(ang) * math.cos(el)))
+            make_branch(tp[idx], dv, rnd.uniform(1.5, 2.6) * s, 0.13 * s, 0.025 * s, 0, 2 if bi % 2 == 0 else 1)
+    elif kind in ('huai', 'tanghuai'):
+        h = (10.5 + rnd.random() * 2.0) * s
+        r0 = 0.66 * s if kind == 'huai' else 0.78 * s
+        # short bole, then 2-3 co-dominant limbs
+        bole_end = Vector((x + rnd.uniform(-0.3, 0.3) * s, y0 + h * 0.34, z + rnd.uniform(-0.3, 0.3) * s))
+        tp = [Vector((x, y0, z)), Vector((x + 0.15 * s, y0 + h * 0.16, z - 0.1 * s)),
+              Vector((x - 0.1 * s, y0 + h * 0.25, z + 0.1 * s)), bole_end]
+        tube(acc, [tuple(q) for q in tp], r0, 'bark', sides=8, smooth=True,
+             radii=[r0, r0 * 0.86, r0 * 0.78, r0 * 0.68])
+        root_flare(r0)
+        nl = rnd.randint(3, 5)
+        for li in range(nl):
+            ang = 2 * math.pi * li / nl + rnd.uniform(-0.3, 0.3)
+            el = rnd.uniform(0.35, 0.95)
+            dv = Vector((math.cos(ang) * math.cos(el), math.sin(el), math.sin(ang) * math.cos(el)))
+            make_branch(bole_end if li else tp[2], dv, rnd.uniform(2.4, 3.8) * s, 0.28 * s, 0.03 * s, 0, 2)
+    elif kind == 'hanbai':
+        # two gnarled leaning stems, hollow-looking trunk, sparse crown + dead branch
+        h = (10.5 + rnd.random() * 1.5) * s
+        t1 = [Vector((x, y0, z)), Vector((x + 0.45 * s, y0 + 1.5 * s, z - 0.25 * s)),
+              Vector((x + 0.25 * s, y0 + 3.2 * s, z + 0.05 * s)), Vector((x + 1.1 * s, y0 + 5.1 * s, z + 0.3 * s)),
+              Vector((x + 1.7 * s, y0 + 6.7 * s, z + 0.2 * s)), Vector((x + 2.0 * s, y0 + 8.0 * s, z + 0.1 * s))]
+        tube(acc, [tuple(q) for q in t1], 0.62 * s, 'bark', sides=9, smooth=True,
+             radii=[0.78 * s, 0.6 * s, 0.48 * s, 0.34 * s, 0.22 * s, 0.1 * s])
+        t2 = [Vector((x + 0.12 * s, y0 + 1.9 * s, z)), Vector((x - 0.8 * s, y0 + 3.7 * s, z - 0.3 * s)),
+              Vector((x - 1.1 * s, y0 + 5.5 * s, z - 0.4 * s)), Vector((x - 0.6 * s, y0 + 6.8 * s, z - 0.2 * s))]
+        tube(acc, [tuple(q) for q in t2], 0.36 * s, 'bark', sides=7, smooth=True,
+             radii=[0.4 * s, 0.28 * s, 0.18 * s, 0.08 * s])
+        root_flare(0.66 * s)
+        # limbs from stem 1
+        for li in range(4):
+            tt = 0.45 + 0.13 * li
+            idx = min(4, 1 + int(tt * 4))
+            ang = rnd.uniform(0, 2 * math.pi)
+            el = rnd.uniform(0.2, 0.6)
+            dv = Vector((math.cos(ang) * math.cos(el), math.sin(el), math.sin(ang) * math.cos(el)))
+            make_branch(t1[idx], dv, rnd.uniform(1.4, 2.4) * s, 0.14 * s, 0.025 * s, 0, 1)
+        make_branch(t2[-1], Vector((0.3, 0.8, 0.1)), 1.8 * s, 0.12 * s, 0.02 * s, 0, 1)
         # exposed dead branch
-        tube(acc, [(x - 0.9 * s, y0 + 4.2 * s, z - 0.3 * s), (x - 2.5 * s, y0 + 5.0 * s, z - 0.2 * s),
-                   (x - 3.4 * s, y0 + 5.8 * s, z + 0.3 * s)], 0.1 * s, 'bark', sides=4)
+        tube(acc, [(x - 0.8 * s, y0 + 3.6 * s, z - 0.3 * s), (x - 2.2 * s, y0 + 4.2 * s, z - 0.4 * s),
+                   (x - 3.1 * s, y0 + 5.0 * s, z - 0.1 * s), (x - 3.4 * s, y0 + 5.6 * s, z + 0.3 * s)],
+             0.09 * s, 'bark', sides=5, smooth=True, radii=[0.11 * s, 0.08 * s, 0.05 * s, 0.02 * s])
+        for k in range(8):
+            c = Vector((x + rnd.uniform(-2.6, 2.6) * s, y0 + (7.4 + rnd.uniform(0, 2.0)) * s,
+                        z + rnd.uniform(-2.0, 2.0) * s))
+            card(c, rnd.uniform(1.25, 1.9) * s)
     elif kind == 'pine':
-        h = (8.0 + rnd.random() * 2.0) * s
-        pts = [(x, y0, z), (x + 0.3 * s, y0 + h * 0.4, z), (x - 0.2 * s, y0 + h * 0.7, z + 0.2 * s), (x + 0.2 * s, y0 + h, z)]
-        tube(acc, pts, 0.35 * s, 'bark', sides=6, smooth=True, radii=[0.42 * s, 0.3 * s, 0.2 * s, 0.08 * s])
-        for k in range(5):
-            ico(acc, x + rnd.uniform(-2, 2) * s, y0 + h * (0.55 + 0.1 * k), z + rnd.uniform(-2, 2) * s,
-                2.2 * s, 1.2 * s, 2.2 * s, rnd.choice(['foliage_a', 'foliage_b']), 2, True, 0.2, rnd)
+        h = (8.5 + rnd.random() * 2.0) * s
+        tp = [Vector((x, y0, z)), Vector((x + 0.3 * s, y0 + h * 0.35, z)), Vector((x - 0.2 * s, y0 + h * 0.65, z + 0.2 * s)),
+              Vector((x + 0.2 * s, y0 + h * 0.9, z))]
+        tube(acc, [tuple(q) for q in tp], 0.38 * s, 'bark', sides=7, smooth=True,
+             radii=[0.42 * s, 0.32 * s, 0.22 * s, 0.08 * s])
+        root_flare(0.38 * s)
+        for li in range(5):
+            t = 0.35 + 0.12 * li
+            idx = min(3, int(t * 3) + 1)
+            ang = rnd.uniform(0, 2 * math.pi)
+            dv = Vector((math.cos(ang), rnd.uniform(0.05, 0.35), math.sin(ang)))
+            make_branch(tp[idx], dv, rnd.uniform(1.6, 2.8) * s, 0.11 * s, 0.02 * s, 0, 1)
 
 
 def rock(acc, x, z, s=1.0, seed=0, mat='stone_dark'):

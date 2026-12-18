@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-18T12:22:40.010Z",
+  "updatedAt": "2026-12-18T13:03:12.922Z",
   "entries": [
     {
       "iteration": 7,
@@ -108,6 +108,103 @@
         }
       ],
       "summary": "M1 pilot iter-07: axis-correct, reference-readable complex; residual stylisation accepted for pilot gate"
+    },
+    {
+      "iteration": 12,
+      "at": "2026-12-18T13:03:12.922Z",
+      "defects": [
+        {
+          "id": "D-01",
+          "priority": "P1",
+          "observation": "Round-1 元君 statue read as stacked yellow blobs; rebuilt as seated sculpture with face (brows/eyes/nose/lips/urna/ears), 凤冠 crown with crest+wings+pearl curtain, robe folds/sash/collar, folded sleeves/hands + 如意, lotus throne, double halo torus + flame rays + glow, refined 2 attendants, murals, banners, flagstone floor, warm point lights, candles + smoke.",
+          "area": "interior",
+          "evidence": [
+            "renders/cameras/interior.png"
+          ],
+          "status": "fixed"
+        },
+        {
+          "id": "D-02",
+          "priority": "P1",
+          "observation": "Flat colours replaced with seamless PBR: 33 albedo + 33 normal + 33 roughness maps; GLB now 70 baseColorTexture / 60 normalTexture / 28 metallicRoughnessTexture / 6 emissive materials; 3 MASK leaf materials and 4 BLEND fx materials.",
+          "area": "materials",
+          "evidence": [
+            "deliverables/hongmengong.glb; _glbcheck.py"
+          ],
+          "status": "fixed"
+        },
+        {
+          "id": "D-03",
+          "priority": "P1",
+          "observation": "Blob canopies replaced by species-specific old trees (cypress / pine / huai): gnarled multi-segment trunks + buttress roots + burls, tiered limbs and twigs, alpha leaf-card sprays (3 leaf card textures).",
+          "area": "trees",
+          "evidence": [
+            "renders/cameras/overview.png; renders/cameras/archways.png"
+          ],
+          "status": "fixed"
+        },
+        {
+          "id": "D-04",
+          "priority": "P1",
+          "observation": "Audit applied: traditional glyphs + right-to-left horizontal layout (門紅/閣雲飛/宮門紅/步初巖瞻/處臨登子孔/階天/門天一); couplet order (素王 east/right); added 红门宫坊联 萬壑泉聲沉寶磬/千峰雲影護禪關, 天阶坊联 人間靈應無雙境/天下巍巖第一山, 一天门 side steles 天下奇觀/盤路起工處, 第一山碑陰 入雲有路, 飛雲閣 梯雲/蓬元洞天/普門圓應, 红门宫坊落款.",
+          "area": "inscriptions",
+          "evidence": [
+            "research/v2/inscriptions.md; renders/cameras/detail.png; renders/cameras/archways.png"
+          ],
+          "status": "fixed"
+        },
+        {
+          "id": "D-05",
+          "priority": "P2",
+          "observation": "Interior floor no longer giant blotches: dedicated 0.75 m-style flagstone texture + normal map (own UV scale) + gold-edged red carpet.",
+          "area": "floors",
+          "evidence": [
+            "renders/cameras/interior.png"
+          ],
+          "status": "fixed"
+        },
+        {
+          "id": "D-06",
+          "priority": "P2",
+          "observation": "碧霞元君/侍者 are procedural artistic reconstructions (no photo or statue reference available); faces are simplified and may still look soft at 1:1 close-up; not a portrait or a survey.",
+          "area": "sculpture",
+          "evidence": [
+            "renders/cameras/interior.png"
+          ],
+          "status": "accepted"
+        },
+        {
+          "id": "D-07",
+          "priority": "P2",
+          "observation": "飛雲閣 plaque order RTL is by tradition (photo overexposed); 泰山聖母/顯佑萬方 side assignment unverified (no photo); 元君殿/彌勒殿/且止亭/合雲亭/更衣亭/南穿堂/彌勒院 are gazetteer building names used as assumed labels, not attested plaque text; 普門圓應 placed on north face is an estimate.",
+          "area": "inscriptions",
+          "evidence": [
+            "research/v2/inscriptions.md"
+          ],
+          "status": "accepted"
+        },
+        {
+          "id": "D-08",
+          "priority": "P2",
+          "observation": "Leaf cards are stylised procedural textures (cypress/pine/huai sprays) — readable species difference and branch tiers but not botanical; LOD/instancing not yet applied in this GLB.",
+          "area": "trees",
+          "evidence": [
+            "renders/cameras/overview.png"
+          ],
+          "status": "accepted"
+        },
+        {
+          "id": "D-09",
+          "priority": "P3",
+          "observation": "Courtyard spacing, wall lines, elevations, rocks, stream remain estimated (±2–3 m); 合雲亭/道房 etc reconstructed per gazetteer text; no 合山会记碑 26 通 / 小泰山 / 汉柏第一.",
+          "area": "context",
+          "evidence": [
+            "research/v2/hongmengong-model.md"
+          ],
+          "status": "accepted"
+        }
+      ],
+      "summary": "R2: PBR maps (normal/roughness/emissive), leaf-card old trees, refined 元君 sculpture/halo interior, audit-driven inscriptions"
     }
   ]
 }

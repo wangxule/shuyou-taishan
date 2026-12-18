@@ -1,36 +1,23 @@
-# -*- coding: utf-8 -*-
-import json, struct, os
+import json, struct
 p = r"D:\project\opensource\shuyou-taishan\models\v2\projects\hongmengong\deliverables\hongmengong.glb"
-with open(p, "rb") as f:
-    data = f.read()
-magic, ver, total = struct.unpack_from("<4sII", data, 0)
-off = 12
-chunks = []
-while off < len(data):
-    clen, ctype = struct.unpack_from("<I4s", data, off)
-    chunks.append((ctype, data[off+8:off+8+clen]))
-    off += 8 + clen
-js = json.loads(chunks[0][1].decode("utf-8"))
-print("glb bytes", len(data), "version", ver, "chunks", [c[0].decode() for c in chunks])
-print("asset", js.get("asset"))
-print("scenes", len(js.get("scenes", [])), "nodes", len(js.get("nodes", [])), "meshes", len(js.get("meshes", [])))
-print("materials", len(js.get("materials", [])), "textures", len(js.get("textures", [])), "images", len(js.get("images", [])))
-print("accessors", len(js.get("accessors", [])), "bufferViews", len(js.get("bufferViews", [])))
-tris = 0; verts = 0; prims = 0
-for m in js.get("meshes", []):
-    for pr in m.get("primitives", []):
-        prims += 1
-        if "indices" in pr:
-            tris += js["accessors"][pr["indices"]]["count"] // 3
-        else:
-            tris += js["accessors"][pr["attributes"]["POSITION"]]["count"] // 3
-        verts += js["accessors"][pr["attributes"]["POSITION"]]["count"]
-print("triangles", tris, "vertices(prim-split)", verts, "primitives", prims)
-print("has COLOR_0:", any("COLOR_0" in pr.get("attributes", {}) for m in js["meshes"] for pr in m["primitives"]))
-print("has TEXCOORD_0:", any("TEXCOORD_0" in pr.get("attributes", {}) for m in js["meshes"] for pr in m["primitives"]))
-print("images:", [(im.get("mimeType"), im.get("name", "")[:30]) for im in js.get("images", [])][:60])
-print("node names sample:", [n.get("name") for n in js["nodes"][:100] if n.get("name")][:60])
-print("empty nodes (no mesh/camera):", [n.get("name") for n in js["nodes"] if "mesh" not in n][:40])
+d = open(p,"rb").read()
+jl = struct.unpack_from("<I", d, 12)[0]
+js = json.loads(d[20:20+jl])
+print("bytes", len(d), "nodes", len(js["nodes"]), "meshes", len(js["meshes"]), "materials", len(js["materials"]), "textures", len(js.get("textures",[])), "images", len(js.get("images",[])))
+mats = js["materials"]
+print("baseColorTexture", sum(1 for m in mats if "baseColorTexture" in m.get("pbrMetallicRoughness",{})))
+print("normalTexture", sum(1 for m in mats if "normalTexture" in m))
+print("metallicRoughnessTexture", sum(1 for m in mats if "metallicRoughnessTexture" in m.get("pbrMetallicRoughness",{})))
+print("emissive", sum(1 for m in mats if m.get("emissiveFactor") or "emissiveTexture" in m))
+print("emissive sample", [ (m.get("name"), m.get("emissiveFactor"), m.get("extensions")) for m in mats if m.get("emissiveFactor")][:8])
+print("alphaMode", {a: sum(1 for m in mats if m.get("alphaMode")==a) for a in ("OPAQUE","MASK","BLEND")})
+print("alpha sample", [(m.get("name"), m.get("alphaMode"), m.get("alphaCutoff")) for m in mats if m.get("alphaMode") in ("MASK","BLEND")][:10])
+print("doubleSided", sum(1 for m in mats if m.get("doubleSided")))
 print("extensionsUsed", js.get("extensionsUsed"))
-print("materials sample:", json.dumps(js["materials"][:2])[:800])
-print("doubleSided:", sum(1 for m in js["materials"] if m.get("doubleSided")))
+tris=0
+for m in js["meshes"]:
+    for pr in m["primitives"]:
+        tris += js["accessors"][pr["indices"]]["count"]//3
+print("tris", tris)
+print("node samples new:", [n.get("name") for n in js["nodes"] if n.get("name","").startswith(("Interior_","Stele_","Couplet_","Inscription_","Plaque_"))][:40])
+print("has TEXCOORD_0:", sum(1 for m in js["meshes"] for pr in m["primitives"] if "TEXCOORD_0" in pr.get("attributes",{})), "prims", sum(len(m["primitives"]) for m in js["meshes"]))
