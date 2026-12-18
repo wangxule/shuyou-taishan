@@ -6,6 +6,7 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js'
 import { asset } from '../lib/asset'
 import { clamp, easeInOutCubic } from '../lib/format'
 import type { SceneLayout, Stop } from '../types'
+import { clearSceneDiagnostics, exposeRenderer, markSceneReady } from '../lib/sceneDiagnostics'
 
 interface RouteSceneProps {
   stops: Stop[]
@@ -74,6 +75,7 @@ export function RouteScene({ stops, layout, selectedId, onSelect }: RouteScenePr
       renderer.domElement.style.height = '100%'
       renderer.domElement.setAttribute('aria-label', '红门御道三维沙盘，拖动旋转，滚轮缩放')
       container.appendChild(renderer.domElement)
+      exposeRenderer(renderer)
     } catch (err) {
       setError('当前浏览器无法创建 WebGL 画布。请启用硬件加速或换用现代浏览器。')
       setLoading(false)
@@ -187,6 +189,7 @@ export function RouteScene({ stops, layout, selectedId, onSelect }: RouteScenePr
       setReady(true)
       setLoading(false)
       setProgress(100)
+      markSceneReady()
     }, (event) => {
       if (event.total) setProgress(clamp(Math.round((event.loaded / event.total) * 100), 0, 99))
     }, (err) => {
@@ -256,6 +259,7 @@ export function RouteScene({ stops, layout, selectedId, onSelect }: RouteScenePr
           }
         })
       }
+      clearSceneDiagnostics(renderer)
       renderer?.dispose()
       if (renderer?.domElement?.parentElement === container) container.removeChild(renderer.domElement)
       runtimeRef.current = null
