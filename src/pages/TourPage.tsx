@@ -5,6 +5,7 @@ import { useJson } from '../lib/useJson'
 import { fmtInt } from '../v2/data'
 import { buildCenterlineRuntime } from '../v2/tour/centerline'
 import { chapterBlurb } from '../v2/tour/copy'
+import { buildEssenceTour, ESSENCE_BUILDING_IDS } from '../v2/tour/essence'
 import { TourPlayer } from '../v2/tour/TourPlayer'
 import type { TourData, TourStop } from '../v2/tour/types'
 import { useV2Data } from '../v2/useV2Data'
@@ -28,7 +29,7 @@ const GUIDE_CARDS: Array<{ no: string; title: string; body: string }> = [
   {
     no: '02',
     title: '十八盘，慢慢走',
-    body: '慢十八盘、不紧不慢又十八盘、紧十八盘——三段石阶愈走愈陡，是全程最费脚力、也最值得抬头多看几眼的一段。自动游览走到这里，会明显放慢脚步。',
+    body: '慢十八盘、不紧不慢又十八盘、紧十八盘——三段石阶愈走愈陡，是全程最费脚力、也最值得抬头多看几眼的一段。想细看，可在「全山 26 站」里用第一人称登阶镜头一路走上去。',
   },
   {
     no: '03',
@@ -42,7 +43,7 @@ const GUIDE_CARDS: Array<{ no: string; title: string; body: string }> = [
   },
 ]
 
-/** #/tour — 红门朝圣: a cinematic satellite walk, 26 stop stops and the Zhongtianmen cableway finale. */
+/** #/tour — 云上朝圣: default essence aerial tour (4 traversable buildings) + optional full 26-stop tour. */
 export function TourPage({ initialStopId = null, initialT = null }: TourPageProps) {
   const data = useV2Data()
   const tourState = useJson<TourData>(asset('v2/data/tours/hongmen.json'))
@@ -95,6 +96,12 @@ export function TourPage({ initialStopId = null, initialT = null }: TourPageProp
   const elevMin = tour?.centerline.elevationMinM ?? 154
   const elevMax = tour?.centerline.elevationMaxM ?? 1534
   const totalSec = tour?.totalDurationSec ?? 864
+  const essenceTour = useMemo(() => (tour ? buildEssenceTour(tour) : null), [tour])
+  const essenceTotalSec = essenceTour?.totalDurationSec ?? 395
+  const essenceBuildings = useMemo(() => new Set<string>(ESSENCE_BUILDING_IDS), [])
+  // The mode URL param is read straight from the hash (the router passes stop/t only).
+  const hashModeRaw = new URLSearchParams(window.location.hash.split('?')[1] ?? '').get('mode')
+  const initialMode = hashModeRaw === 'essence' || hashModeRaw === 'full' ? hashModeRaw : null
 
   return (
     <main className="tour-page">
@@ -106,14 +113,21 @@ export function TourPage({ initialStopId = null, initialT = null }: TourPageProp
               <span className="eyebrow__line" />HONGMEN PILGRIMAGE · 红门朝圣
             </p>
             <h1>
-              红门朝圣<span>一步一景，走到日观峰。</span>
+              云上朝圣<span>俯瞰一座山，走进四座古建。</span>
             </h1>
             <p className="tour-hero__lede">
-              从岱庙中轴出发，经红门、中天门、十八盘到达岱顶日观峰；二十六站胜迹一路相随，最后由中天门索道下山。云海、松涛、摩崖与古建，都在这一程里。
+              先在云上俯瞰泰山与泰安城——御道、松林、十八盘与岱顶在脚下铺开；再依次走进岱庙、红门宫、南天门与碧霞祠四处可穿越的建筑，穿门入殿，抬头看匾；最后乘中天门索道下山。想逐站看遍 26 站，随时切到「全山 26 站」，或点任意一处景点放大看。
             </p>
             <div className="tour-hero__actions">
               <button type="button" className="btn btn--gold" onClick={scrollToPlayer}>
                 开始游览 <ArrowDown size={15} />
+              </button>
+              <button
+                type="button"
+                className="btn btn--ghost"
+                onClick={() => document.getElementById('tour-picker')?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
+              >
+                26 处景点 · 点一处放大看
               </button>
               <a className="btn btn--ghost tour-hero__climb" href="#/tour?stop=shibapan" onClick={() => jumpFromPage('shibapan')}>
                 <Footprints size={14} /> 第一人称·登十八盘
@@ -132,7 +146,7 @@ export function TourPage({ initialStopId = null, initialT = null }: TourPageProp
             <div>
               <dt>沿途胜迹</dt>
               <dd>{tour?.stops.length ?? 26}<small> 站 · 四章</small></dd>
-              <span>从岱庙到日观峰</span>
+              <span>精华停靠 5 处 · 4 处可穿越建筑</span>
             </div>
             <div>
               <dt>海拔</dt>
@@ -140,9 +154,9 @@ export function TourPage({ initialStopId = null, initialT = null }: TourPageProp
               <span>山麓到岱顶</span>
             </div>
             <div>
-              <dt>1× 全程</dt>
-              <dd>{fmtDuration(totalSec)}</dd>
-              <span>0.5× / 1× / 2× 可调</span>
+              <dt>1× 精华</dt>
+              <dd>{fmtDuration(essenceTotalSec)}</dd>
+              <span>全山 26 站 {fmtDuration(totalSec)}</span>
             </div>
           </dl>
         </div>
@@ -158,6 +172,7 @@ export function TourPage({ initialStopId = null, initialT = null }: TourPageProp
           initialStopId={initialStopId}
           initialT={initialT}
           seekRequest={seekRequest}
+          initialMode={initialMode}
         />
       ) : loadError ? (
         <section id="tour-player" className="tour-loading tour-loading--error" role="alert">
@@ -177,6 +192,50 @@ export function TourPage({ initialStopId = null, initialT = null }: TourPageProp
         </section>
       )}
 
+      <section className="tour-picker" id="tour-picker" aria-labelledby="tour-picker-title">
+        <div className="tour-shell">
+          <header className="tour-sechead">
+            <div>
+              <p className="eyebrow eyebrow--gold">
+                <span className="eyebrow__line" />SELF-SERVICE · 自助点景
+              </p>
+              <h2 id="tour-picker-title">26 处景点 · 点一处，放大看</h2>
+            </div>
+            <p className="tour-sechead__lede">
+              不想被行程带着走？点任意一处，镜头就从云上飞向那一站：<strong>4 处可穿越建筑</strong>（岱庙、红门宫、南天门、碧霞祠）带您穿门入殿；其余站点会自动切到「全山 26 站」模式，从那一站开始停靠。想回云上，点播放器上方的「精华 · 云上朝圣」。
+            </p>
+          </header>
+          {tour ? (
+            <div className="tour-picker__grid" role="group" aria-label="26 处景点自助点景">
+              {tour.stops.map((stop) => {
+                const isBuilding = essenceBuildings.has(stop.id)
+                return (
+                  <button
+                    key={stop.id}
+                    type="button"
+                    className={'tour-pickstop' + (isBuilding ? ' is-key' : '')}
+                    onClick={() => jumpFromPage(stop.id)}
+                    title={'放大看 ' + stop.name + ' · ' + Math.round(stop.elevationM) + ' m'}
+                  >
+                    <span className="tour-pickstop__no">{String(stop.order).padStart(2, '0')}</span>
+                    <span className="tour-pickstop__body">
+                      <strong>{stop.name}</strong>
+                      <small>{stop.chapter} · {Math.round(stop.elevationM)} m</small>
+                    </span>
+                    {isBuilding && <span className="tour-pickstop__tag">可穿越</span>}
+                  </button>
+                )
+              })}
+            </div>
+          ) : (
+            <p className="tour-picker__pending" role="status">行程载入后显示 26 处景点…</p>
+          )}
+          <p className="tour-picker__hint">
+            点选后会滚到播放器并转场：在「精华 · 云上朝圣」里点其余 21 站，会自动切到「全山 26 站」从该站停靠；点 4 处可穿越建筑仍留在精华镜头。当前模式可在播放器上方随时切换。
+          </p>
+        </div>
+      </section>
+
       <section className="tour-chapters" id="tour-chapters" aria-labelledby="tour-chapters-title">
         <div className="tour-shell">
           <header className="tour-sechead">
@@ -187,7 +246,7 @@ export function TourPage({ initialStopId = null, initialT = null }: TourPageProp
               <h2 id="tour-chapters-title">四章，二十六站，一条御道</h2>
             </div>
             <p className="tour-sechead__lede">
-              按红门御道行进顺序分四章：山麓、红门幽境、中天云梯、岱顶天街。点任意一站，直接跳到播放器里的该站停靠；点站名右侧的小标，也能走进该站的三维实景。
+              按红门御道行进顺序分四章：山麓、红门幽境、中天云梯、岱顶天街。点任意一站，镜头就从云上飞向该站（4 处可穿越建筑保持精华镜头，其余自动切到全山 26 站）；点站名右侧的小标，也能走进该站的三维实景。
             </p>
           </header>
 
@@ -240,17 +299,17 @@ export function TourPage({ initialStopId = null, initialT = null }: TourPageProp
         <div className="tour-shell">
           <div className="tour-cinecall__inner">
             <div className="tour-cinecall__copy">
-              <p className="eyebrow eyebrow--gold"><span className="eyebrow__line" />SPECIAL SHOT · 特别镜头</p>
+              <p className="eyebrow eyebrow--gold"><span className="eyebrow__line" />SPECIAL SHOT · 全山特别镜头</p>
               <h2 id="tour-cinecall-title">一步一阶，<em>登十八盘。</em></h2>
               <p>
-                从「开山」到「南天门」，九段登阶镜头贴着一级级石阶往上走：慢十八盘、不紧不慢又十八盘、紧十八盘——抬头是南天门，回头是来路。
+                想步步登阶？切到「全山 26 站」，或点这里直接落到第 18 站：从「开山」到「南天门」，九段登阶镜头贴着一级级石阶往上走，第一人称步频起伏——抬头是南天门，回头是来路。
               </p>
             </div>
             <div className="tour-cinecall__action">
               <a className="btn btn--gold" href="#/tour?stop=shibapan" onClick={() => jumpFromPage('shibapan')}>
                 <Footprints size={15} /> 第一人称·登十八盘
               </a>
-              <span>跳到第 18 站，开始登阶</span>
+              <span>切到全山 26 站 · 第 18 站登阶</span>
             </div>
           </div>
         </div>
@@ -286,7 +345,7 @@ export function TourPage({ initialStopId = null, initialT = null }: TourPageProp
             <div className="tour-guide__about">
               <p className="eyebrow eyebrow--gold">ABOUT · 关于这段游览</p>
               <p>
-                自动游览 1× 约 14 分 24 秒，是浓缩的观赏节奏，不是实际登山用时。沿途 26 站各有停靠：可随时暂停、拖动进度，或点选任意一站；走完全程后，中天门索道将带您缓缓下山。
+                默认「精华 · 云上朝圣」1× 约 {fmtDuration(essenceTotalSec)}：云上俯瞰泰山与泰安城，只停岱庙、红门宫、南天门、碧霞祠四处可穿越的古建（加日观峰岱顶一瞥），最后由中天门索道下山。想逐站看遍 26 站，可在播放器上方切到「全山 · 26 站」，约 {fmtDuration(totalSec)}；或点「26 处景点」任选一处放大看。自动游览是浓缩的观赏节奏，不是实际登山用时；可随时暂停、拖动进度。
               </p>
               <p className="tour-guide__fine">
                 路线与开放信息依据泰山景区 2026-04-29 官方快照；山体影像与实景资料来自公开遥感影像、OpenStreetMap（© OpenStreetMap contributors, ODbL 1.0）与公开影像。本页为开源数字文旅演示，并非官方平台；票务、开放时间与索道运行以景区当日公告为准。

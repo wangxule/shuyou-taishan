@@ -10,8 +10,9 @@ import type { RouteLine, TerrainData, WorldData } from '../types'
 import { hydrateGrandAnchors, type GrandAnchor } from './anchors'
 import { GrandAtmosphere } from './atmosphere'
 import { createGrandCity, type GrandCity } from './city'
+import { createGrandCloudSea, type GrandCloudSea } from './clouds'
 import { createGrandStationLayer, type GrandStationLayer } from './stations'
-import { buildSatelliteTerrainGeometry, sampleGrandTerrainHeight } from './terrain'
+import { applyTerrainReliefShader, buildSatelliteTerrainGeometry, sampleGrandTerrainHeight } from './terrain'
 import type { GrandMood } from './types'
 
 export interface GrandStageOptions {
@@ -36,28 +37,37 @@ export interface GrandStage {
   atmosphere: GrandAtmosphere
   stations: GrandStationLayer
   city: GrandCity | null
+  clouds: GrandCloudSea
   terrainMesh: THREE.Mesh
   satelliteReady: boolean
+  satelliteHd: boolean
   setMood: (mood: GrandMood, immediate?: boolean) => void
   update: (dt: number, camera: THREE.PerspectiveCamera, selectedId: string | null, preferredId?: string | null) => void
   setViewport: (width: number, height: number) => void
   dispose: () => void
 }
 
-async function loadSatelliteTexture(renderer: THREE.WebGLRenderer): Promise<THREE.Texture | null> {
-  try {
-    const texture = await new THREE.TextureLoader().loadAsync(asset('media/terrain/satellite.jpg'))
-    texture.colorSpace = THREE.SRGBColorSpace
-    texture.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy())
-    texture.wrapS = THREE.ClampToEdgeWrapping
-    texture.wrapT = THREE.ClampToEdgeWrapping
-    texture.minFilter = THREE.LinearMipmapLinearFilter
-    texture.magFilter = THREE.LinearFilter
-    texture.needsUpdate = true
-    return texture
-  } catch {
-    return null
+async function loadSatelliteTexture(renderer: THREE.WebGLRenderer): Promise<{ texture: THREE.Texture; hd: boolean } | null> {
+  // M6: prefer the z14 3072² mosaic (same bbox, same Web-Mercator layout); fall back to the z13 1536² one.
+  const candidates = renderer.capabilities.maxTextureSize >= 4096
+    ? ['media/terrain/satellite-hd.jpg', 'media/terrain/satellite.jpg']
+    : ['media/terrain/satellite.jpg']
+  for (let index = 0; index < candidates.length; index++) {
+    try {
+      const texture = await new THREE.TextureLoader().loadAsync(asset(candidates[index]))
+      texture.colorSpace = THREE.SRGBColorSpace
+      texture.anisotropy = Math.min(16, renderer.capabilities.getMaxAnisotropy())
+      texture.wrapS = THREE.ClampToEdgeWrapping
+      texture.wrapT = THREE.ClampToEdgeWrapping
+      texture.minFilter = THREE.LinearMipmapLinearFilter
+      texture.magFilter = THREE.LinearFilter
+      texture.needsUpdate = true
+      return { texture, hd: index === 0 && candidates.length > 1 }
+    } catch {
+      // try the next (lower) resolution
+    }
   }
+  return null
 }
 
 /** Soft neutral outdoor environment so PBR metals read correctly; sky/fog remain mood-driven. */
@@ -93,11 +103,12 @@ function createGrandEnvironment(renderer: THREE.WebGLRenderer): { texture: THREE
 export async function createGrandStage(options: GrandStageOptions): Promise<GrandStage> {
   const { renderer, world, terrain, terrainCorners, routeLine, detailRadius } = options
   const frame = terrainFrame(world)
-  const [hydratedAnchors, satelliteTexture] = await Promise.all([
+  const [hydratedAnchors, satellite] = await Promise.all([
     hydrateGrandAnchors(options.anchors),
     loadSatelliteTexture(renderer),
   ])
   const anchors = hydratedAnchors
+  const satelliteTexture = satellite?.texture ?? null
   const scene = new THREE.Scene()
   scene.name = 'GrandWorldScene'
 
@@ -112,6 +123,7 @@ export async function createGrandStage(options: GrandStageOptions): Promise<Gran
     metalness: 0,
   })
   material.envMapIntensity = 0
+  applyTerrainReliefShader(material)
   if (satelliteTexture) {
     material.map = satelliteTexture
     material.needsUpdate = true
@@ -141,6 +153,10 @@ export async function createGrandStage(options: GrandStageOptions): Promise<Gran
     })
     scene.add(city.group)
   }
+
+  // ── M6: cloud sea / mist banks around the summit block ──
+  const clouds = createGrandCloudSea({ centerX: frame.centerX, centerZ: frame.centerZ })
+  scene.add(clouds.group)
 
   // ── 26 station beacons + lazy detail layer ──
   const stations = createGrandStationLayer({ anchors, detailRadius })
@@ -183,8 +199,10 @@ export async function createGrandStage(options: GrandStageOptions): Promise<Gran
     atmosphere,
     stations,
     city,
+    clouds,
     terrainMesh,
     satelliteReady: Boolean(satelliteTexture),
+    satelliteHd: Boolean(satellite?.hd),
     setMood(mood: GrandMood, immediate = false) {
       atmosphere.setMood(mood, immediate)
     },
@@ -194,6 +212,8 @@ export async function createGrandStage(options: GrandStageOptions): Promise<Gran
       scene.environmentIntensity = atmosphere.envIntensity
       renderer.toneMappingExposure = atmosphere.exposure
       city?.setLightStrength(atmosphere.cityLightStrength)
+      clouds.setStrength(atmosphere.cloudOpacity)
+      clouds.tick(dt)
       stations.update(dt, camera.position, selectedId, preferredId)
     },
     setViewport(width: number, height: number) {
@@ -204,6 +224,7 @@ export async function createGrandStage(options: GrandStageOptions): Promise<Gran
       disposed = true
       stations.dispose()
       city?.dispose()
+      clouds.dispose()
       atmosphere.dispose()
       for (const line of lineMaterials) line.dispose()
       for (const geo of routeGeometries) geo.dispose()
@@ -220,3 +241,6 @@ export async function createGrandStage(options: GrandStageOptions): Promise<Gran
   }
   return stage
 }
+
+
+

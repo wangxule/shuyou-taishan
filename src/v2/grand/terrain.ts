@@ -83,7 +83,53 @@ export function buildSatelliteTerrainGeometry(
   geometry.setIndex(new THREE.BufferAttribute(indices, 1))
   geometry.computeVertexNormals()
   geometry.computeBoundingSphere()
+
+  // M6 relief attributes: slope (1 - normal.y) + a discrete Laplacian curvature (m).
+  // The shading pass uses them to brighten ridges / rock faces and deepen gullies.
+  const normals = geometry.getAttribute('normal') as THREE.BufferAttribute
+  const slope = new Float32Array(count)
+  const curvature = new Float32Array(count)
+  for (let row = 0; row < height; row++) {
+    for (let col = 0; col < width; col++) {
+      const i = row * width + col
+      slope[i] = 1 - normals.getY(i)
+      const left = heights[row * width + Math.max(0, col - 1)]
+      const right = heights[row * width + Math.min(width - 1, col + 1)]
+      const up = heights[Math.max(0, row - 1) * width + col]
+      const down = heights[Math.min(height - 1, row + 1) * width + col]
+      curvature[i] = heights[i] - (left + right + up + down) / 4
+    }
+  }
+  geometry.setAttribute('aSlope', new THREE.BufferAttribute(slope, 1))
+  geometry.setAttribute('aCurv', new THREE.BufferAttribute(curvature, 1))
   return geometry
+}
+
+/** Relief shading for the satellite material: ridge/gully contrast + pale rock on steep faces. */
+export function applyTerrainReliefShader(material: THREE.MeshStandardMaterial): void {
+  material.onBeforeCompile = (shader) => {
+    shader.vertexShader =
+      'attribute float aSlope;\nattribute float aCurv;\nvarying float vTerrainSlope;\nvarying float vTerrainCurv;\n' + shader.vertexShader
+    shader.vertexShader = shader.vertexShader.replace(
+      '#include <begin_vertex>',
+      '#include <begin_vertex>\nvTerrainSlope = aSlope; vTerrainCurv = aCurv;',
+    )
+    shader.fragmentShader = 'varying float vTerrainSlope;\nvarying float vTerrainCurv;\n' + shader.fragmentShader
+    shader.fragmentShader = shader.fragmentShader.replace(
+      '#include <map_fragment>',
+      [
+        '#include <map_fragment>',
+        'float terrainRock = smoothstep(0.2, 0.56, vTerrainSlope);',
+        'float terrainRidge = smoothstep(0.0, 13.0, vTerrainCurv);',
+        'float terrainGully = smoothstep(0.0, 15.0, -vTerrainCurv);',
+        'vec3 terrainTint = diffuseColor.rgb;',
+        'terrainTint *= 1.0 + terrainRidge * 0.3 - terrainGully * 0.17;',
+        'terrainTint = mix(terrainTint, terrainTint * vec3(1.17, 1.08, 0.92) + vec3(0.024, 0.021, 0.011), terrainRock * 0.62);',
+        'diffuseColor.rgb = terrainTint;',
+      ].join('\n'),
+    )
+  }
+  material.customProgramCacheKey = () => 'grand-terrain-relief-v1'
 }
 
 /** Inverse bilinear map from local XZ back to raster (u, v) for the four terrain corners. */
@@ -161,3 +207,4 @@ export function localToSatelliteUv(world: WorldData, corners: TerrainCorners | n
   const lat = frame.bbox.latMax - v * (frame.bbox.latMax - frame.bbox.latMin)
   return [u, satelliteMercatorV(lat, frame.bbox.latMin, frame.bbox.latMax)]
 }
+

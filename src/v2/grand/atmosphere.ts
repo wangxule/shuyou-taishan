@@ -19,6 +19,7 @@ interface MoodState {
   fogDensity: number
   exposure: number
   cityLights: number
+  cloudOpacity: number
   envIntensity: number
   sunPower: number
 }
@@ -40,6 +41,7 @@ function makeMood(partial: {
   fogDensity: number
   exposure: number
   cityLights: number
+  cloudOpacity: number
   envIntensity: number
   sunPower: number
 }): MoodState {
@@ -60,6 +62,7 @@ function makeMood(partial: {
     fogDensity: partial.fogDensity,
     exposure: partial.exposure,
     cityLights: partial.cityLights,
+    cloudOpacity: partial.cloudOpacity,
     envIntensity: partial.envIntensity,
     sunPower: partial.sunPower,
   }
@@ -82,6 +85,7 @@ function copyMood(target: MoodState, source: MoodState): void {
   target.fogDensity = source.fogDensity
   target.exposure = source.exposure
   target.cityLights = source.cityLights
+  target.cloudOpacity = source.cloudOpacity
   target.envIntensity = source.envIntensity
   target.sunPower = source.sunPower
 }
@@ -104,6 +108,7 @@ function cloneMood(source: MoodState): MoodState {
     fogDensity: 0,
     exposure: 1,
     cityLights: 0,
+    cloudOpacity: 0,
     envIntensity: 0,
     sunPower: 1000,
   })
@@ -128,6 +133,7 @@ function lerpMood(target: MoodState, source: MoodState, k: number): void {
   target.fogDensity += (source.fogDensity - target.fogDensity) * k
   target.exposure += (source.exposure - target.exposure) * k
   target.cityLights += (source.cityLights - target.cityLights) * k
+  target.cloudOpacity += (source.cloudOpacity - target.cloudOpacity) * k
   target.envIntensity += (source.envIntensity - target.envIntensity) * k
   target.sunPower += (source.sunPower - target.sunPower) * k
 }
@@ -150,6 +156,7 @@ const PALETTES: Record<GrandMood, MoodState> = {
     fogDensity: 0.00003,
     exposure: 0.96,
     cityLights: 0.4,
+    cloudOpacity: 0.62,
     envIntensity: 0.42,
     sunPower: 1400,
   }),
@@ -170,6 +177,7 @@ const PALETTES: Record<GrandMood, MoodState> = {
     fogDensity: 0.000021,
     exposure: 1.0,
     cityLights: 0.0,
+    cloudOpacity: 0.22,
     envIntensity: 0.55,
     sunPower: 2600,
   }),
@@ -190,6 +198,7 @@ const PALETTES: Record<GrandMood, MoodState> = {
     fogDensity: 0.000027,
     exposure: 1.0,
     cityLights: 1.0,
+    cloudOpacity: 0.52,
     envIntensity: 0.36,
     sunPower: 900,
   }),
@@ -212,6 +221,7 @@ export class GrandAtmosphere {
   private readonly centerZ: number
   exposure = 1
   cityLightStrength = 0
+  cloudOpacity = 0.6
   envIntensity = 0.5
 
   constructor(scene: THREE.Scene, centerX: number, centerZ: number) {
@@ -323,6 +333,7 @@ export class GrandAtmosphere {
     this.sun.target.updateMatrixWorld()
     this.exposure = cur.exposure
     this.cityLightStrength = cur.cityLights
+    this.cloudOpacity = cur.cloudOpacity
     this.envIntensity = cur.envIntensity
   }
 
@@ -332,3 +343,7 @@ export class GrandAtmosphere {
     this.group.removeFromParent()
   }
 }
+
+
+
+

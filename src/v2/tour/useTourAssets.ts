@@ -15,8 +15,11 @@ export interface TourAsset {
  * Load the current stop's 1:1 GLB plus its layout, and prefetch the next stop.
  * Only the current + next stop are kept; everything else is dropped (and GC'd)
  * when the stop advances. Layouts supply their own GLB path.
+ *
+ * Pass prefetchIds to keep an explicit set instead of activeIndex + 1 (the
+ * essence tour only loads its five dwell stops while flying over the rest).
  */
-export function useTourAssets(stops: TourStop[], activeIndex: number | null) {
+export function useTourAssets(stops: TourStop[], activeIndex: number | null, prefetchIds?: string[]) {
   const cacheRef = useRef(new Map<string, TourAsset>())
   const aliveRef = useRef(true)
   const [, setTick] = useState(0)
@@ -68,16 +71,21 @@ export function useTourAssets(stops: TourStop[], activeIndex: number | null) {
     const cache = cacheRef.current
     const keep = new Set<string>()
     if (activeIndex !== null) {
-      for (const index of [activeIndex, activeIndex + 1]) {
-        const stop = stops[index]
-        if (stop) keep.add(stop.id)
+      const active = stops[activeIndex]
+      if (active) keep.add(active.id)
+      if (prefetchIds === undefined) {
+        const next = stops[activeIndex + 1]
+        if (next) keep.add(next.id)
       }
+    }
+    if (prefetchIds) {
+      for (const id of prefetchIds) keep.add(id)
     }
     for (const id of Array.from(cache.keys())) {
       if (!keep.has(id)) cache.delete(id)
     }
     for (const id of keep) load(id)
-  }, [activeIndex, stops, load])
+  }, [activeIndex, stops, load, prefetchIds])
 
   const retry = useCallback(
     (id: string) => {

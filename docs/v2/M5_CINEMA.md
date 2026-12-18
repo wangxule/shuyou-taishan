@@ -2,6 +2,8 @@
 
 状态：完成；26 站 149 镜全量浏览器验证通过。
 
+> **M6 后注**：自 M6 起 `#/tour` 默认是「精华 · 云上朝圣」（6:35，5 处停靠），全山 26 站 149 镜改为可选模式（`#/tour?mode=full`，14:24 原样保留）。本文的 26 站参数/验证仍适用于全山模式；默认模式见 `M6_TOUR.md`。
+
 ## 1. 每站镜头序列（`src/v2/tour/cinema.ts`）
 
 - `CINEMA_SHOTS: Record<stopId, {camera, role}[]>`：26 站，**每站把 layout 的全部机位各用一次**（合计 149 个，与 `public/v2/layout/*.json` 的 cameras 一一核对，0 缺失 / 0 未用）。

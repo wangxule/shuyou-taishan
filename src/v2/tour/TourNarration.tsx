@@ -14,6 +14,8 @@ export interface TourNarrationProps {
   now: number
   speed: number
   onReplay: () => void
+  /** essence = 云上朝圣 aerial flyover; full = 全山 26 站. */
+  mode?: 'essence' | 'full'
 }
 
 function stopById(tour: TourData, id: string | undefined): TourStop | null {
@@ -22,9 +24,10 @@ function stopById(tour: TourData, id: string | undefined): TourStop | null {
 }
 
 /** The "now" panel beside the stage: narration, chapter context and stop details. */
-export function TourNarration({ phase, tour, beat, stop, toStop, fromStop, now, speed, onReplay }: TourNarrationProps) {
+export function TourNarration({ phase, tour, beat, stop, toStop, fromStop, now, speed, onReplay, mode = 'full' }: TourNarrationProps) {
   const total = tour.totalDurationSec
   const centerline = tour.centerline
+  const essence = mode === 'essence'
 
   if (phase === 'dwell' && stop) {
     const chapterOrder = tour.chapters.find((chapter) => chapter.id === stop.chapterId)?.order ?? 0
@@ -71,10 +74,10 @@ export function TourNarration({ phase, tour, beat, stop, toStop, fromStop, now, 
     return (
       <div className="tour-now tour-now--walk">
         <p className="tour-now__kicker">
-          <span className="tour-now__step">行走中</span>
+          <span className="tour-now__step">{essence ? '云上飞越' : '行走中'}</span>
           <span>{from.name} → {toStop.name}</span>
         </p>
-        <h2 className="tour-now__name">前往 {toStop.name}</h2>
+        <h2 className="tour-now__name">{essence ? '飞越 ' : '前往 '}{toStop.name}</h2>
         <p className="tour-now__lede">{toStop.narration.lede}</p>
         {section && (
           <div className="tour-now__section">
@@ -89,7 +92,11 @@ export function TourNarration({ phase, tour, beat, stop, toStop, fromStop, now, 
           <div><dt>预计抵达</dt><dd>{eta} <small>秒</small></dd></div>
           <div><dt>本段爬升</dt><dd>{climb >= 0 ? '+' : ''}{climb} <small>m</small></dd></div>
         </dl>
-        <p className="tour-now__hint">本段走完，便抵达 {toStop.name}，停下来细看。</p>
+        <p className="tour-now__hint">
+          {essence
+            ? '云上飞越，不必落地；想细看哪一处，点下方「26 处景点 · 点一处放大看」。'
+            : '本段走完，便抵达 ' + toStop.name + '，停下来细看。'}
+        </p>
       </div>
     )
   }
@@ -131,7 +138,9 @@ export function TourNarration({ phase, tour, beat, stop, toStop, fromStop, now, 
         <p className="tour-now__kicker"><span className="tour-now__step">尾声</span><span>岱顶之后</span></p>
         <h2 className="tour-now__name">山高水长</h2>
         <p className="tour-now__lede">
-          从岱庙中轴到日观峰，再乘中天门索道下山。二十六站胜迹、约 {(centerline.lengthM / 1000).toFixed(1)} 公里山路，海拔从 {fmtInt(centerline.elevationMinM ?? 154)} 米升到 {fmtInt(centerline.elevationMaxM ?? 1534)} 米——愿这一程山水，常记心间。
+          {essence
+            ? '云上俯瞰泰山，走进岱庙、红门宫、南天门与碧霞祠四处可穿越的古建，再乘中天门索道下山。约 ' + (centerline.lengthM / 1000).toFixed(1) + ' 公里山路、' + fmtInt(centerline.elevationMaxM ?? 1534) + ' 米岱顶——愿这一程山水，常记心间。'
+            : '从岱庙中轴到日观峰，再乘中天门索道下山。二十六站胜迹、约 ' + (centerline.lengthM / 1000).toFixed(1) + ' 公里山路，海拔从 ' + fmtInt(centerline.elevationMinM ?? 154) + ' 米升到 ' + fmtInt(centerline.elevationMaxM ?? 1534) + ' 米——愿这一程山水，常记心间。'}
         </p>
         <dl className="tour-now__meta">
           <div><dt>全程时长</dt><dd>{Math.floor(total / 60)} 分 {total % 60} 秒</dd></div>
@@ -153,8 +162,8 @@ export function TourNarration({ phase, tour, beat, stop, toStop, fromStop, now, 
   // intro (or fallback)
   return (
     <div className="tour-now tour-now--intro">
-      <p className="tour-now__kicker"><span className="tour-now__step">序</span><span>岱庙 · 出发</span></p>
-      <h2 className="tour-now__name">红门朝圣</h2>
+      <p className="tour-now__kicker"><span className="tour-now__step">序</span><span>{essence ? '云上泰山' : '岱庙 · 出发'}</span></p>
+      <h2 className="tour-now__name">{essence ? '云上朝圣' : '红门朝圣'}</h2>
       <p className="tour-now__lede">{tour.description}</p>
       <dl className="tour-now__meta">
         <div><dt>山道全程</dt><dd>{(centerline.lengthM / 1000).toFixed(1)} <small>km</small></dd></div>
@@ -163,7 +172,9 @@ export function TourNarration({ phase, tour, beat, stop, toStop, fromStop, now, 
         <div><dt>沿途</dt><dd>{tour.stops.length} 站 · 四章</dd></div>
       </dl>
       <p className="tour-now__hint">
-        自动播放中：从岱庙出发，沿红门御道一路登顶，最后乘中天门索道下山。随时可暂停、拖动进度，或点选任意一站。
+        {essence
+          ? '自动播放中：先云上俯瞰泰山与泰安城，再走进岱庙、红门宫、南天门与碧霞祠四座古建；可随时切到「全山 26 站」，或点任意一处景点放大看。'
+          : '自动播放中：从岱庙出发，沿红门御道一路登顶，最后乘中天门索道下山。随时可暂停、拖动进度，或点选任意一站。'}
       </p>
     </div>
   )

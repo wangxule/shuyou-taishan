@@ -6,6 +6,7 @@ import type { TerrainCorners } from '../useV2Data'
 import type { TerrainData, WorldData } from '../types'
 import { ElevationProfile } from './ElevationProfile'
 import { CLIMB_STOP_ID, shortCameraName, shotsForStop } from './cinema'
+import { buildEssenceTour, essenceShotsFor, isEssenceStop, resolveInitialMode, timeAtDistance, type TourMode } from './essence'
 import { StopStage } from './StopStage'
 import { TourNarration } from './TourNarration'
 import { TourRoster } from './TourRoster'
@@ -25,6 +26,8 @@ export interface TourPlayerProps {
   initialT: number | null
   /** Page-level jump requests (chapter cards / links). Bump seq to trigger a seek. */
   seekRequest?: { stopId: string; seq: number } | null
+  /** Explicit `mode` URL param (essence | full); null lets stop/t decide. */
+  initialMode?: TourMode | null
 }
 
 function clamp(value: number, min: number, max: number): number {
@@ -64,7 +67,7 @@ function fmtClock(seconds: number): string {
  * stop roster, narration, prefetch and URL sync.
  */
 export function TourPlayer({
-  tour,
+  tour: fullTour,
   centerline,
   world,
   terrain,
@@ -72,12 +75,44 @@ export function TourPlayer({
   initialStopId,
   initialT,
   seekRequest = null,
+  initialMode = null,
 }: TourPlayerProps) {
+  const essenceTour = useMemo(() => buildEssenceTour(fullTour), [fullTour])
+  const initialModeRef = useRef<TourMode>(resolveInitialMode(initialStopId, initialT, initialMode))
+  const [mode, setMode] = useState<TourMode>(initialModeRef.current)
+  const modeRef = useRef<TourMode>(mode)
+  modeRef.current = mode
+  const tour = mode === 'essence' ? essenceTour : fullTour
   const total = tour.totalDurationSec
   const timeline = tour.timeline
 
   const [now, setNow] = useState(() => initialTimeFor(tour, initialStopId, initialT))
   const [playing, setPlaying] = useState(() => initialTimeFor(tour, initialStopId, initialT) < total)
+
+  // Mode switches and deep links seek inside a specific timeline; update the
+  // clock first and let the active-tour clock effect restart with the new timeline.
+  const applyModeAndSeek = (nextMode: TourMode, time: number) => {
+    const nextTour = nextMode === 'essence' ? essenceTour : fullTour
+    const t = clamp(time, 0, nextTour.totalDurationSec)
+    if (modeRef.current !== nextMode) {
+      modeRef.current = nextMode
+      setMode(nextMode)
+    }
+    nowRef.current = t
+    setNow(t)
+  }
+  const [warp, setWarp] = useState<{ label: string; seq: number } | null>(null)
+  const warpTimerRef = useRef<number | null>(null)
+  const warpSeqRef = useRef(0)
+  const pulseWarp = (label: string) => {
+    warpSeqRef.current += 1
+    setWarp({ label, seq: warpSeqRef.current })
+    if (warpTimerRef.current !== null) window.clearTimeout(warpTimerRef.current)
+    warpTimerRef.current = window.setTimeout(() => setWarp(null), 980)
+  }
+  useEffect(() => () => {
+    if (warpTimerRef.current !== null) window.clearTimeout(warpTimerRef.current)
+  }, [])
   const [speed, setSpeed] = useState<(typeof SPEEDS)[number]>(1)
   const [cableNonce, setCableNonce] = useState(0)
 
@@ -112,11 +147,21 @@ export function TourPlayer({
           : tour.stops[tour.stops.length - 1] ?? null
   const chapter = activeStop ? tour.chapters.find((item) => item.id === activeStop.chapterId) ?? null : null
 
+  // Essence mode only loads the five dwell stops (current + upcoming), never
+  // the other 21 station GLBs; full mode keeps the original walk prefetch.
+  const essenceNextDwellId =
+    mode === 'essence'
+      ? essenceTour.timeline.find((beat) => beat.type === 'dwell' && beat.t0 > now + 0.01)?.stopId ?? null
+      : null
+  const essencePrefetchIds = useMemo(() => {
+    if (mode !== 'essence') return undefined
+    return essenceNextDwellId ? [essenceNextDwellId] : []
+  }, [mode, essenceNextDwellId])
   let assetIndex: number | null = null
   if (phase === 'dwell' && dwellIndex >= 0) assetIndex = dwellIndex
-  else if (phase === 'walk' && toIndex >= 0) assetIndex = toIndex
-  else if (phase === 'intro' && tour.stops.length > 0) assetIndex = 0
-  const { assets, retry: retryAsset } = useTourAssets(tour.stops, assetIndex)
+  else if (mode === 'full' && phase === 'walk' && toIndex >= 0) assetIndex = toIndex
+  else if (mode === 'full' && phase === 'intro' && tour.stops.length > 0) assetIndex = 0
+  const { assets, retry: retryAsset } = useTourAssets(tour.stops, assetIndex, essencePrefetchIds)
 
   const asideRef = useRef<HTMLElement | null>(null)
   useEffect(() => {
@@ -158,8 +203,10 @@ export function TourPlayer({
   const shots = useMemo(() => {
     if (!dwellStop) return []
     const available = dwellLayout?.cameras?.map((camera) => camera.id) ?? null
-    return shotsForStop(dwellStop.id, dwellStop.cameras, available)
-  }, [dwellStop, dwellLayout])
+    return mode === 'essence'
+      ? essenceShotsFor(dwellStop.id, dwellStop.cameras, available)
+      : shotsForStop(dwellStop.id, dwellStop.cameras, available)
+  }, [dwellStop, dwellLayout, mode])
   const [cameraState, setCameraState] = useState<{ stopId: string; index: number } | null>(null)
   const [cameraRequest, setCameraRequest] = useState<{ stopId: string; id: string; seq: number } | null>(null)
   const cameraSeqRef = useRef(0)
@@ -240,7 +287,15 @@ export function TourPlayer({
   const seekRef = useRef(seekTo)
   seekRef.current = seekTo
 
-  const jumpToStop = (stop: TourStop) => seekTo(stop.arriveT)
+  const jumpToStop = (stop: TourStop) => {
+    if (mode === 'essence' && !isEssenceStop(stop.id)) {
+      const fullStop = fullTour.stops.find((item) => item.id === stop.id) ?? stop
+      pulseWarp('飞向 · ' + stop.name)
+      applyModeAndSeek('full', fullStop.arriveT)
+      return
+    }
+    seekTo(stop.arriveT)
+  }
   const replay = () => {
     seekTo(0)
     setPlaying(true)
@@ -255,39 +310,105 @@ export function TourPlayer({
     setPlaying((value) => !value)
   }
 
-  const prevStopIndex = useMemo(() => {
-    if (phase === 'dwell' && dwellIndex > 0) return dwellIndex - 1
-    if (phase === 'walk' && fromIndex >= 0) return fromIndex
-    if (phase === 'cableway' || phase === 'outro') return tour.stops.length - 1
-    return null
-  }, [phase, dwellIndex, fromIndex, tour.stops.length])
-
-  const nextTarget: { kind: 'stop'; index: number } | { kind: 'cableway' } | null = useMemo(() => {
+  // Prev / next: full mode walks the 26-stop order; essence hops between its
+  // five dwells (4 buildings + summit) and then the cableway.
+  const essenceDwellStops = useMemo(
+    () =>
+      essenceTour.timeline
+        .filter((beat) => beat.type === 'dwell' && beat.stopId)
+        .map((beat) => essenceTour.stops.find((stop) => stop.id === beat.stopId))
+        .filter((stop): stop is TourStop => Boolean(stop)),
+    [essenceTour],
+  )
+  let prevStop: TourStop | null = null
+  let nextTarget: { kind: 'stop'; stop: TourStop } | { kind: 'cableway' } | null = null
+  if (mode === 'full') {
+    if (phase === 'dwell' && dwellIndex > 0) prevStop = tour.stops[dwellIndex - 1] ?? null
+    else if (phase === 'walk' && fromIndex >= 0) prevStop = tour.stops[fromIndex] ?? null
+    else if (phase === 'cableway' || phase === 'outro') prevStop = tour.stops[tour.stops.length - 1] ?? null
     if (phase === 'dwell' && dwellIndex >= 0) {
-      if (dwellIndex < tour.stops.length - 1) return { kind: 'stop', index: dwellIndex + 1 }
-      return cablewayBeat ? { kind: 'cableway' } : null
+      nextTarget =
+        dwellIndex < tour.stops.length - 1
+          ? { kind: 'stop', stop: tour.stops[dwellIndex + 1] }
+          : cablewayBeat
+            ? { kind: 'cableway' }
+            : null
+    } else if (phase === 'walk' && toIndex >= 0) {
+      nextTarget = { kind: 'stop', stop: tour.stops[toIndex] }
+    } else if (phase === 'intro' && tour.stops.length > 0) {
+      nextTarget = { kind: 'stop', stop: tour.stops[0] }
     }
-    if (phase === 'walk' && toIndex >= 0) return { kind: 'stop', index: toIndex }
-    if (phase === 'intro' && tour.stops.length > 0) return { kind: 'stop', index: 0 }
-    return null
-  }, [phase, dwellIndex, toIndex, tour.stops.length, cablewayBeat])
-
+  } else {
+    let reached = -1
+    for (let i = 0; i < essenceDwellStops.length; i += 1) {
+      if (essenceDwellStops[i].arriveT <= now + 0.001) reached = i
+    }
+    if (phase === 'dwell' && dwellStop) {
+      const at = essenceDwellStops.findIndex((stop) => stop.id === dwellStop.id)
+      if (at > 0) prevStop = essenceDwellStops[at - 1] ?? null
+      if (at >= 0 && at < essenceDwellStops.length - 1) nextTarget = { kind: 'stop', stop: essenceDwellStops[at + 1] }
+      else if (cablewayBeat) nextTarget = { kind: 'cableway' }
+    } else if (phase === 'walk') {
+      if (reached >= 0) prevStop = essenceDwellStops[reached] ?? null
+      const upcoming = essenceDwellStops[reached + 1]
+      if (upcoming) nextTarget = { kind: 'stop', stop: upcoming }
+    } else if (phase === 'intro') {
+      if (essenceDwellStops[0]) nextTarget = { kind: 'stop', stop: essenceDwellStops[0] }
+    } else if (phase === 'cableway' || phase === 'outro') {
+      prevStop = essenceDwellStops[essenceDwellStops.length - 1] ?? null
+    }
+  }
   const goPrev = () => {
-    if (prevStopIndex !== null) seekTo(tour.stops[prevStopIndex].arriveT)
+    if (prevStop) jumpToStop(prevStop)
   }
   const goNext = () => {
     if (!nextTarget) return
-    if (nextTarget.kind === 'stop') seekTo(tour.stops[nextTarget.index].arriveT)
+    if (nextTarget.kind === 'stop') jumpToStop(nextTarget.stop)
     else if (cablewayBeat) seekTo(cablewayBeat.t0)
   }
 
-  // React to deep-link props / hash changes, and to page-level jump requests.
+  // Deep links after mount: stay in the current mode when it can show the stop;
+  // a stop outside the essence five switches to the full 26-stop tour. A legacy
+  // ?t= link addresses the full 864 s timeline; essence times carry mode=essence.
+  // The first URL value must resolve to the same state on every StrictMode effect
+  // replay (idempotent); later hash changes stay in the current mode where possible.
+  const initialLinkKeyRef = useRef(initialStopId + '|' + initialT)
   useEffect(() => {
-    const targetStop = initialStopId ? tour.stops.find((stop) => stop.id === initialStopId) ?? null : null
-    if (targetStop) seekRef.current(targetStop.arriveT)
-    else if (initialT !== null && Number.isFinite(initialT)) seekRef.current(initialT)
-    else seekRef.current(0)
-    // Only react to a new deep-link value; seekRef reads the latest seekTo.
+    const key = initialStopId + '|' + initialT
+    if (key === initialLinkKeyRef.current) {
+      if (initialStopId) {
+        const stop = fullTour.stops.find((item) => item.id === initialStopId)
+        if (stop) {
+          const targetMode: TourMode = initialModeRef.current
+          const targetTour = targetMode === 'essence' ? essenceTour : fullTour
+          applyModeAndSeek(targetMode, targetTour.stops.find((item) => item.id === stop.id)?.arriveT ?? stop.arriveT)
+          return
+        }
+      }
+      if (initialT !== null && Number.isFinite(initialT)) {
+        applyModeAndSeek(initialModeRef.current, initialT)
+        return
+      }
+      applyModeAndSeek('essence', 0)
+      return
+    }
+    initialLinkKeyRef.current = key
+    if (initialStopId) {
+      const stop = fullTour.stops.find((item) => item.id === initialStopId) ?? null
+      if (stop) {
+        const targetMode: TourMode = modeRef.current === 'essence' && !isEssenceStop(stop.id) ? 'full' : modeRef.current
+        const targetTour = targetMode === 'essence' ? essenceTour : fullTour
+        const timed = targetTour.stops.find((item) => item.id === stop.id)?.arriveT ?? stop.arriveT
+        applyModeAndSeek(targetMode, timed)
+        return
+      }
+    }
+    if (initialT !== null && Number.isFinite(initialT)) {
+      applyModeAndSeek('full', initialT)
+      return
+    }
+    applyModeAndSeek('essence', 0)
+    // Only react to a new deep-link value; the helpers read the latest state.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [initialStopId, initialT])
 
@@ -295,15 +416,49 @@ export function TourPlayer({
   useEffect(() => {
     if (!seekRequest || lastSeekSeq.current === seekRequest.seq) return
     lastSeekSeq.current = seekRequest.seq
-    const stop = tour.stops.find((item) => item.id === seekRequest.stopId)
-    if (stop) seekRef.current(stop.arriveT)
-  }, [seekRequest, tour.stops])
+    const fullStop = fullTour.stops.find((item) => item.id === seekRequest.stopId)
+    if (!fullStop) return
+    const targetMode: TourMode = modeRef.current === 'essence' && !isEssenceStop(fullStop.id) ? 'full' : modeRef.current
+    const targetTour = targetMode === 'essence' ? essenceTour : fullTour
+    const stop = targetTour.stops.find((item) => item.id === fullStop.id) ?? fullStop
+    manualStopRef.current = null
+    pulseWarp('飞向 · ' + fullStop.name)
+    applyModeAndSeek(targetMode, stop.arriveT)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [seekRequest])
 
   // Keep the hash in sync with the clock (silent replaceState: no hashchange storm).
+  // Essence walk time is marked with mode=essence so a reload restores the same tour;
+  // a full-mode dwell on an essence stop also needs mode=full to round-trip.
   useEffect(() => {
-    const target = phase === 'dwell' && dwellStop ? '#/tour?stop=' + dwellStop.id : '#/tour?t=' + Math.floor(now)
+    // Always carry mode: a picker jump to a non-key stop is a reloadable full-mode
+    // link (?stop=shibapan&mode=full), and essence times carry mode=essence so a
+    // reload restores the same tour rather than falling back to the 864 s timeline.
+    const modeParam = mode === 'essence' ? 'mode=essence' : 'mode=full'
+    const target =
+      phase === 'dwell' && dwellStop
+        ? '#/tour?stop=' + dwellStop.id + '&' + modeParam
+        : '#/tour?' + modeParam + '&t=' + Math.floor(now)
     if (window.location.hash !== target) window.history.replaceState(null, '', target)
-  }, [now, phase, dwellStop])
+  }, [now, phase, dwellStop, mode])
+
+  // A plain #/tour link is the "start over in essence" address. App's hash state
+  // can already be '#/tour' while the visible URL drifted via replaceState, so
+  // React may bail out of a same-document hash change; handle that reset here.
+  useEffect(() => {
+    const onHashChange = () => {
+      const [pathPart, queryPart = ''] = window.location.hash.replace(/^#\/?/, '').split('?')
+      if (pathPart.replace(/\/+$/, '') !== 'tour') return
+      const params = new URLSearchParams(queryPart)
+      if (!params.get('stop') && !params.get('t') && !params.get('mode')) {
+        manualStopRef.current = null
+        applyModeAndSeek('essence', 0)
+      }
+    }
+    window.addEventListener('hashchange', onHashChange)
+    return () => window.removeEventListener('hashchange', onHashChange)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
 
   // Master clock at 1× (speed multiplies); the cableway beat is driven by CablewayStage.
   useEffect(() => {
@@ -411,11 +566,11 @@ export function TourPlayer({
     readoutTitle = dwellStop.name
     readoutHint = '停靠 ' + dwellStop.dwellSec + ' 秒 · 第 ' + dwellStop.order + ' / ' + tour.stops.length + ' 站'
   } else if (phase === 'walk' && toStop) {
-    readoutTitle = '前往 ' + toStop.name
+    readoutTitle = mode === 'essence' ? '云上飞越 ' + toStop.name : '前往 ' + toStop.name
     readoutHint = '第 ' + toStop.order + ' / ' + tour.stops.length + ' 站 · 还有 ' + fmtInt(remainingWalkM) + ' m'
   } else if (phase === 'intro') {
-    readoutTitle = '序 · 岱庙'
-    readoutHint = '红门朝圣 · ' + tour.stops.length + ' 站'
+    readoutTitle = mode === 'essence' ? '序 · 云上泰山' : '序 · 岱庙'
+    readoutHint = mode === 'essence' ? '云上朝圣 · 4 处可穿越建筑' : '红门朝圣 · ' + tour.stops.length + ' 站'
   } else if (phase === 'cableway') {
     readoutTitle = tour.cableway?.name ?? '中天门索道'
     readoutHint = (tour.cableway?.fromStation ?? '月觀峰') + ' → ' + (tour.cableway?.toStation ?? '中天门')
@@ -426,10 +581,10 @@ export function TourPlayer({
     contextLabel = '尾声 · 岱顶之后'
   }
 
-  const prevName = prevStopIndex !== null ? tour.stops[prevStopIndex]?.name ?? null : null
+  const prevName = prevStop?.name ?? null
   const nextName = nextTarget
     ? nextTarget.kind === 'stop'
-      ? tour.stops[nextTarget.index]?.name ?? null
+      ? nextTarget.stop.name
       : tour.cableway?.name ?? '中天门索道'
     : null
   const nextIsCableway = nextTarget?.kind === 'cableway'
@@ -450,13 +605,75 @@ export function TourPlayer({
   }, [isWorldPhase, phase])
   const worldActive = isWorldPhase || worldHold
 
+  // Mode switch keeps your place on the mountain: the same stop when the target
+  // tour dwells there, otherwise the same distance along the aerial centerline.
+  const switchMode = (next: TourMode) => {
+    if (next === mode) return
+    const nextTour = next === 'essence' ? essenceTour : fullTour
+    let target = 0
+    if (phase === 'dwell' && dwellStop) {
+      const hasDwell = nextTour.timeline.some((beat) => beat.type === 'dwell' && beat.stopId === dwellStop.id)
+      target = hasDwell
+        ? nextTour.stops.find((stop) => stop.id === dwellStop.id)?.arriveT ?? 0
+        : timeAtDistance(nextTour.timeline, dwellStop.distM) ?? 0
+    } else if (phase === 'cableway') {
+      target = nextTour.timeline.find((beat) => beat.type === 'cableway')?.t0 ?? 0
+    } else if (phase === 'outro') {
+      target = nextTour.timeline.find((beat) => beat.type === 'outro')?.t0 ?? nextTour.totalDurationSec
+    } else if (phase === 'walk') {
+      target = timeAtDistance(nextTour.timeline, distance) ?? 0
+    }
+    manualStopRef.current = null
+    pulseWarp(next === 'essence' ? '回到云上 · 精华' : '全山 26 站 · 全览')
+    applyModeAndSeek(next, target)
+  }
+
   return (
     <section
       id="tour-player"
-      className={'tour-player tour-player--' + phase + (phase === 'cableway' ? ' tour-player--cableway' : '') + (isClimbing ? ' tour-player--climb' : '')}
+      className={'tour-player tour-player--' + phase + (phase === 'cableway' ? ' tour-player--cableway' : '') + (isClimbing ? ' tour-player--climb' : '') + (mode === 'essence' ? ' tour-player--essence' : ' tour-player--full')}
+      data-mode={mode}
       aria-label="红门朝圣自动游览播放器"
     >
+      <div className="tour-modes" role="group" aria-label="游览模式">
+        <div className="tour-modes__tabs">
+          <button
+            type="button"
+            className={'tour-mode' + (mode === 'essence' ? ' is-active' : '')}
+            aria-pressed={mode === 'essence'}
+            onClick={() => switchMode('essence')}
+          >
+            <span className="tour-mode__no">01</span>
+            <span className="tour-mode__copy">
+              <strong>精华 · 云上朝圣</strong>
+              <small>云上俯瞰 + 4 处可穿越建筑 · {fmtClock(essenceTour.totalDurationSec)}</small>
+            </span>
+          </button>
+          <button
+            type="button"
+            className={'tour-mode' + (mode === 'full' ? ' is-active' : '')}
+            aria-pressed={mode === 'full'}
+            onClick={() => switchMode('full')}
+          >
+            <span className="tour-mode__no">02</span>
+            <span className="tour-mode__copy">
+              <strong>全山 · 26 站</strong>
+              <small>26 站 149 镜全山巡礼 · {fmtClock(fullTour.totalDurationSec)}</small>
+            </span>
+          </button>
+        </div>
+        <p className="tour-modes__hint">
+          {mode === 'essence' ? '先俯瞰泰山，再走进四处古建；想逐站点看，切到「全山 26 站」' : '全山 26 站、149 个镜头逐一停靠；想看云上精华，切回「精华 · 云上朝圣」'}
+        </p>
+      </div>
+
       <div className="tour-player__stage">
+        {warp && (
+          <div className="tour-warp" key={warp.seq} aria-hidden="true">
+            <span className="tour-warp__eyebrow">WARP · 云上转场</span>
+            <span className="tour-warp__label">{warp.label}</span>
+          </div>
+        )}
         <div className="tour-player__world">
           <WalkWorld
             world={world}
@@ -503,7 +720,7 @@ export function TourPlayer({
 
             {(phase === 'dwell' || phase === 'walk') && (
               <>
-                <div className="tour-hud tour-hud--top" key={'top:' + phase + ':' + (dwellStop?.id ?? '')}>
+                <div className="tour-hud tour-hud--top" key={'top:' + mode + ':' + phase + ':' + (dwellStop?.id ?? '')}>
                   <div className="tour-hud__topleft">
                     <div className="tour-hud__chapter">
                       <span className="tour-hud__chapno">{chapter ? '第 ' + chapter.order + ' 章' : '行走'}</span>
@@ -531,17 +748,22 @@ export function TourPlayer({
                         细看这一站 <ArrowUpRight size={13} />
                       </a>
                     ) : (
-                      <span className="tour-hud__scale">泰山实景 · 沿御道而行</span>
+                      <span className="tour-hud__scale">{mode === 'essence' ? '泰山实景 · 云上览胜' : '泰山实景 · 沿御道而行'}</span>
                     )}
                   </div>
                 </div>
 
-                <div className="tour-hud tour-hud--bottom" key={'bottom:' + phase + ':' + (dwellStop?.id ?? '')}>
+                <div className="tour-hud tour-hud--bottom" key={'bottom:' + mode + ':' + phase + ':' + (dwellStop?.id ?? '')}>
                   <div className="tour-hud__title">
                     {phase === 'dwell' && dwellStop ? (
                       <>
                         <p className="tour-hud__kicker">第 {String(dwellStop.order).padStart(2, '0')} 站 / {tour.stops.length} 站 · {dwellStop.chapter}</p>
                         <h2>{dwellStop.name}</h2>
+                      </>
+                    ) : mode === 'essence' ? (
+                      <>
+                        <p className="tour-hud__kicker">云上飞越 · 距 {toStop?.name ?? ''} {fmtInt(remainingWalkM)} m</p>
+                        <h2>飞越 {toStop?.name ?? ''}</h2>
                       </>
                     ) : (
                       <>
@@ -577,11 +799,15 @@ export function TourPlayer({
 
             {phase === 'intro' && (
               <div className="tour-cinema tour-cinema--intro">
-                <p className="tour-cinema__eyebrow"><span className="tour-cinema__line" />序 · 岱庙出发</p>
-                <h2 className="tour-cinema__title">红门朝圣</h2>
+                <p className="tour-cinema__eyebrow"><span className="tour-cinema__line" />{mode === 'essence' ? '序 · 云上泰山' : '序 · 岱庙出发'}</p>
+                <h2 className="tour-cinema__title">{mode === 'essence' ? '云上朝圣' : '红门朝圣'}</h2>
                 <p className="tour-cinema__poem">会当凌绝顶，一览众山小</p>
-                <p className="tour-cinema__sub">从岱庙中轴，到日观峰顶 · 二十六站，一程山水</p>
-                <p className="tour-cinema__hint">自动播放中 · 随时可暂停、拖动进度，或点选任意一站</p>
+                <p className="tour-cinema__sub">
+                  {mode === 'essence' ? '云上俯瞰泰山与泰安城 · 然后走进岱庙、红门宫、南天门与碧霞祠' : '从岱庙中轴，到日观峰顶 · 二十六站，一程山水'}
+                </p>
+                <p className="tour-cinema__hint">
+                  {mode === 'essence' ? '自动播放中 · 可随时切换「全山 26 站」，或点任意一处景点放大看' : '自动播放中 · 随时可暂停、拖动进度，或点选任意一站'}
+                </p>
               </div>
             )}
 
@@ -609,9 +835,10 @@ export function TourPlayer({
             now={now}
             speed={speed}
             onReplay={replay}
+            mode={mode}
           />
         </div>
-        <TourRoster tour={tour} activeStopId={activeStop?.id ?? null} onJump={jumpToStop} />
+        <TourRoster tour={tour} activeStopId={activeStop?.id ?? null} onJump={jumpToStop} mode={mode} />
       </aside>
 
       <div className="tour-player__transport">
@@ -655,7 +882,7 @@ export function TourPlayer({
               type="button"
               className="tour-stepbtn"
               onClick={goPrev}
-              disabled={prevStopIndex === null}
+              disabled={!prevStop}
               aria-label={prevName ? '上一站：' + prevName : '已在起点'}
             >
               <ChevronLeft size={16} aria-hidden="true" />

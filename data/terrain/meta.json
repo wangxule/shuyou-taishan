@@ -49,7 +49,7 @@
   "minElevation": 118,
   "maxElevation": 1521,
   "meanElevation": 346.4,
-  "medianElevation": 242.0,
+  "medianElevation": 242,
   "minElevationLocation": {
     "lat": 36.138913,
     "lon": 117.193308,
@@ -65,8 +65,8 @@
   "rawMosaic": {
     "width": 768,
     "height": 768,
-    "minElevation": 117.0,
-    "maxElevation": 1525.0,
+    "minElevation": 117,
+    "maxElevation": 1525,
     "maxLocation": {
       "lat": 36.257148,
       "lon": 117.102757
@@ -154,5 +154,20 @@
     "Vertical accuracy of SRTM is typically ~5-10 m RMSE (absolute) on gentle terrain and worse on steep ridges; treat differences <20 m as within noise.",
     "The tile service does not expose per-pixel source lineage; the Taishan block is SRTM-derived, not a LiDAR survey.",
     "Satellite tiles have seams/seasonal differences; they are a visual basemap only, not a survey."
-  ]
+  ],
+  "satelliteImageHd": {
+    "file": "media/terrain/satellite-hd.jpg",
+    "width": 3072,
+    "height": 3072,
+    "bbox": {
+      "latMin": 36.13787472,
+      "latMax": 36.35052701,
+      "lonMin": 116.98242188,
+      "lonMax": 117.24609375
+    },
+    "format": "JPEG quality 88, 4:4:4, 3072x3072, z14 12x12 tile mosaic (x 13516-13527, y 6414-6425), same bbox / same Web-Mercator convention as satellite.jpg",
+    "pixelSizeMeters": 7.72,
+    "source": "Esri World Imagery z14 (same attribution/licence as satelliteImage)",
+    "note": "M6: preferred basemap when WebGL maxTextureSize >= 4096; satellite.jpg (z13) kept as fallback."
+  }
 }

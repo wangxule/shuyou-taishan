@@ -492,12 +492,14 @@ export function GrandWorld({
             return
           }
           stage = created
+          host.dataset.grandSatellite = created.satelliteHd ? 'hd' : 'sd'
           poses = grandViewPoses(created.frame, created.anchors)
           created.setViewport(width, height)
           Object.assign(window, {
             __grandWorld: {
               camera,
               orbit,
+              renderer,
               stage: created,
               anchors: created.anchors,
               poses,

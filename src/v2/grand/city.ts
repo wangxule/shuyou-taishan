@@ -117,8 +117,8 @@ export function createGrandCity(args: {
   const rand = mulberry32(0x51a7a2)
   const buildings: Building[] = []
   const lights: CityLight[] = []
-  const capBuildings = 2900
-  const capLights = 2600
+  const capBuildings = 3200
+  const capLights = 3600
   const step = 70
   const exclusion = anchors.map((anchor) => ({
     x: anchor.x,
@@ -294,3 +294,4 @@ export function createGrandCity(args: {
     },
   }
 }
+
