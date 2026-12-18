@@ -79,7 +79,7 @@
 | 红门宫 hongmengong | 22,721,980 B（21.7 MB） | 176,938 / 277,439 / 111 / 84 | 86 × 20.9 × 116 m | 6 | 3 | 3.36 s；176,938 tris · 291 网格 · 84 材质 · 网格 20 m |
 | 十八盘 shibapan | 25,870,364 B（24.7 MB） | 324,673 / 568,839 / 17 / 48 | 800 × 455.8 × 1,000 m | 14 | 6 | 2.79 s；324,673 tris · 79 网格 · 48 材质 · 网格 200 m |
 
-- 以上为第二轮返修（R2）最终落盘值（21:06 核对）；页面读 layout 实时显示，模型方再次更新只需刷新。`载入实测` 为 dev server 观测（`goto` → 机位可用）；生产 preview 为 3.08 / 2.66 / 1.77 s。
+- 以上为第二轮返修（R2 / R2.1）最终落盘值（stats 与 21:06 核对一致；R2.1 只调整 daimiao 机位与 `orbit.minDistance`，未改 GLB/stats）；页面读 layout 实时显示。`载入实测` 为 dev server 观测（`goto` → 机位可用）；生产 preview 为 2.84 / 2.33 / 1.64 s。
 - 三角面/尺寸/材质数来自 `layout.stats` 与 `layout.dimensionsM`；「GLB 载入实测」是 `PilotViewer` 遍历已加载 scene 的结果（三角面与 layout 基本一致；差异来自 GLTFLoader 把多 primitive 拆成 Mesh 后的计数方式）。两者都显示在数据卡里。
 - 岱庙 `dimensionsM.z = 527.3 m` 含遥参亭 + 岱庙坊前导段；城垣本体 405.7 m × 236.7 m（layout.notes 已写明）。十八盘 `bbox` 含两侧崖壁/背景地形（800 × 1,000 m）；三段台阶与 core bbox 在 layout 的 `sections` / `stairBBox` 里。
 - 默认机位：岱庙 `hero`「中轴全景 · 自南向北（遥参亭→厚载门）」(FOV 21.7°)；红门宫 `hero`「飞云阁·红门中轴（人视）」(FOV 56°)；十八盘 `overview`「十八盘全景 · 东南俯瞰」(FOV 56°)。
@@ -87,7 +87,7 @@
 ### 检视台（`PilotViewer`）
 
 - 读取 `public/v2/layout/<id>.json`（PILOT_CONTRACT 形状）：`glb`、`cameras`、`defaultCamera`、`orbit`、`dimensionsM`、`bbox`、`stats`、`references`、`notes`、`originNote`、`sourceProject`。
-- **机位选择器**：`layout.cameras` 的全部条目都在 selector 里（岱庙 15 / 红门宫 6 / 十八盘 14）——上一机位 / 下一机位按钮 + 当前机位按钮展开下拉列表（含序号、完整名称、FOV）。选中后 900 ms 动画到 position/target/fov；「重置视角」回默认；「自动旋转」切 autoRotate；用户开始拖动即进入自由视角。
+- **机位选择器**：`layout.cameras` 的全部条目都在 selector 里（岱庙 17 / 红门宫 6 / 十八盘 14）——上一机位 / 下一机位按钮 + 当前机位按钮展开下拉列表（含序号、完整名称、FOV）。选中后 900 ms 动画到 position/target/fov；「重置视角」回默认；「自动旋转」切 autoRotate；用户开始拖动即进入自由视角。
 - GLB：`GLTFLoader`，`1 unit = 1 m`；按真实包围盒建地面 + 参考网格（100 m / 20 m / 200 m）、平行光阴影（PCFShadowMap，2048 map）、半球光 + 轮廓光、RoomEnvironment 环境反射、ACES 色调映射、近远裁面随 bbox 调整。
 - 数据卡：`dimensionsM`、`layout.stats`（三角面、顶点、对象、材质、bytes）、`units`、`originNote`、`notes[]`、可展开 bbox / sourceProject；另显示 **GLB 载入实测**（遍历 loaded scene 的三角面、网格数、材质数、参考网格步长）。
 - 参考对照：`layout.references[]` → 大图 + 缩略图切换 + caption + 来源链接；图片走 `asset()`（本地 `/media/...`，sync-public 把 `media/` 复制到 `public/media/`）。
@@ -131,7 +131,7 @@
 | `src/components/SiteHeader.tsx` | 5 项无版本导航；brand → `/`；移动菜单文案；skip-link 不改 hash |
 | `src/components/SiteFooter.tsx` | 文案/链接去版本化（泰山世界、首批开放三处精雕） |
 | `src/pages/V2Page.tsx` | 首页全部文案、批次说明、链接、`/pilot/<id>` 写回、`displayLayoutName` 相关入口 |
-| `src/v2/PilotViewer.tsx` | 室内氛围（贴图、Sprite/Points/PointLight、淡入淡出、标签）＋ `displayLayoutName`；文案去 M1 |
+| `src/v2/PilotViewer.tsx` | 室内氛围（贴图、Sprite/Points/PointLight、淡入淡出、标签）＋ 相机感知的 OrbitControls limits（37/37 机位不被 clamp）＋ tween 终点 snap ＋ `displayLayoutName`；文案去 M1 |
 | `src/v2/PilotPanel.tsx` / `PilotPending.tsx` / `TerrainWorld.tsx` / `useV2Data.ts` | 文案去 M1/样板；notes 路径清洗；来源过滤；布局名清洗；错误文案 |
 | `src/pages/MakingPage.tsx` | 模型档案 CTA：`#/` 与「回泰山世界」 |
 | `index.html` | title = 数游泰山 · 1:1 米制泰山世界；description 改为产品描述 |
@@ -145,7 +145,7 @@
 
 ```text
 npx tsc --noEmit          → exit 0
-npm run build             → ✓ 2275 modules, built in 986 ms；dist/assets/index-*.js 1,120.98 kB、CSS 110.26 kB（较上轮小）
+npm run build             → ✓ 2275 modules, built in 964 ms；dist/assets/index-*.js 1,121.62 kB、CSS 110.26 kB
 node scripts/v2/validate-v2.mjs → v2 checks: 71, failures: 0（daimiao 459,605 tris / 31,171,452 B；hongmengong 176,936 / 22,721,980；shibapan 320,673 / 25,870,364）
 node scripts/v2/validate-geo.mjs → PASS 68 / FAIL 0
 ```
@@ -159,7 +159,10 @@ node scripts/v2/validate-geo.mjs → PASS 68 / FAIL 0
 - 室内氛围：`#/pilot/daimiao` 07/17、16/17；`#/pilot/hongmengong` 06/6 截图；外景→室内→外景切换后氛围正常淡出；拖动后自由视角 tag 消失。
 - 1440 / 390 无横向溢出（1440/1440、390/390）；首页 + 三个精雕切换 + 室内机位 console error / warning / requestfailed = 0（媒体页的视频中止是既有行为）。
 - 手机 390：菜单 5 项；机位菜单为底部面板（366 宽）；无版本字样。
-- 生产 preview（`vite preview :4181`）同套脚本复测：daimiao / hongmengong / shibapan 到机位可操作 3081 / 2663 / 1769 ms（本地 headless）；17 / 6 / 14 机位；室内 tag 生效；重定向同上；banned 0；console 0；`scrollWidth` 1440 = `clientWidth`。
+- 生产 preview（`vite preview :4181`）同套脚本复测：daimiao / hongmengong / shibapan 到机位可操作 2839 / 2327 / 1642 ms（本地 headless）；17 / 6 / 14 机位；室内 tag 生效；重定向同上；banned 0；console 0；`scrollWidth` 1440 = `clientWidth`。
+- **机位落点校验（R2.1 修复后）**：临时暴露 camera 读数，逐个选中 37 个 layout 机位并等 tween 结束，比对实际 `camera.position` / `target` / `fov` 与 layout：**37/37 完全一致，最大误差 0.000**（daimiao 17 / hongmengong 6 / shibapan 14）；console 0。
+- **相机被 clamp 的根因与修复**：R2 初版 viewer 固定 `maxPolarAngle=0.495π`（89.1°）并直接用 `layout.orbit.minDistance`。凡相机低于 target 或比 minDistance 近的机位会被 OrbitControls 推远/抬高（岱庙 9 个、红门宫 hero/detail/interior 3 个、十八盘 10 个），web 视角因此 ≠ EEVEE（初看像‘被梁架遮挡’）。修复：① viewer 按全部 layout 机位计算 limits：`minDistance = min(layout.minDistance, 最小机位半径×0.95)`、`maxDistance = max(layout.maxDistance, 最大机位半径×1.05)`、`maxPolarAngle = max(0.495π, 最大机位极角+0.03)`（实测 daimiao 2–900 / 90.5°，hongmengong 6.97–180 / 102.7°，shibapan 6.93–900 / 125.5°），tween 结束时直接 snap 到目标机位；② 建模方把 daimiao `orbit.minDistance` 15→2 并调整 9 个违规机位（17/17 polar<89.1°、r≥2）。
+- **R2.1 复测**：`tiankuang_deity` 16/17 近景与 `tiankuang_deity_3q` 不再被格扇遮挡，构图与模型方 EEVEE `16_tiankuang_deity_close.png` 一致（`home-1440-daimiao-deity.png` 已重拍）；hongmen hero / detail / interior、shibapan slow18 / tight18 / nantianmen 等“仰望”机位恢复真实低角度（`home-1440-hongmengong-interior.png`、`home-1440-shibapan-tight18.png` 等已重拍）；全部截图与 console 复测通过。
 - dev server 观测的到机位可用时间：5.49 / 3.36 / 2.79 s（含 dev 转译开销；上表为 dev 观测）。
 
 ### 截图（`docs/v2/screenshots/`）
@@ -179,9 +182,9 @@ node scripts/v2/validate-geo.mjs → PASS 68 / FAIL 0
 - **尺寸口径**：岱庙 `dimensionsM.z=527.3 m` 是含遥参亭 + 前导段的模型总包络（城垣本体 405.7 m × 236.7 m）；十八盘 800 × 455.8 × 1,000 m 的 bbox 含崖壁/背景地形。
 - 地形以 512² 全量网格（522,242 三角面）渲染，移动端未降采样；三处精雕共约几十 MB GLB，只在选中对应标签时加载（切走即 dispose）。本轮只做 headless 截图与交互探测，未做真机 FPS 测量。
 - 室内氛围是 viewer 侧的灯光/粒子补充（不改变 GLB），只对室内机位生效；用户一拖动会退出机位 → 氛围淡出。
+- OrbitControls 的 limits 由 viewer 按全部 layout 机位自适应放宽（见 §6），所以用户可以低角度绕到 target 下方（十八盘仰望段落需要）；`maxPolarAngle` 在三个页面分别约 90.5° / 102.7° / 125.5°，不是固定的 89.1°。
 - 比例尺只在 Orbit target 深度精确（已写「视点深度」）。
 - 参考对照只展示 layout 声明的参考图与 caption；没有做 pixel-diff 或相似度评分。
-- **R2 新机位的小问题（已反馈建模方，非页面阻塞）**：岱庙 `tiankuang_deity` / `tiankuang_deity_3q` 两个神像近景机位在网页 GLB 里会被上方梁架/格子遮挡，而模型方 EEVEE 同机位渲染（`16_tiankuang_deity_close.png`）无遮挡——推测是某个遮挡构件在渲染时隐藏但仍在 GLB 中，或机位位于梁下。`interior` 07/17 正常；页面不改 layout 相机数值，等模型方修正后刷新即可。
 - 少量模型 `layout.notes` 中仍保留 `research/v2` 等文件路径（已替换为「模型档案」）；内部路径/类名不在可见文案中。
 
 ## 8. 验收对照（task-17）

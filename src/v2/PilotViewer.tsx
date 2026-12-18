@@ -504,14 +504,6 @@ export function PilotViewer({ pilotId, layout, def, onRuntimeStats }: PilotViewe
         }
       }
 
-      const debugWindow = window as Window & {
-        __pilotViewer?: () => { camera: number[]; target: number[]; fov: number; minDistance: number; maxDistance: number; maxPolarAngle: number } | null
-      }
-      debugWindow.__pilotViewer = () =>
-        camera && orbit
-          ? { camera: camera.position.toArray(), target: orbit.target.toArray(), fov: camera.fov, minDistance: orbit.minDistance, maxDistance: orbit.maxDistance, maxPolarAngle: orbit.maxPolarAngle }
-          : null
-
       runtimeRef.current = {
         goToCamera: (id: string) => {
           const cam = cameras.find((item) => item.id === id)
@@ -778,7 +770,6 @@ export function PilotViewer({ pilotId, layout, def, onRuntimeStats }: PilotViewe
         orbit?.removeEventListener('start', onControlStart)
         orbit?.dispose()
         runtimeRef.current = null
-        if (debugWindow.__pilotViewer) delete debugWindow.__pilotViewer
         if (scene) disposeObject(scene)
         envRT?.dispose()
         renderer?.dispose()
