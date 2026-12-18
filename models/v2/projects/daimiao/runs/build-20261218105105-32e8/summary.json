@@ -1,0 +1,18 @@
+{
+  "action": "build",
+  "runId": "build-20261218105105-32e8",
+  "iteration": 1,
+  "script": "build.py",
+  "ok": false,
+  "exitCode": 1,
+  "timedOut": false,
+  "at": "2026-12-18T10:51:10.069Z",
+  "durationMs": 4254,
+  "logPath": "runs/build-20261218105105-32e8/build.log",
+  "renderDir": null,
+  "reportPath": null,
+  "renders": [],
+  "stats": null,
+  "warnings": [],
+  "logTail": "Daimiao build objects: 20 triangles (pre-export): 243558\r\nBA_RESULT {\"ok\":false,\"error\":\"TypeError: bpy_struct: item.attr = val: enum \\\"BLENDER_EEVEE_NEXT\\\" not found in ('BLENDER_EEVEE', 'BLENDER_WORKBENCH', 'CYCLES')\"}\r\nBlender 5.2.1 LTS (hash 9e2066aef7ef built 2026-08-25 02:38:20)\n\nTraceback (most recent call last):\r\n  File \"D:\\project\\opensource\\dsh-blender-anything\\scripts\\ba_blender.py\", line 1990, in entry\r\n    payload = _HANDLERS[args.action](args, started)\r\n  File \"D:\\project\\opensource\\dsh-blender-anything\\scripts\\ba_blender.py\", line 823, in action_build\r\n    runpy.run_path(script_path, run_name=\"__main__\")\r\n    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\n  File \"<frozen runpy>\", line 287, in run_path\r\n  File \"<frozen runpy>\", line 98, in _run_module_code\r\n  File \"<frozen runpy>\", line 88, in _run_code\r\n  File \"D:\\project\\opensource\\shuyou-taishan\\models\\v2\\projects\\daimiao\\build.py\", line 1392, in <module>\r\n    main()\r\n    ~~~~^^\r\n  File \"D:\\project\\opensource\\shuyou-taishan\\models\\v2\\projects\\daimiao\\build.py\", line 1297, in main\r\n    sc.render.engine = 'BLENDER_EEVEE_NEXT'\r\n    ^^^^^^^^^^^^^^^^\r\nTypeError: bpy_struct: item.attr = val: enum \"BLENDER_EEVEE_NEXT\" not found in ('BLENDER_EEVEE', 'BLENDER_WORKBENCH', 'CYCLES')\r\n"
+}

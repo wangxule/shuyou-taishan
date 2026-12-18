@@ -21,3 +21,18 @@ for (const [from, to] of map) {
   cpSync(src, dest, { recursive: true })
   console.log(`[sync-public] ${from} -> ${to}`)
 }
+
+// v2 preview data: the page reads data/v2/* and the DEM heightmap from public/v2/.
+const v2Map = [
+  ['data/v2', 'public/v2/data'],
+  ['data/terrain', 'public/v2/terrain'],
+]
+for (const [from, to] of v2Map) {
+  const src = join(root, from)
+  if (!existsSync(src)) continue
+  const dest = join(root, to)
+  mkdirSync(dirname(dest), { recursive: true })
+  rmSync(dest, { recursive: true, force: true })
+  cpSync(src, dest, { recursive: true })
+  console.log(`[sync-public] ${from} -> ${to}`)
+}

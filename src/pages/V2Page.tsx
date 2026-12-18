@@ -1,0 +1,410 @@
+import { useCallback, useEffect, useMemo, useState, type KeyboardEvent as ReactKeyboardEvent } from 'react'
+import { ArrowDown, ArrowRight, ArrowUpRight, ExternalLink, ShieldAlert } from 'lucide-react'
+import { SOURCE_LINKS } from '../lib/constants'
+import { navigate } from '../lib/hash'
+import { PilotPanel } from '../v2/PilotPanel'
+import { TerrainWorld } from '../v2/TerrainWorld'
+import { deriveWorldStats, fmtFixed, fmtInt, fmtKm } from '../v2/data'
+import { PILOTS, isPilotId, pilotDef } from '../v2/pilots'
+import { useV2Data } from '../v2/useV2Data'
+import type { PilotId } from '../v2/types'
+
+interface V2PageProps {
+  initialPilot?: string | null
+}
+
+function scrollToSection(id: string): void {
+  document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+}
+
+/** `#/v2` — M1 preview: true 1:1 terrain world, three pilot viewers, route summary and data notes. */
+export function V2Page({ initialPilot }: V2PageProps) {
+  const data = useV2Data()
+  const [pilot, setPilot] = useState<PilotId>(() => (isPilotId(initialPilot) ? initialPilot : 'daimiao'))
+
+  useEffect(() => {
+    if (isPilotId(initialPilot)) setPilot(initialPilot)
+  }, [initialPilot])
+
+  const selectPilot = useCallback((id: PilotId, scroll = false) => {
+    setPilot(id)
+    const nextHash = '#/v2?pilot=' + id
+    if (window.location.hash !== nextHash) window.history.replaceState(null, '', nextHash)
+    if (scroll) {
+      window.requestAnimationFrame(() => scrollToSection('v2-pilots'))
+    }
+  }, [])
+
+  const openPilotFromWorld = useCallback((id: PilotId) => selectPilot(id, true), [selectPilot])
+
+  const stats = useMemo(() => {
+    if (!data.world) return null
+    try {
+      return deriveWorldStats(data.world, data.terrain, data.landmarks, data.routeLine)
+    } catch {
+      return null
+    }
+  }, [data.world, data.terrain, data.landmarks, data.routeLine])
+
+  const route = data.routes.route
+  const routeLine = data.routeLine
+  const currentDef = pilotDef(pilot)
+  const currentLandmark = data.landmarks.find((landmark) => landmark.id === pilot) ?? null
+  const currentContent = data.pilotContent[pilot] ?? null
+  const hasCenterline = routeLine?.kind === 'centerline'
+  const routeKm = routeLine ? (routeLine.reportedLengthM ?? routeLine.lengthM) / 1000 : null
+  const officialRouteKm = route?.lengthM ? route.lengthM / 1000 : 9.5
+  const routeSteps = route?.steps ?? 7863
+  const routeSections = (routeLine?.sections ?? []).filter((section) => section.name)
+
+  const onTabKey = (event: ReactKeyboardEvent<HTMLButtonElement>, index: number) => {
+    if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') return
+    event.preventDefault()
+    const step = event.key === 'ArrowRight' ? 1 : -1
+    const next = PILOTS[(index + step + PILOTS.length) % PILOTS.length]
+    selectPilot(next.id)
+    window.requestAnimationFrame(() => document.getElementById('v2-tab-' + next.id)?.focus())
+  }
+
+  return (
+    <main className="v2-page">
+      <header className="v2-hero">
+        <div className="v2-hero__grid" aria-hidden="true" />
+        <div className="v2-hero__inner">
+          <div className="v2-hero__copy">
+            <p className="eyebrow eyebrow--gold">
+              <span className="eyebrow__line" />SHUYOU TAISHAN 2.0 · M1 PREVIEW
+            </p>
+            <h1>
+              按米，
+              <br />
+              <em>重写泰山。</em>
+            </h1>
+            <p className="v2-hero__lede">
+              v2 把整个世界交给米制：UTM 50N 逐点投影、真实高程、不做垂直夸张。三件 M1 样板——岱庙、红门宫、十八盘——与一座按米计的山体，第一次落在同一张坐标网里。
+            </p>
+            <div className="v2-hero__actions">
+              <button type="button" className="btn btn--gold" onClick={() => scrollToSection('v2-world')}>
+                检视 1:1 世界 <ArrowDown size={15} />
+              </button>
+              <button type="button" className="btn btn--ghost" onClick={() => scrollToSection('v2-pilots')}>
+                看三件样板
+              </button>
+              <button type="button" className="btn btn--ghost" onClick={() => navigate('/home')}>
+                回到 v1 全景 <ArrowUpRight size={14} />
+              </button>
+            </div>
+            <p className="v2-hero__notice">
+              <ShieldAlert size={13} /> M1 样板预览 · 不是 v2.0 成品 · 25 景尚未铺开
+            </p>
+          </div>
+          <aside className="v2-hero__datum" aria-label="世界基准">
+            <p className="v2-hero__datum-title">
+              世界基准 <span>DATUM</span>
+            </p>
+            <dl>
+              <div><dt>投影</dt><dd>EPSG:32650 · UTM 50N</dd></div>
+              <div><dt>世界原点</dt><dd>岱庙中轴 · 海拔 154 m</dd></div>
+              <div><dt>尺度</dt><dd>1 单位 = 1 m</dd></div>
+              <div><dt>垂直夸张</dt><dd>1.00× <span className="v2-hero__ok">未夸张</span></dd></div>
+              <div><dt>地形范围</dt><dd>{stats ? fmtFixed(stats.spanX / 1000) + ' × ' + fmtFixed(stats.spanZ / 1000) + ' km' : '…'}</dd></div>
+              <div><dt>玉皇顶</dt><dd>{stats ? fmtFixed(stats.summitElevM, 1) + ' m（控制点）' : '…'}</dd></div>
+            </dl>
+          </aside>
+        </div>
+        <span className="v2-hero__seal" aria-hidden="true">1:1</span>
+      </header>
+
+      <section id="v2-world" className="v2-section v2-worldsec" aria-labelledby="v2-world-title">
+        <div className="v2-section__inner">
+          <div className="v2-sechead">
+            <div>
+              <p className="eyebrow"><span className="eyebrow__line" />01 · THE WORLD IN METRES</p>
+              <h2 id="v2-world-title">一座按米计的山</h2>
+            </div>
+            <p className="v2-sechead__lede">
+              由 512 × 512 DEM 逐点 UTM 投影生成的 1:1 山体：东西约 23.7 km、南北约 23.6 km，海拔 118–1521 m。高程不做任何倍数拉伸，玉皇顶 1532.7 m 为官方控制点。
+            </p>
+          </div>
+
+          {data.loading ? (
+            <div className="v2-world v2-world--loading" role="status">
+              <span className="v2-pview__spinner" aria-hidden="true" />
+              <p className="eyebrow eyebrow--gold">LOADING 1:1 WORLD</p>
+              <h3>正在装载 512² DEM 与 UTM 站点…</h3>
+            </div>
+          ) : data.error ? (
+            <div className="v2-error" role="alert">
+              <strong>v2 数据未能载入</strong>
+              <p>{data.error}</p>
+              <button type="button" className="btn btn--ghost" onClick={data.reload}>重新载入</button>
+            </div>
+          ) : data.world && data.terrain && stats ? (
+            <>
+              <TerrainWorld
+                world={data.world}
+                terrain={data.terrain}
+                landmarks={data.landmarks}
+                routeLine={data.routeLine}
+                terrainCorners={data.terrainCorners}
+                stats={stats}
+                onOpenPilot={openPilotFromWorld}
+              />
+              <div className="v2-statband">
+                <div>
+                  <span>地形范围 · UTM 四角</span>
+                  <strong>{fmtFixed(stats.spanX / 1000)} × {fmtFixed(stats.spanZ / 1000)}<small> km</small></strong>
+                  <em>东西 × 南北，逐点投影到局部米</em>
+                </div>
+                <div>
+                  <span>高程</span>
+                  <strong>{fmtInt(stats.demMin)}–{fmtInt(stats.demMax)}<small> m</small></strong>
+                  <em>DEM 峰值 · 玉皇顶控制点 1532.7 m</em>
+                </div>
+                <div>
+                  <span>站点对齐</span>
+                  <strong>≤ {fmtFixed(stats.alignMaxErrM ?? 0, 2)}<small> m</small></strong>
+                  <em>UTM 反算 vs landmarks.seed.json local</em>
+                </div>
+                <div>
+                  <span>红门中心线</span>
+                  <strong>{routeKm !== null ? routeKm.toFixed(2) : '—'}<small> km</small></strong>
+                  <em>
+                    {hasCenterline
+                      ? '中心线 ' + routeLine?.pointCount + ' 点 · 含经石峪支线；主线 ' + (routeLine?.withoutBranchLengthM ? (routeLine.withoutBranchLengthM / 1000).toFixed(2) + ' km（' + (routeLine.withoutBranchDeltaPct ?? 0).toFixed(1) + '%）' : '—') + ' ≈ 官方 ' + officialRouteKm.toFixed(1) + ' km'
+                      : routeLine
+                        ? '站点弦线（中心线待接入）· ' + routeLine.pointCount + ' 站'
+                        : '等待路线数据'}
+                  </em>
+                </div>
+              </div>
+              <p className="v2-footnote">
+                地形网格 {fmtInt(stats.vertexCount)} 顶点 / {fmtInt(stats.triangleCount)} 三角面 · DEM 格距约 {fmtFixed(stats.cellM, 1)} m · 垂直方向 = 海拔差（1:1）。{hasCenterline ? '路线使用 data/v2/geo/hongmen-centerline.json 连续中心线。' : '路线暂为 26 站弦线 fallback，不代表实际步道。'}
+                {data.terrainCorners ? ' 网格角点使用 data/v2/geo/terrain-corners.json。' : ''}
+              </p>
+            </>
+          ) : (
+            <div className="v2-error" role="alert">
+              <strong>地形数据未能载入</strong>
+              <p>{data.terrainError ?? '未能读取 heightmap.bin 或 world.json；请运行 node scripts/sync-public.mjs 后重试。'}</p>
+              <button type="button" className="btn btn--ghost" onClick={data.reload}>重新载入</button>
+            </div>
+          )}
+        </div>
+      </section>
+
+      <section id="v2-pilots" className="v2-section v2-pilotsec" aria-labelledby="v2-pilots-title">
+        <div className="v2-section__inner">
+          <div className="v2-sechead">
+            <div>
+              <p className="eyebrow"><span className="eyebrow__line" />02 · M1 PILOTS</p>
+              <h2 id="v2-pilots-title">三件样板，摆在真实尺度上</h2>
+            </div>
+            <p className="v2-sechead__lede">
+              按 data/v2/PILOT_CONTRACT.md 交付：每件一份 GLB、一份 layout，同一套米制与相机机位。切换标签即可旋转、缩放，或按 layout.cameras 的机位逐一定位对照。
+            </p>
+          </div>
+
+          <div className="v2-gate" id="v2-gate">
+            <div className="v2-gate__flag">
+              <ShieldAlert size={16} />
+              <span>M1 闸门</span>
+            </div>
+            <div className="v2-gate__text">
+              <h3>样板未过验收，不铺开 25 景。</h3>
+              <p>
+                这一页只呈现 M1 的三件 1:1 样板与 1:1 世界底座：岱庙（天贶殿 / 正阳门）、红门宫、十八盘三段。它们是「先样板、后批量」的验收物——形态、比例、材质与参考对照通过后，才进入 M2 的 25 景；v1 保持完整可用。
+              </p>
+            </div>
+            <div className="v2-gate__links">
+              <button type="button" onClick={() => navigate('/home')}>v1 全景 <ArrowUpRight size={13} /></button>
+              <button type="button" onClick={() => navigate('/route')}>v1 红门御道 <ArrowUpRight size={13} /></button>
+              <button type="button" onClick={() => navigate('/atlas')}>v1 景点志 <ArrowUpRight size={13} /></button>
+            </div>
+          </div>
+
+          <div className="v2-tabs" role="tablist" aria-label="M1 样板">
+            {PILOTS.map((item, index) => (
+              <button
+                key={item.id}
+                id={'v2-tab-' + item.id}
+                type="button"
+                role="tab"
+                aria-selected={pilot === item.id}
+                aria-controls="v2-pilot-panel"
+                tabIndex={pilot === item.id ? 0 : -1}
+                className={'v2-tab' + (pilot === item.id ? ' is-active' : '')}
+                onClick={() => selectPilot(item.id)}
+                onKeyDown={(event) => onTabKey(event, index)}
+              >
+                <span className="v2-tab__no">{item.index}</span>
+                <span className="v2-tab__main">
+                  <span className="v2-tab__name">{item.name}<small>{item.en}</small></span>
+                  <span className="v2-tab__scope">{item.scope}</span>
+                </span>
+                <span className="v2-tab__badge">M1</span>
+              </button>
+            ))}
+          </div>
+
+          <div
+            id="v2-pilot-panel"
+            className="v2-tabpanel"
+            role="tabpanel"
+            aria-labelledby={'v2-tab-' + pilot}
+            key={pilot}
+          >
+            <PilotPanel pilot={currentDef} landmark={currentLandmark} content={currentContent} />
+          </div>
+        </div>
+      </section>
+
+      <section id="v2-route" className="v2-section v2-routesec" aria-labelledby="v2-route-title">
+        <div className="v2-section__inner">
+          <div className="v2-sechead">
+            <div>
+              <p className="eyebrow"><span className="eyebrow__line" />03 · HONGMEN TRAIL</p>
+              <h2 id="v2-route-title">红门御道，九点五公里</h2>
+            </div>
+            <p className="v2-sechead__lede">
+              {data.routes.hasFile ? '路线摘要来自 data/v2/routes.json；' : '路线摘要来自 routes.seed.json（完整路线目录尚未就位）；'}
+              里程、台阶与开放口径以 2026-04-29 官方快照为准，出行以景区当日公告为准。
+            </p>
+          </div>
+
+          <div className="v2-route">
+            <div className="v2-route__copy">
+              <p className="v2-route__name">{route?.name ?? '红门游客中心（徒步）'}</p>
+              <p className="v2-route__lead">
+                {route?.summary ?? '泰山人文景观最集中的经典御道：岱庙→红门→中天门→十八盘→南天门→岱顶，约 9.5 km、7863 级台阶。'}
+              </p>
+              {route?.description && <p className="v2-route__desc">{route.description}</p>}
+              {route?.highlights && route.highlights.length > 0 && (
+                <ul className="v2-route__tags">
+                  {route.highlights.slice(0, 7).map((highlight) => (
+                    <li key={highlight}>{highlight}</li>
+                  ))}
+                </ul>
+              )}
+              {route?.caveats && route.caveats.length > 0 && (
+                <ul className="v2-route__caveats">
+                  {route.caveats.slice(0, 3).map((caveat) => (
+                    <li key={caveat}>{caveat}</li>
+                  ))}
+                </ul>
+              )}
+              {routeSections.length > 0 && (
+                <p className="v2-route__sections">
+                  <span>中心线分段</span>
+                  {routeSections.map((section) => (
+                    <em key={section.id ?? section.name}>
+                      {section.name}
+                      {section.lengthM ? ' · ' + fmtKm(section.lengthM) : ''}
+                    </em>
+                  ))}
+                </p>
+              )}
+            </div>
+            <aside className="v2-route__side">
+              <dl className="v2-route__stats">
+                <div><dt>官方里程</dt><dd>{fmtFixed(officialRouteKm, 1)}<small> km</small></dd></div>
+                <div><dt>台阶</dt><dd>{fmtInt(routeSteps)}<small> 级</small></dd></div>
+                <div><dt>中心线量测</dt><dd>{hasCenterline && routeKm !== null ? <>{routeKm.toFixed(2)}<small> km</small></> : '—'}</dd></div>
+              </dl>
+              {hasCenterline && routeLine && (
+                <p className="v2-route__measure">
+                  中心线为 OSM 走线量测（非官方测绘）：整线含经石峪支线 {routeKm?.toFixed(2)} km，比官方 9.5 km 长 {routeLine.reportedLengthM && routeLine.officialLengthM ? (((routeLine.reportedLengthM - routeLine.officialLengthM) / routeLine.officialLengthM) * 100).toFixed(1) : '—'}%；
+                  {routeLine.withoutBranchLengthM ? '去支线主线 ' + (routeLine.withoutBranchLengthM / 1000).toFixed(2) + ' km（' + (routeLine.withoutBranchDeltaPct ?? 0).toFixed(1) + '% vs 官方）。' : ''}
+                </p>
+              )}
+              <dl className="v2-route__meta">
+                {route?.hours && <div><dt>开放</dt><dd>{route.hours}</dd></div>}
+                {route?.entry && <div><dt>入口</dt><dd>{route.entry}</dd></div>}
+                {route?.exits && route.exits.length > 0 && <div><dt>可至</dt><dd>{route.exits.join(' / ')}</dd></div>}
+                {route?.difficulty && <div><dt>强度</dt><dd>{route.difficulty}</dd></div>}
+                {route?.eligibility && <div><dt>适合</dt><dd>{route.eligibility}</dd></div>}
+                <div><dt>线路目录</dt><dd>{data.routes.routeCount > 0 ? data.routes.routeCount + ' 条（含索道）' : '—'}</dd></div>
+              </dl>
+              <p className="v2-route__source">
+                <span>口径快照</span> {data.routes.officialSnapshot ?? route?.officialSnapshot ?? '2026-04-29'}
+                {data.routes.retrievedAt ? ' · 检索 ' + data.routes.retrievedAt : ''}
+                {route?.sourceUrl && (
+                  <a href={route.sourceUrl} target="_blank" rel="noreferrer">
+                    来源 <ExternalLink size={11} />
+                  </a>
+                )}
+              </p>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <section id="v2-data" className="v2-section v2-datasec" aria-labelledby="v2-data-title">
+        <div className="v2-section__inner">
+          <div className="v2-sechead">
+            <div>
+              <p className="eyebrow"><span className="eyebrow__line" />04 · DATA &amp; LIMITS</p>
+              <h2 id="v2-data-title">口径、边界与还在路上的事</h2>
+            </div>
+            <p className="v2-sechead__lede">1:1 说的是比例与坐标真实，不宣称测绘级。看得见的数字都来自已载入的数据文件；没做到的，直说。</p>
+          </div>
+
+          <div className="v2-datagrid">
+            <article className="v2-datacard">
+              <span className="v2-datacard__no">A</span>
+              <h3>坐标与尺度</h3>
+              <p>
+                WGS84 经 UTM 50N（EPSG:32650）投为局部米：x 东、y 海拔、z 南（北为 −z）。原点设于岱庙中轴（36.194667°N, 117.124528°E），海拔 154 m。1 单位 = 1 m。
+              </p>
+              <p className="v2-datacard__mono">
+                站点 UTM 反算与 seed local 最大差 ≤ {fmtFixed(stats?.alignMaxErrM ?? 0, 2)} m
+              </p>
+            </article>
+            <article className="v2-datacard">
+              <span className="v2-datacard__no">B</span>
+              <h3>地形与高程</h3>
+              <p>
+                地形由 data/terrain/heightmap.bin（512 × 512 uint16，格距约 46 m）生成，逐格取其米制海拔，不乘任何垂直系数。DEM 峰值 {fmtInt(stats?.demMax)} m；玉皇顶官方控制点 1532.7 m，差约 {fmtFixed((stats?.summitElevM ?? 1532.7) - (stats?.demMax ?? 1521), 1)} m——控制点校正仍在进行，尚未全域生效。
+              </p>
+              <p className="v2-datacard__mono">
+                DEM {stats?.gridWidth ?? '—'}² · 三角面 {fmtInt(stats?.triangleCount)} · 无垂直夸张
+              </p>
+            </article>
+            <article className="v2-datacard">
+              <span className="v2-datacard__no">C</span>
+              <h3>还在路上</h3>
+              <ul className="v2-datacard__list">
+                <li>25 景未开始——M1 三件样板通过验收后才进入 M2。</li>
+                <li>控制点平滑校正（岱庙 154 / 中天门 843 / 南天门 1416 / 玉皇顶 1532.7）尚未作用于地形。</li>
+                <li>三件样板以 layout 的 dimensionsM 与 stats 为准；GLB 未到时会明确显示「样板生成中」，不拿占位体充数。</li>
+                <li>路线仅保证红门中心线可检视；全山 7 线 / 3 索道在 routes.json 与后续里程碑中展开。</li>
+              </ul>
+            </article>
+          </div>
+
+          <div className="v2-datalinks">
+            <button type="button" className="text-link" onClick={() => navigate('/home')}>回到 v1 全景 <ArrowUpRight size={12} /></button>
+            <button type="button" className="text-link" onClick={() => navigate('/route')}>v1 红门御道 <ArrowUpRight size={12} /></button>
+            <button type="button" className="text-link" onClick={() => navigate('/making')}>v1 模型档案 <ArrowUpRight size={12} /></button>
+            <a className="text-link" href={SOURCE_LINKS.appRepo} target="_blank" rel="noreferrer">GitHub 仓库 <ArrowUpRight size={12} /></a>
+            <span className="v2-datalinks__note">数据契约：data/v2/PILOT_CONTRACT.md · 方案：docs/v2/PLAN.md · 本页说明：docs/v2/PREVIEW.md</span>
+          </div>
+        </div>
+      </section>
+
+      <div className="v2-next">
+        <div className="v2-next__inner">
+          <div>
+            <p className="eyebrow eyebrow--gold">CONTINUE IN V1</p>
+            <h2>v2 是样板，v1 仍是完整的山。</h2>
+            <p>26 处景点、红门御道沙盘、全景与影像志——v1 的完整游览还在原处。</p>
+          </div>
+          <div className="v2-next__actions">
+            <button type="button" className="btn btn--gold" onClick={() => navigate('/route')}>进入 v1 红门御道 <ArrowRight size={15} /></button>
+            <button type="button" className="btn btn--ghost" onClick={() => navigate('/home')}>v1 全景 <ArrowUpRight size={14} /></button>
+          </div>
+        </div>
+      </div>
+    </main>
+  )
+}

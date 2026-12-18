@@ -1,0 +1,159 @@
+{
+  "schemaVersion": "2.0-geo.1",
+  "generatedAt": "2026-12-18",
+  "units": "m",
+  "crs": {
+    "geographic": "EPSG:4326",
+    "projected": "EPSG:32650",
+    "zone": "50N",
+    "datum": "WGS84",
+    "local": "x=east, y=elevation above sea level, z=south; origin = data/v2/world.json origin (岱庙, easting 511195.767 / northing 4005547.405)"
+  },
+  "source": "data/terrain/meta.json + data/terrain/heightmap.bin (512×512 uint16 LE, equirectangular lat/lon grid, ~46.3 m/px)",
+  "terrain": {
+    "width": 512,
+    "height": 512,
+    "bbox": {
+      "latMin": 36.13787472,
+      "latMax": 36.35052701,
+      "lonMin": 116.98242188,
+      "lonMax": 117.24609375
+    },
+    "heightmapFile": "data/terrain/heightmap.bin"
+  },
+  "origin": {
+    "easting": 511195.767,
+    "northing": 4005547.405,
+    "lat": 36.194667,
+    "lon": 117.124528
+  },
+  "cornerOrder": [
+    "nw",
+    "ne",
+    "se",
+    "sw"
+  ],
+  "corners": {
+    "nw": {
+      "lat": 36.35052701,
+      "lon": 116.98242188,
+      "easting": 498422.766,
+      "northing": 4022828.306,
+      "x": -12773,
+      "z": -17280.9
+    },
+    "ne": {
+      "lat": 36.35052701,
+      "lon": 117.24609375,
+      "easting": 522081.296,
+      "northing": 4022856.27,
+      "x": 10885.53,
+      "z": -17308.87
+    },
+    "sw": {
+      "lat": 36.13787472,
+      "lon": 116.98242188,
+      "easting": 498418.488,
+      "northing": 3999241.094,
+      "x": -12777.28,
+      "z": 6306.31
+    },
+    "se": {
+      "lat": 36.13787472,
+      "lon": 117.24609375,
+      "easting": 522141.194,
+      "northing": 3999268.993,
+      "x": 10945.43,
+      "z": 6278.41
+    }
+  },
+  "cornersXZ": {
+    "nw": [
+      -12773,
+      -17280.9
+    ],
+    "ne": [
+      10885.53,
+      -17308.87
+    ],
+    "sw": [
+      -12777.28,
+      6306.31
+    ],
+    "se": [
+      10945.43,
+      6278.41
+    ]
+  },
+  "localBbox": {
+    "xMin": -12777.28,
+    "xMax": 10945.43,
+    "zMin": -17308.87,
+    "zMax": 6306.31
+  },
+  "extentM": {
+    "eastWest": 23722.7,
+    "northSouth": 23615.2
+  },
+  "bilinear": {
+    "note": "The terrain grid is equirectangular in lon/lat (not equal-area, not a projected square). The four UTM corners form a slightly tapered quadrilateral: the northern edge is ~70 m narrower than the southern edge. For exact sampling (recommended), convert local x,z to lon/lat with UTM inverse, then apply the lat/lon u,v bilinear formula. A fast linear-in-local-x,z approximation is given below with its measured worst error.",
+    "exact": {
+      "step1": "E = origin.easting + x; N = origin.northing - z; [lat, lon] = UTM50N inverse(E, N)  // WGS84",
+      "step2": "u = (lon - bbox.lonMin) / (bbox.lonMax - bbox.lonMin); v = (bbox.latMax - lat) / (bbox.latMax - bbox.latMin)",
+      "step3": "px = u * width - 0.5; py = v * height - 0.5; clamp px∈[0,width-1], py∈[0,height-1]; x0=floor(px), y0=floor(py); x1=min(x0+1,width-1), y1=min(y0+1,height-1); fx=px-x0, fy=py-y0; elev = (1-fx)(1-fy) h[y0*w+x0] + fx(1-fy) h[y0*w+x1] + (1-fx)fy h[y1*w+x0] + fx fy h[y1*w+x1]",
+      "code": "function localXZToUv(x,z,cornersDoc,utmInverse){ const E=cornersDoc.origin.easting+x, N=cornersDoc.origin.northing-z; const [lat,lon]=utmInverse(E,N); const b=cornersDoc.terrain.bbox; return [(lon-b.lonMin)/(b.lonMax-b.lonMin),(b.latMax-lat)/(b.latMax-b.latMin)] }",
+      "note": "Inverse UTM helper (UTM50N, WGS84) is in scripts/v2/geo-lib.mjs (utmInverse)."
+    },
+    "approxLocal": {
+      "formula": "u ≈ (x - localBbox.xMin) / (localBbox.xMax - localBbox.xMin); v ≈ (z - localBbox.zMin) / (localBbox.zMax - localBbox.zMin)",
+      "measuredError": {
+        "maxErrorU": 0.00253,
+        "maxErrorV": 0.00119,
+        "maxErrorPixelsU": 1.29,
+        "maxErrorPixelsV": 0.61,
+        "worstErrorM": 59.9,
+        "worstPoint": {
+          "lat": 36.35053,
+          "lon": 117.24609,
+          "du": 0.0025250632090906278,
+          "dv": 2.032948844957729e-7,
+          "metres": 59.9
+        }
+      },
+      "note": "Use only for a quick textured-terrain plane / coarse visual. Worst ~59.9 m (~1.3 DEM px); prefer exact for queries."
+    },
+    "quadBilinear": {
+      "note": "If you want a better local-only mapping, bilinearly interpolate the four UTM corners: x(u,v)=(1-v)((1-u)nw.x+u ne.x)+v((1-u)sw.x+u se.x), z(u,v)=(1-v)((1-u)nw.z+u ne.z)+v((1-u)sw.z+u se.z); solve for (u,v) (e.g. a few Newton steps or search). This reproduces the UTM corner geometry exactly and is sub-metre accurate inside.",
+      "corners": {
+        "nw": [
+          -12773,
+          -17280.9
+        ],
+        "ne": [
+          10885.53,
+          -17308.87
+        ],
+        "sw": [
+          -12777.28,
+          6306.31
+        ],
+        "se": [
+          10945.43,
+          6278.41
+        ]
+      }
+    }
+  },
+  "sanity": {
+    "cornerDistanceKm": {
+      "northEdge": 23.659,
+      "southEdge": 23.723,
+      "westEdge": 23.587,
+      "eastEdge": 23.587
+    },
+    "localGridPixelM": {
+      "x": 46.33,
+      "z": 46.12
+    }
+  }
+}

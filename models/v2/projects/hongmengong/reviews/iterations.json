@@ -1,0 +1,113 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-12-18T12:22:40.010Z",
+  "entries": [
+    {
+      "iteration": 7,
+      "at": "2026-12-18T12:22:40.010Z",
+      "defects": [
+        {
+          "id": "D-01",
+          "priority": "P2",
+          "observation": "Trees are stylised multi-clump cypresses (8 forks + twigs, ~20 clumps) rather than botanical; canopy masses still read low-poly at close range.",
+          "area": "vegetation",
+          "evidence": [
+            "renders/cameras/archways.png; renders/cameras/overview.png"
+          ],
+          "status": "accepted"
+        },
+        {
+          "id": "D-02",
+          "priority": "P2",
+          "observation": "World-projected surface texture creates visible rectangular UV patch seams on large red plaster walls (seen in detail.png); acceptable as weathered plaster for M1.",
+          "area": "walls",
+          "evidence": [
+            "renders/cameras/detail.png"
+          ],
+          "status": "accepted"
+        },
+        {
+          "id": "D-03",
+          "priority": "P2",
+          "observation": "元君殿 interior is an artistic abstract reconstruction (bronze seated figure, attendants, altar, banners, beams) — not a surveyed interior.",
+          "area": "interior",
+          "evidence": [
+            "renders/cameras/interior.png"
+          ],
+          "status": "accepted"
+        },
+        {
+          "id": "D-04",
+          "priority": "P2",
+          "observation": "Stone archway carving is simplified (roof, dou blocks, drum stones, lions, couplets present; no relief dragons/clouds or 一斗三升 micro-carving).",
+          "area": "stone",
+          "evidence": [
+            "renders/cameras/archways.png; compare-01.jpg"
+          ],
+          "status": "accepted"
+        },
+        {
+          "id": "D-05",
+          "priority": "P3",
+          "observation": "Courtyard paving uses granite slabs + cobble colour fields; individual pebble geometry/pattern is not modelled.",
+          "area": "paving",
+          "evidence": [
+            "renders/cameras/hero.png; compare-01.jpg"
+          ],
+          "status": "accepted"
+        },
+        {
+          "id": "D-06",
+          "priority": "P3",
+          "observation": "Layout gaps, wall lines and 红门宫坊-to-gate spacing are estimated (±2–3 m) from gazetteer descriptions + rotated z19 aerial; 岱宗坊/关帝庙 not included.",
+          "area": "context",
+          "evidence": [
+            "plan.json; research/v2/hongmengong-model.md"
+          ],
+          "status": "accepted"
+        },
+        {
+          "id": "D-07",
+          "priority": "P1",
+          "observation": "iter-01 QA axis mismatch (built Y-up in Blender directly) made QA cameras look wrong; fixed by building contract axes and rotating to Blender Z-up before glTF export.",
+          "area": "coordinates",
+          "evidence": [
+            "renders/iter-01/front.png; renders/iter-02/front.png"
+          ],
+          "status": "fixed"
+        },
+        {
+          "id": "D-08",
+          "priority": "P1",
+          "observation": "iter-02/03 红门 and 飞云阁 plaques were hidden: quad behind its backing board and 飞云阁 plaque under porch roof; fixed depth offset + moved plaque onto painted beam.",
+          "area": "plaques",
+          "evidence": [
+            "renders/iter-03/iso.png; renders/cameras/hero.png"
+          ],
+          "status": "fixed"
+        },
+        {
+          "id": "D-09",
+          "priority": "P2",
+          "observation": "iter-04 materials flat colour; added 33 tiling surface textures with world-projected UVs (survive GLB), bump, eave fascia, tile highlight rows, richer two-tier dougong.",
+          "area": "materials",
+          "evidence": [
+            "renders/iter-04/iso.png; renders/iter-06/iso.png; renders/cameras/overview.png"
+          ],
+          "status": "fixed"
+        },
+        {
+          "id": "D-10",
+          "priority": "P2",
+          "observation": "iter-04 hero/overview crops cut the roof ridge (horizontal sensor fit); switched to vertical FOV sensor fit and reframed all six cameras.",
+          "area": "camera",
+          "evidence": [
+            "renders/cameras/hero.png; renders/cameras/overview.png"
+          ],
+          "status": "fixed"
+        }
+      ],
+      "summary": "M1 pilot iter-07: axis-correct, reference-readable complex; residual stylisation accepted for pilot gate"
+    }
+  ]
+}

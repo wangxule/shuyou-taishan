@@ -1,0 +1,311 @@
+{
+  "id": "hongmengong",
+  "name": "红门宫 · M1 1:1 泰山古建筑群样板",
+  "glb": "v2/models/pilots/hongmengong.glb",
+  "units": "m",
+  "dimensionsM": {
+    "x": 86,
+    "y": 21.11,
+    "z": 116
+  },
+  "bbox": {
+    "min": [
+      -46,
+      -7.95,
+      -46
+    ],
+    "max": [
+      40,
+      13.17,
+      70
+    ]
+  },
+  "originNote": "本地原点 = 飞云阁红门拱洞中心，y=0 为拱前盘道地面；+X 东、+Y 上、+Z 南（north = −Z）。1 单位 = 1 m，无缩放、无垂直夸张。南端一天门地面 y=−4.10 m，北端出红门后盘道 y=+2.40 m；东西两院院面分别 +0.50 / +0.35 m。",
+  "cameras": [
+    {
+      "id": "hero",
+      "name": "飞云阁·红门中轴（人视）",
+      "position": [
+        0.9,
+        2,
+        20.5
+      ],
+      "target": [
+        0,
+        4.4,
+        0
+      ],
+      "fov": 56
+    },
+    {
+      "id": "detail",
+      "name": "飞云阁·红门拱洞与匾额（近景）",
+      "position": [
+        1.3,
+        1.68,
+        12.4
+      ],
+      "target": [
+        0,
+        4.1,
+        0
+      ],
+      "fov": 53
+    },
+    {
+      "id": "overview",
+      "name": "红门宫全景·西南俯瞰",
+      "position": [
+        -25.5,
+        17.5,
+        32
+      ],
+      "target": [
+        0,
+        3.2,
+        3
+      ],
+      "fov": 46
+    },
+    {
+      "id": "archways",
+      "name": "孔子登临处·一天门石坊群",
+      "position": [
+        0.6,
+        1.75,
+        55.2
+      ],
+      "target": [
+        0,
+        1,
+        44
+      ],
+      "fov": 62
+    },
+    {
+      "id": "aerial",
+      "name": "东西两院鸟瞰",
+      "position": [
+        42,
+        38,
+        44
+      ],
+      "target": [
+        0,
+        2,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "id": "interior",
+      "name": "元君殿室内（艺术复原）",
+      "position": [
+        -20,
+        2.75,
+        -1.9
+      ],
+      "target": [
+        -20,
+        2.4,
+        -8.8
+      ],
+      "fov": 70
+    }
+  ],
+  "defaultCamera": "hero",
+  "orbit": {
+    "target": [
+      0,
+      4,
+      0
+    ],
+    "minDistance": 8,
+    "maxDistance": 180
+  },
+  "interior": {
+    "enter": [
+      -20,
+      1.65,
+      -2.4
+    ],
+    "eyeHeightM": 1.65,
+    "note": "元君殿（西院正殿）：经 Portal_YuanjunHall（[-20,2.0,-1.83]，中央两扇隔扇门敞开）进入；室内为艺术复原（铜坐像、二侍者、供桌、幡、梁架），非测绘。"
+  },
+  "references": [
+    {
+      "file": "media/images/hongmengong-2.jpg",
+      "caption": "红门宫正面：飞云阁红门拱洞、花砖栏杆、上层阁楼与左侧红门宫坊、右侧弥勒院山门（泰山管委《古建筑·红门宫》）",
+      "credit": "泰山风景名胜区管理委员会",
+      "sourceUrl": "https://tsgw.taian.gov.cn/art/2026/3/23/art_363608_10320987.html"
+    },
+    {
+      "file": "media/images/hongmengong-1.jpg",
+      "caption": "红门宫正面（另一光线下）：红门拱洞、飞云阁阁楼、红墙与宫前铺地（泰山管委《红门游览线》）",
+      "credit": "泰山风景名胜区管理委员会",
+      "sourceUrl": "https://tsgw.taian.gov.cn/art/2021/5/26/art_363479_10320188.html"
+    },
+    {
+      "file": "media/images/yitianmen-1.jpg",
+      "caption": "孔子登临处石坊（四柱三门）与两侧『第一山』『登高必自』碑，坊后透过门洞可见天阶坊与红门宫（泰山管委）",
+      "credit": "泰山风景名胜区管理委员会",
+      "sourceUrl": "https://tsgw.taian.gov.cn/art/2021/6/16/art_162237_10286433.html"
+    }
+  ],
+  "stats": {
+    "triangles": 187496,
+    "vertices": 257917,
+    "objects": 81,
+    "materials": 52,
+    "bytes": 13060864,
+    "meshObjects": 69,
+    "gltfAccessorVertices": 299919,
+    "textures": 49,
+    "images": 49,
+    "glbVersion": 2
+  },
+  "sourceProject": "models/v2/projects/hongmengong",
+  "notes": [
+    "1:1 米制：1 unit = 1 m，+X 东 / +Y 上 / +Z 南；无全局缩放、无垂直夸张。",
+    "实测尺寸来自《泰山志》4·红门宫、18–20 坊；《泰安历史文化遗迹志》13·354/462/464；《泰安市志》3·876。院落地块间距、院墙位置、台基高度、树石铺地为 z19 航拍 + 360° 全景 + 形制推定（估计，±2–3 m）。",
+    "核心实测：飞云阁拱洞 2.95 宽 × 2.60 高 × 11.0 深；阁楼三间 8.1 宽、6.82 深、高 4.25，卷棚悬山前廊 1.95 深；元君殿 10.8 × 10.75 × 8.4；弥勒殿 9.3 × 8.7 × 7.9；更衣亭 8.5 × 5.7 × 6.6；南穿堂 9.2 × 6.9 × 6.5；且止亭 10.15 × 5.45 × 6.10；茶亭 10.30 × 7.65 × 6.85；一天门坊 3.55 宽 × 4.7 高；孔子登临处坊 6.8 宽 × 6.0 高；天阶坊 3.6 宽 × 6.0 高；红门宫坊 3.1 宽 × 4.35 高。",
+    "GLB 自包含：49 张 PNG 嵌入（11+ 匾额、2 柱联、2 碑、1 彩画带、33 张平铺表面纹理），无外部依赖。世界投影 UV 让表面变化随 GLB 一起导出。",
+    "稳定节点：Portal_*（8 个门洞/牌坊锚点）、Interior_YuanjunHall、Marker_YuanjunHallInterior、POI_*、Structure_*（飞云阁城台/阁楼、元君殿、弥勒殿、且止亭、茶亭、更衣亭、南穿堂、道房院、四座石坊、院墙、山门）、Site_*、Vegetation_*、Rocks_*、Water_*。",
+    "所有相机 fov 为 THREE.PerspectiveCamera 的垂直视场角；对应成图在 models/v2/projects/hongmengong/renders/cameras/<id>.png（1400×800，EEVEE）。",
+    "地表与远山为风格化背景（非 DEM）；大藏岭红石崖、中溪为示意性重建；元君殿室内为艺术复原；不宣称测绘级。"
+  ],
+  "portals": [
+    {
+      "id": "Portal_HongmenArch",
+      "name": "红门拱洞",
+      "position": [
+        0,
+        1.3,
+        0
+      ],
+      "widthM": 2.95,
+      "heightM": 2.6,
+      "depthM": 11,
+      "outward": "south"
+    },
+    {
+      "id": "Portal_WestCourtGate",
+      "name": "红门宫三山门（中门）",
+      "position": [
+        -9.2,
+        1.8,
+        6
+      ],
+      "widthM": 1.9,
+      "heightM": 2.6,
+      "outward": "east"
+    },
+    {
+      "id": "Portal_EastCourtGate",
+      "name": "弥勒院山门",
+      "position": [
+        9.2,
+        1.8,
+        4.6
+      ],
+      "widthM": 1.8,
+      "heightM": 2.4,
+      "outward": "west"
+    },
+    {
+      "id": "Portal_YuanjunHall",
+      "name": "元君殿正门（中扇敞开）",
+      "position": [
+        -20,
+        2,
+        -1.83
+      ],
+      "widthM": 2.6,
+      "heightM": 2.62,
+      "outward": "south",
+      "interior": "Interior_YuanjunHall"
+    },
+    {
+      "id": "Portal_KongziPaifang",
+      "name": "孔子登临处坊",
+      "position": [
+        0,
+        1.4,
+        44.2
+      ],
+      "widthM": 3.1,
+      "heightM": 3.1,
+      "outward": "south"
+    },
+    {
+      "id": "Portal_TianjiePaifang",
+      "name": "天阶坊",
+      "position": [
+        0,
+        1.4,
+        30
+      ],
+      "widthM": 2.5,
+      "heightM": 2.8,
+      "outward": "south"
+    },
+    {
+      "id": "Portal_YitianmenPaifang",
+      "name": "一天门坊",
+      "position": [
+        0,
+        1.4,
+        56
+      ],
+      "widthM": 2.65,
+      "heightM": 2.8,
+      "outward": "south"
+    }
+  ],
+  "poi": [
+    {
+      "id": "POI_FeiyunPavilion",
+      "name": "飞云阁上层平台",
+      "position": [
+        0,
+        5.65,
+        0
+      ]
+    },
+    {
+      "id": "POI_WestCourt_Center",
+      "name": "西院·碧霞元君中庙",
+      "position": [
+        -20,
+        0.5,
+        4.5
+      ]
+    },
+    {
+      "id": "POI_EastCourt_Center",
+      "name": "东院·弥勒院",
+      "position": [
+        18.5,
+        0.35,
+        4
+      ]
+    },
+    {
+      "id": "POI_DazanglingRedRock",
+      "name": "大藏岭红石崖",
+      "position": [
+        -37,
+        4,
+        5
+      ]
+    }
+  ],
+  "features": [
+    "飞云阁跨道门楼：11 m 深红墙城台、2.95×2.60 m 半圆拱洞「红门」石匾、花砖栏杆、三间阁楼 + 卷棚悬山前廊 + 五脊筒瓦硬山顶",
+    "西院碧霞元君中庙：元君殿（前带悬山卷棚廊）、且止亭、南茶亭/合云亭、道房院、三山门（红门宫/泰山圣母/显佑万方）",
+    "东院弥勒院：弥勒殿、更衣亭、南穿堂、山门（石狮一对）",
+    "宫前石坊群：一天门坊、孔子登临处坊（柱联/第一山/登高必自碑）、天阶坊、红门宫坊（红门宫/瞻岩初步）",
+    "院墙红墙灰瓦、石阶盘道（11 级登临台阶 + 院落高差）、香炉、石灯、石碑、古柏/古藤/牡丹、大藏岭红石崖、中溪",
+    "元君殿可进入室内（艺术复原）：铜坐像、二侍者、供桌供器、幡、梁架"
+  ]
+}

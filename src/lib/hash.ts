@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 
 export interface HashRoute {
-  name: 'home' | 'route' | 'atlas' | 'media' | 'making'
+  name: 'home' | 'route' | 'atlas' | 'media' | 'making' | 'v2'
   params: URLSearchParams
   raw: string
 }
@@ -10,7 +10,7 @@ export function parseHash(hash: string): HashRoute {
   const clean = (hash || '').replace(/^#\/?/, '') || ''
   const [pathPart, queryPart = ''] = clean.split('?')
   const path = pathPart.replace(/\/$/, '') || 'home'
-  const known: HashRoute['name'][] = ['route', 'atlas', 'media', 'making']
+  const known: HashRoute['name'][] = ['route', 'atlas', 'media', 'making', 'v2']
   const name = (known as string[]).includes(path) ? (path as HashRoute['name']) : 'home'
   return { name, params: new URLSearchParams(queryPart), raw: hash }
 }

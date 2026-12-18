@@ -1,0 +1,134 @@
+{
+  "schemaVersion": "2.0-seed",
+  "units": "m",
+  "crs": {
+    "geographic": "EPSG:4326",
+    "projected": "EPSG:32650",
+    "zone": "50N",
+    "datum": "WGS84",
+    "vertical": "metres above sea level (official/gazetteer control points; DEM shape)",
+    "horizontalConvention": "x=east, z=south, y=elevation; y up"
+  },
+  "origin": {
+    "lat": 36.194667,
+    "lon": 117.124528,
+    "easting": 511195.767,
+    "northing": 4005547.405,
+    "elevationM": 154,
+    "landmarkId": "daimiao"
+  },
+  "axes": {
+    "x": "east (m)",
+    "y": "elevation above sea level (m)",
+    "z": "south (m, north = -z)"
+  },
+  "bbox": {
+    "latMin": 36.13787472,
+    "latMax": 36.35052701,
+    "lonMin": 116.98242188,
+    "lonMax": 117.24609375
+  },
+  "terrain": {
+    "source": "data/terrain/heightmap.bin",
+    "width": 512,
+    "height": 512,
+    "bbox": {
+      "latMin": 36.13787472,
+      "latMax": 36.35052701,
+      "lonMin": 116.98242188,
+      "lonMax": 117.24609375
+    },
+    "minElevation": 118,
+    "maxElevation": 1521,
+    "note": "1:1 scale; no vertical exaggeration; control-point correction in progress",
+    "localMapping": {
+      "file": "data/v2/geo/terrain-corners.json",
+      "cornersXZ": {
+        "nw": [
+          -12773,
+          -17280.9
+        ],
+        "ne": [
+          10885.53,
+          -17308.87
+        ],
+        "sw": [
+          -12777.28,
+          6306.31
+        ],
+        "se": [
+          10945.43,
+          6278.41
+        ]
+      },
+      "localBbox": {
+        "xMin": -12777.28,
+        "xMax": 10945.43,
+        "zMin": -17308.87,
+        "zMax": 6306.31
+      },
+      "extentM": {
+        "eastWest": 23722.7,
+        "northSouth": 23615.2
+      },
+      "convention": "Terrain raster is equirectangular in lon/lat. Exact sampling: local x,z -> UTM50N inverse -> lon/lat -> u=(lon-lonMin)/(lonMax-lonMin), v=(latMax-lat)/(latMax-latMin) -> bilinear on data/terrain/heightmap.bin (row 0 north, col 0 west, pixel-centre convention; see data/terrain/meta.json sample.bilinear). Do NOT assume a rectangular local xz grid: the northern edge is narrower than the southern edge.",
+      "approxLocalUv": "u≈(x-localBbox.xMin)/(localBbox.xMax-localBbox.xMin); v≈(z-localBbox.zMin)/(localBbox.zMax-localBbox.zMin); worst error ~59.9 m (~1.3 DEM px). See terrain-corners.json bilinear.approxLocal."
+    }
+  },
+  "elevationControlPoints": [
+    {
+      "id": "daimiao",
+      "elevM": 154
+    },
+    {
+      "id": "hongmengong",
+      "elevM": 243
+    },
+    {
+      "id": "zhongtianmen",
+      "elevM": 843
+    },
+    {
+      "id": "shibapan",
+      "elevM": 1228
+    },
+    {
+      "id": "shengxianfang",
+      "elevM": 1341
+    },
+    {
+      "id": "nantianmen",
+      "elevM": 1416
+    },
+    {
+      "id": "yuhuangding",
+      "elevM": 1532.7
+    },
+    {
+      "id": "riguanfeng",
+      "elevM": 1534
+    }
+  ],
+  "sources": [
+    "data/stops.json",
+    "data/terrain.json",
+    "data/SOURCES.md",
+    "data/v2/geo/hongmen-centerline.json",
+    "data/v2/geo/terrain-corners.json",
+    "data/v2/geo/cableways.json",
+    "research/v2/geo.md"
+  ],
+  "notes": [
+    "Origin at 岱庙; world x=0,z=0. y is elevation in metres. This seed is for v2 M0/M1; route centerline and control correction are separate work packages."
+  ],
+  "geo": {
+    "generatedAt": "2026-12-18",
+    "centerline": "data/v2/geo/hongmen-centerline.json",
+    "cableways": "data/v2/geo/cableways.json",
+    "terrainCorners": "data/v2/geo/terrain-corners.json",
+    "research": "research/v2/geo.md",
+    "centerlineLengthM": 10412.2,
+    "officialLengthM": 9500,
+    "notes": "v2 geo add-on. Local frame unchanged: x=east m, y=elevation m, z=south m; origin in this file. See data/v2/geo/terrain-corners.json for exact DEM sampling."
+  }
+}

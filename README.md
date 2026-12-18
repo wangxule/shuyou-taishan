@@ -4,6 +4,9 @@
 
 [在线体验](https://wangxule.github.io/shuyou-taishan/) · [dsh-blender-anything 插件](https://github.com/wangxule/dsh-blender-anything) · [资料出处](docs/SOURCES.md) · [影像版权](docs/CREDITS.md) · [验证记录](docs/VERIFICATION.md)
 
+> **v2 M1 样板预览（当前 `v2` 分支，未部署到 main 在线站）**：`#/v2` 是 1:1 米制世界与三件样板（岱庙、红门宫、十八盘三段）的验收闸门。先读 [开发方案](docs/v2/PLAN.md)、[M1 验收记录](docs/v2/M1_GATE.md) 与 [预览实现记录](docs/v2/PREVIEW.md)。这不是 v2.0 成品，25 景尚未铺开。
+> 本地：`npm run dev -- --port 4174` → <http://127.0.0.1:4174/#/v2>；校验：`npm run validate:v2`。
+
 ![数游泰山首页](docs/screenshots/01-home.jpg)
 
 ## 这是什么
