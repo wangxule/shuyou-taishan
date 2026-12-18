@@ -1,0 +1,158 @@
+{
+  "dataset": "shuyou-taishan-terrain",
+  "title": "泰山红门—玉皇顶区域 DEM 高程栅格 (SRTM / AWS Terrain Tiles)",
+  "generatedAt": "2026-12-18T06:03:46+00:00",
+  "bbox": {
+    "latMin": 36.13787472,
+    "latMax": 36.35052701,
+    "lonMin": 116.98242188,
+    "lonMax": 117.24609375
+  },
+  "requestedBbox": {
+    "latMin": 36.14,
+    "latMax": 36.34,
+    "lonMin": 116.99,
+    "lonMax": 117.23
+  },
+  "bboxNote": "Raster bbox is expanded outward from the requested window to the z=13 tile grid (6x6=36 tiles, 1536x1536 px). Requested window is fully contained: lat 36.14-36.34 inside 36.1379-36.3505; lon 116.99-117.23 inside 116.9824-117.2461. Elevation tiles (z=12, 3x4=12) were cropped to this same bbox.",
+  "width": 512,
+  "height": 512,
+  "z": 12,
+  "xRange": [
+    3379,
+    3381
+  ],
+  "yRange": [
+    1603,
+    1606
+  ],
+  "elevationTileRange": {
+    "z": 12,
+    "xMin": 3379,
+    "xMax": 3381,
+    "yMin": 1603,
+    "yMax": 1606,
+    "cols": 3,
+    "rows": 4,
+    "count": 12
+  },
+  "satelliteTileRange": {
+    "z": 13,
+    "xMin": 6758,
+    "xMax": 6763,
+    "yMin": 3207,
+    "yMax": 3212,
+    "cols": 6,
+    "rows": 6,
+    "count": 36
+  },
+  "minElevation": 118,
+  "maxElevation": 1521,
+  "meanElevation": 346.4,
+  "medianElevation": 242.0,
+  "minElevationLocation": {
+    "lat": 36.138913,
+    "lon": 117.193308,
+    "row": 509,
+    "col": 409
+  },
+  "maxElevationLocation": {
+    "lat": 36.256038,
+    "lon": 117.105761,
+    "row": 227,
+    "col": 239
+  },
+  "rawMosaic": {
+    "width": 768,
+    "height": 768,
+    "minElevation": 117.0,
+    "maxElevation": 1525.0,
+    "maxLocation": {
+      "lat": 36.257148,
+      "lon": 117.102757
+    },
+    "note": "Decoded z=12 mosaic cropped to BBOX before resampling; values are unrounded Terrarium metres."
+  },
+  "heightmapFile": "data/terrain/heightmap.bin",
+  "heightmapPng": "data/terrain/heightmap.png",
+  "heightmap": {
+    "encoding": "uint16 little-endian (LE), row-major, width*height values, elevation in metres",
+    "byteLength": 524288,
+    "rowOrder": "north to south (row 0 = north edge)",
+    "colOrder": "west to east (col 0 = west edge)",
+    "noData": null,
+    "valueRange": [
+      118,
+      1521
+    ]
+  },
+  "sample": {
+    "convention": "heightmap[row * width + col] is an integer elevation in metres; row 0 is the northern edge, col 0 the western edge. Pixel (col,row) is centred at lonMin+(col+0.5)/width*(lonMax-lonMin), latMax-(row+0.5)/height*(latMax-latMin).",
+    "nearest": "u=(lon-lonMin)/(lonMax-lonMin); v=(latMax-lat)/(latMax-latMin); col=min(width-1, max(0, floor(u*width))); row=min(height-1, max(0, floor(v*height))); elev=heightmap[row*width+col]",
+    "bilinear": "x=u*width-0.5; y=v*height-0.5; clamp x to [0,width-1], y to [0,height-1]; x0=floor(x); y0=floor(y); x1=min(x0+1,width-1); y1=min(y0+1,height-1); elev=(1-fx)*(1-fy)*h[y0,x0]+fx*(1-fy)*h[y0,x1]+(1-fx)*fy*h[y1,x0]+fx*fy*h[y1,x1]",
+    "js": "function sampleTerrain(terrain, heightmap, lat, lon){const b=terrain.bbox, w=terrain.width, h=terrain.height;const u=(lon-b.lonMin)/(b.lonMax-b.lonMin), v=(b.latMax-lat)/(b.latMax-b.latMin);let x=Math.min(w-1,Math.max(0,u*w-0.5)), y=Math.min(h-1,Math.max(0,v*h-0.5));const x0=Math.floor(x), y0=Math.floor(y), x1=Math.min(x0+1,w-1), y1=Math.min(y0+1,h-1);const fx=x-x0, fy=y-y0;return Math.round((1-fx)*(1-fy)*heightmap[y0*w+x0]+fx*(1-fy)*heightmap[y0*w+x1]+(1-fx)*fy*heightmap[y1*w+x0]+fx*fy*heightmap[y1*w+x1]);}"
+  },
+  "projection": {
+    "sourceTiles": "Web Mercator / EPSG:3857 XYZ tiles (Terrarium z=12, Esri World Imagery z=13)",
+    "outputGrid": "equirectangular (plate carree, WGS84 lat/lon) grid, linear in lon and lat",
+    "meridional": "A meridional (north-south) degree is treated as a constant ~111.0 km/deg across the 0.213 deg window (WGS84 meridional radius varies by <0.01% here); an east-west degree is ~89.9 km/deg at the centre latitude (36.244 deg N), i.e. one lon degree is shorter than one lat degree because meridians converge. Distances must therefore use cos(lat) scaling (the haversine formula in route-profile.json does). The output grid is NOT an equal-area projection: a 512x512 grid spans 23.74 km east-west and 23.60 km north-south (46.3 m x 46.1 m pixels).",
+    "mercatorUnprojection": "z=12 Terrarium pixels are Web Mercator rows. Output rows were mapped through y_merc=asinh(tan(lat)) before bilinear sampling, so the lat/lon grid is uniform in latitude rather than Mercator y. Over this window the Mercator scale changes by only ~0.27% from north to south; the un-projection moves row centres by <=0.26 z=12 pixel.",
+    "verticalDatum": "EGM96 / orthometric-like elevations as delivered by the AWS Terrain Tiles (SRTM); treat as metres above sea level, not WGS84 ellipsoid heights."
+  },
+  "pixelSizeMeters": {
+    "x": 46.29,
+    "y": 46.09
+  },
+  "extentKm": {
+    "eastWest": 23.7,
+    "northSouth": 23.6
+  },
+  "satelliteImage": {
+    "file": "media/terrain/satellite.jpg",
+    "width": 1536,
+    "height": 1536,
+    "bbox": {
+      "latMin": 36.13787472,
+      "latMax": 36.35052701,
+      "lonMin": 116.98242188,
+      "lonMax": 117.24609375
+    },
+    "format": "JPEG quality 90, 4:4:4 (subsampling=0), 1536x1536, no crop/scaling of the 6x6 z=13 tiles",
+    "pixelSizeMeters": 15.43
+  },
+  "shadedRelief": {
+    "file": "data/terrain/shaded-relief.png",
+    "size": [
+      1024,
+      1174
+    ],
+    "method": "hypsometric tint + hillshade (azimuth 315 deg, altitude 45 deg) + 100 m contours from the 512x512 heightmap, upsampled to 1024 for display"
+  },
+  "sources": {
+    "elevation": {
+      "name": "AWS Open Data - Terrain Tiles (Mapzen/Tilezen Terrarium)",
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+      "registry": "https://registry.opendata.aws/terrain-tiles/",
+      "tiles": "z=12, x 3379-3381, y 1603-1606 (3x4=12)",
+      "decodedTiles": "3x4 z=12 tiles (768x1024 px), cropped to bbox 768x768 px",
+      "formula": "elevation_m = R*256 + G + B/256 - 32768",
+      "attribution": "Terrain Tiles by Mapzen / Tilezen, distributed via AWS Open Data; includes SRTM (NASA), GMTED2010 (USGS) and other sources. See https://registry.opendata.aws/terrain-tiles/ and https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "license": "Terrain Tiles are open data; individual source datasets keep their own licences (SRTM: public domain / NASA; see attribution doc)."
+    },
+    "imagery": {
+      "name": "Esri World Imagery (ArcGIS REST tile service)",
+      "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
+      "tiles": "z=13, x 6758-6763, y 3207-3212 (6x6=36), 1536x1536 px",
+      "attribution": "Esri, Maxar, Earthstar Geographics, and the GIS User Community",
+      "license": "Subject to the Esri Master Agreement / Esri World Imagery terms; not an open-data licence. Used here as an attribution-required basemap for a non-commercial demo; do not redistribute separately from this credit."
+    },
+    "accessDate": "2026-12-18"
+  },
+  "licenseNote": "Elevation: open (see sources.elevation). Imagery: Esri World Imagery is attribution-required, not open-licensed; this demo uses it with credit only.",
+  "knownLimitations": [
+    "SRTM-derived 30 m DEM smooths narrow summits; the 46 m heightmap is an area mean, so peak heights are biased low by roughly 5-20 m (max cell value vs. the 1532.7 m official Yuhuangding elevation). Use peaks.json referenceElevation for published figures; use demElevation for model consistency.",
+    "Vertical accuracy of SRTM is typically ~5-10 m RMSE (absolute) on gentle terrain and worse on steep ridges; treat differences <20 m as within noise.",
+    "The tile service does not expose per-pixel source lineage; the Taishan block is SRTM-derived, not a LiDAR survey.",
+    "Satellite tiles have seams/seasonal differences; they are a visual basemap only, not a survey."
+  ]
+}

@@ -1,0 +1,241 @@
+{
+  "dataset": "shuyou-taishan-terrain",
+  "title": "泰山红门—玉皇顶区域 DEM 高程栅格 (SRTM / AWS Terrain Tiles)",
+  "generatedAt": "2026-12-18T06:03:46+00:00",
+  "bbox": {
+    "latMin": 36.13787472,
+    "latMax": 36.35052701,
+    "lonMin": 116.98242188,
+    "lonMax": 117.24609375
+  },
+  "width": 512,
+  "height": 512,
+  "z": 12,
+  "xRange": [
+    3379,
+    3381
+  ],
+  "yRange": [
+    1603,
+    1606
+  ],
+  "minElevation": 118,
+  "maxElevation": 1521,
+  "meanElevation": 346.4,
+  "pixelSizeMeters": {
+    "x": 46.29,
+    "y": 46.09
+  },
+  "extentKm": {
+    "eastWest": 23.7,
+    "northSouth": 23.6
+  },
+  "heightmapFile": "data/terrain/heightmap.bin",
+  "heightmapPng": "data/terrain/heightmap.png",
+  "heightmapFormat": "uint16 LE, row-major, rows north->south, cols west->east, metres",
+  "metaFile": "data/terrain/meta.json",
+  "sampling": {
+    "convention": "heightmap[row * width + col] is an integer elevation in metres; row 0 is the northern edge, col 0 the western edge. Pixel (col,row) is centred at lonMin+(col+0.5)/width*(lonMax-lonMin), latMax-(row+0.5)/height*(latMax-latMin).",
+    "nearest": "u=(lon-lonMin)/(lonMax-lonMin); v=(latMax-lat)/(latMax-latMin); col=min(width-1, max(0, floor(u*width))); row=min(height-1, max(0, floor(v*height))); elev=heightmap[row*width+col]",
+    "bilinear": "x=u*width-0.5; y=v*height-0.5; clamp x to [0,width-1], y to [0,height-1]; x0=floor(x); y0=floor(y); x1=min(x0+1,width-1); y1=min(y0+1,height-1); elev=(1-fx)*(1-fy)*h[y0,x0]+fx*(1-fy)*h[y0,x1]+(1-fx)*fy*h[y1,x0]+fx*fy*h[y1,x1]",
+    "js": "function sampleTerrain(terrain, heightmap, lat, lon){const b=terrain.bbox, w=terrain.width, h=terrain.height;const u=(lon-b.lonMin)/(b.lonMax-b.lonMin), v=(b.latMax-lat)/(b.latMax-b.latMin);let x=Math.min(w-1,Math.max(0,u*w-0.5)), y=Math.min(h-1,Math.max(0,v*h-0.5));const x0=Math.floor(x), y0=Math.floor(y), x1=Math.min(x0+1,w-1), y1=Math.min(y0+1,h-1);const fx=x-x0, fy=y-y0;return Math.round((1-fx)*(1-fy)*heightmap[y0*w+x0]+fx*(1-fy)*heightmap[y0*w+x1]+(1-fx)*fy*heightmap[y1*w+x0]+fx*fy*heightmap[y1*w+x1]);}"
+  },
+  "projection": {
+    "sourceTiles": "Web Mercator / EPSG:3857 XYZ tiles (Terrarium z=12, Esri World Imagery z=13)",
+    "outputGrid": "equirectangular (plate carree, WGS84 lat/lon) grid, linear in lon and lat",
+    "meridional": "A meridional (north-south) degree is treated as a constant ~111.0 km/deg across the 0.213 deg window (WGS84 meridional radius varies by <0.01% here); an east-west degree is ~89.9 km/deg at the centre latitude (36.244 deg N), i.e. one lon degree is shorter than one lat degree because meridians converge. Distances must therefore use cos(lat) scaling (the haversine formula in route-profile.json does). The output grid is NOT an equal-area projection: a 512x512 grid spans 23.74 km east-west and 23.60 km north-south (46.3 m x 46.1 m pixels).",
+    "mercatorUnprojection": "z=12 Terrarium pixels are Web Mercator rows. Output rows were mapped through y_merc=asinh(tan(lat)) before bilinear sampling, so the lat/lon grid is uniform in latitude rather than Mercator y. Over this window the Mercator scale changes by only ~0.27% from north to south; the un-projection moves row centres by <=0.26 z=12 pixel.",
+    "verticalDatum": "EGM96 / orthometric-like elevations as delivered by the AWS Terrain Tiles (SRTM); treat as metres above sea level, not WGS84 ellipsoid heights."
+  },
+  "satellite": {
+    "file": "media/terrain/satellite.jpg",
+    "width": 1536,
+    "height": 1536,
+    "bbox": {
+      "latMin": 36.13787472,
+      "latMax": 36.35052701,
+      "lonMin": 116.98242188,
+      "lonMax": 117.24609375
+    },
+    "pixelSizeMeters": 15.43
+  },
+  "shadedRelief": {
+    "file": "data/terrain/shaded-relief.png",
+    "width": 1024,
+    "height": 1174
+  },
+  "attribution": {
+    "elevation": "Terrain Tiles by Mapzen/Tilezen via AWS Open Data (SRTM, NASA; see meta.json sources)",
+    "imagery": "Esri, Maxar, Earthstar Geographics, and the GIS User Community"
+  },
+  "peaks": [
+    {
+      "id": "yuhuangding",
+      "name": "玉皇顶",
+      "kind": "summit",
+      "lat": 36.2570035,
+      "lon": 117.1032653,
+      "elevation": 1514.1,
+      "referenceElevation": 1532.7,
+      "confidence": "high"
+    },
+    {
+      "id": "riguanfeng",
+      "name": "日观峰",
+      "kind": "summit",
+      "lat": 36.25624,
+      "lon": 117.10573,
+      "elevation": 1514.6,
+      "referenceElevation": 1534,
+      "confidence": "medium"
+    },
+    {
+      "id": "aolaifeng",
+      "name": "傲徕峰",
+      "kind": "summit",
+      "lat": 36.2227588,
+      "lon": 117.0816531,
+      "elevation": 951.9,
+      "referenceElevation": 978,
+      "confidence": "high"
+    },
+    {
+      "id": "zhongtianmen",
+      "name": "中天门",
+      "kind": "pass",
+      "lat": 36.238778,
+      "lon": 117.108556,
+      "elevation": 838.7,
+      "referenceElevation": 847,
+      "confidence": "high"
+    },
+    {
+      "id": "nantianmen",
+      "name": "南天门",
+      "kind": "pass",
+      "lat": 36.255472,
+      "lon": 117.098361,
+      "elevation": 1426.4,
+      "referenceElevation": 1460,
+      "confidence": "high"
+    },
+    {
+      "id": "daguanfeng",
+      "name": "大观峰",
+      "kind": "summit",
+      "lat": 36.2561732,
+      "lon": 117.1034936,
+      "elevation": 1497.5,
+      "referenceElevation": null,
+      "confidence": "medium"
+    },
+    {
+      "id": "zhangrenfeng",
+      "name": "丈人峰",
+      "kind": "summit",
+      "lat": 36.2581064,
+      "lon": 117.1014194,
+      "elevation": 1499.1,
+      "referenceElevation": 1460,
+      "confidence": "low"
+    },
+    {
+      "id": "yueguanfeng",
+      "name": "月观峰",
+      "kind": "summit",
+      "lat": 36.2544606,
+      "lon": 117.0967336,
+      "elevation": 1436.5,
+      "referenceElevation": null,
+      "confidence": "medium"
+    },
+    {
+      "id": "dongyaoguanding",
+      "name": "东尧观顶",
+      "kind": "summit",
+      "lat": 36.2639622,
+      "lon": 117.1059419,
+      "elevation": 1455.9,
+      "referenceElevation": null,
+      "confidence": "medium"
+    },
+    {
+      "id": "xiyaoguanding",
+      "name": "西尧观顶",
+      "kind": "summit",
+      "lat": 36.2626237,
+      "lon": 117.0974956,
+      "elevation": 1406.5,
+      "referenceElevation": null,
+      "confidence": "medium"
+    },
+    {
+      "id": "tianzhufeng",
+      "name": "天烛峰",
+      "kind": "summit",
+      "lat": 36.2621497,
+      "lon": 117.1169519,
+      "elevation": 964.5,
+      "referenceElevation": null,
+      "confidence": "medium"
+    },
+    {
+      "id": "zhongxishan",
+      "name": "中溪山",
+      "kind": "summit",
+      "lat": 36.2392531,
+      "lon": 117.1164962,
+      "elevation": 908.2,
+      "referenceElevation": null,
+      "confidence": "medium"
+    },
+    {
+      "id": "motianling",
+      "name": "摩天岭",
+      "kind": "summit",
+      "lat": 36.3006641,
+      "lon": 117.07068,
+      "elevation": 969.3,
+      "referenceElevation": 999,
+      "confidence": "medium"
+    },
+    {
+      "id": "huangxianling",
+      "name": "黄岘岭",
+      "kind": "ridge",
+      "lat": 36.2385033,
+      "lon": 117.1083227,
+      "elevation": 834.2,
+      "referenceElevation": 847,
+      "confidence": "medium"
+    }
+  ],
+  "highestDemPoint": {
+    "elevation": 1521,
+    "lat": 36.256038,
+    "lon": 117.105761,
+    "row": 227,
+    "col": 239,
+    "nearestNamedPeak": "riguanfeng",
+    "distanceToRiguangfengM": 22.6,
+    "distanceToYuhuangdingM": 248.2
+  },
+  "summitCheck": {
+    "yuhuangdingReference": 1532.7,
+    "yuhuangdingDemSample": 1514.1,
+    "yuhuangdingDemOffsetM": -18.6
+  },
+  "peaksFile": "data/terrain/peaks.json",
+  "routeSummary": {
+    "file": "data/route-profile.json",
+    "lengthKm": 8.41,
+    "minElevation": 156.6,
+    "maxElevation": 1516.6,
+    "ascentM": 1410.0,
+    "descentM": 52.0,
+    "stopCount": 26,
+    "profileStepM": 100,
+    "stopsSource": "data/stops.json"
+  },
+  "routeProfileFile": "data/route-profile.json"
+}

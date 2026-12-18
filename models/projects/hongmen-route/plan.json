@@ -1,0 +1,595 @@
+{
+  "title": "红门御道 · 二十六站 — 泰山长卷沙盘",
+  "summary": "以 data/stops.json 的 26 站真实经纬度与海拔为骨架，用 DEM 残差与沿路『龙脊』高度场生成连续山体；26 处可辨识站点模型沿 70.9 单位的盘道石阶自南低向北高展开。建筑尺度为艺术放大，无实测尺寸。",
+  "scale": {
+    "unit": "world-unit",
+    "status": "estimated",
+    "basis": "真实数据：1 世界单位 = 400 经度单位 × 460 纬度单位（约 240 m 水平），垂直 y=0.80+(海拔-150)×0.012（约 83 m/单位，垂直夸张 2.9×）；建筑按 1 单位≈15–25 m 艺术放大，仅用于沙盘读图。"
+  },
+  "evidence": [
+    {
+      "id": "E1",
+      "source": "image-14",
+      "observation": "官方导览图：26 站自岱庙（南、低）经红门、斗母宫、壶天阁、中天门、十八盘、南天门、天街、碧霞祠，至玉皇顶与日观峰（北、最高）；路线总体向北偏西爬升。",
+      "confidence": "estimated"
+    },
+    {
+      "id": "E2",
+      "source": "image-14-detail-04",
+      "observation": "导览图图例与红门御道景点序列可读出 26 个站点名称与先后次序，用于与 data/stops.json 对齐。",
+      "confidence": "estimated"
+    },
+    {
+      "id": "E3",
+      "source": "data/route-profile.json",
+      "observation": "26 站 WGS84 坐标、官方海拔（154 m 岱庙 → 1532.7 m 玉皇顶）、DEM 采样海拔；总程 8.41 km，累计上升约 1403 m。",
+      "confidence": "measured"
+    },
+    {
+      "id": "E4",
+      "source": "image-11",
+      "observation": "DEM 山影：泰山主峰区为放射状山脊与沟谷，南坡长而陡；山体从南部平原 ~150 m 抬升到 1530 m。",
+      "confidence": "measured"
+    },
+    {
+      "id": "E5",
+      "source": "image-10",
+      "observation": "卫星影像：路线走廊沿山脊/谷地北行，两侧为林地覆盖的沟谷与侧脊；南端岱庙位于城市平原。",
+      "confidence": "measured"
+    },
+    {
+      "id": "E6",
+      "source": "image-02",
+      "observation": "岱庙：红墙围合的大型院落群，中轴大殿为黄色/金色歇山顶，南侧有城门式门楼，院落里有古柏。",
+      "confidence": "estimated"
+    },
+    {
+      "id": "E7",
+      "source": "image-03",
+      "observation": "岱庙正门：石基座 + 红色墙体 + 多拱门洞 + 上方门楼，墙顶灰瓦与石栏。",
+      "confidence": "estimated"
+    },
+    {
+      "id": "E8",
+      "source": "image-06",
+      "observation": "红门宫：朱红门墙（拱门），上有门楼与匾额，石阶进入；两侧红墙与古树。",
+      "confidence": "estimated"
+    },
+    {
+      "id": "E9",
+      "source": "image-01",
+      "observation": "碧霞祠：红色大殿 + 灰绿瓦顶 + 檐下朱柱、红灯笼，前方石阶与广场。",
+      "confidence": "estimated"
+    },
+    {
+      "id": "E10",
+      "source": "image-08",
+      "observation": "南天门：建在山脊隘口上的城门楼，石砌城台开拱门，上为重檐楼阁，两侧红墙；前后皆陡阶。",
+      "confidence": "estimated"
+    },
+    {
+      "id": "E11",
+      "source": "image-15",
+      "observation": "唐摩崖：巨大的黄色崖壁刻满金色隶书《纪泰山铭》，崖前有石栏平台。",
+      "confidence": "estimated"
+    },
+    {
+      "id": "E12",
+      "source": "image-07",
+      "observation": "经石峪：倾斜的大片石坪上刻满《金刚经》大字，石坪在溪谷旁，周边有护栏与树。",
+      "confidence": "estimated"
+    },
+    {
+      "id": "E13",
+      "source": "image-16",
+      "observation": "望人松：一棵探向一侧、枝干横展的古松，生于岩石旁，游人栏杆围护。",
+      "confidence": "estimated"
+    },
+    {
+      "id": "E14",
+      "source": "image-17",
+      "observation": "五大夫松：刻字巨石（红字）+ 石坊/松亭 + 数株古松，位于道旁。",
+      "confidence": "estimated"
+    },
+    {
+      "id": "E15",
+      "source": "image-12",
+      "observation": "升仙坊：跨在陡峭石阶上的单间石坊，石柱、额枋、额题「升仙坊」，两侧有石栏与岩壁。",
+      "confidence": "estimated"
+    },
+    {
+      "id": "E16",
+      "source": "image-13",
+      "observation": "十八盘：两山夹峙的陡长石阶，抬头见南天门；石阶极密，两侧峭壁与松。",
+      "confidence": "estimated"
+    },
+    {
+      "id": "E17",
+      "source": "image-19",
+      "observation": "中天门：山脊平台上的牌坊、平房与缆车索道，背景为群山。",
+      "confidence": "estimated"
+    },
+    {
+      "id": "E18",
+      "source": "image-04",
+      "observation": "斗母宫：红墙小院，正殿灰瓦、古树、香炉（铜鼎），门前石阶。",
+      "confidence": "estimated"
+    },
+    {
+      "id": "E19",
+      "source": "image-05",
+      "observation": "关帝庙：山道旁的小型院落与门殿，灰瓦红柱，石阶与古树。",
+      "confidence": "estimated"
+    },
+    {
+      "id": "E20",
+      "source": "image-18",
+      "observation": "玉皇顶：岱顶上的玉皇庙（红墙金瓦）与刻字极顶石；山巅平台被石栏围合。",
+      "confidence": "estimated"
+    },
+    {
+      "id": "E21",
+      "source": "image-09",
+      "observation": "日观峰·拱北石：一块向东北探出的大片斜石（探海石），周围石栏、台阶与亭。",
+      "confidence": "estimated"
+    },
+    {
+      "id": "E22",
+      "source": "refs/terrain_preview.png",
+      "observation": "程序化地形预览：山脊沿盘道抬升、两侧跌落，路线全程 70.9 世界单位（含十八盘折返），用于布局与相机预演。",
+      "confidence": "estimated"
+    }
+  ],
+  "parts": [
+    {
+      "id": "daimiao",
+      "name": "岱庙｜3.0×2.2×1.5 世界单位：红墙围合院落、南门楼、中轴金顶大殿、配殿、香炉、古柏",
+      "confidence": "estimated",
+      "evidence": [
+        "E6",
+        "E7"
+      ],
+      "dimensions_m": [
+        2,
+        1.3,
+        1.4
+      ],
+      "notes": "程序化几何；尺寸为沙盘单位（1 世界单位≈240 m 水平 / 83 m 垂直），建筑相对真实比例艺术放大。"
+    },
+    {
+      "id": "daizongfang",
+      "name": "岱宗坊｜四柱三间石牌坊，暖灰石，额题「岱宗坊」，约 1.9×0.6×1.5",
+      "confidence": "estimated",
+      "evidence": [
+        "E1"
+      ],
+      "dimensions_m": [
+        2,
+        1.3,
+        1.4
+      ],
+      "notes": "程序化几何；尺寸为沙盘单位（1 世界单位≈240 m 水平 / 83 m 垂直），建筑相对真实比例艺术放大。"
+    },
+    {
+      "id": "guandimiao",
+      "name": "关帝庙｜红墙院落 + 门殿 + 灰绿顶正殿 + 铜香炉 + 古松，约 2.1×1.5",
+      "confidence": "estimated",
+      "evidence": [
+        "E19"
+      ],
+      "dimensions_m": [
+        2,
+        1.3,
+        1.4
+      ],
+      "notes": "程序化几何；尺寸为沙盘单位（1 世界单位≈240 m 水平 / 83 m 垂直），建筑相对真实比例艺术放大。"
+    },
+    {
+      "id": "yitianmen",
+      "name": "一天门·孔子登临处｜两座石坊并列（一天门 / 孔子登临处）+ 石阶 + 石碑，约 2.0×1.2",
+      "confidence": "estimated",
+      "evidence": [
+        "E1",
+        "E2"
+      ],
+      "dimensions_m": [
+        2,
+        1.3,
+        1.4
+      ],
+      "notes": "程序化几何；尺寸为沙盘单位（1 世界单位≈240 m 水平 / 83 m 垂直），建筑相对真实比例艺术放大。"
+    },
+    {
+      "id": "hongmengong",
+      "name": "红门宫｜朱红宫墙 + 拱形红门 + 门楼 + 大殿 + 古松，约 2.2×1.7",
+      "confidence": "estimated",
+      "evidence": [
+        "E8"
+      ],
+      "dimensions_m": [
+        2,
+        1.3,
+        1.4
+      ],
+      "notes": "程序化几何；尺寸为沙盘单位（1 世界单位≈240 m 水平 / 83 m 垂直），建筑相对真实比例艺术放大。"
+    },
+    {
+      "id": "wanxianlou",
+      "name": "万仙楼｜石基拱门 + 两层重檐楼阁 + 匾额，约 1.8×1.3×2.0",
+      "confidence": "estimated",
+      "evidence": [
+        "E1"
+      ],
+      "dimensions_m": [
+        2,
+        1.3,
+        1.4
+      ],
+      "notes": "程序化几何；尺寸为沙盘单位（1 世界单位≈240 m 水平 / 83 m 垂直），建筑相对真实比例艺术放大。"
+    },
+    {
+      "id": "doumugong",
+      "name": "斗母宫｜红墙小院、正殿、配殿、铜鼎香炉、古柏，约 2.1×1.5",
+      "confidence": "estimated",
+      "evidence": [
+        "E18"
+      ],
+      "dimensions_m": [
+        2,
+        1.3,
+        1.4
+      ],
+      "notes": "程序化几何；尺寸为沙盘单位（1 世界单位≈240 m 水平 / 83 m 垂直），建筑相对真实比例艺术放大。"
+    },
+    {
+      "id": "jingshiyu",
+      "name": "经石峪｜倾斜《金刚经》刻经巨石 + 流溪 + 石栏 + 小亭，约 1.9×1.4",
+      "confidence": "estimated",
+      "evidence": [
+        "E12"
+      ],
+      "dimensions_m": [
+        2,
+        1.3,
+        1.4
+      ],
+      "notes": "程序化几何；尺寸为沙盘单位（1 世界单位≈240 m 水平 / 83 m 垂直），建筑相对真实比例艺术放大。"
+    },
+    {
+      "id": "hutian",
+      "name": "壶天阁｜圆拱门石台 + 两层阁楼 + 重檐屋顶 + 匾额，约 1.7×1.2×2.0",
+      "confidence": "estimated",
+      "evidence": [
+        "E1"
+      ],
+      "dimensions_m": [
+        2,
+        1.3,
+        1.4
+      ],
+      "notes": "程序化几何；尺寸为沙盘单位（1 世界单位≈240 m 水平 / 83 m 垂直），建筑相对真实比例艺术放大。"
+    },
+    {
+      "id": "huimaling",
+      "name": "回马岭｜单间石坊 + 石阶 + 石碑，约 1.4×0.8",
+      "confidence": "estimated",
+      "evidence": [
+        "E1"
+      ],
+      "dimensions_m": [
+        2,
+        1.3,
+        1.4
+      ],
+      "notes": "程序化几何；尺寸为沙盘单位（1 世界单位≈240 m 水平 / 83 m 垂直），建筑相对真实比例艺术放大。"
+    },
+    {
+      "id": "zhongtianmen",
+      "name": "中天门｜三间石牌坊、平台、候车厅、索道塔与缆车，约 2.8×2.0",
+      "confidence": "estimated",
+      "evidence": [
+        "E17"
+      ],
+      "dimensions_m": [
+        2,
+        1.3,
+        1.4
+      ],
+      "notes": "程序化几何；尺寸为沙盘单位（1 世界单位≈240 m 水平 / 83 m 垂直），建筑相对真实比例艺术放大。"
+    },
+    {
+      "id": "kuaihuosanli",
+      "name": "快活三里｜平缓山道、四角亭、石碑、茶棚、松，约 2.2×1.3",
+      "confidence": "estimated",
+      "evidence": [
+        "E1"
+      ],
+      "dimensions_m": [
+        2,
+        1.3,
+        1.4
+      ],
+      "notes": "程序化几何；尺寸为沙盘单位（1 世界单位≈240 m 水平 / 83 m 垂直），建筑相对真实比例艺术放大。"
+    },
+    {
+      "id": "yunbuqiao",
+      "name": "云步桥｜石拱桥 + 桥亭 + 瀑布溪谷 + 石栏，约 2.0×1.4",
+      "confidence": "estimated",
+      "evidence": [
+        "E1"
+      ],
+      "dimensions_m": [
+        2,
+        1.3,
+        1.4
+      ],
+      "notes": "程序化几何；尺寸为沙盘单位（1 世界单位≈240 m 水平 / 83 m 垂直），建筑相对真实比例艺术放大。"
+    },
+    {
+      "id": "wudafusong",
+      "name": "五大夫松｜五株古松 + 松亭 + 红字刻石「五大夫松」，约 1.9×1.2",
+      "confidence": "estimated",
+      "evidence": [
+        "E14"
+      ],
+      "dimensions_m": [
+        2,
+        1.3,
+        1.4
+      ],
+      "notes": "程序化几何；尺寸为沙盘单位（1 世界单位≈240 m 水平 / 83 m 垂直），建筑相对真实比例艺术放大。"
+    },
+    {
+      "id": "wangrensong",
+      "name": "望人松｜斜倚探枝的标志性古松 + 石栏平台 + 题名石，约 1.8×1.4",
+      "confidence": "estimated",
+      "evidence": [
+        "E13"
+      ],
+      "dimensions_m": [
+        2,
+        1.3,
+        1.4
+      ],
+      "notes": "程序化几何；尺寸为沙盘单位（1 世界单位≈240 m 水平 / 83 m 垂直），建筑相对真实比例艺术放大。"
+    },
+    {
+      "id": "chaoyangdong",
+      "name": "朝阳洞｜崖壁洞口 + 依崖小阁 + 石阶 + 题刻，约 1.7×1.2",
+      "confidence": "estimated",
+      "evidence": [
+        "E1"
+      ],
+      "dimensions_m": [
+        2,
+        1.3,
+        1.4
+      ],
+      "notes": "程序化几何；尺寸为沙盘单位（1 世界单位≈240 m 水平 / 83 m 垂直），建筑相对真实比例艺术放大。"
+    },
+    {
+      "id": "duisongshan",
+      "name": "对松山｜两崖夹峙的对松 + 松亭 + 题名石 + 峡谷松林，约 2.2×1.5",
+      "confidence": "estimated",
+      "evidence": [
+        "E1"
+      ],
+      "dimensions_m": [
+        2,
+        1.3,
+        1.4
+      ],
+      "notes": "程序化几何；尺寸为沙盘单位（1 世界单位≈240 m 水平 / 83 m 垂直），建筑相对真实比例艺术放大。"
+    },
+    {
+      "id": "shibapan",
+      "name": "十八盘｜陡峭长阶（沿路径折返）、题名巨石、两侧崖壁与松，约 1.8×1.5",
+      "confidence": "estimated",
+      "evidence": [
+        "E16"
+      ],
+      "dimensions_m": [
+        2,
+        1.3,
+        1.4
+      ],
+      "notes": "程序化几何；尺寸为沙盘单位（1 世界单位≈240 m 水平 / 83 m 垂直），建筑相对真实比例艺术放大。"
+    },
+    {
+      "id": "shengxianfang",
+      "name": "升仙坊｜跨阶单间石坊「升仙坊」+ 石狮/望柱 + 陡阶，约 1.5×0.8",
+      "confidence": "estimated",
+      "evidence": [
+        "E15"
+      ],
+      "dimensions_m": [
+        2,
+        1.3,
+        1.4
+      ],
+      "notes": "程序化几何；尺寸为沙盘单位（1 世界单位≈240 m 水平 / 83 m 垂直），建筑相对真实比例艺术放大。"
+    },
+    {
+      "id": "nantianmen",
+      "name": "南天门｜石砌城台拱门 + 重檐城楼 + 红墙 + 匾额「南天门」，约 2.5×1.6×2.4",
+      "confidence": "estimated",
+      "evidence": [
+        "E10"
+      ],
+      "dimensions_m": [
+        2,
+        1.3,
+        1.4
+      ],
+      "notes": "程序化几何；尺寸为沙盘单位（1 世界单位≈240 m 水平 / 83 m 垂直），建筑相对真实比例艺术放大。"
+    },
+    {
+      "id": "tianjie",
+      "name": "天街｜两侧街屋 6 间 + 灯笼 + 店幡 + 石铺街面，约 3.1×1.5",
+      "confidence": "estimated",
+      "evidence": [
+        "E1"
+      ],
+      "dimensions_m": [
+        2,
+        1.3,
+        1.4
+      ],
+      "notes": "程序化几何；尺寸为沙盘单位（1 世界单位≈240 m 水平 / 83 m 垂直），建筑相对真实比例艺术放大。"
+    },
+    {
+      "id": "bixiaci",
+      "name": "碧霞祠｜门殿 + 红墙院落 + 重檐金顶正殿 + 配殿 + 香炉 + 灯笼，约 3.1×2.2",
+      "confidence": "estimated",
+      "evidence": [
+        "E9"
+      ],
+      "dimensions_m": [
+        2,
+        1.3,
+        1.4
+      ],
+      "notes": "程序化几何；尺寸为沙盘单位（1 世界单位≈240 m 水平 / 83 m 垂直），建筑相对真实比例艺术放大。"
+    },
+    {
+      "id": "tangmoya",
+      "name": "唐摩崖｜金色隶书《纪泰山铭》大崖壁 + 石栏平台 + 小亭，约 2.1×1.0",
+      "confidence": "estimated",
+      "evidence": [
+        "E11"
+      ],
+      "dimensions_m": [
+        2,
+        1.3,
+        1.4
+      ],
+      "notes": "程序化几何；尺寸为沙盘单位（1 世界单位≈240 m 水平 / 83 m 垂直），建筑相对真实比例艺术放大。"
+    },
+    {
+      "id": "wuyueduzun",
+      "name": "五岳独尊｜「五岳独尊」刻字巨石 + 石座 + 石栏 + 小刻石，约 1.6×1.1",
+      "confidence": "estimated",
+      "evidence": [
+        "E1"
+      ],
+      "dimensions_m": [
+        2,
+        1.3,
+        1.4
+      ],
+      "notes": "程序化几何；尺寸为沙盘单位（1 世界单位≈240 m 水平 / 83 m 垂直），建筑相对真实比例艺术放大。"
+    },
+    {
+      "id": "yuhuangding",
+      "name": "玉皇顶｜玉皇庙（红墙金瓦）+ 极顶石 + 山巅平台石栏 + 匾额，约 2.3×1.8",
+      "confidence": "estimated",
+      "evidence": [
+        "E20"
+      ],
+      "dimensions_m": [
+        2,
+        1.3,
+        1.4
+      ],
+      "notes": "程序化几何；尺寸为沙盘单位（1 世界单位≈240 m 水平 / 83 m 垂直），建筑相对真实比例艺术放大。"
+    },
+    {
+      "id": "riguanfeng",
+      "name": "日观峰·拱北石｜探海石（斜探巨岩）+ 观日亭 + 石栏 + 日观峰题石，约 2.0×1.3",
+      "confidence": "estimated",
+      "evidence": [
+        "E21"
+      ],
+      "dimensions_m": [
+        2,
+        1.3,
+        1.4
+      ],
+      "notes": "程序化几何；尺寸为沙盘单位（1 世界单位≈240 m 水平 / 83 m 垂直），建筑相对真实比例艺术放大。"
+    },
+    {
+      "id": "terrain",
+      "name": "龙脊山体：DEM + 沿路山脊高度场，网格 150×240",
+      "confidence": "estimated",
+      "evidence": [
+        "E4",
+        "E5",
+        "E22"
+      ],
+      "notes": "y=0.80+(alt-150)*0.012；真实 DEM 残差 0.42 与远场回混。垂直 ≈2.9× 夸张。"
+    },
+    {
+      "id": "path",
+      "name": "登山盘道：约 600–800 级石阶 + 路缘 + 石栏 + 灯幡",
+      "confidence": "estimated",
+      "evidence": [
+        "E1",
+        "E22"
+      ],
+      "notes": "沿 Catmull-Rom 路径弧长采样，踏面 0.085–0.11；十八盘等陡段折返。"
+    },
+    {
+      "id": "plinth",
+      "name": "墨青漆金长卷底座 + 卷轴",
+      "confidence": "estimated",
+      "evidence": [
+        "E22"
+      ],
+      "notes": "24.6×42 底座，金线内嵌，南北卷轴。"
+    },
+    {
+      "id": "forest",
+      "name": "松林 300+ 株（云片松 / 塔松 / 望人松）",
+      "confidence": "estimated",
+      "evidence": [
+        "E4",
+        "E13"
+      ],
+      "notes": "避开盘道与站点平台，依海拔与坡度分布。"
+    },
+    {
+      "id": "rocks",
+      "name": "岩块、崖壁与流瀑溪涧",
+      "confidence": "estimated",
+      "evidence": [
+        "E4",
+        "E12"
+      ],
+      "notes": "沿线岩群 + 云步桥瀑布 + 经石峪溪流。"
+    },
+    {
+      "id": "clouds",
+      "name": "云气 / 雾气",
+      "confidence": "guessed",
+      "evidence": [
+        "E22"
+      ],
+      "notes": "艺术化低多边形云团，非参考实测。"
+    }
+  ],
+  "assumptions": [
+    "26 站锚点在真实 lat/lon 仿射映射后做局部松弛（簇内最小间距 ≈1.8–2.3 单位），避免一天门/红门宫、唐摩崖—玉皇顶—日观峰等紧邻站点模型重叠；整体走向与相对方位保持地理关系。",
+    "5 个缺 official altitude 的站点用 route-profile DEM 海拔补齐（十八盘 1228、天街 1449、五岳独尊 1511、日观峰 1534 等）。",
+    "山体不是 DEM 直出：真实 DEM 提供大尺度残差与远场形态，路线近旁由站点海拔插值成脊，保证『龙脊』戏剧性；属于艺术化地形。",
+    "建筑采用程序化低多边形模型 + 3D 汉字匾额；未做内部结构，背面与细节为合理推测。"
+  ],
+  "design": {
+    "world": {
+      "x": [
+        -13.5,
+        9.5
+      ],
+      "z": [
+        -21,
+        17.5
+      ],
+      "y": [
+        0.38,
+        17.4
+      ]
+    },
+    "stops": 26,
+    "pathLength": 70.92,
+    "defaultStopId": "daimiao"
+  }
+}

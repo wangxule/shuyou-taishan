@@ -1,0 +1,78 @@
+import { useEffect, useState } from 'react'
+import { ArrowUpRight, Menu, X } from 'lucide-react'
+import { navigate } from '../lib/hash'
+import { SOURCE_LINKS } from '../lib/constants'
+
+export type ViewName = 'home' | 'route' | 'atlas' | 'media' | 'making'
+
+const LINKS: Array<{ view: ViewName; label: string; index: string; href: string }> = [
+  { view: 'home', label: '全景', index: '01', href: '/home' },
+  { view: 'route', label: '红门御道', index: '02', href: '/route' },
+  { view: 'atlas', label: '景点志', index: '03', href: '/atlas' },
+  { view: 'media', label: '影像志', index: '04', href: '/media' },
+  { view: 'making', label: '模型档案', index: '05', href: '/making' },
+]
+
+interface SiteHeaderProps { view: ViewName; overlay: boolean }
+
+export function SiteHeader({ view, overlay }: SiteHeaderProps) {
+  const [scrolled, setScrolled] = useState(false)
+  const [menuOpen, setMenuOpen] = useState(false)
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 24)
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
+
+  useEffect(() => { setMenuOpen(false) }, [view])
+  useEffect(() => {
+    if (!menuOpen) return
+    const onKey = (event: KeyboardEvent) => { if (event.key === 'Escape') setMenuOpen(false) }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [menuOpen])
+
+  const go = (href: string) => { setMenuOpen(false); navigate(href) }
+
+  return (
+    <>
+      <a className="skip-link" href="#main-content">跳到主要内容</a>
+      <header className={'site-header' + (overlay ? ' site-header--overlay' : ' site-header--solid') + (scrolled ? ' is-scrolled' : '')}>
+        <button className="brand" onClick={() => go('/home')} aria-label="数游泰山 首页">
+          <span className="brand__seal">岱</span>
+          <span className="brand__word">数游泰山</span>
+          <span className="brand__en">SHUYOU TAISHAN</span>
+        </button>
+        <nav className="main-nav" aria-label="主导航">
+          {LINKS.map((link) => (
+            <button key={link.view} className={'main-nav__link' + (view === link.view ? ' is-active' : '')} onClick={() => go(link.href)} aria-current={view === link.view ? 'page' : undefined}>
+              <span className="main-nav__index">{link.index}</span>{link.label}
+            </button>
+          ))}
+        </nav>
+        <div className="site-header__side">
+          <a className="header-ext" href={SOURCE_LINKS.officialSite} target="_blank" rel="noreferrer">泰山官网 <ArrowUpRight size={13} /></a>
+          <button className="menu-toggle" onClick={() => setMenuOpen((value) => !value)} aria-label={menuOpen ? '关闭菜单' : '打开菜单'} aria-expanded={menuOpen}>{menuOpen ? <X size={22} /> : <Menu size={22} />}</button>
+        </div>
+      </header>
+      {menuOpen && (
+        <div className="mobile-menu" role="dialog" aria-modal="true" aria-label="站点菜单">
+          <div className="mobile-menu__head">
+            <span className="brand__seal">岱</span><span className="brand__word">数游泰山</span>
+            <button className="menu-toggle" onClick={() => setMenuOpen(false)} aria-label="关闭菜单"><X size={22} /></button>
+          </div>
+          <nav className="mobile-menu__nav" aria-label="移动端导航">
+            {LINKS.map((link) => (
+              <button key={link.view} className={'mobile-menu__link' + (view === link.view ? ' is-active' : '')} onClick={() => go(link.href)}>
+                <span>{link.index}</span><strong>{link.label}</strong><ArrowUpRight size={18} />
+              </button>
+            ))}
+          </nav>
+          <p className="mobile-menu__note">泰山全景 · 红门御道 · 二十六处胜迹<br />一个可旋转、可穿行的数字泰山。</p>
+        </div>
+      )}
+    </>
+  )
+}

@@ -1,0 +1,225 @@
+[
+  {
+    "id": "yuhuangding",
+    "name": "玉皇顶",
+    "aliases": [
+      "泰山极顶",
+      "天柱峰"
+    ],
+    "kind": "summit",
+    "lat": 36.2570035,
+    "lon": 117.1032653,
+    "referenceElevation": 1532.7,
+    "referenceSource": "国家测绘局 2007-04-27 公布 1532.7 m（极顶石旧刻 1545 m 为历史值）；OSM node 玉皇顶 ele=1532.7；《魅力泰山区》同作 1532.7 m",
+    "referenceUrl": "https://shandong-chorography.org/database/c91/section/3/article/22/",
+    "coordinateSource": "OSM node 玉皇顶 (natural=peak, wikidata Q216059)；与 stops.json 玉皇顶 (36.257028,117.103083) 相距约 20 m",
+    "confidence": "high",
+    "confidenceBasis": "峰顶有 OSM natural=peak 节点 + 官方高程；DEM 采样与 1532.7 m 相差约 -19 m，符合 30 m SRTM 平滑峰顶的预期。",
+    "note": "DEM 在 36.25728,117.10267 附近有 1520 m 的局部最高格点；双线性采样点值略低于该格点。"
+  },
+  {
+    "id": "riguanfeng",
+    "name": "日观峰",
+    "aliases": [
+      "日观峰气象站"
+    ],
+    "kind": "summit",
+    "lat": 36.25624,
+    "lon": 117.10573,
+    "referenceElevation": 1534,
+    "referenceSource": "stops.json altitude_m=1534；中国气象局：泰山气象站（日观峰）海拔 1534 m；部分旅游资料称 1545 m（与玉皇顶旧值混用）",
+    "referenceUrl": "https://www.cma.gov.cn/2011xwzx/2012spbd/202410/t20241001_6623985.html",
+    "coordinateSource": "stops-researcher 定稿坐标（OSM/Mapcarta）；OSM natural=peak 日观峰节点为 36.2558816,117.1054444（相距约 43 m）；气象站 way 中心 36.25577,117.10554",
+    "confidence": "medium",
+    "confidenceBasis": "位置有两种相差 <50 m 的取点；峰顶高程资料有 1534（stops/气象站）与 1545（旅游资料）两说。该点 4 px 邻域内即全图最高格点 1521 m，但官方最高点是玉皇顶，说明 30 m DEM 在此无法区分两峰的 10–20 m 高差。",
+    "note": "DEM 绝对最高格点（1521 m）落在日观峰附近，属 DEM 噪声/平滑造成的峰顶排序假象；不要据此改写玉皇顶为最高峰的事实。"
+  },
+  {
+    "id": "aolaifeng",
+    "name": "傲徕峰",
+    "aliases": [
+      "傲来峰"
+    ],
+    "kind": "summit",
+    "lat": 36.2227588,
+    "lon": 117.0816531,
+    "referenceElevation": 978,
+    "referenceSource": "百度百科《傲来峰》978 m；《泰安地区志》作 997 m（旧测值）；OSM node 傲来峰 ele=978",
+    "referenceUrl": "https://baike.baidu.com/item/%E5%82%B2%E6%9D%A5%E5%B3%B0/2468463",
+    "coordinateSource": "OSM node 傲来峰 (natural=peak, ele=978)",
+    "confidence": "high",
+    "confidenceBasis": "OSM 峰顶节点与 978 m 高程一致（另有 997 m 方志旧值）；DEM 采样 952 m，偏低约 26 m。",
+    "note": "峰顶尖锐、位于主峰西南；30 m DEM 对尖峰平滑明显。"
+  },
+  {
+    "id": "zhongtianmen",
+    "name": "中天门",
+    "aliases": [
+      "二天门",
+      "黄岘岭"
+    ],
+    "kind": "pass",
+    "lat": 36.238778,
+    "lon": 117.108556,
+    "referenceElevation": 847,
+    "referenceSource": "百度百科/泰山景区：中天门海拔 847 m；stops.json altitude_m=843（《泰安市情》方志）；OSM 黄岘岭 node ele=847",
+    "referenceUrl": "https://baike.baidu.com/item/%E4%B8%AD%E5%A4%A9%E9%97%A8/8882874",
+    "coordinateSource": "stops-researcher 定稿（36.238778,117.108556）；OSM 中天门平台/牌坊 36.2387–36.2407,117.1083；黄岘岭 node 36.2385033,117.1083227",
+    "confidence": "high",
+    "confidenceBasis": "新坐标与 OSM 中天门平台/黄岘岭节点一致（<100 m），DEM 采样 838.7 m 与 847 m 相差 8.3 m；lead 种子 36.24294 偏北约 450 m，已按 stops 定稿坐标更正。",
+    "note": "中天门位于黄岘岭脊背。DEM 在 36.2385,117.1083 附近采样约 834 m，略低于 847 m。"
+  },
+  {
+    "id": "nantianmen",
+    "name": "南天门",
+    "aliases": [
+      "三天门"
+    ],
+    "kind": "pass",
+    "lat": 36.255472,
+    "lon": 117.098361,
+    "referenceElevation": 1460,
+    "referenceSource": "泰山景区/百度百科：南天门海拔 1460 m；stops.json altitude_m=1416（《泰安市情》方志）；OSM way 南天门(台阶6912) 中心 36.2554823,117.0983563",
+    "referenceUrl": "https://baike.baidu.com/item/%E5%8D%97%E5%A4%A9%E9%97%A8/11973",
+    "coordinateSource": "stops.json 坐标 = OSM way 南天门中心 (36.25548,117.09836)",
+    "confidence": "high",
+    "confidenceBasis": "坐标有 OSM way 与 stops 双重支持；DEM 采样 1426 m，落在两种资料值 1416/1460 之间（更接近 1416）。",
+    "note": "资料高程存在 1416（方志）与 1460（景区/百科）冲突，详见 research/terrain.md。"
+  },
+  {
+    "id": "daguanfeng",
+    "name": "大观峰",
+    "aliases": [
+      "唐摩崖"
+    ],
+    "kind": "summit",
+    "lat": 36.2561732,
+    "lon": 117.1034936,
+    "referenceElevation": null,
+    "referenceSource": "",
+    "coordinateSource": "OSM node 大观峰 (natural=peak)",
+    "confidence": "medium",
+    "confidenceBasis": "OSM 命名节点；无独立公布高程。DEM 采样约 1498 m，与邻近唐摩崖 (1490 m) 及玉皇顶 (1514 m) 的关系合理。",
+    "note": "大观峰即唐摩崖所在岩壁，与唐摩崖景点坐标几乎重合。"
+  },
+  {
+    "id": "zhangrenfeng",
+    "name": "丈人峰",
+    "aliases": [],
+    "kind": "summit",
+    "lat": 36.2581064,
+    "lon": 117.1014194,
+    "referenceElevation": 1460,
+    "referenceSource": "《泰安地区志》：丈人峰 1460 m",
+    "referenceUrl": "https://shandong-chorography.org/database/b9/section/2/article/26/",
+    "coordinateSource": "OSM node 丈人峰石刻 (36.2581064,117.1014194)",
+    "confidence": "low",
+    "confidenceBasis": "OSM 节点是“丈人峰石刻”而非峰顶；DEM 采样约 1499 m 反而高于方志 1460 m 约 39 m，说明坐标/资料至少一项有偏差。",
+    "note": "定位仅取石刻位置，峰顶实际位置待核；高程 1460 m 为 1980 年代方志值。"
+  },
+  {
+    "id": "yueguanfeng",
+    "name": "月观峰",
+    "aliases": [],
+    "kind": "summit",
+    "lat": 36.2544606,
+    "lon": 117.0967336,
+    "referenceElevation": null,
+    "referenceSource": "",
+    "coordinateSource": "OSM node 月观峰 (natural=peak)",
+    "confidence": "medium",
+    "confidenceBasis": "OSM 命名峰节点；无公布高程；DEM 采样约 1437 m，位于南天门西侧山脊，量级合理。",
+    "note": "南天门西侧，与南天门索道上站相邻。"
+  },
+  {
+    "id": "dongyaoguanding",
+    "name": "东尧观顶",
+    "aliases": [
+      "尧观顶"
+    ],
+    "kind": "summit",
+    "lat": 36.2639622,
+    "lon": 117.1059419,
+    "referenceElevation": null,
+    "referenceSource": "《泰安地区志》载尧观顶 1481 m（未分东西）；仅作参考",
+    "referenceUrl": "https://shandong-chorography.org/database/b9/section/2/article/26/",
+    "coordinateSource": "OSM node 东尧观顶 (natural=peak)",
+    "confidence": "medium",
+    "confidenceBasis": "OSM 命名峰节点；DEM 采样约 1456 m；方志 1481 m 疑指尧观顶主顶，未强行匹配。",
+    "note": ""
+  },
+  {
+    "id": "xiyaoguanding",
+    "name": "西尧观顶",
+    "aliases": [],
+    "kind": "summit",
+    "lat": 36.2626237,
+    "lon": 117.0974956,
+    "referenceElevation": null,
+    "referenceSource": "",
+    "coordinateSource": "OSM node 西尧观顶 (natural=peak)",
+    "confidence": "medium",
+    "confidenceBasis": "OSM 命名峰节点；无公布高程；DEM 采样约 1407 m。",
+    "note": ""
+  },
+  {
+    "id": "tianzhufeng",
+    "name": "天烛峰",
+    "aliases": [
+      "大天烛峰"
+    ],
+    "kind": "summit",
+    "lat": 36.2621497,
+    "lon": 117.1169519,
+    "referenceElevation": null,
+    "referenceSource": "",
+    "coordinateSource": "OSM node 天烛峰 (natural=peak)",
+    "confidence": "medium",
+    "confidenceBasis": "OSM 命名峰节点；无公布高程；DEM 采样约 965 m。",
+    "note": "位于主峰东侧，属天烛峰景区。"
+  },
+  {
+    "id": "zhongxishan",
+    "name": "中溪山",
+    "aliases": [],
+    "kind": "summit",
+    "lat": 36.2392531,
+    "lon": 117.1164962,
+    "referenceElevation": null,
+    "referenceSource": "",
+    "coordinateSource": "OSM node 中溪山 (natural=peak)",
+    "confidence": "medium",
+    "confidenceBasis": "OSM 命名峰节点；无公布高程；DEM 采样约 908 m。",
+    "note": "红门路东侧山脊，属路程前半段地标。"
+  },
+  {
+    "id": "motianling",
+    "name": "摩天岭",
+    "aliases": [],
+    "kind": "summit",
+    "lat": 36.3006641,
+    "lon": 117.07068,
+    "referenceElevation": 999,
+    "referenceSource": "《泰安地区志》：摩天岭 999 m",
+    "referenceUrl": "https://shandong-chorography.org/database/b9/section/2/article/26/",
+    "coordinateSource": "OSM node 摩天岭 (natural=peak)",
+    "confidence": "medium",
+    "confidenceBasis": "OSM 命名峰节点 + 方志 999 m；DEM 采样约 969 m，偏低约 30 m。",
+    "note": "主峰西北方向的山峰，不在红门路线上。"
+  },
+  {
+    "id": "huangxianling",
+    "name": "黄岘岭",
+    "aliases": [],
+    "kind": "ridge",
+    "lat": 36.2385033,
+    "lon": 117.1083227,
+    "referenceElevation": 847,
+    "referenceSource": "OSM node 黄岘岭 ele=847；亦为中天门所在山脊",
+    "referenceUrl": "",
+    "coordinateSource": "OSM node 黄岘岭 (natural=peak, ele=847)",
+    "confidence": "medium",
+    "confidenceBasis": "OSM 命名节点；DEM 采样约 834 m；与中天门海拔相同，位置在中天门平台南侧约 30 m。",
+    "note": "与中天门几乎同点；列此用于交叉印证中天门高程。"
+  }
+]
