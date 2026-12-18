@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { isPilotId } from '../v2/pilots'
 
-export type RouteName = 'home' | 'route' | 'atlas' | 'media' | 'making'
+export type RouteName = 'home' | 'tour' | 'routes' | 'atlas' | 'media' | 'making'
 
 export interface HashRoute {
   name: RouteName
@@ -47,7 +47,11 @@ export function parseHash(hash: string): HashRoute {
     }
     return { name: 'home', params, raw, redirectTo: '/' }
   }
-  if (path === 'route' || path === 'atlas' || path === 'media' || path === 'making') {
+  // The old v1 route long-scroll now lives in the guided tour; keep ?stop deep links alive.
+  if (path === 'route') {
+    return { name: 'tour', params, raw, redirectTo: withQuery('/tour', params) }
+  }
+  if (path === 'tour' || path === 'routes' || path === 'atlas' || path === 'media' || path === 'making') {
     return { name: path, params, raw }
   }
   return { name: 'home', params, raw, redirectTo: withQuery('/', params) }

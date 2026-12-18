@@ -22,6 +22,16 @@ interface PilotViewerProps {
   layout: PilotLayout
   def: PilotDef
   onRuntimeStats: (stats: PilotRuntimeStats | null) => void
+  /** Layout camera used for the first frame instead of layout.defaultCamera. */
+  initialCamera?: string
+  /** Request another layout camera; bump seq to repeat the same request. */
+  cameraRequest?: { id: string; seq: number } | null
+  /** Called whenever the active layout camera changes. */
+  onCameraChange?: (id: string) => void
+  /** Pre-fetched GLB bytes; when absent the viewer fetches layout.glb itself. */
+  glbBuffer?: ArrayBuffer | null
+  /** Hide the built-in title bar and camera menu so a host view can supply its own chrome. */
+  hideChrome?: boolean
 }
 
 interface CameraTween {
@@ -185,10 +195,22 @@ interface AtmosphereState {
 }
 
 /** Pilot model stage: loads the real GLB at 1 unit = 1 m, moves through layout.cameras and orbits freely. */
-export function PilotViewer({ pilotId, layout, def, onRuntimeStats }: PilotViewerProps) {
+export function PilotViewer({
+  pilotId,
+  layout,
+  def,
+  onRuntimeStats,
+  initialCamera,
+  cameraRequest,
+  onCameraChange,
+  glbBuffer,
+  hideChrome = false,
+}: PilotViewerProps) {
   const stageRef = useRef<HTMLDivElement>(null)
   const hostRef = useRef<HTMLDivElement>(null)
   const runtimeRef = useRef<ViewportRuntime | null>(null)
+  const onCameraChangeRef = useRef(onCameraChange)
+  onCameraChangeRef.current = onCameraChange
   const [nonce, setNonce] = useState(0)
   const [status, setStatus] = useState<'loading' | 'ready' | 'missing' | 'error'>('loading')
   const [progress, setProgress] = useState<number | null>(null)
@@ -211,6 +233,15 @@ export function PilotViewer({ pilotId, layout, def, onRuntimeStats }: PilotViewe
 
   const activeCameraDef = activeCamera ? cameras.find((camera) => camera.id === activeCamera) ?? null : null
   const interiorActive = Boolean(activeCameraDef && isInteriorCamera(activeCameraDef))
+
+  useEffect(() => {
+    if (activeCamera) onCameraChangeRef.current?.(activeCamera)
+  }, [activeCamera])
+
+  useEffect(() => {
+    if (!cameraRequest || cameraRequest.seq <= 0 || status !== 'ready') return
+    runtimeRef.current?.goToCamera(cameraRequest.id)
+  }, [cameraRequest, status])
 
   useEffect(() => {
     runtimeRef.current?.setAutoRotate(autoRotate)
@@ -257,6 +288,7 @@ export function PilotViewer({ pilotId, layout, def, onRuntimeStats }: PilotViewe
     onRuntimeStats(null)
 
     const defaultCamera = cameras.find((camera) => camera.id === layout.defaultCamera) ?? cameras[0] ?? null
+    const initialCameraDef = cameras.find((camera) => camera.id === initialCamera) ?? defaultCamera
 
     try {
       const width = Math.max(1, host.clientWidth)
@@ -276,7 +308,7 @@ export function PilotViewer({ pilotId, layout, def, onRuntimeStats }: PilotViewe
       host.appendChild(renderer.domElement)
 
       scene = new THREE.Scene()
-      camera = new THREE.PerspectiveCamera(defaultCamera?.fov ?? 42, width / height, 0.2, 30000)
+      camera = new THREE.PerspectiveCamera(initialCameraDef?.fov ?? 42, width / height, 0.2, 30000)
       orbit = new OrbitControls(camera, renderer.domElement)
       orbit.enableDamping = true
       orbit.dampingFactor = 0.08
@@ -330,12 +362,12 @@ export function PilotViewer({ pilotId, layout, def, onRuntimeStats }: PilotViewe
       room.dispose()
       pmrem.dispose()
 
-      if (defaultCamera) {
-        camera.position.fromArray(defaultCamera.position)
-        orbit.target.fromArray(defaultCamera.target)
-        camera.fov = defaultCamera.fov ?? 42
+      if (initialCameraDef) {
+        camera.position.fromArray(initialCameraDef.position)
+        orbit.target.fromArray(initialCameraDef.target)
+        camera.fov = initialCameraDef.fov ?? 42
         camera.updateProjectionMatrix()
-        setActiveCamera(defaultCamera.id)
+        setActiveCamera(initialCameraDef.id)
       } else {
         const target = Array.isArray(layout.orbit?.target) && layout.orbit.target.length === 3
           ? new THREE.Vector3().fromArray(layout.orbit.target)
@@ -677,20 +709,26 @@ export function PilotViewer({ pilotId, layout, def, onRuntimeStats }: PilotViewe
       }
 
       const loader = new GLTFLoader()
-      loader.load(
-        resolveAssetPath(glbPath),
-        (gltf) => onLoaded(gltf.scene),
-        (event) => {
-          if (disposed) return
-          if (event.total > 0) setProgress(Math.min(99, Math.round((event.loaded / event.total) * 100)))
-        },
-        (error) => {
-          if (disposed) return
-          setStatus('missing')
-          const message = error instanceof Error ? error.message : String(error)
-          setErrorMessage(message.slice(0, 200))
-        },
-      )
+      const reportLoadError = (error: unknown) => {
+        if (disposed) return
+        setStatus('missing')
+        const message = error instanceof Error ? error.message : String(error)
+        setErrorMessage(message.slice(0, 200))
+      }
+      if (glbBuffer) {
+        setProgress(100)
+        loader.parse(glbBuffer, '', (gltf) => onLoaded(gltf.scene), reportLoadError)
+      } else {
+        loader.load(
+          resolveAssetPath(glbPath),
+          (gltf) => onLoaded(gltf.scene),
+          (event) => {
+            if (disposed) return
+            if (event.total > 0) setProgress(Math.min(99, Math.round((event.loaded / event.total) * 100)))
+          },
+          reportLoadError,
+        )
+      }
 
       const tick = (now: number) => {
         if (disposed) return
@@ -815,9 +853,9 @@ export function PilotViewer({ pilotId, layout, def, onRuntimeStats }: PilotViewe
   }
 
   return (
-    <div className="v2-pview" ref={stageRef}>
+    <div className={'v2-pview' + (hideChrome ? ' v2-pview--bare' : '')} ref={stageRef}>
       <div className="v2-pview__canvas" ref={hostRef} />
-      <div className="v2-pview__bar">
+      <div className="v2-pview__bar" style={hideChrome ? { display: 'none' } : undefined}>
         <div className="v2-pview__meta">
           <p className="eyebrow eyebrow--gold">1:1 REAL SCALE · 原尺度</p>
           <h3>{displayLayoutName(layout, def)}</h3>
@@ -899,7 +937,7 @@ export function PilotViewer({ pilotId, layout, def, onRuntimeStats }: PilotViewe
           </div>
         )}
       </div>
-      {status === 'ready' && (
+      {status === 'ready' && !hideChrome && (
         <div className="v2-pview__foot">
           <span>拖动旋转 · 滚轮缩放 · 右键平移</span>
           <span>1:1 原尺度 · 未缩放模型</span>

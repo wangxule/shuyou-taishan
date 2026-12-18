@@ -1,0 +1,515 @@
+/* ─────────────────────────────────────────────────────────────
+   红门朝圣 · 自动游览 (#/tour) — 1:1 山世界 + 26 站精雕停靠 + 中天门索道
+   All selectors are scoped under .tour-page (or .tour-* prefix).
+   ───────────────────────────────────────────────────────────── */
+.tour-page {
+  position: relative;
+  background: #071012;
+  color: var(--cream);
+  overflow-x: clip;
+}
+.tour-shell { width: 100%; max-width: 1320px; margin: 0 auto; padding: 0 var(--page-pad); }
+.tour-page .btn--small { min-height: 34px; padding: 0 13px; font-size: 0.75rem; gap: 6px; }
+.tour-page a { text-decoration: none; }
+.tour-page section[id], .tour-page header[id], #tour-player { scroll-margin-top: calc(var(--header-h) + 12px); }
+
+/* ── hero ── */
+.tour-hero {
+  position: relative;
+  overflow: hidden;
+  padding: calc(var(--header-h) + 26px) 0 22px;
+  background: #0a1517;
+}
+.tour-hero__bg {
+  position: absolute; inset: 0; pointer-events: none;
+  background:
+    radial-gradient(1000px 480px at 84% -12%, rgba(227, 191, 128, 0.2), transparent 64%),
+    radial-gradient(800px 460px at 6% 0%, rgba(35, 78, 80, 0.45), transparent 72%),
+    linear-gradient(180deg, #0c1a1c 0%, #071012 100%);
+}
+.tour-hero__bg::after {
+  content: '';
+  position: absolute; right: -14%; top: -70%; width: 62%; height: 260%;
+  background: repeating-radial-gradient(ellipse at 70% 50%, transparent 0 42px, rgba(227, 191, 128, 0.075) 43px 44px);
+  transform: rotate(-9deg);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 45%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 45%);
+  opacity: 0.85;
+}
+.tour-hero__inner {
+  position: relative; z-index: 1;
+  max-width: 1320px; margin: 0 auto; padding: 0 var(--page-pad);
+  display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(380px, 0.95fr);
+  gap: 18px 44px; align-items: end;
+}
+.tour-hero__copy .eyebrow { font-size: 0.66rem; }
+.tour-hero h1 {
+  margin-top: 10px;
+  font-family: var(--serif); font-weight: 700;
+  font-size: clamp(2.1rem, 3.6vw, 3.15rem); line-height: 1.1; letter-spacing: 0.03em;
+}
+.tour-hero h1 span {
+  display: block; margin-top: 7px;
+  font-family: var(--brush); font-weight: 400;
+  font-size: 0.47em; letter-spacing: 0.04em; color: var(--gold);
+}
+.tour-hero__lede {
+  margin-top: 10px; max-width: 760px;
+  color: rgba(241, 235, 220, 0.72); font-size: 0.9rem; line-height: 1.85;
+}
+.tour-hero__actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+.tour-hero__actions .btn { min-height: 42px; padding: 0 18px; font-size: 0.82rem; }
+.tour-hero__stats {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 20px;
+  margin: 0; padding-left: 24px; border-left: 1px solid var(--line);
+}
+.tour-hero__stats > div { min-width: 0; }
+.tour-hero__stats dt { font-size: 0.58rem; letter-spacing: 0.16em; color: var(--gold); }
+.tour-hero__stats dd {
+  margin: 1px 0 0; font-family: var(--serif); font-weight: 600;
+  font-size: clamp(1.2rem, 1.8vw, 1.6rem); line-height: 1.25; color: var(--cream);
+  font-variant-numeric: tabular-nums;
+}
+.tour-hero__stats dd small { font-family: var(--sans); font-weight: 400; font-size: 0.62em; color: var(--muted); letter-spacing: 0.02em; }
+.tour-hero__stats > div > span { display: block; margin-top: 2px; font-size: 0.63rem; color: var(--muted); line-height: 1.5; }
+
+/* ── loading state ── */
+.tour-loading {
+  width: min(1400px, calc(100% - 2 * var(--page-pad)));
+  margin: 0 auto;
+  min-height: 420px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 10px; text-align: center; padding: 48px 24px;
+  border: 1px solid var(--line);
+  background: radial-gradient(100% 120% at 50% 0%, #102326 0%, #071012 72%);
+}
+.tour-loading h2 { font-family: var(--serif); font-size: 1.5rem; font-weight: 600; letter-spacing: 0.04em; }
+.tour-loading p:last-child { color: var(--muted); font-size: 0.8rem; max-width: 560px; }
+.tour-loading--error p { color: rgba(241, 235, 220, 0.78); max-width: 640px; }
+
+/* ── player grid ── */
+.tour-player {
+  --tour-stage-h: clamp(430px, calc(100vh - 384px), 600px);
+  position: relative;
+  width: min(1400px, calc(100% - 2 * var(--page-pad)));
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 388px;
+  grid-template-areas:
+    'stage aside'
+    'transport transport';
+  background: #060d0f;
+  border: 1px solid var(--line);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.35);
+}
+.tour-player__stage {
+  grid-area: stage;
+  position: relative;
+  height: var(--tour-stage-h);
+  min-height: 0;
+  overflow: hidden;
+  background: #081214;
+  border-right: 1px solid var(--line);
+}
+.tour-player__aside {
+  grid-area: aside;
+  height: var(--tour-stage-h);
+  min-height: 0;
+  display: flex; flex-direction: column;
+  background: linear-gradient(180deg, #0b1618 0%, #081214 100%);
+  overflow-y: auto;
+  scrollbar-gutter: stable;
+}
+.tour-player__transport { grid-area: transport; border-top: 1px solid var(--line); background: #070f11; min-width: 0; }
+
+.tour-player__world { position: absolute; inset: 0; z-index: 0; }
+.tour-player__world.is-covered { visibility: hidden; }
+.tour-walk { position: absolute; inset: 0; }
+.tour-walk canvas { display: block; width: 100%; height: 100%; }
+.tour-walk__error {
+  position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 6px; padding: 24px; text-align: center; background: rgba(5, 11, 13, 0.88);
+}
+.tour-walk__error strong { font-family: var(--serif); font-size: 1.1rem; }
+.tour-walk__error p { font-size: 0.72rem; color: var(--muted); max-width: 420px; }
+
+.tour-player__pilot { position: absolute; inset: 0; z-index: 2; }
+.tour-player__pilot .v2-pview {
+  position: absolute; inset: 0; height: auto; border: 0; border-radius: 0; box-shadow: none;
+  background: radial-gradient(120% 100% at 50% 18%, #152a2a 0%, #0a1517 52%, #060d0e 100%);
+}
+.tour-pilot { position: absolute; inset: 0; }
+.tour-pilot--state {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 9px;
+  padding: 24px; text-align: center;
+  background: radial-gradient(120% 100% at 50% 18%, #152a2a 0%, #0a1517 52%, #060d0e 100%);
+}
+.tour-pilot--state h3 { font-family: var(--serif); font-size: 1.35rem; font-weight: 600; }
+.tour-pilot__state-text { color: var(--muted); font-size: 0.76rem; max-width: 480px; line-height: 1.8; }
+.tour-pilot__reload {
+  position: absolute; right: 12px; bottom: 10px; z-index: 8;
+  display: inline-flex; align-items: center; gap: 4px; padding: 5px 9px;
+  font-size: 0.58rem; letter-spacing: 0.05em; color: rgba(241, 235, 220, 0.55);
+  border: 1px solid rgba(240, 232, 215, 0.14); background: rgba(6, 13, 15, 0.55);
+  border-radius: 2px; backdrop-filter: blur(8px);
+}
+.tour-pilot__reload:hover { color: var(--gold); border-color: rgba(227, 191, 128, 0.45); }
+
+/* cableway beat: the stage becomes a full-width, self-sizing block */
+.tour-player--cableway { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'stage' 'transport'; }
+.tour-player--cableway .tour-player__stage { height: auto; overflow: visible; border-right: 0; }
+.tour-player--cableway .tour-player__aside { display: none; }
+.tour-player--cableway .tour-player__cable { position: relative; width: 100%; }
+.tour-player--cableway .tour-player__cable > .cableway-stage { width: 100%; }
+
+/* ── stage HUD ── */
+.tour-stage__shade { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
+.tour-hud { position: absolute; z-index: 5; }
+.tour-hud--top {
+  top: 14px; left: 18px; right: 18px;
+  display: flex; align-items: flex-start; justify-content: space-between; gap: 12px;
+  pointer-events: none;
+}
+.tour-hud--top > * { pointer-events: auto; }
+.tour-hud__chapter { display: inline-flex; align-items: center; gap: 8px; min-width: 0; }
+.tour-hud__chapno {
+  display: inline-flex; align-items: center; height: 24px; padding: 0 8px;
+  border: 1px solid rgba(227, 191, 128, 0.5); color: var(--gold-strong);
+  background: rgba(6, 12, 14, 0.55); backdrop-filter: blur(10px);
+  font-size: 0.58rem; letter-spacing: 0.14em; white-space: nowrap;
+}
+.tour-hud__chapname {
+  font-family: var(--serif); font-size: 0.95rem; font-weight: 600; letter-spacing: 0.08em;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.7); white-space: nowrap;
+}
+.tour-hud__topright { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.tour-hud__link {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 7px 11px; border: 1px solid rgba(227, 191, 128, 0.5);
+  background: rgba(6, 12, 14, 0.62); backdrop-filter: blur(12px);
+  color: var(--gold-strong); font-size: 0.7rem; letter-spacing: 0.04em; white-space: nowrap;
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+.tour-hud__link:hover { background: var(--gold); color: #131a15; border-color: var(--gold); }
+.tour-hud__scale {
+  font-size: 0.62rem; letter-spacing: 0.06em; color: rgba(241, 235, 220, 0.74);
+  background: rgba(6, 12, 14, 0.5); border: 1px solid rgba(240, 232, 215, 0.16);
+  border-radius: 99px; padding: 5px 10px; backdrop-filter: blur(10px); white-space: nowrap;
+}
+.tour-hud--bottom {
+  left: 18px; right: 18px; bottom: 14px;
+  display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  pointer-events: none;
+}
+.tour-hud--bottom > * { pointer-events: auto; }
+.tour-hud__title { min-width: 0; }
+.tour-hud__kicker {
+  margin-bottom: 4px; font-size: 0.66rem; letter-spacing: 0.13em; color: var(--gold-strong);
+  text-shadow: 0 1px 12px rgba(0, 0, 0, 0.8); line-height: 1.5;
+}
+.tour-hud__title h2 {
+  font-family: var(--serif); font-weight: 600; letter-spacing: 0.04em;
+  font-size: clamp(1.5rem, 2.5vw, 2.35rem); line-height: 1.15;
+  text-shadow: 0 2px 22px rgba(0, 0, 0, 0.75), 0 1px 2px rgba(0, 0, 0, 0.6);
+}
+.tour-camchips { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; max-width: 64%; }
+.tour-camchip {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 1px;
+  max-width: 220px; padding: 6px 10px 5px; text-align: left;
+  border: 1px solid rgba(240, 232, 215, 0.22); border-radius: 2px;
+  background: rgba(6, 12, 14, 0.66); backdrop-filter: blur(12px);
+  transition: border-color 0.2s, background 0.2s;
+}
+.tour-camchip:hover { border-color: rgba(227, 191, 128, 0.65); }
+.tour-camchip__no { font-size: 0.5rem; letter-spacing: 0.1em; color: var(--muted); }
+.tour-camchip__name { max-width: 200px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: var(--serif); font-size: 0.68rem; color: var(--cream); }
+.tour-camchip.is-active { border-color: var(--gold); background: rgba(227, 191, 128, 0.17); }
+.tour-camchip.is-active .tour-camchip__no { color: var(--gold-strong); }
+
+/* ── aside: narration + roster ── */
+.tour-player__nowwrap {
+  flex: none; overflow: visible;
+  padding: 16px 20px 14px; border-bottom: 1px solid var(--line);
+}
+.tour-now { min-width: 0; }
+.tour-now__kicker {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px;
+  font-size: 0.62rem; letter-spacing: 0.08em; color: var(--gold); line-height: 1.6;
+}
+.tour-now__kicker > span + span::before { content: '·'; margin-right: 8px; opacity: 0.55; }
+.tour-now__step { letter-spacing: 0.12em; }
+.tour-now__name {
+  margin: 5px 0 8px; font-family: var(--serif); font-weight: 600;
+  font-size: clamp(1.45rem, 1.7vw, 1.75rem); letter-spacing: 0.03em; line-height: 1.25;
+  display: flex; align-items: center; gap: 8px;
+}
+.tour-now__name svg { color: var(--gold); flex: none; }
+.tour-now__lede { font-size: 0.84rem; line-height: 1.85; color: rgba(241, 235, 220, 0.86); }
+.tour-now__points { display: flex; flex-direction: column; gap: 5px; margin-top: 9px; }
+.tour-now__points li {
+  position: relative; padding-left: 12px; font-size: 0.76rem; line-height: 1.8;
+  color: rgba(241, 235, 220, 0.68);
+}
+.tour-now__points li::before {
+  content: ''; position: absolute; left: 0; top: 0.72em; width: 4px; height: 4px;
+  border-radius: 50%; background: var(--gold); opacity: 0.85;
+}
+.tour-now__quote {
+  margin: 10px 0 0; padding: 2px 0 2px 10px; border-left: 2px solid rgba(227, 191, 128, 0.45);
+  font-family: var(--serif); font-size: 0.76rem; line-height: 1.8; color: rgba(241, 235, 220, 0.74);
+}
+.tour-now__meta {
+  display: flex; flex-wrap: wrap; gap: 5px 18px; margin-top: 11px;
+  padding-top: 9px; border-top: 1px solid rgba(240, 232, 215, 0.1);
+}
+.tour-now__meta > div { display: flex; align-items: baseline; gap: 6px; min-width: 0; }
+.tour-now__meta dt { font-size: 0.6rem; letter-spacing: 0.05em; color: var(--muted); white-space: nowrap; }
+.tour-now__meta dd { margin: 0; font-size: 0.78rem; color: var(--cream); font-variant-numeric: tabular-nums; }
+.tour-now__meta dd small { font-size: 0.62rem; color: var(--muted); }
+.tour-now__meta dd em { font-style: normal; font-size: 0.56rem; color: var(--muted); margin-left: 4px; }
+.tour-now__section {
+  margin-top: 9px; padding: 8px 10px; border: 1px solid rgba(189, 72, 45, 0.45);
+  background: rgba(189, 72, 45, 0.12); font-size: 0.72rem; line-height: 1.75; color: rgba(241, 235, 220, 0.8);
+}
+.tour-now__section .eyebrow { font-size: 0.56rem; margin-bottom: 2px; }
+.tour-now__hint { margin-top: 10px; font-size: 0.7rem; line-height: 1.8; color: var(--muted); }
+.tour-now__cta { margin-top: 12px; }
+.tour-now__actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 13px; }
+
+.tour-roster { flex: none; min-height: 0; display: flex; flex-direction: column; padding-top: 2px; }
+.tour-roster__head { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 11px 20px 6px; flex: none; }
+.tour-roster__head .eyebrow { font-size: 0.56rem; letter-spacing: 0.16em; }
+.tour-roster__count { font-size: 0.6rem; color: var(--muted); letter-spacing: 0.05em; white-space: nowrap; }
+.tour-roster__body { flex: none; overflow: visible; padding: 0 12px 14px; }
+.tour-roster__chapter { padding: 5px 2px 2px; border-top: 1px solid rgba(240, 232, 215, 0.07); }
+.tour-roster__chapter:first-child { border-top: 0; }
+.tour-roster__chapterhead { display: flex; align-items: baseline; gap: 8px; padding: 5px 4px 4px; }
+.tour-roster__chapno { font-size: 0.58rem; letter-spacing: 0.08em; color: var(--gold); font-variant-numeric: tabular-nums; }
+.tour-roster__chapterhead h3 { font-family: var(--serif); font-size: 0.9rem; font-weight: 600; letter-spacing: 0.09em; color: var(--cream); }
+.tour-roster__chaprange { margin-left: auto; font-size: 0.56rem; color: var(--muted); white-space: nowrap; }
+.tour-roster__chapter.is-active .tour-roster__chapterhead h3 { color: var(--gold-strong); }
+.tour-roster__stops { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3px 5px; }
+.tour-roster__stop {
+  display: flex; align-items: center; gap: 6px; width: 100%; min-width: 0;
+  padding: 5px 6px; border-radius: 2px; text-align: left;
+  color: rgba(241, 235, 220, 0.7); font-size: 0.74rem; line-height: 1.35;
+  transition: background 0.18s, color 0.18s;
+}
+.tour-roster__stop:hover { background: rgba(240, 232, 215, 0.06); color: var(--cream); }
+.tour-roster__order { font-size: 0.54rem; letter-spacing: 0.04em; color: var(--muted); font-variant-numeric: tabular-nums; flex: none; }
+.tour-roster__sname { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tour-roster__stop.is-active {
+  color: var(--gold-strong); background: linear-gradient(90deg, rgba(227, 191, 128, 0.2), rgba(227, 191, 128, 0.03));
+  box-shadow: inset 2px 0 0 var(--gold);
+}
+.tour-roster__stop.is-active .tour-roster__order { color: var(--gold); }
+
+/* ── transport: readout, elevation profile, controls ── */
+.tour-readout { display: grid; grid-template-columns: 1.35fr 0.8fr 0.8fr 1.1fr; border-bottom: 1px solid var(--line); }
+.tour-readout__cell {
+  display: flex; flex-direction: column; gap: 1px; min-width: 0;
+  padding: 10px 18px 9px;
+}
+.tour-readout__cell + .tour-readout__cell { border-left: 1px solid var(--line); }
+.tour-readout__cell > span { font-size: 0.56rem; letter-spacing: 0.16em; color: var(--gold); text-transform: uppercase; }
+.tour-readout__cell strong {
+  font-family: var(--serif); font-weight: 600; font-size: 0.98rem; letter-spacing: 0.03em;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.tour-readout__cell strong small { font-family: var(--sans); font-weight: 400; font-size: 0.66rem; color: var(--muted); }
+.tour-readout__cell em { font-style: normal; font-size: 0.66rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.tour-profile { padding: 6px 18px 0; }
+.tour-profile__band { display: flex; height: 20px; font-size: 0.58rem; letter-spacing: 0.06em; color: var(--muted); }
+.tour-profile__banditem {
+  display: flex; align-items: center; gap: 5px; min-width: 0;
+  border-left: 1px solid rgba(240, 232, 215, 0.15); padding-left: 7px; white-space: nowrap; overflow: hidden;
+}
+.tour-profile__banditem:first-child { border-left: 0; padding-left: 0; }
+.tour-profile__banditem i { font-style: normal; font-size: 0.5rem; color: var(--gold); letter-spacing: 0.04em; }
+.tour-profile__chart { position: relative; height: 62px; }
+.tour-profile__chart svg { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+.tour-profile__chart:has(.tour-profile__range:focus-visible) { outline: 2px solid var(--gold-strong); outline-offset: 4px; }
+.tour-profile__stem {
+  position: absolute; top: 0; bottom: 0; width: 1px; z-index: 1; pointer-events: none;
+  background: linear-gradient(to bottom, rgba(227, 191, 128, 0.15), rgba(227, 191, 128, 0.7));
+}
+.tour-profile__dot {
+  position: absolute; z-index: 2; width: 11px; height: 11px; border-radius: 50%;
+  background: var(--gold-strong); box-shadow: 0 0 0 3px rgba(227, 191, 128, 0.22), 0 0 18px rgba(227, 191, 128, 0.7);
+  transform: translate(-50%, -50%); pointer-events: none;
+}
+.tour-profile__range {
+  position: absolute; inset: 0; z-index: 3; width: 100%; height: 100%; margin: 0; padding: 0;
+  opacity: 0; cursor: pointer; background: transparent;
+  -webkit-appearance: none; appearance: none;
+}
+.tour-profile__range::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 2px; height: 100%; }
+.tour-profile__range::-moz-range-thumb { width: 2px; height: 100%; border: 0; background: transparent; }
+.tour-profile__foot {
+  display: flex; justify-content: space-between; align-items: center; gap: 10px;
+  padding: 1px 2px 6px; font-size: 0.54rem; letter-spacing: 0.06em; color: var(--muted);
+}
+.tour-profile__legend { display: inline-flex; align-items: center; gap: 5px; }
+.tour-profile__swatch { display: inline-block; width: 12px; height: 7px; border: 1px solid rgba(227, 191, 128, 0.4); }
+.tour-profile__swatch--bend { background: rgba(189, 72, 45, 0.35); }
+
+.tour-controls {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px 18px; flex-wrap: wrap;
+  padding: 4px 18px 12px;
+}
+.tour-controls__group--nav { display: flex; align-items: center; gap: 9px; }
+.tour-stepbtn {
+  display: flex; align-items: center; gap: 6px; min-width: 0; padding: 6px 10px;
+  border: 1px solid rgba(240, 232, 215, 0.16); border-radius: 2px;
+  background: rgba(240, 232, 215, 0.03); color: var(--cream);
+  transition: border-color 0.2s, background 0.2s;
+}
+.tour-stepbtn:disabled { opacity: 0.32; cursor: not-allowed; }
+.tour-stepbtn:hover:not(:disabled) { border-color: rgba(227, 191, 128, 0.5); background: rgba(227, 191, 128, 0.08); }
+.tour-stepbtn > span { display: flex; flex-direction: column; align-items: flex-start; line-height: 1.3; min-width: 0; }
+.tour-stepbtn small { font-size: 0.5rem; letter-spacing: 0.1em; color: var(--muted); }
+.tour-stepbtn strong { max-width: 118px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: var(--serif); font-size: 0.74rem; font-weight: 600; letter-spacing: 0.03em; }
+.tour-stepbtn--next { text-align: right; }
+.tour-stepbtn--next > span { align-items: flex-end; }
+.tour-playbtn {
+  width: 44px; height: 44px; flex: none; display: grid; place-items: center; border-radius: 50%;
+  background: linear-gradient(135deg, #edcc8f, #d6a75e); color: #11170f;
+  box-shadow: 0 8px 26px rgba(221, 183, 112, 0.25); transition: transform 0.2s, box-shadow 0.2s;
+}
+.tour-playbtn:hover { transform: scale(1.05); box-shadow: 0 10px 30px rgba(221, 183, 112, 0.36); }
+.tour-playbtn.is-playing { background: linear-gradient(135deg, #f1d59f, #e0b56d); }
+.tour-controls__time { display: flex; align-items: baseline; gap: 5px; white-space: nowrap; }
+.tour-controls__clock { font-family: ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', monospace; font-size: 1.14rem; color: var(--gold-strong); letter-spacing: 0.03em; font-variant-numeric: tabular-nums; }
+.tour-controls__total { font-size: 0.7rem; color: var(--muted); }
+.tour-controls__state { margin-left: 7px; padding: 1px 7px; border: 1px solid rgba(240, 232, 215, 0.18); border-radius: 99px; font-size: 0.58rem; letter-spacing: 0.08em; color: var(--muted); }
+.tour-controls__state.is-playing { color: var(--gold); border-color: rgba(227, 191, 128, 0.45); }
+.tour-controls__right { display: flex; align-items: center; gap: 14px; margin-left: auto; }
+.tour-speed { display: flex; align-items: center; gap: 4px; }
+.tour-speed__label { margin-right: 4px; font-size: 0.56rem; letter-spacing: 0.12em; color: var(--muted); }
+.tour-speed__btn { padding: 5px 9px; border: 1px solid rgba(240, 232, 215, 0.16); border-radius: 2px; font-size: 0.68rem; color: var(--muted); font-variant-numeric: tabular-nums; transition: all 0.2s; }
+.tour-speed__btn:hover { color: var(--cream); border-color: rgba(240, 232, 215, 0.35); }
+.tour-speed__btn.is-active { background: var(--gold); border-color: var(--gold); color: #131a15; }
+.tour-controls__hint { font-size: 0.54rem; letter-spacing: 0.03em; color: rgba(167, 169, 158, 0.62); white-space: nowrap; }
+
+/* ── chapters section ── */
+.tour-chapters { padding: 84px 0 16px; }
+.tour-sechead { display: flex; align-items: flex-end; justify-content: space-between; gap: 18px 40px; flex-wrap: wrap; margin-bottom: 26px; }
+.tour-sechead h2 { margin-top: 8px; font-family: var(--serif); font-size: clamp(1.7rem, 2.8vw, 2.5rem); font-weight: 600; letter-spacing: 0.03em; line-height: 1.2; }
+.tour-sechead__lede { max-width: 620px; color: var(--muted); font-size: 0.86rem; line-height: 1.9; }
+.tour-chaptergrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.tour-chaptercard {
+  position: relative; padding: 22px 22px 18px; border: 1px solid var(--line);
+  background: linear-gradient(170deg, rgba(19, 39, 42, 0.7) 0%, rgba(8, 17, 19, 0.75) 70%);
+  overflow: hidden;
+}
+.tour-chaptercard::before {
+  content: ''; position: absolute; left: 0; top: 0; width: 100%; height: 1px;
+  background: linear-gradient(90deg, rgba(227, 191, 128, 0.65), transparent 60%);
+  opacity: 0.75;
+}
+.tour-chaptercard--hongmen::before { background: linear-gradient(90deg, rgba(127, 176, 157, 0.75), transparent 60%); }
+.tour-chaptercard--zhongtian::before { background: linear-gradient(90deg, rgba(189, 72, 45, 0.85), transparent 60%); }
+.tour-chaptercard--daiding::before { background: linear-gradient(90deg, rgba(239, 206, 148, 0.9), transparent 60%); }
+.tour-chaptercard__head { display: flex; align-items: flex-start; gap: 14px; }
+.tour-chaptercard__no { font-family: var(--serif); font-weight: 700; font-size: 2.1rem; line-height: 0.95; color: rgba(227, 191, 128, 0.5); letter-spacing: 0.02em; }
+.tour-chaptercard__head h3 { font-family: var(--serif); font-weight: 600; font-size: 1.5rem; letter-spacing: 0.07em; line-height: 1.15; }
+.tour-chaptercard__head p { margin-top: 4px; font-size: 0.62rem; letter-spacing: 0.06em; color: var(--muted); }
+.tour-chaptercard__blurb { margin-top: 10px; font-size: 0.82rem; line-height: 1.85; color: rgba(241, 235, 220, 0.72); }
+.tour-chaptercard__stops { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px 14px; margin-top: 12px; padding-top: 10px; border-top: 1px solid rgba(240, 232, 215, 0.09); }
+.tour-chaptercard__stops li { display: flex; align-items: center; gap: 2px; min-width: 0; }
+.tour-chaptercard__stop { flex: 1 1 auto; display: flex; align-items: baseline; gap: 7px; min-width: 0; padding: 5px 3px; color: rgba(241, 235, 220, 0.8); font-size: 0.8rem; transition: color 0.2s; }
+.tour-chaptercard__stop:hover { color: var(--gold-strong); }
+.tour-chaptercard__order { font-size: 0.54rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.tour-chaptercard__stopname { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tour-chaptercard__elev { margin-left: auto; font-size: 0.56rem; color: var(--muted); letter-spacing: 0.02em; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.tour-chaptercard__pilot { flex: none; display: inline-grid; place-items: center; width: 24px; height: 24px; color: var(--muted); border: 1px solid transparent; transition: color 0.2s, border-color 0.2s; }
+.tour-chaptercard__pilot:hover { color: var(--gold); border-color: rgba(227, 191, 128, 0.4); }
+.tour-chapters__pending { color: var(--muted); font-size: 0.82rem; }
+
+/* ── method section ── */
+.tour-method { padding: 62px 0 84px; }
+.tour-method__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 30px; border-top: 1px solid var(--line); }
+.tour-method__card { padding: 20px 0 22px; border-bottom: 1px solid var(--line); }
+.tour-method__no { font-family: var(--serif); font-size: 0.8rem; letter-spacing: 0.1em; color: var(--gold); }
+.tour-method__card h3 { margin-top: 6px; font-family: var(--serif); font-size: 1.14rem; letter-spacing: 0.04em; font-weight: 600; }
+.tour-method__card p { margin-top: 7px; font-size: 0.8rem; line-height: 1.9; color: rgba(241, 235, 220, 0.68); }
+.tour-method__mono { font-family: ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', monospace; font-size: 0.62rem !important; color: var(--gold) !important; opacity: 0.82; letter-spacing: 0.01em; word-break: break-word; }
+.tour-method__source { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(280px, 0.8fr); gap: 30px 54px; margin-top: 34px; align-items: start; }
+.tour-method__source p { margin-top: 8px; font-size: 0.78rem; line-height: 1.9; color: rgba(241, 235, 220, 0.68); }
+.tour-method__fine { font-size: 0.68rem !important; color: var(--muted) !important; }
+.tour-method__links { display: flex; flex-direction: column; border-top: 1px solid var(--line); }
+.tour-explore { display: flex; align-items: center; gap: 12px; padding: 12px 2px; border-bottom: 1px solid var(--line); color: var(--cream); transition: color 0.2s, border-color 0.2s; }
+.tour-explore:hover { color: var(--gold-strong); border-bottom-color: rgba(227, 191, 128, 0.45); }
+.tour-explore__icon { flex: none; width: 34px; height: 34px; display: grid; place-items: center; border: 1px solid rgba(227, 191, 128, 0.35); color: var(--gold); border-radius: 50%; }
+.tour-explore > span:nth-child(2) { display: flex; flex-direction: column; min-width: 0; }
+.tour-explore strong { font-family: var(--serif); font-size: 0.9rem; letter-spacing: 0.04em; font-weight: 600; }
+.tour-explore small { font-size: 0.63rem; color: var(--muted); line-height: 1.5; }
+.tour-explore > svg { margin-left: auto; flex: none; color: var(--muted); }
+
+/* ── responsive ── */
+@media (max-width: 1180px) {
+  .tour-hero__inner { grid-template-columns: minmax(0, 1.25fr) minmax(330px, 0.95fr); gap: 18px 28px; }
+  .tour-player { grid-template-columns: minmax(0, 1fr) 342px; }
+  .tour-controls__hint { display: none; }
+  .tour-method__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 980px) {
+  .tour-hero__inner { grid-template-columns: minmax(0, 1fr); }
+  .tour-hero__stats { border-left: 0; padding-left: 0; padding-top: 12px; border-top: 1px solid var(--line); }
+  .tour-player { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'stage' 'transport' 'aside'; }
+  .tour-player__stage { height: clamp(320px, 54vh, 480px); border-right: 0; }
+  .tour-player__aside { height: auto; max-height: none; border-top: 1px solid var(--line); overflow: visible; }
+  .tour-player__nowwrap { max-height: none; overflow-y: visible; }
+  .tour-roster__body { max-height: 430px; overflow-y: auto; }
+  .tour-player--cableway { grid-template-areas: 'stage' 'transport'; }
+  .tour-readout { grid-template-columns: 1fr 1fr; }
+  .tour-readout__cell:nth-child(odd) { border-left: 0; }
+  .tour-readout__cell:nth-child(n + 3) { border-top: 1px solid var(--line); }
+  .tour-chaptergrid { grid-template-columns: minmax(0, 1fr); }
+  .tour-method__source { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 640px) {
+  .tour-hero { padding-top: calc(var(--header-h) + 18px); padding-bottom: 16px; }
+  .tour-hero h1 { font-size: clamp(1.9rem, 8.6vw, 2.4rem); }
+  .tour-hero__lede { font-size: 0.84rem; }
+  .tour-hero__stats { gap: 10px 14px; }
+  .tour-hero__stats dd { font-size: 1.18rem; }
+  .tour-player { width: calc(100% - 2 * var(--page-pad)); }
+  .tour-player__stage { height: clamp(300px, 48vh, 400px); }
+  .tour-hud--top { top: 10px; left: 12px; right: 12px; gap: 6px; }
+  .tour-hud__chapname { font-size: 0.8rem; }
+  .tour-hud__scale { display: none; }
+  .tour-hud__link { padding: 6px 8px; font-size: 0.64rem; }
+  .tour-hud--bottom { left: 12px; right: 12px; bottom: 10px; flex-direction: column; align-items: flex-start; gap: 8px; }
+  .tour-hud__title h2 { font-size: 1.45rem; }
+  .tour-hud__kicker { font-size: 0.6rem; }
+  .tour-camchips { max-width: 100%; justify-content: flex-start; }
+  .tour-camchip { max-width: 46%; padding: 5px 8px 4px; }
+  .tour-camchip__name { max-width: 120px; font-size: 0.62rem; }
+  .tour-player__nowwrap { padding: 14px 16px 12px; }
+  .tour-roster__head { padding-left: 16px; padding-right: 16px; }
+  .tour-readout__cell { padding: 9px 12px 8px; }
+  .tour-readout__cell strong { font-size: 0.88rem; }
+  .tour-readout__cell em { font-size: 0.56rem; }
+  .tour-profile { padding: 5px 12px 0; }
+  .tour-profile__band { display: none; }
+  .tour-profile__chart { height: 56px; }
+  .tour-controls { padding: 4px 12px 10px; gap: 8px; }
+  .tour-controls__group--nav { gap: 7px; flex: 1 1 auto; }
+  .tour-stepbtn { padding: 6px 7px; }
+  .tour-stepbtn strong { max-width: 74px; font-size: 0.66rem; }
+  .tour-stepbtn small { font-size: 0.46rem; }
+  .tour-playbtn { width: 42px; height: 42px; }
+  .tour-controls__time { order: 2; }
+  .tour-controls__right { order: 3; margin-left: 0; }
+  .tour-controls__state { display: none; }
+  .tour-chapters { padding-top: 56px; }
+  .tour-chaptercard { padding: 18px 16px 14px; }
+  .tour-chaptercard__stops { grid-template-columns: minmax(0, 1fr); }
+  .tour-method { padding: 44px 0 60px; }
+  .tour-method__grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tour-page *, .tour-page *::before, .tour-page *::after { transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}

@@ -1,0 +1,1903 @@
+{
+  "schemaVersion": "2.0-tour.1",
+  "id": "hongmen-pilgrimage",
+  "routeId": "walk-hongmen",
+  "name": "红门朝圣",
+  "subtitle": "岱庙 → 日观峰 · 26 站自动游览",
+  "description": "从岱庙出发，沿红门御道 26 站一路停靠到日观峰，再乘中天门索道下山。1× 全程 14 分 24 秒。",
+  "generatedAt": "2026-12-18",
+  "units": "m",
+  "totalDurationSec": 864,
+  "centerline": {
+    "id": "hongmen-centerline",
+    "name": "红门御道 1:1 步道中心线（岱庙→日观峰·拱北石）",
+    "routeId": "walk-hongmen",
+    "path": "v2/data/geo/hongmen-centerline.json",
+    "sourcePath": "data/v2/geo/hongmen-centerline.json",
+    "lengthM": 10412.2,
+    "officialLengthM": 9500,
+    "officialSteps": 7863,
+    "lengthDeltaM": 912.2,
+    "lengthDeltaPct": 9.6,
+    "pointCount": 873,
+    "elevationMinM": 154,
+    "elevationMaxM": 1534,
+    "elevationGainM": 1383,
+    "elevationLossM": 3,
+    "netRiseM": 1380,
+    "demMaxAbsDeltaM": 54.5,
+    "eyeHeightM": 1.65,
+    "cameraYRule": "max(centerlineY, sampledTerrainY) + 1.65",
+    "cameraNote": "Walk camera: sample the centerline x/z at the current distance, take y = centerline point elevation (linear by cumulativeM) + 1.65 m eye height; if the bilinear DEM sampled at the same x/z is higher, use max(centerlineY, sampledTerrainY) + 1.65 so the eye never sinks into the terrain. Centerline y already carries the stop control elevations; DEM is 30 m SRTM and disagrees by up to 54.5 m at stops (see centerline.elevation.caveat).",
+    "lengthVariants": {
+      "withoutJingshiyuBranchM": 9747.3,
+      "jingshiyuBranchDetourM": 664.9,
+      "daimiaoToYuhuangdingWithBranchM": 10117.7,
+      "daimiaoToYuhuangdingWithoutBranchM": 9452.8,
+      "daimiaoToYuhuangdingWithoutBranchDeltaPct": -0.5
+    },
+    "fields": {
+      "points": "points[i] = [x east m, elevation m ASL, z south m]; world-local, same frame as data/v2/world.json",
+      "distance": "cumulativeM[i] = metres along centerline from daimiao (0 .. 10412.2)",
+      "stopIndex": "centerline.stops[].index = index into points / cumulativeM; stops[].pointIndex mirrors it",
+      "stopDistances": "stops[].distM = cumulativeM[stops[].pointIndex]"
+    }
+  },
+  "chapters": [
+    {
+      "id": "shanlu",
+      "name": "山麓",
+      "order": 1,
+      "stopIds": [
+        "daimiao",
+        "daizongfang",
+        "guandimiao",
+        "yitianmen"
+      ],
+      "fromDistM": 0,
+      "toDistM": 1897.5
+    },
+    {
+      "id": "hongmen",
+      "name": "红门幽境",
+      "order": 2,
+      "stopIds": [
+        "hongmengong",
+        "wanxianlou",
+        "doumugong",
+        "jingshiyu",
+        "hutian",
+        "huimaling"
+      ],
+      "fromDistM": 1897.5,
+      "toDistM": 6269.4
+    },
+    {
+      "id": "zhongtian",
+      "name": "中天云梯",
+      "order": 3,
+      "stopIds": [
+        "zhongtianmen",
+        "kuaihuosanli",
+        "yunbuqiao",
+        "wudafusong",
+        "wangrensong",
+        "chaoyangdong",
+        "duisongshan",
+        "shibapan",
+        "shengxianfang",
+        "nantianmen"
+      ],
+      "fromDistM": 6269.4,
+      "toDistM": 9248.9
+    },
+    {
+      "id": "daiding",
+      "name": "岱顶天街",
+      "order": 4,
+      "stopIds": [
+        "tianjie",
+        "bixiaci",
+        "tangmoya",
+        "wuyueduzun",
+        "yuhuangding",
+        "riguanfeng"
+      ],
+      "fromDistM": 9248.9,
+      "toDistM": 10412.2
+    }
+  ],
+  "sections": [
+    {
+      "id": "man-shibapan",
+      "name": "慢十八盘",
+      "altName": "慢十八",
+      "fromAnchor": "shibapan-start",
+      "toAnchor": "longmenfang",
+      "fromDistM": 8251.5,
+      "toDistM": 8471.3,
+      "lengthM": 219.8,
+      "elevStartM": 1174.28,
+      "elevEndM": 1242.94,
+      "riseM": 68.7,
+      "avgGradePct": 31.2,
+      "maxGradePct": 37.5,
+      "stepsOfficial": 393,
+      "speedMps": 10,
+      "durationSec": 22,
+      "t0": 520,
+      "t1": 554,
+      "beatIds": [
+        "walk-18",
+        "walk-19"
+      ]
+    },
+    {
+      "id": "bujinbuman-shibapan",
+      "name": "不紧不慢又十八盘",
+      "altName": "不紧不慢又十八",
+      "fromAnchor": "longmenfang",
+      "toAnchor": "shengxianfang",
+      "fromDistM": 8471.3,
+      "toDistM": 8735.6,
+      "lengthM": 264.3,
+      "elevStartM": 1242.94,
+      "elevEndM": 1342.49,
+      "riseM": 99.5,
+      "avgGradePct": 37.7,
+      "maxGradePct": 48,
+      "stepsOfficial": 767,
+      "speedMps": 6.5,
+      "durationSec": 41,
+      "t0": 554,
+      "t1": 603,
+      "beatIds": [
+        "walk-20",
+        "walk-21"
+      ]
+    },
+    {
+      "id": "jin-shibapan",
+      "name": "紧十八盘",
+      "altName": "紧十八",
+      "fromAnchor": "shengxianfang",
+      "toAnchor": "nantianmen",
+      "fromDistM": 8735.6,
+      "toDistM": 8890.1,
+      "lengthM": 154.5,
+      "elevStartM": 1342.49,
+      "elevEndM": 1416,
+      "riseM": 73.5,
+      "avgGradePct": 47.6,
+      "maxGradePct": 54.1,
+      "stepsOfficial": 473,
+      "speedMps": 4.5,
+      "durationSec": 34,
+      "t0": 603,
+      "t1": 637,
+      "beatIds": [
+        "walk-22"
+      ]
+    }
+  ],
+  "stops": [
+    {
+      "id": "daimiao",
+      "name": "岱庙",
+      "order": 1,
+      "chapter": "山麓",
+      "chapterId": "shanlu",
+      "type": "博物馆",
+      "distM": 0,
+      "elevationM": 154,
+      "dwellSec": 16,
+      "cameras": [
+        "hero",
+        "tiankuang",
+        "interior"
+      ],
+      "narration": {
+        "lede": "帝王封禅的起点，红门御道的序章，一座浓缩泰山文化的古建博物馆。",
+        "points": [
+          "古称东岳庙，是历代帝王祭祀泰山神、举行封禅大典的场所，今为泰安市博物馆。",
+          "天贶殿与故宫太和殿、曲阜孔庙大成殿并称中国古代三大宫殿，殿内《泰山神启跸回銮图》壁画长62米。",
+          "庙中碑碣、汉画像石、汉柏唐槐与秦泰山刻石皆为珍宝。"
+        ],
+        "quote": "峻极于天，赞化体元生万物；帝出乎震，赫声濯灵镇东方。——岱庙坊联"
+      },
+      "arriveT": 10,
+      "departT": 26,
+      "pointIndex": 0,
+      "x": 26.56,
+      "z": -4.3,
+      "lat": 36.194667,
+      "lon": 117.124528
+    },
+    {
+      "id": "daizongfang",
+      "name": "岱宗坊",
+      "order": 2,
+      "chapter": "山麓",
+      "chapterId": "shanlu",
+      "type": "坊门",
+      "distM": 667.5,
+      "elevationM": 164,
+      "dwellSec": 7,
+      "cameras": [
+        "hero",
+        "detail"
+      ],
+      "narration": {
+        "lede": "泰山第一坊，踞岱庙北望红门，一坊分隔尘世与登山御道。",
+        "points": [
+          "岱宗坊坐落在岱庙以北的红门路上，是泰山中路登山的起点，素有“泰山第一坊”之称。",
+          "坊为全石四柱三门式，立于长方形石台基上，通高7.5米、宽9.8米，中门宽3.2米。",
+          "额板篆书“岱宗坊”，落款“雍正八年岁次庚戌季春谷旦奉敕敬建”。"
+        ],
+        "quote": "岱宗夫如何？齐鲁青未了。——杜甫《望岳》"
+      },
+      "arriveT": 47,
+      "departT": 54,
+      "pointIndex": 42,
+      "x": -12.5,
+      "z": -619.87,
+      "lat": 36.20025,
+      "lon": 117.124528
+    },
+    {
+      "id": "guandimiao",
+      "name": "关帝庙",
+      "order": 3,
+      "chapter": "山麓",
+      "chapterId": "shanlu",
+      "type": "宫观",
+      "distM": 1652.6,
+      "elevationM": 229,
+      "dwellSec": 7,
+      "cameras": [
+        "hero",
+        "detail"
+      ],
+      "narration": {
+        "lede": "盘道起点的第一座庙，乾隆御题神威巨镇，藏着龙凤槐与汉柏第一。",
+        "points": [
+          "关帝庙在泰山南麓登山盘道起点西侧，是盘道旁的第一座庙宇，主祀关公。",
+          "门前影壁题“神威巨镇”，传为清乾隆题书。",
+          "庙内有“汉柏第一”古柏、龙凤槐和近两百年凌霄，碑刻23通；西院原为山西会馆。"
+        ],
+        "quote": "神威巨镇。——清乾隆题关帝庙影壁"
+      },
+      "arriveT": 85,
+      "departT": 92,
+      "pointIndex": 104,
+      "x": -200.71,
+      "z": -1569.14,
+      "lat": 36.208833,
+      "lon": 117.122194
+    },
+    {
+      "id": "yitianmen",
+      "name": "一天门·孔子登临处",
+      "order": 4,
+      "chapter": "山麓",
+      "chapterId": "shanlu",
+      "type": "坊门",
+      "distM": 1881.2,
+      "elevationM": 240,
+      "dwellSec": 7,
+      "cameras": [
+        "hero",
+        "detail"
+      ],
+      "narration": {
+        "lede": "一天门石坊群接连而立，孔子登临处题额犹在，登岱自此渐入佳境。",
+        "points": [
+          "一天门坊位于红门宫南的登山盘道上，创建于明代，清康熙五十六年（1717）重建，为二柱单门式石坊，通高4.7米。",
+          "其北数十米内依次立有孔子登临处坊、天阶坊、红门宫坊，合称“一天门石坊群”。",
+          "孔子登临处坊为四柱三门式，明嘉靖三十九年（1560）建，额题“孔子登临处”，柱联“素王独步传千古，圣主遥临庆万年”，坊侧立有“登高必自”“第一山”碑。"
+        ],
+        "quote": "素王独步传千古，圣主遥临庆万年。——孔子登临处坊联"
+      },
+      "arriveT": 99,
+      "departT": 106,
+      "pointIndex": 121,
+      "x": -245.9,
+      "z": -1781.77,
+      "lat": 36.21075,
+      "lon": 117.121806
+    },
+    {
+      "id": "hongmengong",
+      "name": "红门宫",
+      "order": 5,
+      "chapter": "红门幽境",
+      "chapterId": "hongmen",
+      "type": "宫观",
+      "distM": 1897.5,
+      "elevationM": 243,
+      "dwellSec": 13,
+      "cameras": [
+        "hero",
+        "interior"
+      ],
+      "narration": {
+        "lede": "大藏岭红石如门，东院弥勒西院元君，飞云阁跨道连起释道两界。",
+        "points": [
+          "红门宫位于孔子登临处坊北，因大藏岭有红石并列如门而得名。",
+          "建筑群以盘道为界分东西两院，由飞云阁跨路相连，阁下拱形门洞上题“红门”二字。",
+          "西院是碧霞元君中庙，祀泰山女神，有元君殿、且止亭、南茶亭；东院原为更衣亭，后改弥勒院，佛道同居一宫。",
+          "现存建筑多为清代风格，碑刻11通。登岱者多在此小憩，听中溪水声；旧时“红门晓月”为岱麓一景。"
+        ]
+      },
+      "arriveT": 107,
+      "departT": 120,
+      "pointIndex": 125,
+      "x": -258.77,
+      "z": -1778.61,
+      "lat": 36.210722,
+      "lon": 117.121667
+    },
+    {
+      "id": "wanxianlou",
+      "name": "万仙楼",
+      "order": 6,
+      "chapter": "红门幽境",
+      "chapterId": "hongmen",
+      "type": "楼阁",
+      "distM": 2305.4,
+      "elevationM": 295,
+      "dwellSec": 7,
+      "cameras": [
+        "hero",
+        "detail"
+      ],
+      "narration": {
+        "lede": "红门宫北的跨道楼阁，前额万仙楼后额谢恩处，旧时进山检票处。",
+        "points": [
+          "万仙楼又名望仙楼，在红门宫以北约600米，横跨登山盘道而建，是泰山中路旧时的进山检票处。",
+          "建筑下层为石砌拱形门洞，南额“万仙楼”，北额“谢恩处”；上层是面阔三间的楼阁，高11米，重檐歇山顶覆黄琉璃瓦。",
+          "殿墙四周镶有明代朝山进香题名碑63块，楼东有隐真洞，附近有桃花涧、三义柏与革命烈士纪念碑。"
+        ],
+        "quote": "万仙楼。——万仙楼门洞南额"
+      },
+      "arriveT": 138,
+      "departT": 145,
+      "pointIndex": 157,
+      "x": -396.55,
+      "z": -2144.92,
+      "lat": 36.214,
+      "lon": 117.120111
+    },
+    {
+      "id": "doumugong",
+      "name": "斗母宫",
+      "order": 7,
+      "chapter": "红门幽境",
+      "chapterId": "hongmen",
+      "type": "宫观",
+      "distM": 3181.5,
+      "elevationM": 380,
+      "dwellSec": 8,
+      "cameras": [
+        "hero",
+        "mainhall"
+      ],
+      "narration": {
+        "lede": "临溪三进的古观，听泉山房与龙泉亭相映，古时尼僧主持的幽静禅林。",
+        "points": [
+          "斗母宫位于万仙楼北约1公里、盘路东侧，古称龙泉观，又名妙香院、斗姥宫。",
+          "宫临中溪而建，由南、中、北三进院落组成，有寄云楼、钟鼓楼、斗母殿、观音堂、听泉山房与龙泉亭等建筑。",
+          "宫前古槐“卧龙槐”蟠曲，宫外飞龙涧可赏三潭叠瀑，泉鸣幽谷，历来是品茗听泉的佳境。"
+        ],
+        "quote": "上方钟磬出云微，斗母宫严静掩扉。满涧松荫尘不到，夜深风雨有龙归。——清·宋思仁"
+      },
+      "arriveT": 183,
+      "departT": 191,
+      "pointIndex": 216,
+      "x": -745.79,
+      "z": -2918.69,
+      "lat": 36.221028,
+      "lon": 117.116389
+    },
+    {
+      "id": "jingshiyu",
+      "name": "经石峪",
+      "order": 8,
+      "chapter": "红门幽境",
+      "chapterId": "hongmen",
+      "type": "石刻",
+      "distM": 3801.8,
+      "elevationM": 452,
+      "dwellSec": 10,
+      "cameras": [
+        "hero",
+        "sutra"
+      ],
+      "narration": {
+        "lede": "一亩石坪刻金刚经，字大如斗，被誉为大字鼻祖、榜书之宗。",
+        "points": [
+          "峪中缓坡石坪面积约两千平方米，自东而西刻《金刚般若波罗蜜经》，字径约50厘米，为北齐摩崖刻经，现存约1069字。",
+          "书法以隶为主，兼有楷、行、篆意，被誉为“大字鼻祖”“榜书之宗”。",
+          "石坪上有“曝经石”题刻，周围有漱玉桥、高山流水亭、神聆桥；经文历经千余年风雨剥蚀与捶拓，已残泐过半。"
+        ],
+        "quote": "经字大于斗，北齐人所书。千年风韵在，一亩石坪铺。——郭沫若《访经石峪》"
+      },
+      "arriveT": 218,
+      "departT": 228,
+      "pointIndex": 267,
+      "x": -625.65,
+      "z": -3364.64,
+      "lat": 36.225,
+      "lon": 117.117639
+    },
+    {
+      "id": "hutian",
+      "name": "壶天阁",
+      "order": 9,
+      "chapter": "红门幽境",
+      "chapterId": "hongmen",
+      "type": "楼阁",
+      "distM": 5566.5,
+      "elevationM": 665,
+      "dwellSec": 7,
+      "cameras": [
+        "hero",
+        "detail"
+      ],
+      "narration": {
+        "lede": "跨道而建的壶中楼阁，门洞楹联传神，过了此处山势更见峥嵘。",
+        "points": [
+          "壶天阁在泰山中路四槐树北、回马岭下，始建于明代，旧称升仙阁，清乾隆十二年（1747）拓建后改今名。",
+          "阁跨盘道而建，下层为条石砌筑的拱形门洞，上建三间阁楼，黄琉璃瓦歇山顶；门额“壶天阁”传为乾隆御题。",
+          "门洞两侧刻有“登此山一半已是壶天，造极顶千重尚多福地”等楹联。"
+        ],
+        "quote": "登此山一半已是壶天，造极顶千重尚多福地。——壶天阁门洞内联"
+      },
+      "arriveT": 305,
+      "departT": 312,
+      "pointIndex": 399,
+      "x": -1389.26,
+      "z": -4401.45,
+      "lat": 36.234306,
+      "lon": 117.109
+    },
+    {
+      "id": "huimaling",
+      "name": "回马岭",
+      "order": 10,
+      "chapter": "红门幽境",
+      "chapterId": "hongmen",
+      "type": "关隘",
+      "distM": 5772.3,
+      "elevationM": 669,
+      "dwellSec": 7,
+      "cameras": [
+        "hero",
+        "arch_front"
+      ],
+      "narration": {
+        "lede": "相传唐玄宗骑马至此折返，古称石关，是登岱途中第一道险岭。",
+        "points": [
+          "回马岭位于壶天阁北的盘道上，古称“石关”，是泰山第一道天然关隘。",
+          "现有“回马岭”石坊为1937年重建，二柱单门式，宽2.9米、通高5米。",
+          "民间相传唐玄宗骑马登封至此，马不能上，折返而回，故名；也有传说与宋真宗或乾隆帝有关。"
+        ],
+        "quote": "昔人回马地，进马跋岩扃。——清乾隆《回马岭》"
+      },
+      "arriveT": 321,
+      "departT": 328,
+      "pointIndex": 420,
+      "x": -1482.26,
+      "z": -4509.78,
+      "lat": 36.235361,
+      "lon": 117.107722
+    },
+    {
+      "id": "zhongtianmen",
+      "name": "中天门",
+      "order": 11,
+      "chapter": "中天云梯",
+      "chapterId": "zhongtian",
+      "type": "坊门",
+      "distM": 6269.4,
+      "elevationM": 843,
+      "dwellSec": 13,
+      "cameras": [
+        "hero",
+        "arch_front"
+      ],
+      "narration": {
+        "lede": "东西两路交汇，登顶行程过半；在此小憩，可换乘索道直上岱顶。",
+        "points": [
+          "中天门位于黄岘岭脊背，海拔约843米，是泰山东西两路登山盘道的交汇点，也是登顶行程的半程。",
+          "中天门坊为全石双柱单门式，额书“中天门”三字，集经石峪大字而成。",
+          "坊附近有财神庙、慈恩亭、步天桥、金星亭等，东望中溪山，西眺凤凰岭，北瞻岱峰云梯。",
+          "此处索道与旅游车可直达，是补给、休整与分流的重要节点。"
+        ]
+      },
+      "arriveT": 350,
+      "departT": 363,
+      "pointIndex": 461,
+      "x": -1441.57,
+      "z": -4891.94,
+      "lat": 36.238778,
+      "lon": 117.108556
+    },
+    {
+      "id": "kuaihuosanli",
+      "name": "快活三里",
+      "order": 12,
+      "chapter": "中天云梯",
+      "chapterId": "zhongtian",
+      "type": "山道",
+      "distM": 6848.4,
+      "elevationM": 840,
+      "dwellSec": 7,
+      "cameras": [
+        "hero",
+        "yuyequan"
+      ],
+      "narration": {
+        "lede": "中天门北一段难得的平路，泉石题刻夹道，喘定气再向云端。",
+        "points": [
+          "快活三里在中天门北，又名快活山，是登山盘道上一段难得的平缓山路。",
+          "游人一路拾级至此，忽逢坦途，青山四围，下临绝涧，心神为之一畅，故名。",
+          "路东有玉液泉，水味甘冽；路西石笋如剑，刻“斩云剑”，北有蛟龙石，石北小龙峪飞泉奔泻。",
+          "崖壁上“云路先声”“山辉川媚”“天下第一名山”等题刻遍布，是歇脚赏石刻的好去处。"
+        ],
+        "quote": "斩云剑。——快活三里路西题刻"
+      },
+      "arriveT": 396,
+      "departT": 403,
+      "pointIndex": 508,
+      "x": -1469.79,
+      "z": -5272.5,
+      "lat": 36.242278,
+      "lon": 117.107625
+    },
+    {
+      "id": "yunbuqiao",
+      "name": "云步桥",
+      "order": 13,
+      "chapter": "中天云梯",
+      "chapterId": "zhongtian",
+      "type": "桥亭",
+      "distM": 7363.8,
+      "elevationM": 892,
+      "dwellSec": 8,
+      "cameras": [
+        "hero",
+        "waterfall"
+      ],
+      "narration": {
+        "lede": "单孔石桥跨涧，云桥飞瀑如练，人行桥上如履天际，御帐坪传说犹存。",
+        "points": [
+          "云步桥在快活三里北首、五松亭下，是一座东西向单孔石拱桥，长12.2米、宽4.35米、跨度11.8米。",
+          "桥北御帐坪断崖壁立，中溪水自崖顶飞泻，形成云桥飞瀑；传说宋真宗封禅曾在此扎帐驻跸。",
+          "桥旁酌泉亭与50余处崖刻相映，是泰山中路观瀑佳处。"
+        ],
+        "quote": "百丈崖高锁翠烟，半空垂下玉龙涎。——明·陈凤梧"
+      },
+      "arriveT": 432,
+      "departT": 440,
+      "pointIndex": 554,
+      "x": -1606.05,
+      "z": -5676.67,
+      "lat": 36.245778,
+      "lon": 117.106694
+    },
+    {
+      "id": "wudafusong",
+      "name": "五大夫松",
+      "order": 14,
+      "chapter": "中天云梯",
+      "chapterId": "zhongtian",
+      "type": "古树",
+      "distM": 7415.1,
+      "elevationM": 914,
+      "dwellSec": 7,
+      "cameras": [
+        "hero",
+        "pines"
+      ],
+      "narration": {
+        "lede": "秦始皇避雨封松处，古松虽非原物，秦松挺秀仍是泰安八景之一。",
+        "points": [
+          "五大夫松位于云步桥北的五松亭前。相传秦始皇登封泰山时中途遇雨，避于松树下，因护驾有功，封其为“五大夫”。",
+          "今存两株为清雍正八年（1730）丁皂保奉诏补植，树龄近三百年，枝干虬曲、针叶苍翠，“秦松挺秀”为泰安八景之一。",
+          "松旁立“五大夫松”石坊与五松亭，坊为1984年重修。五松亭又名憩客亭，因亭前古松得名，是登山中途的休憩之所。"
+        ],
+        "quote": "秦松挺秀。——泰安八景之一"
+      },
+      "arriveT": 443,
+      "departT": 450,
+      "pointIndex": 561,
+      "x": -1619.44,
+      "z": -5713.08,
+      "lat": 36.246167,
+      "lon": 117.106528
+    },
+    {
+      "id": "wangrensong",
+      "name": "望人松",
+      "order": 15,
+      "chapter": "中天云梯",
+      "chapterId": "zhongtian",
+      "type": "古树",
+      "distM": 7544.5,
+      "elevationM": 920,
+      "dwellSec": 7,
+      "cameras": [
+        "hero",
+        "arm_detail"
+      ],
+      "narration": {
+        "lede": "一株长枝斜伸招客，五百余岁仍如华盖临风，是泰山的标志古松。",
+        "points": [
+          "望人松生于五大夫松西侧的拦住山东坡，海拔约920米，树龄五百余年，树高约7.5米，冠幅约15米。",
+          "主干略向东南倾斜，一枝自3米多高处斜伸而出，下垂如臂，仿佛向盘路上的游人行礼招呼，故又名“迎客松”。",
+          "树冠如华盖，针叶浓密，与南天门、拱北石并称泰山三大标志。"
+        ]
+      },
+      "arriveT": 457,
+      "departT": 464,
+      "pointIndex": 576,
+      "x": -1689.08,
+      "z": -5736.68,
+      "lat": 36.2464,
+      "lon": 117.1058
+    },
+    {
+      "id": "chaoyangdong",
+      "name": "朝阳洞",
+      "order": 16,
+      "chapter": "中天云梯",
+      "chapterId": "zhongtian",
+      "type": "洞穴",
+      "distM": 7619,
+      "elevationM": 1000,
+      "dwellSec": 7,
+      "cameras": [
+        "hero",
+        "stele"
+      ],
+      "narration": {
+        "lede": "藏在山腰的天然石洞，乾隆题诗刻于御风崖，洞口东向日影先临。",
+        "points": [
+          "朝阳洞在五松亭西北侧的山腰，是一处坐北朝南的天然石洞，深约十几米、宽四五米，洞内石壁有线刻碧霞元君像。",
+          "洞口东向迎日，故名朝阳。乾隆十三年（1748）帝登泰山，作《咏朝阳洞》诗，后被镌于洞东御风崖上，字径近米，俗称“万丈碑”。",
+          "此处海拔约1000米，是登十八盘前的重要休整点。"
+        ],
+        "quote": "迥峦抱深凹，曦光每独受。所以朝阳名，名山率常有。——清乾隆《咏朝阳洞》"
+      },
+      "arriveT": 468,
+      "departT": 475,
+      "pointIndex": 584,
+      "x": -1750.59,
+      "z": -5744.4,
+      "lat": 36.24645,
+      "lon": 117.10505
+    },
+    {
+      "id": "duisongshan",
+      "name": "对松山",
+      "order": 17,
+      "chapter": "中天云梯",
+      "chapterId": "zhongtian",
+      "type": "山岭",
+      "distM": 8059.1,
+      "elevationM": 1120,
+      "dwellSec": 9,
+      "cameras": [
+        "hero",
+        "pines"
+      ],
+      "narration": {
+        "lede": "双峰对峙，万松成海，云出其间松涛如雷，是十八盘前最壮阔的松景。",
+        "points": [
+          "对松山在朝阳洞北、十八盘下，双峰对峙，古松万株，苍翠层叠，又称万松山、松海。",
+          "这里分布着泰山少见的天然油松林，云起松间，风过时松涛如潮。",
+          "谷口有“松门”“松云绝壁”“举足腾云”等题刻，西崖有“永居九幽”线刻画。",
+          "乾隆诗句“岱宗穷佳处，对松真绝奇”，道尽松海之胜。"
+        ],
+        "quote": "岱宗穷佳处，对松真绝奇。——清乾隆"
+      },
+      "arriveT": 500,
+      "departT": 509,
+      "pointIndex": 624,
+      "x": -1926.38,
+      "z": -6117.39,
+      "lat": 36.25,
+      "lon": 117.103611
+    },
+    {
+      "id": "shibapan",
+      "name": "十八盘",
+      "order": 18,
+      "chapter": "中天云梯",
+      "chapterId": "zhongtian",
+      "type": "山道",
+      "distM": 8431.2,
+      "elevationM": 1228,
+      "dwellSec": 12,
+      "cameras": [
+        "overview",
+        "tight18"
+      ],
+      "narration": {
+        "lede": "不足一公里陡升四百米，1630余级石阶直挂南天门，泰山最险一段。",
+        "points": [
+          "自开山至龙门为“慢十八”，龙门至升仙坊为“不紧不慢又十八”，升仙坊至南天门为“紧十八”，共1630余级石阶。",
+          "这段盘道不足一公里，却陡升四百余米，倾角70至80度，两崖夹峙，远望如天门云梯倒挂。",
+          "石壁上有“天门云梯”“如登天际”等题刻，是登山者体力与意志的试炼。"
+        ],
+        "quote": "拔地五千丈，冲霄十八盘。——明人《十八盘》诗"
+      },
+      "arriveT": 538,
+      "departT": 550,
+      "pointIndex": 659,
+      "x": -2146.23,
+      "z": -6391.49,
+      "lat": 36.252321,
+      "lon": 117.10085
+    },
+    {
+      "id": "shengxianfang",
+      "name": "升仙坊",
+      "order": 19,
+      "chapter": "中天云梯",
+      "chapterId": "zhongtian",
+      "type": "坊门",
+      "distM": 8732.5,
+      "elevationM": 1341,
+      "dwellSec": 8,
+      "cameras": [
+        "hero",
+        "detail_plaque"
+      ],
+      "narration": {
+        "lede": "紧十八盘的起点，过了此坊便入天门，云雾中真有飘然欲仙之感。",
+        "points": [
+          "升仙坊在紧十八盘的石庙子以北，是紧十八盘的起点，也是泰山盘道上的重要标志。",
+          "坊创建于明代，两柱单门式，宽2.82米、通高4.6米，额题楷书“升仙坊”。",
+          "坊旁有“天门云梯”“神贶崇朝”“天地交泰”等题刻，回望山下已有腾身云霄之感。"
+        ],
+        "quote": "天门云梯。——升仙坊附近题刻"
+      },
+      "arriveT": 594,
+      "departT": 602,
+      "pointIndex": 688,
+      "x": -2259.51,
+      "z": -6649.74,
+      "lat": 36.254642,
+      "lon": 117.099472
+    },
+    {
+      "id": "nantianmen",
+      "name": "南天门",
+      "order": 20,
+      "chapter": "中天云梯",
+      "chapterId": "zhongtian",
+      "type": "关隘",
+      "distM": 8890.1,
+      "elevationM": 1416,
+      "dwellSec": 13,
+      "cameras": [
+        "hero",
+        "detail_plaque"
+      ],
+      "narration": {
+        "lede": "十八盘尽头的城楼式天门，摩空阁高踞山口，登此便到岱顶天街。",
+        "points": [
+          "南天门又名三天门，在十八盘尽头、飞龙岩与翔凤岭之间的山口，是泰山标志性景观。",
+          "门为城楼式建筑，下为石砌拱门，上建摩空阁三间，黄琉璃瓦重檐歇山顶；门额“南天门”，两侧楹联“门辟九霄，仰步三天胜迹；阶崇万级，俯临千嶂奇观”。",
+          "登门回望，十八盘如天梯倒挂；穿门而入，天街即在眼前。"
+        ],
+        "quote": "天门一长啸，万里清风来。——李白"
+      },
+      "arriveT": 637,
+      "departT": 650,
+      "pointIndex": 702,
+      "x": -2360.13,
+      "z": -6741.22,
+      "lat": 36.255472,
+      "lon": 117.098361
+    },
+    {
+      "id": "tianjie",
+      "name": "天街",
+      "order": 21,
+      "chapter": "岱顶天街",
+      "chapterId": "daiding",
+      "type": "街市",
+      "distM": 9248.9,
+      "elevationM": 1450,
+      "dwellSec": 9,
+      "cameras": [
+        "hero",
+        "street"
+      ],
+      "narration": {
+        "lede": "南天门至碧霞祠的崖上街市，明清香客云集，如今凭栏可望云海。",
+        "points": [
+          "天街在岱顶，西起南天门，东止碧霞祠，古称“天上街市”。",
+          "街北依岩壁，南临悬崖，是岱顶较平坦的一段山径。",
+          "1984年拓修路面，1986年建“天街”花岗岩牌坊，北侧为仿古商铺，南侧可凭栏远眺中天胜景与泰城夜色。"
+        ]
+      },
+      "arriveT": 671,
+      "departT": 680,
+      "pointIndex": 738,
+      "x": -2162.86,
+      "z": -6737.78,
+      "lat": 36.255405,
+      "lon": 117.10049
+    },
+    {
+      "id": "bixiaci",
+      "name": "碧霞祠",
+      "order": 22,
+      "chapter": "岱顶天街",
+      "chapterId": "daiding",
+      "type": "宫观",
+      "distM": 9653.6,
+      "elevationM": 1477,
+      "dwellSec": 13,
+      "cameras": [
+        "hero",
+        "hall"
+      ],
+      "narration": {
+        "lede": "泰山老奶奶的上庙，铜铁铸就的明代高山宫观，香火千年不绝。",
+        "points": [
+          "碧霞祠位于岱顶天街东端，是泰山最大的高山古建筑群，主祀碧霞元君（泰山老奶奶）。",
+          "祠始建于宋大中祥符元年（1008），金、明、清多次拓建，现存大殿、香亭等十二座古建筑。",
+          "正殿、配殿的瓦、鸱吻等构件多为铜铁铸就，为我国高山建筑所罕见。",
+          "祠内有乾隆御碑亭、明代铜碑与万岁楼等文物，香火千年不绝。"
+        ],
+        "quote": "福绥海宁。——康熙题碧霞祠匾"
+      },
+      "arriveT": 708,
+      "departT": 721,
+      "pointIndex": 785,
+      "x": -1936.16,
+      "z": -6756.78,
+      "lat": 36.255583,
+      "lon": 117.103056
+    },
+    {
+      "id": "tangmoya",
+      "name": "唐摩崖",
+      "order": 23,
+      "chapter": "岱顶天街",
+      "chapterId": "daiding",
+      "type": "石刻",
+      "distM": 9872.7,
+      "elevationM": 1490,
+      "dwellSec": 9,
+      "cameras": [
+        "hero",
+        "detail"
+      ],
+      "narration": {
+        "lede": "唐玄宗封禅亲书的《纪泰山铭》，十三米高的隶书摩崖，气势磅礴。",
+        "points": [
+          "唐摩崖又称《纪泰山铭》，在岱顶大观峰南向崖壁上。",
+          "摩崖高13.2米、宽5.3米，隶书24行，满行51字，连额题共1000字，字径约16×25厘米。",
+          "铭文记封禅盛况，宣示“至诚动天，福我万姓”“道在观政，名非从欲”。",
+          "铭文文辞雅驯，书法端严雄浑，被誉为“汉以来碑碣之雄”。"
+        ],
+        "quote": "道在观政，名非从欲。——唐玄宗《纪泰山铭》"
+      },
+      "arriveT": 736,
+      "departT": 745,
+      "pointIndex": 809,
+      "x": -1901.4,
+      "z": -6807.88,
+      "lat": 36.256083,
+      "lon": 117.103472
+    },
+    {
+      "id": "wuyueduzun",
+      "name": "五岳独尊",
+      "order": 24,
+      "chapter": "岱顶天街",
+      "chapterId": "daiding",
+      "type": "石刻",
+      "distM": 10045.6,
+      "elevationM": 1511,
+      "dwellSec": 8,
+      "cameras": [
+        "hero",
+        "detail"
+      ],
+      "narration": {
+        "lede": "玉构手书的四个大字，立于玉皇顶东南，是泰山最著名的石刻标志。",
+        "points": [
+          "“五岳独尊”石刻在玉皇顶东南、去往玉皇顶的必经路上，是泰山最著名的标志之一。",
+          "石刻为清光绪三十三年（1907）泰安府宗室玉构所题，正楷四字，端庄苍劲，石高约2.1米、宽约0.65米。",
+          "这里还是第五套人民币5元纸币背面的取景地，游人多在此举币合影。"
+        ],
+        "quote": "五岳独尊。——清·玉构题"
+      },
+      "arriveT": 757,
+      "departT": 765,
+      "pointIndex": 830,
+      "x": -1900.08,
+      "z": -6882.42,
+      "lat": 36.256753,
+      "lon": 117.103501
+    },
+    {
+      "id": "yuhuangding",
+      "name": "玉皇顶",
+      "order": 25,
+      "chapter": "岱顶天街",
+      "chapterId": "daiding",
+      "type": "山巅",
+      "distM": 10117.7,
+      "elevationM": 1532.7,
+      "dwellSec": 13,
+      "cameras": [
+        "hero",
+        "courtyard"
+      ],
+      "narration": {
+        "lede": "泰山极顶，1532.7米高程与极顶石在此，登临可拥云海与日出。",
+        "points": [
+          "玉皇顶是泰山主峰，海拔1532.7米，因峰顶有玉皇庙而得名，古称天柱峰。",
+          "玉皇庙始建年代无考，明成化十九年（1483）重建，山门额“敕修玉皇顶”，内嵌“泰山极顶”石匾。",
+          "院内“极顶石”标示泰山最高点，旧刻1545米的说法流传甚广；殿内供玉皇大帝铜像，殿前有迎旭亭、望河亭。",
+          "登顶可览“旭日东升”“云海玉盘”等胜景。"
+        ],
+        "quote": "会当凌绝顶，一览众山小。——杜甫《望岳》"
+      },
+      "arriveT": 770,
+      "departT": 783,
+      "pointIndex": 841,
+      "x": -1935.39,
+      "z": -6915.39,
+      "lat": 36.257028,
+      "lon": 117.103083
+    },
+    {
+      "id": "riguanfeng",
+      "name": "日观峰·拱北石",
+      "order": 26,
+      "chapter": "岱顶天街",
+      "chapterId": "daiding",
+      "type": "山岭",
+      "distM": 10412.2,
+      "elevationM": 1534,
+      "dwellSec": 15,
+      "cameras": [
+        "hero",
+        "detail"
+      ],
+      "narration": {
+        "lede": "观日出的首选之地，拱北石探向云海，晨光初照时满山金辉。",
+        "points": [
+          "日观峰在玉皇顶东南，古称介丘岩，因可观日出而名。",
+          "峰北有巨石斜出，名拱北石，又称探海石，石长6.5米，北偏西约8度，与地面夹角30度，是观日出的理想位置。",
+          "峰顶旧有迎旭亭，民国时建泰山气象站，1984年又筑观日长廊。",
+          "晨光初照，云海翻金；晴日可望山海，阴天可见云海玉盘。"
+        ],
+        "quote": "才听天鸡报晓声，扶桑旭日已初明。——清·李兴祖"
+      },
+      "arriveT": 803,
+      "departT": 818,
+      "pointIndex": 872,
+      "x": -1697.66,
+      "z": -6826.87,
+      "lat": 36.25624,
+      "lon": 117.10573
+    }
+  ],
+  "timeline": [
+    {
+      "id": "intro",
+      "type": "intro",
+      "t0": 0,
+      "t1": 10,
+      "durationSec": 10,
+      "stopId": "daimiao",
+      "label": "序 · 岱庙"
+    },
+    {
+      "id": "dwell-daimiao",
+      "type": "dwell",
+      "t0": 10,
+      "t1": 26,
+      "durationSec": 16,
+      "stopId": "daimiao",
+      "label": "岱庙"
+    },
+    {
+      "id": "walk-01",
+      "type": "walk",
+      "t0": 26,
+      "t1": 47,
+      "durationSec": 21,
+      "fromStop": "daimiao",
+      "toStop": "daizongfang",
+      "distStart": 0,
+      "distEnd": 667.5,
+      "speedMps": 32,
+      "avgSpeedMps": 31.79,
+      "lengthM": 667.5,
+      "section": "shanlu",
+      "elevStartM": 154,
+      "elevEndM": 164,
+      "label": "岱庙 → 岱宗坊"
+    },
+    {
+      "id": "dwell-daizongfang",
+      "type": "dwell",
+      "t0": 47,
+      "t1": 54,
+      "durationSec": 7,
+      "stopId": "daizongfang",
+      "label": "岱宗坊"
+    },
+    {
+      "id": "walk-02",
+      "type": "walk",
+      "t0": 54,
+      "t1": 85,
+      "durationSec": 31,
+      "fromStop": "daizongfang",
+      "toStop": "guandimiao",
+      "distStart": 667.5,
+      "distEnd": 1652.6,
+      "speedMps": 32,
+      "avgSpeedMps": 31.78,
+      "lengthM": 985.1,
+      "section": "shanlu",
+      "elevStartM": 164,
+      "elevEndM": 229,
+      "label": "岱宗坊 → 关帝庙"
+    },
+    {
+      "id": "dwell-guandimiao",
+      "type": "dwell",
+      "t0": 85,
+      "t1": 92,
+      "durationSec": 7,
+      "stopId": "guandimiao",
+      "label": "关帝庙"
+    },
+    {
+      "id": "walk-03",
+      "type": "walk",
+      "t0": 92,
+      "t1": 99,
+      "durationSec": 7,
+      "fromStop": "guandimiao",
+      "toStop": "yitianmen",
+      "distStart": 1652.6,
+      "distEnd": 1881.2,
+      "speedMps": 32,
+      "avgSpeedMps": 32.66,
+      "lengthM": 228.6,
+      "section": "shanlu",
+      "elevStartM": 229,
+      "elevEndM": 240,
+      "label": "关帝庙 → 一天门·孔子登临处"
+    },
+    {
+      "id": "dwell-yitianmen",
+      "type": "dwell",
+      "t0": 99,
+      "t1": 106,
+      "durationSec": 7,
+      "stopId": "yitianmen",
+      "label": "一天门·孔子登临处"
+    },
+    {
+      "id": "walk-04",
+      "type": "walk",
+      "t0": 106,
+      "t1": 107,
+      "durationSec": 1,
+      "fromStop": "yitianmen",
+      "toStop": "hongmengong",
+      "distStart": 1881.2,
+      "distEnd": 1897.5,
+      "speedMps": 32,
+      "avgSpeedMps": 16.3,
+      "lengthM": 16.3,
+      "section": "shanlu",
+      "elevStartM": 240,
+      "elevEndM": 243,
+      "label": "一天门·孔子登临处 → 红门宫"
+    },
+    {
+      "id": "dwell-hongmengong",
+      "type": "dwell",
+      "t0": 107,
+      "t1": 120,
+      "durationSec": 13,
+      "stopId": "hongmengong",
+      "label": "红门宫"
+    },
+    {
+      "id": "walk-05",
+      "type": "walk",
+      "t0": 120,
+      "t1": 138,
+      "durationSec": 18,
+      "fromStop": "hongmengong",
+      "toStop": "wanxianlou",
+      "distStart": 1897.5,
+      "distEnd": 2305.4,
+      "speedMps": 23,
+      "avgSpeedMps": 22.66,
+      "lengthM": 407.9,
+      "section": "hongmen",
+      "elevStartM": 243,
+      "elevEndM": 295,
+      "label": "红门宫 → 万仙楼"
+    },
+    {
+      "id": "dwell-wanxianlou",
+      "type": "dwell",
+      "t0": 138,
+      "t1": 145,
+      "durationSec": 7,
+      "stopId": "wanxianlou",
+      "label": "万仙楼"
+    },
+    {
+      "id": "walk-06",
+      "type": "walk",
+      "t0": 145,
+      "t1": 183,
+      "durationSec": 38,
+      "fromStop": "wanxianlou",
+      "toStop": "doumugong",
+      "distStart": 2305.4,
+      "distEnd": 3181.5,
+      "speedMps": 23,
+      "avgSpeedMps": 23.06,
+      "lengthM": 876.1,
+      "section": "hongmen",
+      "elevStartM": 295,
+      "elevEndM": 380,
+      "label": "万仙楼 → 斗母宫"
+    },
+    {
+      "id": "dwell-doumugong",
+      "type": "dwell",
+      "t0": 183,
+      "t1": 191,
+      "durationSec": 8,
+      "stopId": "doumugong",
+      "label": "斗母宫"
+    },
+    {
+      "id": "walk-07",
+      "type": "walk",
+      "t0": 191,
+      "t1": 218,
+      "durationSec": 27,
+      "fromStop": "doumugong",
+      "toStop": "jingshiyu",
+      "distStart": 3181.5,
+      "distEnd": 3801.8,
+      "speedMps": 23,
+      "avgSpeedMps": 22.97,
+      "lengthM": 620.3,
+      "section": "hongmen",
+      "elevStartM": 380,
+      "elevEndM": 452,
+      "label": "斗母宫 → 经石峪"
+    },
+    {
+      "id": "dwell-jingshiyu",
+      "type": "dwell",
+      "t0": 218,
+      "t1": 228,
+      "durationSec": 10,
+      "stopId": "jingshiyu",
+      "label": "经石峪"
+    },
+    {
+      "id": "walk-08",
+      "type": "walk",
+      "t0": 228,
+      "t1": 305,
+      "durationSec": 77,
+      "fromStop": "jingshiyu",
+      "toStop": "hutian",
+      "distStart": 3801.8,
+      "distEnd": 5566.5,
+      "speedMps": 23,
+      "avgSpeedMps": 22.92,
+      "lengthM": 1764.7,
+      "section": "hongmen",
+      "elevStartM": 452,
+      "elevEndM": 665,
+      "label": "经石峪 → 壶天阁"
+    },
+    {
+      "id": "dwell-hutian",
+      "type": "dwell",
+      "t0": 305,
+      "t1": 312,
+      "durationSec": 7,
+      "stopId": "hutian",
+      "label": "壶天阁"
+    },
+    {
+      "id": "walk-09",
+      "type": "walk",
+      "t0": 312,
+      "t1": 321,
+      "durationSec": 9,
+      "fromStop": "hutian",
+      "toStop": "huimaling",
+      "distStart": 5566.5,
+      "distEnd": 5772.3,
+      "speedMps": 23,
+      "avgSpeedMps": 22.87,
+      "lengthM": 205.8,
+      "section": "hongmen",
+      "elevStartM": 665,
+      "elevEndM": 669,
+      "label": "壶天阁 → 回马岭"
+    },
+    {
+      "id": "dwell-huimaling",
+      "type": "dwell",
+      "t0": 321,
+      "t1": 328,
+      "durationSec": 7,
+      "stopId": "huimaling",
+      "label": "回马岭"
+    },
+    {
+      "id": "walk-10",
+      "type": "walk",
+      "t0": 328,
+      "t1": 350,
+      "durationSec": 22,
+      "fromStop": "huimaling",
+      "toStop": "zhongtianmen",
+      "distStart": 5772.3,
+      "distEnd": 6269.4,
+      "speedMps": 23,
+      "avgSpeedMps": 22.6,
+      "lengthM": 497.1,
+      "section": "hongmen",
+      "elevStartM": 669,
+      "elevEndM": 843,
+      "label": "回马岭 → 中天门"
+    },
+    {
+      "id": "dwell-zhongtianmen",
+      "type": "dwell",
+      "t0": 350,
+      "t1": 363,
+      "durationSec": 13,
+      "stopId": "zhongtianmen",
+      "label": "中天门"
+    },
+    {
+      "id": "walk-11",
+      "type": "walk",
+      "t0": 363,
+      "t1": 396,
+      "durationSec": 33,
+      "fromStop": "zhongtianmen",
+      "toStop": "kuaihuosanli",
+      "distStart": 6269.4,
+      "distEnd": 6848.4,
+      "speedMps": 17.5,
+      "avgSpeedMps": 17.55,
+      "lengthM": 579,
+      "section": "zhongtian",
+      "elevStartM": 843,
+      "elevEndM": 840,
+      "label": "中天门 → 快活三里"
+    },
+    {
+      "id": "dwell-kuaihuosanli",
+      "type": "dwell",
+      "t0": 396,
+      "t1": 403,
+      "durationSec": 7,
+      "stopId": "kuaihuosanli",
+      "label": "快活三里"
+    },
+    {
+      "id": "walk-12",
+      "type": "walk",
+      "t0": 403,
+      "t1": 432,
+      "durationSec": 29,
+      "fromStop": "kuaihuosanli",
+      "toStop": "yunbuqiao",
+      "distStart": 6848.4,
+      "distEnd": 7363.8,
+      "speedMps": 17.5,
+      "avgSpeedMps": 17.77,
+      "lengthM": 515.4,
+      "section": "zhongtian",
+      "elevStartM": 840,
+      "elevEndM": 892,
+      "label": "快活三里 → 云步桥"
+    },
+    {
+      "id": "dwell-yunbuqiao",
+      "type": "dwell",
+      "t0": 432,
+      "t1": 440,
+      "durationSec": 8,
+      "stopId": "yunbuqiao",
+      "label": "云步桥"
+    },
+    {
+      "id": "walk-13",
+      "type": "walk",
+      "t0": 440,
+      "t1": 443,
+      "durationSec": 3,
+      "fromStop": "yunbuqiao",
+      "toStop": "wudafusong",
+      "distStart": 7363.8,
+      "distEnd": 7415.1,
+      "speedMps": 17.5,
+      "avgSpeedMps": 17.1,
+      "lengthM": 51.3,
+      "section": "zhongtian",
+      "elevStartM": 892,
+      "elevEndM": 914,
+      "label": "云步桥 → 五大夫松"
+    },
+    {
+      "id": "dwell-wudafusong",
+      "type": "dwell",
+      "t0": 443,
+      "t1": 450,
+      "durationSec": 7,
+      "stopId": "wudafusong",
+      "label": "五大夫松"
+    },
+    {
+      "id": "walk-14",
+      "type": "walk",
+      "t0": 450,
+      "t1": 457,
+      "durationSec": 7,
+      "fromStop": "wudafusong",
+      "toStop": "wangrensong",
+      "distStart": 7415.1,
+      "distEnd": 7544.5,
+      "speedMps": 17.5,
+      "avgSpeedMps": 18.49,
+      "lengthM": 129.4,
+      "section": "zhongtian",
+      "elevStartM": 914,
+      "elevEndM": 920,
+      "label": "五大夫松 → 望人松"
+    },
+    {
+      "id": "dwell-wangrensong",
+      "type": "dwell",
+      "t0": 457,
+      "t1": 464,
+      "durationSec": 7,
+      "stopId": "wangrensong",
+      "label": "望人松"
+    },
+    {
+      "id": "walk-15",
+      "type": "walk",
+      "t0": 464,
+      "t1": 468,
+      "durationSec": 4,
+      "fromStop": "wangrensong",
+      "toStop": "chaoyangdong",
+      "distStart": 7544.5,
+      "distEnd": 7619,
+      "speedMps": 17.5,
+      "avgSpeedMps": 18.63,
+      "lengthM": 74.5,
+      "section": "zhongtian",
+      "elevStartM": 920,
+      "elevEndM": 1000,
+      "label": "望人松 → 朝阳洞"
+    },
+    {
+      "id": "dwell-chaoyangdong",
+      "type": "dwell",
+      "t0": 468,
+      "t1": 475,
+      "durationSec": 7,
+      "stopId": "chaoyangdong",
+      "label": "朝阳洞"
+    },
+    {
+      "id": "walk-16",
+      "type": "walk",
+      "t0": 475,
+      "t1": 500,
+      "durationSec": 25,
+      "fromStop": "chaoyangdong",
+      "toStop": "duisongshan",
+      "distStart": 7619,
+      "distEnd": 8059.1,
+      "speedMps": 17.5,
+      "avgSpeedMps": 17.6,
+      "lengthM": 440.1,
+      "section": "zhongtian",
+      "elevStartM": 1000,
+      "elevEndM": 1120,
+      "label": "朝阳洞 → 对松山"
+    },
+    {
+      "id": "dwell-duisongshan",
+      "type": "dwell",
+      "t0": 500,
+      "t1": 509,
+      "durationSec": 9,
+      "stopId": "duisongshan",
+      "label": "对松山"
+    },
+    {
+      "id": "walk-17",
+      "type": "walk",
+      "t0": 509,
+      "t1": 520,
+      "durationSec": 11,
+      "fromStop": "duisongshan",
+      "toStop": "shibapan",
+      "distStart": 8059.1,
+      "distEnd": 8251.5,
+      "speedMps": 17.5,
+      "avgSpeedMps": 17.49,
+      "lengthM": 192.4,
+      "section": "zhongtian",
+      "elevStartM": 1120,
+      "elevEndM": 1174.3,
+      "label": "对松山 → 十八盘"
+    },
+    {
+      "id": "walk-18",
+      "type": "walk",
+      "t0": 520,
+      "t1": 538,
+      "durationSec": 18,
+      "fromStop": "duisongshan",
+      "toStop": "shibapan",
+      "distStart": 8251.5,
+      "distEnd": 8431.2,
+      "speedMps": 10,
+      "avgSpeedMps": 9.98,
+      "lengthM": 179.7,
+      "section": "zhongtian",
+      "elevStartM": 1174.3,
+      "elevEndM": 1228,
+      "label": "对松山 → 十八盘",
+      "sectionId": "man-shibapan",
+      "sectionName": "慢十八盘"
+    },
+    {
+      "id": "dwell-shibapan",
+      "type": "dwell",
+      "t0": 538,
+      "t1": 550,
+      "durationSec": 12,
+      "stopId": "shibapan",
+      "label": "十八盘"
+    },
+    {
+      "id": "walk-19",
+      "type": "walk",
+      "t0": 550,
+      "t1": 554,
+      "durationSec": 4,
+      "fromStop": "shibapan",
+      "toStop": "shengxianfang",
+      "distStart": 8431.2,
+      "distEnd": 8471.3,
+      "speedMps": 10,
+      "avgSpeedMps": 10.02,
+      "lengthM": 40.1,
+      "section": "zhongtian",
+      "elevStartM": 1228,
+      "elevEndM": 1242.9,
+      "label": "十八盘 → 升仙坊",
+      "sectionId": "man-shibapan",
+      "sectionName": "慢十八盘"
+    },
+    {
+      "id": "walk-20",
+      "type": "walk",
+      "t0": 554,
+      "t1": 594,
+      "durationSec": 40,
+      "fromStop": "shibapan",
+      "toStop": "shengxianfang",
+      "distStart": 8471.3,
+      "distEnd": 8732.5,
+      "speedMps": 6.5,
+      "avgSpeedMps": 6.53,
+      "lengthM": 261.2,
+      "section": "zhongtian",
+      "elevStartM": 1242.9,
+      "elevEndM": 1341,
+      "label": "十八盘 → 升仙坊",
+      "sectionId": "bujinbuman-shibapan",
+      "sectionName": "不紧不慢又十八盘"
+    },
+    {
+      "id": "dwell-shengxianfang",
+      "type": "dwell",
+      "t0": 594,
+      "t1": 602,
+      "durationSec": 8,
+      "stopId": "shengxianfang",
+      "label": "升仙坊"
+    },
+    {
+      "id": "walk-21",
+      "type": "walk",
+      "t0": 602,
+      "t1": 603,
+      "durationSec": 1,
+      "fromStop": "shengxianfang",
+      "toStop": "nantianmen",
+      "distStart": 8732.5,
+      "distEnd": 8735.6,
+      "speedMps": 6.5,
+      "avgSpeedMps": 3.1,
+      "lengthM": 3.1,
+      "section": "zhongtian",
+      "elevStartM": 1341,
+      "elevEndM": 1342.5,
+      "label": "升仙坊 → 南天门",
+      "sectionId": "bujinbuman-shibapan",
+      "sectionName": "不紧不慢又十八盘"
+    },
+    {
+      "id": "walk-22",
+      "type": "walk",
+      "t0": 603,
+      "t1": 637,
+      "durationSec": 34,
+      "fromStop": "shengxianfang",
+      "toStop": "nantianmen",
+      "distStart": 8735.6,
+      "distEnd": 8890.1,
+      "speedMps": 4.5,
+      "avgSpeedMps": 4.54,
+      "lengthM": 154.5,
+      "section": "zhongtian",
+      "elevStartM": 1342.5,
+      "elevEndM": 1416,
+      "label": "升仙坊 → 南天门",
+      "sectionId": "jin-shibapan",
+      "sectionName": "紧十八盘"
+    },
+    {
+      "id": "dwell-nantianmen",
+      "type": "dwell",
+      "t0": 637,
+      "t1": 650,
+      "durationSec": 13,
+      "stopId": "nantianmen",
+      "label": "南天门"
+    },
+    {
+      "id": "walk-23",
+      "type": "walk",
+      "t0": 650,
+      "t1": 671,
+      "durationSec": 21,
+      "fromStop": "nantianmen",
+      "toStop": "tianjie",
+      "distStart": 8890.1,
+      "distEnd": 9248.9,
+      "speedMps": 17.5,
+      "avgSpeedMps": 17.09,
+      "lengthM": 358.8,
+      "section": "zhongtian",
+      "elevStartM": 1416,
+      "elevEndM": 1450,
+      "label": "南天门 → 天街"
+    },
+    {
+      "id": "dwell-tianjie",
+      "type": "dwell",
+      "t0": 671,
+      "t1": 680,
+      "durationSec": 9,
+      "stopId": "tianjie",
+      "label": "天街"
+    },
+    {
+      "id": "walk-24",
+      "type": "walk",
+      "t0": 680,
+      "t1": 708,
+      "durationSec": 28,
+      "fromStop": "tianjie",
+      "toStop": "bixiaci",
+      "distStart": 9248.9,
+      "distEnd": 9653.6,
+      "speedMps": 14.5,
+      "avgSpeedMps": 14.45,
+      "lengthM": 404.7,
+      "section": "daiding",
+      "elevStartM": 1450,
+      "elevEndM": 1477,
+      "label": "天街 → 碧霞祠"
+    },
+    {
+      "id": "dwell-bixiaci",
+      "type": "dwell",
+      "t0": 708,
+      "t1": 721,
+      "durationSec": 13,
+      "stopId": "bixiaci",
+      "label": "碧霞祠"
+    },
+    {
+      "id": "walk-25",
+      "type": "walk",
+      "t0": 721,
+      "t1": 736,
+      "durationSec": 15,
+      "fromStop": "bixiaci",
+      "toStop": "tangmoya",
+      "distStart": 9653.6,
+      "distEnd": 9872.7,
+      "speedMps": 14.5,
+      "avgSpeedMps": 14.61,
+      "lengthM": 219.1,
+      "section": "daiding",
+      "elevStartM": 1477,
+      "elevEndM": 1490,
+      "label": "碧霞祠 → 唐摩崖"
+    },
+    {
+      "id": "dwell-tangmoya",
+      "type": "dwell",
+      "t0": 736,
+      "t1": 745,
+      "durationSec": 9,
+      "stopId": "tangmoya",
+      "label": "唐摩崖"
+    },
+    {
+      "id": "walk-26",
+      "type": "walk",
+      "t0": 745,
+      "t1": 757,
+      "durationSec": 12,
+      "fromStop": "tangmoya",
+      "toStop": "wuyueduzun",
+      "distStart": 9872.7,
+      "distEnd": 10045.6,
+      "speedMps": 14.5,
+      "avgSpeedMps": 14.41,
+      "lengthM": 172.9,
+      "section": "daiding",
+      "elevStartM": 1490,
+      "elevEndM": 1511,
+      "label": "唐摩崖 → 五岳独尊"
+    },
+    {
+      "id": "dwell-wuyueduzun",
+      "type": "dwell",
+      "t0": 757,
+      "t1": 765,
+      "durationSec": 8,
+      "stopId": "wuyueduzun",
+      "label": "五岳独尊"
+    },
+    {
+      "id": "walk-27",
+      "type": "walk",
+      "t0": 765,
+      "t1": 770,
+      "durationSec": 5,
+      "fromStop": "wuyueduzun",
+      "toStop": "yuhuangding",
+      "distStart": 10045.6,
+      "distEnd": 10117.7,
+      "speedMps": 14.5,
+      "avgSpeedMps": 14.42,
+      "lengthM": 72.1,
+      "section": "daiding",
+      "elevStartM": 1511,
+      "elevEndM": 1532.7,
+      "label": "五岳独尊 → 玉皇顶"
+    },
+    {
+      "id": "dwell-yuhuangding",
+      "type": "dwell",
+      "t0": 770,
+      "t1": 783,
+      "durationSec": 13,
+      "stopId": "yuhuangding",
+      "label": "玉皇顶"
+    },
+    {
+      "id": "walk-28",
+      "type": "walk",
+      "t0": 783,
+      "t1": 803,
+      "durationSec": 20,
+      "fromStop": "yuhuangding",
+      "toStop": "riguanfeng",
+      "distStart": 10117.7,
+      "distEnd": 10412.2,
+      "speedMps": 14.5,
+      "avgSpeedMps": 14.73,
+      "lengthM": 294.5,
+      "section": "daiding",
+      "elevStartM": 1532.7,
+      "elevEndM": 1534,
+      "label": "玉皇顶 → 日观峰·拱北石"
+    },
+    {
+      "id": "dwell-riguanfeng",
+      "type": "dwell",
+      "t0": 803,
+      "t1": 818,
+      "durationSec": 15,
+      "stopId": "riguanfeng",
+      "label": "日观峰·拱北石"
+    },
+    {
+      "id": "cableway-zhongtianmen",
+      "type": "cableway",
+      "t0": 818,
+      "t1": 854,
+      "durationSec": 36,
+      "cablewayId": "cable-zhongtianmen",
+      "routeId": "cable-zhongtianmen",
+      "direction": "down",
+      "label": "中天门索道 · 下山"
+    },
+    {
+      "id": "outro",
+      "type": "outro",
+      "t0": 854,
+      "t1": 864,
+      "durationSec": 10,
+      "label": "尾声 · 岱顶之后"
+    }
+  ],
+  "cableway": {
+    "id": "cable-zhongtianmen",
+    "name": "中天门索道",
+    "routeId": "cable-zhongtianmen",
+    "sourcePath": "data/v2/geo/cableways.json",
+    "geometrySelector": "cableways[].id === 'cable-zhongtianmen'",
+    "direction": "down",
+    "fromStation": "月觀峰索道站",
+    "toStation": "中天门索道站",
+    "fromStationInfo": {
+      "role": "upper",
+      "name": "月觀峰索道站",
+      "endpoint": [
+        -2501.5,
+        -6579.7
+      ],
+      "endpointElevationM": 1428.2
+    },
+    "toStationInfo": {
+      "role": "lower",
+      "name": "中天门索道站",
+      "endpoint": [
+        -1607.8,
+        -4841
+      ],
+      "endpointElevationM": 820.8
+    },
+    "stations": [
+      {
+        "role": "lower",
+        "name": "中天门索道站",
+        "endpoint": [
+          -1607.8,
+          -4841
+        ],
+        "endpointElevationM": 820.8
+      },
+      {
+        "role": "upper",
+        "name": "月觀峰索道站",
+        "endpoint": [
+          -2501.5,
+          -6579.7
+        ],
+        "endpointElevationM": 1428.2
+      }
+    ],
+    "lengthM": 2024,
+    "officialLengthM": 2078,
+    "lengthDeltaM": -54,
+    "lengthDeltaPct": -2.6,
+    "wayIds": [
+      39046180,
+      169049695
+    ],
+    "wayCount": 2,
+    "lineCount": 2,
+    "officialSource": "泰山索道官网 (tssd.com.cn): 中天门索道全长 2078 米",
+    "officialDurationText": "单程约 8–15 分钟",
+    "officialDurationNote": "data/v2/routes.json routes[id=cable-zhongtianmen].summary = 单程约 8–15 分钟；2019 官方页约 15 分钟（recommendedCombos[id=classic-hongmen-cable-down].durationNote）",
+    "hours": "6:00–18:30（2026-04-29 口径）",
+    "animationSec": 36,
+    "t0": 818,
+    "t1": 854,
+    "animationNote": "Riding time is compressed to a 36 s animation at 1x; real ride is about 8–15 min per the official snapshot. Animation runs 月觀峰 upper station → 中天门 lower station (direction: down).",
+    "geometryNote": "points y = bilinear DEM at the plan point (not cable height and no sag/clearance); add renderer clearance/sag.",
+    "attribution": "© OpenStreetMap contributors, ODbL 1.0"
+  },
+  "stats": {
+    "stopCount": 26,
+    "chapterCount": 4,
+    "walkLengthM": 10412.2,
+    "officialLengthM": 9500,
+    "officialSteps": 7863,
+    "elevationMinM": 154,
+    "elevationMaxM": 1534,
+    "elevationGainM": 1383,
+    "elevationLossM": 3,
+    "totalDurationSec": 864,
+    "totalDurationMin": 14.4,
+    "introDurationSec": 10,
+    "dwellDurationSec": 247,
+    "walkDurationSec": 561,
+    "cablewayDurationSec": 36,
+    "outroDurationSec": 10,
+    "dwellBeatCount": 26,
+    "walkBeatCount": 28,
+    "averageDwellSec": 9.5,
+    "averageWalkSpeedMps": 18.56,
+    "shibapanWalkDurationSec": 97,
+    "shibapanWalkLengthM": 638.6,
+    "cameraCount": 53,
+    "cameraStops": 26
+  },
+  "source": {
+    "builder": "scripts/v2/build-tour.mjs",
+    "brief": "docs/v2/M3_BRIEF.md",
+    "centerline": "data/v2/geo/hongmen-centerline.json",
+    "stops": "data/stops.json",
+    "layouts": "public/v2/layout/<stopId>.json",
+    "landmarks": "data/v2/landmarks.seed.json",
+    "routes": "data/v2/routes.json",
+    "cableways": "data/v2/geo/cableways.json",
+    "world": "data/v2/world.json",
+    "generatedAt": "2026-12-18",
+    "officialSnapshot": "2026-04-29",
+    "attribution": "© OpenStreetMap contributors, ODbL 1.0 — https://www.openstreetmap.org/copyright",
+    "notes": [
+      "Distances, elevations, stop order, 十八盘 boundaries and lengths come from data/v2/geo/hongmen-centerline.json; nothing is re-measured here.",
+      "Stop names/chapters, narration.lede (= data/stops.json short), narration.points (verbatim substrings of description/highlights/tips/quote) and narration.quote come from data/stops.json.",
+      "cameras[].id are ids from public/v2/layout/<stopId>.json; the builder resolves every id and checks cameras[0] == defaultCamera.",
+      "Cableway length, duration, hours come from data/v2/routes.json routes[id=cable-zhongtianmen]; station endpoints are data/v2/geo/cableways.json cableways[id=cable-zhongtianmen].",
+      "dwellSec and the compressed chapter speeds (m/s at 1x) are editorial pacing for a 12–16 minute tour; they are not real walking times.",
+      "十八盘 speeds: 慢十八盘 10 m/s, 不紧不慢又十八盘 6.5 m/s, 紧十八盘 4.5 m/s vs 中天云梯 base 17.5 m/s; walk beats are split at the exact section boundaries so each beat has one constant speed."
+    ]
+  },
+  "validation": {
+    "builder": "scripts/v2/build-tour.mjs",
+    "command": "node scripts/v2/build-tour.mjs --check",
+    "checksPassed": 1033,
+    "stopCount": 26,
+    "stopOrder": "centerline stops == data/stops.json == data/v2/landmarks.seed.json",
+    "distMonotonic": true,
+    "timelineContiguous": true,
+    "allStopsDweltInOrder": true,
+    "cameraIdsResolved": 53,
+    "shibapanSectionsCovered": 3,
+    "totalDurationSec": 864
+  }
+}

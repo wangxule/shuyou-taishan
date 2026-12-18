@@ -56,7 +56,7 @@ interface TerrainWorldProps {
 
 const RAMP_HEX = ['#17322e', '#214238', '#33523f', '#506349', '#7b7652', '#a58e5d', '#cbb27b', '#ead8ac']
 
-function buildTerrainGeometry(terrain: TerrainData, world: WorldData, corners: TerrainCorners | null): THREE.BufferGeometry {
+export function buildTerrainGeometry(terrain: TerrainData, world: WorldData, corners: TerrainCorners | null): THREE.BufferGeometry {
   const { width, height, heights, bbox } = terrain
   const count = width * height
   const positions = new Float32Array(count * 3)
@@ -137,7 +137,7 @@ function buildTerrainGeometry(terrain: TerrainData, world: WorldData, corners: T
   return geometry
 }
 
-function applyContourShader(material: THREE.MeshStandardMaterial): void {
+export function applyContourShader(material: THREE.MeshStandardMaterial): void {
   material.onBeforeCompile = (shader) => {
     shader.vertexShader = 'varying float vElevation;\n' + shader.vertexShader
     shader.vertexShader = shader.vertexShader.replace(
@@ -169,7 +169,7 @@ function makeRouteLine(points: number[][], lift: number): LineGeometry {
   return geometry
 }
 
-function disposeObject(root: THREE.Object3D): void {
+export function disposeObject(root: THREE.Object3D): void {
   root.traverse((node) => {
     const mesh = node as THREE.Mesh
     if (!mesh.isMesh && !(node as THREE.Line).isLine) return
