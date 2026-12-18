@@ -24,7 +24,7 @@ export const media: MediaData = {
   videos: (rawMedia.videos || []).map((video) => ({
     ...video,
     poster: cleanPath(video.poster) || undefined,
-    localFile: cleanPath(video.localFile) || undefined,
+    localFile: cleanPath(video.localFile)?.startsWith('research/') ? undefined : (cleanPath(video.localFile) || undefined),
   })),
   officialMap: rawMedia.officialMap ? { ...rawMedia.officialMap, file: cleanPath(rawMedia.officialMap.file) || undefined } : null,
 }

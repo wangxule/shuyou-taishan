@@ -57,7 +57,8 @@ media.images.forEach((image) => {
   ok(!image.stopId || ids.has(image.stopId), `unknown stopId on ${image.id}`)
 })
 media.videos.forEach((video) => {
-  if (video.localFile) ok(exists(video.localFile), `missing video ${video.localFile}`)
+  if (video.localFile && !video.localFile.startsWith('research/')) ok(exists(video.localFile), `missing video ${video.localFile}`)
+  if (video.localFile?.startsWith('research/')) console.log(`  note: research video ${video.id} is gitignored (optional local file)`)
   if (video.poster) ok(exists(video.poster), `missing video poster ${video.poster}`)
   ok(Boolean(video.url || video.localFile), `video ${video.id} has no source`)
 })
