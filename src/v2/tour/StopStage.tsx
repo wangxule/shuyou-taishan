@@ -13,12 +13,10 @@ export interface StopStageProps {
   cameraRequest: { id: string; seq: number } | null
   onCameraChange: (id: string) => void
   onRetry: () => void
-  /** Shibapan stair-climb shot: adds the first-person step-bob cadence. */
-  climbing?: boolean
 }
 
 /** Dwell stage: the stop's 1:1 GLB in its layout cameras, on demand. */
-export function StopStage({ stop, asset, initialCamera, cameraRequest, onCameraChange, onRetry, climbing = false }: StopStageProps) {
+export function StopStage({ stop, asset, initialCamera, cameraRequest, onCameraChange, onRetry }: StopStageProps) {
   const def = pilotDef(stop.id)
   const ready = asset && asset.status === 'ready' && asset.layout && asset.glb
 
@@ -46,7 +44,7 @@ export function StopStage({ stop, asset, initialCamera, cameraRequest, onCameraC
   }
 
   return (
-    <div className={'tour-pilot' + (climbing ? ' tour-pilot--climb' : '')}>
+    <div className="tour-pilot">
       <PilotViewer
         key={stop.id}
         pilotId={stop.id}

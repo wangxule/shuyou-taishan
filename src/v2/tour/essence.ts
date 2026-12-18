@@ -32,7 +32,7 @@ export const ESSENCE_DWELL_SEC: Record<string, number> = {
 }
 
 /**
- * Curated essence shots per key stop: fewer, slower cuts than the 149-shot
+ * Curated essence shots per key stop: fewer, slower cuts than the 139-shot
  * full tour, so the four buildings read as 俯瞰 → 推近 → 穿门 → 入殿.
  */
 export const ESSENCE_CINEMA_SHOTS: Record<string, CinemaShot[]> = {

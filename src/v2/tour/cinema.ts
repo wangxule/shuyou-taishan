@@ -12,8 +12,6 @@ export interface CinemaShot {
   role: string
 }
 
-export const CLIMB_STOP_ID = 'shibapan'
-
 export const CINEMA_SHOTS: Record<string, CinemaShot[]> = {
   daimiao: [
     { camera: 'iso', role: '俯瞰' },
@@ -146,19 +144,9 @@ export const CINEMA_SHOTS: Record<string, CinemaShot[]> = {
   ],
   shibapan: [
     { camera: 'overview', role: '俯瞰' },
-    { camera: 'kaishan', role: '登阶' },
-    { camera: 'slow18', role: '登阶' },
-    { camera: 'longmen', role: '登阶' },
-    { camera: 'mid18', role: '登阶' },
-    { camera: 'tianmen_yunti', role: '细看' },
-    { camera: 'shengxianfang', role: '登阶' },
-    { camera: 'shengxianfang_close', role: '登阶' },
-    { camera: 'ruden_tianji', role: '细看' },
-    { camera: 'tight18', role: '登阶' },
-    { camera: 'nantianmen', role: '登阶' },
-    { camera: 'nantianmen_close', role: '登阶' },
+    { camera: 'slow18', role: '细看' },
     { camera: 'lookback', role: '回望' },
-    { camera: 'downlook', role: '回望' },
+    { camera: 'tight18', role: '仰望' },
   ],
   shengxianfang: [
     { camera: 'lookback', role: '俯瞰' },

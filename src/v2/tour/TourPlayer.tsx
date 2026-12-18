@@ -5,7 +5,7 @@ import { fmtInt } from '../data'
 import type { TerrainCorners } from '../useV2Data'
 import type { TerrainData, WorldData } from '../types'
 import { ElevationProfile } from './ElevationProfile'
-import { CLIMB_STOP_ID, shortCameraName, shotsForStop } from './cinema'
+import { shortCameraName, shotsForStop } from './cinema'
 import { buildEssenceTour, essenceShotsFor, isEssenceStop, resolveInitialMode, timeAtDistance, type TourMode } from './essence'
 import { StopStage } from './StopStage'
 import { TourNarration } from './TourNarration'
@@ -227,8 +227,6 @@ export function TourPlayer({
       : null
   const cameraLabel = (id: string): string => dwellLayout?.cameras?.find((camera) => camera.id === id)?.name ?? id
   const shortShotName = currentShot ? shortCameraName(cameraLabel(currentShot.camera)) : ''
-  const isClimbStop = dwellStop?.id === CLIMB_STOP_ID
-  const isClimbing = phase === 'dwell' && isClimbStop && currentShot?.role === '登阶'
   const isManualShot = Boolean(dwellStop && manualStopRef.current === dwellStop.id)
 
   const landOnShot = (index: number, markManual: boolean) => {
@@ -631,7 +629,7 @@ export function TourPlayer({
   return (
     <section
       id="tour-player"
-      className={'tour-player tour-player--' + phase + (phase === 'cableway' ? ' tour-player--cableway' : '') + (isClimbing ? ' tour-player--climb' : '') + (mode === 'essence' ? ' tour-player--essence' : ' tour-player--full')}
+      className={'tour-player tour-player--' + phase + (phase === 'cableway' ? ' tour-player--cableway' : '') + + (mode === 'essence' ? ' tour-player--essence' : ' tour-player--full')}
       data-mode={mode}
       aria-label="红门朝圣自动游览播放器"
     >
@@ -658,12 +656,12 @@ export function TourPlayer({
             <span className="tour-mode__no">02</span>
             <span className="tour-mode__copy">
               <strong>全山 · 26 站</strong>
-              <small>26 站 149 镜全山巡礼 · {fmtClock(fullTour.totalDurationSec)}</small>
+              <small>26 站 139 镜全山巡礼 · {fmtClock(fullTour.totalDurationSec)}</small>
             </span>
           </button>
         </div>
         <p className="tour-modes__hint">
-          {mode === 'essence' ? '先俯瞰泰山，再走进四处古建；想逐站点看，切到「全山 26 站」' : '全山 26 站、149 个镜头逐一停靠；想看云上精华，切回「精华 · 云上朝圣」'}
+          {mode === 'essence' ? '先俯瞰泰山，再走进四处古建；想逐站点看，切到「全山 26 站」' : '全山 26 站、139 个镜头逐一停靠；想看云上精华，切回「精华 · 云上朝圣」'}
         </p>
       </div>
 
@@ -695,7 +693,6 @@ export function TourPlayer({
               asset={assets.get(dwellStop.id)}
               initialCamera={currentShot?.camera ?? dwellStop.cameras[0]}
               cameraRequest={cameraRequestForStop}
-              climbing={isClimbing}
               onCameraChange={() => undefined}
               onRetry={() => retryAsset(dwellStop.id)}
             />
@@ -729,7 +726,7 @@ export function TourPlayer({
                     {phase === 'dwell' && currentShot && (
                       <div
                         key={shotIndex}
-                        className={'tour-shotnow' + (isClimbStop ? ' tour-shotnow--climb' : '')}
+                        className="tour-shotnow"
                         data-shot-index={shotIndex}
                         data-shot-camera={currentShot.camera}
                         data-shot-role={currentShot.role}
@@ -738,7 +735,6 @@ export function TourPlayer({
                         <span className="tour-shotnow__role">{currentShot.role}</span>
                         <span className="tour-shotnow__no">镜头 {String(shotIndex + 1).padStart(2, '0')} / {String(shots.length).padStart(2, '0')}</span>
                         {shortShotName && <span className="tour-shotnow__name">{shortShotName}</span>}
-                        {isClimbStop && <span className="tour-shotnow__climb">第一人称 · 登十八盘</span>}
                       </div>
                     )}
                   </div>

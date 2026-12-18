@@ -29,7 +29,7 @@ const GUIDE_CARDS: Array<{ no: string; title: string; body: string }> = [
   {
     no: '02',
     title: '十八盘，慢慢走',
-    body: '慢十八盘、不紧不慢又十八盘、紧十八盘——三段石阶愈走愈陡，是全程最费脚力、也最值得抬头多看几眼的一段。想细看，可在「全山 26 站」里用第一人称登阶镜头一路走上去。',
+    body: '慢十八盘、不紧不慢又十八盘、紧十八盘——三段石阶愈走愈陡，是全程最费脚力、也最值得抬头多看几眼的一段。想细看，可在「全山 26 站」里停到第十八盘，或点「26 处景点」里的十八盘。',
   },
   {
     no: '03',
@@ -129,9 +129,6 @@ export function TourPage({ initialStopId = null, initialT = null }: TourPageProp
               >
                 26 处景点 · 点一处放大看
               </button>
-              <a className="btn btn--ghost tour-hero__climb" href="#/tour?stop=shibapan" onClick={() => jumpFromPage('shibapan')}>
-                <Footprints size={14} /> 第一人称·登十八盘
-              </a>
               <a className="btn btn--ghost" href="#/routes">
                 全山路线 <ArrowUpRight size={14} />
               </a>
@@ -292,26 +289,6 @@ export function TourPage({ initialStopId = null, initialT = null }: TourPageProp
           ) : (
             <p className="tour-chapters__pending" role="status">行程载入后显示四章索引…</p>
           )}
-        </div>
-      </section>
-
-      <section className="tour-cinecall" aria-labelledby="tour-cinecall-title">
-        <div className="tour-shell">
-          <div className="tour-cinecall__inner">
-            <div className="tour-cinecall__copy">
-              <p className="eyebrow eyebrow--gold"><span className="eyebrow__line" />SPECIAL SHOT · 全山特别镜头</p>
-              <h2 id="tour-cinecall-title">一步一阶，<em>登十八盘。</em></h2>
-              <p>
-                想步步登阶？切到「全山 26 站」，或点这里直接落到第 18 站：从「开山」到「南天门」，九段登阶镜头贴着一级级石阶往上走，第一人称步频起伏——抬头是南天门，回头是来路。
-              </p>
-            </div>
-            <div className="tour-cinecall__action">
-              <a className="btn btn--gold" href="#/tour?stop=shibapan" onClick={() => jumpFromPage('shibapan')}>
-                <Footprints size={15} /> 第一人称·登十八盘
-              </a>
-              <span>切到全山 26 站 · 第 18 站登阶</span>
-            </div>
-          </div>
         </div>
       </section>
 
