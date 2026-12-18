@@ -23,6 +23,7 @@ const IMPROVEMENTS = [
   { tag: 'renderEngine', title: 'EEVEE 纹理预览', text: 'Workbench 看不见贴图与灯光；新增 renderEngine 配置与 run 的 engine 参数，让山体卫星影像、金属屋顶与阴影都能进入预览。' },
   { tag: 'max_video_frames', title: '长视频按需抽帧', text: '六分钟的参考视频默认 12 帧容易漏掉细节；ingest 现在支持单次覆盖 1–60 帧，长视频也能抽到关键节点。' },
   { tag: 'lossless-json', title: '修掉 −0.0 的序列化陷阱', text: '地形视图的相机旋转值出现 −0.0，被 DSH 的 lossless JSON 校验拒绝；在取整路径中统一归一为 0.0，并加了回归测试。' },
+  { tag: 'videoBackend', title: 'ffmpeg 优先的视频解码', text: '0.2.1 为视频摄取加入 ffmpeg 优先、OpenCV 回退与 ffprobe 元数据；对长参考视频的抽帧更稳、更快，也保留旧环境兼容。' },
   { tag: 'case-study', title: '从一次真实大型项目反哺插件', text: '泰山项目暴露出的纹理预览、长视频抽样与负零序列化等需求，都已回到 dsh-blender-anything 的工具、测试与文档里。' },
 ]
 
@@ -129,7 +130,7 @@ export function MakingPage({ stops, media, modelMeta }: MakingPageProps) {
             </article>
           ))}
         </div>
-        <div className="making-plugin__foot"><GitBranch size={17} /><span>dsh-blender-anything · v0.2.0 · MIT License</span><a href={SOURCE_LINKS.pluginRepo} target="_blank" rel="noreferrer">查看源码与发布 <ArrowUpRight size={14} /></a><a href={`${SOURCE_LINKS.pluginRepo}/blob/main/CHANGELOG.md`} target="_blank" rel="noreferrer">CHANGELOG <ArrowUpRight size={14} /></a></div>
+        <div className="making-plugin__foot"><GitBranch size={17} /><span>dsh-blender-anything · v0.2.1 · MIT License</span><a href={SOURCE_LINKS.pluginRepo} target="_blank" rel="noreferrer">查看源码与发布 <ArrowUpRight size={14} /></a><a href={`${SOURCE_LINKS.pluginRepo}/blob/main/CHANGELOG.md`} target="_blank" rel="noreferrer">CHANGELOG <ArrowUpRight size={14} /></a></div>
       </section>
 
       <section className="making-verify">

@@ -113,14 +113,15 @@ docs/                来源、版权、建模、验证、截图
 
 ## 制作过程中对 dsh-blender-anything 的完善
 
-制作这个应用暴露并解决了插件的四个真实问题；这些改动进入 **dsh-blender-anything v0.2.0**：
+制作这个应用暴露并解决了插件的四个真实问题，这些改动进入 **dsh-blender-anything v0.2.0**；随后 v0.2.1 又把视频摄取升级为 ffmpeg 优先、OpenCV 回退。
 
 1. **EEVEE 纹理预览** — `renderEngine: 'eevee'` 配置与 `blender_anything_run { engine: 'eevee' }`。Workbench 看不到卫星贴图与 PBR 材质；EEVEE 预览保留场景灯光 / 世界，缺省时补临时灯光与世界，并采用 AgX / Medium High Contrast。
 2. **长视频按次抽帧** — `blender_anything_ingest { max_video_frames: 1..60 }`，可对 6 分钟的参考视频做更密的关键帧采样而不改全局配置。
 3. **−0.0 的 lossless JSON 修复** — 地形视图的相机 `rotationEuler` 出现负零导致 DSH lossless JSON 校验失败；取整路径统一归一为 0.0，并加回归测试。
-4. **更完整的验证** — JS 22 tests / Python 35 tests（含 14 项真实 Blender）/ validate 128 / E2E 88.7s。
+4. **更完整的验证** — 0.2.0：JS 22 tests / Python 35 tests（含 14 项真实 Blender）/ validate 128 / E2E 88.7s；0.2.1：JS 25 / Python 44，CI 绿。
+5. **ffmpeg 优先的视频解码（0.2.1）** — `videoBackend: auto | ffmpeg | opencv` 与 ffprobe 元数据：长参考视频的抽帧更稳，同时保留 OpenCV 回退。
 
-详情：[插件仓库](https://github.com/wangxule/dsh-blender-anything) · [v0.2.0 release](https://github.com/wangxule/dsh-blender-anything/releases/tag/v0.2.0) · [插件实战案例](https://github.com/wangxule/dsh-blender-anything/blob/main/docs/case-study-shuyou-taishan.md) · [CHANGELOG](https://github.com/wangxule/dsh-blender-anything/blob/main/CHANGELOG.md)
+详情：[插件仓库](https://github.com/wangxule/dsh-blender-anything) · [v0.2.1 release](https://github.com/wangxule/dsh-blender-anything/releases/tag/v0.2.1) · [插件实战案例](https://github.com/wangxule/dsh-blender-anything/blob/main/docs/case-study-shuyou-taishan.md) · [CHANGELOG](https://github.com/wangxule/dsh-blender-anything/blob/main/CHANGELOG.md)
 
 ## 验证
 

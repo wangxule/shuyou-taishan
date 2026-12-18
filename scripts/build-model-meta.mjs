@@ -12,9 +12,9 @@ const meta = {
   generatedAt: new Date().toISOString(),
   plugin: {
     name: 'dsh-blender-anything',
-    version: '0.2.0',
+    version: '0.2.1',
     repo: 'https://github.com/wangxule/dsh-blender-anything',
-    release: 'https://github.com/wangxule/dsh-blender-anything/releases/tag/v0.2.0',
+    release: 'https://github.com/wangxule/dsh-blender-anything/releases/tag/v0.2.1',
     pr: 'https://github.com/awesome-dsh-plugin/awesome-dsh-plugin/pull/24208',
     caseStudy: 'https://github.com/wangxule/dsh-blender-anything/blob/main/docs/case-study-shuyou-taishan.md',
   },

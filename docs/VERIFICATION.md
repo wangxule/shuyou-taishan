@@ -9,11 +9,13 @@
 | 命令 | 结果 |
 | --- | --- |
 | `npx tsc --noEmit` | 通过，0 个错误 |
-| `npm run build` | 通过；Vite 8.4.4，`index` JS 1,047.10 kB（gzip 286.29），CSS 73.92 kB（gzip 15.13），本地 WOFF2 字体 3 个（约 5.8 MB）；`dist/` 共 70.25 MB（含 `public/` 的模型与媒体） |
-| `npm run validate` | **653 项检查，0 失败**：26 站字段、章节与顺序；路线资料；26 点剖面；39 图 / 7 视频 / 导览图可达；512² heightmap；两个 GLB 的 magic/版本/三角面/贴图或顶点色；两个 layout 的 26 站与相机 |
+| `npm run build` | 通过；Vite 8.4.4，`index` JS 1,047.37 kB（gzip 286.46），CSS 73.92 kB（gzip 15.13），本地 WOFF2 字体 3 个（约 5.8 MB）；`dist/` 共 70.25 MB（含 `public/` 的模型与媒体） |
+| `npm run validate` | **652 项检查，0 失败**：26 站字段、章节与顺序；路线资料；26 点剖面；39 图 / 7 视频 / 导览图可达；512² heightmap；两个 GLB 的 magic/版本/三角面/贴图或顶点色；两个 layout 的 26 站与相机 |
 | `npm run dev` | Vite 8.4.4，<http://127.0.0.1:4173>，本轮截图与交互均针对该服务 |
 
 数据校验偏「可证伪」的项：26 站 `description` 须 ≥150 字符；`history` ≥50；`highlights` ≥3；每站 ≥1 个 http(s) 来源；坐标落在地形 bbox 内；GLB 必须 ≥50 万字节、≥10 万三角面，且必须有内嵌图片或顶点色；全景布局须有 26 hotspot、≥5 相机；御道布局须有 26 站相机与 overviewCamera；`model-meta` 必须有 2 个模型。缺失 7 张景点照片（下方）被如实列出而非算失败。
+
+**在线部署**：`Deploy GitHub Pages` workflow 在 `4c54907` 成功；<https://wangxule.github.io/shuyou-taishan/> 返回 HTTP 200，index 引用的 JS / CSS 与字体 asset 均 HEAD 200。本机到 github.io 的带宽下首屏资源加载较慢（等待 40 s 后 GLB 仍未载入完成），因此交互与截图仍在本地 Vite 服务上验证；线上首次打开时间取决于网络。
 
 ## 2. 浏览器与交互（Playwright 1.61.1，Chromium headless）
 
@@ -45,7 +47,7 @@
 - 模型制作过程：全景 7 次 build / 11 证据 / 11 parts / 5 refs / 6 对 review compare；御道 4 轮构建（2 次插件 build 记录 + 2 次 EEVEE 调整）/ 22 证据 / 32 parts / 19 refs。两项目均走 ingest → plan → build → review → export 并保留 `deliverables/`、`renders/`、`reviews/`、`plan.*`。
 - 模型侧验证（由 modelers 记录于 `research/panorama-model.md`、`research/route-model.md`）：全景 184,882 = 178,802 地形 + 裙边 2,392 + 台座/金边 584 + 御道管 2,384 + 金珠 720；御道 181,449 = 山体 70,030 + 其余 111,419；33 种材质；无相机/灯/动画导出。
 
-## 4. dsh-blender-anything 0.2.0
+## 4. dsh-blender-anything 0.2.0 / 0.2.1
 
 | 检查 | 结果 |
 | --- | --- |
@@ -53,9 +55,10 @@
 | `npm test` | Node 22 passed；Python 35 tests，`Ran 35 tests in 48.195s`，OK（14 项真实 Blender） |
 | `npm run validate` | 128 passed, 0 failed |
 | `npm run test:e2e` | PASS in 88.7 s；含 `max_video_frames: 3`、显式 `engine: 'eevee'`、配置默认 EEVEE |
-| GitHub Actions CI | `a77b105`（v0.2.0）success（Ubuntu + Windows；Blender 测试在无 Blender runner 上跳过） |
-| Release | [v0.2.0](https://github.com/wangxule/dsh-blender-anything/releases/tag/v0.2.0) · `dsh-blender-anything-0.2.0.tgz` 9,319,396 B · asset uploaded |
-| 市场投稿 | PR [#24208](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin/pull/24208) 分支已改到 v0.2.0 的 entry（commit `a074276`）；仍 open/mergeable/unstable；仓库年龄 gate 未过，**未合并、未上架** |
+| **0.2.1** ffmpeg-first | Node **25** / Python **44** tests（50.968 s）pass；E2E PASS；CI at `b3ee6dd` success on Ubuntu + Windows；Release [v0.2.1](https://github.com/wangxule/dsh-blender-anything/releases/tag/v0.2.1) · tarball 9,365,819 B · SHA-256 `1032322b…c7d7e` |
+| GitHub Actions CI | latest main `0d7f456` success；v0.2.0 `a77b105`、v0.2.1 `b3ee6dd` 均 success（Ubuntu + Windows；CI 安装 ffmpeg，Blender 测试在无 Blender runner 上跳过） |
+| Release | [v0.2.0](https://github.com/wangxule/dsh-blender-anything/releases/tag/v0.2.0) · 9,319,396 B；[v0.2.1](https://github.com/wangxule/dsh-blender-anything/releases/tag/v0.2.1) · 9,365,819 B |
+| 市场投稿 | PR [#24208](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin/pull/24208) 分支 entry 已更新至 **v0.2.1**（head `5784b88`）；仍 open / mergeable / unstable；仓库年龄 gate 未过，**未合并、未上架** |
 
 已知限制：本轮 DSH Desktop 会话的 tool schema 在 0.2.0 修改前已加载，`blender_anything_run` 不会转发 `engine: 'eevee'`；模型组改用**同一插件的 `scripts/ba_blender.py --engine eevee`** 直接出 EEVEE 图，完整的 EEVEE 工具路径由 e2e 覆盖。刷新插件后才会在当前会话看到新参数。详见插件仓库 `docs/verification.md` 与 `docs/case-study-shuyou-taishan.md`。
 
