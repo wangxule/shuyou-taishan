@@ -42,3 +42,14 @@
   - 从 1870 试：stripwin 10/8 → 1878；6 → 1884；4 → 掉落到 y −3204（bad）；加 skipmore 1886–1888 / 1886–1891 / 1892–1896 / 1899–1903 等仍停 1884；
   - 8251.5→8320.3（45s）allG、maxLat .36 ✓；栏杆 0→2.38→2.37 ✓；18pan stairs 正常。
   - 说明：S2 解析预测与 runtime 不一致（1884 仍 blocked，groundAt 241.6）。可能原因：bridge 几何 / 剩余近端行 / 偏差 row-index；待 world-builder 复核。
+
+## r6e：104-row iter skip + bridge-aware window（task-69 续）
+
+- hitInfo 诊断：stop 点的 groundAt 命中 `handle 0` = **玩家自身 capsule**（y=feet+1.72），isStrip/isStreet/isProps 全 false → 之前把 groundAt 当“上方障碍”是误读；**street OBB 不是 blocker**（streetIndex −1）。
+- world-builder 修正：S2 后残留在 1884 是 **bridge 1883→1886**；需用 104-row/14-range iter skip：1881–1888, 1899–1903, 3802–3809, 6268–6277, 7544–7553, 7616–7625, 9738–9757, 11344–11347, 11877–11884, 11916–11919, 12085–12086, 12094, 12284–12287, 12745–12754。
+- 实测发现：±10 window 边界落在 skip 内（center 1878, window ≤1888, skip 1881–1888）→ 窗口内最后一行 1880 → 前方无 collider（ahead null）。**bridge-aware 扩展**：hi/lo 落在 skipped 时向非 skip 行延伸（1878→1889），桥 quad 出现。
+- 结果（从 s1870）：
+  - 104 skip + bridge-aware + autostep 默认 0.35 → 停 **1876**；ahead 0.5m 239.8 / 1m 240.29 → 0.49m lip，autostep 不够。
+  - 加 `enableAutostep(1.0, 0.1, true)`（strip only）→ 爬上 lip 到 y 240.42 (xz −248.56,−1780.22)；随即 ahead 0.5–3m 全 null（窗口/桥到边界）；`nearestProfileRow` 读回 1878 → 重建不触发 → 再次卡住。
+  - 结论：104 skip 让脚步过了桥 lip（autostep 1.0），但**重叠区 s 来自 nearest xz 具有歧义**（同一 xz 对应 1878/1884），导致窗口不前进；需要按 progress（如沿 s 计数）推进而不是 nearest xz。
+- 现状：代码保留 104 skip + bridge-aware 扩展 + strip-only autostep 1.0；默认仍 flag off。未再跑 s0 全程（timebox）。

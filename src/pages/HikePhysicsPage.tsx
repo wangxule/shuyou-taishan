@@ -345,7 +345,7 @@ export function HikePhysicsPage({ area: areaParam, embedded = false, inputEnable
         const stripRebuild = Math.max(1, Math.min(3, stripAhead * 0.4))
         // S2 skip rows (inclusive profile row indices) from world-builder .tmp/m11r7-strip-skip-rows-S2.json
         const stripSkipExtra = (stripQ.get('skipmore') ?? '').split(',').filter(Boolean).map((x) => x.split('-').map(Number)).filter((v) => v.length === 2 && Number.isFinite(v[0]) && Number.isFinite(v[1])) as Array<[number, number]>
-        const stripSkipRanges: Array<[number, number]> = [...([[1884, 1885], [1899, 1903], [3804, 3807], [6272, 6274], [7547, 7549], [7620, 7625], [9744, 9755], [11879, 11882], [11917, 11918], [12085, 12086], [12094, 12094], [12284, 12287], [12748, 12751]] as Array<[number, number]>), ...stripSkipExtra]
+        const stripSkipRanges: Array<[number, number]> = [...([[1881, 1888], [1899, 1903], [3802, 3809], [6268, 6277], [7544, 7553], [7616, 7625], [9738, 9757], [11344, 11347], [11877, 11884], [11916, 11919], [12085, 12086], [12094, 12094], [12284, 12287], [12745, 12754]] as Array<[number, number]>), ...stripSkipExtra]
         const stripSkipped = (i: number) => stripSkipRanges.some(([x0, x1]) => i >= x0 && i <= x1)
         let stripCenter = -1
         const buildStripWindow = (sCenter: number) => {
@@ -365,6 +365,10 @@ export function HikePhysicsPage({ area: areaParam, embedded = false, inputEnable
           while (lo < a.s.length && a.s[lo] < sCenter - stripBack) lo++
           let hi = a.s.length - 1
           while (hi > 0 && a.s[hi] > sCenter + stripAhead) hi--
+          // r6e: the window boundary can fall inside a skip range (e.g. center 1878, window ends 1888,
+          // skip 1881–1888) → extend to the first non-skipped row so the bridge quad still exists.
+          while (hi < a.s.length - 1 && stripSkipped(hi)) hi++
+          while (lo > 0 && stripSkipped(lo)) lo--
           const kept: number[] = []
           for (let i = lo; i <= hi; i++) if (!stripSkipped(i)) kept.push(i)
           if (kept.length < 2) return
@@ -399,7 +403,11 @@ export function HikePhysicsPage({ area: areaParam, embedded = false, inputEnable
           host.dataset.physicsStrip = '1'
           host.dataset.physicsStripTris = String(stripTris)
         }
-        if (stripMode) buildStripWindow(initialS)
+        if (stripMode) {
+          buildStripWindow(initialS)
+          // bridge quads can leave a ~0.5 m lip; strip prototype only: raise autostep to 1.0 m.
+          try { physics.controller.enableAutostep(1.0, 0.1, true) } catch { /* controller api */ }
+        }
 
         // ── street colliders (OBBs from street-colliders.json) ──
         if (area === 'street') {
@@ -688,6 +696,21 @@ export function HikePhysicsPage({ area: areaParam, embedded = false, inputEnable
             propsTris: () => propsTris,
             strip: () => stripMode,
             stripTris: () => stripTris,
+            hitInfo: (x: number, z: number) => {
+              if (!physics) return null
+              const ray = new RAPIER.Ray({ x, y: 6000, z }, { x: 0, y: -1, z: 0 })
+              const hit = physics.world.castRay(ray, 12000, true) as unknown as { collider?: { handle?: number }; toi?: number } | null
+              if (!hit) return null
+              const h = hit.collider?.handle ?? -1
+              const toHandle = (c: unknown) => (c as { handle?: number } | null)?.handle ?? -2
+              return {
+                y: +(6000 - (hit.toi ?? 0)).toFixed(2), handle: h,
+                isStrip: stripCollider != null && toHandle(stripCollider) === h,
+                isStreet: streetStreamColliders.some((c) => toHandle(c) === h),
+                streetIndex: streetStreamColliders.findIndex((c) => toHandle(c) === h),
+                isProps: propsStreamCollider != null && toHandle(propsStreamCollider) === h,
+              }
+            },
             corridorInfo: (x: number, z: number) => {
               if (!corridor) return null
               const r = nearestProfileRow(corridor.profile, x, z)
@@ -961,6 +984,12 @@ export function HikePhysicsPage({ area: areaParam, embedded = false, inputEnable
     </div>
   )
 }
+ 
+ 
+ 
+ 
+ 
+ 
  
  
  
