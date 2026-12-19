@@ -10,7 +10,7 @@ import type { GamePhysics } from '../game/rapierPhysics'
 
 const EYE_HEIGHT = 1.62
 
-export type PhysicsArea = 'hongmen' | 'daimiao' | 'shibapan' | 'street' | 'shibapan-corridor'
+export type PhysicsArea = 'hongmen' | 'daimiao' | 'shibapan' | 'street' | 'shibapan-corridor' | 'corridor'
 
 interface AreaConfig {
   label: string
@@ -19,7 +19,7 @@ interface AreaConfig {
   spawnAlt: Array<[number, number]>
   yaw: number
   hint: string
-  special?: 'street' | 'corridor'
+  special?: 'street' | 'corridor' | 'corridor-full'
 }
 
 const AREAS: Record<PhysicsArea, AreaConfig> = {
@@ -28,14 +28,16 @@ const AREAS: Record<PhysicsArea, AreaConfig> = {
   shibapan: { label: '十八盘', stopId: 'shibapan', spawn: [-2058, -6247], spawnAlt: [[-2091, -6304], [-2156, -6411], [-2120, -6340], [-2140, -6400]], yaw: 0.52, hint: '十八盘 · 开山第一级台阶' },
   street: { label: '古街', stopId: '', spawn: [-202, 230, -1575] as unknown as [number, number], spawnAlt: [], yaw: 0, hint: '关帝庙→红门宫 古风商铺街', special: 'street' },
   'shibapan-corridor': { label: '御道·十八盘', stopId: '', spawn: [-2057.6, -6246.3], spawnAlt: [], yaw: 0.735, hint: 'man-shibapan 起点 s=8251.5', special: 'corridor' },
+  corridor: { label: '全御道', stopId: '', spawn: [-200, -3.3], spawnAlt: [], yaw: 0, hint: '0–10.4 km 全御道走廊 · ?s=<起点m>', special: 'corridor-full' },
 }
 
 export function asPhysicsArea(value: string | undefined): PhysicsArea {
-  return value === 'hongmen' || value === 'daimiao' || value === 'shibapan' || value === 'street' || value === 'shibapan-corridor' ? value : 'street'
+  return value === 'hongmen' || value === 'daimiao' || value === 'shibapan' || value === 'street' || value === 'shibapan-corridor' || value === 'corridor' ? value : 'street'
 }
 
 export const PHYSICS_AREA_OPTIONS: Array<{ id: PhysicsArea; label: string; hint: string }> = [
   { id: 'street', label: '古街', hint: '关帝庙→红门宫 古风商铺街 · 默认' },
+  { id: 'corridor', label: '全御道', hint: '0–10.4 km 全御道走廊流加载 (?s= 起点)' },
   { id: 'shibapan-corridor', label: '御道·十八盘', hint: '十八盘精修走廊 · 御道登顶' },
   { id: 'hongmen', label: '红门宫', hint: '红门宫 · 登山起点' },
   { id: 'daimiao', label: '岱庙', hint: '岱庙 · 正阳门南侧' },
@@ -108,6 +110,11 @@ export interface HikePhysicsPageProps {
 export function HikePhysicsPage({ area: areaParam, embedded = false, inputEnabled = true, fov = 72, sensitivity = 1, onHudChange }: HikePhysicsPageProps) {
   const area = asPhysicsArea(areaParam)
   const cfg = AREAS[area]
+  const initialS = (() => {
+    const raw = new URLSearchParams(window.location.hash.split('?')[1] ?? '').get('s')
+    const n = raw == null || raw === '' ? 0 : Number(raw)
+    return Number.isFinite(n) ? Math.max(0, Math.min(10412, n)) : 0
+  })()
   const data = useV2Data()
   const hostRef = useRef<HTMLDivElement>(null)
   const [hud, setHud] = useState<PhysicsHudState>(() => initialHud(area))
@@ -145,7 +152,7 @@ export function HikePhysicsPage({ area: areaParam, embedded = false, inputEnable
     let corridor: {
       profile: CorridorProfile
       chunks: CorridorChunkMeta[]
-      loaded: Map<number, { root: THREE.Object3D; collider: unknown }>
+      loaded: Map<number, { root: THREE.Object3D; collider: unknown; tris: number }>
       loading: Set<number>
       desired: number[]
       sNow: number
@@ -163,6 +170,10 @@ export function HikePhysicsPage({ area: areaParam, embedded = false, inputEnable
     let extraColliders = 0
     let stationTris = 0
     let hasStationCollider = false
+    let fallRespawns = 0
+    let spawnYaw = cfg.yaw
+    let chunkTris = 0
+    let propsTris = 0
     const canvasListeners: Array<[string, EventListener]> = []
     const winListeners: Array<[string, EventListener]> = []
     const docListeners: Array<[string, EventListener]> = []
@@ -244,32 +255,43 @@ export function HikePhysicsPage({ area: areaParam, embedded = false, inputEnable
 
         // ── area-specific world prep before the Rapier world is created ──
         const initialChunkIndexes: number[] = []
-        if (area === 'shibapan-corridor') {
+        const isFullCorridor = area === 'corridor'
+        if (area === 'shibapan-corridor' || isFullCorridor) {
           const [manRes, profRes] = await Promise.all([
             fetch(asset('v3/corridor/manifest.json'), { cache: 'no-store' }),
             fetch(asset('v3/corridor/profile.json'), { cache: 'no-store' }),
           ])
           const man = (await manRes.json()) as CorridorManifest
           const prof = (await profRes.json()) as CorridorProfile
-          // Hole in the 46 m terrain collider: union bbox of chunks 040..044 (old 1.7 m lip lives here).
-          let hx0 = Infinity, hx1 = -Infinity, hz0 = Infinity, hz1 = -Infinity
-          for (const c of man.chunks) {
-            if (c.index < 40 || c.index > 44) continue
-            hx0 = Math.min(hx0, c.bounds.min[0]); hx1 = Math.max(hx1, c.bounds.max[0])
-            hz0 = Math.min(hz0, c.bounds.min[2]); hz1 = Math.max(hz1, c.bounds.max[2])
+          const sStart = isFullCorridor ? initialS : 8251.5
+          if (!isFullCorridor) {
+            // Hole in the 46 m terrain collider: union bbox of chunks 040..044 (old 1.7 m lip lives here).
+            let hx0 = Infinity, hx1 = -Infinity, hz0 = Infinity, hz1 = -Infinity
+            for (const c of man.chunks) {
+              if (c.index < 40 || c.index > 44) continue
+              hx0 = Math.min(hx0, c.bounds.min[0]); hx1 = Math.max(hx1, c.bounds.max[0])
+              hz0 = Math.min(hz0, c.bounds.min[2]); hz1 = Math.max(hz1, c.bounds.max[2])
+            }
+            // Drop any 46 m terrain triangle whose XZ bounds touch the hole (a centroid-only test left
+            // stray big triangles overhanging the corridor at ~1182 m and blocking the stairs again).
+            terrainFilter = (_cx, _cz, minX, maxX, minZ, maxZ) => maxX < hx0 || minX > hx1 || maxZ < hz0 || minZ > hz1
           }
-          // Drop any 46 m terrain triangle whose XZ bounds touch the hole (a centroid-only test left
-          // stray big triangles overhanging the corridor at ~1182 m and blocking the stairs again).
-          terrainFilter = (_cx, _cz, minX, maxX, minZ, maxZ) => maxX < hx0 || minX > hx1 || maxZ < hz0 || minZ > hz1
           corridor = {
-            profile: prof, chunks: man.chunks, loaded: new Map(), loading: new Set(), desired: [], sNow: 8251.5,
+            profile: prof, chunks: man.chunks, loaded: new Map(), loading: new Set(), desired: [], sNow: sStart,
             sAt: (x, z) => nearestProfileRow(prof, x, z).s,
           }
-          initialChunkIndexes.push(40, 41, 42, 43)
-          const i0 = prof.arrays.s.findIndex((v) => v >= 8251.5)
+          const ci = man.chunks.findIndex((c) => sStart >= c.fromM && sStart < c.toM)
+          if (isFullCorridor) {
+            // full 10.4 km: start with current + next 2 chunks; stream from current s (no terrain collider).
+            if (ci >= 0) initialChunkIndexes.push(ci, ci + 1, ci + 2)
+          } else {
+            initialChunkIndexes.push(40, 41, 42, 43)
+          }
+          const i0 = Math.max(0, prof.arrays.s.findIndex((v) => v >= sStart))
           spawnXZ = [prof.arrays.x[i0], prof.arrays.z[i0]]
           spawnGround = prof.arrays.y[i0]
           yaw = Math.atan2(-prof.arrays.tx[i0], -prof.arrays.tz[i0])
+          spawnYaw = yaw
         }
 
         let streetGltfRoot: THREE.Object3D | null = null
@@ -289,7 +311,7 @@ export function HikePhysicsPage({ area: areaParam, embedded = false, inputEnable
         if (spawnGround != null) spawnY = spawnGround
         await initRapier()
         if (disposed) return
-        physics = createGamePhysics(stage.terrainMesh.geometry, [spawnXZ[0], spawnY, spawnXZ[1]], terrainFilter)
+        physics = createGamePhysics(stage.terrainMesh.geometry, [spawnXZ[0], spawnY, spawnXZ[1]], terrainFilter, isFullCorridor)
 
         // ── street colliders (OBBs from street-colliders.json) ──
         if (area === 'street') {
@@ -320,7 +342,8 @@ export function HikePhysicsPage({ area: areaParam, embedded = false, inputEnable
             stage?.scene.add(g.scene)
             visualRoots.push(g.scene)
             const collider = physics.world.createCollider(RAPIER.ColliderDesc.trimesh(g.vertices, g.indices).setFriction(0.85))
-            corridor.loaded.set(index, { root: g.scene, collider })
+            corridor.loaded.set(index, { root: g.scene, collider, tris: g.triangles })
+            chunkTris += g.triangles
             extraColliders += 1
             if (spring) spring.setColliders(visualRoots)
             updateHud({ chunks: [...corridor.loaded.keys()].sort((a, b) => a - b).map((i) => 'c' + String(i).padStart(3, '0')).join(' ') })
@@ -338,6 +361,7 @@ export function HikePhysicsPage({ area: areaParam, embedded = false, inputEnable
           entry.root.removeFromParent()
           visualRoots = visualRoots.filter((r) => r !== entry.root)
           corridor.loaded.delete(index)
+          chunkTris = Math.max(0, chunkTris - entry.tris)
           extraColliders = Math.max(0, extraColliders - 1)
           if (spring) spring.setColliders(visualRoots)
         }
@@ -348,8 +372,26 @@ export function HikePhysicsPage({ area: areaParam, embedded = false, inputEnable
           for (const i of desired) void loadCorridorChunk(i)
           if (spring) spring.setColliders(visualRoots)
         }
-        if (area === 'shibapan-corridor' && corridor) {
+        if ((area === 'shibapan-corridor' || isFullCorridor) && corridor) {
           for (const i of initialChunkIndexes) await loadCorridorChunk(i)
+        }
+
+        // ── M11 r4: 18pan 60m props kit (balustrades 70 / pines 6 / cypress 5 / rocks 12) → visual + collider ──
+        if (area === 'shibapan-corridor' && corridor) {
+          try {
+            const pm = await import('../game/rapierPhysics')
+            const pg = await pm.loadGltfWithTrimesh(asset('v3/corridor/props-man18-60m.glb'))
+            if (disposed) return
+            stage.scene.add(pg.scene)
+            visualRoots.push(pg.scene)
+            physics.world.createCollider(RAPIER.ColliderDesc.trimesh(pg.vertices, pg.indices).setFriction(0.8))
+            extraColliders += 1
+            propsTris = pg.triangles
+            if (spring) spring.setColliders(visualRoots)
+            host.dataset.physicsProps = String(propsTris)
+          } catch (err) {
+            console.warn('[props] man18-60m unavailable:', err instanceof Error ? err.message : String(err))
+          }
         }
 
         // ── station LOD0 trimesh collider (legacy 3 areas) ──
@@ -372,8 +414,8 @@ export function HikePhysicsPage({ area: areaParam, embedded = false, inputEnable
         physics.world.step()
 
         // ── spawn ──
-        if (cfg.special === 'corridor' && corridor) {
-          // spawn at s=8251.5 from the corridor profile (already set above)
+        if ((cfg.special === 'corridor' || cfg.special === 'corridor-full') && corridor) {
+          // spawn from the corridor profile at s=8251.5 / initialS (already set above)
         } else if (cfg.special === 'street' && streetLane) {
           const i = Math.max(0, Math.min(streetLane.length - 1, Math.round((1700 - 1652.6) / 1)))
           const pt = streetLane[i]
@@ -451,6 +493,9 @@ export function HikePhysicsPage({ area: areaParam, embedded = false, inputEnable
               return streetLane[Math.max(0, Math.min(streetLane.length - 1, i))]
             },
             corridorS: (x: number, z: number) => corridor?.sAt(x, z) ?? null,
+            respawns: () => fallRespawns,
+            chunkTris: () => chunkTris,
+            propsTris: () => propsTris,
             corridorInfo: (x: number, z: number) => {
               if (!corridor) return null
               const r = nearestProfileRow(corridor.profile, x, z)
@@ -480,6 +525,17 @@ export function HikePhysicsPage({ area: areaParam, embedded = false, inputEnable
                   forward: opts?.forward ?? 0, strafe: opts?.strafe ?? 0, run: opts?.run ?? false,
                   jump: Boolean(opts?.jump && i === 0), yaw: opts?.yaw ?? yaw,
                 })
+                // full-corridor QA: deterministic fall-off detection (same rule as the animate loop).
+                if (area === 'corridor' && corridor) {
+                  const inf = nearestProfileRow(corridor.profile, st.x, st.z)
+                  if (Math.abs(inf.lateral) > 8 || st.y < corridor.profile.arrays.y[inf.idx] - 5) {
+                    fallRespawns += 1
+                    physics.teleport(spawnXZ[0], spawnGround! + 0.02, spawnXZ[1])
+                    yaw = spawnYaw
+                    st = physics.state()
+                    break
+                  }
+                }
               }
               return st
             },
@@ -530,25 +586,28 @@ export function HikePhysicsPage({ area: areaParam, embedded = false, inputEnable
         host.dataset.physicsReady = '1'
         host.dataset.physicsArea = area
         host.dataset.physicsColliders = String(physics.colliderCount + extraColliders + (hasStationCollider ? 1 : 0))
-        host.dataset.physicsTriangles = String(physics.triangleCount + stationTris)
+        host.dataset.physicsTriangles = String(physics.triangleCount + stationTris + chunkTris + propsTris)
         updateHud({
           phase: 'ready', message: '物理世界就绪：点击画面锁定鼠标，WASD 自由行走 / C 切换第三人称', area,
           colliders: physics.colliderCount + extraColliders + (hasStationCollider ? 1 : 0),
-          triangles: physics.triangleCount + stationTris,
+          triangles: physics.triangleCount + stationTris + chunkTris + propsTris,
           chunks: corridor ? [...corridor.loaded.keys()].sort((a, b) => a - b).map((i) => 'c' + String(i).padStart(3, '0')).join(' ') : '',
         })
 
         let streamAt = 0
         const updateChunkStreaming = (now: number, x: number, z: number) => {
           const cor = corridor
-          if (!cor || area !== 'shibapan-corridor' || now - streamAt < 350) return
+          if (!cor || (area !== 'shibapan-corridor' && area !== 'corridor') || now - streamAt < 350) return
           streamAt = now
           const nr = nearestProfileRow(cor.profile, x, z)
           cor.sNow = nr.s
           const ci = cor.chunks.findIndex((c) => nr.s >= c.fromM && nr.s < c.toM)
           if (ci < 0) return
           const desired: number[] = []
-          for (let k = Math.max(0, ci - 1); k <= Math.min(cor.chunks.length - 1, ci + 2); k++) desired.push(cor.chunks[k].index)
+          // shibapan-corridor keeps one chunk behind (prev+next2); full-corridor streaming loads current+next2
+          // and unloads the chunk behind once s leaves it.
+          const lo = area === 'corridor' ? ci : Math.max(0, ci - 1)
+          for (let k = lo; k <= Math.min(cor.chunks.length - 1, ci + 2); k++) desired.push(cor.chunks[k].index)
           const same = desired.length === cor.desired.length && desired.every((v, i) => v === cor.desired[i])
           if (!same) syncCorridorChunks(desired)
         }
@@ -570,10 +629,21 @@ export function HikePhysicsPage({ area: areaParam, embedded = false, inputEnable
           jumpQueued = false
           if (active && keys.has('KeyR')) {
             physics.teleport(spawnXZ[0], spawnGround! + 0.02, spawnXZ[1])
-            yaw = cfg.yaw
+            yaw = spawnYaw
             pitch = -0.05
           }
           const st = physics.step(dt, { forward: fwd, strafe, run, jump, yaw })
+          // full-corridor mode has no terrain collider: falling off the corridor (or losing the strip)
+          // respawns at the initial s without any hole in the old 46 m terrain.
+          if (area === 'corridor' && corridor) {
+            const inf = nearestProfileRow(corridor.profile, st.x, st.z)
+            if (Math.abs(inf.lateral) > 8 || st.y < corridor.profile.arrays.y[inf.idx] - 5) {
+              fallRespawns += 1
+              physics.teleport(spawnXZ[0], spawnGround! + 0.02, spawnXZ[1])
+              yaw = spawnYaw
+              pitch = -0.05
+            }
+          }
           updateChunkStreaming(now, st.x, st.z)
 
           if (thirdPerson && avatar && spring) {
@@ -606,6 +676,8 @@ export function HikePhysicsPage({ area: areaParam, embedded = false, inputEnable
             host.dataset.physicsSpeed = st.speed.toFixed(2)
             host.dataset.physicsFps = String(Math.round(fps))
             host.dataset.physicsColliders = String(physics.colliderCount + extraColliders + (hasStationCollider ? 1 : 0))
+            host.dataset.physicsTriangles = String(physics.triangleCount + stationTris + chunkTris + propsTris)
+            host.dataset.physicsRespawns = String(fallRespawns)
             host.dataset.physicsThirdPerson = thirdPerson ? '1' : '0'
             const snap = avatar ? (avatar.snapshot() as { state?: string } | null) : null
             const sVal = corridor ? nearestProfileRow(corridor.profile, st.x, st.z).s : null
@@ -687,6 +759,9 @@ export function HikePhysicsPage({ area: areaParam, embedded = false, inputEnable
     </div>
   )
 }
+ 
+ 
+ 
  
  
  

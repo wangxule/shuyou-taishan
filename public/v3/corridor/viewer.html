@@ -47,7 +47,8 @@ scene.add(mesh)
 const kit = q.get('kit') === '1'
 let kitV = 0, kitT = 0
 if (kit) {
-  const kbuf = await (await fetch('./props-man18-60m.glb')).arrayBuffer()
+  const propsFile = q.get('props') === 'shibapan' ? './props-shibapan.glb' : './props-man18-60m.glb'
+  const kbuf = await (await fetch(propsFile)).arrayBuffer()
   const kdv = new DataView(kbuf); const kjl = kdv.getUint32(12, true)
   const kj = JSON.parse(new TextDecoder().decode(new Uint8Array(kbuf, 20, kjl)))
   const kbs = 20 + kjl + 8
@@ -75,6 +76,6 @@ if (zoom !== 1) { const off = camera.position.clone().sub(c); camera.position.co
 camera.lookAt(c)
 renderer.render(scene, camera)
 info.innerHTML = '<b>M11-B1 御道 corridor</b> — ' + (all ? 'full 10.41 km (66 chunks)' : ('s ' + s0 + ' → ' + s1 + ' m')) + ' · ' + totalV.toLocaleString() + ' verts / ' + totalT.toLocaleString() + ' tris · 1 m rows + 2 rows/step in 十八盘 (1633 steps) · 4.6 m stone road · vertex colour + UV + normals · NOT hooked to runtime'
-if (kit) info.innerHTML += ' · KIT ' + kitV.toLocaleString() + ' verts / ' + kitT.toLocaleString() + ' tris: 石栏 + 松/柏 + 岩石 (60 m, road clear)'
+if (kit) info.innerHTML += ' · KIT ' + kitV.toLocaleString() + ' verts / ' + kitT.toLocaleString() + ' tris: 石栏 + 松/柏 + 岩石 (' + (q.get('props') === 'shibapan' ? 'full 638.6 m' : '60 m') + ', road clear)'
 window.__corridorReady = true
 </script></body></html>

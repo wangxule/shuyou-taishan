@@ -99,3 +99,20 @@ y(s, lateral) = yC + interp(lats, crossSectionDy, lateral)   // |lateral| ≤ 6.
 - 查看：`/v3/corridor/viewer.html?s0=8251.5&s1=8311.5&kit=1`（`&zoom=0.5/0.35` 近景；`?all=1` 全览）。**未接 runtime**。
 - 截图：`docs/v2/screenshots/m11r3-man18-60m-kit.png`（60 m 全景）、`m11r3-man18-60m-kit-close.png`、`m11r3-man18-60m-kit-close2.png`（近景）。
 - 说明：kit 是 **procedural** 占位品质（锥形树、方块栏杆、twenty面体石），用于验证布点/避让/接地；不是 M10 级别写实资产。
+
+## 8. M11 r4 — 全十八盘 638.6 m 环境 kit（task-61）
+
+- 新脚本 `scripts/v3/build-corridor-kit-shibapan.mjs`（从 r3 60m 脚本扩展；**60m 脚本/资产未动**：93 props / 457 KB / QA ok）。
+- 范围 **s 8251.5 → 8890.1（638.6 m，慢十八盘+不紧不慢又十八盘+紧十八盘 三段）**。
+  输出 `public/v3/corridor/props-shibapan.glb`（4.31 MB，144,534 verts，69,782 tris）+ `props-shibapan.json`（831 props 清单 + QA + skipped + supersedes）。
+- 内容：**balustrade 635**（石栏 ±2.80 两侧，望柱 1.82 m 间距 + 两条通长栏梁）、**pine 60**、**cypress 45**、**rock 88**、
+  **stele 3**（石牌：慢十八盘 @8252.6 −3.55 / 不紧不慢又十八盘 @8472.4 +3.55 / 紧十八盘 @8736.7 −3.55；0.42×1.35 m 石板 + 柱帽 + 底座）。
+- **switchback 自重叠处理**：全程扫描得两处另一支路距中心线 <6 m 的重叠区：s 8584–8602、8854–8884 → 该区跳过石栏
+  （skipped.post 71、skipped.railSample 558），避免栏杆压到相邻支路；树/石用 nearestLat 过滤（树 |lat|>4.2，石 >4.0）。
+  `skipBalustradeZones` 记于 json。
+- QA：**ok**；roadClearMinAbsLateralM **2.31**（> 2.3 路半宽）✓；groundedMaxOffsetM 0.18（= s 取整跨 riser 的 0.175 级差；
+  锚点 y 可直接作地面高度，within 0.2 容差）✓。
+- Viewer：`/v3/corridor/viewer.html?s0=8251.5&s1=8890.1&kit=1&props=shibapan`（`&zoom=0.45` 近景；`props=shibapan` 选全段 GLB）。
+- 截图：`docs/v2/screenshots/m11r4-shibapan-638m-kit.png`（638.6 m 全景）、`m11r4-shibapan-638m-kit-mid.png`（s 8471→8620）、
+  `m11r4-shibapan-638m-kit-close.png`（s 8300→8400 近景）。
+- 60m kit 仍可用于当前接线；全段 kit 记录 `supersedes: v3/corridor/props-man18-60m.glb`（同一算法；全段含 60m 区，重复内容请勿双载）。

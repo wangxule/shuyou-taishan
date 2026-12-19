@@ -52,6 +52,7 @@ export function createGamePhysics(
   terrainGeometry: THREE.BufferGeometry,
   spawnFeet: [number, number, number],
   terrainFilter?: (centroidX: number, centroidZ: number, minX: number, maxX: number, minZ: number, maxZ: number) => boolean,
+  noTerrain = false,
 ): GamePhysics {
   const world = new RAPIER.World({ x: 0, y: -9.81, z: 0 })
   world.timestep = 1 / 60
@@ -75,10 +76,14 @@ export function createGamePhysics(
     }
     terrainIdx = new Uint32Array(kept)
   }
-  const terrainBody = world.createRigidBody(RAPIER.RigidBodyDesc.fixed())
-  world.createCollider(RAPIER.ColliderDesc.trimesh(terrainVerts, terrainIdx).setFriction(0.9), terrainBody)
-  let colliderCount = 1
-  let triangleCount = terrainIdx.length / 3
+  let colliderCount = 0
+  let triangleCount = 0
+  if (!noTerrain) {
+    const terrainBody = world.createRigidBody(RAPIER.RigidBodyDesc.fixed())
+    world.createCollider(RAPIER.ColliderDesc.trimesh(terrainVerts, terrainIdx).setFriction(0.9), terrainBody)
+    colliderCount = 1
+    triangleCount = terrainIdx.length / 3
+  }
 
   const body = world.createRigidBody(
     RAPIER.RigidBodyDesc.kinematicPositionBased().setTranslation(spawnFeet[0], spawnFeet[1] + PLAYER_CENTER_OFFSET, spawnFeet[2]),
@@ -187,6 +192,7 @@ export async function loadGlbTrimesh(url: string): Promise<TrimeshData> {
   const full = await loadGltfWithTrimesh(url)
   return { vertices: full.vertices, indices: full.indices, triangles: full.triangles }
 }
+ 
  
  
  

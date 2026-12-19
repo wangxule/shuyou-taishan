@@ -440,7 +440,7 @@ export function HikePhysicsShell({ areaParam, initialStopId }: HikePhysicsShellP
           <div className="hike-intro__inner">
             <p className="hike-intro__eyebrow">M11 · 泰山物理自由行走 · Rapier3D</p>
             <h1>泰山，<em>走进去。</em></h1>
-            <p className="hike-intro__lede">真实台阶与地面碰撞，WASD 自由行走 / Shift 跑 / Space 跳 / C 切换第三人称。选一个区域开始：古街、御道·十八盘、红门宫、岱庙、十八盘。</p>
+            <p className="hike-intro__lede">真实台阶与地面碰撞，WASD 自由行走 / Shift 跑 / Space 跳 / C 切换第三人称。选一个区域开始：{PHYSICS_AREA_OPTIONS.map((item) => item.label).join('、')}。</p>
             <div className="hike-area-picker" role="group" aria-label="区域选择">
               {PHYSICS_AREA_OPTIONS.map((item) => (
                 <button key={item.id} type="button" className={'hike-areachip' + (item.id === area ? ' is-active' : '')} aria-pressed={item.id === area} onClick={() => switchArea(item.id)}>
