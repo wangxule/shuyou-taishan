@@ -1,3 +1,5 @@
+> **已被 M14 取代（2026-12-19 15:44）**：r2 贴图被用户否决（"still too stiff / European / no stone grain"），已全量重做为 M14 照片颗粒版（`public/v4/textures`，原路径覆盖），见 [M14_TEXTURES.md](M14_TEXTURES.md)。本文仅作 r1/r2 历史记录，**不要**再把 r2 当最终版。
+
 # M12-A / r2 照片依据 PBR 石材贴图包 — 写实低对比返修
 
 > 任务：`task-71`（texture-builder） · 日期：2026-12-19 · r1 14:43 交付 → **r2 14:49 返修**（用户反馈“textures too harsh, not realistic”） → world-builder 14:50–14:52 重接 / 重拍。
