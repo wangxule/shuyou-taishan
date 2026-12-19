@@ -29,10 +29,13 @@ const FULL_OVERRIDES: Record<string, WorldCinemaShot[]> = {
     { camera: 'lookback', role: '回望', source: 'shibapan' },
   ],
   nantianmen: [
+    // M9 warp: the two nantianmen alias close cameras are distorted by the shibapan warp
+    // (marble slabs / hairpin). Use safe shibapan-owner cameras only; same count (5):
+    // wide → slow18 → 升仙坊 → tight18 仰望 → lookback.
     { camera: 'overview', role: '俯瞰', source: 'shibapan' },
+    { camera: 'slow18', role: '推近', source: 'shibapan' },
+    { camera: 'shengxianfang', role: '推近', source: 'shibapan' },
     { camera: 'tight18', role: '仰望', source: 'shibapan' },
-    { camera: 'nantianmen', role: '推近', source: 'nantianmen' },
-    { camera: 'nantianmen_close', role: '细看', source: 'nantianmen' },
     { camera: 'lookback', role: '回望', source: 'shibapan' },
   ],
 }

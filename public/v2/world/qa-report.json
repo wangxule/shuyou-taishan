@@ -1,10 +1,10 @@
 {
  "schemaVersion": "m8-world-assets-qa-1.0",
- "generatedAt": "2026-12-19T01:10:38.291Z",
+ "generatedAt": "2026-12-19T01:59:23.518Z",
  "complete": true,
  "overall": {
   "pass": true,
-  "checks": "18/18"
+  "checks": "26/26"
  },
  "checks": [
   {
@@ -30,7 +30,7 @@
   {
    "id": "anchors-equal-placement",
    "ok": true,
-   "detail": "all anchors copied from world-placement.json"
+   "detail": "placementAnchor equals world-placement.json for all 26 (warped anchors carry placementAnchor)"
   },
   {
    "id": "trail-centerline-deviation<=0.3m",
@@ -73,24 +73,64 @@
    "detail": "all lod0ExcludedNodes are placement keep names"
   },
   {
-   "id": "terrain-blend-no-nantianmen-collapse",
-   "ok": true,
-   "detail": "Nantianmen band blended 1416 m vs raw DEM 1429.62 m (must stay >=1410 m and within 20 m)"
-  },
-  {
    "id": "terrain-blend-exclusions-recorded",
    "ok": true,
    "detail": "shengxianfang excluded from terrain anchors list"
   },
   {
-   "id": "terrain-blend-shibapan-fitted",
+   "id": "hike-terrain-anchors",
    "ok": true,
-   "detail": "shibapan fitted hint 1249 m / r120 present: blended at anchor = 1249.0 m (anchor base 1146)"
+   "detail": "terrain-anchors-hike.json: 920 anchors, chain r3 / flank r10 / gate r18"
   },
   {
-   "id": "shibapan-lod0-exposure>=55",
+   "id": "hike-trail-centerline-deviation<=0.3m",
    "ok": true,
-   "detail": "LOD0 sampled verts at/above blended terrain: 57% (final fitted-hint config was 57%)"
+   "detail": "max 0.2803 m over 873 centerline points"
+  },
+  {
+   "id": "hike-trail-vertex-deviation<=0.3m",
+   "ok": true,
+   "detail": "max 0.2803 m"
+  },
+  {
+   "id": "hike-terrain-conforms-centerline",
+   "ok": true,
+   "detail": "hike blended terrain vs centerline elevation along 十八盘: max |Δ| 3.70 m"
+  },
+  {
+   "id": "hike-terrain-differs-from-tour",
+   "ok": true,
+   "detail": "hike hint radii (r3/r10/r18) differ from tour r20 terrain: max |Δ| 5.01 m along centerline (s 8500-8890)"
+  },
+  {
+   "id": "shibapan-warp-applied",
+   "ok": true,
+   "detail": "M9 path-warp applied; LOD0 exposure 78.5% at effective r20 corridor (09:43 clean look; runtime clamp1) chains 320 + flank 576"
+  },
+  {
+   "id": "shibapan-flank-hints",
+   "ok": true,
+   "detail": "top flank side hints: 576 (4 m spacing, offsets 8/16/24, r20)"
+  },
+  {
+   "id": "shibapan-terrain-conforms-centerline",
+   "ok": true,
+   "detail": "blended terrain vs centerline elevation along 十八盘: max |Δ| 8.75 m"
+  },
+  {
+   "id": "shibapan-gate-on-terrain",
+   "ok": true,
+   "detail": "gate+terrace sampled verts at/above blended terrain: 100%"
+  },
+  {
+   "id": "shibapan-cameras-above-terrain",
+   "ok": true,
+   "detail": "min camera height above blended terrain: 0.8 m (14/14)"
+  },
+  {
+   "id": "shibapan-warp-anchors-aligned",
+   "ok": true,
+   "detail": "4 model anchors map to centerline anchor distances [8251.5,8471.3,8735.6,8890.1]"
   },
   {
    "id": "clip-seam-fallback-all",
@@ -1099,27 +1139,27 @@
   {
    "id": "shibapan",
    "anchor": {
-    "x": -2189.646,
-    "z": -6472.635,
-    "baseElevationM": 1146,
+    "x": -2186.4,
+    "z": -6468.8,
+    "baseElevationM": 1165.8,
     "yawDeg": 27.909
    },
    "demAtAnchorM": 1274.67,
    "baseMinusDemM": -128.67,
    "territory": "global",
    "terrainPolicyDeclared": "clip-corridor",
-   "blendRadiusHintM": 120
+   "blendRadiusHintM": 20
   },
   {
    "id": "shengxianfang",
    "anchor": {
-    "x": -2259.5,
-    "z": -6649.76,
-    "baseElevationM": 1341,
+    "x": -2262.2,
+    "z": -6651.3,
+    "baseElevationM": 1342.5,
     "yawDeg": 0
    },
-   "demAtAnchorM": 1390.79,
-   "baseMinusDemM": -49.79,
+   "demAtAnchorM": 1393.02,
+   "baseMinusDemM": -50.52,
    "territory": "clip-corridor",
    "terrainPolicyDeclared": "clip-corridor",
    "blendRadiusHintM": 0
@@ -1127,16 +1167,16 @@
   {
    "id": "nantianmen",
    "anchor": {
-    "x": -2359.4,
-    "z": -6741.72,
+    "x": -2359.8,
+    "z": -6740.7,
     "baseElevationM": 1416,
     "yawDeg": 0
    },
-   "demAtAnchorM": 1426.78,
-   "baseMinusDemM": -10.78,
+   "demAtAnchorM": 1426.65,
+   "baseMinusDemM": -10.65,
    "territory": "clip-corridor",
    "terrainPolicyDeclared": "clip-corridor",
-   "blendRadiusHintM": 67
+   "blendRadiusHintM": 20
   },
   {
    "id": "tianjie",
@@ -1872,21 +1912,21 @@
     "Vegetation_Pines",
     "Vegetation_Shrubs"
    ],
-   "lod1BboxKeep": 0.945,
-   "lod0Bytes": 11029868,
-   "lod1Bytes": 1150632,
+   "lod1BboxKeep": 0.933,
+   "lod0Bytes": 11026852,
+   "lod1Bytes": 1150584,
    "bboxWorld": {
     "min": [
-     -2401.326,
-     1145.65,
-     -6856.222
+     -2381.775,
+     1173.929,
+     -6784.875
     ],
     "max": [
-     -2003.787,
+     -2055.116,
      1426.472,
-     -6129.329
+     -6244.072
     ],
-    "radiusM": 437.4
+    "radiusM": 340.2
    },
    "focusCameraId": "overview"
   },
@@ -1910,14 +1950,14 @@
    "lod1Bytes": null,
    "bboxWorld": {
     "min": [
-     -2359.64,
-     1336,
-     -6711.69
+     -2300.21,
+     1337.5,
+     -6689.27
     ],
     "max": [
-     -2283.64,
-     1366,
-     -6635.69
+     -2224.21,
+     1367.5,
+     -6613.27
     ],
     "radiusM": 38
    },
@@ -1943,14 +1983,14 @@
    "lod1Bytes": null,
    "bboxWorld": {
     "min": [
-     -2415.84,
+     -2404.79,
      1411,
-     -6861.35
+     -6785.73
     ],
     "max": [
-     -2325.84,
+     -2314.79,
      1441,
-     -6771.35
+     -6695.73
     ],
     "radiusM": 45
    },
@@ -2182,27 +2222,27 @@
   "vertices": 13535,
   "widthM": 3,
   "apronM": 2.2,
-  "lengthM": 10412.2,
+  "lengthM": 10370.8,
   "centerlineLengthM": 10412.2,
   "centerlineSamples": {
    "count": 873,
    "maxAbsDeviationM": 0.2805,
-   "minAbsDeviationM": 0.2795,
+   "minAbsDeviationM": 0.2798,
    "meanAbsDeviationM": 0.28,
    "thresholdM": 0.3,
    "pass": true
   },
   "allVertices": {
    "maxAbsDeviationM": 0.2805,
-   "minAbsDeviationM": 0.0294,
+   "minAbsDeviationM": 0.0293,
    "pass": true
   },
   "centerlineOfficialMinusDemM": {
    "note": "centerline y is official-contour control (data/v2/geo/hongmen-centerline.json); trail follows the rendered DEM, so this is informational (not a seam error).",
-   "meanM": 9.1,
-   "meanAbsM": 15.89,
-   "p50AbsM": 7.08,
-   "p90AbsM": 43.24,
+   "meanM": 8.92,
+   "meanAbsM": 14.44,
+   "p50AbsM": 5.87,
+   "p90AbsM": 42.03,
    "maxAbsM": 123.14
   },
   "bbox": {
@@ -2442,11 +2482,11 @@
    {
     "id": "shibapan",
     "distM": 8431.2,
-    "trailRow": 2161,
-    "trailX": -2146.23,
-    "trailZ": -6391.49,
-    "terrainY": 1249,
-    "trailY": 1249.28,
+    "trailRow": 2164,
+    "trailX": -2149.1,
+    "trailZ": -6398.55,
+    "terrainY": 1231.47,
+    "trailY": 1231.75,
     "centerlineElevationM": 1228,
     "centerlineDemM": 1229.6,
     "stopAnchorX": -2146.23,
@@ -2455,11 +2495,11 @@
    {
     "id": "shengxianfang",
     "distM": 8732.5,
-    "trailRow": 2244,
-    "trailX": -2259.51,
-    "trailZ": -6649.74,
-    "terrainY": 1338.11,
-    "trailY": 1338.39,
+    "trailRow": 2250,
+    "trailX": -2277.4,
+    "trailZ": -6663.66,
+    "terrainY": 1352.61,
+    "trailY": 1352.89,
     "centerlineElevationM": 1341,
     "centerlineDemM": 1395.5,
     "stopAnchorX": -2259.51,
@@ -2468,11 +2508,11 @@
    {
     "id": "nantianmen",
     "distM": 8890.1,
-    "trailRow": 2284,
-    "trailX": -2360.13,
-    "trailZ": -6741.22,
-    "terrainY": 1416,
-    "trailY": 1416.28,
+    "trailRow": 2297,
+    "trailX": -2361.17,
+    "trailZ": -6774.37,
+    "terrainY": 1408.79,
+    "trailY": 1409.07,
     "centerlineElevationM": 1416,
     "centerlineDemM": 1426.3,
     "stopAnchorX": -2360.13,
@@ -2481,9 +2521,9 @@
    {
     "id": "tianjie",
     "distM": 9248.9,
-    "trailRow": 2381,
-    "trailX": -2162.86,
-    "trailZ": -6737.78,
+    "trailRow": 2393,
+    "trailX": -2152.72,
+    "trailZ": -6764.8,
     "terrainY": 1450,
     "trailY": 1450.28,
     "centerlineElevationM": 1450,
@@ -2494,11 +2534,11 @@
    {
     "id": "bixiaci",
     "distM": 9653.6,
-    "trailRow": 2495,
-    "trailX": -1936.16,
-    "trailZ": -6756.78,
-    "terrainY": 1481.93,
-    "trailY": 1482.21,
+    "trailRow": 2508,
+    "trailX": -1922.61,
+    "trailZ": -6730.85,
+    "terrainY": 1477.96,
+    "trailY": 1478.24,
     "centerlineElevationM": 1477,
     "centerlineDemM": 1477.8,
     "stopAnchorX": -1936.16,
@@ -2507,11 +2547,11 @@
    {
     "id": "tangmoya",
     "distM": 9872.7,
-    "trailRow": 2555,
-    "trailX": -1901.4,
-    "trailZ": -6807.88,
-    "terrainY": 1499.08,
-    "trailY": 1499.36,
+    "trailRow": 2567,
+    "trailX": -1928.41,
+    "trailZ": -6810.31,
+    "terrainY": 1498.67,
+    "trailY": 1498.95,
     "centerlineElevationM": 1490,
     "centerlineDemM": 1493.6,
     "stopAnchorX": -1901.4,
@@ -2520,11 +2560,11 @@
    {
     "id": "wuyueduzun",
     "distM": 10045.6,
-    "trailRow": 2606,
-    "trailX": -1900.08,
-    "trailZ": -6882.42,
-    "terrainY": 1517.25,
-    "trailY": 1517.53,
+    "trailRow": 2617,
+    "trailX": -1914.27,
+    "trailZ": -6903.52,
+    "terrainY": 1521.85,
+    "trailY": 1522.13,
     "centerlineElevationM": 1511,
     "centerlineDemM": 1510.9,
     "stopAnchorX": -1900.08,
@@ -2533,11 +2573,11 @@
    {
     "id": "yuhuangding",
     "distM": 10117.7,
-    "trailRow": 2626,
-    "trailX": -1935.39,
-    "trailZ": -6915.39,
-    "terrainY": 1521.85,
-    "trailY": 1522.13,
+    "trailRow": 2638,
+    "trailX": -1915.03,
+    "trailZ": -6893.35,
+    "terrainY": 1521.24,
+    "trailY": 1521.52,
     "centerlineElevationM": 1532.7,
     "centerlineDemM": 1516.5,
     "stopAnchorX": -1935.39,

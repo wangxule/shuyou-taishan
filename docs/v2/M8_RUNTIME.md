@@ -111,6 +111,25 @@ Playwright 1440×900（SwiftShader）实测：
 - 运行时 reload 复测：terrain-anchors 25 anchors；shibapan 锚点地形 1249、nantianmen 带 1416、天街 1450；点击十八盘 → detail=shibapan state=ready lod0=shibapan,tianjie；0 console error；docs/v2/world-shots/m8-home-shibapan-focus.png 与 m8-home-shibapan-tight18.png 已按最终配置刷新。
 - 代码保留：terrain blend 的 64 m 空间分桶（对 25 hints 无副作用）；运行时只读 anchors[]，不依赖 chain 元数据。
 
+### 6.3 M9 warp 复测（2026-12-19 09:50）
+
+- world-builder 的 M9 path-warp：manifest stops.shibapan.anchor → (-2186.4, 1165.8, -6468.8, yaw 27.909)、labelAnchor [-2218.45,1434.47,-6514.47]、bounds radius 340.2；shengxianfang → (-2262.2,1342.5,-6651.3)；nantianmen → (-2359.8,1416,-6740.7)；focus/camerasWorld 已 warp；terrain-anchors 920 hints（320 centerline chain + 576 flank + shibapan-gate 1416/r18 + 23 regular）；trail 重建。
+- 运行时 reload：hints 920 加载正常（64m bucket 无需改动），home ready ~5.75 s（SwiftShader，正常范围）；26 markers；anchors/labelAnchor/bounds 与 manifest 一致 → 标记投影位置更新（十八盘 label [-2218,1434,-6514]）。
+- 选中验证：十八盘 → focus 相机 [-1720,1641,-6184]→[-2199,1272,-6491] fov56（与 manifest focus 一致）、lod0=shibapan,duisongshan；升仙坊 → detail=shengxianfang lod0=shibapan,duisongshan；南天门 → detail=nantianmen lod0=tianjie,shibapan；full-view 直接点三个 marker 均可（选中 shengxianfang 后其近景下 nantianmen marker 因不在视野隐藏，属正常）。截图 docs/v2/world-shots/m9-home-*.png。
+- 观察：warp 压缩后 summit cluster 更紧：shibapan↔shengxianfang 中心距 22px、nantianmen 距 24/20px（按钮 26px，现有 22px 去重叠阈值下边角有 1–4px 重叠）；full-view 三个 marker 的 locator click 均成功，无阻塞；如需更宽松可把 GrandWorld 去重叠阈值从 22 提到 26（未改，留待 lead 判断）。
+
+### 6.4 M9 半径 clamp 修复（2026-12-19 09:50）
+
+- tour-ui 指出 worldAssets terrainAnchors 的 radiusHintM 之前被 Math.max(20, …) 钳住 → warp chain r=3 / flank r=10 的 hint 被放大，mesh 与 world-builder 用原始半径采样的 trail 不一致（#/hike 8431 处被大块地形挡台阶，8890 处眼位在门墙里）。现已为 Math.max(1, Math.min(400, …))（09:49 落盘、served 已确认 = Math.max(1…)）。tsc 0。
+- 复测 #/hike?stop=shibapan（data-hike-distance=8431）与 #/hike?stop=nantianmen（8890，fresh page）：data-hike-ready=1、0 console error；截图 docs/v2/world-shots/m9-hike-shibapan.png（台阶+栏杆可见，中央为 3 m trail 带）、m9-hike-nantianmen.png（眼位在南天门门洞内）。由 tour-ui 复看确认。
+
+### 6.5 M9 双地形（tour r20 / hike r3-10-18）(2026-12-19 10:00)
+
+- world-builder 短暂把 shibapan hint radii 3/10/18→20 后 #/hike 8431 再次出现大块米色挡板、8890 眼位入墙（已报回）；最终采用双地形：tour 用 terrain-anchors.json r20 + trail.glb；hike 用 terrain-anchors-hike.json（chain r3 / flank r10 / gate r18，920 anchors）+ trail-hike.glb/.json（manifest terrainHike / trailHike）。
+- HikeWorld 已切到 hike variant（hikeUnified: terrainAnchors=clearanceAnchors, trailPath=trail-hike.glb）；HikePage 读取 trail-hike.json / terrain-anchors-hike.json。资源检查：hike 页面实际加载 trail-hike.json、terrain-anchors-hike.json、trail-hike.glb（并仍读 terrain-anchors.json 供 anchors）。
+- 复测 #/hike?stop=shibapan 8431 → 干净（栏杆+侧台阶可见，中央 3m trail 带）；#/hike?stop=nantianmen 8890 → 稳定后（>7s；LOD0 fade 期间截图会显得半透明叠层）为南天门门洞/拱券视角，0 console error。docs/v2/world-shots/m9-hike-shibapan.png / m9-hike-nantianmen.png 更新（nantianmen 用 7.5s 稳定帧）。
+- 注意：hike 截图请等 LOD0 fade 完成（~6–8 s）后再拍，3.5 s 时可能拍到 LOD0/LOD1 交叉淡出叠层。
+
 ## 7. 回退 / 限制
 
 - manifest 不存在：整体回退 legacy（见 §3）。

@@ -74,3 +74,12 @@ now → shotIndex = floor(f*n)（或手动选镜）
 ## 8. 历史文档
 
 - M5/M6 的 StopStage「独立站内画面」描述自 M8 起为历史；全山 139 镜 / 精华 25 镜的数字仍成立，但机位来自 manifest `camerasWorld`、所有画面在同一 UnifiedWorld。`StopStage` / `useTourAssets` 已删除。
+
+
+## M9 warp 后更新（2026-12-19 09:43 manifest）
+
+- world-builder 的 shibapan 路径级 warp 改写了 manifest `camerasWorld`/`focus`（shibapan + aliases shengxianfang / nantianmen；140 相机条目、26 站计数不变）。
+- 原 `nantianmen` / `nantianmen_close` 两个 alias close 机位在 warp 后出现大理石碎块/发夹弯畸变（lead 复查）；`worldCinema.ts` 的 `FULL_OVERRIDES.nantianmen`（= `ESSENCE_OVERRIDES.nantianmen`）改为只用安全的 shibapan-owner 相机，**仍 5 镜**：
+  `overview 俯瞰 → slow18 推近 → shengxianfang 推近 → tight18 仰望 → lookback 回望`（source: shibapan）。
+- 全山 139 镜 / 精华 25 镜不变。实测 `#/tour?stop=nantianmen`（essence）5 镜按上述顺序、`tour-walk grand-lod0=shibapan`、console 0；`#/tour?mode=full&stop=nantianmen` 同序列。
+- 其它序列/相机解析未改；`#/tour` 6:35 默认、全山、picker 仍正常。已重拍 nantianmen 相关截图（`m9-warp2-nantianmen-*.png` 为验证帧；docs 旧 m8 nantianmen 截图代表 pre-warp）。

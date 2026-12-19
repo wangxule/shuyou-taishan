@@ -3,14 +3,15 @@ import { ArrowUpRight, Menu, X } from 'lucide-react'
 import { navigate } from '../lib/hash'
 import { SOURCE_LINKS } from '../lib/constants'
 
-export type ViewName = 'home' | 'tour' | 'routes' | 'atlas' | 'media' | 'pilot'
+export type ViewName = 'home' | 'tour' | 'hike' | 'routes' | 'atlas' | 'media' | 'pilot'
 
 const LINKS: Array<{ view: ViewName; label: string; index: string; href: string }> = [
   { view: 'home', label: '全景', index: '01', href: '/' },
   { view: 'tour', label: '红门朝圣', index: '02', href: '/tour' },
-  { view: 'routes', label: '全山路线', index: '03', href: '/routes' },
-  { view: 'atlas', label: '景点志', index: '04', href: '/atlas' },
-  { view: 'media', label: '影像志', index: '05', href: '/media' },
+  { view: 'hike', label: '键盘徒步', index: '03', href: '/hike' },
+  { view: 'routes', label: '全山路线', index: '04', href: '/routes' },
+  { view: 'atlas', label: '景点志', index: '05', href: '/atlas' },
+  { view: 'media', label: '影像志', index: '06', href: '/media' },
 ]
 
 interface SiteHeaderProps { view: ViewName; overlay: boolean }

@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { isPilotId } from '../v2/pilots'
 
-export type RouteName = 'home' | 'tour' | 'routes' | 'atlas' | 'media' | 'pilot'
+export type RouteName = 'home' | 'tour' | 'hike' | 'routes' | 'atlas' | 'media' | 'pilot'
 
 export interface HashRoute {
   name: RouteName
@@ -57,7 +57,7 @@ export function parseHash(hash: string): HashRoute {
   if (path === 'route') {
     return { name: 'tour', params, raw, redirectTo: withQuery('/tour', params) }
   }
-  if (path === 'tour' || path === 'routes' || path === 'atlas' || path === 'media') {
+  if (path === 'tour' || path === 'hike' || path === 'routes' || path === 'atlas' || path === 'media') {
     return { name: path, params, raw }
   }
   return { name: 'home', params, raw, redirectTo: withQuery('/', params) }

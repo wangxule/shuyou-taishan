@@ -19,7 +19,7 @@ export function SiteFooter() {
           <p>登泰山，见山河。<br />从岱庙的晨钟到玉皇顶的云海，沿红门御道走过四章二十六处胜迹。</p>
           <p className="site-footer__fine">非官方开源数字文旅演示 · 场景为艺术化再现，非测绘产品</p>
         </div>
-        <div className="site-footer__col"><h4>游览</h4><button onClick={() => navigate('/')}>全景</button><button onClick={() => navigate('/tour')}>红门朝圣</button><button onClick={() => navigate('/routes')}>全山路线</button><button onClick={() => navigate('/atlas')}>景点志</button><button onClick={() => navigate('/media')}>影像志</button></div>
+        <div className="site-footer__col"><h4>游览</h4><button onClick={() => navigate('/')}>全景</button><button onClick={() => navigate('/tour')}>红门朝圣</button><button onClick={() => navigate('/hike')}>键盘徒步</button><button onClick={() => navigate('/routes')}>全山路线</button><button onClick={() => navigate('/atlas')}>景点志</button><button onClick={() => navigate('/media')}>影像志</button></div>
         <div className="site-footer__col"><h4>胜迹</h4>{PILGRIM_STOPS.map((stop) => <button key={stop.id} onClick={() => navigate('/pilot/' + stop.id)}>{stop.label}</button>)}</div>
         <div className="site-footer__col"><h4>关于</h4><a href={SOURCE_LINKS.appRepo} target="_blank" rel="noreferrer">GitHub 仓库 <ArrowUpRight size={12} /></a><a href={`${SOURCE_LINKS.appRepo}/blob/main/docs/CREDITS.md`} target="_blank" rel="noreferrer">影像与来源 <ArrowUpRight size={12} /></a><a href={`${SOURCE_LINKS.appRepo}/blob/main/docs/SOURCES.md`} target="_blank" rel="noreferrer">资料出处 <ArrowUpRight size={12} /></a><a href={SOURCE_LINKS.officialSite} target="_blank" rel="noreferrer">泰山风景名胜区官网 <ArrowUpRight size={12} /></a><a href={SOURCE_LINKS.routePage} target="_blank" rel="noreferrer">红门游览路（官方） <ArrowUpRight size={12} /></a></div>
       </div>

@@ -318,7 +318,7 @@ export function loadUnifiedWorldAssets(): Promise<UnifiedWorldAssets | null> {
                 z,
                 baseElevationM: base,
                 demAtAnchorM: num(r.demAtAnchorM),
-                radiusHintM: Math.max(20, Math.min(400, num(r.radiusHintM) ?? 60)),
+                radiusHintM: Math.max(1, Math.min(400, num(r.radiusHintM) ?? 60)),
               })
             }
           }

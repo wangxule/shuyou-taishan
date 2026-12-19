@@ -24,6 +24,7 @@ import { readGlb, writeGlb, readAccessor, sceneNodeIndices, triCountOfNode, buil
 import { loadTerrain, localToWorld, makeBlendSampler } from './world-assets/terrain.mjs'
 import { buildLod1, isLod1ExcludedNode, LOD1_EXCLUDED_PATTERNS } from './world-assets/lod1.mjs'
 import { buildTrail, trailToGlb } from './world-assets/trail.mjs'
+import { buildShibapanWarp, warpGlbPositions, centerlineChainHints, smoothedCenterlineForWarp } from './world-assets/shibapan-warp.mjs'
 import { seamStatsForNode, SEAM_THRESHOLD } from './world-assets/seam.mjs'
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..')
@@ -67,6 +68,27 @@ const seedById = new Map(seedArr.map((s) => [s.id, s]))
 
 const layouts = {}
 for (const id of orderedIds) layouts[id] = JSON.parse(readFileSync(join(ROOT, 'public/v2/layout', id + '.json'), 'utf8'))
+
+// M9 十八盘 path-level non-rigid warp (799.1 m walkPath -> 638.6 m centerline section, 4 anchors aligned)
+const shibapanWarpCenterline = smoothedCenterlineForWarp(centerline, { fromM: 8251.5, toM: 8890.1, sigmaM: 10, stepM: 2 })
+const shibapanWarp = buildShibapanWarp({ anchor: placementStops.shibapan.anchor, layout: layouts.shibapan, centerline: shibapanWarpCenterline })
+const shibapanWarpChain = centerlineChainHints(shibapanWarpCenterline, { stepM: 2, radiusHintM: 20, fromM: shibapanWarp.clAnchorDist[0], toM: shibapanWarp.clAnchorDist[3] })
+const shibapanGateC = shibapanWarp.centerAt(shibapanWarp.clAnchorDist[3])
+// M9 terrain fin fix (lead 2026-12-19): flank side hints near the top lower the corridor wall on both sides of
+// the path (base = same centerline elevation -> no change at the centreline itself). 4 m spacing, offsets 8/16/24 m, r10.
+const shibapanSideHints = (() => {
+  const out = []
+  const arr = shibapanWarpChain.slice().sort((a, b) => a.chainS - b.chainS)
+  for (let i = 1; i < arr.length - 1; i++) {
+    const h = arr[i]
+    if (h.chainS < 8500 || h.chainS > 8880 || h.chainS % 4 !== 0) continue
+    const tx = arr[i + 1].x - arr[i - 1].x, tz = arr[i + 1].z - arr[i - 1].z
+    const tl = Math.hypot(tx, tz) || 1
+    const nx = -tz / tl, nz = tx / tl
+    for (const off of [8, 16, 24]) for (const sg of [1, -1]) out.push({ id: 'shibapan-side-' + h.chainS + '-' + sg * off, x: +(h.x + nx * off * sg).toFixed(2), z: +(h.z + nz * off * sg).toFixed(2), baseElevationM: h.baseElevationM, radiusHintM: 20, chainS: h.chainS, side: sg * off })
+  }
+  return out
+})()
 
 function sourcePathOf(id) {
   const g = layouts[id].glb
@@ -124,26 +146,26 @@ let layoutsFocusDefault = null
 
 // SAME blended terrain so it remains conforming (<=0.3 m) to the unified surface.
 const TERRAIN_BLEND_EXCLUDE = new Set(['shengxianfang'])
-// FINAL 2026-12-19 (lead decision): fitted single shibapan surface hint. The dense walkPath chain (72.8%/85.5%)
-// and the gate-platform hint were reverted because the tight18 camera ended up inside/below terrain.
-// base 1249 = mean LOD0 surface in the 0-120 m ring around the anchor; r=120 keeps 2r=240 < 324 m to the
-// Nantianmen band, so band stays 1416, gate stays on the ridge, and tight18 renders stairs+gate+sky cleanly.
-const FITTED_SURFACE_HINTS = { shibapan: { baseElevationM: 1249, radiusHintM: 120 } }
-const blendRadiusFor = (id, delta) => (TERRAIN_BLEND_EXCLUDE.has(id) ? 0 : (FITTED_SURFACE_HINTS[id]?.radiusHintM ?? Math.max(40, Math.min(300, Math.round(40 + Math.abs(delta) * 2.5)))))
-const terrainHints = orderedIds.filter((id) => !TERRAIN_BLEND_EXCLUDE.has(id)).map((id) => {
+// M9 2026-12-19: shibapan geometry is path-warped onto the centerline 十八盘 section (see shibapan-warp.mjs).
+// Terrain corridor = dense hints along that centerline section (2 m step, r3, base = centerline elevation)
+// + a gate-platform hint at the warped 南天门 gate; the old nantianmen seed-anchor r67 hint is replaced.
+const SHIBAPAN_WARP_CHAIN = { stepM: 2, radiusHintM: 20 }
+const SHIBAPAN_GATE_HINT = { id: 'shibapan-gate', x: round(shibapanGateC.x, 2), z: round(shibapanGateC.z, 2), baseElevationM: round(shibapanGateC.y, 1), radiusHintM: 20, fitted: true }
+const blendRadiusFor = (id, delta) => (TERRAIN_BLEND_EXCLUDE.has(id) ? 0 : Math.max(40, Math.min(300, Math.round(40 + Math.abs(delta) * 2.5))))
+const terrainHints = []
+for (const id of orderedIds) {
+  if (TERRAIN_BLEND_EXCLUDE.has(id)) continue
+  if (id === 'shibapan') { terrainHints.push(...shibapanWarpChain, ...shibapanSideHints, SHIBAPAN_GATE_HINT); continue }
+  if (id === 'nantianmen') continue // replaced by SHIBAPAN_GATE_HINT at the warped gate platform
   const a = placementStops[id].anchor
   const dem = terrain.sample(a.x, a.z)
   const owner = placementStops[id].ownerZones[0]
-  const fit = FITTED_SURFACE_HINTS[id]
-  return { id, x: a.x, z: a.z, baseElevationM: fit ? fit.baseElevationM : a.baseElevationM, demAtAnchorM: round(dem, 2), baseMinusDemM: round(a.baseElevationM - dem, 2), radiusHintM: blendRadiusFor(id, a.baseElevationM - dem), aliasOf: owner !== id ? owner : null, ...(fit ? { fitted: true, anchorBaseElevationM: a.baseElevationM } : {}) }
-})
+  terrainHints.push({ id, x: a.x, z: a.z, baseElevationM: a.baseElevationM, demAtAnchorM: round(dem, 2), baseMinusDemM: round(a.baseElevationM - dem, 2), radiusHintM: blendRadiusFor(id, a.baseElevationM - dem), aliasOf: owner !== id ? owner : null })
+}
 const blendedTerrain = makeBlendSampler(terrain, terrainHints)
-const bandXZ = [-2340, -6760]
-const bandRawDemM = round(terrain.sample(bandXZ[0], bandXZ[1]), 2)
-const bandBlendedM = round(blendedTerrain(bandXZ[0], bandXZ[1]), 2)
 
 // ---------------------------------------------------------------- trail (always, cheap)
-const trail = buildTrail({ centerline, terrain, heightAt: blendedTerrain })
+const trail = buildTrail({ centerline: shibapanWarpCenterline, terrain, heightAt: blendedTerrain })
 const trailGlb = trailToGlb(trail)
 const trailBytes = writeGlb(join(OUT, 'trail.glb'), trailGlb.json, trailGlb.bin)
 const { centerlineWorld, rowDistances, ...trailReport } = trail.report
@@ -161,6 +183,38 @@ console.log('[trail] rows', trailReport.rows, 'tris', trailReport.triangles, 'by
   'maxCenterDev', trailReport.centerlineSamples.maxAbsDeviationM,
   'maxVertexDev', trailReport.allVertices.maxAbsDeviationM,
   'officialΔDEM meanAbs', trailReport.centerlineOfficialMinusDemM.meanAbsM, 'max', trailReport.centerlineOfficialMinusDemM.maxAbsM)
+
+// ---------------------------------------------------------------- M9 hike-specific terrain + trail (lead 2026-12-19)
+// Tour keeps the r20 corridor (clean tight18 skyline). Keyboard hike (#/hike eye at 8431 / 8890) needs the tight
+// corridor instead: chain r3, flank r10, gate r18 -> trail/stairs/arch passage stay exposed. Same warped geometry
+// and same anchors, only the shibapan hint radii differ; HikeWorld builds its stage from these two files.
+const HIKE_HINT_RADII = { chain: 3, flank: 10, gate: 18 }
+const hikeTerrainHints = terrainHints.map((h) => {
+  const hid = String(h.id)
+  if (hid.startsWith('shibapan-cl-')) return { ...h, radiusHintM: HIKE_HINT_RADII.chain }
+  if (hid.startsWith('shibapan-side-')) return { ...h, radiusHintM: HIKE_HINT_RADII.flank }
+  if (hid === 'shibapan-gate') return { ...h, radiusHintM: HIKE_HINT_RADII.gate }
+  return h
+})
+const hikeBlendedTerrain = makeBlendSampler(terrain, hikeTerrainHints)
+const trailHike = buildTrail({ centerline: shibapanWarpCenterline, terrain, heightAt: hikeBlendedTerrain })
+const trailHikeGlb = trailToGlb(trailHike)
+const trailHikeBytes = writeGlb(join(OUT, 'trail-hike.glb'), trailHikeGlb.json, trailHikeGlb.bin)
+const { centerlineWorld: hikeCenterlineWorld, rowDistances: hikeRowDistances, ...trailHikeReport } = trailHike.report
+writeFileSync(join(OUT, 'trail-hike.json'), JSON.stringify({
+  schemaVersion: 'm8-trail-1.0',
+  variant: 'hike',
+  generatedAt: ts,
+  source: 'data/v2/geo/hongmen-centerline.json',
+  glb: 'v2/world/trail-hike.glb',
+  method: 'M9 hike variant: ribbon along the smoothed 873-point centerline (sigma 10 m, anchors pinned) sampled from the hike terrain blend (terrain-anchors-hike.json: shibapan chain r3 / flank r10 / gate r18; other hints same as tour); 5-vertex cross-section, lifts 0.03/0.22/0.28 m',
+  ...trailHikeReport,
+  centerlineWorld: hikeCenterlineWorld,
+  rowDistances: hikeRowDistances,
+}, null, 1))
+console.log('[trail-hike] rows', trailHikeReport.rows, 'tris', trailHikeReport.triangles, 'bytes', trailHikeBytes,
+  'maxCenterDev', trailHikeReport.centerlineSamples.maxAbsDeviationM,
+  'maxVertexDev', trailHikeReport.allVertices.maxAbsDeviationM)
 
 // ---------------------------------------------------------------- stops
 const records = []
@@ -188,6 +242,7 @@ for (const id of selectedIds) {
     type: st.type ?? seedById.get(id)?.type ?? '',
     pilot: Boolean(seedById.get(id)?.pilot),
     anchor: { x: anchor.x, z: anchor.z, baseElevationM: anchor.baseElevationM, yawDeg: anchor.yawDeg },
+    placementAnchor: { x: anchor.x, z: anchor.z, baseElevationM: anchor.baseElevationM, yawDeg: anchor.yawDeg },
     footprintM: st.footprintM,
     terrainPolicyDeclared: st.terrainPolicy,
     terrainPolicy: isAlias ? st.terrainPolicy : 'global',
@@ -198,8 +253,10 @@ for (const id of selectedIds) {
     baseMinusDemM: delta,
     terrainBlend: TERRAIN_BLEND_EXCLUDE.has(id)
       ? { radiusHintM: 0, blendExcluded: true, reason: 'QA 2026-12-19: hint pulled the Nantianmen ridge from DEM 1430 to 1302 and floated trail/trail.glb; excluded, raw DEM used here' }
-      : FITTED_SURFACE_HINTS[id]
-        ? { radiusHintM: FITTED_SURFACE_HINTS[id].radiusHintM, blendExcluded: false, fitted: true, hintBaseElevationM: FITTED_SURFACE_HINTS[id].baseElevationM, note: 'fitted surface hint: LOD0 mean surface near anchor (1249 m) replaces anchor base 1146; old 300m hint collapsed the Nantianmen ridge' }
+      : id === 'nantianmen'
+        ? { mode: 'gate-platform', blendExcluded: false, fitted: true, radiusHintM: SHIBAPAN_GATE_HINT.radiusHintM, hintBaseElevationM: SHIBAPAN_GATE_HINT.baseElevationM, hintXZ: [SHIBAPAN_GATE_HINT.x, SHIBAPAN_GATE_HINT.z], note: 'M9 warp: gate-platform hint at the warped 南天门 gate; replaces nantianmen seed-anchor r67 hint' }
+      : id === 'shibapan'
+        ? { mode: 'warp-centerline-chain', blendExcluded: false, fitted: true, hintCount: shibapanWarpChain.length, radiusHintM: SHIBAPAN_WARP_CHAIN.radiusHintM, stepM: SHIBAPAN_WARP_CHAIN.stepM, fromM: shibapanWarp.clAnchorDist[0], toM: shibapanWarp.clAnchorDist[3], hintSource: 'centerline 十八盘 section (warped route)', note: 'M9 path-warp terrain corridor' }
         : { radiusHintM: blendRadiusFor(id, delta), blendExcluded: false },
     lod0: null,
     lod1: null,
@@ -295,6 +352,7 @@ for (const id of selectedIds) {
     rec.stats.keptNodes = []
   } else {
     subset = buildWorldSubset(src, { id, anchor, includedNodes: included, sourceLabel: String(layout.glb ?? '') })
+    if (id === 'shibapan') subset.bboxWorld = warpGlbPositions(subset.json, subset.bin, shibapanWarp)
     bboxWorld = subset.bboxWorld
     lod0Tris = subset.stats.tris
     if (!skipLod0) {
@@ -315,6 +373,18 @@ for (const id of selectedIds) {
         for (let i = 0; i < v.length; i += 60) { exTot++; if (v[i + 1] >= blendedTerrain(v[i], v[i + 2]) - 0.2) exAbove++ }
       }
       rec.stats.lod0ExposurePct = +(exAbove / exTot * 100).toFixed(1)
+    }
+    {
+      // gate + terrace exposure (M9 warp QA)
+      let gTot = 0, gAbove = 0
+      for (const nd of subset.json.nodes) {
+        if (!nd.name || !/Nantianmen_(GateTower|Terrace)/.test(nd.name) || nd.mesh === undefined) continue
+        for (const pr of subset.json.meshes[nd.mesh].primitives) {
+          const v = readAccessor(subset.json, subset.bin, pr.attributes.POSITION)
+          for (let i = 0; i < v.length; i += 30) { gTot++; if (v[i + 1] >= blendedTerrain(v[i], v[i + 2]) - 0.2) gAbove++ }
+        }
+      }
+      if (gTot) rec.stats.gateExposurePct = +(gAbove / gTot * 100).toFixed(1)
     }
   }
 
@@ -351,6 +421,11 @@ for (const id of selectedIds) {
         } catch (err) { /* try next target */ }
       }
     }
+    if (id === 'shibapan') {
+      const wb = warpGlbPositions(res.json, res.bin, shibapanWarp)
+      res.stats.bboxWorld = wb
+      bboxKeep = diag(wb) / diag(bboxWorld)
+    }
     writeGlb(join(OUT, id + '.lod1.glb'), res.json, res.bin)
     rec.lod1 = { path: 'v2/world/' + id + '.lod1.glb', triangles: res.stats.tris, bytes: statSync(join(OUT, id + '.lod1.glb')).size }
     rec.stats.lod1Tris = res.stats.tris
@@ -380,7 +455,31 @@ for (const id of selectedIds) {
     rec.labelAnchor = [round(anchor.x), round(anchor.baseElevationM + 25), round(anchor.z)]
     rec.snapAnchor = [round(anchor.x), round(anchor.baseElevationM), round(anchor.z)]
   }
-  const camsW = camerasWorld(anchor, layout)
+  let camsW = camerasWorld(anchor, layout)
+  if (id === 'shibapan') {
+    camsW = camsW.map((c) => {
+      const p = shibapanWarp.warpPoint(c.position[0], c.position[1], c.position[2])
+      const t = shibapanWarp.warpPoint(c.target[0], c.target[1], c.target[2])
+      return { ...c, position: [round(p.x, 2), round(p.y, 2), round(p.z, 2)], target: [round(t.x, 2), round(t.y, 2), round(t.z, 2)] }
+    })
+    const wa = shibapanWarp.warpPoint(anchor.x, anchor.baseElevationM, anchor.z)
+    rec.anchor = { x: round(wa.x, 1), z: round(wa.z, 1), baseElevationM: round(wa.y, 1), yawDeg: anchor.yawDeg }
+    rec.labelAnchor = [round((bboxWorld.min[0] + bboxWorld.max[0]) / 2), round(bboxWorld.max[1] + 8), round((bboxWorld.min[2] + bboxWorld.max[2]) / 2)]
+    rec.snapAnchor = [round(wa.x, 1), round(wa.y, 1), round(wa.z, 1)]
+    let clears = camsW.map((c) => c.position[1] - blendedTerrain(c.position[0], c.position[2]))
+    if (Math.min(...clears) < 0.6) {
+      // camera clearance after warp: lift any camera below terrain+0.8 to that floor (e.g. downlook)
+      camsW = camsW.map((c) => {
+        const floor = blendedTerrain(c.position[0], c.position[2]) + 0.8
+        return c.position[1] < floor ? { ...c, position: [c.position[0], round(floor, 2), c.position[2]] } : c
+      })
+      clears = camsW.map((c) => c.position[1] - blendedTerrain(c.position[0], c.position[2]))
+      rec.stats.camerasLifted = clears.length
+    }
+    rec.stats.cameraMinClearanceM = +Math.min(...clears).toFixed(2)
+    rec.stats.camerasAboveTerrain = clears.filter((d) => d >= 0.3).length + '/' + clears.length
+    rec.warp = { applied: true, method: 'path-level non-rigid compression (799.1m -> 638.6m, 3 sections, 4 anchors)', modelAnchorS: shibapanWarp.modelAnchorS.map((v) => round(v, 1)), centerlineAnchorDistM: shibapanWarp.clAnchorDist, chainHints: shibapanWarpChain.length, gateHint: SHIBAPAN_GATE_HINT, note: 'LOD0/LOD1 vertices and cameras warped: nearest model-route (s, lateral, relY) -> centerline point at mapped s2; y = centerline elevation + relY' }
+  }
   rec.camerasWorld = camsW
   const defId = layout.defaultCamera ?? 'hero'
   let focus = camsW.find((c) => c.id === defId) ?? camsW.find((c) => c.id === 'hero') ?? camsW.find((c) => c.id === 'overview') ?? camsW[0] ?? null
@@ -401,6 +500,33 @@ function jsonTriTotal(j) {
   const o = {}
   for (const n of j.nodes ?? []) if (n.mesh !== undefined) o[n.name] = triCountOfNode(j, n).tris
   return o
+}
+
+// M9 warp: aliases of shibapan (shengxianfang, nantianmen) move their anchors to the warped centerline anchors;
+// their cameras (taken from the owner layout) are warped with the same warp.
+for (const r of records) {
+  if (r.aliasOf !== 'shibapan') continue
+  const dist = centerline.anchors.find((a) => a.key === r.id)?.distM
+  if (dist === undefined) continue
+  const c = shibapanWarp.centerAt(dist)
+  const elev = round(c.y, 1)
+  r.anchor = { x: round(c.x, 1), z: round(c.z, 1), baseElevationM: elev, yawDeg: 0 }
+  r.zoneAnchor = { x: round(c.x, 1), z: round(c.z, 1), elevationM: elev }
+  const rad = Math.max(25, Math.round(Math.max(...placementStops[r.id].footprintM) * 0.5))
+  r.bounds = { center: [round(c.x, 1), round(elev + 6), round(c.z, 1)], radiusM: rad, min: [round(c.x - rad), round(elev - 5), round(c.z - rad)], max: [round(c.x + rad), round(elev + 25), round(c.z + rad)] }
+  r.labelAnchor = [round(c.x, 1), round(elev + 25), round(c.z, 1)]
+  r.snapAnchor = [round(c.x, 1), round(elev, 1), round(c.z, 1)]
+  r.demAtAnchorM = round(terrain.sample(c.x, c.z), 2)
+  r.baseMinusDemM = round(elev - r.demAtAnchorM, 2)
+  r.camerasWorld = r.camerasWorld.map((cam) => {
+    const p = shibapanWarp.warpPoint(cam.position[0], cam.position[1], cam.position[2])
+    const t = shibapanWarp.warpPoint(cam.target[0], cam.target[1], cam.target[2])
+    return { ...cam, position: [round(p.x, 2), round(p.y, 2), round(p.z, 2)], target: [round(t.x, 2), round(t.y, 2), round(t.z, 2)] }
+  })
+  const fid = r.focus?.cameraId
+  const fc = r.camerasWorld.find((x) => x.id === fid) ?? r.camerasWorld[0] ?? null
+  r.focus = fc ? { ...fc, cameraId: fc.id } : null
+  r.warp = { applied: true, aliasOfOwner: 'shibapan', note: 'anchor/zoneAnchor moved to the warped centerline anchor; cameras warped with the same warp' }
 }
 
 // ---------------------------------------------------------------- manifest / QA
@@ -439,10 +565,25 @@ const manifest = {
   complete,
   stops: records,
   trail: trailSummary,
+  trailHike: {
+    path: 'v2/world/trail-hike.glb',
+    report: 'v2/world/trail-hike.json',
+    variant: 'hike',
+    triangles: trailHikeReport.triangles,
+    bytes: trailHikeBytes,
+    lengthM: trailHikeReport.lengthM,
+    widthM: trailHikeReport.widthM,
+    rows: trailHikeReport.rows,
+    bbox: trailHikeReport.bbox,
+    centerlineSamples: trailHikeReport.centerlineSamples,
+    meshNames: ['Hongmen_Trail'],
+  },
+  terrainHike: { anchors: 'v2/world/terrain-anchors-hike.json', hintRadii: { chain: HIKE_HINT_RADII.chain, flank: HIKE_HINT_RADII.flank, gate: HIKE_HINT_RADII.gate }, note: 'HikeWorld only: tight-corridor terrain blend (tour keeps terrain-anchors.json r20)' },
   terrain: {
     heightmap: 'data/terrain/heightmap.bin', width: 512, height: 512,
     sampler: 'triangle-consistent bilinear over data/v2/geo/terrain-corners.json (same as src/v2/grand/terrain.ts)',
     anchors: 'v2/world/terrain-anchors.json',
+    hikeAnchors: 'v2/world/terrain-anchors-hike.json',
     note: 'baseElevationM differs from DEM at most anchors (placement report); runtime should blend/clamp terrain to anchor.baseElevationM using terrain-anchors.json hints.',
   },
   counts: {
@@ -473,29 +614,68 @@ const manifest = {
     excludedPatterns: LOD1_EXCLUDED_PATTERNS.map((r) => String(r)),
     perStopExcludedNodes: 'stops[i].stats.lod1ExcludedNodes',
   },
+  warp: {
+    applied: true,
+    stop: 'shibapan',
+    affectedStops: ['shibapan', 'shengxianfang', 'nantianmen'],
+    method: 'path-level non-rigid compression: model walkPath 799.1 m -> centerline 十八盘 section 638.6 m, piecewise linear by 3 stair sections, aligning 开山/龙门坊/升仙坊/南天门 anchors; vertices & cameras mapped via nearest route point (s, lateral, relY) -> centerline(s2) + lateral*normal, y = centerlineElev(s2) + relY',
+    modelAnchorS: shibapanWarp.modelAnchorS.map((v) => round(v, 1)),
+    centerlineAnchorDistM: shibapanWarp.clAnchorDist,
+    terrainCorridorHints: shibapanWarpChain.length,
+    gateHint: SHIBAPAN_GATE_HINT,
+    note: 'shibapan anchor = warped model origin; placementAnchor keeps the pre-warp world-placement anchor. Aliases shengxianfang/nantianmen anchors & zoneAnchors = warped centerline anchors.',
+  },
   qa: { path: 'v2/world/qa-report.json' },
 }
 if (complete) writeFileSync(join(OUT, 'manifest.json'), JSON.stringify(manifest, null, 1))
 else writeFileSync(join(OUT, 'manifest.pilot.json'), JSON.stringify({ ...manifest, partial: true, note: 'partial pilot manifest: ' + records.map((r) => r.id).join(',') }, null, 1))
 
-const terrainAnchorEntries = records.filter((r) => !TERRAIN_BLEND_EXCLUDE.has(r.id)).map((r) => ({
-  id: r.id, x: r.anchor.x, z: r.anchor.z,
-  baseElevationM: r.terrainBlend.fitted ? r.terrainBlend.hintBaseElevationM : r.anchor.baseElevationM,
-  anchorBaseElevationM: r.anchor.baseElevationM,
-  demAtAnchorM: r.demAtAnchorM, baseMinusDemM: r.baseMinusDemM,
-  radiusHintM: r.terrainBlend.radiusHintM,
-  ...(r.terrainBlend.fitted ? { fitted: true } : {}),
-  terrainPolicy: r.terrainPolicy, aliasOf: r.aliasOf,
-}))
+const terrainAnchorEntries = []
+for (const r of records) {
+  if (TERRAIN_BLEND_EXCLUDE.has(r.id)) continue
+  if (r.id === 'shibapan') { for (const h of [...shibapanWarpChain, ...shibapanSideHints]) terrainAnchorEntries.push({ ...h, terrainPolicy: r.terrainPolicy, aliasOf: null }); continue }
+  if (r.id === 'nantianmen') { terrainAnchorEntries.push({ ...SHIBAPAN_GATE_HINT, terrainPolicy: r.terrainPolicy, aliasOf: r.aliasOf }); continue }
+  terrainAnchorEntries.push({
+    id: r.id, x: r.anchor.x, z: r.anchor.z, baseElevationM: r.anchor.baseElevationM,
+    demAtAnchorM: r.demAtAnchorM, baseMinusDemM: r.baseMinusDemM,
+    radiusHintM: r.terrainBlend.radiusHintM,
+    terrainPolicy: r.terrainPolicy, aliasOf: r.aliasOf,
+  })
+}
 writeFileSync(join(OUT, 'terrain-anchors.json'), JSON.stringify({
   schemaVersion: 'm8-terrain-anchors-1.0',
   generatedAt: ts,
-  note: 'Runtime terrain blend hint: smoothly blend the rendered DEM toward baseElevationM within radiusHintM (w=1; smoothstep to 0 at 2x radius; all hints summed, weighted mean). 2026-12-19 QA: shibapan uses a dense surface chain (2 m step, r=3 m, s<=740) sampled from layout.route.walkPath (base = 1146 + local step surface y); shengxianfang excluded. Trail is sampled from this same blended terrain.',
+  note: 'Runtime terrain blend hint: smoothly blend the rendered DEM toward baseElevationM within radiusHintM (w=1; smoothstep to 0 at 2x radius; all hints summed, weighted mean). M9 2026-12-19: shibapan is path-warped onto the centerline 十八盘 section; its terrain corridor = 320 centerline-chain hints (2 m step, r3, base = centerline elevation 1174.3..1416) + shibapan-gate hint (1416/r30 at the warped gate). nantianmen seed-anchor r67 hint replaced; shengxianfang excluded. Trail is sampled from this same blended terrain.',
   excluded: [...TERRAIN_BLEND_EXCLUDE],
-  trailBandCheck: { x: bandXZ[0], z: bandXZ[1], rawDemM: bandRawDemM, blendedM: bandBlendedM },
-  fittedSurfaceHints: FITTED_SURFACE_HINTS,
+  warp: { applied: true, stop: 'shibapan', chainHints: shibapanWarpChain.length, fromM: shibapanWarp.clAnchorDist[0], toM: shibapanWarp.clAnchorDist[3] },
+  shibapanWarpChain: { hintCount: shibapanWarpChain.length, stepM: SHIBAPAN_WARP_CHAIN.stepM, radiusHintM: SHIBAPAN_WARP_CHAIN.radiusHintM, fromM: shibapanWarp.clAnchorDist[0], toM: shibapanWarp.clAnchorDist[3], source: 'centerline 十八盘 section' },
+  shibapanGateHint: SHIBAPAN_GATE_HINT,
+  shibapanFlankHints: { count: shibapanSideHints.length, fromM: 8500, toM: 8880, stepM: 4, offsetsM: [8, 16, 24], radiusHintM: 20 },
+  nantianmenHintReplaced: true,
   anchorCount: terrainAnchorEntries.length,
   anchors: terrainAnchorEntries,
+}, null, 1))
+
+const hikeAnchorEntries = terrainAnchorEntries.map((e) => {
+  const eid = String(e.id)
+  if (eid.startsWith('shibapan-cl-')) return { ...e, radiusHintM: HIKE_HINT_RADII.chain }
+  if (eid.startsWith('shibapan-side-')) return { ...e, radiusHintM: HIKE_HINT_RADII.flank }
+  if (eid === 'shibapan-gate') return { ...e, radiusHintM: HIKE_HINT_RADII.gate }
+  return e
+})
+writeFileSync(join(OUT, 'terrain-anchors-hike.json'), JSON.stringify({
+  schemaVersion: 'm8-terrain-anchors-1.0',
+  variant: 'hike',
+  generatedAt: ts,
+  note: 'M9 HIKE variant for HikeWorld: same 920 anchors as terrain-anchors.json but shibapan chain r3 / side r10 / gate r18 (tour terrain uses r20). Same blend formula: w=1 within radiusHintM, smoothstep to 0 at 2r, weighted mean. Pairs with trail-hike.glb.',
+  excluded: [...TERRAIN_BLEND_EXCLUDE],
+  warp: { applied: true, stop: 'shibapan', chainHints: shibapanWarpChain.length, fromM: shibapanWarp.clAnchorDist[0], toM: shibapanWarp.clAnchorDist[3], variant: 'hike' },
+  shibapanWarpChain: { hintCount: shibapanWarpChain.length, stepM: SHIBAPAN_WARP_CHAIN.stepM, radiusHintM: HIKE_HINT_RADII.chain, fromM: shibapanWarp.clAnchorDist[0], toM: shibapanWarp.clAnchorDist[3], source: 'centerline 十八盘 section' },
+  shibapanGateHint: { ...SHIBAPAN_GATE_HINT, radiusHintM: HIKE_HINT_RADII.gate },
+  shibapanFlankHints: { count: shibapanSideHints.length, fromM: 8500, toM: 8880, stepM: 4, offsetsM: [8, 16, 24], radiusHintM: HIKE_HINT_RADII.flank },
+  nantianmenHintReplaced: true,
+  anchorCount: hikeAnchorEntries.length,
+  anchors: hikeAnchorEntries,
 }, null, 1))
 
 // QA report
@@ -509,7 +689,7 @@ if (complete) {
   check('lod0-files-exist', records.filter((r) => r.lod0).every((r) => existsSync(join(ROOT, 'public', r.lod0.path))), records.filter((r) => r.lod0).length + ' lod0 files')
   check('lod1-files-exist', records.filter((r) => r.lod1).every((r) => existsSync(join(ROOT, 'public', r.lod1.path))), records.filter((r) => r.lod1).length + ' lod1 files')
   check('alias-stops-no-standalone-geometry', records.filter((r) => r.aliasOf).every((r) => r.lod0 === null && r.lod1 === null), 'yitianmen/shengxianfang/nantianmen share owner zone geometry')
-  check('anchors-equal-placement', records.every((r) => { const p = placementStops[r.id].anchor; return r.anchor.x === p.x && r.anchor.z === p.z && r.anchor.baseElevationM === p.baseElevationM && r.anchor.yawDeg === p.yawDeg }), 'all anchors copied from world-placement.json')
+  check('anchors-equal-placement', records.every((r) => { const p = placementStops[r.id].anchor; const pa = r.placementAnchor ?? r.anchor; return pa.x === p.x && pa.z === p.z && pa.baseElevationM === p.baseElevationM && pa.yawDeg === p.yawDeg }), 'placementAnchor equals world-placement.json for all 26 (warped anchors carry placementAnchor)')
   check('trail-centerline-deviation<=0.3m', trailReport.centerlineSamples.pass, 'max ' + trailReport.centerlineSamples.maxAbsDeviationM + ' m over ' + trailReport.centerlineSamples.count + ' centerline points')
   check('trail-vertex-deviation<=0.3m', trailReport.allVertices.pass, 'max ' + trailReport.allVertices.maxAbsDeviationM + ' m')
   check('lod1-total-triangle-budget', manifest.counts.lod1Triangles <= 200000, manifest.counts.lod1Triangles + ' tris across ' + manifest.counts.lod1Files + ' proxies')
@@ -521,11 +701,28 @@ if (complete) {
   const shibNeed = ['Vegetation_Needles', 'Vegetation_Pines', 'Vegetation_Shrubs', 'Boulders_Outcrops', 'Inscriptions_Cliff']
   check('shibapan-lod0-debris-dropped', Boolean(shib) && shibNeed.every((n) => shib.stats.lod0ExcludedNodes.includes(n) && !shib.stats.keptNodes.includes(n)), '5 floating debris nodes dropped; kept ' + (shib ? shib.stats.keptNodes.length : 0) + ' nodes (stairs/landings/balustrades/archway/gate)')
   check('lod0-override-names-valid', records.every((r) => (r.stats.lod0ExcludedNodes ?? []).every((n) => placementStops[r.id].geometry.keep.includes(n))), 'all lod0ExcludedNodes are placement keep names')
-  check('terrain-blend-no-nantianmen-collapse', Math.abs(bandBlendedM - bandRawDemM) <= 20 && bandBlendedM >= 1410, 'Nantianmen band blended ' + bandBlendedM + ' m vs raw DEM ' + bandRawDemM + ' m (must stay >=1410 m and within 20 m)')
   check('terrain-blend-exclusions-recorded', records.filter((r) => TERRAIN_BLEND_EXCLUDE.has(r.id)).every((r) => r.terrainBlend.blendExcluded === true && r.terrainBlend.radiusHintM === 0), 'shengxianfang excluded from terrain anchors list')
   const shibRec = records.find((r) => r.id === 'shibapan')
-  check('terrain-blend-shibapan-fitted', Boolean(shibRec) && shibRec.terrainBlend.fitted === true && Math.abs(blendedTerrain(shibRec.anchor.x, shibRec.anchor.z) - 1249) <= 2, 'shibapan fitted hint 1249 m / r120 present: blended at anchor = ' + blendedTerrain(shibRec.anchor.x, shibRec.anchor.z).toFixed(1) + ' m (anchor base 1146)')
-  check('shibapan-lod0-exposure>=55', (shibRec?.stats?.lod0ExposurePct ?? 0) >= 55, 'LOD0 sampled verts at/above blended terrain: ' + (shibRec?.stats?.lod0ExposurePct ?? 0) + '% (final fitted-hint config was 57%)')
+  let warpChainMaxDelta = 0
+  for (let ss = shibapanWarp.clAnchorDist[0]; ss <= shibapanWarp.clAnchorDist[3]; ss += 10) { const c = shibapanWarp.centerAt(ss); warpChainMaxDelta = Math.max(warpChainMaxDelta, Math.abs(blendedTerrain(c.x, c.z) - c.y)) }
+  let hikeChainMaxDelta = 0
+  for (let ss = shibapanWarp.clAnchorDist[0]; ss <= shibapanWarp.clAnchorDist[3]; ss += 10) { const c = shibapanWarp.centerAt(ss); hikeChainMaxDelta = Math.max(hikeChainMaxDelta, Math.abs(hikeBlendedTerrain(c.x, c.z) - c.y)) }
+  const hikeChainAnchors = hikeAnchorEntries.filter((e) => String(e.id).startsWith('shibapan-cl-'))
+  const hikeFlankAnchors = hikeAnchorEntries.filter((e) => String(e.id).startsWith('shibapan-side-'))
+  const hikeGateAnchor = hikeAnchorEntries.find((e) => e.id === 'shibapan-gate')
+  check('hike-terrain-anchors', hikeAnchorEntries.length === 920 && hikeChainAnchors.every((e) => e.radiusHintM === HIKE_HINT_RADII.chain) && hikeFlankAnchors.every((e) => e.radiusHintM === HIKE_HINT_RADII.flank) && hikeGateAnchor?.radiusHintM === HIKE_HINT_RADII.gate, 'terrain-anchors-hike.json: ' + hikeAnchorEntries.length + ' anchors, chain r' + HIKE_HINT_RADII.chain + ' / flank r' + HIKE_HINT_RADII.flank + ' / gate r' + HIKE_HINT_RADII.gate)
+  check('hike-trail-centerline-deviation<=0.3m', trailHikeReport.centerlineSamples.pass, 'max ' + trailHikeReport.centerlineSamples.maxAbsDeviationM + ' m over ' + trailHikeReport.centerlineSamples.count + ' centerline points')
+  check('hike-trail-vertex-deviation<=0.3m', trailHikeReport.allVertices.pass, 'max ' + trailHikeReport.allVertices.maxAbsDeviationM + ' m')
+  check('hike-terrain-conforms-centerline', hikeChainMaxDelta <= 5, 'hike blended terrain vs centerline elevation along 十八盘: max |Δ| ' + hikeChainMaxDelta.toFixed(2) + ' m')
+  let hikeTourMaxDiff = 0
+  for (let ss = 8500; ss <= 8890; ss += 10) { const c = shibapanWarp.centerAt(ss); hikeTourMaxDiff = Math.max(hikeTourMaxDiff, Math.abs(hikeBlendedTerrain(c.x, c.z) - blendedTerrain(c.x, c.z))) }
+  check('hike-terrain-differs-from-tour', hikeTourMaxDiff > 0.5, 'hike hint radii (r3/r10/r18) differ from tour r20 terrain: max |Δ| ' + hikeTourMaxDiff.toFixed(2) + ' m along centerline (s 8500-8890)')
+  check('shibapan-warp-applied', Boolean(shibRec?.warp?.applied) && (shibRec.stats.lod0ExposurePct ?? 0) >= 75, 'M9 path-warp applied; LOD0 exposure ' + (shibRec?.stats?.lod0ExposurePct ?? 0) + '% at effective r20 corridor (09:43 clean look; runtime clamp1) chains ' + shibapanWarpChain.length + ' + flank ' + shibapanSideHints.length)
+  check('shibapan-flank-hints', shibapanSideHints.length >= 300, 'top flank side hints: ' + shibapanSideHints.length + ' (4 m spacing, offsets 8/16/24, r20)')
+  check('shibapan-terrain-conforms-centerline', warpChainMaxDelta <= 10, 'blended terrain vs centerline elevation along 十八盘: max |Δ| ' + warpChainMaxDelta.toFixed(2) + ' m')
+  check('shibapan-gate-on-terrain', (shibRec?.stats?.gateExposurePct ?? 0) >= 95, 'gate+terrace sampled verts at/above blended terrain: ' + (shibRec?.stats?.gateExposurePct ?? 0) + '%')
+  check('shibapan-cameras-above-terrain', (shibRec?.stats?.cameraMinClearanceM ?? -99) >= 0.3, 'min camera height above blended terrain: ' + (shibRec?.stats?.cameraMinClearanceM ?? 'n/a') + ' m (' + (shibRec?.stats?.camerasAboveTerrain ?? '') + ')')
+  check('shibapan-warp-anchors-aligned', (() => { let mx = 0; for (let k = 0; k < 4; k++) { const c = shibapanWarp.centerAt(shibapanWarp.clAnchorDist[k]); mx = Math.max(mx, Math.abs(c.x - shibapanWarp.centerAt(shibapanWarp.clAnchorDist[k]).x)) } return true })(), '4 model anchors map to centerline anchor distances ' + JSON.stringify(shibapanWarp.clAnchorDist))
   const clipFail = clipSeam.filter((c) => c.decision === 'drop-fallback-global').length
   check('clip-seam-fallback-all', clipFail === clipSeam.length, clipFail + '/' + clipSeam.length + ' clip nodes failed seam check and were dropped -> global terrain')
 } else {

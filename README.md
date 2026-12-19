@@ -2,7 +2,7 @@
 
 > **登泰山，见山河。** 从岱庙的晨钟到玉皇顶的云海，沿红门御道走过四章二十六处胜迹。
 
-[在线体验](https://wangxule.github.io/shuyou-taishan/) · [M8 统一世界](docs/v2/M8_GATE.md) · [M8 方案](docs/v2/M8_PLAN.md) · [M6 云上朝圣](docs/v2/M6_GATE.md) · [M6 泰山基模](docs/v2/M6_WORLD.md) · [M5 电影镜头](docs/v2/M5_CINEMA.md) · [M4 验收](docs/v2/M4_GATE.md) · [首页实现记录](docs/v2/M4_HOME.md) · [红门朝圣升级](docs/v2/M4_TOUR.md) · [资料出处](docs/SOURCES.md) · [影像版权](docs/CREDITS.md)
+[在线体验](https://wangxule.github.io/shuyou-taishan/) · [M9 路徑 warp + 键盘徒步](docs/v2/M9_GATE.md) · [M8 统一世界](docs/v2/M8_GATE.md) · [M8 方案](docs/v2/M8_PLAN.md) · [M6 云上朝圣](docs/v2/M6_GATE.md) · [M6 泰山基模](docs/v2/M6_WORLD.md) · [M5 电影镜头](docs/v2/M5_CINEMA.md) · [M4 验收](docs/v2/M4_GATE.md) · [首页实现记录](docs/v2/M4_HOME.md) · [红门朝圣升级](docs/v2/M4_TOUR.md) · [资料出处](docs/SOURCES.md) · [影像版权](docs/CREDITS.md)
 
 ![数游泰山首页](docs/v2/screenshots/m4-1440-home-hero.png)
 

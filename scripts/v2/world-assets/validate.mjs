@@ -84,7 +84,8 @@ const aliasIds = []
 for (const rec of manifest.stops) {
   const p = placement.stops[rec.id]
   ok(Boolean(p), rec.id + ': in placement')
-  ok(rec.anchor.x === p.anchor.x && rec.anchor.z === p.anchor.z && rec.anchor.baseElevationM === p.anchor.baseElevationM && rec.anchor.yawDeg === p.anchor.yawDeg, rec.id + ': anchor equals placement')
+  const pa = rec.placementAnchor ?? rec.anchor
+  ok(pa.x === p.anchor.x && pa.z === p.anchor.z && pa.baseElevationM === p.anchor.baseElevationM && pa.yawDeg === p.anchor.yawDeg, rec.id + ': placementAnchor equals placement (warped anchors carry placementAnchor)')
   ok(rec.focus && rec.focus.position?.length === 3 && rec.focus.target?.length === 3 && Number.isFinite(rec.focus.fov), rec.id + ': focus world camera')
   ok(rec.bounds && rec.bounds.center?.length === 3 && rec.bounds.radiusM > 0, rec.id + ': bounds')
   ok(Array.isArray(rec.camerasWorld) && rec.camerasWorld.length > 0, rec.id + ': camerasWorld')
