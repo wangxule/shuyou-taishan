@@ -45,17 +45,18 @@
 
 对比：M14 stair 平均 133,129,121 span 26；M15 a 137,131,120 span 41（照片自带的磨损/块缘反差），更“真”。
 
-## 4. 给 world-builder 的接线（已消息同步）
+## 4. 接线（world-builder 已实接，2026-12-19 16:40–16:41）
 
-- 目录：`public/v4/textures-v4/<id>/<id>_{albedo,normal,roughness,orm}.png`；UV 约定 = 世界米 / repeatMeters。
-- **stair_tread_photo_a/b**：每块踏石顶面用 `u=(lat+hash(step,block)*1.6)/1.6, v=(s+hash2*1.6)/1.6`（或任意 per-block 偏移/旋转）→ 块间不重复，纹理里自带真实磨损；a 用于阳性/干石，b 用于阴面/湿石（可按 step hash 混用）。
-- **stair_riser_photo**：`u=沿阶宽/1.6`，`v=0..1` 覆盖踢面高度（repeat v 0.4 m）。
-- **parapet_cap_photo**：2048×512 照片板，沿压顶石长度方向 u 铺开（一石一块或 UV 哈希偏移），v 跨压顶宽 0.6 m；不无缝，跨多块时用不同偏移/裁剪，或每块 1:1 贴（有真接缝/裂缝）。
-- **parapet_rubble_photo**：`u=s/2.4`（U 可平铺），`v=(y-base)/1.2` 跨墙高。
-- **paving_photo**：2048×1024 照片板（2.4×1.2 m 名义）；用于前景铺地/平台，沿路每段错开偏移即可；非无缝。
-- 建议保留 `normalTexture.scale=1.0`，ORM 走 metallicRoughnessTexture + metallicFactor 1 / roughnessFactor 1。
+- 目录：`public/v4/textures-v4/<id>/<id>_{albedo,normal,roughness,orm}.png`；UV 约定 = 世界米 / repeatMeters；`normalTexture.scale=1.0`，ORM 走 metallicRoughnessTexture + metallicFactor 1 / roughnessFactor 1。
+- **已接（M15 60 m 样板）**：`stair_tread_photo_a`（**连续 UV**，ou=ov=0；见下）、`parapet_rubble_photo`、`parapet_cap_photo`；`paving_photo` 只作 spec（未上网格）。
+- **未接（下一轮可用）**：`stair_tread_photo_b`（湿/暗石，可与 a 按 step hash 交替）、`stair_riser_photo`（踢面）。
+- **stair_tread_photo_a UV 试验**：先前建议的 per-block UV 偏移（1.6 / 0.35 / 0.4 m）在引擎里出现“被面拼布”对比，world-builder 最终改成 **连续 UV（ou=ov=0）+ 逐块 tint ±1.5%**；块感来自几何 4 cm 缝 + 逐块 dy/tilt/chip（不是靠贴图 hash）。→ 后续若要打破 1.6 m 重复，建议改用**相邻块交替 a/b** 或按 4–8 m 段切换变体，而不是块内 UV 偏移。
+- **parapet_rubble_photo**：`u=s/2.4` 沿路，`v` 跨墙高（U 可平铺）。
+- **parapet_cap_photo**：2048×512 照片板（2.4×0.6 m 名义），沿压顶长度铺，按板高 v 跨 0.6 m；不无缝，跨多块用错位/每石 1:1。
+- **paving_photo**：2048×1024 照片板（2.4×1.2 m 名义），用于前景铺地/平台；非无缝。
+- **未 propagate**：world-builder 说明 M15 仅 60.4 m hero 样段（108 级）；man18 / allpaving 仍为 M14，待用户接受再传播。
 
-## 5. 验证
+## 5. 验证 + 引擎内 M15 截图
 
 ```powershell
 & $PY scripts/v4/textures/build_textures_v4.py     # 6 sets, ~18 s
@@ -64,6 +65,10 @@
 ```
 
 `validate_textures_v4.py`：6 个 set id 与预期一致；24 文件存在/字节/sha；尺寸与 manifest resolution 一致；normal 单位长（mean 1.000）；ORM G==rough/B==0/R==255；平铺轴 seam ≤1.5（最大 1.235）；seamRatio 与重算一致；photo sources + cropFile 存在；预览存在；无未引用文件 → **PASS**。
+
+**world-builder 引擎内 M15 截图（16:40:59–16:41:16，用当前 16:39:21 FINAL 包）**：`docs/v2/screenshots/m15-{hero,eye,eye2,nose,close,bal}.png`、`m15-lookdev-before-after.jpg`（M14 → M15 四组）；配套 `docs/v2/M15_REALISM_REDO.md`（几何：2–4 长条石块错缝踏面、逐块磨损/崩鼻、乱石栏墙 + 压顶石 + 圆管扶手；44,300 verts / 39,416 tris）。已接 set：**stair_tread_photo_a（连续 UV）、parapet_rubble_photo、parapet_cap_photo**（paving_photo 仅 spec）；未用：**stair_tread_photo_b、stair_riser_photo**。
+
+![M15 in-world before/after](screenshots/m15-lookdev-before-after.jpg)
 
 ## 6. 来源与许可
 
@@ -77,7 +82,7 @@
 2. `parapet_cap_photo` / `paving_photo` 是**非无缝照片板**（真实透视残留/亮调），不要 2×2 平铺；应作为单块或带偏移的贴片使用。
 3. 压顶 QUAD 校正只做了近似（透视仍略有斜度）。
 4. `parapet_rubble_photo` 采样已滤掉大部分手杖/扶手，但仍可能有个别扶手色斑；`stair_tread_photo_b` 有一块较亮的湿斑（来自照片）。
-5. 尚未有 M15 引擎内截图（等 world-builder 重拍）；本文件先给材质与源对照。
+5. 已有 M15 引擎内 60 m 截图（见 §5）；仅 60 m 样板，未 propagate 全廊道。连续 UV 下 stair_tread_photo_a 1.6 m 重复仍可察觉（见 m15-eye）；可改用 a/b 交替或段级变体。
 6. 未重做 cliff/大崖壁（本轮 lead 点名的是 stairs/riser/parapet/paving）；如需可后续从 09/31/29 的崖壁高分辨率裁切。
 
 ## 8. 复现
