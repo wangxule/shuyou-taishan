@@ -115,6 +115,9 @@ export function HikePhysicsPage({ area: areaParam, embedded = false, inputEnable
     const n = raw == null || raw === '' ? 0 : Number(raw)
     return Number.isFinite(n) ? Math.max(0, Math.min(10412, n)) : 0
   })()
+  // M11 r6c prototype: ?strip=1 in corridor-full replaces chunk trimesh colliders with a synthesized
+  // profile-following walk strip (cols lat −2.3/0/+2.3), sidestepping overlapping upper switchback branches.
+  const stripMode = area === 'corridor' && new URLSearchParams(window.location.hash.split('?')[1] ?? '').get('strip') === '1'
   const data = useV2Data()
   const hostRef = useRef<HTMLDivElement>(null)
   const [hud, setHud] = useState<PhysicsHudState>(() => initialHud(area))
@@ -174,6 +177,8 @@ export function HikePhysicsPage({ area: areaParam, embedded = false, inputEnable
     let spawnYaw = cfg.yaw
     let chunkTris = 0
     let propsTris = 0
+    let stripTris = 0
+    let stripCollider: unknown = null
     let streetStreamOn = false
     let streetStreaming = false
     let streetStreamRoot: THREE.Object3D | null = null
@@ -327,6 +332,64 @@ export function HikePhysicsPage({ area: areaParam, embedded = false, inputEnable
         if (disposed) return
         physics = createGamePhysics(stage.terrainMesh.geometry, [spawnXZ[0], spawnY, spawnXZ[1]], terrainFilter, isFullCorridor)
 
+        // ── M11 r6c prototype: profile-strip walk collider (corridor-full, ?strip=1 only) ──
+        //      cols lat −2.3/0/+2.3 from profile y+crossSectionDy; rebuilt as a local s-window (±stripwin m)
+        //      because the corridor ribbon self-overlaps far-away branches (world-builder topmost scan).
+        const stripWinRaw = new URLSearchParams(window.location.hash.split('?')[1] ?? '').get('stripwin')
+        const stripWin = (() => { const v = stripWinRaw == null ? 10 : Number(stripWinRaw); return Number.isFinite(v) && v >= 2 ? v : 10 })()
+        const stripRebuild = Math.max(1, Math.min(3, stripWin * 0.4))
+        let stripCenter = -1
+        const buildStripWindow = (sCenter: number) => {
+          if (!stripMode || !corridor || !physics) return
+          const a = corridor.profile.arrays
+          const pExt = corridor.profile as CorridorProfile & { lats?: number[]; crossSectionDy?: number[] }
+          const lats = pExt.lats ?? [-2.3, 0, 2.3]
+          const dys = pExt.crossSectionDy ?? [0, 0.035, 0]
+          const dyAt = (lat: number) => {
+            if (lat <= lats[0]) return dys[0]
+            for (let k = 1; k < lats.length; k++) {
+              if (lat <= lats[k]) { const t = (lat - lats[k - 1]) / (lats[k] - lats[k - 1]); return dys[k - 1] + (dys[k] - dys[k - 1]) * t }
+            }
+            return dys[dys.length - 1]
+          }
+          let lo = 0
+          while (lo < a.s.length && a.s[lo] < sCenter - stripWin) lo++
+          let hi = a.s.length - 1
+          while (hi > 0 && a.s[hi] > sCenter + stripWin) hi--
+          if (hi - lo < 2) return
+          const n = hi - lo + 1
+          const cols = [-2.3, 0, 2.3]
+          const pos = new Float32Array(n * 3 * 3)
+          for (let r = 0; r < n; r++) {
+            const i = lo + r
+            const nx = -a.tz[i], nz = a.tx[i]
+            for (let c = 0; c < 3; c++) {
+              const lat = cols[c]
+              const k = (r * 3 + c) * 3
+              pos[k] = a.x[i] + nx * lat
+              pos[k + 1] = a.y[i] + dyAt(lat)
+              pos[k + 2] = a.z[i] + nz * lat
+            }
+          }
+          const idx = new Uint32Array((n - 1) * 2 * 6)
+          let q = 0
+          for (let r = 0; r < n - 1; r++) {
+            for (let c = 0; c < 2; c++) {
+              const v0 = r * 3 + c, v1 = r * 3 + c + 1, v2 = (r + 1) * 3 + c, v3 = (r + 1) * 3 + c + 1
+              idx[q++] = v0; idx[q++] = v2; idx[q++] = v1
+              idx[q++] = v1; idx[q++] = v2; idx[q++] = v3
+            }
+          }
+          if (stripCollider) { try { physics.world.removeCollider(stripCollider as never, true) } catch { /* already gone */ } }
+          else extraColliders += 1
+          stripCollider = physics.world.createCollider(RAPIER.ColliderDesc.trimesh(pos, idx).setFriction(0.85))
+          stripTris = idx.length / 3
+          stripCenter = sCenter
+          host.dataset.physicsStrip = '1'
+          host.dataset.physicsStripTris = String(stripTris)
+        }
+        if (stripMode) buildStripWindow(initialS)
+
         // ── street colliders (OBBs from street-colliders.json) ──
         if (area === 'street') {
           const colRes = await fetch(asset('v3/street/street-colliders.json'), { cache: 'no-store' })
@@ -358,10 +421,10 @@ export function HikePhysicsPage({ area: areaParam, embedded = false, inputEnable
             // road strip does not poke through the street paving (visual clash seen at s~1760).
             if (streetStreamOn) g.scene.visible = false
             visualRoots.push(g.scene)
-            const collider = physics.world.createCollider(RAPIER.ColliderDesc.trimesh(g.vertices, g.indices).setFriction(0.85))
+            const collider = stripMode ? null : physics.world.createCollider(RAPIER.ColliderDesc.trimesh(g.vertices, g.indices).setFriction(0.85))
             corridor.loaded.set(index, { root: g.scene, collider, tris: g.triangles })
             chunkTris += g.triangles
-            extraColliders += 1
+            if (!stripMode) extraColliders += 1
             if (spring) spring.setColliders(visualRoots)
             updateHud({ chunks: [...corridor.loaded.keys()].sort((a, b) => a - b).map((i) => 'c' + String(i).padStart(3, '0')).join(' ') })
           } catch (err) {
@@ -374,12 +437,12 @@ export function HikePhysicsPage({ area: areaParam, embedded = false, inputEnable
           if (!corridor || !physics) return
           const entry = corridor.loaded.get(index)
           if (!entry) return
-          try { physics.world.removeCollider(entry.collider as never, true) } catch { /* already gone */ }
+          try { if (entry.collider) physics.world.removeCollider(entry.collider as never, true) } catch { /* already gone */ }
           entry.root.removeFromParent()
           visualRoots = visualRoots.filter((r) => r !== entry.root)
           corridor.loaded.delete(index)
           chunkTris = Math.max(0, chunkTris - entry.tris)
-          extraColliders = Math.max(0, extraColliders - 1)
+          if (entry.collider) extraColliders = Math.max(0, extraColliders - 1)
           if (spring) spring.setColliders(visualRoots)
         }
         const syncCorridorChunks = (desired: number[]) => {
@@ -612,6 +675,8 @@ export function HikePhysicsPage({ area: areaParam, embedded = false, inputEnable
             respawns: () => fallRespawns,
             chunkTris: () => chunkTris,
             propsTris: () => propsTris,
+            strip: () => stripMode,
+            stripTris: () => stripTris,
             corridorInfo: (x: number, z: number) => {
               if (!corridor) return null
               const r = nearestProfileRow(corridor.profile, x, z)
@@ -689,6 +754,7 @@ export function HikePhysicsPage({ area: areaParam, embedded = false, inputEnable
                 if (i % 30 === 29) {
                   const tr = nearestProfileRow(cor.profile, st.x, st.z)
                   trace.push({ t: +((i + 1) / 60).toFixed(1), s: +tr.s.toFixed(1), y: +st.y.toFixed(1), lateral: +tr.lateral.toFixed(2), g: st.grounded })
+                  if (stripMode && Math.abs(tr.s - stripCenter) > stripRebuild) buildStripWindow(tr.s)
                   if (tr.s >= stopAt) break
                 }
               }
@@ -707,11 +773,11 @@ export function HikePhysicsPage({ area: areaParam, embedded = false, inputEnable
         host.dataset.physicsReady = '1'
         host.dataset.physicsArea = area
         host.dataset.physicsColliders = String(physics.colliderCount + extraColliders + (hasStationCollider ? 1 : 0))
-        host.dataset.physicsTriangles = String(physics.triangleCount + stationTris + chunkTris + propsTris)
+        host.dataset.physicsTriangles = String(physics.triangleCount + stationTris + chunkTris + propsTris + stripTris)
         updateHud({
           phase: 'ready', message: '物理世界就绪：点击画面锁定鼠标，WASD 自由行走 / C 切换第三人称', area,
           colliders: physics.colliderCount + extraColliders + (hasStationCollider ? 1 : 0),
-          triangles: physics.triangleCount + stationTris + chunkTris + propsTris,
+          triangles: physics.triangleCount + stationTris + chunkTris + propsTris + stripTris,
           chunks: corridor ? [...corridor.loaded.keys()].sort((a, b) => a - b).map((i) => 'c' + String(i).padStart(3, '0')).join(' ') : '',
         })
 
@@ -722,6 +788,7 @@ export function HikePhysicsPage({ area: areaParam, embedded = false, inputEnable
           streamAt = now
           const nr = nearestProfileRow(cor.profile, x, z)
           cor.sNow = nr.s
+          if (stripMode && Math.abs(nr.s - stripCenter) > stripRebuild) buildStripWindow(nr.s)
           const ci = cor.chunks.findIndex((c) => nr.s >= c.fromM && nr.s < c.toM)
           if (ci < 0) return
           const desired: number[] = []
@@ -799,7 +866,7 @@ export function HikePhysicsPage({ area: areaParam, embedded = false, inputEnable
             host.dataset.physicsSpeed = st.speed.toFixed(2)
             host.dataset.physicsFps = String(Math.round(fps))
             host.dataset.physicsColliders = String(physics.colliderCount + extraColliders + (hasStationCollider ? 1 : 0))
-            host.dataset.physicsTriangles = String(physics.triangleCount + stationTris + chunkTris + propsTris)
+            host.dataset.physicsTriangles = String(physics.triangleCount + stationTris + chunkTris + propsTris + stripTris)
             host.dataset.physicsRespawns = String(fallRespawns)
             host.dataset.physicsStreams = [streetStreamOn ? 'street' : '', propsStreamOn ? 'props' : ''].filter(Boolean).join('+')
             host.dataset.physicsThirdPerson = thirdPerson ? '1' : '0'
@@ -883,6 +950,9 @@ export function HikePhysicsPage({ area: areaParam, embedded = false, inputEnable
     </div>
   )
 }
+ 
+ 
+ 
  
  
  
