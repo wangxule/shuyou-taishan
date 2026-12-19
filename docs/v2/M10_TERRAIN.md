@@ -112,3 +112,18 @@ lead 指出删除 `Duisongshan_Pines` 让 对松山 在 tour「pines」镜头只
 - **tianjie hero 仍有 terrain shelf**：tianjie 高原 1441–1447 → 南天门带 1408/1412，~40 m 内硬台阶（nearest 边）。
   临时试验：在 centerline 8890→9249 加每 8 m 过渡 hint（base=centerline y −4→−8）可把沿中心线剖面从 1404/1424/1412/1433/1456/1450 变成更缓的 1404/1424/1412/1428/1437/1454，但中心线本身 y 有起伏（1416→1450 的非单调），未根治 shelf；本轮未改（时间）。
   若后续要修：需按 tianjie 台地边缘位置补 2–3 个过渡 hint 或对 8890–9249 段做平滑重塑。
+
+
+## 8. M10-r1（task-49）：天街台地硬边软化
+
+- **根因**：tianjie hint r53 base 1442 形成平碟；碟外 smoothstep 落向 DEM/城门带（~1380–1420），hero 视角右上方是「绿色平平台+硬边」。
+- **方案（transitional rim hints）**：在 tianjie 锚点下坡侧（方位角 30–150°）沿 9 个半径（56,62,…,104，步 6）布置环形坡道 hints：
+  `base = 1442 − 0.95·(r−53)`、`radiusHintM 14`（57 个候选）。
+  - 首试 57 个：部分 rim hint 距 shibapan chain 20–44 m，nearest 规则下抢走台阶顶点 → shibapan exposure 96.8→90.4（p5 −9.1）→ 不可接受。
+  - 加过滤 **距任一 shibapan-cl hint < 60 m 的 rim hint 丢弃** → 保留 **32 个** → shibapan 96.2（p5 0.9），tianjie 97.3 不变。
+  - 最终 anchors **1003**（971 + 32 rim）；trail/trail-hike 由 mesh sampler 重新生成；QA 29/29，validator 28,281 ok。
+- **剖面（90° 方向，terrain m）**：before 50:1426 60:1426 70:1413 80:1398 90:1382 100:1367 → after 50:1435 60:1433 70:1409 80:1399 90:1390 100:1382（平碟硬边变坡）。
+- **截图**：`docs/v2/world-shots/m10r1-tianjie-hero-after.png` + `-crop.png`（tour tianjie「推近」hero shot，clock 11:12）。
+  对比 grand-world before `m10-final-tianjie-hero.png`：右上方平地台地消失，成为绿色坡面。
+- **未采纳尝试**：chaoyangdong pedestal（4 hints q5/r28）→ chaoyangdong 96.6 / 10.9 / 28.1 达标，但把 wangrensong 92.3→68.1（ped 被 wangrensong 顶点选中）→ **已回退**。huimaling（p50 21.2/p95 34）未试（timebox）。
+- 最终 audit：tour/hike min exposure 92.3；flags 仍为 huimaling (FLOAT p50 21.2 + p95 34)、chaoyangdong (p95 37)。

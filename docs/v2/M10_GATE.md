@@ -27,3 +27,12 @@
 - huimaling、chaoyangdong 的 float 残差；tianjie 平台地形硬边。
 - 对松山树是“整体下沉+压缩”的救急（树卡 4 顶点，非实体树），不是重种；近看仍可能失真。
 - 地形的“切坡走廊/双地形 r20 vs r3 差最多 5.01m”仍存在；离“按山体走势完美融入”还有差距。
+
+
+## M10 round 1 追加（10:56）
+
+- 天街台地硬边：新增 32 个 downhill rim ramp hints（半径 56–104，过滤掉距 shibapan-cl <60m 的溢出），地面从断崖台地变成坡面；tianjie 97.3%、shibapan 96.2%，其余不变；anchors 1003。
+- hike 站内路线 7→**14/26**：新增 guandimiao、doumugong、jingshiyu、chaoyangdong、wudafusong、wanxianlou、hutian；W 窗口测试 route true→true→false、console 0。
+- 19 站 baseline audit（6s 截图）：6 个真实穿模站已全部修复（上述 7 包含）；其余 12 站 centerline 抽查 OK（yitianmen 由 hongmengong route 窗口覆盖）。仍保留 centerline 的 12 站为 audited-OK，不是未修穿模。
+- 仍接受残差：huimaling p50 21.2/p95 34、chaoyangdong p95 37；huimaling/nantianmen/yuhuangding 本地路线尝试后因效果更差已回退。
+- 验证：typecheck 0，build 成功，validate:world / validate:tour 仍通过。

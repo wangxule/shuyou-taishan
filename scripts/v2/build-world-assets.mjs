@@ -168,6 +168,26 @@ for (const id of orderedIds) {
   terrainHints.push({ id, x: a.x, z: a.z, baseElevationM: a.baseElevationM + (M10_HINT_BASE_DELTA[id] ?? 0), demAtAnchorM: round(dem, 2), baseMinusDemM: round(a.baseElevationM - dem, 2), radiusHintM: blendRadiusFor(id, a.baseElevationM - dem), aliasOf: owner !== id ? owner : null })
 }
 const BLEND_RULE = 'nearest'
+// M10-r1 (task-49): tianjie plateau rim softening. The tianjie hint (r53, base 1442) was a flat disc that then
+// dropped to the DEM/gate band -> hard shelf edge behind the 牌坊 in the hero view. Add a ring of ramp hints on the
+// downhill (east/south-east, angles 30..150) side: base = 1442 - 0.95*(r-53), r 56..104; terrain becomes a slope.
+const tianjieRimHints = (() => {
+  const th = terrainHints.find((h) => h.id === 'tianjie')
+  if (!th) return []
+  const S0 = makeMeshBlendSampler(terrain, terrainHints, 'nearest')
+  const out = []
+  let k = 0
+  for (const r of [56, 62, 68, 74, 80, 86, 92, 98, 104]) for (let a = 30; a <= 150; a += 15) {
+    const x = th.x + r * Math.cos(a * Math.PI / 180), z = th.z + r * Math.sin(a * Math.PI / 180)
+    const cur = S0(x, z)
+    const target = th.baseElevationM - 0.95 * (r - th.radiusHintM)
+    let minChain = Infinity
+    for (const c of shibapanWarpChain) { const dc = Math.hypot(x - c.x, z - c.z); if (dc < minChain) minChain = dc }
+    if (cur < target - 1 && minChain >= 60) out.push({ id: 'tianjie-rim-' + (k++), x: +x.toFixed(1), z: +z.toFixed(1), baseElevationM: +target.toFixed(1), radiusHintM: 14 })
+  }
+  return out
+})()
+terrainHints.push(...tianjieRimHints)
 // M10 pedestal hints for daimiao: footprint 236x527 m vs one r49 hint -> outer courtyards buried (mesh exp 89.0).
 // Sample the LOD0 low envelope on a 32 m grid (from the already-built lod0 glb) and add pedestal hints for cells
 // where >12% of vertices are buried; base = 8th percentile elevation, r=22, centre = mean xz.
@@ -734,6 +754,7 @@ for (const r of records) {
   })
 }
 // M10: pedestal hints are appended to the terrain hint list -> include them in terrain-anchors.json
+terrainAnchorEntries.push(...tianjieRimHints.map((h) => ({ ...h, terrainPolicy: 'global', aliasOf: null })))
 terrainAnchorEntries.push(...m10PedestalHints.map((h) => ({ ...h, terrainPolicy: 'global', aliasOf: null })))
 writeFileSync(join(OUT, 'terrain-anchors.json'), JSON.stringify({
   schemaVersion: 'm8-terrain-anchors-1.0',

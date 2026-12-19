@@ -89,3 +89,33 @@ terrain rebuild 后 lead 7s 稳定 sweep 报的 3 个问题机位，已用同站
   - wangrensong 0–4 草坡+树石（树还在，非空）；其余低方差多为室内（interior/dark）或正常建筑近景，已看 sheet 确认。
 - 除上述外**未改其它镜头**；没有对未报问题的机位做主观替换。
 - 任务时间盒内完成；hike 启用 7/26 站（daimiao, hongmengong, bixiaci, tianjie, zhongtianmen, yunbuqiao, duisongshan），huimaling/nantianmen 试拍更差已回退 centerline。
+
+
+## 8. task-48 / M10 goal round 1：19 余站审计 + 新增 7 条站内路线（14/26）
+
+### 8.1 19 余站 baseline 审计（`#/hike?stop=…`，6s 截图；before sheet: `m10r2-before-sheet.png`）
+- **真·穿模（已修）**：guandimiao（整屏黑/灰 = 墙内）、doumugong（石墙占满左 75%）、jingshiyu（石顶岩板压顶 = 岩石内）、chaoyangdong（模糊树叶/结构内）、wudafusong（岩板压顶/大灰地）、wanxianlou（门洞内，居中后略好）。
+- **已可接受，保 centerline**：daizongfang（松林御道）、hutian→已加路线；huimaling（山坡小径；此前试作路线更差已回退）、kuaihuosanli（步道）、wangrensong（松石）、shengxianfang（仰看升仙坊）、nantianmen（门洞拱券内）、shibapan（trail-hike 石阶）、tangmoya（题刻岩壁）、wuyueduzun（题刻+树）、yuhuangding（院内红墙/庭院）、riguanfeng（拱北石）。
+- **yitianmen** 位于 hongmengong 站内 window（1825–1935）内，已经走红门宫站内路线（无需另设）；它 own camerasWorld 只有 archways。
+- 试作 **yuhuangding** d10093–10143（approach→gate→courtyard）：截图变成整屏红墙 → **已撤回**，回 centerline。**huimaling/nantianmen** 上轮已回退。
+- 试作 **hutian** 5540–5592 通过（壶天阁匾额/门洞近景，可接受，保留）。
+
+### 8.2 新增 7 条（总 14/26）
+均写入 `public/v2/world/hike-route.json`，沿用既有 `sampleAtWorld`（窗内折线/窗外 trail，HUD 站内路线标签）：
+
+| stop | dIn→dOut | label / 点位 |
+|---|---|---|
+| guandimiao | 1596→1708 | 关帝庙：山门(-216,-1553)→前院(-212,-1558)→大殿(-212,-1575)→后院(-212,-1587)（cameras gate/hero/courtyard targets） |
+| doumugong | 3140→3223 | 斗母宫：前院(-756,-2909)→detail(-751,-2911)→hero target(-745,-2914)→北院(-729,-2953)（cameras） |
+| jingshiyu | 3731→3871 | 经石峪：approach(-632,-3339)→pavilion(-644,-3355)→pavilion target(-651,-3367)→回环接中心线（避开原 centerline 顶端岩板下） |
+| chaoyangdong | 7591→7647 | 朝阳洞：hero pos(-1756,-5720)→cave_front pos(-1757,-5733)→洞口 target(-1757,-5741)→(-1745,-5750)→原线（不再进洞内/模糊） |
+| wudafusong | 7390→7440 | 五大夫松：hero pos(-1610,-5691)→gate(-1622,-5698)→pines pos(-1613,-5703)→hero target(-1624,-5710)→hall(-1625,-5717)（出岩板下，见殿+松） |
+| wanxianlou | 2249→2347 | 万仙楼：hero pos(-391,-2121)→detail(-399,-2131)→拱门 target(-400,-2144)→north(-401,-2165)（居中穿门） |
+| hutian | 5540→5592 | 壶天阁：hero pos(-1400,-4372)→detail(-1400,-4385)→target(-1401,-4395)→yuanjun pos(-1398,-4401)→target(-1399,-4410) |
+
+### 8.3 每站验证（W 窗口进/出 + 7s 截图）
+- W 测试（slider 到 dIn+5 → 按 W 1s → 设 dOut+5）：guandimiao 1600→1611→1715；doumugong 3145→3165→3230；jingshiyu 3735→3758→3875；chaoyangdong 7595→7611→7650；wudafusong 7395→7419→7445；wanxianlou 2255→2279→2350；hutian 5545→5566→5595。全部 route true→true→false，console 0。
+- 每站 `#/hike?stop=` ready 后等 7000ms 截图（LOD0 settle），见 `m10r2-route-*.png` 与 `m10r2-after-sheet.png`；before 对照 `m10r2-before-sheet.png`。
+- 未改 tour/cinema/camera；139 full / 25 essence 不受影响（本轮只改 hike-route.json + docs/screens）。
+- 当前启用 14/26：daimiao, hongmengong, bixiaci, tianjie, zhongtianmen, yunbuqiao, duisongshan, guandimiao, doumugong, jingshiyu, chaoyangdong, wudafusong, wanxianlou, hutian。余 12 站 centerline（含 yitianmen，已落在 hongmengong window 内）：daizongfang, huimaling, kuaihuosanli, wangrensong, shengxianfang, nantianmen, shibapan, tangmoya, wuyueduzun, yuhuangding, riguanfeng (+yitianmen)。
+- 未完成/风险：弯路点仍为手工折线、无碰撞/高度数据；doumugong/guandimiao 路径里部分点贴近墙面但截图在院/门外；wanxianlou 仍为门洞近景；尚未做全 26 自动 coverage（只验证新 7 站 + 保留旧 7 站不回归，旧 7 站本次未重跑截图）。
