@@ -181,6 +181,7 @@ export function HikePhysicsPage({ area: areaParam, embedded = false, inputEnable
     let propsTris = 0
     let stripTris = 0
     let stripCollider: unknown = null
+    let restPropsTris = 0
     let streetStreamOn = false
     let streetStreaming = false
     let streetStreamRoot: THREE.Object3D | null = null
@@ -626,6 +627,25 @@ export function HikePhysicsPage({ area: areaParam, embedded = false, inputEnable
           }
         }
 
+
+        // ── M11 r7: default corridor → remaining 9.46km scatter/rails/bridge (props-corridor-rest.glb, 2575 props, 111,176 tris).
+        //    The asset's ranges already exclude street (1600–1910) and 18pan (8251.5–8890.1); we load it whole once and use
+        //    its full trimesh as collider (rail 758 + 云步桥 + trees/rocks; all placed off the 2.3m walk band). ──
+        if (isFullCorridor) {
+          try {
+            const pm = await import('../game/rapierPhysics')
+            const rg = await pm.loadGltfWithTrimesh(asset('v3/corridor/props-corridor-rest.glb'))
+            if (disposed) return
+            stage.scene.add(rg.scene)
+            visualRoots.push(rg.scene)
+            physics.world.createCollider(RAPIER.ColliderDesc.trimesh(rg.vertices, rg.indices).setFriction(0.8))
+            extraColliders += 1
+            restPropsTris = rg.triangles
+            host.dataset.physicsRestProps = String(restPropsTris)
+          } catch (err) {
+            console.warn('[props] corridor-rest unavailable:', err instanceof Error ? err.message : String(err))
+          }
+        }
         // full corridor: preload whatever s-range assets apply to the initial spawn s (street or 18pan props).
         if (isFullCorridor) await syncWorldStreams(initialS)
 
@@ -897,11 +917,11 @@ export function HikePhysicsPage({ area: areaParam, embedded = false, inputEnable
         host.dataset.physicsReady = '1'
         host.dataset.physicsArea = area
         host.dataset.physicsColliders = String(physics.colliderCount + extraColliders + (hasStationCollider ? 1 : 0))
-        host.dataset.physicsTriangles = String(physics.triangleCount + stationTris + chunkTris + propsTris + stripTris)
+        host.dataset.physicsTriangles = String(physics.triangleCount + stationTris + chunkTris + propsTris + stripTris + restPropsTris)
         updateHud({
           phase: 'ready', message: '物理世界就绪：点击画面锁定鼠标，WASD 自由行走 / C 切换第三人称', area,
           colliders: physics.colliderCount + extraColliders + (hasStationCollider ? 1 : 0),
-          triangles: physics.triangleCount + stationTris + chunkTris + propsTris + stripTris,
+          triangles: physics.triangleCount + stationTris + chunkTris + propsTris + stripTris + restPropsTris,
           chunks: corridor ? [...corridor.loaded.keys()].sort((a, b) => a - b).map((i) => 'c' + String(i).padStart(3, '0')).join(' ') : '',
         })
 
@@ -991,7 +1011,7 @@ export function HikePhysicsPage({ area: areaParam, embedded = false, inputEnable
             host.dataset.physicsSpeed = st.speed.toFixed(2)
             host.dataset.physicsFps = String(Math.round(fps))
             host.dataset.physicsColliders = String(physics.colliderCount + extraColliders + (hasStationCollider ? 1 : 0))
-            host.dataset.physicsTriangles = String(physics.triangleCount + stationTris + chunkTris + propsTris + stripTris)
+            host.dataset.physicsTriangles = String(physics.triangleCount + stationTris + chunkTris + propsTris + stripTris + restPropsTris)
             host.dataset.physicsRespawns = String(fallRespawns)
             host.dataset.physicsStreams = [streetStreamOn ? 'street' : '', propsStreamOn ? 'props' : ''].filter(Boolean).join('+')
             host.dataset.physicsThirdPerson = thirdPerson ? '1' : '0'
@@ -1075,6 +1095,7 @@ export function HikePhysicsPage({ area: areaParam, embedded = false, inputEnable
     </div>
   )
 }
+ 
  
  
  
