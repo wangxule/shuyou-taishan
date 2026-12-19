@@ -254,6 +254,11 @@ export function HikePhysicsPage({ area: areaParam, embedded = false, inputEnable
           unified, lod0Radius: 220, maxLod0: 2,
         })
         if (disposed) { stage.dispose(); return }
+        // M11 r5b: in the full-corridor walk the unified site layer (26 LOD1 + near LOD0) overlaps the
+        // detailed route: guandimiao LOD1/LOD0 covers s 1634–1686 and made s1652 a dark screen. The stage
+        // reads unified.anchors itself (options.anchors is ignored when unified is set), so hide the whole
+        // UnifiedSites group after creation; corridor chunks / street / props streaming stay intact.
+        if (area === 'corridor') stage.stations.group.visible = false
         stage.setViewport(width, height)
         visualRoots = [stage.terrainMesh]
 
@@ -862,6 +867,8 @@ export function HikePhysicsPage({ area: areaParam, embedded = false, inputEnable
     </div>
   )
 }
+ 
+ 
  
  
  

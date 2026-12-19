@@ -40,3 +40,10 @@
 - s=1900 起步时 simulateFollow 30 s 只到 1908（街尾/阈值附近被挡，未查），s 8880 起步 simulateFollow 只到 8880.3（十八盘上端靠南天门处）；属阈值外边缘，本次未处理；已验证阈值内 60m/108m 段全部顺走。
 - 流加载期间有 1–2 帧窗口（headless ~2fps 时显 1–2 s）assets 尚未就绪（初次进入 range 时），正常 GPU 上 ~毫秒级。
 - 未一次性 10.4 km 连走（时间）；已覆盖 s0、s1580/1652/1760/1882/1950、s8251.5→8320.9、8880/8950。
+
+## r5b：corridor 关闭统一站点层（s1652 遮挡修复）
+
+- 现象：corridor 区 s1652 全黑 / s1760 黑屋角等。world-builder 诊断：s1652 是 unified site layer 的 guandimiao LOD1（覆盖 s1634–1686，2556 verts 在 lane）+ LOD0（1632–1682），不是 street。
+- 修复：`area === 'corridor'` 时在 createGrandStage 之后 `stage.stations.group.visible = false`（整个 UnifiedSites 组隐藏）。注意：unified 存在时 stage 用 unified.anchors（忽略 options.anchors），所以传 anchors:[] 无效；也无法用 lod0Radius:-1 关 LOD1。
+- 验证：s1652 截图变干净（见 docs/v2/screenshots/m11r5b-corridor-1652-sitelayer-hidden.png）；s0 仍 colliders 3 / tris 14,400；s8251.5 props=true / colliders 4 / tris 84,182 / simulateFollow→8320.9 allG。
+- 其他三处（1760 灯笼串、1800 dev bays、1880 roof）为 street 几何 → street-builder task-64。
