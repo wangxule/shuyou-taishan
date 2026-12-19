@@ -216,14 +216,34 @@ export function WalkWorld({
           const dc = live.dwellCamera
           if (dc.seq !== lastDwellSeq || !dwellTween) {
             lastDwellSeq = dc.seq
+            // Layout cameras were authored over each station's former local terrain. After
+            // the M8 unification the blended DEM can sit above a camera (e.g. tight18 /
+            // tangmoya), turning the whole frame into a green wall. Lift the dwell camera
+            // just above the rendered terrain at its own x/z; keep the pose otherwise.
+            const toPos = new THREE.Vector3(dc.position[0], dc.position[1], dc.position[2])
+            const toTarget = new THREE.Vector3(dc.target[0], dc.target[1], dc.target[2])
+            const groundRay = new THREE.Raycaster()
+            const terrainMesh = currentStage?.terrainMesh
+            // Only these two layout cameras were authored below the post-M8 terrain; applying the
+            // lift everywhere displaced good views (wuyueduzun / shengxianfang).
+            const needsClearance = live.focusStopId === 'tangmoya' || live.focusStopId === 'nantianmen'
+            if (terrainMesh && needsClearance) {
+              const fall = new THREE.Vector3(0, -1, 0)
+              groundRay.set(new THREE.Vector3(toPos.x, 6000, toPos.z), fall)
+              const camHit = groundRay.intersectObject(terrainMesh, false)[0]
+              if (camHit && toPos.y < camHit.point.y + 0.35) toPos.y = camHit.point.y + 1.8
+              groundRay.set(new THREE.Vector3(toTarget.x, 6000, toTarget.z), fall)
+              const targetHit = groundRay.intersectObject(terrainMesh, false)[0]
+              if (targetHit && toTarget.y < targetHit.point.y + 0.3) toTarget.y = targetHit.point.y + 0.3
+            }
             dwellTween = {
               start: now,
               duration: 900,
               fromPos: camera.position.clone(),
               fromTarget: lookVec.clone(),
               fromFov: camera.fov,
-              toPos: new THREE.Vector3(dc.position[0], dc.position[1], dc.position[2]),
-              toTarget: new THREE.Vector3(dc.target[0], dc.target[1], dc.target[2]),
+              toPos,
+              toTarget,
               toFov: dc.fov,
             }
             lastMode = 'dwell'
