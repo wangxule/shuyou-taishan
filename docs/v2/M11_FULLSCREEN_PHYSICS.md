@@ -85,3 +85,19 @@
 - 390×844：corridor intro 6 chips 2 列、introScroll=client=844、开始按钮 top 323/bottom 374 可见；开始后 area corridor、hp 26.56,−4.30、sw=390；截图 m11r4-hike-mobile-corridor-{intro,hud}-390.png。
 - 回归：route=1 仍 mode=route；0 console/pageerror。tour 139/25 未改。
 - 相关：world/物理实现细节见 grand-world 的 docs/v2/M11_WORLD_WALK.md；本轮未改 HikePhysicsPage（grand-world 持有），仅 QA + shell lede 动态化 + docs/screens。
+
+## 7. M11-r5：corridor 内 street/props 流式加载 QA（grand-world 再落地）
+
+- 机制（grand-world）：corridor 区在 s1600–1910 流式加载 street glb + 457 OBB，s8240–8900 加载 props-shibapan；350ms 同步，离开卸载；corridor chunks 在 street 段隐藏。
+- 技术验证（1440，Enter 后 6.5s，0 errors）：s1652 → colliders 460 / tris 14400 / streams {street:true, streetColliders:457}；s1700/1760/1800/1880 同 460 / 14400 / street true；s8251.5 → colliders 4 / tris 84182 / streams {street:false, props:true}。__hikePhysics.streams() 返回一致。
+- **视觉阻断（交 world-builder；不是 grand-world 逻辑问题）**：corridor street 段多处镜头被 street 资产屋顶/墙体遮住/吞没：
+  - **s1652**：整屏深灰（似在棚/屋内），仅右侧红色细条——完全看不到街；
+  - **s1700**：正常古街（可用）；
+  - **s1760**：顶部中央一大块黑色屋顶楔形（与 grand-world 报告一致）；
+  - **s1800**：右侧大片白墙贴近，可勉强看街；
+  - **s1880**：顶部/上方黑+绿屋顶板盖住约上半屏，仅下方露街。
+  - s8251.5 正常（十八盘栏杆/台阶/props 正常，tris 84182）。
+- 截图：docs/v2/screenshots/m11r5-hike-corridor-s{1652,1700,1760,1800,1880,8251}-1440.png + 对比条 m11r5-hike-corridor-street-occlusion-sheet.png。
+- 影响：corridor 区默认 s0（岱庙）与 s8251.5（十八盘）正常；但 #/hike?area=corridor&s=1600–1910 街段会撞屋顶。street 区（古街默认）不受影响（该区沿用独立街道场景，之前 QA 正常）。
+
+- **根因数据（grand-world 量测，转 world-builder）**：street-colliders lane.points vs corridor profile centerline 在 s1652.6–1897.5 的横向偏移 ≈ 0.00 m（1652.6: lane (-200.71,-1569.14) / prof (-200.6,-1569.5)；1760: (-212.3,-1673.4)/(-212.5,-1673.8)；1800/1880 ≤0.1 m），lane Y == profile Y（229→234→239）→ 行走者在 lane 上，不是 offset；遮挡来自 street-full.glb 几何本身（或 street on 时的视觉层），不是 corridor chunks（已隐藏）或地形。故修 world-builder 的 street 资产/屋顶即可。

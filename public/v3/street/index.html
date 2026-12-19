@@ -230,6 +230,17 @@ function applyLook() {
   camera.rotation.set(lookPitch, lookYaw, 0)
 }
 
+window.__streetSetPose = function (p) {
+  camera.position.set(p.x, p.y, p.z)
+  lookYaw = p.yaw; lookPitch = p.pitch == null ? 0 : p.pitch
+  applyLook()
+  camera.fov = p.fov || 72
+  camera.updateProjectionMatrix()
+  document.querySelectorAll('#views button').forEach((b) => b.classList.remove('active'))
+  window.__streetView = 'custom'
+  return { x: camera.position.x, y: camera.position.y, z: camera.position.z, yaw: lookYaw, pitch: lookPitch }
+}
+
 let dragging = false, lastX = 0, lastY = 0
 canvas.addEventListener('pointerdown', (e) => { dragging = true; lastX = e.clientX; lastY = e.clientY; try { canvas.setPointerCapture(e.pointerId) } catch (err) {} })
 canvas.addEventListener('pointermove', (e) => {
