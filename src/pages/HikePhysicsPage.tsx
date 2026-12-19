@@ -117,7 +117,9 @@ export function HikePhysicsPage({ area: areaParam, embedded = false, inputEnable
   })()
   // M11 r6c prototype: ?strip=1 in corridor-full replaces chunk trimesh colliders with a synthesized
   // profile-following walk strip (cols lat −2.3/0/+2.3), sidestepping overlapping upper switchback branches.
-  const stripMode = area === 'corridor' && new URLSearchParams(window.location.hash.split('?')[1] ?? '').get('strip') === '1'
+  // r6m: profile-strip walk collider is now the DEFAULT for corridor-full (segment runs reached s=10412.1).
+  // `?nostrip=1` falls back to the old chunk-trimesh collider behaviour (also accepts explicit ?strip=1).
+  const stripMode = area === 'corridor' && new URLSearchParams(window.location.hash.split('?')[1] ?? '').get('nostrip') !== '1'
   const data = useV2Data()
   const hostRef = useRef<HTMLDivElement>(null)
   const [hud, setHud] = useState<PhysicsHudState>(() => initialHud(area))
@@ -1073,6 +1075,7 @@ export function HikePhysicsPage({ area: areaParam, embedded = false, inputEnable
     </div>
   )
 }
+ 
  
  
  

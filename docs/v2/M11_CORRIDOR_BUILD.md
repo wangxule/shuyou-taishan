@@ -231,3 +231,16 @@ y(s, lateral) = yC + interp(lats, crossSectionDy, lateral)   // |lateral| ≤ 6.
 - 快测：strip/corridor-full 下 setMaxSlopeClimbAngle(60°) + setMinSlopeSlideAngle(58°)（两者都要 >47.5°），并把 groundAt clamp 设为 slope-aware（或该段关闭）。
 - 内容级修：7544–7626 像十八盘一样阶梯化（0.16 级）——目前 corridor 只量化十八盘。
 - 已发 grand-world；lead 同知。
+
+## 20. M11 r7i — 7613–7626 loop-fold：无可行 skip；建议 unskip + 60°/58° 陡坡 + ground=progressRow
+
+- 穷举 7613–7625 内所有 skip 区间（±10 + 扩展模型）：blocked=0 只有超陡桥 [7616,7625] 305%、[7614,7622] 548%、[7615,7625] 659%、[7614,7623] 711%、[7615,7622] 888%；无 <120% 的可爬桥。
+- 保 7616–7625（unskip）后 profile 是连续坡 995.7→1001.9 / 11 m（均 ~56%，max ~106%，与刚走通的 7554–7613 同级），在 60°/58° 下可爬。模型只剩 7614–7616 excess 5.97/3.60/1.22（来自 7622–23 / 7620–21 / 7617–18）——是上层回环的 ceiling（高 1–6 m），不是 0.25 lip。
+- 建议：unskip 7616–7625；strip 模式 ground 用 progressRow profile y（不用 raycast topmost，否则 +6 m 读坏）；slope 60/58 保留。若仍撞 ceiling 则接受为 known blocker。
+- 另：unskip + window half 4–8 也只剩 7615/7616 1–2 行（同 ceiling）。
+
+## 21. M11 r7j — strip 全廊道走通（分段）
+
+- unskip 7616–7625 生效（default skip list 排除该段）：7613→7705→7787→7868→7949→8030；segmented 8030→9559→10412.1 → **到终点 DONE**。
+- 全廊道分段覆盖（checkpoint）：0→3516→4104→5002→6413→7554→7613→7705→8030→9559→10412.1（strip + 默认 skip 集（已排除 7616–7625）、±10 窗口、progressS、chord steering 下一保留行、slope 60°/58°、ground=progressRow）。
+- 结论：corridor-full 的 strip collider 路线从 0 到 10412.1 可分段走通；垂直切片 street+shibapan-corridor 不受影响（18pan 8320.9、rail 2.38）。
