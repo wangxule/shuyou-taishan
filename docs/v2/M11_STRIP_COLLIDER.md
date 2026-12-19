@@ -80,3 +80,11 @@
 - 18pan：follow45 → **8320.9**（末 trace g=false，clamp/bypass 后的瞬态），rail 2.38 ✓。
 - 注意：单个 page.evaluate 里跑 26×30s 循环容易 "Execution context was destroyed"（页面/nav 丢失）；本轮改用外部 Node loop（每 call 一次 evaluate + sleep）跑完全程。
 - 下一 blocker ~3516–3598 区间（3516 后到 3598 又回 3474 g=false）待查；timebox 到点。
+
+## r6i：fall-check 用 progressRow → 穿过 经石峪 双层段（3516→4104+）
+
+- 诊断 3598 停：`simulate` / animate 的 fall-check 仍用**全局 nearestProfileRow**。3598 的 xz 同时是 经石峪 上层支路 ~4005 的 xz（y +45m）→ 全局最近可能选到 4005 → `st.y(428) < y[4005]−5(468)` → 误判掉落 → respawn 到 spawn（initialS）。
+- 修复：fall-check 也在 stripMode 用 `progressRow(st.x, st.z, st.y)`。
+- 结果（从 3516 起，external loop，每次 simulateFollow(30)+900ms）：3598 → 3680 → 3764 → 3858 (byp 7) → 3940 → 4022 → 4104 → （随后 page context destroyed）。**穿过双层段**，原 3598 停点消失。
+- 全 s0 再跑：external loop 每次跑到 call 30–47 左右出现 `Execution context was destroyed`（随机：2460 / 2947 / 之前 3516 后）→ 长跑被页面 context 丢失打断。最佳全 s0 仍是 3516（r6h）；修复后续跑 3516→4104+。
+- 18pan 未在本轮 fall-check 改动后重测（应不受影响）。下一步：查 context destroyed 原因（疑似反复 buildStripWindow collider 重建/内存或 Vite reload）；下一 blocker 需从 4104 继续找。

@@ -730,6 +730,8 @@ export function HikePhysicsPage({ area: areaParam, embedded = false, inputEnable
             propsTris: () => propsTris,
             strip: () => stripMode,
             stripTris: () => stripTris,
+            progressS: () => progressS,
+            stripCenter: () => stripCenter,
             hitInfo: (x: number, z: number) => {
               if (!physics) return null
               const ray = new RAPIER.Ray({ x, y: 6000, z }, { x: 0, y: -1, z: 0 })
@@ -777,7 +779,7 @@ export function HikePhysicsPage({ area: areaParam, embedded = false, inputEnable
                 })
                 // full-corridor QA: deterministic fall-off detection (same rule as the animate loop).
                 if (area === 'corridor' && corridor) {
-                  const inf = nearestProfileRow(corridor.profile, st.x, st.z)
+                  const inf = stripMode ? progressRow(st.x, st.z, st.y) : nearestProfileRow(corridor.profile, st.x, st.z)
                   if (Math.abs(inf.lateral) > 8 || st.y < corridor.profile.arrays.y[inf.idx] - 5) {
                     fallRespawns += 1
                     physics.teleport(spawnXZ[0], spawnGround! + 0.02, spawnXZ[1])
@@ -932,7 +934,7 @@ export function HikePhysicsPage({ area: areaParam, embedded = false, inputEnable
           // full-corridor mode has no terrain collider: falling off the corridor (or losing the strip)
           // respawns at the initial s without any hole in the old 46 m terrain.
           if (area === 'corridor' && corridor) {
-            const inf = nearestProfileRow(corridor.profile, st.x, st.z)
+            const inf = stripMode ? progressRow(st.x, st.z, st.y) : nearestProfileRow(corridor.profile, st.x, st.z)
             if (Math.abs(inf.lateral) > 8 || st.y < corridor.profile.arrays.y[inf.idx] - 5) {
               fallRespawns += 1
               physics.teleport(spawnXZ[0], spawnGround! + 0.02, spawnXZ[1])
@@ -1056,6 +1058,8 @@ export function HikePhysicsPage({ area: areaParam, embedded = false, inputEnable
     </div>
   )
 }
+ 
+ 
  
  
  
