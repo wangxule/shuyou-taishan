@@ -1,0 +1,6891 @@
+{
+ "schemaVersion": "m8-world-assets-1.0",
+ "generatedAt": "2026-12-19T01:10:38.291Z",
+ "generator": "scripts/v2/build-world-assets.mjs",
+ "placementSource": "data/v2/world-placement.json",
+ "placementSchemaVersion": "1.0",
+ "units": "m",
+ "coordinateSystem": {
+  "x": "east (m)",
+  "y": "elevation above sea level (m), up",
+  "z": "south (m, north=-z)",
+  "units": "m",
+  "handedness": "right-handed (three.js)",
+  "yawConvention": "three.js rotation.y = yawDeg*PI/180: xw=ax+xl*cos(yaw)+zl*sin(yaw); zw=az-xl*sin(yaw)+zl*cos(yaw); yw=baseElevationM+yl",
+  "worldBaked": true,
+  "root": "identity — every LOD and the trail are already in world coordinates; add the scene at origin without extra transforms"
+ },
+ "assetBase": "v2/world/",
+ "complete": true,
+ "stops": [
+  {
+   "id": "daimiao",
+   "order": 1,
+   "name": "岱庙",
+   "chapter": "山麓",
+   "type": "博物馆",
+   "pilot": true,
+   "anchor": {
+    "x": 0,
+    "z": 0,
+    "baseElevationM": 154,
+    "yawDeg": 7.2
+   },
+   "footprintM": [
+    236.7,
+    527.3
+   ],
+   "terrainPolicyDeclared": "global",
+   "terrainPolicy": "global",
+   "ownerZone": "daimiao",
+   "aliasOf": null,
+   "zoneAnchor": null,
+   "demAtAnchorM": 157.44,
+   "baseMinusDemM": -3.44,
+   "terrainBlend": {
+    "radiusHintM": 49,
+    "blendExcluded": false
+   },
+   "lod0": {
+    "path": "v2/world/daimiao.lod0.glb",
+    "triangles": 467081,
+    "bytes": 31321916
+   },
+   "lod1": {
+    "path": "v2/world/daimiao.lod1.glb",
+    "triangles": 5056,
+    "bytes": 310012
+   },
+   "bounds": {
+    "center": [
+     7.55,
+     165.88,
+     59.8
+    ],
+    "radiusM": 314.46,
+    "min": [
+     -142.841,
+     153.561,
+     -216.084
+    ],
+    "max": [
+     157.95,
+     178.202,
+     335.683
+    ]
+   },
+   "focus": {
+    "id": "hero",
+    "name": "中轴全景 · 自南向北（遥参亭→厚载门）",
+    "position": [
+     46.62,
+     216,
+     369.07
+    ],
+    "target": [
+     8.15,
+     160,
+     64.49
+    ],
+    "fov": 21.7,
+    "cameraId": "hero"
+   },
+   "camerasWorld": [
+    {
+     "id": "hero",
+     "name": "中轴全景 · 自南向北（遥参亭→厚载门）",
+     "position": [
+      46.62,
+      216,
+      369.07
+     ],
+     "target": [
+      8.15,
+      160,
+      64.49
+     ],
+     "fov": 21.7
+    },
+    {
+     "id": "iso",
+     "name": "东南俯瞰 · 城垣与三路院落",
+     "position": [
+      190.17,
+      234,
+      300.54
+     ],
+     "target": [
+      6.89,
+      159,
+      54.57
+     ],
+     "fov": 24.3
+    },
+    {
+     "id": "zhengyangmen",
+     "name": "正阳门 · 城台与五凤楼",
+     "position": [
+      55.14,
+      165.5,
+      245.02
+     ],
+     "target": [
+      24.31,
+      163.2,
+      192.47
+     ],
+     "fov": 24.4
+    },
+    {
+     "id": "tiankuang",
+     "name": "天贶殿 · 重檐庑殿正面",
+     "position": [
+      7.3,
+      166.5,
+      -14.03
+     ],
+     "target": [
+      -10.13,
+      165,
+      -80.16
+     ],
+     "fov": 25.6
+    },
+    {
+     "id": "tiankuang_3q",
+     "name": "天贶殿 · 东南 3/4 视角",
+     "position": [
+      33.46,
+      170,
+      -22.37
+     ],
+     "target": [
+      -10.15,
+      164.5,
+      -80.36
+     ],
+     "fov": 23.1
+    },
+    {
+     "id": "tiankuang_close",
+     "name": "天贶殿 · 檐下斗拱/彩画/匾额近景",
+     "position": [
+      5.39,
+      166.6,
+      -53.09
+     ],
+     "target": [
+      -10.13,
+      165.5,
+      -80.16
+     ],
+     "fov": 26.8
+    },
+    {
+     "id": "interior",
+     "name": "天贶殿室内 · 泰山神像/藻井/壁画",
+     "position": [
+      -9.07,
+      160.65,
+      -71.83
+     ],
+     "target": [
+      -10.59,
+      160.2,
+      -83.83
+     ],
+     "fov": 41.6
+    },
+    {
+     "id": "hanbaiyuan",
+     "name": "汉柏院 · 汉柏亭与古柏",
+     "position": [
+      78.79,
+      159.8,
+      113.02
+     ],
+     "target": [
+      82.47,
+      158.8,
+      86.34
+     ],
+     "fov": 27.3
+    },
+    {
+     "id": "daimiaofang",
+     "name": "岱庙坊 · 四柱三间三楼石坊",
+     "position": [
+      30.71,
+      160.8,
+      243.07
+     ],
+     "target": [
+      28.58,
+      160.2,
+      226.2
+     ],
+     "fov": 24.8
+    },
+    {
+     "id": "yaocan",
+     "name": "遥参亭前庭 · 遥参坊与山门",
+     "position": [
+      44.62,
+      162,
+      353.19
+     ],
+     "target": [
+      37.6,
+      159.5,
+      297.63
+     ],
+     "fov": 26
+    },
+    {
+     "id": "peitianmen",
+     "name": "配天门 · 单檐歇山",
+     "position": [
+      16.29,
+      162.2,
+      128.97
+     ],
+     "target": [
+      12.07,
+      161,
+      95.54
+     ],
+     "fov": 23.6
+    },
+    {
+     "id": "corridor",
+     "name": "环廊 · 碑刻与廊庑",
+     "position": [
+      27.31,
+      157.2,
+      20.74
+     ],
+     "target": [
+      29.4,
+      156,
+      -17.83
+     ],
+     "fov": 31.1
+    },
+    {
+     "id": "houzai",
+     "name": "厚载门 · 望岳阁（重檐歇山）",
+     "position": [
+      -30.46,
+      164.7,
+      -241.08
+     ],
+     "target": [
+      -24.31,
+      163,
+      -192.47
+     ],
+     "fov": 22.2
+    },
+    {
+     "id": "east_overview",
+     "name": "东部俯瞰 · 汉柏院/东御座/后花园",
+     "position": [
+      181.29,
+      216,
+      150.47
+     ],
+     "target": [
+      22.87,
+      159,
+      37.43
+     ],
+     "fov": 23.1
+    },
+    {
+     "id": "bronze_pavilion",
+     "name": "后花园 · 铜亭（金阙）",
+     "position": [
+      39.49,
+      159,
+      -150.13
+     ],
+     "target": [
+      27.57,
+      158.4,
+      -164.75
+     ],
+     "fov": 23.6
+    },
+    {
+     "id": "tiankuang_deity",
+     "name": "天贶殿神像近景 · 泰山神/冕冠/背光/侍从",
+     "position": [
+      -9.69,
+      161.25,
+      -76.69
+     ],
+     "target": [
+      -10.59,
+      160.75,
+      -83.83
+     ],
+     "fov": 29
+    },
+    {
+     "id": "tiankuang_deity_3q",
+     "name": "天贶殿神像 3/4 近景",
+     "position": [
+      -7.12,
+      161.2,
+      -77.92
+     ],
+     "target": [
+      -10.6,
+      160.8,
+      -83.93
+     ],
+     "fov": 33
+    }
+   ],
+   "labelAnchor": [
+    0,
+    186.2,
+    0
+   ],
+   "snapAnchor": [
+    0,
+    154,
+    0
+   ],
+   "stats": {
+    "sourceBytes": 31171452,
+    "lod0ExcludedNodes": [],
+    "lod0Nodes": [
+     "Corridors_环廊",
+     "Ground_岱庙",
+     "Interior_天贶殿",
+     "Portal_东华门",
+     "Portal_东御座",
+     "Portal_仁安门",
+     "Portal_厚载门",
+     "Portal_后寝宫",
+     "Portal_天贶殿",
+     "Portal_岱庙坊",
+     "Portal_正阳门",
+     "Portal_汉柏院",
+     "Portal_西华门",
+     "Portal_遥参亭",
+     "Portal_配天门",
+     "Props_碑刻香炉石狮",
+     "Structure_CityWall",
+     "Structure_东御座",
+     "Structure_仁安门",
+     "Structure_厚载门_望岳阁",
+     "Structure_后寝宫",
+     "Structure_后花园_金阙铁塔",
+     "Structure_唐槐院",
+     "Structure_天贶殿_Exterior",
+     "Structure_岱庙坊",
+     "Structure_正阳门_五凤楼",
+     "Structure_汉柏院",
+     "Structure_角楼",
+     "Structure_遥参亭",
+     "Structure_配天门",
+     "Structure_雨花道院",
+     "Vegetation_古柏古槐"
+    ],
+    "keptNodes": [
+     "Corridors_环廊",
+     "Ground_岱庙",
+     "Interior_天贶殿",
+     "Portal_东华门",
+     "Portal_东御座",
+     "Portal_仁安门",
+     "Portal_厚载门",
+     "Portal_后寝宫",
+     "Portal_天贶殿",
+     "Portal_岱庙坊",
+     "Portal_正阳门",
+     "Portal_汉柏院",
+     "Portal_西华门",
+     "Portal_遥参亭",
+     "Portal_配天门",
+     "Props_碑刻香炉石狮",
+     "Structure_CityWall",
+     "Structure_东御座",
+     "Structure_仁安门",
+     "Structure_厚载门_望岳阁",
+     "Structure_后寝宫",
+     "Structure_后花园_金阙铁塔",
+     "Structure_唐槐院",
+     "Structure_天贶殿_Exterior",
+     "Structure_岱庙坊",
+     "Structure_正阳门_五凤楼",
+     "Structure_汉柏院",
+     "Structure_角楼",
+     "Structure_遥参亭",
+     "Structure_配天门",
+     "Structure_雨花道院",
+     "Vegetation_古柏古槐"
+    ],
+    "droppedNodes": [],
+    "sourceTris": 467081,
+    "lod0Tris": 467081,
+    "lod0Verts": 652164,
+    "lod0Prims": 252,
+    "lod0ExposurePct": 89.2,
+    "lod1Tris": 5056,
+    "lod1Verts": 6885,
+    "lod1SourceTris": 274253,
+    "lod1SkippedPrims": 5,
+    "lod1Error": 0.0399,
+    "lod1Flags": "LockBorder,Prune",
+    "lod1BboxWorld": {
+     "min": [
+      -141.719,
+      154,
+      -214.962
+     ],
+     "max": [
+      141.719,
+      176.385,
+      316.39
+     ]
+    },
+    "lod1BboxKeep": 0.994,
+    "lod1Nodes": 30,
+    "lod1ExcludedNodes": [
+     "Ground_岱庙",
+     "Vegetation_古柏古槐"
+    ],
+    "lod1SourceTrisFiltered": 275263,
+    "defaultCameraId": "hero"
+   },
+   "clipFallback": null
+  },
+  {
+   "id": "daizongfang",
+   "order": 2,
+   "name": "岱宗坊",
+   "chapter": "山麓",
+   "type": "坊门",
+   "pilot": false,
+   "anchor": {
+    "x": -0.79,
+    "z": -619.26,
+    "baseElevationM": 164,
+    "yawDeg": 0
+   },
+   "footprintM": [
+    36.89,
+    46
+   ],
+   "terrainPolicyDeclared": "global",
+   "terrainPolicy": "global",
+   "ownerZone": "daizongfang",
+   "aliasOf": null,
+   "zoneAnchor": null,
+   "demAtAnchorM": 170.84,
+   "baseMinusDemM": -6.84,
+   "terrainBlend": {
+    "radiusHintM": 57,
+    "blendExcluded": false
+   },
+   "lod0": {
+    "path": "v2/world/daizongfang.lod0.glb",
+    "triangles": 29818,
+    "bytes": 6022976
+   },
+   "lod1": {
+    "path": "v2/world/daizongfang.lod1.glb",
+    "triangles": 5474,
+    "bytes": 447272
+   },
+   "bounds": {
+    "center": [
+     -0.79,
+     169.62,
+     -619.26
+    ],
+    "radiusM": 30.09,
+    "min": [
+     -19.231,
+     163.6,
+     -642.26
+    ],
+    "max": [
+     17.658,
+     175.646,
+     -596.26
+    ]
+   },
+   "focus": {
+    "id": "hero",
+    "name": "岱宗坊·南面全景",
+    "position": [
+     6.01,
+     168.2,
+     -601.66
+    ],
+    "target": [
+     -0.79,
+     167.4,
+     -619.26
+    ],
+    "fov": 46,
+    "cameraId": "hero"
+   },
+   "camerasWorld": [
+    {
+     "id": "hero",
+     "name": "岱宗坊·南面全景",
+     "position": [
+      6.01,
+      168.2,
+      -601.66
+     ],
+     "target": [
+      -0.79,
+      167.4,
+      -619.26
+     ],
+     "fov": 46
+    },
+    {
+     "id": "detail",
+     "name": "岱宗坊·『岱宗坊』额板与斗拱",
+     "position": [
+      0.41,
+      169.3,
+      -612.86
+     ],
+     "target": [
+      -0.79,
+      169.1,
+      -619.26
+     ],
+     "fov": 40
+    },
+    {
+     "id": "aerial",
+     "name": "岱宗坊·西南俯瞰",
+     "position": [
+      14.21,
+      176,
+      -603.76
+     ],
+     "target": [
+      -0.79,
+      166.8,
+      -619.26
+     ],
+     "fov": 46
+    },
+    {
+     "id": "north",
+     "name": "岱宗坊·北面",
+     "position": [
+      -6.99,
+      168.4,
+      -635.76
+     ],
+     "target": [
+      -0.79,
+      167.6,
+      -619.26
+     ],
+     "fov": 46
+    }
+   ],
+   "labelAnchor": [
+    -0.79,
+    183.65,
+    -619.26
+   ],
+   "snapAnchor": [
+    -0.79,
+    164,
+    -619.26
+   ],
+   "stats": {
+    "sourceBytes": 6020584,
+    "lod0ExcludedNodes": [],
+    "lod0Nodes": [
+     "Inscription_Daizongfang_Luokuan",
+     "Plaque_Daizongfang",
+     "Plaque_Daizongfang_N",
+     "Props_Daizongfang_Lanterns",
+     "Site_Daizongfang_Platform",
+     "Stele_Dzf_ChongxiuFang",
+     "Stele_Dzf_ChongxiuTaishan",
+     "Structure_Daizongfang_Arch",
+     "Structure_Daizongfang_Steles",
+     "Vegetation_Daizongfang_Cypress",
+     "Vegetation_LeafCards_cypress"
+    ],
+    "keptNodes": [
+     "Inscription_Daizongfang_Luokuan",
+     "Plaque_Daizongfang",
+     "Plaque_Daizongfang_N",
+     "Props_Daizongfang_Lanterns",
+     "Site_Daizongfang_Platform",
+     "Stele_Dzf_ChongxiuFang",
+     "Stele_Dzf_ChongxiuTaishan",
+     "Structure_Daizongfang_Arch",
+     "Structure_Daizongfang_Steles",
+     "Vegetation_Daizongfang_Cypress",
+     "Vegetation_LeafCards_cypress"
+    ],
+    "droppedNodes": [],
+    "sourceTris": 29818,
+    "lod0Tris": 29818,
+    "lod0Verts": 51473,
+    "lod0Prims": 26,
+    "lod0ExposurePct": 99.8,
+    "lod1Tris": 5474,
+    "lod1Verts": 10558,
+    "lod1SourceTris": 7198,
+    "lod1SkippedPrims": 0,
+    "lod1Error": 0.0123,
+    "lod1Flags": "LockBorder,Prune (bbox-retry 6000)",
+    "lod1BboxWorld": {
+     "min": [
+      -7.005,
+      164,
+      -629.485
+     ],
+     "max": [
+      5.425,
+      172.9,
+      -608.56
+     ]
+    },
+    "lod1BboxKeep": 1.001,
+    "lod1Nodes": 8,
+    "lod1ExcludedNodes": [
+     "Site_Daizongfang_Platform",
+     "Vegetation_Daizongfang_Cypress",
+     "Vegetation_LeafCards_cypress"
+    ],
+    "lod1SourceTrisFiltered": 7198,
+    "defaultCameraId": "hero"
+   },
+   "clipFallback": null
+  },
+  {
+   "id": "guandimiao",
+   "order": 3,
+   "name": "关帝庙",
+   "chapter": "山麓",
+   "type": "宫观",
+   "pilot": false,
+   "anchor": {
+    "x": -211.82,
+    "z": -1571,
+    "baseElevationM": 229,
+    "yawDeg": 0
+   },
+   "footprintM": [
+    47.03,
+    57.89
+   ],
+   "terrainPolicyDeclared": "global",
+   "terrainPolicy": "global",
+   "ownerZone": "guandimiao",
+   "aliasOf": null,
+   "zoneAnchor": null,
+   "demAtAnchorM": 227.01,
+   "baseMinusDemM": 1.99,
+   "terrainBlend": {
+    "radiusHintM": 45,
+    "blendExcluded": false
+   },
+   "lod0": {
+    "path": "v2/world/guandimiao.lod0.glb",
+    "triangles": 117954,
+    "bytes": 13923464
+   },
+   "lod1": {
+    "path": "v2/world/guandimiao.lod1.glb",
+    "triangles": 27136,
+    "bytes": 2261496
+   },
+   "bounds": {
+    "center": [
+     -217.33,
+     235.26,
+     -1572.95
+    ],
+    "radiusM": 37.88,
+    "min": [
+     -240.845,
+     228.6,
+     -1601.89
+    ],
+    "max": [
+     -193.82,
+     241.923,
+     -1544
+    ]
+   },
+   "focus": {
+    "id": "hero",
+    "name": "关帝庙·山门与露台（南望北）",
+    "position": [
+     -210.22,
+     234,
+     -1551.4
+    ],
+    "target": [
+     -211.82,
+     233.6,
+     -1558.2
+    ],
+    "fov": 66,
+    "cameraId": "hero"
+   },
+   "camerasWorld": [
+    {
+     "id": "hero",
+     "name": "关帝庙·山门与露台（南望北）",
+     "position": [
+      -210.22,
+      234,
+      -1551.4
+     ],
+     "target": [
+      -211.82,
+      233.6,
+      -1558.2
+     ],
+     "fov": 66
+    },
+    {
+     "id": "gate",
+     "name": "山门·『關帝廟』匾与戏台",
+     "position": [
+      -216.42,
+      234,
+      -1552.8
+     ],
+     "target": [
+      -211.82,
+      233.4,
+      -1558.2
+     ],
+     "fov": 58
+    },
+    {
+     "id": "detail",
+     "name": "影壁·『神威巨鎮』",
+     "position": [
+      -211.02,
+      232.2,
+      -1544.4
+     ],
+     "target": [
+      -211.82,
+      231.8,
+      -1550.8
+     ],
+     "fov": 42
+    },
+    {
+     "id": "courtyard",
+     "name": "正殿·五脊硬山（越拜棚俯瞰）",
+     "position": [
+      -208.82,
+      237.6,
+      -1575.5
+     ],
+     "target": [
+      -211.82,
+      233.8,
+      -1586.6
+     ],
+     "fov": 52
+    },
+    {
+     "id": "aerial",
+     "name": "关帝庙·西南俯瞰",
+     "position": [
+      -189.82,
+      247,
+      -1546
+     ],
+     "target": [
+      -211.82,
+      232,
+      -1576
+     ],
+     "fov": 50
+    }
+   ],
+   "labelAnchor": [
+    -211.82,
+    249.92,
+    -1571
+   ],
+   "snapAnchor": [
+    -211.82,
+    229,
+    -1571
+   ],
+   "stats": {
+    "sourceBytes": 13809196,
+    "lod0ExcludedNodes": [],
+    "lod0Nodes": [
+     "Plaque_ShenweiJuzhen_N",
+     "Plaque_ShenweiJuzhen_S",
+     "Props_Guandimiao",
+     "Site_Guandimiao_Ground",
+     "Stele_HanbaiDiyi",
+     "Structure_Guandimiao_Baipeng",
+     "Structure_Guandimiao_Baipeng_caihua_20",
+     "Structure_Guandimiao_Baipeng_caihua_34",
+     "Structure_Guandimiao_Houdian",
+     "Structure_Guandimiao_Houdian_caihua_15",
+     "Structure_Guandimiao_Houdian_caihua_15.001",
+     "Structure_Guandimiao_Houdian_caihua_17",
+     "Structure_Guandimiao_Houdian_caihua_28",
+     "Structure_Guandimiao_Peidian_E",
+     "Structure_Guandimiao_Peidian_E_caihua_24",
+     "Structure_Guandimiao_Peidian_E_caihua_37",
+     "Structure_Guandimiao_Peidian_W",
+     "Structure_Guandimiao_Peidian_W_caihua_24",
+     "Structure_Guandimiao_Peidian_W_caihua_37",
+     "Structure_Guandimiao_Shanmen",
+     "Structure_Guandimiao_Shanmen_Upper",
+     "Structure_Guandimiao_Shanmen_Upper_caihua_12",
+     "Structure_Guandimiao_Shanmen_Upper_caihua_26",
+     "Structure_Guandimiao_Shanmen_Upper_Plaque_Guandimiao",
+     "Structure_Guandimiao_ShanxiHuiguan",
+     "Structure_Guandimiao_ShanxiHuiguan_caihua_16",
+     "Structure_Guandimiao_ShanxiHuiguan_caihua_27",
+     "Structure_Guandimiao_ShanxiHuiguan_Plaque_Shanxi",
+     "Structure_Guandimiao_Walls",
+     "Structure_Guandimiao_Xitai",
+     "Structure_Guandimiao_Yingbi",
+     "Structure_Guandimiao_Zhengdian",
+     "Structure_Guandimiao_Zhengdian_caihua_38",
+     "Structure_Guandimiao_Zhengdian_caihua_54",
+     "Vegetation_Guandimiao_Trees",
+     "Vegetation_LeafCards_cypress",
+     "Vegetation_LeafCards_huai"
+    ],
+    "keptNodes": [
+     "Plaque_ShenweiJuzhen_N",
+     "Plaque_ShenweiJuzhen_S",
+     "Props_Guandimiao",
+     "Site_Guandimiao_Ground",
+     "Stele_HanbaiDiyi",
+     "Structure_Guandimiao_Baipeng",
+     "Structure_Guandimiao_Baipeng_caihua_20",
+     "Structure_Guandimiao_Baipeng_caihua_34",
+     "Structure_Guandimiao_Houdian",
+     "Structure_Guandimiao_Houdian_caihua_15",
+     "Structure_Guandimiao_Houdian_caihua_15.001",
+     "Structure_Guandimiao_Houdian_caihua_17",
+     "Structure_Guandimiao_Houdian_caihua_28",
+     "Structure_Guandimiao_Peidian_E",
+     "Structure_Guandimiao_Peidian_E_caihua_24",
+     "Structure_Guandimiao_Peidian_E_caihua_37",
+     "Structure_Guandimiao_Peidian_W",
+     "Structure_Guandimiao_Peidian_W_caihua_24",
+     "Structure_Guandimiao_Peidian_W_caihua_37",
+     "Structure_Guandimiao_Shanmen",
+     "Structure_Guandimiao_Shanmen_Upper",
+     "Structure_Guandimiao_Shanmen_Upper_caihua_12",
+     "Structure_Guandimiao_Shanmen_Upper_caihua_26",
+     "Structure_Guandimiao_Shanmen_Upper_Plaque_Guandimiao",
+     "Structure_Guandimiao_ShanxiHuiguan",
+     "Structure_Guandimiao_ShanxiHuiguan_caihua_16",
+     "Structure_Guandimiao_ShanxiHuiguan_caihua_27",
+     "Structure_Guandimiao_ShanxiHuiguan_Plaque_Shanxi",
+     "Structure_Guandimiao_Walls",
+     "Structure_Guandimiao_Xitai",
+     "Structure_Guandimiao_Yingbi",
+     "Structure_Guandimiao_Zhengdian",
+     "Structure_Guandimiao_Zhengdian_caihua_38",
+     "Structure_Guandimiao_Zhengdian_caihua_54",
+     "Vegetation_Guandimiao_Trees",
+     "Vegetation_LeafCards_cypress",
+     "Vegetation_LeafCards_huai"
+    ],
+    "droppedNodes": [],
+    "sourceTris": 117954,
+    "lod0Tris": 117954,
+    "lod0Verts": 223077,
+    "lod0Prims": 146,
+    "lod0ExposurePct": 99.9,
+    "lod1Tris": 27136,
+    "lod1Verts": 53732,
+    "lod1SourceTris": 99222,
+    "lod1SkippedPrims": 0,
+    "lod1Error": 0.0386,
+    "lod1Flags": "LockBorder,Prune",
+    "lod1BboxWorld": {
+     "min": [
+      -240.71,
+      228.85,
+      -1601.89
+     ],
+     "max": [
+      -197.13,
+      239.44,
+      -1550.46
+     ]
+    },
+    "lod1BboxKeep": 0.999,
+    "lod1Nodes": 33,
+    "lod1ExcludedNodes": [
+     "Site_Guandimiao_Ground",
+     "Vegetation_Guandimiao_Trees",
+     "Vegetation_LeafCards_cypress",
+     "Vegetation_LeafCards_huai"
+    ],
+    "lod1SourceTrisFiltered": 99222,
+    "defaultCameraId": "hero"
+   },
+   "clipFallback": null
+  },
+  {
+   "id": "yitianmen",
+   "order": 4,
+   "name": "一天门·孔子登临处",
+   "chapter": "山麓",
+   "type": "坊门",
+   "pilot": false,
+   "anchor": {
+    "x": -246.96,
+    "z": -1783.59,
+    "baseElevationM": 240,
+    "yawDeg": 0
+   },
+   "footprintM": [
+    34.81,
+    56.32
+   ],
+   "terrainPolicyDeclared": "global",
+   "terrainPolicy": "global",
+   "ownerZone": "hongmengong",
+   "aliasOf": "hongmengong",
+   "zoneAnchor": {
+    "x": -259.45,
+    "z": -1736.27,
+    "elevationM": 240.55
+   },
+   "demAtAnchorM": 255.35,
+   "baseMinusDemM": -15.35,
+   "terrainBlend": {
+    "radiusHintM": 78,
+    "blendExcluded": false
+   },
+   "lod0": null,
+   "lod1": null,
+   "bounds": {
+    "center": [
+     -259.45,
+     246.55,
+     -1736.27
+    ],
+    "radiusM": 28,
+    "min": [
+     -287.45,
+     235.55,
+     -1764.27
+    ],
+    "max": [
+     -231.45,
+     265.55,
+     -1708.27
+    ]
+   },
+   "focus": {
+    "id": "archways",
+    "name": "一天门—孔子登临处石坊群",
+    "position": [
+     -258.65,
+     244.5,
+     -1719.67
+    ],
+    "target": [
+     -259.45,
+     242.3,
+     -1734.97
+    ],
+    "fov": 60,
+    "cameraId": "archways"
+   },
+   "camerasWorld": [
+    {
+     "id": "archways",
+     "name": "一天门—孔子登临处石坊群",
+     "position": [
+      -258.65,
+      244.5,
+      -1719.67
+     ],
+     "target": [
+      -259.45,
+      242.3,
+      -1734.97
+     ],
+     "fov": 60
+    }
+   ],
+   "labelAnchor": [
+    -259.45,
+    265.55,
+    -1736.27
+   ],
+   "snapAnchor": [
+    -259.45,
+    240.55,
+    -1736.27
+   ],
+   "stats": {
+    "sourceBytes": 7116572,
+    "keptNodes": [],
+    "droppedNodes": [
+     "Site_Yitianmen_Terrain"
+    ],
+    "ownerGeometry": "hongmengong",
+    "ownerLod0": "v2/world/hongmengong.lod0.glb",
+    "ownerLod1": "v2/world/hongmengong.lod1.glb"
+   },
+   "clipFallback": null
+  },
+  {
+   "id": "hongmengong",
+   "order": 5,
+   "name": "红门宫",
+   "chapter": "红门幽境",
+   "type": "宫观",
+   "pilot": true,
+   "anchor": {
+    "x": -259.45,
+    "z": -1780.47,
+    "baseElevationM": 243,
+    "yawDeg": 0
+   },
+   "footprintM": [
+    86,
+    116
+   ],
+   "terrainPolicyDeclared": "global",
+   "terrainPolicy": "global",
+   "ownerZone": "hongmengong",
+   "aliasOf": null,
+   "zoneAnchor": null,
+   "demAtAnchorM": 257.15,
+   "baseMinusDemM": -14.15,
+   "terrainBlend": {
+    "radiusHintM": 75,
+    "blendExcluded": false
+   },
+   "lod0": {
+    "path": "v2/world/hongmengong.lod0.glb",
+    "triangles": 175170,
+    "bytes": 22510576
+   },
+   "lod1": {
+    "path": "v2/world/hongmengong.lod1.glb",
+    "triangles": 16304,
+    "bytes": 1349384
+   },
+   "bounds": {
+    "center": [
+     -261.82,
+     246.19,
+     -1767.47
+    ],
+    "radiusM": 68.12,
+    "min": [
+     -302.184,
+     236.422,
+     -1821.47
+    ],
+    "max": [
+     -221.45,
+     255.957,
+     -1713.47
+    ]
+   },
+   "focus": {
+    "id": "hero",
+    "name": "飞云阁·红门中轴（人视）",
+    "position": [
+     -258.55,
+     245,
+     -1759.97
+    ],
+    "target": [
+     -259.45,
+     247.4,
+     -1780.47
+    ],
+    "fov": 56,
+    "cameraId": "hero"
+   },
+   "camerasWorld": [
+    {
+     "id": "hero",
+     "name": "飞云阁·红门中轴（人视）",
+     "position": [
+      -258.55,
+      245,
+      -1759.97
+     ],
+     "target": [
+      -259.45,
+      247.4,
+      -1780.47
+     ],
+     "fov": 56
+    },
+    {
+     "id": "detail",
+     "name": "飞云阁·红门拱洞与匾额（近景）",
+     "position": [
+      -258.15,
+      244.68,
+      -1768.07
+     ],
+     "target": [
+      -259.45,
+      247.1,
+      -1780.47
+     ],
+     "fov": 53
+    },
+    {
+     "id": "overview",
+     "name": "红门宫全景·西南俯瞰",
+     "position": [
+      -284.95,
+      260.5,
+      -1748.47
+     ],
+     "target": [
+      -259.45,
+      246.2,
+      -1777.47
+     ],
+     "fov": 46
+    },
+    {
+     "id": "archways",
+     "name": "一天门—孔子登临处石坊群",
+     "position": [
+      -258.65,
+      244.5,
+      -1719.67
+     ],
+     "target": [
+      -259.45,
+      242.3,
+      -1734.97
+     ],
+     "fov": 60
+    },
+    {
+     "id": "aerial",
+     "name": "东西两院鸟瞰",
+     "position": [
+      -217.45,
+      281,
+      -1736.47
+     ],
+     "target": [
+      -259.45,
+      245,
+      -1780.47
+     ],
+     "fov": 45
+    },
+    {
+     "id": "interior",
+     "name": "元君殿室内·碧霞元君（艺术复原）",
+     "position": [
+      -279.45,
+      245.45,
+      -1782.02
+     ],
+     "target": [
+      -279.45,
+      246.55,
+      -1789.27
+     ],
+     "fov": 68
+    }
+   ],
+   "labelAnchor": [
+    -259.45,
+    263.96,
+    -1780.47
+   ],
+   "snapAnchor": [
+    -259.45,
+    243,
+    -1780.47
+   ],
+   "stats": {
+    "sourceBytes": 22721980,
+    "lod0ExcludedNodes": [],
+    "lod0Nodes": [
+     "Couplet_Fang_ShangLian_North",
+     "Couplet_Fang_XiaLian_South",
+     "Couplet_ShangLian_East",
+     "Couplet_Tianjie_ShangLian_East",
+     "Couplet_Tianjie_XiaLian_West",
+     "Couplet_XiaLian_West",
+     "Inscription_Fang_Luokuan",
+     "Interior_Banner_E",
+     "Interior_Banner_W",
+     "Interior_CandleGlow_1",
+     "Interior_CandleGlow_-1",
+     "Interior_HaloGlow",
+     "Interior_HaloGlow2",
+     "Interior_Mural_E",
+     "Interior_Mural_N",
+     "Interior_Mural_W",
+     "Interior_Smoke_0",
+     "Interior_Smoke_1",
+     "Interior_Smoke_2",
+     "Interior_YuanjunHall",
+     "Interior_YuanjunHall_Floor",
+     "Marker_YuanjunHallInterior",
+     "Plaque_GateHongmengong",
+     "Plaque_Hongmen",
+     "Plaque_Hongmen_plate",
+     "Plaque_HongmengongFang",
+     "Plaque_Kongzi",
+     "Plaque_Mileyuan",
+     "Plaque_PengyuanDongtian",
+     "Plaque_PengyuanDongtian_plate",
+     "Plaque_PumenYuanying",
+     "Plaque_PumenYuanying_plate",
+     "Plaque_TaishanShengmu",
+     "Plaque_Tianjie",
+     "Plaque_Tiyun",
+     "Plaque_XianyouWanfang",
+     "Plaque_Yitianmen",
+     "Plaque_ZhanyanChubu",
+     "POI_DazanglingRedRock",
+     "POI_EastCourt_Center",
+     "POI_FeiyunPavilion",
+     "POI_WestCourt_Center",
+     "Portal_EastCourtGate",
+     "Portal_HongmenArch",
+     "Portal_KongziPaifang",
+     "Portal_TianjiePaifang",
+     "Portal_WestCourtGate",
+     "Portal_YitianmenPaifang",
+     "Portal_YuanjunHall",
+     "Props_Censers_Lanterns_Steles",
+     "Rocks_Dazangling_Stream",
+     "Site_EastCourt_Paving",
+     "Site_EastGateSteps",
+     "Site_Path_Steps_Plazas",
+     "Site_WestCourt_Paving",
+     "Site_WestGateLanding",
+     "Stele_Denggaobizi",
+     "Stele_Diyishan",
+     "Stele_Diyishan_Back",
+     "Stele_PanluQigongchu",
+     "Stele_TianxiaQiguan",
+     "Structure_DaofangYard",
+     "Structure_DaofangYard_caihua_14",
+     "Structure_DaofangYard_caihua_14.001",
+     "Structure_DaofangYard_caihua_20",
+     "Structure_EastCourt_Walls",
+     "Structure_EastCourtGate",
+     "Structure_FeiyunGateTower",
+     "Structure_FeiyunGateTower_caihua_13",
+     "Structure_FeiyunGateTower_caihua_32",
+     "Structure_FeiyunGateTower_Plaque_Feiyun",
+     "Structure_FeiyunWestStair",
+     "Structure_GateTower_WingWalls",
+     "Structure_GengyiPavilion",
+     "Structure_GengyiPavilion_caihua_16",
+     "Structure_GengyiPavilion_caihua_27",
+     "Structure_GengyiPavilion_Plaque_Gengyi",
+     "Structure_HeyunTeaPavilion",
+     "Structure_HeyunTeaPavilion_caihua_36",
+     "Structure_HeyunTeaPavilion_Plaque_Hejun",
+     "Structure_HongmengongPaifang",
+     "Structure_KongziDenglinPaifang",
+     "Structure_MileHall",
+     "Structure_MileHall_caihua_23",
+     "Structure_MileHall_caihua_41",
+     "Structure_MileHall_Plaque_Mile",
+     "Structure_Nanchuantang",
+     "Structure_Nanchuantang_caihua_33",
+     "Structure_Nanchuantang_Plaque_Nanchuan",
+     "Structure_QiezhiPavilion",
+     "Structure_QiezhiPavilion_caihua_14",
+     "Structure_QiezhiPavilion_caihua_25",
+     "Structure_QiezhiPavilion_Plaque_Qiezhi",
+     "Structure_Steles_Diyishan_Denggaobizi",
+     "Structure_StoneLions",
+     "Structure_TianjiePaifang",
+     "Structure_WestCourt_Walls",
+     "Structure_WestCourtGate",
+     "Structure_Yitianmen_SideSteles",
+     "Structure_YitianmenPaifang",
+     "Structure_YuanjunHall",
+     "Structure_YuanjunHall_caihua_33",
+     "Structure_YuanjunHall_caihua_52",
+     "Structure_YuanjunHall_Plaque_Yuanjun",
+     "Vegetation_AncientTrees",
+     "Vegetation_LeafCards_cypress",
+     "Vegetation_LeafCards_huai",
+     "Vegetation_LeafCards_pine",
+     "Vegetation_WisteriaAtKongzi",
+     "Water_ZhongxiStream"
+    ],
+    "keptNodes": [
+     "Couplet_Fang_ShangLian_North",
+     "Couplet_Fang_XiaLian_South",
+     "Couplet_ShangLian_East",
+     "Couplet_Tianjie_ShangLian_East",
+     "Couplet_Tianjie_XiaLian_West",
+     "Couplet_XiaLian_West",
+     "Inscription_Fang_Luokuan",
+     "Interior_Banner_E",
+     "Interior_Banner_W",
+     "Interior_CandleGlow_1",
+     "Interior_CandleGlow_-1",
+     "Interior_HaloGlow",
+     "Interior_HaloGlow2",
+     "Interior_Mural_E",
+     "Interior_Mural_N",
+     "Interior_Mural_W",
+     "Interior_Smoke_0",
+     "Interior_Smoke_1",
+     "Interior_Smoke_2",
+     "Interior_YuanjunHall",
+     "Interior_YuanjunHall_Floor",
+     "Marker_YuanjunHallInterior",
+     "Plaque_GateHongmengong",
+     "Plaque_Hongmen",
+     "Plaque_Hongmen_plate",
+     "Plaque_HongmengongFang",
+     "Plaque_Kongzi",
+     "Plaque_Mileyuan",
+     "Plaque_PengyuanDongtian",
+     "Plaque_PengyuanDongtian_plate",
+     "Plaque_PumenYuanying",
+     "Plaque_PumenYuanying_plate",
+     "Plaque_TaishanShengmu",
+     "Plaque_Tianjie",
+     "Plaque_Tiyun",
+     "Plaque_XianyouWanfang",
+     "Plaque_Yitianmen",
+     "Plaque_ZhanyanChubu",
+     "POI_DazanglingRedRock",
+     "POI_EastCourt_Center",
+     "POI_FeiyunPavilion",
+     "POI_WestCourt_Center",
+     "Portal_EastCourtGate",
+     "Portal_HongmenArch",
+     "Portal_KongziPaifang",
+     "Portal_TianjiePaifang",
+     "Portal_WestCourtGate",
+     "Portal_YitianmenPaifang",
+     "Portal_YuanjunHall",
+     "Props_Censers_Lanterns_Steles",
+     "Rocks_Dazangling_Stream",
+     "Site_EastCourt_Paving",
+     "Site_EastGateSteps",
+     "Site_Path_Steps_Plazas",
+     "Site_WestCourt_Paving",
+     "Site_WestGateLanding",
+     "Stele_Denggaobizi",
+     "Stele_Diyishan",
+     "Stele_Diyishan_Back",
+     "Stele_PanluQigongchu",
+     "Stele_TianxiaQiguan",
+     "Structure_DaofangYard",
+     "Structure_DaofangYard_caihua_14",
+     "Structure_DaofangYard_caihua_14.001",
+     "Structure_DaofangYard_caihua_20",
+     "Structure_EastCourt_Walls",
+     "Structure_EastCourtGate",
+     "Structure_FeiyunGateTower",
+     "Structure_FeiyunGateTower_caihua_13",
+     "Structure_FeiyunGateTower_caihua_32",
+     "Structure_FeiyunGateTower_Plaque_Feiyun",
+     "Structure_FeiyunWestStair",
+     "Structure_GateTower_WingWalls",
+     "Structure_GengyiPavilion",
+     "Structure_GengyiPavilion_caihua_16",
+     "Structure_GengyiPavilion_caihua_27",
+     "Structure_GengyiPavilion_Plaque_Gengyi",
+     "Structure_HeyunTeaPavilion",
+     "Structure_HeyunTeaPavilion_caihua_36",
+     "Structure_HeyunTeaPavilion_Plaque_Hejun",
+     "Structure_HongmengongPaifang",
+     "Structure_KongziDenglinPaifang",
+     "Structure_MileHall",
+     "Structure_MileHall_caihua_23",
+     "Structure_MileHall_caihua_41",
+     "Structure_MileHall_Plaque_Mile",
+     "Structure_Nanchuantang",
+     "Structure_Nanchuantang_caihua_33",
+     "Structure_Nanchuantang_Plaque_Nanchuan",
+     "Structure_QiezhiPavilion",
+     "Structure_QiezhiPavilion_caihua_14",
+     "Structure_QiezhiPavilion_caihua_25",
+     "Structure_QiezhiPavilion_Plaque_Qiezhi",
+     "Structure_Steles_Diyishan_Denggaobizi",
+     "Structure_StoneLions",
+     "Structure_TianjiePaifang",
+     "Structure_WestCourt_Walls",
+     "Structure_WestCourtGate",
+     "Structure_Yitianmen_SideSteles",
+     "Structure_YitianmenPaifang",
+     "Structure_YuanjunHall",
+     "Structure_YuanjunHall_caihua_33",
+     "Structure_YuanjunHall_caihua_52",
+     "Structure_YuanjunHall_Plaque_Yuanjun",
+     "Vegetation_AncientTrees",
+     "Vegetation_LeafCards_cypress",
+     "Vegetation_LeafCards_huai",
+     "Vegetation_LeafCards_pine",
+     "Vegetation_WisteriaAtKongzi",
+     "Water_ZhongxiStream"
+    ],
+    "droppedNodes": [
+     "Site_Hillside"
+    ],
+    "sourceTris": 176938,
+    "lod0Tris": 175170,
+    "lod0Verts": 307493,
+    "lod0Prims": 290,
+    "lod0ExposurePct": 97.7,
+    "lod1Tris": 16304,
+    "lod1Verts": 32006,
+    "lod1SourceTris": 121208,
+    "lod1SkippedPrims": 12,
+    "lod1Error": 0.039,
+    "lod1Flags": "LockBorder,Prune",
+    "lod1BboxWorld": {
+     "min": [
+      -302.184,
+      236.422,
+      -1810.47
+     ],
+     "max": [
+      -221.45,
+      254.94,
+      -1725.47
+     ]
+    },
+    "lod1BboxKeep": 0.962,
+    "lod1Nodes": 100,
+    "lod1ExcludedNodes": [
+     "Site_EastCourt_Paving",
+     "Site_EastGateSteps",
+     "Site_Path_Steps_Plazas",
+     "Site_WestCourt_Paving",
+     "Site_WestGateLanding",
+     "Vegetation_AncientTrees",
+     "Vegetation_LeafCards_cypress",
+     "Vegetation_LeafCards_huai",
+     "Vegetation_LeafCards_pine",
+     "Vegetation_WisteriaAtKongzi"
+    ],
+    "lod1SourceTrisFiltered": 124100,
+    "defaultCameraId": "hero"
+   },
+   "clipFallback": null
+  },
+  {
+   "id": "wanxianlou",
+   "order": 6,
+   "name": "万仙楼",
+   "chapter": "红门幽境",
+   "type": "楼阁",
+   "pilot": false,
+   "anchor": {
+    "x": -399.77,
+    "z": -2143.89,
+    "baseElevationM": 295,
+    "yawDeg": 0
+   },
+   "footprintM": [
+    36.45,
+    48
+   ],
+   "terrainPolicyDeclared": "global",
+   "terrainPolicy": "global",
+   "ownerZone": "wanxianlou",
+   "aliasOf": null,
+   "zoneAnchor": null,
+   "demAtAnchorM": 289.8,
+   "baseMinusDemM": 5.2,
+   "terrainBlend": {
+    "radiusHintM": 53,
+    "blendExcluded": false
+   },
+   "lod0": {
+    "path": "v2/world/wanxianlou.lod0.glb",
+    "triangles": 31756,
+    "bytes": 7854736
+   },
+   "lod1": {
+    "path": "v2/world/wanxianlou.lod1.glb",
+    "triangles": 11784,
+    "bytes": 987624
+   },
+   "bounds": {
+    "center": [
+     -399.62,
+     300.77,
+     -2143.89
+    ],
+    "radiusM": 30.76,
+    "min": [
+     -417.844,
+     294.6,
+     -2167.89
+    ],
+    "max": [
+     -381.399,
+     306.95,
+     -2119.89
+    ]
+   },
+   "focus": {
+    "id": "hero",
+    "name": "万仙楼·西南仰望",
+    "position": [
+     -390.57,
+     300.4,
+     -2120.89
+    ],
+    "target": [
+     -399.77,
+     300.2,
+     -2143.89
+    ],
+    "fov": 46,
+    "cameraId": "hero"
+   },
+   "camerasWorld": [
+    {
+     "id": "hero",
+     "name": "万仙楼·西南仰望",
+     "position": [
+      -390.57,
+      300.4,
+      -2120.89
+     ],
+     "target": [
+      -399.77,
+      300.2,
+      -2143.89
+     ],
+     "fov": 46
+    },
+    {
+     "id": "detail",
+     "name": "万仙楼·拱门『萬仙樓』石额",
+     "position": [
+      -398.77,
+      297.2,
+      -2131.49
+     ],
+     "target": [
+      -399.77,
+      297,
+      -2143.89
+     ],
+     "fov": 52
+    },
+    {
+     "id": "north",
+     "name": "万仙楼·北面『謝恩處』",
+     "position": [
+      -400.57,
+      297.1,
+      -2164.89
+     ],
+     "target": [
+      -399.77,
+      297,
+      -2143.89
+     ],
+     "fov": 52
+    },
+    {
+     "id": "aerial",
+     "name": "万仙楼·西北俯瞰",
+     "position": [
+      -376.77,
+      314,
+      -2118.89
+     ],
+     "target": [
+      -399.77,
+      298.2,
+      -2143.89
+     ],
+     "fov": 46
+    }
+   ],
+   "labelAnchor": [
+    -399.77,
+    314.95,
+    -2143.89
+   ],
+   "snapAnchor": [
+    -399.77,
+    295,
+    -2143.89
+   ],
+   "stats": {
+    "sourceBytes": 7850864,
+    "lod0ExcludedNodes": [],
+    "lod0Nodes": [
+     "Plaque_Wanxianlou_S",
+     "Plaque_Wanxianlou_S_plate",
+     "Plaque_Xieenchu_N",
+     "Plaque_Xieenchu_N_plate",
+     "Plaque_Yinzhendong",
+     "Props_Wanxianlou",
+     "Site_Wanxianlou_Ground",
+     "Structure_Wanxianlou_Balustrade",
+     "Structure_Wanxianlou_GateTower",
+     "Structure_Wanxianlou_LowerEave",
+     "Structure_Wanxianlou_NEStairs",
+     "Structure_Wanxianlou_UpperPavilion",
+     "Structure_Wanxianlou_UpperPavilion_caihua_30",
+     "Structure_Wanxianlou_UpperPavilion_Plaque_JinghuiQunzhen",
+     "Vegetation_LeafCards_cypress",
+     "Vegetation_Wanxianlou_Trees"
+    ],
+    "keptNodes": [
+     "Plaque_Wanxianlou_S",
+     "Plaque_Wanxianlou_S_plate",
+     "Plaque_Xieenchu_N",
+     "Plaque_Xieenchu_N_plate",
+     "Plaque_Yinzhendong",
+     "Props_Wanxianlou",
+     "Site_Wanxianlou_Ground",
+     "Structure_Wanxianlou_Balustrade",
+     "Structure_Wanxianlou_GateTower",
+     "Structure_Wanxianlou_LowerEave",
+     "Structure_Wanxianlou_NEStairs",
+     "Structure_Wanxianlou_UpperPavilion",
+     "Structure_Wanxianlou_UpperPavilion_caihua_30",
+     "Structure_Wanxianlou_UpperPavilion_Plaque_JinghuiQunzhen",
+     "Vegetation_LeafCards_cypress",
+     "Vegetation_Wanxianlou_Trees"
+    ],
+    "droppedNodes": [],
+    "sourceTris": 31756,
+    "lod0Tris": 31756,
+    "lod0Verts": 57610,
+    "lod0Prims": 46,
+    "lod0ExposurePct": 99.8,
+    "lod1Tris": 11784,
+    "lod1Verts": 23464,
+    "lod1SourceTris": 17308,
+    "lod1SkippedPrims": 0,
+    "lod1Error": 0.0103,
+    "lod1Flags": "LockBorder,Prune (bbox-retry 12000)",
+    "lod1BboxWorld": {
+     "min": [
+      -408.59,
+      294.98,
+      -2160.69
+     ],
+     "max": [
+      -389.52,
+      306.95,
+      -2127.09
+     ]
+    },
+    "lod1BboxKeep": 1,
+    "lod1Nodes": 13,
+    "lod1ExcludedNodes": [
+     "Site_Wanxianlou_Ground",
+     "Vegetation_LeafCards_cypress",
+     "Vegetation_Wanxianlou_Trees"
+    ],
+    "lod1SourceTrisFiltered": 17308,
+    "defaultCameraId": "hero"
+   },
+   "clipFallback": null
+  },
+  {
+   "id": "doumugong",
+   "order": 7,
+   "name": "斗母宫",
+   "chapter": "红门幽境",
+   "type": "宫观",
+   "pilot": false,
+   "anchor": {
+    "x": -735.25,
+    "z": -2923.02,
+    "baseElevationM": 380,
+    "yawDeg": 0
+   },
+   "footprintM": [
+    74.14,
+    113.02
+   ],
+   "terrainPolicyDeclared": "global",
+   "terrainPolicy": "global",
+   "ownerZone": "doumugong",
+   "aliasOf": null,
+   "zoneAnchor": null,
+   "demAtAnchorM": 385.98,
+   "baseMinusDemM": -5.98,
+   "terrainBlend": {
+    "radiusHintM": 55,
+    "blendExcluded": false
+   },
+   "lod0": {
+    "path": "v2/world/doumugong.lod0.glb",
+    "triangles": 133050,
+    "bytes": 18367504
+   },
+   "lod1": {
+    "path": "v2/world/doumugong.lod1.glb",
+    "triangles": 6636,
+    "bytes": 558924
+   },
+   "bounds": {
+    "center": [
+     -734.9,
+     386.4,
+     -2923.03
+    ],
+    "radiusM": 67.96,
+    "min": [
+     -771.888,
+     375.741,
+     -2979.04
+    ],
+    "max": [
+     -697.922,
+     397.063,
+     -2867.02
+    ]
+   },
+   "focus": {
+    "id": "hero",
+    "name": "斗母宫·西山门与香炉（人视）",
+    "position": [
+     -755.85,
+     382.7,
+     -2908.72
+    ],
+    "target": [
+     -745.85,
+     382.2,
+     -2914.12
+    ],
+    "fov": 55,
+    "cameraId": "hero"
+   },
+   "camerasWorld": [
+    {
+     "id": "hero",
+     "name": "斗母宫·西山门与香炉（人视）",
+     "position": [
+      -755.85,
+      382.7,
+      -2908.72
+     ],
+     "target": [
+      -745.85,
+      382.2,
+      -2914.12
+     ],
+     "fov": 55
+    },
+    {
+     "id": "overview",
+     "name": "斗母宫·三进院落全景（西南俯瞰）",
+     "position": [
+      -766.25,
+      405,
+      -2877.02
+     ],
+     "target": [
+      -734.65,
+      382.2,
+      -2922.02
+     ],
+     "fov": 46
+    },
+    {
+     "id": "detail",
+     "name": "斗母宫·山门匾额与铜香炉",
+     "position": [
+      -751.15,
+      383,
+      -2910.52
+     ],
+     "target": [
+      -745.45,
+      382.5,
+      -2914.42
+     ],
+     "fov": 55
+    },
+    {
+     "id": "mainhall",
+     "name": "斗母殿·中院正殿",
+     "position": [
+      -741.85,
+      383.5,
+      -2916.82
+     ],
+     "target": [
+      -731.85,
+      383,
+      -2915.02
+     ],
+     "fov": 55
+    },
+    {
+     "id": "northcourt",
+     "name": "北院·听泉山房与观音堂",
+     "position": [
+      -732.45,
+      384.6,
+      -2936.52
+     ],
+     "target": [
+      -729.05,
+      382.2,
+      -2953.02
+     ],
+     "fov": 55
+    }
+   ],
+   "labelAnchor": [
+    -735.25,
+    405.06,
+    -2923.02
+   ],
+   "snapAnchor": [
+    -735.25,
+    380,
+    -2923.02
+   ],
+   "stats": {
+    "sourceBytes": 19317956,
+    "lod0ExcludedNodes": [],
+    "lod0Nodes": [
+     "Courtyard_Bell_Drum_Towers",
+     "DoumuHall_plaque",
+     "East_Side_Hall",
+     "Guanyintang_plaque",
+     "Jiyun_Lou",
+     "JiyunLou_plaque",
+     "LeafCards_cypress",
+     "LeafCards_huai",
+     "LeafCards_pine",
+     "Main_Hall_Doumudian",
+     "North_Court_Chandfang",
+     "North_Court_Guanyintang",
+     "North_Court_Longquan_Pavilion",
+     "North_Court_Tingquan",
+     "North_Court_West_Hall",
+     "Props_Censer_Stele",
+     "Site_Boundary_Walls",
+     "Site_Courtyards",
+     "Site_East_Retaining",
+     "Site_Path",
+     "Site_Rocks",
+     "South_Chuantang",
+     "South_Gate",
+     "Stele_Doumugong",
+     "Stream_Bed_Rocks",
+     "Tingquan_plaque",
+     "Vegetation_Trunks",
+     "West_Gate_Shanmen",
+     "WestGate_plaque",
+     "Zhongxi_Water"
+    ],
+    "keptNodes": [
+     "Courtyard_Bell_Drum_Towers",
+     "DoumuHall_plaque",
+     "East_Side_Hall",
+     "Guanyintang_plaque",
+     "Jiyun_Lou",
+     "JiyunLou_plaque",
+     "LeafCards_cypress",
+     "LeafCards_huai",
+     "LeafCards_pine",
+     "Main_Hall_Doumudian",
+     "North_Court_Chandfang",
+     "North_Court_Guanyintang",
+     "North_Court_Longquan_Pavilion",
+     "North_Court_Tingquan",
+     "North_Court_West_Hall",
+     "Props_Censer_Stele",
+     "Site_Boundary_Walls",
+     "Site_Courtyards",
+     "Site_East_Retaining",
+     "Site_Path",
+     "Site_Rocks",
+     "South_Chuantang",
+     "South_Gate",
+     "Stele_Doumugong",
+     "Stream_Bed_Rocks",
+     "Tingquan_plaque",
+     "Vegetation_Trunks",
+     "West_Gate_Shanmen",
+     "WestGate_plaque",
+     "Zhongxi_Water"
+    ],
+    "droppedNodes": [
+     "Terrain_Doumugong"
+    ],
+    "sourceTris": 140302,
+    "lod0Tris": 133050,
+    "lod0Verts": 245237,
+    "lod0Prims": 189,
+    "lod0ExposurePct": 91,
+    "lod1Tris": 6636,
+    "lod1Verts": 13272,
+    "lod1SourceTris": 60852,
+    "lod1SkippedPrims": 0,
+    "lod1Error": 0.0398,
+    "lod1Flags": "LockBorder,Prune",
+    "lod1BboxWorld": {
+     "min": [
+      -746.47,
+      375.99,
+      -2975.02
+     ],
+     "max": [
+      -716.075,
+      390.52,
+      -2871.02
+     ]
+    },
+    "lod1BboxKeep": 0.883,
+    "lod1Nodes": 24,
+    "lod1ExcludedNodes": [
+     "LeafCards_cypress",
+     "LeafCards_huai",
+     "LeafCards_pine",
+     "Site_Courtyards",
+     "Site_Path",
+     "Vegetation_Trunks"
+    ],
+    "lod1SourceTrisFiltered": 60852,
+    "defaultCameraId": "hero"
+   },
+   "clipFallback": null
+  },
+  {
+   "id": "jingshiyu",
+   "order": 8,
+   "name": "经石峪",
+   "chapter": "红门幽境",
+   "type": "石刻",
+   "pilot": false,
+   "anchor": {
+    "x": -623.44,
+    "z": -3363.72,
+    "baseElevationM": 452,
+    "yawDeg": 0
+   },
+   "footprintM": [
+    94.69,
+    89.65
+   ],
+   "terrainPolicyDeclared": "clip-corridor",
+   "terrainPolicy": "global",
+   "ownerZone": "jingshiyu",
+   "aliasOf": null,
+   "zoneAnchor": null,
+   "demAtAnchorM": 459.09,
+   "baseMinusDemM": -7.09,
+   "terrainBlend": {
+    "radiusHintM": 58,
+    "blendExcluded": false
+   },
+   "lod0": {
+    "path": "v2/world/jingshiyu.lod0.glb",
+    "triangles": 77570,
+    "bytes": 26708896
+   },
+   "lod1": {
+    "path": "v2/world/jingshiyu.lod1.glb",
+    "triangles": 1652,
+    "bytes": 133280
+   },
+   "bounds": {
+    "center": [
+     -624.73,
+     461.44,
+     -3368.57
+    ],
+    "radiusM": 66.13,
+    "min": [
+     -672.075,
+     450.37,
+     -3413.4
+    ],
+    "max": [
+     -577.389,
+     472.507,
+     -3323.748
+    ]
+   },
+   "focus": {
+    "id": "hero",
+    "name": "经石峪·石坪《金刚经》全景（东南俯瞰）",
+    "position": [
+     -599.44,
+     476,
+     -3323.72
+    ],
+    "target": [
+     -624.94,
+     454.2,
+     -3366.72
+    ],
+    "fov": 46,
+    "cameraId": "hero"
+   },
+   "camerasWorld": [
+    {
+     "id": "hero",
+     "name": "经石峪·石坪《金刚经》全景（东南俯瞰）",
+     "position": [
+      -599.44,
+      476,
+      -3323.72
+     ],
+     "target": [
+      -624.94,
+      454.2,
+      -3366.72
+     ],
+     "fov": 46
+    },
+    {
+     "id": "sutra",
+     "name": "经石峪·摩崖经文近景",
+     "position": [
+      -624.24,
+      456.6,
+      -3354.12
+     ],
+     "target": [
+      -626.44,
+      454.5,
+      -3362.12
+     ],
+     "fov": 52
+    },
+    {
+     "id": "valley",
+     "name": "经石峪·溪谷与石坪远望",
+     "position": [
+      -660.44,
+      466,
+      -3348.72
+     ],
+     "target": [
+      -625.44,
+      454.2,
+      -3369.72
+     ],
+     "fov": 54
+    },
+    {
+     "id": "pavilion",
+     "name": "高山流水亭·试剑石（西侧）",
+     "position": [
+      -644.24,
+      457.4,
+      -3354.92
+     ],
+     "target": [
+      -650.64,
+      456.7,
+      -3366.52
+     ],
+     "fov": 52
+    },
+    {
+     "id": "approach",
+     "name": "经石峪·南坡仰观",
+     "position": [
+      -631.94,
+      459.2,
+      -3338.72
+     ],
+     "target": [
+      -627.44,
+      454.2,
+      -3367.72
+     ],
+     "fov": 53
+    }
+   ],
+   "labelAnchor": [
+    -623.44,
+    480.51,
+    -3363.72
+   ],
+   "snapAnchor": [
+    -623.44,
+    452,
+    -3363.72
+   ],
+   "stats": {
+    "sourceBytes": 27697068,
+    "lod0ExcludedNodes": [],
+    "lod0Nodes": [
+     "Decal_Jingti",
+     "Decal_Pujingshi",
+     "Decal_Shijianshi",
+     "GaoshanLiushui_Pavilion",
+     "GS_Couplet_couplet_gs_l",
+     "GS_Couplet_couplet_gs_r",
+     "GS_CoupletN_couplet_gs_l",
+     "GS_CoupletN_couplet_gs_r",
+     "Jingshiyu_Slab_Skirt",
+     "Jingshiyu_Slab_Top",
+     "Jingshiyu_Stream_Water",
+     "LeafCards_cypress",
+     "LeafCards_pine",
+     "Pavilion_Plaque",
+     "Plaque_YuantouHuoshui",
+     "Shijianshi_Split_Boulder",
+     "Shuyu_Bridge",
+     "Site_Balustrade",
+     "Site_Boulders",
+     "Site_Names",
+     "Site_Path",
+     "Stele_Jingshiyu",
+     "Vegetation_Trunks"
+    ],
+    "keptNodes": [
+     "Decal_Jingti",
+     "Decal_Pujingshi",
+     "Decal_Shijianshi",
+     "GaoshanLiushui_Pavilion",
+     "GS_Couplet_couplet_gs_l",
+     "GS_Couplet_couplet_gs_r",
+     "GS_CoupletN_couplet_gs_l",
+     "GS_CoupletN_couplet_gs_r",
+     "Jingshiyu_Slab_Skirt",
+     "Jingshiyu_Slab_Top",
+     "Jingshiyu_Stream_Water",
+     "LeafCards_cypress",
+     "LeafCards_pine",
+     "Pavilion_Plaque",
+     "Plaque_YuantouHuoshui",
+     "Shijianshi_Split_Boulder",
+     "Shuyu_Bridge",
+     "Site_Balustrade",
+     "Site_Boulders",
+     "Site_Names",
+     "Site_Path",
+     "Stele_Jingshiyu",
+     "Vegetation_Trunks"
+    ],
+    "droppedNodes": [
+     "Terrain_Jingshiyu"
+    ],
+    "sourceTris": 83510,
+    "lod0Tris": 77570,
+    "lod0Verts": 130993,
+    "lod0Prims": 38,
+    "lod0ExposurePct": 98.6,
+    "lod1Tris": 1652,
+    "lod1Verts": 3110,
+    "lod1SourceTris": 11504,
+    "lod1SkippedPrims": 3,
+    "lod1Error": 0.0397,
+    "lod1Flags": "LockBorder,Prune",
+    "lod1BboxWorld": {
+     "min": [
+      -660.019,
+      450.37,
+      -3398.32
+     ],
+     "max": [
+      -594.342,
+      458.834,
+      -3328.022
+     ]
+    },
+    "lod1BboxKeep": 1,
+    "lod1Nodes": 19,
+    "lod1ExcludedNodes": [
+     "LeafCards_cypress",
+     "LeafCards_pine",
+     "Site_Path",
+     "Vegetation_Trunks"
+    ],
+    "lod1SourceTrisFiltered": 11510,
+    "defaultCameraId": "hero"
+   },
+   "clipFallback": {
+    "nodes": [
+     "Terrain_Jingshiyu"
+    ],
+    "seam": [
+     {
+      "node": "Terrain_Jingshiyu",
+      "vertices": 3080,
+      "triangles": 5940,
+      "boundaryVertices": 218,
+      "boundaryEdges": 218,
+      "boundaryMeanAbsM": 4.95,
+      "boundaryP50AbsM": 5.16,
+      "boundaryMaxAbsM": 10.63,
+      "allP50AbsM": 6.5,
+      "allP90AbsM": 9.97,
+      "allP99AbsM": 12.34,
+      "within3mPct": 18.5,
+      "within8mPct": 69.6,
+      "threshold": {
+       "meanAbsM": 2,
+       "maxAbsM": 5,
+       "p50AbsM": 2,
+       "within3Pct": 80
+      },
+      "pass": false
+     }
+    ],
+    "threshold": {
+     "meanAbsM": 2,
+     "maxAbsM": 5,
+     "p50AbsM": 2,
+     "within3Pct": 80
+    },
+    "decision": "drop-fallback-global",
+    "note": "clip-corridor terrain seam check vs unified DEM failed -> per M8 plan, clip node dropped and core geometry kept on global terrain."
+   }
+  },
+  {
+   "id": "hutian",
+   "order": 9,
+   "name": "壶天阁",
+   "chapter": "红门幽境",
+   "type": "楼阁",
+   "pilot": false,
+   "anchor": {
+    "x": -1401,
+    "z": -4395.02,
+    "baseElevationM": 665,
+    "yawDeg": 0
+   },
+   "footprintM": [
+    84,
+    69
+   ],
+   "terrainPolicyDeclared": "clip-corridor",
+   "terrainPolicy": "global",
+   "ownerZone": "hutian",
+   "aliasOf": null,
+   "zoneAnchor": null,
+   "demAtAnchorM": 657.58,
+   "baseMinusDemM": 7.42,
+   "terrainBlend": {
+    "radiusHintM": 59,
+    "blendExcluded": false
+   },
+   "lod0": {
+    "path": "v2/world/hutian.lod0.glb",
+    "triangles": 42784,
+    "bytes": 11673952
+   },
+   "lod1": {
+    "path": "v2/world/hutian.lod1.glb",
+    "triangles": 3912,
+    "bytes": 334328
+   },
+   "bounds": {
+    "center": [
+     -1401.54,
+     671.5,
+     -4399.18
+    ],
+    "radiusM": 41.79,
+    "min": [
+     -1427.45,
+     661.671,
+     -4430.456
+    ],
+    "max": [
+     -1375.626,
+     681.323,
+     -4367.903
+    ]
+   },
+   "focus": {
+    "id": "hero",
+    "name": "壶天阁·盘道仰望（略俯）",
+    "position": [
+     -1399.6,
+     670.6,
+     -4371.52
+    ],
+    "target": [
+     -1401,
+     669.3,
+     -4395.02
+    ],
+    "fov": 50,
+    "cameraId": "hero"
+   },
+   "camerasWorld": [
+    {
+     "id": "hero",
+     "name": "壶天阁·盘道仰望（略俯）",
+     "position": [
+      -1399.6,
+      670.6,
+      -4371.52
+     ],
+     "target": [
+      -1401,
+      669.3,
+      -4395.02
+     ],
+     "fov": 50
+    },
+    {
+     "id": "detail",
+     "name": "壶天阁·石匾与内联（近景）",
+     "position": [
+      -1400.5,
+      668.9,
+      -4385.02
+     ],
+     "target": [
+      -1401,
+      667.9,
+      -4391.07
+     ],
+     "fov": 54
+    },
+    {
+     "id": "oblique",
+     "name": "壶天阁·西南侧望（双柏与踏跺）",
+     "position": [
+      -1414.5,
+      673.2,
+      -4379.52
+     ],
+     "target": [
+      -1400.8,
+      669.5,
+      -4393.82
+     ],
+     "fov": 45
+    },
+    {
+     "id": "yuanjun",
+     "name": "壶天阁·后院元君殿（瓊霄珠照）",
+     "position": [
+      -1398.2,
+      670.2,
+      -4400.62
+     ],
+     "target": [
+      -1399.5,
+      668.2,
+      -4409.62
+     ],
+     "fov": 56
+    },
+    {
+     "id": "aerial",
+     "name": "壶天阁·山门与元君殿全景",
+     "position": [
+      -1376,
+      686,
+      -4371.02
+     ],
+     "target": [
+      -1400.5,
+      669,
+      -4399.02
+     ],
+     "fov": 42
+    }
+   ],
+   "labelAnchor": [
+    -1401,
+    689.32,
+    -4395.02
+   ],
+   "snapAnchor": [
+    -1401,
+    665,
+    -4395.02
+   ],
+   "stats": {
+    "sourceBytes": 12637608,
+    "lod0ExcludedNodes": [],
+    "lod0Nodes": [
+     "Couplet_couplet_hutian_l",
+     "Couplet_couplet_hutian_outer_l",
+     "Couplet_couplet_hutian_outer_r",
+     "Couplet_couplet_hutian_r",
+     "Gate_Arch_Voussoirs",
+     "Gate_Ashlar_Wall",
+     "Gate_Parapet_CrossHole",
+     "Gate_Text_Backboards",
+     "LeafCards_cypress",
+     "LeafCards_pine",
+     "Plaque_Hutian",
+     "Rear_Yuanjun_Hall",
+     "Sanqing_plaque",
+     "Site_Paving_Stairs",
+     "Site_Rocks",
+     "Site_Stair_Flight",
+     "Upper_Sanqing_Pavilion",
+     "Vegetation_Trunks",
+     "Yuanjun_plaque"
+    ],
+    "keptNodes": [
+     "Couplet_couplet_hutian_l",
+     "Couplet_couplet_hutian_outer_l",
+     "Couplet_couplet_hutian_outer_r",
+     "Couplet_couplet_hutian_r",
+     "Gate_Arch_Voussoirs",
+     "Gate_Ashlar_Wall",
+     "Gate_Parapet_CrossHole",
+     "Gate_Text_Backboards",
+     "LeafCards_cypress",
+     "LeafCards_pine",
+     "Plaque_Hutian",
+     "Rear_Yuanjun_Hall",
+     "Sanqing_plaque",
+     "Site_Paving_Stairs",
+     "Site_Rocks",
+     "Site_Stair_Flight",
+     "Upper_Sanqing_Pavilion",
+     "Vegetation_Trunks",
+     "Yuanjun_plaque"
+    ],
+    "droppedNodes": [
+     "Terrain_Hutian"
+    ],
+    "sourceTris": 47936,
+    "lod0Tris": 42784,
+    "lod0Verts": 77235,
+    "lod0Prims": 55,
+    "lod0ExposurePct": 83.6,
+    "lod1Tris": 3912,
+    "lod1Verts": 7942,
+    "lod1SourceTris": 15288,
+    "lod1SkippedPrims": 0,
+    "lod1Error": 0.0398,
+    "lod1Flags": "LockBorder,Prune",
+    "lod1BboxWorld": {
+     "min": [
+      -1417.653,
+      661.671,
+      -4424.224
+     ],
+     "max": [
+      -1386.23,
+      676.02,
+      -4374.769
+     ]
+    },
+    "lod1BboxKeep": 0.923,
+    "lod1Nodes": 15,
+    "lod1ExcludedNodes": [
+     "LeafCards_cypress",
+     "LeafCards_pine",
+     "Site_Paving_Stairs",
+     "Vegetation_Trunks"
+    ],
+    "lod1SourceTrisFiltered": 15288,
+    "defaultCameraId": "hero"
+   },
+   "clipFallback": {
+    "nodes": [
+     "Terrain_Hutian"
+    ],
+    "seam": [
+     {
+      "node": "Terrain_Hutian",
+      "vertices": 2679,
+      "triangles": 5152,
+      "boundaryVertices": 204,
+      "boundaryEdges": 204,
+      "boundaryMeanAbsM": 8.58,
+      "boundaryP50AbsM": 7.21,
+      "boundaryMaxAbsM": 21.81,
+      "allP50AbsM": 7.91,
+      "allP90AbsM": 14.5,
+      "allP99AbsM": 20.98,
+      "within3mPct": 1.1,
+      "within8mPct": 51.7,
+      "threshold": {
+       "meanAbsM": 2,
+       "maxAbsM": 5,
+       "p50AbsM": 2,
+       "within3Pct": 80
+      },
+      "pass": false
+     }
+    ],
+    "threshold": {
+     "meanAbsM": 2,
+     "maxAbsM": 5,
+     "p50AbsM": 2,
+     "within3Pct": 80
+    },
+    "decision": "drop-fallback-global",
+    "note": "clip-corridor terrain seam check vs unified DEM failed -> per M8 plan, clip node dropped and core geometry kept on global terrain."
+   }
+  },
+  {
+   "id": "huimaling",
+   "order": 10,
+   "name": "回马岭",
+   "chapter": "红门幽境",
+   "type": "关隘",
+   "pilot": false,
+   "anchor": {
+    "x": -1515.97,
+    "z": -4511.92,
+    "baseElevationM": 669,
+    "yawDeg": 0
+   },
+   "footprintM": [
+    396,
+    414
+   ],
+   "terrainPolicyDeclared": "clip-corridor",
+   "terrainPolicy": "global",
+   "ownerZone": "huimaling",
+   "aliasOf": null,
+   "zoneAnchor": null,
+   "demAtAnchorM": 716.68,
+   "baseMinusDemM": -47.68,
+   "terrainBlend": {
+    "radiusHintM": 159,
+    "blendExcluded": false
+   },
+   "lod0": {
+    "path": "v2/world/huimaling.lod0.glb",
+    "triangles": 60090,
+    "bytes": 8504228
+   },
+   "lod1": {
+    "path": "v2/world/huimaling.lod1.glb",
+    "triangles": 5798,
+    "bytes": 525756
+   },
+   "bounds": {
+    "center": [
+     -1516.54,
+     661.47,
+     -4517.82
+    ],
+    "radiusM": 73.31,
+    "min": [
+     -1558.168,
+     630.442,
+     -4569.576
+    ],
+    "max": [
+     -1474.913,
+     692.506,
+     -4466.074
+    ]
+   },
+   "focus": {
+    "id": "hero",
+    "name": "回马岭石坊 · 自南来盘道仰看",
+    "position": [
+     -1515.27,
+     671.9,
+     -4499.72
+    ],
+    "target": [
+     -1515.97,
+     671,
+     -4511.92
+    ],
+    "fov": 50,
+    "cameraId": "hero"
+   },
+   "camerasWorld": [
+    {
+     "id": "hero",
+     "name": "回马岭石坊 · 自南来盘道仰看",
+     "position": [
+      -1515.27,
+      671.9,
+      -4499.72
+     ],
+     "target": [
+      -1515.97,
+      671,
+      -4511.92
+     ],
+     "fov": 50
+    },
+    {
+     "id": "arch_front",
+     "name": "回马岭石坊 · 正立面与「回馬嶺」额",
+     "position": [
+      -1515.27,
+      672.5,
+      -4502.42
+     ],
+     "target": [
+      -1515.97,
+      671.5,
+      -4511.92
+     ],
+     "fov": 56
+    },
+    {
+     "id": "plaque",
+     "name": "额板细部 · 回馬嶺（右起）",
+     "position": [
+      -1515.62,
+      673,
+      -4508.62
+     ],
+     "target": [
+      -1515.97,
+      672.8,
+      -4511.87
+     ],
+     "fov": 30
+    },
+    {
+     "id": "lookback",
+     "name": "坊北回望 · 石阶与山色",
+     "position": [
+      -1513.97,
+      676.75,
+      -4529.92
+     ],
+     "target": [
+      -1515.97,
+      670.2,
+      -4512.42
+     ],
+     "fov": 52
+    },
+    {
+     "id": "poem",
+     "name": "乾隆《回马岭》诗刻 · 坊西岩石",
+     "position": [
+      -1513.72,
+      670.9,
+      -4513.82
+     ],
+     "target": [
+      -1519.52,
+      670.55,
+      -4513.92
+     ],
+     "fov": 48
+    }
+   ],
+   "labelAnchor": [
+    -1515.97,
+    700.51,
+    -4511.92
+   ],
+   "snapAnchor": [
+    -1515.97,
+    669,
+    -4511.92
+   ],
+   "stats": {
+    "sourceBytes": 9390096,
+    "lod0ExcludedNodes": [],
+    "lod0Nodes": [
+     "HL_Arch_Huimaling",
+     "HL_Hutian_Hint",
+     "HL_Landings",
+     "HL_Needles",
+     "HL_Pines",
+     "HL_Poem_Outcrop",
+     "HL_Qianlong_Poem_Rock",
+     "HL_Rocks_Outcrops",
+     "HL_Shrubs",
+     "HL_Stairs_North",
+     "HL_Stairs_South"
+    ],
+    "keptNodes": [
+     "HL_Arch_Huimaling",
+     "HL_Hutian_Hint",
+     "HL_Landings",
+     "HL_Needles",
+     "HL_Pines",
+     "HL_Poem_Outcrop",
+     "HL_Qianlong_Poem_Rock",
+     "HL_Rocks_Outcrops",
+     "HL_Shrubs",
+     "HL_Stairs_North",
+     "HL_Stairs_South"
+    ],
+    "droppedNodes": [
+     "HL_Terrain_Skirt",
+     "HL_Backdrop_Ridges",
+     "HL_Terrain"
+    ],
+    "sourceTris": 89870,
+    "lod0Tris": 60090,
+    "lod0Verts": 118387,
+    "lod0Prims": 44,
+    "lod0ExposurePct": 39.3,
+    "lod1Tris": 5798,
+    "lod1Verts": 12630,
+    "lod1SourceTris": 25130,
+    "lod1SkippedPrims": 0,
+    "lod1Error": 0.0063,
+    "lod1Flags": "LockBorder,Prune (bbox-retry 6000)",
+    "lod1BboxWorld": {
+     "min": [
+      -1546.541,
+      630.442,
+      -4551.825
+     ],
+     "max": [
+      -1488.713,
+      680.166,
+      -4468.917
+     ]
+    },
+    "lod1BboxKeep": 0.986,
+    "lod1Nodes": 8,
+    "lod1ExcludedNodes": [
+     "HL_Needles",
+     "HL_Pines",
+     "HL_Shrubs"
+    ],
+    "lod1SourceTrisFiltered": 25130,
+    "defaultCameraId": "hero"
+   },
+   "clipFallback": {
+    "nodes": [
+     "HL_Terrain"
+    ],
+    "seam": [
+     {
+      "node": "HL_Terrain",
+      "vertices": 12642,
+      "triangles": 24832,
+      "boundaryVertices": 450,
+      "boundaryEdges": 450,
+      "boundaryMeanAbsM": 87.29,
+      "boundaryP50AbsM": 84.72,
+      "boundaryMaxAbsM": 131.96,
+      "allP50AbsM": 71.21,
+      "allP90AbsM": 111.37,
+      "allP99AbsM": 125.83,
+      "within3mPct": 0,
+      "within8mPct": 0,
+      "threshold": {
+       "meanAbsM": 2,
+       "maxAbsM": 5,
+       "p50AbsM": 2,
+       "within3Pct": 80
+      },
+      "pass": false
+     }
+    ],
+    "threshold": {
+     "meanAbsM": 2,
+     "maxAbsM": 5,
+     "p50AbsM": 2,
+     "within3Pct": 80
+    },
+    "decision": "drop-fallback-global",
+    "note": "clip-corridor terrain seam check vs unified DEM failed -> per M8 plan, clip node dropped and core geometry kept on global terrain."
+   }
+  },
+  {
+   "id": "zhongtianmen",
+   "order": 11,
+   "name": "中天门",
+   "chapter": "中天云梯",
+   "type": "坊门",
+   "pilot": false,
+   "anchor": {
+    "x": -1441.45,
+    "z": -4891.01,
+    "baseElevationM": 843,
+    "yawDeg": 0
+   },
+   "footprintM": [
+    480,
+    480
+   ],
+   "terrainPolicyDeclared": "clip-corridor",
+   "terrainPolicy": "global",
+   "ownerZone": "zhongtianmen",
+   "aliasOf": null,
+   "zoneAnchor": null,
+   "demAtAnchorM": 839.08,
+   "baseMinusDemM": 3.92,
+   "terrainBlend": {
+    "radiusHintM": 50,
+    "blendExcluded": false
+   },
+   "lod0": {
+    "path": "v2/world/zhongtianmen.lod0.glb",
+    "triangles": 87838,
+    "bytes": 11448840
+   },
+   "lod1": {
+    "path": "v2/world/zhongtianmen.lod1.glb",
+    "triangles": 5424,
+    "bytes": 465052
+   },
+   "bounds": {
+    "center": [
+     -1442.18,
+     876.25,
+     -4903.81
+    ],
+    "radiusM": 104.69,
+    "min": [
+     -1498.349,
+     827.491,
+     -4977.486
+    ],
+    "max": [
+     -1386.019,
+     925.015,
+     -4830.133
+    ]
+   },
+   "focus": {
+    "id": "hero",
+    "name": "中天门广场全景 · 石坊、财神庙、茶楼、红墙蓝窗楼与慈恩亭",
+    "position": [
+     -1455.45,
+     855.5,
+     -4857.01
+    ],
+    "target": [
+     -1439.95,
+     845.5,
+     -4897.01
+    ],
+    "fov": 55,
+    "cameraId": "hero"
+   },
+   "camerasWorld": [
+    {
+     "id": "hero",
+     "name": "中天门广场全景 · 石坊、财神庙、茶楼、红墙蓝窗楼与慈恩亭",
+     "position": [
+      -1455.45,
+      855.5,
+      -4857.01
+     ],
+     "target": [
+      -1439.95,
+      845.5,
+      -4897.01
+     ],
+     "fov": 55
+    },
+    {
+     "id": "arch_front",
+     "name": "中天门石坊 · 正立面（門天中 右起）",
+     "position": [
+      -1439.45,
+      846.1,
+      -4880.81
+     ],
+     "target": [
+      -1441.15,
+      845.5,
+      -4891.01
+     ],
+     "fov": 54
+    },
+    {
+     "id": "plaque",
+     "name": "石坊额板细部 · 中天門（集经石峪大字）",
+     "position": [
+      -1440.2,
+      847.15,
+      -4885.96
+     ],
+     "target": [
+      -1441.4,
+      846.68,
+      -4890.91
+     ],
+     "fov": 33
+    },
+    {
+     "id": "cien",
+     "name": "中溪山 · 慈恩亭（六角重檐攒尖亭）",
+     "position": [
+      -1426.95,
+      855.5,
+      -4883.01
+     ],
+     "target": [
+      -1415.45,
+      854.6,
+      -4917.01
+     ],
+     "fov": 44
+    },
+    {
+     "id": "cableway",
+     "name": "中天门索道站 · 塔架、钢缆与吊厢（方位示意）",
+     "position": [
+      -1437.45,
+      855.5,
+      -4878.01
+     ],
+     "target": [
+      -1467.45,
+      852.5,
+      -4921.01
+     ],
+     "fov": 52
+    }
+   ],
+   "labelAnchor": [
+    -1441.45,
+    933.01,
+    -4891.01
+   ],
+   "snapAnchor": [
+    -1441.45,
+    843,
+    -4891.01
+   ],
+   "stats": {
+    "sourceBytes": 12710672,
+    "lod0ExcludedNodes": [],
+    "lod0Nodes": [
+     "ZT_Arch_Zhongtianmen",
+     "ZT_Cableway_Line",
+     "ZT_Cableway_Station",
+     "ZT_Caishenmiao",
+     "ZT_Chalou",
+     "ZT_Cien_Pavilion",
+     "ZT_Cien_Stairs",
+     "ZT_Plaza_Balustrade",
+     "ZT_Plaza_Paving",
+     "ZT_RedBlueBuilding",
+     "ZT_Rocks_Boulders",
+     "ZT_Shop_Row",
+     "ZT_Stairs_North",
+     "ZT_Stairs_South",
+     "ZT_Stalls_Umbrellas",
+     "ZT_Tianxiaqiguan_Stele",
+     "ZT_Vegetation_Needles",
+     "ZT_Vegetation_Pines",
+     "ZT_Vegetation_Shrubs"
+    ],
+    "keptNodes": [
+     "ZT_Arch_Zhongtianmen",
+     "ZT_Cableway_Line",
+     "ZT_Cableway_Station",
+     "ZT_Caishenmiao",
+     "ZT_Chalou",
+     "ZT_Cien_Pavilion",
+     "ZT_Cien_Stairs",
+     "ZT_Plaza_Balustrade",
+     "ZT_Plaza_Paving",
+     "ZT_RedBlueBuilding",
+     "ZT_Rocks_Boulders",
+     "ZT_Shop_Row",
+     "ZT_Stairs_North",
+     "ZT_Stairs_South",
+     "ZT_Stalls_Umbrellas",
+     "ZT_Tianxiaqiguan_Stele",
+     "ZT_Vegetation_Needles",
+     "ZT_Vegetation_Pines",
+     "ZT_Vegetation_Shrubs"
+    ],
+    "droppedNodes": [
+     "ZT_Backdrop_Ridges",
+     "ZT_Terrain"
+    ],
+    "sourceTris": 133580,
+    "lod0Tris": 87838,
+    "lod0Verts": 179640,
+    "lod0Prims": 148,
+    "lod0ExposurePct": 82.8,
+    "lod1Tris": 5424,
+    "lod1Verts": 11068,
+    "lod1SourceTris": 29188,
+    "lod1SkippedPrims": 0,
+    "lod1Error": 0.0155,
+    "lod1Flags": "LockBorder,Prune (bbox-retry 6000)",
+    "lod1BboxWorld": {
+     "min": [
+      -1486.479,
+      832.354,
+      -4977.485
+     ],
+     "max": [
+      -1405.274,
+      925.015,
+      -4845.447
+     ]
+    },
+    "lod1BboxKeep": 0.928,
+    "lod1Nodes": 15,
+    "lod1ExcludedNodes": [
+     "ZT_Plaza_Paving",
+     "ZT_Vegetation_Needles",
+     "ZT_Vegetation_Pines",
+     "ZT_Vegetation_Shrubs"
+    ],
+    "lod1SourceTrisFiltered": 29188,
+    "defaultCameraId": "hero"
+   },
+   "clipFallback": {
+    "nodes": [
+     "ZT_Terrain"
+    ],
+    "seam": [
+     {
+      "node": "ZT_Terrain",
+      "vertices": 20856,
+      "triangles": 41134,
+      "boundaryVertices": 576,
+      "boundaryEdges": 576,
+      "boundaryMeanAbsM": 12.05,
+      "boundaryP50AbsM": 7.02,
+      "boundaryMaxAbsM": 45.27,
+      "allP50AbsM": 7.07,
+      "allP90AbsM": 18.91,
+      "allP99AbsM": 36.9,
+      "within3mPct": 16.2,
+      "within8mPct": 59.9,
+      "threshold": {
+       "meanAbsM": 2,
+       "maxAbsM": 5,
+       "p50AbsM": 2,
+       "within3Pct": 80
+      },
+      "pass": false
+     }
+    ],
+    "threshold": {
+     "meanAbsM": 2,
+     "maxAbsM": 5,
+     "p50AbsM": 2,
+     "within3Pct": 80
+    },
+    "decision": "drop-fallback-global",
+    "note": "clip-corridor terrain seam check vs unified DEM failed -> per M8 plan, clip node dropped and core geometry kept on global terrain."
+   }
+  },
+  {
+   "id": "kuaihuosanli",
+   "order": 12,
+   "name": "快活三里",
+   "chapter": "中天云梯",
+   "type": "山道",
+   "pilot": false,
+   "anchor": {
+    "x": -1525.54,
+    "z": -5279.13,
+    "baseElevationM": 840,
+    "yawDeg": 0
+   },
+   "footprintM": [
+    378,
+    414
+   ],
+   "terrainPolicyDeclared": "clip-corridor",
+   "terrainPolicy": "global",
+   "ownerZone": "kuaihuosanli",
+   "aliasOf": null,
+   "zoneAnchor": null,
+   "demAtAnchorM": 828.44,
+   "baseMinusDemM": 11.56,
+   "terrainBlend": {
+    "radiusHintM": 69,
+    "blendExcluded": false
+   },
+   "lod0": {
+    "path": "v2/world/kuaihuosanli.lod0.glb",
+    "triangles": 53174,
+    "bytes": 7905764
+   },
+   "lod1": {
+    "path": "v2/world/kuaihuosanli.lod1.glb",
+    "triangles": 668,
+    "bytes": 57752
+   },
+   "bounds": {
+    "center": [
+     -1526.08,
+     852.09,
+     -5283.2
+    ],
+    "radiusM": 82.73,
+    "min": [
+     -1553.06,
+     836.66,
+     -5359.868
+    ],
+    "max": [
+     -1499.095,
+     867.512,
+     -5206.532
+    ]
+   },
+   "focus": {
+    "id": "hero",
+    "name": "快活三里缓坡盘道 · 南望北（玉液泉、石笋、东崖题刻）",
+    "position": [
+     -1525.34,
+     844.4,
+     -5216.13
+    ],
+    "target": [
+     -1523.04,
+     840.8,
+     -5261.13
+    ],
+    "fov": 56,
+    "cameraId": "hero"
+   },
+   "camerasWorld": [
+    {
+     "id": "hero",
+     "name": "快活三里缓坡盘道 · 南望北（玉液泉、石笋、东崖题刻）",
+     "position": [
+      -1525.34,
+      844.4,
+      -5216.13
+     ],
+     "target": [
+      -1523.04,
+      840.8,
+      -5261.13
+     ],
+     "fov": 56
+    },
+    {
+     "id": "zhanyunjian",
+     "name": "斩云剑 · 路西石笋题刻",
+     "position": [
+      -1522.99,
+      844.2,
+      -5267.13
+     ],
+     "target": [
+      -1526.47,
+      843.2,
+      -5277.66
+     ],
+     "fov": 42
+    },
+    {
+     "id": "yuyequan",
+     "name": "玉液泉 · 泉池与武中奇题刻",
+     "position": [
+      -1522.94,
+      842.95,
+      -5240.53
+     ],
+     "target": [
+      -1519.24,
+      840.9,
+      -5235.73
+     ],
+     "fov": 52
+    },
+    {
+     "id": "cliff",
+     "name": "东崖摩崖 · 雲路先聲 / 山輝川媚 / 人間天上 / 天下名山第一 / 五嶽之尊",
+     "position": [
+      -1526.34,
+      845.7,
+      -5306.63
+     ],
+     "target": [
+      -1522.94,
+      841.7,
+      -5333.13
+     ],
+     "fov": 64
+    },
+    {
+     "id": "overview",
+     "name": "缓坡盘道全景 · 自西南高处俯瞰",
+     "position": [
+      -1530.54,
+      855.5,
+      -5207.13
+     ],
+     "target": [
+      -1525.54,
+      840.4,
+      -5291.13
+     ],
+     "fov": 58
+    }
+   ],
+   "labelAnchor": [
+    -1525.54,
+    875.51,
+    -5279.13
+   ],
+   "snapAnchor": [
+    -1525.54,
+    840,
+    -5279.13
+   ],
+   "stats": {
+    "sourceBytes": 8777136,
+    "lod0ExcludedNodes": [],
+    "lod0Nodes": [
+     "KH_Autumn",
+     "KH_East_Cliff_Inscriptions",
+     "KH_Jiaolong_Boulder",
+     "KH_Needles",
+     "KH_Path_Curbs",
+     "KH_Path_Ribbon",
+     "KH_Pines",
+     "KH_Rest_Stop",
+     "KH_Rocks",
+     "KH_Shrubs",
+     "KH_Stream",
+     "KH_Xiaolongkou_Waterfall",
+     "KH_Yuyequan",
+     "KH_Zhanyunjian_Spire"
+    ],
+    "keptNodes": [
+     "KH_Autumn",
+     "KH_East_Cliff_Inscriptions",
+     "KH_Jiaolong_Boulder",
+     "KH_Needles",
+     "KH_Path_Curbs",
+     "KH_Path_Ribbon",
+     "KH_Pines",
+     "KH_Rest_Stop",
+     "KH_Rocks",
+     "KH_Shrubs",
+     "KH_Stream",
+     "KH_Xiaolongkou_Waterfall",
+     "KH_Yuyequan",
+     "KH_Zhanyunjian_Spire"
+    ],
+    "droppedNodes": [
+     "KH_Terrain_Skirt",
+     "KH_Backdrop_Ridges",
+     "KH_Terrain"
+    ],
+    "sourceTris": 82250,
+    "lod0Tris": 53174,
+    "lod0Verts": 102695,
+    "lod0Prims": 50,
+    "lod0ExposurePct": 90.8,
+    "lod1Tris": 668,
+    "lod1Verts": 1340,
+    "lod1SourceTris": 29098,
+    "lod1SkippedPrims": 0,
+    "lod1Error": 0.0252,
+    "lod1Flags": "LockBorder,Prune",
+    "lod1BboxWorld": {
+     "min": [
+      -1535.107,
+      837.15,
+      -5358.988
+     ],
+     "max": [
+      -1516.54,
+      847.494,
+      -5208.512
+     ]
+    },
+    "lod1BboxKeep": 0.979,
+    "lod1Nodes": 8,
+    "lod1ExcludedNodes": [
+     "KH_Autumn",
+     "KH_Needles",
+     "KH_Path_Curbs",
+     "KH_Path_Ribbon",
+     "KH_Pines",
+     "KH_Shrubs"
+    ],
+    "lod1SourceTrisFiltered": 29098,
+    "defaultCameraId": "hero"
+   },
+   "clipFallback": {
+    "nodes": [
+     "KH_Terrain"
+    ],
+    "seam": [
+     {
+      "node": "KH_Terrain",
+      "vertices": 12352,
+      "triangles": 24192,
+      "boundaryVertices": 510,
+      "boundaryEdges": 510,
+      "boundaryMeanAbsM": 27.71,
+      "boundaryP50AbsM": 26.64,
+      "boundaryMaxAbsM": 48.22,
+      "allP50AbsM": 17.8,
+      "allP90AbsM": 33.1,
+      "allP99AbsM": 43.86,
+      "within3mPct": 7,
+      "within8mPct": 17.4,
+      "threshold": {
+       "meanAbsM": 2,
+       "maxAbsM": 5,
+       "p50AbsM": 2,
+       "within3Pct": 80
+      },
+      "pass": false
+     }
+    ],
+    "threshold": {
+     "meanAbsM": 2,
+     "maxAbsM": 5,
+     "p50AbsM": 2,
+     "within3Pct": 80
+    },
+    "decision": "drop-fallback-global",
+    "note": "clip-corridor terrain seam check vs unified DEM failed -> per M8 plan, clip node dropped and core geometry kept on global terrain."
+   }
+  },
+  {
+   "id": "yunbuqiao",
+   "order": 13,
+   "name": "云步桥",
+   "chapter": "中天云梯",
+   "type": "桥亭",
+   "pilot": false,
+   "anchor": {
+    "x": -1609.62,
+    "z": -5667.26,
+    "baseElevationM": 892,
+    "yawDeg": 0
+   },
+   "footprintM": [
+    62.43,
+    58.09
+   ],
+   "terrainPolicyDeclared": "clip-corridor",
+   "terrainPolicy": "global",
+   "ownerZone": "yunbuqiao",
+   "aliasOf": null,
+   "zoneAnchor": null,
+   "demAtAnchorM": 924.23,
+   "baseMinusDemM": -32.23,
+   "terrainBlend": {
+    "radiusHintM": 121,
+    "blendExcluded": false
+   },
+   "lod0": {
+    "path": "v2/world/yunbuqiao.lod0.glb",
+    "triangles": 60050,
+    "bytes": 10111036
+   },
+   "lod1": {
+    "path": "v2/world/yunbuqiao.lod1.glb",
+    "triangles": 2848,
+    "bytes": 257284
+   },
+   "bounds": {
+    "center": [
+     -1608.58,
+     897.31,
+     -5669.96
+    ],
+    "radiusM": 45.65,
+    "min": [
+     -1639.791,
+     880.576,
+     -5698.76
+    ],
+    "max": [
+     -1577.362,
+     914.037,
+     -5641.167
+    ]
+   },
+   "focus": {
+    "id": "hero",
+    "name": "云步桥 · 云桥飞瀑（东南望西北）",
+    "position": [
+     -1596.82,
+     897.2,
+     -5654.46
+    ],
+    "target": [
+     -1609.62,
+     891.6,
+     -5673.06
+    ],
+    "fov": 52,
+    "cameraId": "hero"
+   },
+   "camerasWorld": [
+    {
+     "id": "hero",
+     "name": "云步桥 · 云桥飞瀑（东南望西北）",
+     "position": [
+      -1596.82,
+      897.2,
+      -5654.46
+     ],
+     "target": [
+      -1609.62,
+      891.6,
+      -5673.06
+     ],
+     "fov": 52
+    },
+    {
+     "id": "waterfall",
+     "name": "云桥飞瀑 · 御帐坪崖壁仰观",
+     "position": [
+      -1607.02,
+      893.2,
+      -5670.26
+     ],
+     "target": [
+      -1609.42,
+      891.4,
+      -5678.66
+     ],
+     "fov": 58
+    },
+    {
+     "id": "bridge_detail",
+     "name": "云步桥 · 单孔石拱近景",
+     "position": [
+      -1620.12,
+      893.9,
+      -5659.86
+     ],
+     "target": [
+      -1609.62,
+      891,
+      -5667.86
+     ],
+     "fov": 46
+    },
+    {
+     "id": "zhuoquan",
+     "name": "酌泉亭与潭边",
+     "position": [
+      -1597.22,
+      897.2,
+      -5663.66
+     ],
+     "target": [
+      -1600.12,
+      894.2,
+      -5671.36
+     ],
+     "fov": 50
+    },
+    {
+     "id": "overview",
+     "name": "云步桥峡谷全景 · 东南俯瞰",
+     "position": [
+      -1591.62,
+      911,
+      -5643.26
+     ],
+     "target": [
+      -1609.62,
+      891,
+      -5672.26
+     ],
+     "fov": 52
+    }
+   ],
+   "labelAnchor": [
+    -1609.62,
+    922.04,
+    -5667.26
+   ],
+   "snapAnchor": [
+    -1609.62,
+    892,
+    -5667.26
+   ],
+   "stats": {
+    "sourceBytes": 11210464,
+    "lod0ExcludedNodes": [],
+    "lod0Nodes": [
+     "Foam_Pool",
+     "Foliage_Cards",
+     "Inscriptions_Yunbuqiao",
+     "Paving_Stairs_Railings",
+     "Rocks_Yunbuqiao",
+     "Vegetation_Shrubs",
+     "Vegetation_Trunks",
+     "Water_Pool_Stream",
+     "Waterfall_Yunqiao",
+     "Yunbu_Bridge_StoneArch",
+     "Zhuoquan_Pavilion"
+    ],
+    "keptNodes": [
+     "Foam_Pool",
+     "Foliage_Cards",
+     "Inscriptions_Yunbuqiao",
+     "Paving_Stairs_Railings",
+     "Rocks_Yunbuqiao",
+     "Vegetation_Shrubs",
+     "Vegetation_Trunks",
+     "Water_Pool_Stream",
+     "Waterfall_Yunqiao",
+     "Yunbu_Bridge_StoneArch",
+     "Zhuoquan_Pavilion"
+    ],
+    "droppedNodes": [
+     "Terrain_Yunbuqiao_Gorge"
+    ],
+    "sourceTris": 71742,
+    "lod0Tris": 60050,
+    "lod0Verts": 124483,
+    "lod0Prims": 33,
+    "lod0ExposurePct": 1.4,
+    "lod1Tris": 2848,
+    "lod1Verts": 6156,
+    "lod1SourceTris": 28866,
+    "lod1SkippedPrims": 2,
+    "lod1Error": 0.0381,
+    "lod1Flags": "LockBorder,Prune",
+    "lod1BboxWorld": {
+     "min": [
+      -1627.122,
+      880.576,
+      -5696.26
+     ],
+     "max": [
+      -1592.428,
+      898.2,
+      -5645.76
+     ]
+    },
+    "lod1BboxKeep": 0.97,
+    "lod1Nodes": 8,
+    "lod1ExcludedNodes": [
+     "Foliage_Cards",
+     "Vegetation_Shrubs",
+     "Vegetation_Trunks"
+    ],
+    "lod1SourceTrisFiltered": 29596,
+    "defaultCameraId": "hero"
+   },
+   "clipFallback": {
+    "nodes": [
+     "Terrain_Yunbuqiao_Gorge"
+    ],
+    "seam": [
+     {
+      "node": "Terrain_Yunbuqiao_Gorge",
+      "vertices": 23384,
+      "triangles": 11692,
+      "boundaryVertices": 608,
+      "boundaryEdges": 306,
+      "boundaryMeanAbsM": 27.92,
+      "boundaryP50AbsM": 30.06,
+      "boundaryMaxAbsM": 38.68,
+      "allP50AbsM": 32.01,
+      "allP90AbsM": 37.16,
+      "allP99AbsM": 38.54,
+      "within3mPct": 0,
+      "within8mPct": 0,
+      "threshold": {
+       "meanAbsM": 2,
+       "maxAbsM": 5,
+       "p50AbsM": 2,
+       "within3Pct": 80
+      },
+      "pass": false
+     }
+    ],
+    "threshold": {
+     "meanAbsM": 2,
+     "maxAbsM": 5,
+     "p50AbsM": 2,
+     "within3Pct": 80
+    },
+    "decision": "drop-fallback-global",
+    "note": "clip-corridor terrain seam check vs unified DEM failed -> per M8 plan, clip node dropped and core geometry kept on global terrain."
+   }
+  },
+  {
+   "id": "wudafusong",
+   "order": 14,
+   "name": "五大夫松",
+   "chapter": "中天云梯",
+   "type": "古树",
+   "pilot": false,
+   "anchor": {
+    "x": -1624.58,
+    "z": -5710.39,
+    "baseElevationM": 914,
+    "yawDeg": 0
+   },
+   "footprintM": [
+    58.07,
+    53.72
+   ],
+   "terrainPolicyDeclared": "clip-corridor",
+   "terrainPolicy": "global",
+   "ownerZone": "wudafusong",
+   "aliasOf": null,
+   "zoneAnchor": null,
+   "demAtAnchorM": 936.34,
+   "baseMinusDemM": -22.34,
+   "terrainBlend": {
+    "radiusHintM": 96,
+    "blendExcluded": false
+   },
+   "lod0": {
+    "path": "v2/world/wudafusong.lod0.glb",
+    "triangles": 75322,
+    "bytes": 10384128
+   },
+   "lod1": {
+    "path": "v2/world/wudafusong.lod1.glb",
+    "triangles": 3402,
+    "bytes": 317796
+   },
+   "bounds": {
+    "center": [
+     -1624.42,
+     923.48,
+     -5713.95
+    ],
+    "radiusM": 41.13,
+    "min": [
+     -1653.46,
+     912.206,
+     -5740.81
+    ],
+    "max": [
+     -1595.388,
+     934.755,
+     -5687.088
+    ]
+   },
+   "focus": {
+    "id": "hero",
+    "name": "五大夫松 · 石坊与五松亭（东南望西北）",
+    "position": [
+     -1609.58,
+     922.8,
+     -5690.89
+    ],
+    "target": [
+     -1624.28,
+     917,
+     -5710.39
+    ],
+    "fov": 48,
+    "cameraId": "hero"
+   },
+   "camerasWorld": [
+    {
+     "id": "hero",
+     "name": "五大夫松 · 石坊与五松亭（东南望西北）",
+     "position": [
+      -1609.58,
+      922.8,
+      -5690.89
+     ],
+     "target": [
+      -1624.28,
+      917,
+      -5710.39
+     ],
+     "fov": 48
+    },
+    {
+     "id": "gate_detail",
+     "name": "五大夫松石坊与「五大夫松」额",
+     "position": [
+      -1621.98,
+      916,
+      -5697.59
+     ],
+     "target": [
+      -1624.58,
+      916.7,
+      -5703.39
+     ],
+     "fov": 42
+    },
+    {
+     "id": "pines",
+     "name": "两株古松与五松亭",
+     "position": [
+      -1612.78,
+      918.6,
+      -5702.79
+     ],
+     "target": [
+      -1619.38,
+      919,
+      -5710.99
+     ],
+     "fov": 47
+    },
+    {
+     "id": "hall",
+     "name": "五松亭正面",
+     "position": [
+      -1624.58,
+      918.3,
+      -5705.79
+     ],
+     "target": [
+      -1624.58,
+      918.1,
+      -5716.89
+     ],
+     "fov": 48
+    },
+    {
+     "id": "overview",
+     "name": "五松亭台地与松林 · 东南俯瞰",
+     "position": [
+      -1605.58,
+      929.5,
+      -5687.89
+     ],
+     "target": [
+      -1624.58,
+      916.2,
+      -5713.39
+     ],
+     "fov": 50
+    }
+   ],
+   "labelAnchor": [
+    -1624.58,
+    942.75,
+    -5710.39
+   ],
+   "snapAnchor": [
+    -1624.58,
+    914,
+    -5710.39
+   ],
+   "stats": {
+    "sourceBytes": 11393860,
+    "lod0ExcludedNodes": [],
+    "lod0Nodes": [
+     "Feilaishi_Boulder",
+     "Foliage_Cards",
+     "Paving_Stairs_Walls",
+     "Rocks_Wudafusong",
+     "Stele_Qianlong_Poem",
+     "Vegetation_Trunks",
+     "Wudafusong_StoneGate",
+     "Wusongting_Hall",
+     "Wusongting_SideHall"
+    ],
+    "keptNodes": [
+     "Feilaishi_Boulder",
+     "Foliage_Cards",
+     "Paving_Stairs_Walls",
+     "Rocks_Wudafusong",
+     "Stele_Qianlong_Poem",
+     "Vegetation_Trunks",
+     "Wudafusong_StoneGate",
+     "Wusongting_Hall",
+     "Wusongting_SideHall"
+    ],
+    "droppedNodes": [
+     "Terrain_Wudafusong_Slope"
+    ],
+    "sourceTris": 86122,
+    "lod0Tris": 75322,
+    "lod0Verts": 150658,
+    "lod0Prims": 42,
+    "lod0ExposurePct": 100,
+    "lod1Tris": 3402,
+    "lod1Verts": 7652,
+    "lod1SourceTris": 34670,
+    "lod1SkippedPrims": 0,
+    "lod1Error": 0.039,
+    "lod1Flags": "LockBorder,Prune",
+    "lod1BboxWorld": {
+     "min": [
+      -1642.198,
+      912.206,
+      -5727.516
+     ],
+     "max": [
+      -1606.274,
+      924.18,
+      -5693.975
+     ]
+    },
+    "lod1BboxKeep": 1,
+    "lod1Nodes": 7,
+    "lod1ExcludedNodes": [
+     "Foliage_Cards",
+     "Vegetation_Trunks"
+    ],
+    "lod1SourceTrisFiltered": 34670,
+    "defaultCameraId": "hero"
+   },
+   "clipFallback": {
+    "nodes": [
+     "Terrain_Wudafusong_Slope"
+    ],
+    "seam": [
+     {
+      "node": "Terrain_Wudafusong_Slope",
+      "vertices": 21600,
+      "triangles": 10800,
+      "boundaryVertices": 584,
+      "boundaryEdges": 294,
+      "boundaryMeanAbsM": 17.25,
+      "boundaryP50AbsM": 22.26,
+      "boundaryMaxAbsM": 26.65,
+      "allP50AbsM": 22.11,
+      "allP90AbsM": 26.16,
+      "allP99AbsM": 27.08,
+      "within3mPct": 0,
+      "within8mPct": 9.9,
+      "threshold": {
+       "meanAbsM": 2,
+       "maxAbsM": 5,
+       "p50AbsM": 2,
+       "within3Pct": 80
+      },
+      "pass": false
+     }
+    ],
+    "threshold": {
+     "meanAbsM": 2,
+     "maxAbsM": 5,
+     "p50AbsM": 2,
+     "within3Pct": 80
+    },
+    "decision": "drop-fallback-global",
+    "note": "clip-corridor terrain seam check vs unified DEM failed -> per M8 plan, clip node dropped and core geometry kept on global terrain."
+   }
+  },
+  {
+   "id": "wangrensong",
+   "order": 15,
+   "name": "望人松",
+   "chapter": "中天云梯",
+   "type": "古树",
+   "pilot": false,
+   "anchor": {
+    "x": -1690.01,
+    "z": -5736.16,
+    "baseElevationM": 920,
+    "yawDeg": 0
+   },
+   "footprintM": [
+    128,
+    122
+   ],
+   "terrainPolicyDeclared": "clip-corridor",
+   "terrainPolicy": "global",
+   "ownerZone": "wangrensong",
+   "aliasOf": null,
+   "zoneAnchor": null,
+   "demAtAnchorM": 975.01,
+   "baseMinusDemM": -55.01,
+   "terrainBlend": {
+    "radiusHintM": 178,
+    "blendExcluded": false
+   },
+   "lod0": {
+    "path": "v2/world/wangrensong.lod0.glb",
+    "triangles": 19648,
+    "bytes": 5821596
+   },
+   "lod1": {
+    "path": "v2/world/wangrensong.lod1.glb",
+    "triangles": 2000,
+    "bytes": 182536
+   },
+   "bounds": {
+    "center": [
+     -1688.31,
+     924.21,
+     -5739.03
+    ],
+    "radiusM": 42.71,
+    "min": [
+     -1718.125,
+     909.154,
+     -5765.652
+    ],
+    "max": [
+     -1658.493,
+     939.27,
+     -5712.415
+    ]
+   },
+   "focus": {
+    "id": "hero",
+    "name": "望人松 · 招手枝与华盖（观景台仰观）",
+    "position": [
+     -1679.41,
+     917.6,
+     -5726.86
+    ],
+    "target": [
+     -1689.51,
+     923.6,
+     -5735.66
+    ],
+    "fov": 58,
+    "cameraId": "hero"
+   },
+   "camerasWorld": [
+    {
+     "id": "hero",
+     "name": "望人松 · 招手枝与华盖（观景台仰观）",
+     "position": [
+      -1679.41,
+      917.6,
+      -5726.86
+     ],
+     "target": [
+      -1689.51,
+      923.6,
+      -5735.66
+     ],
+     "fov": 58
+    },
+    {
+     "id": "arm_detail",
+     "name": "望人松 · 招手枝近景",
+     "position": [
+      -1680.21,
+      920.6,
+      -5726.16
+     ],
+     "target": [
+      -1685.81,
+      922.8,
+      -5731.56
+     ],
+     "fov": 42
+    },
+    {
+     "id": "wide",
+     "name": "望人松与东麓远山（东南望西北）",
+     "position": [
+      -1670.51,
+      921,
+      -5718.66
+     ],
+     "target": [
+      -1689.51,
+      923.8,
+      -5735.66
+     ],
+     "fov": 46
+    },
+    {
+     "id": "path",
+     "name": "五松亭盘路旁远眺望人松",
+     "position": [
+      -1675.81,
+      918.6,
+      -5730.36
+     ],
+     "target": [
+      -1689.71,
+      924.2,
+      -5735.86
+     ],
+     "fov": 52
+    },
+    {
+     "id": "overview",
+     "name": "拦住山东坡 · 东南俯瞰",
+     "position": [
+      -1667.01,
+      933.5,
+      -5715.16
+     ],
+     "target": [
+      -1690.01,
+      923,
+      -5736.16
+     ],
+     "fov": 52
+    }
+   ],
+   "labelAnchor": [
+    -1690.01,
+    947.27,
+    -5736.16
+   ],
+   "snapAnchor": [
+    -1690.01,
+    920,
+    -5736.16
+   ],
+   "stats": {
+    "sourceBytes": 6823832,
+    "lod0ExcludedNodes": [],
+    "lod0Nodes": [
+     "Foliage_Cards",
+     "Foliage_Cards.001",
+     "Rocks_Wangrensong",
+     "Terrace_Steps_Rail",
+     "Vegetation_Trunks",
+     "Wangrensong_HeroPine"
+    ],
+    "keptNodes": [
+     "Foliage_Cards",
+     "Foliage_Cards.001",
+     "Rocks_Wangrensong",
+     "Terrace_Steps_Rail",
+     "Vegetation_Trunks",
+     "Wangrensong_HeroPine"
+    ],
+    "droppedNodes": [
+     "Backdrop_FarRidge",
+     "Terrain_Wangrensong_Slope"
+    ],
+    "sourceTris": 30368,
+    "lod0Tris": 19648,
+    "lod0Verts": 41278,
+    "lod0Prims": 16,
+    "lod0ExposurePct": 9.4,
+    "lod1Tris": 2000,
+    "lod1Verts": 4362,
+    "lod1SourceTris": 4148,
+    "lod1SkippedPrims": 0,
+    "lod1Error": 0.0394,
+    "lod1Flags": "LockBorder,Prune",
+    "lod1BboxWorld": {
+     "min": [
+      -1708.076,
+      911.185,
+      -5755.493
+     ],
+     "max": [
+      -1665.888,
+      930.175,
+      -5717.76
+     ]
+    },
+    "lod1BboxKeep": 0.881,
+    "lod1Nodes": 3,
+    "lod1ExcludedNodes": [
+     "Foliage_Cards",
+     "Foliage_Cards.001",
+     "Vegetation_Trunks"
+    ],
+    "lod1SourceTrisFiltered": 4148,
+    "defaultCameraId": "hero"
+   },
+   "clipFallback": {
+    "nodes": [
+     "Terrain_Wangrensong_Slope"
+    ],
+    "seam": [
+     {
+      "node": "Terrain_Wangrensong_Slope",
+      "vertices": 18496,
+      "triangles": 9248,
+      "boundaryVertices": 540,
+      "boundaryEdges": 272,
+      "boundaryMeanAbsM": 52.01,
+      "boundaryP50AbsM": 51.37,
+      "boundaryMaxAbsM": 59.95,
+      "allP50AbsM": 53.01,
+      "allP90AbsM": 57.7,
+      "allP99AbsM": 59.4,
+      "within3mPct": 0,
+      "within8mPct": 0,
+      "threshold": {
+       "meanAbsM": 2,
+       "maxAbsM": 5,
+       "p50AbsM": 2,
+       "within3Pct": 80
+      },
+      "pass": false
+     }
+    ],
+    "threshold": {
+     "meanAbsM": 2,
+     "maxAbsM": 5,
+     "p50AbsM": 2,
+     "within3Pct": 80
+    },
+    "decision": "drop-fallback-global",
+    "note": "clip-corridor terrain seam check vs unified DEM failed -> per M8 plan, clip node dropped and core geometry kept on global terrain."
+   }
+  },
+  {
+   "id": "chaoyangdong",
+   "order": 16,
+   "name": "朝阳洞",
+   "chapter": "中天云梯",
+   "type": "洞穴",
+   "pilot": false,
+   "anchor": {
+    "x": -1757.41,
+    "z": -5741.63,
+    "baseElevationM": 1000,
+    "yawDeg": 0
+   },
+   "footprintM": [
+    56.22,
+    55.49
+   ],
+   "terrainPolicyDeclared": "clip-corridor",
+   "terrainPolicy": "global",
+   "ownerZone": "chaoyangdong",
+   "aliasOf": null,
+   "zoneAnchor": null,
+   "demAtAnchorM": 991.1,
+   "baseMinusDemM": 8.9,
+   "terrainBlend": {
+    "radiusHintM": 62,
+    "blendExcluded": false
+   },
+   "lod0": {
+    "path": "v2/world/chaoyangdong.lod0.glb",
+    "triangles": 95994,
+    "bytes": 11341624
+   },
+   "lod1": {
+    "path": "v2/world/chaoyangdong.lod1.glb",
+    "triangles": 9180,
+    "bytes": 778040
+   },
+   "bounds": {
+    "center": [
+     -1756.3,
+     1015.55,
+     -5743.88
+    ],
+    "radiusM": 43.68,
+    "min": [
+     -1784.41,
+     996.9,
+     -5771.63
+    ],
+    "max": [
+     -1728.189,
+     1034.197,
+     -5716.137
+    ]
+   },
+   "focus": {
+    "id": "hero",
+    "name": "朝阳洞 · 御风崖与万丈碑（南望北）",
+    "position": [
+     -1755.91,
+     1003,
+     -5720.13
+    ],
+    "target": [
+     -1754.41,
+     1006.2,
+     -5740.63
+    ],
+    "fov": 62,
+    "cameraId": "hero"
+   },
+   "camerasWorld": [
+    {
+     "id": "hero",
+     "name": "朝阳洞 · 御风崖与万丈碑（南望北）",
+     "position": [
+      -1755.91,
+      1003,
+      -5720.13
+     ],
+     "target": [
+      -1754.41,
+      1006.2,
+      -5740.63
+     ],
+     "fov": 62
+    },
+    {
+     "id": "cave_front",
+     "name": "朝阳洞洞口与洞前平台",
+     "position": [
+      -1757.21,
+      1001.5,
+      -5732.63
+     ],
+     "target": [
+      -1757.41,
+      1002,
+      -5741.13
+     ],
+     "fov": 52
+    },
+    {
+     "id": "interior",
+     "name": "朝阳洞内 · 碧霞元君神龛与线刻",
+     "position": [
+      -1757.41,
+      1001.45,
+      -5741.83
+     ],
+     "target": [
+      -1757.41,
+      1001.8,
+      -5751.83
+     ],
+     "fov": 62
+    },
+    {
+     "id": "stele",
+     "name": "万丈碑 · 乾隆《咏朝阳洞》诗刻",
+     "position": [
+      -1743.41,
+      1013,
+      -5719.63
+     ],
+     "target": [
+      -1743.11,
+      1011.6,
+      -5740.63
+     ],
+     "fov": 50
+    },
+    {
+     "id": "overview",
+     "name": "朝阳洞与御风崖 · 东南俯瞰",
+     "position": [
+      -1742.41,
+      1023,
+      -5718.63
+     ],
+     "target": [
+      -1753.41,
+      1008,
+      -5741.63
+     ],
+     "fov": 56
+    }
+   ],
+   "labelAnchor": [
+    -1757.41,
+    1042.2,
+    -5741.63
+   ],
+   "snapAnchor": [
+    -1757.41,
+    1000,
+    -5741.63
+   ],
+   "stats": {
+    "sourceBytes": 11685312,
+    "lod0ExcludedNodes": [],
+    "lod0Nodes": [
+     "Cave_Shrine",
+     "Cave_Tunnel",
+     "Cliff_Top_Hilltop",
+     "Cliff_Yufengya_Facade",
+     "Foliage_Cards",
+     "Inscriptions_Chaoyangdong",
+     "Platform_Steps_Rail_Censer",
+     "Rocks_Chaoyangdong",
+     "Vegetation_Trunks"
+    ],
+    "keptNodes": [
+     "Cave_Shrine",
+     "Cave_Tunnel",
+     "Cliff_Top_Hilltop",
+     "Cliff_Yufengya_Facade",
+     "Foliage_Cards",
+     "Inscriptions_Chaoyangdong",
+     "Platform_Steps_Rail_Censer",
+     "Rocks_Chaoyangdong",
+     "Vegetation_Trunks"
+    ],
+    "droppedNodes": [
+     "Terrain_Chaoyangdong_Foreground"
+    ],
+    "sourceTris": 99648,
+    "lod0Tris": 95994,
+    "lod0Verts": 171307,
+    "lod0Prims": 31,
+    "lod0ExposurePct": 100,
+    "lod1Tris": 9180,
+    "lod1Verts": 18510,
+    "lod1SourceTris": 65024,
+    "lod1SkippedPrims": 1,
+    "lod1Error": 0.0382,
+    "lod1Flags": "LockBorder,Prune",
+    "lod1BboxWorld": {
+     "min": [
+      -1784.41,
+      997.55,
+      -5771.63
+     ],
+     "max": [
+      -1730.41,
+      1030.797,
+      -5724.63
+     ]
+    },
+    "lod1BboxKeep": 0.957,
+    "lod1Nodes": 7,
+    "lod1ExcludedNodes": [
+     "Foliage_Cards",
+     "Vegetation_Trunks"
+    ],
+    "lod1SourceTrisFiltered": 65096,
+    "defaultCameraId": "hero"
+   },
+   "clipFallback": {
+    "nodes": [
+     "Terrain_Chaoyangdong_Foreground"
+    ],
+    "seam": [
+     {
+      "node": "Terrain_Chaoyangdong_Foreground",
+      "vertices": 7308,
+      "triangles": 3654,
+      "boundaryVertices": 364,
+      "boundaryEdges": 184,
+      "boundaryMeanAbsM": 19.98,
+      "boundaryP50AbsM": 20.94,
+      "boundaryMaxAbsM": 29.21,
+      "allP50AbsM": 15.61,
+      "allP90AbsM": 24.03,
+      "allP99AbsM": 27.43,
+      "within3mPct": 0,
+      "within8mPct": 0,
+      "threshold": {
+       "meanAbsM": 2,
+       "maxAbsM": 5,
+       "p50AbsM": 2,
+       "within3Pct": 80
+      },
+      "pass": false
+     }
+    ],
+    "threshold": {
+     "meanAbsM": 2,
+     "maxAbsM": 5,
+     "p50AbsM": 2,
+     "within3Pct": 80
+    },
+    "decision": "drop-fallback-global",
+    "note": "clip-corridor terrain seam check vs unified DEM failed -> per M8 plan, clip node dropped and core geometry kept on global terrain."
+   }
+  },
+  {
+   "id": "duisongshan",
+   "order": 17,
+   "name": "对松山",
+   "chapter": "中天云梯",
+   "type": "山岭",
+   "pilot": false,
+   "anchor": {
+    "x": -1887.12,
+    "z": -6135.26,
+    "baseElevationM": 1110.3,
+    "yawDeg": 0
+   },
+   "footprintM": [
+    134.9,
+    115.9
+   ],
+   "terrainPolicyDeclared": "clip-corridor",
+   "terrainPolicy": "global",
+   "ownerZone": "duisongshan",
+   "aliasOf": null,
+   "zoneAnchor": null,
+   "demAtAnchorM": 1116.21,
+   "baseMinusDemM": -5.91,
+   "terrainBlend": {
+    "radiusHintM": 55,
+    "blendExcluded": false
+   },
+   "lod0": {
+    "path": "v2/world/duisongshan.lod0.glb",
+    "triangles": 86834,
+    "bytes": 9750572
+   },
+   "lod1": {
+    "path": "v2/world/duisongshan.lod1.glb",
+    "triangles": 644,
+    "bytes": 61996
+   },
+   "bounds": {
+    "center": [
+     -1887.8,
+     1157.36,
+     -6137.58
+    ],
+    "radiusM": 98.84,
+    "min": [
+     -1954.994,
+     1110.9,
+     -6193.238
+    ],
+    "max": [
+     -1820.614,
+     1203.816,
+     -6081.929
+    ]
+   },
+   "focus": {
+    "id": "hero",
+    "name": "对松山 · 双峰松海",
+    "position": [
+     -1887.12,
+     1156.3,
+     -6053.26
+    ],
+    "target": [
+     -1887.12,
+     1150.3,
+     -6143.26
+    ],
+    "fov": 55,
+    "cameraId": "hero"
+   },
+   "camerasWorld": [
+    {
+     "id": "hero",
+     "name": "对松山 · 双峰松海",
+     "position": [
+      -1887.12,
+      1156.3,
+      -6053.26
+     ],
+     "target": [
+      -1887.12,
+      1150.3,
+      -6143.26
+     ],
+     "fov": 55
+    },
+    {
+     "id": "hero_valley",
+     "name": "对松山 · 谷口侧望",
+     "position": [
+      -1857.12,
+      1162.3,
+      -6095.26
+     ],
+     "target": [
+      -1887.12,
+      1140.3,
+      -6145.26
+     ],
+     "fov": 52
+    },
+    {
+     "id": "pines",
+     "name": "对松山 · 松林与对松亭",
+     "position": [
+      -1887.12,
+      1128.3,
+      -6109.26
+     ],
+     "target": [
+      -1882.62,
+      1119.8,
+      -6127.26
+     ],
+     "fov": 50
+    },
+    {
+     "id": "inscriptions",
+     "name": "崖刻 · 松雲絕壁",
+     "position": [
+      -1887.12,
+      1124.1,
+      -6133.76
+     ],
+     "target": [
+      -1890.87,
+      1123.2,
+      -6140.26
+     ],
+     "fov": 47
+    },
+    {
+     "id": "overlook",
+     "name": "对松山 · 西岭俯瞰",
+     "position": [
+      -1932.12,
+      1165.3,
+      -6110.26
+     ],
+     "target": [
+      -1887.12,
+      1145.3,
+      -6135.26
+     ],
+     "fov": 52
+    }
+   ],
+   "labelAnchor": [
+    -1887.12,
+    1211.82,
+    -6135.26
+   ],
+   "snapAnchor": [
+    -1887.12,
+    1110.3,
+    -6135.26
+   ],
+   "stats": {
+    "sourceBytes": 10001144,
+    "lod0ExcludedNodes": [],
+    "lod0Nodes": [
+     "Duisongshan_Boulders",
+     "Duisongshan_Duisongting",
+     "Duisongshan_Inscriptions",
+     "Duisongshan_Pines",
+     "Duisongshan_Trail",
+     "Vegetation_Needles"
+    ],
+    "keptNodes": [
+     "Duisongshan_Boulders",
+     "Duisongshan_Duisongting",
+     "Duisongshan_Inscriptions",
+     "Duisongshan_Pines",
+     "Duisongshan_Trail",
+     "Vegetation_Needles"
+    ],
+    "droppedNodes": [
+     "Cube",
+     "Duisongshan_Terrain"
+    ],
+    "sourceTris": 95508,
+    "lod0Tris": 86834,
+    "lod0Verts": 169875,
+    "lod0Prims": 21,
+    "lod0ExposurePct": 100,
+    "lod1Tris": 644,
+    "lod1Verts": 1466,
+    "lod1SourceTris": 16306,
+    "lod1SkippedPrims": 0,
+    "lod1Error": 0.0198,
+    "lod1Flags": "LockBorder,Prune",
+    "lod1BboxWorld": {
+     "min": [
+      -1925.185,
+      1114.25,
+      -6165.815
+     ],
+     "max": [
+      -1844.722,
+      1174.497,
+      -6096.2
+     ]
+    },
+    "lod1BboxKeep": 0.933,
+    "lod1Nodes": 3,
+    "lod1ExcludedNodes": [
+     "Duisongshan_Pines",
+     "Duisongshan_Trail",
+     "Vegetation_Needles"
+    ],
+    "lod1SourceTrisFiltered": 16306,
+    "defaultCameraId": "hero"
+   },
+   "clipFallback": {
+    "nodes": [
+     "Duisongshan_Terrain"
+    ],
+    "seam": [
+     {
+      "node": "Duisongshan_Terrain",
+      "vertices": 4464,
+      "triangles": 8662,
+      "boundaryVertices": 264,
+      "boundaryEdges": 264,
+      "boundaryMeanAbsM": 20.36,
+      "boundaryP50AbsM": 24.6,
+      "boundaryMaxAbsM": 34.16,
+      "allP50AbsM": 25.99,
+      "allP90AbsM": 44.31,
+      "allP99AbsM": 63.11,
+      "within3mPct": 4.3,
+      "within8mPct": 13.1,
+      "threshold": {
+       "meanAbsM": 2,
+       "maxAbsM": 5,
+       "p50AbsM": 2,
+       "within3Pct": 80
+      },
+      "pass": false
+     }
+    ],
+    "threshold": {
+     "meanAbsM": 2,
+     "maxAbsM": 5,
+     "p50AbsM": 2,
+     "within3Pct": 80
+    },
+    "decision": "drop-fallback-global",
+    "note": "clip-corridor terrain seam check vs unified DEM failed -> per M8 plan, clip node dropped and core geometry kept on global terrain."
+   }
+  },
+  {
+   "id": "shibapan",
+   "order": 18,
+   "name": "十八盘",
+   "chapter": "中天云梯",
+   "type": "山道",
+   "pilot": true,
+   "anchor": {
+    "x": -2189.646,
+    "z": -6472.635,
+    "baseElevationM": 1146,
+    "yawDeg": 27.909
+   },
+   "footprintM": [
+    800,
+    1000
+   ],
+   "terrainPolicyDeclared": "clip-corridor",
+   "terrainPolicy": "global",
+   "ownerZone": "shibapan",
+   "aliasOf": null,
+   "zoneAnchor": null,
+   "demAtAnchorM": 1274.67,
+   "baseMinusDemM": -128.67,
+   "terrainBlend": {
+    "radiusHintM": 120,
+    "blendExcluded": false,
+    "fitted": true,
+    "hintBaseElevationM": 1249,
+    "note": "fitted surface hint: LOD0 mean surface near anchor (1249 m) replaces anchor base 1146; old 300m hint collapsed the Nantianmen ridge"
+   },
+   "lod0": {
+    "path": "v2/world/shibapan.lod0.glb",
+    "triangles": 114595,
+    "bytes": 11029868
+   },
+   "lod1": {
+    "path": "v2/world/shibapan.lod1.glb",
+    "triangles": 13680,
+    "bytes": 1150632
+   },
+   "bounds": {
+    "center": [
+     -2202.56,
+     1286.06,
+     -6492.78
+    ],
+    "radiusM": 437.4,
+    "min": [
+     -2401.326,
+     1145.65,
+     -6856.222
+    ],
+    "max": [
+     -2003.787,
+     1426.472,
+     -6129.329
+    ]
+   },
+   "focus": {
+    "id": "overview",
+    "name": "十八盘全景 · 东南俯瞰",
+    "position": [
+     -1774.06,
+     1536,
+     -5957.21
+    ],
+    "target": [
+     -2207.22,
+     1256,
+     -6497.27
+    ],
+    "fov": 56,
+    "cameraId": "overview"
+   },
+   "camerasWorld": [
+    {
+     "id": "overview",
+     "name": "十八盘全景 · 东南俯瞰",
+     "position": [
+      -1774.06,
+      1536,
+      -5957.21
+     ],
+     "target": [
+      -2207.22,
+      1256,
+      -6497.27
+     ],
+     "fov": 56
+    },
+    {
+     "id": "kaishan",
+     "name": "开山 · 慢十八起点",
+     "position": [
+      -2007.39,
+      1148.9,
+      -6132.77
+     ],
+     "target": [
+      -2023.75,
+      1163.75,
+      -6179.65
+     ],
+     "fov": 60
+    },
+    {
+     "id": "slow18",
+     "name": "慢十八 · 盘道",
+     "position": [
+      -2046.15,
+      1177.93,
+      -6236.03
+     ],
+     "target": [
+      -2073.9,
+      1188.59,
+      -6286.92
+     ],
+     "fov": 58
+    },
+    {
+     "id": "longmen",
+     "name": "龙门坊平台",
+     "position": [
+      -2140.19,
+      1217.7,
+      -6409.39
+     ],
+     "target": [
+      -2172.45,
+      1229.11,
+      -6447.52
+     ],
+     "fov": 58
+    },
+    {
+     "id": "mid18",
+     "name": "不紧不慢又十八",
+     "position": [
+      -2223.91,
+      1267.73,
+      -6525.45
+     ],
+     "target": [
+      -2258.47,
+      1294.75,
+      -6575.67
+     ],
+     "fov": 58
+    },
+    {
+     "id": "shengxianfang",
+     "name": "升仙坊 · 紧十八入口",
+     "position": [
+      -2314.65,
+      1335.61,
+      -6656.65
+     ],
+     "target": [
+      -2321.63,
+      1343.55,
+      -6673.69
+     ],
+     "fov": 50
+    },
+    {
+     "id": "shengxianfang_close",
+     "name": "升仙坊近景",
+     "position": [
+      -2318.97,
+      1341.69,
+      -6667.19
+     ],
+     "target": [
+      -2321.63,
+      1343.65,
+      -6673.69
+     ],
+     "fov": 44
+    },
+    {
+     "id": "tight18",
+     "name": "紧十八 · 仰望南天门",
+     "position": [
+      -2339.36,
+      1373.57,
+      -6727.62
+     ],
+     "target": [
+      -2370.83,
+      1421,
+      -6816.35
+     ],
+     "fov": 46
+    },
+    {
+     "id": "nantianmen",
+     "name": "南天门 · 门前仰望",
+     "position": [
+      -2363.07,
+      1408.93,
+      -6799.18
+     ],
+     "target": [
+      -2370.83,
+      1420,
+      -6816.35
+     ],
+     "fov": 52
+    },
+    {
+     "id": "nantianmen_close",
+     "name": "南天门 · 城台与摩空阁",
+     "position": [
+      -2366.77,
+      1415.08,
+      -6807.35
+     ],
+     "target": [
+      -2370.83,
+      1420.6,
+      -6816.35
+     ],
+     "fov": 58
+    },
+    {
+     "id": "lookback",
+     "name": "南天门回望十八盘",
+     "position": [
+      -2366.96,
+      1415.48,
+      -6807.77
+     ],
+     "target": [
+      -2331.84,
+      1359.06,
+      -6698.93
+     ],
+     "fov": 55
+    },
+    {
+     "id": "downlook",
+     "name": "紧十八 · 回望来路",
+     "position": [
+      -2354.13,
+      1395.87,
+      -6771.62
+     ],
+     "target": [
+      -2332.62,
+      1358.06,
+      -6701.48
+     ],
+     "fov": 55
+    },
+    {
+     "id": "tianmen_yunti",
+     "name": "题刻 · 天門雲梯（升仙坊东南崖）",
+     "position": [
+      -2315.78,
+      1337.27,
+      -6659.42
+     ],
+     "target": [
+      -2316.92,
+      1343.51,
+      -6668.68
+     ],
+     "fov": 46
+    },
+    {
+     "id": "ruden_tianji",
+     "name": "题刻 · 如登天（紧十八西崖）",
+     "position": [
+      -2330.19,
+      1357.24,
+      -6694.54
+     ],
+     "target": [
+      -2335.32,
+      1358.87,
+      -6702.41
+     ],
+     "fov": 46
+    }
+   ],
+   "labelAnchor": [
+    -2189.65,
+    1434.47,
+    -6472.64
+   ],
+   "snapAnchor": [
+    -2189.65,
+    1146,
+    -6472.64
+   ],
+   "stats": {
+    "sourceBytes": 25870364,
+    "lod0ExcludedNodes": [
+     "Vegetation_Needles",
+     "Vegetation_Pines",
+     "Vegetation_Shrubs",
+     "Boulders_Outcrops",
+     "Inscriptions_Cliff"
+    ],
+    "lod0Nodes": [
+     "Balustrade_Handrail",
+     "Balustrade_Stone",
+     "Landings_and_Terraces",
+     "Nantianmen_GateTower",
+     "Nantianmen_Terrace",
+     "Shengxianfang_Archway",
+     "Stairs_Man18",
+     "Stairs_Mid18",
+     "Stairs_Tight18"
+    ],
+    "keptNodes": [
+     "Balustrade_Handrail",
+     "Balustrade_Stone",
+     "Landings_and_Terraces",
+     "Nantianmen_GateTower",
+     "Nantianmen_Terrace",
+     "Shengxianfang_Archway",
+     "Stairs_Man18",
+     "Stairs_Mid18",
+     "Stairs_Tight18"
+    ],
+    "droppedNodes": [
+     "Terrain_Block_Skirt",
+     "Backdrop_Foothills",
+     "Terrain_Gorge_Shibapan",
+     "Vegetation_Needles",
+     "Vegetation_Pines",
+     "Vegetation_Shrubs",
+     "Boulders_Outcrops",
+     "Inscriptions_Cliff"
+    ],
+    "sourceTris": 324673,
+    "lod0Tris": 114595,
+    "lod0Verts": 239179,
+    "lod0Prims": 64,
+    "lod0ExposurePct": 57,
+    "lod1Tris": 13680,
+    "lod1Verts": 27360,
+    "lod1SourceTris": 114595,
+    "lod1SkippedPrims": 0,
+    "lod1Error": 0.0342,
+    "lod1Flags": "LockBorder,Prune",
+    "lod1BboxWorld": {
+     "min": [
+      -2374.282,
+      1145.65,
+      -6816.574
+     ],
+     "max": [
+      -2003.787,
+      1416.62,
+      -6129.33
+     ]
+    },
+    "lod1BboxKeep": 0.945,
+    "lod1Nodes": 9,
+    "lod1ExcludedNodes": [
+     "Boulders_Outcrops",
+     "Inscriptions_Cliff",
+     "Vegetation_Needles",
+     "Vegetation_Pines",
+     "Vegetation_Shrubs"
+    ],
+    "lod1SourceTrisFiltered": 114595,
+    "defaultCameraId": "overview"
+   },
+   "clipFallback": {
+    "nodes": [
+     "Terrain_Gorge_Shibapan"
+    ],
+    "seam": [
+     {
+      "node": "Terrain_Gorge_Shibapan",
+      "vertices": 35855,
+      "triangles": 70800,
+      "boundaryVertices": 908,
+      "boundaryEdges": 908,
+      "boundaryMeanAbsM": 49,
+      "boundaryP50AbsM": 37.27,
+      "boundaryMaxAbsM": 182.5,
+      "allP50AbsM": 32.77,
+      "allP90AbsM": 84.44,
+      "allP99AbsM": 145.59,
+      "within3mPct": 4,
+      "within8mPct": 11.1,
+      "threshold": {
+       "meanAbsM": 2,
+       "maxAbsM": 5,
+       "p50AbsM": 2,
+       "within3Pct": 80
+      },
+      "pass": false
+     }
+    ],
+    "threshold": {
+     "meanAbsM": 2,
+     "maxAbsM": 5,
+     "p50AbsM": 2,
+     "within3Pct": 80
+    },
+    "decision": "drop-fallback-global",
+    "note": "clip-corridor terrain seam check vs unified DEM failed -> per M8 plan, clip node dropped and core geometry kept on global terrain."
+   }
+  },
+  {
+   "id": "shengxianfang",
+   "order": 19,
+   "name": "升仙坊",
+   "chapter": "中天云梯",
+   "type": "坊门",
+   "pilot": false,
+   "anchor": {
+    "x": -2259.5,
+    "z": -6649.76,
+    "baseElevationM": 1341,
+    "yawDeg": 0
+   },
+   "footprintM": [
+    59.4,
+    75.38
+   ],
+   "terrainPolicyDeclared": "clip-corridor",
+   "terrainPolicy": "clip-corridor",
+   "ownerZone": "shibapan",
+   "aliasOf": "shibapan",
+   "zoneAnchor": {
+    "x": -2321.64,
+    "z": -6673.69,
+    "elevationM": 1341
+   },
+   "demAtAnchorM": 1390.79,
+   "baseMinusDemM": -49.79,
+   "terrainBlend": {
+    "radiusHintM": 0,
+    "blendExcluded": true,
+    "reason": "QA 2026-12-19: hint pulled the Nantianmen ridge from DEM 1430 to 1302 and floated trail/trail.glb; excluded, raw DEM used here"
+   },
+   "lod0": null,
+   "lod1": null,
+   "bounds": {
+    "center": [
+     -2321.64,
+     1347,
+     -6673.69
+    ],
+    "radiusM": 38,
+    "min": [
+     -2359.64,
+     1336,
+     -6711.69
+    ],
+    "max": [
+     -2283.64,
+     1366,
+     -6635.69
+    ]
+   },
+   "focus": {
+    "id": "shengxianfang",
+    "name": "升仙坊 · 紧十八入口",
+    "position": [
+     -2314.65,
+     1335.61,
+     -6656.65
+    ],
+    "target": [
+     -2321.63,
+     1343.55,
+     -6673.69
+    ],
+    "fov": 50,
+    "cameraId": "shengxianfang"
+   },
+   "camerasWorld": [
+    {
+     "id": "shengxianfang",
+     "name": "升仙坊 · 紧十八入口",
+     "position": [
+      -2314.65,
+      1335.61,
+      -6656.65
+     ],
+     "target": [
+      -2321.63,
+      1343.55,
+      -6673.69
+     ],
+     "fov": 50
+    },
+    {
+     "id": "shengxianfang_close",
+     "name": "升仙坊近景",
+     "position": [
+      -2318.97,
+      1341.69,
+      -6667.19
+     ],
+     "target": [
+      -2321.63,
+      1343.65,
+      -6673.69
+     ],
+     "fov": 44
+    }
+   ],
+   "labelAnchor": [
+    -2321.64,
+    1366,
+    -6673.69
+   ],
+   "snapAnchor": [
+    -2321.64,
+    1341,
+    -6673.69
+   ],
+   "stats": {
+    "sourceBytes": 6075812,
+    "keptNodes": [],
+    "droppedNodes": [
+     "Cube",
+     "Shengxianfang_Terrain"
+    ],
+    "ownerGeometry": "shibapan",
+    "ownerLod0": "v2/world/shibapan.lod0.glb",
+    "ownerLod1": "v2/world/shibapan.lod1.glb"
+   },
+   "clipFallback": null
+  },
+  {
+   "id": "nantianmen",
+   "order": 20,
+   "name": "南天门",
+   "chapter": "中天云梯",
+   "type": "关隘",
+   "pilot": false,
+   "anchor": {
+    "x": -2359.4,
+    "z": -6741.72,
+    "baseElevationM": 1416,
+    "yawDeg": 0
+   },
+   "footprintM": [
+    87,
+    90.3
+   ],
+   "terrainPolicyDeclared": "clip-corridor",
+   "terrainPolicy": "clip-corridor",
+   "ownerZone": "shibapan",
+   "aliasOf": "shibapan",
+   "zoneAnchor": {
+    "x": -2370.84,
+    "z": -6816.35,
+    "elevationM": 1416
+   },
+   "demAtAnchorM": 1426.78,
+   "baseMinusDemM": -10.78,
+   "terrainBlend": {
+    "radiusHintM": 67,
+    "blendExcluded": false
+   },
+   "lod0": null,
+   "lod1": null,
+   "bounds": {
+    "center": [
+     -2370.84,
+     1422,
+     -6816.35
+    ],
+    "radiusM": 45,
+    "min": [
+     -2415.84,
+     1411,
+     -6861.35
+    ],
+    "max": [
+     -2325.84,
+     1441,
+     -6771.35
+    ]
+   },
+   "focus": {
+    "id": "nantianmen",
+    "name": "南天门 · 门前仰望",
+    "position": [
+     -2363.07,
+     1408.93,
+     -6799.18
+    ],
+    "target": [
+     -2370.83,
+     1420,
+     -6816.35
+    ],
+    "fov": 52,
+    "cameraId": "nantianmen"
+   },
+   "camerasWorld": [
+    {
+     "id": "nantianmen",
+     "name": "南天门 · 门前仰望",
+     "position": [
+      -2363.07,
+      1408.93,
+      -6799.18
+     ],
+     "target": [
+      -2370.83,
+      1420,
+      -6816.35
+     ],
+     "fov": 52
+    },
+    {
+     "id": "nantianmen_close",
+     "name": "南天门 · 城台与摩空阁",
+     "position": [
+      -2366.77,
+      1415.08,
+      -6807.35
+     ],
+     "target": [
+      -2370.83,
+      1420.6,
+      -6816.35
+     ],
+     "fov": 58
+    }
+   ],
+   "labelAnchor": [
+    -2370.84,
+    1441,
+    -6816.35
+   ],
+   "snapAnchor": [
+    -2370.84,
+    1416,
+    -6816.35
+   ],
+   "stats": {
+    "sourceBytes": 6971500,
+    "keptNodes": [],
+    "droppedNodes": [
+     "Cube",
+     "Nantianmen_Terrain"
+    ],
+    "ownerGeometry": "shibapan",
+    "ownerLod0": "v2/world/shibapan.lod0.glb",
+    "ownerLod1": "v2/world/shibapan.lod1.glb"
+   },
+   "clipFallback": null
+  },
+  {
+   "id": "tianjie",
+   "order": 21,
+   "name": "天街",
+   "chapter": "岱顶天街",
+   "type": "街市",
+   "pilot": false,
+   "anchor": {
+    "x": -2168.13,
+    "z": -6734.48,
+    "baseElevationM": 1450,
+    "yawDeg": 0
+   },
+   "footprintM": [
+    233.39,
+    235.96
+   ],
+   "terrainPolicyDeclared": "clip-corridor",
+   "terrainPolicy": "global",
+   "ownerZone": "tianjie",
+   "aliasOf": null,
+   "zoneAnchor": null,
+   "demAtAnchorM": 1444.88,
+   "baseMinusDemM": 5.12,
+   "terrainBlend": {
+    "radiusHintM": 53,
+    "blendExcluded": false
+   },
+   "lod0": {
+    "path": "v2/world/tianjie.lod0.glb",
+    "triangles": 65192,
+    "bytes": 5444152
+   },
+   "lod1": {
+    "path": "v2/world/tianjie.lod1.glb",
+    "triangles": 4544,
+    "bytes": 325652
+   },
+   "bounds": {
+    "center": [
+     -2122.1,
+     1451.08,
+     -6738.84
+    ],
+    "radiusM": 63.83,
+    "min": [
+     -2180.809,
+     1436.799,
+     -6759.409
+    ],
+    "max": [
+     -2063.384,
+     1465.37,
+     -6718.264
+    ]
+   },
+   "focus": {
+    "id": "hero",
+    "name": "天街 · 天街坊（四柱三间三楼）与崖边街肆",
+    "position": [
+     -2184.13,
+     1457.2,
+     -6729.48
+    ],
+    "target": [
+     -2156.13,
+     1452.6,
+     -6736.48
+    ],
+    "fov": 42,
+    "cameraId": "hero"
+   },
+   "camerasWorld": [
+    {
+     "id": "hero",
+     "name": "天街 · 天街坊（四柱三间三楼）与崖边街肆",
+     "position": [
+      -2184.13,
+      1457.2,
+      -6729.48
+     ],
+     "target": [
+      -2156.13,
+      1452.6,
+      -6736.48
+     ],
+     "fov": 42
+    },
+    {
+     "id": "aerial",
+     "name": "天街 · 俯瞰街肆—北崖—南栏—云海",
+     "position": [
+      -2194.13,
+      1480,
+      -6688.48
+     ],
+     "target": [
+      -2140.13,
+      1450,
+      -6737.48
+     ],
+     "fov": 36
+    },
+    {
+     "id": "street",
+     "name": "天街街心 · 仿古商铺/茶楼/招幌/石栏",
+     "position": [
+      -2148.13,
+      1455.2,
+      -6732.48
+     ],
+     "target": [
+      -2116.13,
+      1452.6,
+      -6737.48
+     ],
+     "fov": 38
+    },
+    {
+     "id": "sea",
+     "name": "天街南栏 · 俯瞰云海与远山",
+     "position": [
+      -2138.13,
+      1454.6,
+      -6730.08
+     ],
+     "target": [
+      -2120.13,
+      1444,
+      -6688.48
+     ],
+     "fov": 46
+    },
+    {
+     "id": "fang",
+     "name": "天街坊近景 · 盘龙石柱 · 武中奇题额「天街」右起",
+     "position": [
+      -2181.63,
+      1455.6,
+      -6731.88
+     ],
+     "target": [
+      -2168.13,
+      1454.6,
+      -6734.48
+     ],
+     "fov": 42
+    }
+   ],
+   "labelAnchor": [
+    -2168.13,
+    1473.37,
+    -6734.48
+   ],
+   "snapAnchor": [
+    -2168.13,
+    1450,
+    -6734.48
+   ],
+   "stats": {
+    "sourceBytes": 5826740,
+    "lod0ExcludedNodes": [],
+    "lod0Nodes": [
+     "Structure_天街",
+     "Structure_天街坊",
+     "Vegetation_天街"
+    ],
+    "keptNodes": [
+     "Structure_天街",
+     "Structure_天街坊",
+     "Vegetation_天街"
+    ],
+    "droppedNodes": [
+     "Ground_天街"
+    ],
+    "sourceTris": 65924,
+    "lod0Tris": 65192,
+    "lod0Verts": 104091,
+    "lod0Prims": 21,
+    "lod0ExposurePct": 98,
+    "lod1Tris": 4544,
+    "lod1Verts": 7490,
+    "lod1SourceTris": 53886,
+    "lod1SkippedPrims": 0,
+    "lod1Error": 0.0396,
+    "lod1Flags": "LockBorder,Prune",
+    "lod1BboxWorld": {
+     "min": [
+      -2180.809,
+      1436.799,
+      -6759.409
+     ],
+     "max": [
+      -2063.384,
+      1465.37,
+      -6718.264
+     ]
+    },
+    "lod1BboxKeep": 1,
+    "lod1Nodes": 2,
+    "lod1ExcludedNodes": [
+     "Vegetation_天街"
+    ],
+    "lod1SourceTrisFiltered": 53886,
+    "defaultCameraId": "hero"
+   },
+   "clipFallback": {
+    "nodes": [
+     "Ground_天街"
+    ],
+    "seam": [
+     {
+      "node": "Ground_天街",
+      "vertices": 1152,
+      "triangles": 732,
+      "boundaryVertices": 28,
+      "boundaryEdges": 14,
+      "boundaryMeanAbsM": 17.74,
+      "boundaryP50AbsM": 8.31,
+      "boundaryMaxAbsM": 121.12,
+      "allP50AbsM": 86.98,
+      "allP90AbsM": 134.19,
+      "allP99AbsM": 150.37,
+      "within3mPct": 7.6,
+      "within8mPct": 9,
+      "threshold": {
+       "meanAbsM": 2,
+       "maxAbsM": 5,
+       "p50AbsM": 2,
+       "within3Pct": 80
+      },
+      "pass": false
+     }
+    ],
+    "threshold": {
+     "meanAbsM": 2,
+     "maxAbsM": 5,
+     "p50AbsM": 2,
+     "within3Pct": 80
+    },
+    "decision": "drop-fallback-global",
+    "note": "clip-corridor terrain seam check vs unified DEM failed -> per M8 plan, clip node dropped and core geometry kept on global terrain."
+   }
+  },
+  {
+   "id": "bixiaci",
+   "order": 22,
+   "name": "碧霞祠",
+   "chapter": "岱顶天街",
+   "type": "宫观",
+   "pilot": false,
+   "anchor": {
+    "x": -1937.64,
+    "z": -6754.47,
+    "baseElevationM": 1477,
+    "yawDeg": 0
+   },
+   "footprintM": [
+    110,
+    117
+   ],
+   "terrainPolicyDeclared": "global",
+   "terrainPolicy": "global",
+   "ownerZone": "bixiaci",
+   "aliasOf": null,
+   "zoneAnchor": null,
+   "demAtAnchorM": 1474.03,
+   "baseMinusDemM": 2.97,
+   "terrainBlend": {
+    "radiusHintM": 47,
+    "blendExcluded": false
+   },
+   "lod0": {
+    "path": "v2/world/bixiaci.lod0.glb",
+    "triangles": 252554,
+    "bytes": 17351400
+   },
+   "lod1": {
+    "path": "v2/world/bixiaci.lod1.glb",
+    "triangles": 18436,
+    "bytes": 1097156
+   },
+   "bounds": {
+    "center": [
+     -1937.64,
+     1483.95,
+     -6750.97
+    ],
+    "radiusM": 80.69,
+    "min": [
+     -1992.64,
+     1475.999,
+     -6809.47
+    ],
+    "max": [
+     -1882.64,
+     1491.9,
+     -6692.47
+    ]
+   },
+   "focus": {
+    "id": "hero",
+    "name": "碧霞祠 · 自南俯瞰中轴（照壁—火池—南神门—大山门—香亭—铜瓦大殿）",
+    "position": [
+     -1922.64,
+     1503,
+     -6688.47
+    ],
+    "target": [
+     -1937.64,
+     1480,
+     -6762.47
+    ],
+    "fov": 30,
+    "cameraId": "hero"
+   },
+   "camerasWorld": [
+    {
+     "id": "hero",
+     "name": "碧霞祠 · 自南俯瞰中轴（照壁—火池—南神门—大山门—香亭—铜瓦大殿）",
+     "position": [
+      -1922.64,
+      1503,
+      -6688.47
+     ],
+     "target": [
+      -1937.64,
+      1480,
+      -6762.47
+     ],
+     "fov": 30
+    },
+    {
+     "id": "aerial",
+     "name": "碧霞祠 · 东南俯瞰（铜瓦大殿/东西配殿/御碑亭/重檐香亭）",
+     "position": [
+      -1897.64,
+      1517,
+      -6724.47
+     ],
+     "target": [
+      -1937.64,
+      1480,
+      -6766.47
+     ],
+     "fov": 32
+    },
+    {
+     "id": "shanmen",
+     "name": "大山门正面 · 竖匾「碧霞祠」· 石狮 · 双松",
+     "position": [
+      -1937.64,
+      1488,
+      -6728.47
+     ],
+     "target": [
+      -1937.64,
+      1481.5,
+      -6745.87
+     ],
+     "fov": 33
+    },
+    {
+     "id": "hall",
+     "name": "正殿内 · 碧霞元君神像（凤冠/莲台/侍女/背光）· 供桌五供 · 藻井",
+     "position": [
+      -1937.64,
+      1483.35,
+      -6776.87
+     ],
+     "target": [
+      -1937.64,
+      1482.8,
+      -6783.87
+     ],
+     "fov": 46
+    },
+    {
+     "id": "courtyard",
+     "name": "香亭与御碑亭 · 重檐黄琉璃 · 院内石栏",
+     "position": [
+      -1931.14,
+      1484.5,
+      -6756.47
+     ],
+     "target": [
+      -1937.64,
+      1481,
+      -6768.47
+     ],
+     "fov": 34
+    }
+   ],
+   "labelAnchor": [
+    -1937.64,
+    1499.9,
+    -6754.47
+   ],
+   "snapAnchor": [
+    -1937.64,
+    1477,
+    -6754.47
+   ],
+   "stats": {
+    "sourceBytes": 17254072,
+    "lod0ExcludedNodes": [],
+    "lod0Nodes": [
+     "Ground_碧霞祠",
+     "Structure_碧霞祠_中轴",
+     "Structure_碧霞祠_配殿东",
+     "Structure_碧霞祠_配殿西",
+     "Structure_碧霞祠_院墙",
+     "Vegetation_碧霞祠"
+    ],
+    "keptNodes": [
+     "Ground_碧霞祠",
+     "Structure_碧霞祠_中轴",
+     "Structure_碧霞祠_配殿东",
+     "Structure_碧霞祠_配殿西",
+     "Structure_碧霞祠_院墙",
+     "Vegetation_碧霞祠"
+    ],
+    "droppedNodes": [],
+    "sourceTris": 252554,
+    "lod0Tris": 252554,
+    "lod0Verts": 380344,
+    "lod0Prims": 68,
+    "lod0ExposurePct": 47.4,
+    "lod1Tris": 18436,
+    "lod1Verts": 24290,
+    "lod1SourceTris": 215174,
+    "lod1SkippedPrims": 3,
+    "lod1Error": 0.04,
+    "lod1Flags": "LockBorder,Prune",
+    "lod1BboxWorld": {
+     "min": [
+      -1959.55,
+      1477,
+      -6791.89
+     ],
+     "max": [
+      -1915.73,
+      1491.3,
+      -6718.13
+     ]
+    },
+    "lod1BboxKeep": 0.996,
+    "lod1Nodes": 4,
+    "lod1ExcludedNodes": [
+     "Ground_碧霞祠",
+     "Vegetation_碧霞祠"
+    ],
+    "lod1SourceTrisFiltered": 215258,
+    "defaultCameraId": "hero"
+   },
+   "clipFallback": null
+  },
+  {
+   "id": "tangmoya",
+   "order": 23,
+   "name": "唐摩崖",
+   "chapter": "岱顶天街",
+   "type": "石刻",
+   "pilot": false,
+   "anchor": {
+    "x": -1900.32,
+    "z": -6809.97,
+    "baseElevationM": 1490,
+    "yawDeg": 0
+   },
+   "footprintM": [
+    101.95,
+    83.16
+   ],
+   "terrainPolicyDeclared": "global",
+   "terrainPolicy": "global",
+   "ownerZone": "tangmoya",
+   "aliasOf": null,
+   "zoneAnchor": null,
+   "demAtAnchorM": 1492.1,
+   "baseMinusDemM": -2.1,
+   "terrainBlend": {
+    "radiusHintM": 45,
+    "blendExcluded": false
+   },
+   "lod0": {
+    "path": "v2/world/tangmoya.lod0.glb",
+    "triangles": 45324,
+    "bytes": 5306572
+   },
+   "lod1": {
+    "path": "v2/world/tangmoya.lod1.glb",
+    "triangles": 1602,
+    "bytes": 114300
+   },
+   "bounds": {
+    "center": [
+     -1900.25,
+     1497.68,
+     -6820.96
+    ],
+    "radiusM": 68.1,
+    "min": [
+     -1951.222,
+     1480.06,
+     -6862.541
+    ],
+    "max": [
+     -1849.273,
+     1515.291,
+     -6779.384
+    ]
+   },
+   "focus": {
+    "id": "hero",
+    "name": "唐摩崖 · 大观峰南向崖壁《纪泰山铭》全景（13.2 × 5.3 m）",
+    "position": [
+     -1900.32,
+     1498.2,
+     -6777.97
+    ],
+    "target": [
+     -1900.32,
+     1496.4,
+     -6809.97
+    ],
+    "fov": 32,
+    "cameraId": "hero"
+   },
+   "camerasWorld": [
+    {
+     "id": "hero",
+     "name": "唐摩崖 · 大观峰南向崖壁《纪泰山铭》全景（13.2 × 5.3 m）",
+     "position": [
+      -1900.32,
+      1498.2,
+      -6777.97
+     ],
+     "target": [
+      -1900.32,
+      1496.4,
+      -6809.97
+     ],
+     "fov": 32
+    },
+    {
+     "id": "side",
+     "name": "唐摩崖 · 东南 3/4 视角（崖体、旁刻、松）",
+     "position": [
+      -1885.32,
+      1500,
+      -6783.97
+     ],
+     "target": [
+      -1900.32,
+      1496.5,
+      -6809.97
+     ],
+     "fov": 33
+    },
+    {
+     "id": "detail",
+     "name": "《纪泰山铭》铭文近景 · 24 竖行 · 隶书录文",
+     "position": [
+      -1900.32,
+      1497.8,
+      -6794.97
+     ],
+     "target": [
+      -1900.32,
+      1497.2,
+      -6809.97
+     ],
+     "fov": 42
+    },
+    {
+     "id": "title",
+     "name": "题额「紀泰山銘」2 列 × 2 字 + 御製御書（右列 紀泰 / 左列 山銘）",
+     "position": [
+      -1900.32,
+      1502.8,
+      -6799.97
+     ],
+     "target": [
+      -1900.32,
+      1501.8,
+      -6809.97
+     ],
+     "fov": 34
+    },
+    {
+     "id": "context",
+     "name": "大观峰崖顶 · 崖壁与题刻的山水位置",
+     "position": [
+      -1876.32,
+      1514,
+      -6779.97
+     ],
+     "target": [
+      -1900.32,
+      1495,
+      -6809.97
+     ],
+     "fov": 36
+    }
+   ],
+   "labelAnchor": [
+    -1900.32,
+    1523.29,
+    -6809.97
+   ],
+   "snapAnchor": [
+    -1900.32,
+    1490,
+    -6809.97
+   ],
+   "stats": {
+    "sourceBytes": 5305148,
+    "lod0ExcludedNodes": [],
+    "lod0Nodes": [
+     "Ground_唐摩崖",
+     "Structure_唐摩崖",
+     "Vegetation_唐摩崖"
+    ],
+    "keptNodes": [
+     "Ground_唐摩崖",
+     "Structure_唐摩崖",
+     "Vegetation_唐摩崖"
+    ],
+    "droppedNodes": [],
+    "sourceTris": 45324,
+    "lod0Tris": 45324,
+    "lod0Verts": 42705,
+    "lod0Prims": 20,
+    "lod0ExposurePct": 56.8,
+    "lod1Tris": 1602,
+    "lod1Verts": 2600,
+    "lod1SourceTris": 18562,
+    "lod1SkippedPrims": 0,
+    "lod1Error": 0.0309,
+    "lod1Flags": "LockBorder,Prune",
+    "lod1BboxWorld": {
+     "min": [
+      -1924.35,
+      1490,
+      -6813.984
+     ],
+     "max": [
+      -1875.53,
+      1509.804,
+      -6797.37
+     ]
+    },
+    "lod1BboxKeep": 0.994,
+    "lod1Nodes": 1,
+    "lod1ExcludedNodes": [
+     "Ground_唐摩崖",
+     "Vegetation_唐摩崖"
+    ],
+    "lod1SourceTrisFiltered": 18562,
+    "defaultCameraId": "hero"
+   },
+   "clipFallback": null
+  },
+  {
+   "id": "wuyueduzun",
+   "order": 24,
+   "name": "五岳独尊",
+   "chapter": "岱顶天街",
+   "type": "石刻",
+   "pilot": false,
+   "anchor": {
+    "x": -1897.8,
+    "z": -6884.29,
+    "baseElevationM": 1511,
+    "yawDeg": 0
+   },
+   "footprintM": [
+    730.82,
+    730.82
+   ],
+   "terrainPolicyDeclared": "clip-corridor",
+   "terrainPolicy": "global",
+   "ownerZone": "wuyueduzun",
+   "aliasOf": null,
+   "zoneAnchor": null,
+   "demAtAnchorM": 1507.87,
+   "baseMinusDemM": 3.13,
+   "terrainBlend": {
+    "radiusHintM": 48,
+    "blendExcluded": false
+   },
+   "lod0": {
+    "path": "v2/world/wuyueduzun.lod0.glb",
+    "triangles": 15706,
+    "bytes": 6355272
+   },
+   "lod1": {
+    "path": "v2/world/wuyueduzun.lod1.glb",
+    "triangles": 7184,
+    "bytes": 626264
+   },
+   "bounds": {
+    "center": [
+     -1893.77,
+     1499.34,
+     -6886.95
+    ],
+    "radiusM": 70.15,
+    "min": [
+     -1943.523,
+     1479.644,
+     -6932.317
+    ],
+    "max": [
+     -1844.026,
+     1519.029,
+     -6841.593
+    ]
+   },
+   "focus": {
+    "id": "hero",
+    "name": "五岳独尊 · 正面人视",
+    "position": [
+     -1893.6,
+     1513,
+     -6875.69
+    ],
+    "target": [
+     -1897.7,
+     1513,
+     -6886.89
+    ],
+    "fov": 50,
+    "cameraId": "hero"
+   },
+   "camerasWorld": [
+    {
+     "id": "hero",
+     "name": "五岳独尊 · 正面人视",
+     "position": [
+      -1893.6,
+      1513,
+      -6875.69
+     ],
+     "target": [
+      -1897.7,
+      1513,
+      -6886.89
+     ],
+     "fov": 50
+    },
+    {
+     "id": "detail",
+     "name": "五嶽獨尊 · 题刻近景",
+     "position": [
+      -1897.45,
+      1512.92,
+      -6883.14
+     ],
+     "target": [
+      -1897.8,
+      1512.86,
+      -6887.09
+     ],
+     "fov": 32
+    },
+    {
+     "id": "group",
+     "name": "景观石群 · 东南侧",
+     "position": [
+      -1889.2,
+      1514.4,
+      -6878.69
+     ],
+     "target": [
+      -1897.4,
+      1512.8,
+      -6886.89
+     ],
+     "fov": 46
+    },
+    {
+     "id": "clouds",
+     "name": "岱顶云海 · 东南远眺",
+     "position": [
+      -1889.4,
+      1513.4,
+      -6879.29
+     ],
+     "target": [
+      -1855.8,
+      1511.7,
+      -6858.29
+     ],
+     "fov": 56
+    },
+    {
+     "id": "aerial",
+     "name": "岱顶岩群 · 俯瞰",
+     "position": [
+      -1883.8,
+      1524.5,
+      -6866.79
+     ],
+     "target": [
+      -1897.8,
+      1512.2,
+      -6886.29
+     ],
+     "fov": 42
+    }
+   ],
+   "labelAnchor": [
+    -1897.8,
+    1527.03,
+    -6884.29
+   ],
+   "snapAnchor": [
+    -1897.8,
+    1511,
+    -6884.29
+   ],
+   "stats": {
+    "sourceBytes": 7736780,
+    "lod0ExcludedNodes": [],
+    "lod0Nodes": [
+     "WY_Autumn_Needles",
+     "WY_Inscriptions",
+     "WY_Paving_Platform",
+     "WY_Pine_Needles",
+     "WY_Pine_Trunks",
+     "WY_RockGroup",
+     "WY_Shrubs"
+    ],
+    "keptNodes": [
+     "WY_Autumn_Needles",
+     "WY_Inscriptions",
+     "WY_Paving_Platform",
+     "WY_Pine_Needles",
+     "WY_Pine_Trunks",
+     "WY_RockGroup",
+     "WY_Shrubs"
+    ],
+    "droppedNodes": [
+     "WY_CloudSea",
+     "WY_Mist",
+     "Terrain_Daiding_Summit"
+    ],
+    "sourceTris": 37616,
+    "lod0Tris": 15706,
+    "lod0Verts": 32746,
+    "lod0Prims": 15,
+    "lod0ExposurePct": 2,
+    "lod1Tris": 7184,
+    "lod1Verts": 14960,
+    "lod1SourceTris": 7754,
+    "lod1SkippedPrims": 0,
+    "lod1Error": 0.0392,
+    "lod1Flags": "LockBorder,Prune",
+    "lod1BboxWorld": {
+     "min": [
+      -1908.6,
+      1510.45,
+      -6892.233
+     ],
+     "max": [
+      -1886,
+      1515.58,
+      -6867.39
+     ]
+    },
+    "lod1BboxKeep": 1.001,
+    "lod1Nodes": 3,
+    "lod1ExcludedNodes": [
+     "WY_Autumn_Needles",
+     "WY_Pine_Needles",
+     "WY_Pine_Trunks",
+     "WY_Shrubs"
+    ],
+    "lod1SourceTrisFiltered": 7754,
+    "defaultCameraId": "hero"
+   },
+   "clipFallback": {
+    "nodes": [
+     "Terrain_Daiding_Summit"
+    ],
+    "seam": [
+     {
+      "node": "Terrain_Daiding_Summit",
+      "vertices": 11128,
+      "triangles": 21836,
+      "boundaryVertices": 418,
+      "boundaryEdges": 418,
+      "boundaryMeanAbsM": 32.27,
+      "boundaryP50AbsM": 33.51,
+      "boundaryMaxAbsM": 123.21,
+      "allP50AbsM": 20.94,
+      "allP90AbsM": 39.42,
+      "allP99AbsM": 79.13,
+      "within3mPct": 8.8,
+      "within8mPct": 20,
+      "threshold": {
+       "meanAbsM": 2,
+       "maxAbsM": 5,
+       "p50AbsM": 2,
+       "within3Pct": 80
+      },
+      "pass": false
+     }
+    ],
+    "threshold": {
+     "meanAbsM": 2,
+     "maxAbsM": 5,
+     "p50AbsM": 2,
+     "within3Pct": 80
+    },
+    "decision": "drop-fallback-global",
+    "note": "clip-corridor terrain seam check vs unified DEM failed -> per M8 plan, clip node dropped and core geometry kept on global terrain."
+   }
+  },
+  {
+   "id": "yuhuangding",
+   "order": 25,
+   "name": "玉皇顶",
+   "chapter": "岱顶天街",
+   "type": "山巅",
+   "pilot": false,
+   "anchor": {
+    "x": -1935.38,
+    "z": -6914.75,
+    "baseElevationM": 1532.7,
+    "yawDeg": 0
+   },
+   "footprintM": [
+    728.46,
+    728.46
+   ],
+   "terrainPolicyDeclared": "clip-corridor",
+   "terrainPolicy": "global",
+   "ownerZone": "yuhuangding",
+   "aliasOf": null,
+   "zoneAnchor": null,
+   "demAtAnchorM": 1517.34,
+   "baseMinusDemM": 15.36,
+   "terrainBlend": {
+    "radiusHintM": 78,
+    "blendExcluded": false
+   },
+   "lod0": {
+    "path": "v2/world/yuhuangding.lod0.glb",
+    "triangles": 42266,
+    "bytes": 9339820
+   },
+   "lod1": {
+    "path": "v2/world/yuhuangding.lod1.glb",
+    "triangles": 2206,
+    "bytes": 190332
+   },
+   "bounds": {
+    "center": [
+     -1928.47,
+     1522.36,
+     -6904.59
+    ],
+    "radiusM": 79.9,
+    "min": [
+     -1979.772,
+     1503.344,
+     -6962.824
+    ],
+    "max": [
+     -1877.171,
+     1541.375,
+     -6846.355
+    ]
+   },
+   "focus": {
+    "id": "hero",
+    "name": "玉皇顶 · 玉皇庙全景",
+    "position": [
+     -1911.88,
+     1547.2,
+     -6882.75
+    ],
+    "target": [
+     -1935.38,
+     1535.3,
+     -6914.75
+    ],
+    "fov": 45,
+    "cameraId": "hero"
+   },
+   "camerasWorld": [
+    {
+     "id": "hero",
+     "name": "玉皇顶 · 玉皇庙全景",
+     "position": [
+      -1911.88,
+      1547.2,
+      -6882.75
+     ],
+     "target": [
+      -1935.38,
+      1535.3,
+      -6914.75
+     ],
+     "fov": 45
+    },
+    {
+     "id": "approach",
+     "name": "御道 · 登山门",
+     "position": [
+      -1934.18,
+      1535.9,
+      -6887.95
+     ],
+     "target": [
+      -1935.38,
+      1535.6,
+      -6903.55
+     ],
+     "fov": 52
+    },
+    {
+     "id": "gate",
+     "name": "山门石匾 · 敕修玉皇頂",
+     "position": [
+      -1932.78,
+      1535.7,
+      -6897.35
+     ],
+     "target": [
+      -1935.38,
+      1535.5,
+      -6902.75
+     ],
+     "fov": 42
+    },
+    {
+     "id": "courtyard",
+     "name": "院中 · 极顶石与玉皇殿",
+     "position": [
+      -1930.58,
+      1535.6,
+      -6905.75
+     ],
+     "target": [
+      -1935.98,
+      1534.9,
+      -6917.75
+     ],
+     "fov": 60
+    },
+    {
+     "id": "panorama",
+     "name": "岱顶 · 天柱峰远景",
+     "position": [
+      -1965.38,
+      1551.7,
+      -6876.75
+     ],
+     "target": [
+      -1935.38,
+      1535.7,
+      -6912.75
+     ],
+     "fov": 42
+    }
+   ],
+   "labelAnchor": [
+    -1935.38,
+    1549.38,
+    -6914.75
+   ],
+   "snapAnchor": [
+    -1935.38,
+    1532.7,
+    -6914.75
+   ],
+   "stats": {
+    "sourceBytes": 10834488,
+    "lod0ExcludedNodes": [],
+    "lod0Nodes": [
+     "YHD_Compound_Walls",
+     "YHD_Courtyard",
+     "YHD_Forecourt",
+     "YHD_Gate_Shanmen",
+     "YHD_Pavilions",
+     "YHD_Pine_Needles",
+     "YHD_Pine_Trunks",
+     "YHD_Shrubs",
+     "YHD_SideQuarters",
+     "YHD_Terrace_Platform",
+     "YHD_Yuhuang_Hall",
+     "YHD_Zhangren_Peak"
+    ],
+    "keptNodes": [
+     "YHD_Compound_Walls",
+     "YHD_Courtyard",
+     "YHD_Forecourt",
+     "YHD_Gate_Shanmen",
+     "YHD_Pavilions",
+     "YHD_Pine_Needles",
+     "YHD_Pine_Trunks",
+     "YHD_Shrubs",
+     "YHD_SideQuarters",
+     "YHD_Terrace_Platform",
+     "YHD_Yuhuang_Hall",
+     "YHD_Zhangren_Peak"
+    ],
+    "droppedNodes": [
+     "YHD_CloudSea",
+     "YHD_Mist",
+     "Terrain_Tianzhu_Peak"
+    ],
+    "sourceTris": 68556,
+    "lod0Tris": 42266,
+    "lod0Verts": 89716,
+    "lod0Prims": 68,
+    "lod0ExposurePct": 97.7,
+    "lod1Tris": 2206,
+    "lod1Verts": 4510,
+    "lod1SourceTris": 33006,
+    "lod1SkippedPrims": 3,
+    "lod1Error": 0.0386,
+    "lod1Flags": "LockBorder,Prune",
+    "lod1BboxWorld": {
+     "min": [
+      -1960.096,
+      1526.2,
+      -6936.932
+     ],
+     "max": [
+      -1919.78,
+      1539.093,
+      -6876.75
+     ]
+    },
+    "lod1BboxKeep": 0.945,
+    "lod1Nodes": 8,
+    "lod1ExcludedNodes": [
+     "YHD_Courtyard",
+     "YHD_Pine_Needles",
+     "YHD_Pine_Trunks",
+     "YHD_Shrubs"
+    ],
+    "lod1SourceTrisFiltered": 33460,
+    "defaultCameraId": "hero"
+   },
+   "clipFallback": {
+    "nodes": [
+     "Terrain_Tianzhu_Peak"
+    ],
+    "seam": [
+     {
+      "node": "Terrain_Tianzhu_Peak",
+      "vertices": 13338,
+      "triangles": 26216,
+      "boundaryVertices": 458,
+      "boundaryEdges": 458,
+      "boundaryMeanAbsM": 46.72,
+      "boundaryP50AbsM": 44,
+      "boundaryMaxAbsM": 148.56,
+      "allP50AbsM": 14.19,
+      "allP90AbsM": 62.51,
+      "allP99AbsM": 102.42,
+      "within3mPct": 13.8,
+      "within8mPct": 33.8,
+      "threshold": {
+       "meanAbsM": 2,
+       "maxAbsM": 5,
+       "p50AbsM": 2,
+       "within3Pct": 80
+      },
+      "pass": false
+     }
+    ],
+    "threshold": {
+     "meanAbsM": 2,
+     "maxAbsM": 5,
+     "p50AbsM": 2,
+     "within3Pct": 80
+    },
+    "decision": "drop-fallback-global",
+    "note": "clip-corridor terrain seam check vs unified DEM failed -> per M8 plan, clip node dropped and core geometry kept on global terrain."
+   }
+  },
+  {
+   "id": "riguanfeng",
+   "order": 26,
+   "name": "日观峰·拱北石",
+   "chapter": "岱顶天街",
+   "type": "山岭",
+   "pilot": false,
+   "anchor": {
+    "x": -1697.49,
+    "z": -6827.6,
+    "baseElevationM": 1534,
+    "yawDeg": 0
+   },
+   "footprintM": [
+    825.12,
+    825.12
+   ],
+   "terrainPolicyDeclared": "clip-corridor",
+   "terrainPolicy": "global",
+   "ownerZone": "riguanfeng",
+   "aliasOf": null,
+   "zoneAnchor": null,
+   "demAtAnchorM": 1516.91,
+   "baseMinusDemM": 17.09,
+   "terrainBlend": {
+    "radiusHintM": 83,
+    "blendExcluded": false
+   },
+   "lod0": {
+    "path": "v2/world/riguanfeng.lod0.glb",
+    "triangles": 35670,
+    "bytes": 7562484
+   },
+   "lod1": {
+    "path": "v2/world/riguanfeng.lod1.glb",
+    "triangles": 2812,
+    "bytes": 243888
+   },
+   "bounds": {
+    "center": [
+     -1707.76,
+     1530.42,
+     -6819.25
+    ],
+    "radiusM": 86.9,
+    "min": [
+     -1765.438,
+     1503.646,
+     -6878.473
+    ],
+    "max": [
+     -1650.081,
+     1557.2,
+     -6760.019
+    ]
+   },
+   "focus": {
+    "id": "hero",
+    "name": "日观峰 · 拱北石",
+    "position": [
+     -1688.69,
+     1536.9,
+     -6825.9
+    ],
+    "target": [
+     -1697.69,
+     1536.3,
+     -6830.4
+    ],
+    "fov": 46,
+    "cameraId": "hero"
+   },
+   "camerasWorld": [
+    {
+     "id": "hero",
+     "name": "日观峰 · 拱北石",
+     "position": [
+      -1688.69,
+      1536.9,
+      -6825.9
+     ],
+     "target": [
+      -1697.69,
+      1536.3,
+      -6830.4
+     ],
+     "fov": 46
+    },
+    {
+     "id": "detail",
+     "name": "拱北石 · 探海近观",
+     "position": [
+      -1691.09,
+      1536.8,
+      -6827.4
+     ],
+     "target": [
+      -1697.49,
+      1536.6,
+      -6830.6
+     ],
+     "fov": 42
+    },
+    {
+     "id": "sunrise",
+     "name": "观日长廊 · 日出云海",
+     "position": [
+      -1676.59,
+      1536.5,
+      -6822.6
+     ],
+     "target": [
+      -1652.49,
+      1535.7,
+      -6825.1
+     ],
+     "fov": 54
+    },
+    {
+     "id": "corridor",
+     "name": "观日长廊与六角亭",
+     "position": [
+      -1687.29,
+      1536.8,
+      -6814.8
+     ],
+     "target": [
+      -1679.89,
+      1536.4,
+      -6823.6
+     ],
+     "fov": 50
+    },
+    {
+     "id": "overview",
+     "name": "日观峰 · 岱顶全景",
+     "position": [
+      -1669.49,
+      1556,
+      -6797.6
+     ],
+     "target": [
+      -1695.49,
+      1535.5,
+      -6827.6
+     ],
+     "fov": 44
+    }
+   ],
+   "labelAnchor": [
+    -1697.49,
+    1565.2,
+    -6827.6
+   ],
+   "snapAnchor": [
+    -1697.49,
+    1534,
+    -6827.6
+   ],
+   "stats": {
+    "sourceBytes": 9113732,
+    "lod0ExcludedNodes": [],
+    "lod0Nodes": [
+     "RGF_Gongbei_Rock",
+     "RGF_Hex_Pavilion",
+     "RGF_Inscriptions",
+     "RGF_Iron_Fence",
+     "RGF_Pine_Needles",
+     "RGF_Pine_Trunks",
+     "RGF_Shrubs",
+     "RGF_Sunrise_Corridor",
+     "RGF_Terrace",
+     "RGF_Weather_Station"
+    ],
+    "keptNodes": [
+     "RGF_Gongbei_Rock",
+     "RGF_Hex_Pavilion",
+     "RGF_Inscriptions",
+     "RGF_Iron_Fence",
+     "RGF_Pine_Needles",
+     "RGF_Pine_Trunks",
+     "RGF_Shrubs",
+     "RGF_Sunrise_Corridor",
+     "RGF_Terrace",
+     "RGF_Weather_Station"
+    ],
+    "droppedNodes": [
+     "RGF_CloudSea",
+     "RGF_Mist",
+     "RGF_Sun",
+     "Terrain_Riguan_Peak"
+    ],
+    "sourceTris": 62604,
+    "lod0Tris": 35670,
+    "lod0Verts": 74958,
+    "lod0Prims": 36,
+    "lod0ExposurePct": 91.6,
+    "lod1Tris": 2812,
+    "lod1Verts": 5796,
+    "lod1SourceTris": 26902,
+    "lod1SkippedPrims": 1,
+    "lod1Error": 0.0389,
+    "lod1Flags": "LockBorder,Prune",
+    "lod1BboxWorld": {
+     "min": [
+      -1724.79,
+      1529.5,
+      -6840.041
+     ],
+     "max": [
+      -1671.462,
+      1556.694,
+      -6800.6
+     ]
+    },
+    "lod1BboxKeep": 1.001,
+    "lod1Nodes": 7,
+    "lod1ExcludedNodes": [
+     "RGF_Pine_Needles",
+     "RGF_Pine_Trunks",
+     "RGF_Shrubs"
+    ],
+    "lod1SourceTrisFiltered": 26926,
+    "defaultCameraId": "hero"
+   },
+   "clipFallback": {
+    "nodes": [
+     "Terrain_Riguan_Peak"
+    ],
+    "seam": [
+     {
+      "node": "Terrain_Riguan_Peak",
+      "vertices": 13572,
+      "triangles": 26680,
+      "boundaryVertices": 462,
+      "boundaryEdges": 462,
+      "boundaryMeanAbsM": 80.1,
+      "boundaryP50AbsM": 90.45,
+      "boundaryMaxAbsM": 184.2,
+      "allP50AbsM": 13.18,
+      "allP90AbsM": 81.45,
+      "allP99AbsM": 129.25,
+      "within3mPct": 15.5,
+      "within8mPct": 34.5,
+      "threshold": {
+       "meanAbsM": 2,
+       "maxAbsM": 5,
+       "p50AbsM": 2,
+       "within3Pct": 80
+      },
+      "pass": false
+     }
+    ],
+    "threshold": {
+     "meanAbsM": 2,
+     "maxAbsM": 5,
+     "p50AbsM": 2,
+     "within3Pct": 80
+    },
+    "decision": "drop-fallback-global",
+    "note": "clip-corridor terrain seam check vs unified DEM failed -> per M8 plan, clip node dropped and core geometry kept on global terrain."
+   }
+  }
+ ],
+ "trail": {
+  "path": "v2/world/trail.glb",
+  "triangles": 21648,
+  "bytes": 856840,
+  "lengthM": 10412.2,
+  "widthM": 3,
+  "rows": 2707,
+  "bbox": {
+   "min": [
+    -2370,
+    154.03,
+    -6917.72
+   ],
+   "max": [
+    42.22,
+    1534.28,
+    -3.95
+   ]
+  },
+  "centerlineSamples": {
+   "count": 873,
+   "maxAbsDeviationM": 0.2805,
+   "minAbsDeviationM": 0.2795,
+   "meanAbsDeviationM": 0.28,
+   "thresholdM": 0.3,
+   "pass": true
+  },
+  "report": "v2/world/trail.json",
+  "meshNames": [
+   "Hongmen_Trail"
+  ]
+ },
+ "terrain": {
+  "heightmap": "data/terrain/heightmap.bin",
+  "width": 512,
+  "height": 512,
+  "sampler": "triangle-consistent bilinear over data/v2/geo/terrain-corners.json (same as src/v2/grand/terrain.ts)",
+  "anchors": "v2/world/terrain-anchors.json",
+  "note": "baseElevationM differs from DEM at most anchors (placement report); runtime should blend/clamp terrain to anchor.baseElevationM using terrain-anchors.json hints."
+ },
+ "counts": {
+  "stops": 26,
+  "selfGeometryStops": 23,
+  "aliasStops": 3,
+  "lod0Files": 23,
+  "lod1Files": 23,
+  "lod0Triangles": 2185440,
+  "lod1Triangles": 158382,
+  "lod0Bytes": 276041376,
+  "lod1Bytes": 12776756,
+  "trailTriangles": 21648
+ },
+ "aliasStops": [
+  {
+   "id": "yitianmen",
+   "aliasOf": "hongmengong",
+   "zoneAnchor": {
+    "x": -259.45,
+    "z": -1736.27,
+    "elevationM": 240.55
+   },
+   "focusCameraId": "archways"
+  },
+  {
+   "id": "shengxianfang",
+   "aliasOf": "shibapan",
+   "zoneAnchor": {
+    "x": -2321.64,
+    "z": -6673.69,
+    "elevationM": 1341
+   },
+   "focusCameraId": "shengxianfang"
+  },
+  {
+   "id": "nantianmen",
+   "aliasOf": "shibapan",
+   "zoneAnchor": {
+    "x": -2370.84,
+    "z": -6816.35,
+    "elevationM": 1416
+   },
+   "focusCameraId": "nantianmen"
+  }
+ ],
+ "clipPolicy": {
+  "decision": "all 17 clip-corridor terrain nodes dropped -> global terrain (seam check failed)",
+  "threshold": {
+   "meanAbsM": 2,
+   "maxAbsM": 5,
+   "p50AbsM": 2,
+   "within3Pct": 80
+  },
+  "detail": "v2/world/qa-report.json#clipSeamAnalysis"
+ },
+ "lod0Policy": {
+  "summary": "Post-placement LOD0 override: shibapan delta removes cliff-attached debris that floats when clip terrain is dropped (vegetation, Boulders_Outcrops, Inscriptions_Cliff). LOD0 keeps stairs, landings, balustrades, Shengxianfang_Archway, Nantianmen_GateTower/Terrace. LOD1 inherits this trim.",
+  "overrides": {
+   "shibapan": [
+    "Vegetation_Needles",
+    "Vegetation_Pines",
+    "Vegetation_Shrubs",
+    "Boulders_Outcrops",
+    "Inscriptions_Cliff"
+   ]
+  },
+  "perStop": "stops[i].stats.lod0ExcludedNodes"
+ },
+ "lod1Policy": {
+  "summary": "LOD1 far proxies exclude ground/paving pads and ALL vegetation (single mesh has no texture/alpha detail -> they read as bright green squares / floating blobs). LOD1 keeps structures, stairs, rocks, inscriptions, statues, railings, water. LOD0 unchanged (still keeps Ground_* and Vegetation_*).",
+  "excludedPatterns": [
+   "/(Vegetation|LeafCards|Foliage|Needles|Pines|Pine_|Shrubs|Autumn|Trunks|_Trees$|Cypress|Wisteria)/",
+   "/^Ground_/",
+   "/Ground$/",
+   "/^Site_.*(Ground|Platform|Courtyard|Paving|Path|Steps|Landing)/",
+   "/^Site_Courtyards$/",
+   "/^YHD_Courtyard$/",
+   "/^ZT_Plaza_Paving$/",
+   "/^KH_Path_(Ribbon|Curbs)$/",
+   "/^Duisongshan_Trail$/"
+  ],
+  "perStopExcludedNodes": "stops[i].stats.lod1ExcludedNodes"
+ },
+ "qa": {
+  "path": "v2/world/qa-report.json"
+ }
+}
