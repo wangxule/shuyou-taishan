@@ -826,7 +826,10 @@ export function HikePhysicsPage({ area: areaParam, embedded = false, inputEnable
               for (let i = 0; i < steps; i++) {
                 if (i % steerEvery === 0) {
                   info = stripMode ? progressRow(st.x, st.z, st.y) : nearestProfileRow(cor.profile, st.x, st.z)
-                  const j = rowAtS(info.s + lookAhead)
+                  let j = rowAtS(info.s + lookAhead)
+                  // r6h: switchback chords (skip ranges) — steer to the first non-skipped row ahead (bridge
+                  // chord target) instead of a centreline point behind the turnaround.
+                  if (stripMode) { while (j < a.s.length - 1 && stripSkipped(j)) j++ }
                   yawNow = Math.atan2(-(a.x[j] - st.x), -(a.z[j] - st.z)) + Math.max(-0.3, Math.min(0.3, info.lateral * 0.15))
                   strafe = Math.max(-0.6, Math.min(0.6, -info.lateral * 0.7))
                 }
@@ -846,6 +849,7 @@ export function HikePhysicsPage({ area: areaParam, embedded = false, inputEnable
                     physics.teleport(bx, fl + 0.02, bz)
                     st = physics.state()
                     floorBypasses += 1
+                    buildStripWindow(pr.s) // re-centre the ±10 window at the new progress s
                   } else if (Math.abs(st.y - floorHere) > 0.25) {
                     physics.teleport(st.x, floorHere + 0.02, st.z)
                     st = physics.state()
@@ -1052,6 +1056,7 @@ export function HikePhysicsPage({ area: areaParam, embedded = false, inputEnable
     </div>
   )
 }
+ 
  
  
  

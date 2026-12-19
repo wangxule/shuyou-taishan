@@ -70,3 +70,13 @@
 - 结果：从 s1870 90s → **1896**（bypasses 9，clamps 2，allG true）— 与 r6f 相同，未再前进。
 - 查因（rows probe）：s1896 处 progressS=1896 → window（center 1894→1904）覆盖到 1904；1897 top 243.15 vs profile 242.90（+0.25）；1900–1903 的 strip 面反而低 1–1.4m；1905+ null。**另一主因：1898→1900 中心线折返（x 往回转），lookahead s+3=1899 点位在身后 → steering 方向乱转**（lookahead 3m 对发卡弯太远）。
 - 结论：clamp/bypass 单点没带来新进展；下一步需要处理 switchback 的 steering lookahead（如用 s+1 或沿 s 的路径方向而非坐标方向）以及 window 覆盖 1905+ 的再扩展。timebox 到点。
+
+## r6h：按 bridge chord 瞄准 + bypass 后重定 window 中心 → s0 到 3516
+
+- steering（stripMode）：lookahead 行 = rowAtS(info.s+3)；若该行在 skip 内 → 前进到**下一个非 skip 行**（即桥弦目标，如 1896→1904）。
+- blocked（moved<0.028）bypass 后：`buildStripWindow(pr.s)` 重新把 ±10 window 中心设为新的 progress s。
+- 结果：从 s1870 90s → **2131**（y 273.4，bypasses 7，clamps 3；此前 1896）。
+- 全程 s0（外部 loop：每次 evaluate 一个 simulateFollow(30)，间隔 900ms，30 次调用后…）：call 43 → **3516 (y 420.3)**；call 44→3598；call 45–47 → 3474 g=false 卡住（stuck）。checkpoints: 329/572/816/1059/1302/1546/1790/2055/2298/2541/2785/3028/3271/3516。bypasses 9, clamps 409（楼梯大量 clamp）。
+- 18pan：follow45 → **8320.9**（末 trace g=false，clamp/bypass 后的瞬态），rail 2.38 ✓。
+- 注意：单个 page.evaluate 里跑 26×30s 循环容易 "Execution context was destroyed"（页面/nav 丢失）；本轮改用外部 Node loop（每 call 一次 evaluate + sleep）跑完全程。
+- 下一 blocker ~3516–3598 区间（3516 后到 3598 又回 3474 g=false）待查；timebox 到点。
