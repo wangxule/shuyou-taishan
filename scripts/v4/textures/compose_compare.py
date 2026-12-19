@@ -35,24 +35,24 @@ def main():
 
     rows = [
         {
-            'title': 'STAIRS  -  stair_tread 4.0 x 2.0 m (4 rows), worn nosing + subtle wear',
-            'ours': steps.crop((120, 120, 1320, 820)), 'ours_label': 'OURS - eye-level 1.62 m, sun 2.35 + sky 1.55, ACES 1.0, native maps',
-            'refs': [('stair_tread__shengxianfang-1.jpg', 'ref: shengxianfang-1 (stairs)'), ('stair_tread__yitianmen-1.jpg', 'ref: yitianmen-1 (stairs)'), ('stair_tread__nantianmen-2.jpg', 'ref: nantianmen-2 (stairs)')],
+            'title': 'STAIRS  -  stair_tread 4.0 x 2.0 m (4 rows), photo-derived grain + worn/chipped nosing',
+            'ours': steps.crop((120, 120, 1320, 820)), 'ours_label': 'OURS - eye-level 1.62 m, sun 2.35 + sky 1.55, ACES 1.0, photo-grain maps',
+            'refs': [('stair_tread__yitianmen-1__0.jpg', 'ref: yitianmen-1 (stairs, rectified)'), ('stair_tread__shengxianfang-1__1.jpg', 'ref: shengxianfang-1 (stairs, rectified)'), ('stair_tread__yunbuqiao-3__2.jpg', 'ref: yunbuqiao-3 (granite grain)')],
         },
         {
-            'title': 'BALUSTRADE  -  stone_balustrade 1.42 x 0.90 m (U repeat)',
-            'ours': bal.crop((0, 180, 1000, 890)), 'ours_label': 'OURS - eye-level, softened relief (p95 33 deg), warm grey',
-            'refs': [('stone_balustrade__daimiao-8.jpg', 'ref: daimiao-8 (balustrade)'), ('stone_balustrade__yunbuqiao-2.jpg', 'ref: yunbuqiao-2 (stone rail)'), ('stone_balustrade__hongmengong-1.jpg', 'ref: hongmengong-1 (carved stone)')],
+            'title': 'BALUSTRADE  -  stone_balustrade 1.42 x 0.90 m, plain chiselled granite (no relief)',
+            'ours': bal.crop((0, 180, 1000, 890)), 'ours_label': 'OURS - eye-level, plain chiselled granite, photo grain (p95 36 deg)',
+            'refs': [('stone_balustrade__yitianmen-1__0.jpg', 'ref: yitianmen-1 (gate column)'), ('stone_balustrade__hongmengong-1__2.jpg', 'ref: hongmengong-1 (carved stone)'), ('stone_balustrade__daimiao-8__1.jpg', 'ref: daimiao-8 (balustrade)')],
         },
         {
-            'title': 'PAVING  -  granite_paving 4.0 x 4.0 m (7 slab rows, 2-4 slabs each)',
-            'ours': wide.crop((120, 520, 1320, 900)), 'ours_label': 'OURS - eye-level, thin dark joints, neutral grey-warm granite',
-            'refs': [('granite_paving__daimiao-8.jpg', 'ref: daimiao-8 (plaza paving)'), ('granite_paving__shengxianfang-1.jpg', 'ref: shengxianfang-1 (path slabs)'), None],
+            'title': 'PAVING  -  granite_paving 4.0 x 4.0 m, irregular flagstone (Voronoi), photo-derived grain',
+            'ours': wide.crop((120, 520, 1320, 900)), 'ours_label': 'OURS - eye-level, irregular flagstones, thin dark joints, photo grain',
+            'refs': [('granite_paving__daimiao-8__0.jpg', 'ref: daimiao-8 (plaza paving)'), ('granite_paving__yunbuqiao-3__2.jpg', 'ref: yunbuqiao-3 (granite grain)'), ('granite_paving__hongmengong-1__3.jpg', 'ref: hongmengong-1 (base block)')],
         },
         {
-            'title': 'CLIFF  -  cliff_rock 4.0 x 4.0 m (neutral grey granite, soft normal p95 40 deg)',
+            'title': 'CLIFF  -  cliff_rock 4.0 x 4.0 m (photo-derived granite, p95 42 deg)',
             'ours': wide.crop((0, 68, 1440, 400)), 'ours_label': 'OURS - eye-level backdrop at ~28 m (fog haze), native 4 m repeat',
-            'refs': [('cliff_rock__shibapan-1.jpg', 'ref: shibapan-1 (cliff)'), ('cliff_rock__tangmoya-1.jpg', 'ref: tangmoya-1 (cliff)'), ('cliff_rock__yunbuqiao-1.jpg', 'ref: yunbuqiao-1 (wet cliff)')],
+            'refs': [('cliff_rock__shibapan-1__0.jpg', 'ref: shibapan-1 (cliff)'), ('cliff_rock__yunbuqiao-3__1.jpg', 'ref: yunbuqiao-3 (cliff grain)'), ('cliff_rock__yunbuqiao-1__2.jpg', 'ref: yunbuqiao-1 (wet cliff)')],
         },
     ]
 
@@ -66,7 +66,7 @@ def main():
     H = header + 20 + len(rows) * row_h + 60
     sheet = Image.new('RGB', (W, H), (24, 26, 29))
     d = ImageDraw.Draw(sheet)
-    d.text((m, 14), 'M12 r2 realism pass - calibrated eye-level comparison', font=font(32, True), fill=(242, 238, 226))
+    d.text((m, 14), 'M14 photo-derived granite - calibrated eye-level comparison', font=font(32, True), fill=(242, 238, 226))
     d.text((m, 58), 'OURS: three.js WebGL, 1.62 m eye, 50 deg lens, sun 2.35 + sky 1.55 + fill 0.65, ACESFilmic 1.0, sRGB, textures at native 4 m / 1.42 m repeats.', font=font(14), fill=(170, 178, 186))
     d.text((m, 78), 'REFS: official Taishan scenic-area photos (cropped evidence; all rights reserved, non-commercial research/demo only). Photos include direct sun, haze and autumn foliage - compared for hue/contrast, not pixel-matched.', font=font(13), fill=(140, 148, 156))
 
@@ -96,7 +96,7 @@ def main():
     out = TEX / 'calibrated-vs-photo.jpg'
     sheet.save(out, quality=88, subsampling=1)
     if SHOTS.exists():
-        sheet.save(SHOTS / 'm12r2-calibrated-vs-photo.jpg', quality=88, subsampling=1)
+        sheet.save(SHOTS / 'm14-calibrated-vs-photo.jpg', quality=88, subsampling=1)
     print('wrote', out, sheet.size)
 
 

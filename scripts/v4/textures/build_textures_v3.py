@@ -39,36 +39,37 @@ ph.init(ROOT, PHOTO_DIR)
 # photo detail sources (all boxes are px in the 1200-wide copies)
 # --------------------------------------------------------------------------- #
 DETAIL_SOURCES = {
+    # (photo, kwargs, role, n_patches) — weights bias toward granular rock / slab
+    # grain and away from stair-band edges so the result reads as granite, not strata.
     'paving': [
-        ('daimiao-8', dict(box=(0, 610, 380, 684)), 'daimiao plaza paving slab grain (clean left field)'),
-        ('daimiao-8', dict(box=(720, 610, 1040, 684)), 'daimiao plaza paving slab grain (clean right field)'),
-        ('daimiao-8', dict(box=(200, 620, 500, 684)), 'daimiao plaza paving slab grain'),
-        ('yunbuqiao-3', dict(box=(600, 300, 932, 650)), 'wet granite rock grain'),
-        ('hongmengong-1', dict(box=(0, 700, 150, 800)), 'weathered granite base block grain'),
+        ('daimiao-8', dict(box=(0, 610, 380, 684)), 'daimiao plaza paving slab grain (clean left field)', 5),
+        ('daimiao-8', dict(box=(720, 610, 1040, 684)), 'daimiao plaza paving slab grain (clean right field)', 5),
+        ('daimiao-8', dict(box=(200, 620, 500, 684)), 'daimiao plaza paving slab grain', 4),
+        ('yunbuqiao-3', dict(box=(600, 300, 932, 650)), 'wet granite rock grain', 10),
+        ('hongmengong-1', dict(box=(0, 700, 150, 800)), 'weathered granite base block grain', 6),
     ],
     'stair': [
-        ('yitianmen-1', dict(quad=(720, 630, 700, 850, 980, 850, 810, 630)), 'yitianmen steps, rectified'),
-        ('yitianmen-1', dict(box=(250, 660, 470, 850)), 'yitianmen steps, worn tread grain'),
-        ('shengxianfang-1', dict(quad=(155, 330, 120, 800, 560, 800, 480, 330)), 'shengxianfang steps, rectified'),
-        ('yunbuqiao-3', dict(box=(600, 300, 932, 650)), 'granite grain'),
+        ('yitianmen-1', dict(quad=(720, 630, 700, 850, 980, 850, 810, 630)), 'yitianmen steps, rectified', 3),
+        ('yitianmen-1', dict(box=(250, 660, 470, 850)), 'yitianmen steps, worn tread grain', 3),
+        ('shengxianfang-1', dict(quad=(155, 330, 120, 800, 560, 800, 480, 330)), 'shengxianfang steps, rectified', 3),
+        ('yunbuqiao-3', dict(box=(600, 300, 932, 650)), 'granite grain (granular, isotropic)', 11),
     ],
     'balustrade': [
-        ('yitianmen-1', dict(box=(700, 300, 830, 560)), 'weathered granite gate column'),
-        ('daimiao-8', dict(box=(0, 430, 260, 560)), 'pale stone balustrade grain'),
-        ('yunbuqiao-3', dict(box=(600, 300, 932, 650)), 'granite rock grain'),
-        ('hongmengong-1', dict(box=(0, 700, 150, 800)), 'weathered granite base block'),
-        ('hongmengong-1', dict(box=(0, 470, 110, 560)), 'carved stone grain (dressing)'),
+        ('yitianmen-1', dict(box=(700, 300, 830, 560)), 'weathered granite gate column', 5),
+        ('daimiao-8', dict(box=(0, 430, 260, 560)), 'pale stone balustrade grain', 5),
+        ('yunbuqiao-3', dict(box=(600, 300, 932, 650)), 'granite rock grain (granular)', 10),
+        ('hongmengong-1', dict(box=(0, 700, 150, 800)), 'weathered granite base block', 5),
+        ('hongmengong-1', dict(box=(0, 470, 110, 560)), 'carved stone grain (dressing)', 4),
     ],
     'cliff': [
-        ('yunbuqiao-3', dict(box=(600, 300, 932, 650)), 'wet granite cliff grain'),
-        ('yunbuqiao-1', dict(box=(600, 240, 900, 580)), 'wet cliff grain'),
-        ('shibapan-1', dict(box=(800, 180, 921, 400)), 'shibapan crag rock grain'),
-        ('shibapan-1', dict(box=(620, 280, 830, 500)), 'shibapan cliff grain'),
-        ('yitianmen-1', dict(box=(700, 300, 830, 560)), 'weathered granite grain'),
+        ('yunbuqiao-3', dict(box=(600, 300, 932, 650)), 'wet granite cliff grain', 8),
+        ('yunbuqiao-1', dict(box=(600, 240, 900, 580)), 'wet cliff grain', 8),
+        ('shibapan-1', dict(box=(800, 180, 921, 400)), 'shibapan crag rock grain', 7),
+        ('shibapan-1', dict(box=(620, 280, 830, 500)), 'shibapan cliff grain', 7),
+        ('yitianmen-1', dict(box=(700, 300, 830, 560)), 'weathered granite grain', 4),
     ],
 }
 
-# source photo boxes shown in the source-compare sheet + manifest (bbox for quad sources)
 SOURCE_PHOTOS = {
     'paving': [
         ('daimiao-8', [0, 610, 380, 684], 'plaza slab grain (high-pass, clean left field)'),
@@ -125,11 +126,11 @@ def make_detail(family: str, seed: int):
     """Quilted photo high-pass grain + a warm/cool scalar from photo chroma."""
     rng = np.random.default_rng(seed)
     patches, wpatches = [], []
-    for (pid, kw, role) in DETAIL_SOURCES[FAMILY_KEY[family]]:
-        d, c = ph.photo_detail(pid, out=(512, 512), sig_lo=30.0, sig_hi=2.0, whi=0.20, **kw)
-        d = np.clip(d, -1.7, 1.7).astype(np.float32)
+    for (pid, kw, role, npt) in DETAIL_SOURCES[FAMILY_KEY[family]]:
+        d, c = ph.photo_detail(pid, out=(512, 512), sig_lo=30.0, sig_hi=2.0, whi=0.14, **kw)
+        d = np.clip(d, -1.6, 1.6).astype(np.float32)
         warm = (c[..., 0] - c[..., 2]).astype(np.float32)
-        for _ in range(9):
+        for _ in range(npt):
             ox = int(rng.integers(0, 512 - 192)); oy = int(rng.integers(0, 512 - 192))
             patches.append(d[oy:oy + 192, ox:ox + 192].copy())
             wpatches.append(warm[oy:oy + 192, ox:ox + 192].copy())
@@ -205,9 +206,9 @@ def build_paving(N: int, seed: int, detail, warm):
     col *= (1.0 + 0.075 * ct)[..., None]
     col[..., 0] += cw * 4.5; col[..., 2] -= cw * 4.5
     col *= (0.92 + 0.16 * mott)[..., None]
-    col += detail[..., None] * 10.5
+    col += detail[..., None] * 8.5
     col += crystal[..., None] * 4.5 + crystal2[..., None] * 3.0
-    col += warm[..., None] * np.array([2.6, 0.0, -2.6], dtype=np.float32)
+    col += warm[..., None] * np.array([2.4, 0.0, -2.4], dtype=np.float32)
     col *= (0.87 + 0.13 * smoothstep(0.0, 24.0, ew))[..., None]
     ochre = smoothstep(0.62, 0.90, fft_field((N, N), seed + 21, beta=2.2, fmin=2, fmax=14)) * 0.14
     col = lerp(col, np.array([148.0, 130.0, 104.0], dtype=np.float32), ochre[..., None])
@@ -287,9 +288,9 @@ def build_stair(N: int, seed: int, detail, warm):
     col *= (1.0 + 0.06 * tone)[..., None]
     col[..., 0] += tone * 2.0
     col *= (0.92 + 0.16 * mott)[..., None]
-    col += detail[..., None] * 10.0
+    col += detail[..., None] * 7.5
     col += crystal[..., None] * 4.5 + crystal2[..., None] * 3.0
-    col += warm[..., None] * np.array([2.4, 0.0, -2.4], dtype=np.float32)
+    col += warm[..., None] * np.array([2.2, 0.0, -2.2], dtype=np.float32)
     keep = 1.0 - 0.65 * nose
     ochre = smoothstep(0.62, 0.90, fft_field((N, N), seed + 21, beta=2.2, fmin=2, fmax=14)) * 0.15 * keep
     col = lerp(col, np.array([148.0, 130.0, 104.0], dtype=np.float32), ochre[..., None])
@@ -335,7 +336,7 @@ def build_balustrade(N: int, seed: int, detail, warm):
     pit = smoothstep(0.84, 0.95, pred)
     # sparse chipped spots / dressing flaws
     flaw = smoothstep(0.88, 0.97, fft_field((N, N), seed + 16, beta=1.2, fmin=10, fmax=50))
-    h = (0.50 + 0.06 * (mott - 0.5) + 0.040 * detail + 0.020 * (chisel - 0.5)
+    h = (0.50 + 0.06 * (mott - 0.5) + 0.032 * detail + 0.012 * (chisel - 0.5)
          + 0.016 * crystal + 0.014 * crystal2 + 0.010 * (micro - 0.5)
          - 0.055 * pit - 0.05 * flaw)
     normal_rgb, nstats = normal_from_height(h, 36.0)
@@ -343,8 +344,8 @@ def build_balustrade(N: int, seed: int, detail, warm):
     col = np.empty((N, N, 3), dtype=np.float32)
     col[:] = np.array([153.0, 150.0, 142.0], dtype=np.float32)
     col *= (0.90 + 0.20 * mott)[..., None]
-    col += detail[..., None] * 10.5
-    col += (chisel - 0.5)[..., None] * 5.0
+    col += detail[..., None] * 8.0
+    col += (chisel - 0.5)[..., None] * 2.6
     col += crystal[..., None] * 4.5 + crystal2[..., None] * 3.0
     col += warm[..., None] * np.array([2.6, 0.0, -2.6], dtype=np.float32)
     streak = fft_field((N, N), seed + 23, beta=1.8, fmin=2, fmax=18, fscale=(1.0, 3.2))
@@ -416,7 +417,7 @@ def build_cliff(N: int, seed: int, detail, warm):
     col *= (0.94 + 0.12 * med)[..., None]
     col *= (0.94 + 0.12 * ((cell_off + 1.0) * 0.5))[..., None]
     col[..., 0] += cell_gx * 3.5; col[..., 2] -= cell_gx * 3.5
-    col += detail[..., None] * 10.0
+    col += detail[..., None] * 9.0
     col += crystal[..., None] * 4.5 + crystal2[..., None] * 3.0
     col += warm[..., None] * np.array([2.4, 0.0, -2.4], dtype=np.float32)
     col = lerp(col, np.array([158.0, 148.0, 126.0], dtype=np.float32), (smoothstep(0.60, 0.95, strata_r) * 0.22)[..., None])

@@ -12,8 +12,8 @@
 | 鼻缘 | 整齐 bevel + −45 mm nose（均匀条纹） | **崩口鼻缘**：逐 lateral 采样随机前缘回缩 0–6 cm、下坠 1–4 cm（hash 驱动），不规则磨损边；保留 bevel/鼻尖基本形 |
 | 石栏 | 望柱 + 莲瓣 lathe 柱头 + 栏板浮雕 + 寻杖 + 地栿 + 抱鼓石（欧式/雕饰感） | **素面石栏墙**：连续缓坡顶的低石墙（|lat| 2.42–2.90，高 0.56 m，厚 0.44 m），长条石块 1.45–2.35 m + 3.6 cm 暗缝，逐块色调，顶部略外挑 0.02–0.04 m（压顶感）—— 按 nantianmen-2 照片的十八盘侧墙 |
 | 贴图 | r2 低对比但缺石粒 | **texture-builder M14 photo-grain 贴图**（原位覆盖）：照片高通石粒/水渍/磨痕；stair_tread 长条踏面行；stone_balustrade 素面凿石（无云纹/徽章）；granite_paving 不规则铺石；ORM；normalTexture.scale 1.0 |
-| 光照 | 暖调 directional + 深色背景（"stiff"） | **中性日光**：浅灰蓝天背景 + 白 sun + hemisphere + ambient；无暖色 cast |
-| 预览 | aerial 为主 | **eye-level**（?view=eye / eye2，相机 1.68 m 高于踏面，沿中心线行位置）+ aerial/nose 等 |
+| 光照 | 暖调 directional + 深色背景（"stiff"） | **中性日光**：浅灰蓝天背景 (#aab6c2) + white sun 1.35 + hemisphere 1.0 + ambient 0.16，exposure 0.84；**texture anisotropy = max**（斜视角石粒不被 mip 糊掉）|
+| 预览 | aerial 为主 | **eye-level**（?view=eye / eye2，相机 1.68 m 高于踏面，沿中心线行位置）+ aerial/nose 等；preview.html 开启 max anisotropy + 曝光 0.84 |
 
 ## 2. 数字 / QA（scripts/v4/qa-corridor-v4.mjs）
 - 几何：**13,213 verts / 19,340 tris / 817,184 B**（r2: 37,805 / 31,296 / 2.04 MB —— 石栏简化 + 去拼缝列，大幅减面）

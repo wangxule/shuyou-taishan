@@ -10,20 +10,21 @@ const q = new URLSearchParams(location.search)
 const view = q.get('view') || 'hero'
 const canvas = document.createElement('canvas'); document.body.appendChild(canvas)
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: true }); renderer.setPixelRatio(1); renderer.setSize(1440, 900)
-renderer.setClearColor(0xaab6c2); renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.0
+renderer.setClearColor(0xaab6c2); renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 0.84
 const scene = new THREE.Scene(); scene.fog = new THREE.Fog(0xaab6c2, 90, 320)
 const camera = new THREE.PerspectiveCamera(42, 1440 / 900, 0.1, 2000)
 // LOOKDEV: softer, more even daylight (less harsh directional, ambient bounce)
 // M14: neutral daylight (no warm cast)
-scene.add(new THREE.HemisphereLight(0xffffff, 0x9aa0a4, 1.18))
-const sun = new THREE.DirectionalLight(0xffffff, 1.55); sun.position.set(-25, 55, 20); scene.add(sun)
-const fill = new THREE.DirectionalLight(0xe4ecf6, 0.35); fill.position.set(20, 15, -30); scene.add(fill)
-scene.add(new THREE.AmbientLight(0x8c949c, 0.28))
+scene.add(new THREE.HemisphereLight(0xffffff, 0x9aa0a4, 1.0))
+const sun = new THREE.DirectionalLight(0xffffff, 1.35); sun.position.set(-25, 55, 20); scene.add(sun)
+const fill = new THREE.DirectionalLight(0xe4ecf6, 0.28); fill.position.set(20, 15, -30); scene.add(fill)
+scene.add(new THREE.AmbientLight(0x8c949c, 0.16))
 
 const loader = new GLTFLoader()
 const asset = q.get('asset') === 'paving' ? './yudao-paving-12m-v4.glb' : './yudao-man18-start-60m-v4.glb'
 const gltf = await loader.loadAsync(asset)
-gltf.scene.traverse((o) => { if (o.isMesh) { o.material.side = THREE.DoubleSide; if (o.material.map) o.material.map.colorSpace = THREE.SRGBColorSpace } })
+const maxAniso = renderer.capabilities.getMaxAnisotropy()
+gltf.scene.traverse((o) => { if (o.isMesh) { o.material.side = THREE.DoubleSide; if (o.material.map) o.material.map.colorSpace = THREE.SRGBColorSpace; for (const tx of [o.material.map, o.material.normalMap, o.material.roughnessMap, o.material.metalnessMap]) if (tx) { tx.anisotropy = maxAniso; tx.needsUpdate = true } } })
 scene.add(gltf.scene)
 const manifest = await (await fetch('./corridor-v4-manifest.json')).json()
 const box = new THREE.Box3().setFromObject(gltf.scene); const c = box.getCenter(new THREE.Vector3()); const sz = box.getSize(new THREE.Vector3()); const diag = sz.length()
