@@ -113,3 +113,12 @@
 - **分段续跑抵达终点 10412.1**：8030 → 9559.1 (segment) → 10412.1 **DONE**（2 段；cps 8521/9031/9559/10005）。此前 8037 → 9566.1 → 9663.1 (context err) → 10412.1 DONE。
 - 全程覆盖（分段 checkpoint，非单次连续）：0→3516 (r6h) → 3516→4104 (r6i) → 4104→5002→6413→7554 (r6j) → 7554→7613 (r6k) → 7613→7705→…→8030 (r6l) → 8030→9559→10412.1 (r6l)。
 - 仍需处理：单次连续 run 的 page context destroyed（长跑 ~1–2km 随机挂）→ 目前用 fresh page + checkpoint 续跑完成全程。
+
+## r6m：strip 模式设为 corridor 默认（`?nostrip=1` 回退旧行为）
+
+- `stripMode = area === 'corridor' && hash.get('nostrip') !== '1'` → 默认启用 profile-strip collider；`?nostrip=1` → 旧 chunk trimesh collider（实测 strip:false, colliders 3, tris 14400，follow30→83）。
+- key checks（默认，无 strip 参数）：
+  - s1652: strip=true, stripTris 80, colliders 458 (strip1+street457), tris 14,480, street=true; simulateFollow45 → **1774** allG, maxLat .25。
+  - s8251.5: stripTris 180, colliders 2 (strip+props), tris 84,362; simulateFollow45 → **8320.9** allG maxLat .27; rail **2.38**。
+  - 分段链（默认 strip，无参数）：0→1546→3107→4674→6238→7561(stuck, 同 page 走 1300m 后) → fresh 7561→9143.1→**10412.1 DONE**。
+  - 说明：同 page 走 ~1300m 后于 7561 偶发 stuck；fresh page 从 7561 续跑即通（此前 r6l 也如此）。
