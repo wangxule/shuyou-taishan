@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh"><head><meta charset="utf-8" /><title>M11-B0 御道 corridor demo (spike)</title>
+<style>html,body{margin:0;height:100%;background:#0d1117;color:#e8eef5;font:13px/1.4 system-ui,sans-serif}#info{position:absolute;left:16px;top:12px;padding:8px 12px;background:#0d1117cc;border:1px solid #3a4a5a;border-radius:6px;max-width:720px;pointer-events:none}#info b{color:#ffd479}canvas{display:block}</style></head>
+<body><div id="info"><b>M11-B0 spike · 御道 corridor demo 60 m</b> — 慢十八盘 start (s 8251.5→8311.5) · 1 m sampling · 4.6 m stone road · 112 stair treads (0.16 m rise) · vertex-colour demo, NOT hooked to runtime · from data/v2/geo/hongmen-centerline.json</div>
+<script type="module">
+import * as THREE from './three.module.js'
+const canvas = document.createElement('canvas'); document.body.appendChild(canvas)
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true }); renderer.setPixelRatio(1); renderer.setSize(1440, 900)
+renderer.setClearColor(0x0d1117)
+const scene = new THREE.Scene(); scene.fog = new THREE.Fog(0x0d1117, 60, 220)
+const camera = new THREE.PerspectiveCamera(46, 1440 / 900, 0.3, 2000)
+scene.add(new THREE.HemisphereLight(0xcfe4ff, 0x3a3226, 1.15))
+const sun = new THREE.DirectionalLight(0xfff1d0, 2.2); sun.position.set(-40, 60, 20); scene.add(sun)
+
+const buf = await (await fetch('./corridor-man18-start-60m.glb')).arrayBuffer()
+const dv = new DataView(buf)
+const jsonLen = dv.getUint32(12, true)
+const json = JSON.parse(new TextDecoder().decode(new Uint8Array(buf, 20, jsonLen)))
+const binStart = 20 + jsonLen + 8
+const bv = json.bufferViews, acc = json.accessors
+
+function attr(ai) {
+  const a = acc[ai], v = bv[a.bufferView]
+  return new Float32Array(buf, binStart + (v.byteOffset || 0) + (a.byteOffset || 0), a.count * (a.type === 'VEC3' ? 3 : 1))
+}
+const pos = attr(0), col = attr(1), idx = new Uint32Array(buf, binStart + (bv[2].byteOffset || 0), acc[2].count)
+const geo = new THREE.BufferGeometry()
+geo.setAttribute('position', new THREE.BufferAttribute(pos, 3))
+geo.setAttribute('color', new THREE.BufferAttribute(col, 3))
+geo.setIndex(new THREE.BufferAttribute(idx, 1)); geo.computeVertexNormals()
+const mesh = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.93, metalness: 0, side: THREE.DoubleSide, flatShading: true }))
+scene.add(mesh)
+
+// camera: oblique view from the downhill/right side, looking up the stairs
+let cx = 0, cy = 0, cz = 0
+for (let i = 0; i < pos.length; i += 3) { cx += pos[i]; cy += pos[i + 1]; cz += pos[i + 2] }
+cx /= pos.length / 3; cy /= pos.length / 3; cz /= pos.length / 3
+const a0 = [pos[0], pos[1], pos[2]], a1 = [pos[pos.length - 3], pos[pos.length - 2], pos[pos.length - 1]]
+let dx = a1[0] - a0[0], dz = a1[2] - a0[2]; const dl = Math.hypot(dx, dz) || 1; dx /= dl; dz /= dl
+let px = dz, pz = -dx
+camera.position.set(cx + px * 44 - dx * 18, cy + 19, cz + pz * 44 - dz * 18)
+camera.lookAt(cx, cy + 1.5, cz)
+renderer.render(scene, camera)
+
+// tiny axes to show uphill direction
+const ax = new THREE.AxesHelper(6); ax.position.set(pos[0], pos[1] + 0.5, pos[2]); scene.add(ax); renderer.render(scene, camera)
+window.__corridorReady = true
+</script></body></html>

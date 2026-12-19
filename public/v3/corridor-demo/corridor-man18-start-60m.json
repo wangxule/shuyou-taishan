@@ -1,0 +1,56 @@
+{
+ "schemaVersion": "m11-b0-corridor-demo-1.0",
+ "kind": "spike (NOT connected to runtime)",
+ "segment": {
+  "name": "慢十八盘 start (十八盘起点铁石碑)",
+  "fromM": 8251.5,
+  "toM": 8311.5,
+  "lengthM": 60,
+  "centerlineSectionId": "man-shibapan"
+ },
+ "sampling": {
+  "alongM": 0.25,
+  "crossSectionCols": 11,
+  "halfRoadM": 2.3,
+  "roadWidthM": 4.6,
+  "halfEdgeM": 3.2,
+  "halfShoulderM": 5.5
+ },
+ "stairModel": {
+  "riseM": 0.16,
+  "count": 112,
+  "note": "quantized tread from centerline elevation profile (sawtooth); official 十八盘 1633 steps / 241.7 m rise = 0.148 m avg"
+ },
+ "counts": {
+  "rows": 241,
+  "verts": 2651,
+  "tris": 4800
+ },
+ "elevation": {
+  "y0": 1174.28,
+  "dyMin": 0,
+  "dyMax": 17.93,
+  "avgGradePct": 29.9
+ },
+ "demVsCenterline": {
+  "meanAbsM": 11.08,
+  "maxAbsM": 13.43,
+  "note": "46 m DEM vs centerline elevation along corridor -> cannot drive 1–2 m cross-section"
+ },
+ "bounds": {
+  "min": [
+   -2094.7,
+   1171.8,
+   -6296.1
+  ],
+  "max": [
+   -2053.5,
+   1192.2,
+   -6242.7
+  ]
+ },
+ "files": {
+  "glb": "v3/corridor-demo/corridor-man18-start-60m.glb",
+  "viewer": "v3/corridor-demo/index.html"
+ }
+}

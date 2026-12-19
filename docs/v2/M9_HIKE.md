@@ -90,3 +90,6 @@
 - 代价：hike 与 tour 的十八盘走廊地形有最多 5.01 m 差异（同一坐标/资产，仅 blend 半径不同）；导览仍为 r20、hike 为 r3/r10。
 
 - **✅ 双地形 hikeUnified 落地（10:00 复核，最终状态）**：world-builder/grand-world 为第一人称单独拆出窄走廊变体 `public/v2/world/{trail-hike.json,trail-hike.glb,terrain-anchors-hike.json}`（shibapan hints r=3×320 / r=10×576 / r=18×1），tour 继续用宽 r20 版。HikePage 改读 `trail-hike.json` + `terrain-anchors-hike.json`；HikeWorld 用 `hikeUnified = {...unified, terrainAnchors: clearanceAnchors, trailPath:'v2/world/trail-hike.glb'}` 建 stage（tour 仍用原 manifest 路径，互不影响）。重载后 **等 7.8 s**（LOD0/LOD1 交叉淡入结束）再截图：`#/hike?stop=shibapan` 8431 干净（石阶+栏杆+3m 米色 trail），`#/hike?stop=nantianmen` 8890 为门洞拱券内（红墙+石拱，非实心墙），land0 shibapan/lod1 23/23，console 0。`m9-hike-1440-shibapan.png` / `-nantianmen.png` / `-aerial-zhongtianmen.png` 已按此最终态重拍（7.8 s settle）；早先 09:55 回退警示作废/为历史。
+
+
+> M11（2026-12-19）：`#/hike` 已改为独占全屏沉浸壳（pointer lock / HUD / 暂停设置 / F 全屏 / 触屏摇杆），见 [M11_HIKE_UI.md](M11_HIKE_UI.md)。M9 的输入与路线逻辑仍在 HikeWorld 内保留。

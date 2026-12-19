@@ -58,6 +58,9 @@ export interface HikeWorldProps {
   yawRef: { current: number }
   pitchRef: { current: number }
   zoomRef: { current: number }
+  /** M11 settings: base eye FOV (deg) and walking head-bob toggle. */
+  fov?: number
+  headBob?: boolean
   onDistance: (distance: number) => void
   onReady?: () => void
 }
@@ -93,12 +96,14 @@ export function HikeWorld({
   yawRef,
   pitchRef,
   zoomRef,
+  fov = 68,
+  headBob = true,
   onDistance,
   onReady,
 }: HikeWorldProps) {
   const hostRef = useRef<HTMLDivElement>(null)
-  const liveRef = useRef({ viewMode, runLock })
-  liveRef.current = { viewMode, runLock }
+  const liveRef = useRef({ viewMode, runLock, fov, headBob })
+  liveRef.current = { viewMode, runLock, fov, headBob }
   const cbRef = useRef({ onDistance, onReady })
   cbRef.current = { onDistance, onReady }
   const distanceRef = useRef(initialDistance)
@@ -278,7 +283,9 @@ export function HikeWorld({
         const rfz = -fx * sy + fz * cy
 
         const eyeY = hikeEyeHeight(terrain, world, terrainCorners, anchors, cur.x, cur.y, cur.z)
-        eyePos.set(cur.x, eyeY, cur.z)
+        // M11 settings: optional light walking head-bob (off in aerial; phase follows distance so it is deterministic).
+        const bob = liveRef.current.headBob && dir !== 0 ? Math.sin(d * (run ? 2.9 : 2.1)) * (run ? 0.055 : 0.032) : 0
+        eyePos.set(cur.x, eyeY + bob, cur.z)
         const pitch = clamp(pitchRef.current, -0.85, 0.95)
         const cosP = Math.cos(pitch)
         eyeTarget.set(eyePos.x + rfx * cosP * 100, eyePos.y + Math.sin(pitch) * 100, eyePos.z + rfz * cosP * 100)
@@ -296,9 +303,10 @@ export function HikeWorld({
         camTarget.lerpVectors(eyeTarget, aTarget, e)
         camera.position.copy(camPos)
         camera.lookAt(camTarget)
-        const fov = 68 + (50 - 68) * e
-        if (Math.abs(camera.fov - fov) > 0.01) {
-          camera.fov = fov
+        const baseFov = liveRef.current.fov
+        const camFov = baseFov + (50 - baseFov) * e
+        if (Math.abs(camera.fov - camFov) > 0.01) {
+          camera.fov = camFov
           camera.updateProjectionMatrix()
         }
 
@@ -331,6 +339,8 @@ export function HikeWorld({
           host.dataset.hikeYaw = yawRef.current.toFixed(3)
           host.dataset.hikePitch = pitchRef.current.toFixed(3)
           host.dataset.hikeZoom = zoomRef.current.toFixed(0)
+          host.dataset.hikeFov = camera.fov.toFixed(1)
+          host.dataset.hikeBob = liveRef.current.headBob ? '1' : '0'
           host.dataset.hikeLod0 = lod0.join(',')
           host.dataset.grandUnified = stageNow.unified ? '1' : '0'
           host.dataset.grandTrail = stageNow.trailReady ? 'ready' : 'none'
