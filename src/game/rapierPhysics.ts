@@ -48,13 +48,33 @@ export function initRapier(): Promise<void> {
 }
 
 /** Build the collider world from the exact rendered 512x512 terrain geometry (trimesh). */
-export function createGamePhysics(terrainGeometry: THREE.BufferGeometry, spawnFeet: [number, number, number]): GamePhysics {
+export function createGamePhysics(
+  terrainGeometry: THREE.BufferGeometry,
+  spawnFeet: [number, number, number],
+  terrainFilter?: (centroidX: number, centroidZ: number, minX: number, maxX: number, minZ: number, maxZ: number) => boolean,
+): GamePhysics {
   const world = new RAPIER.World({ x: 0, y: -9.81, z: 0 })
   world.timestep = 1 / 60
   const terrainVerts = new Float32Array(terrainGeometry.getAttribute('position').array as ArrayLike<number>)
   const terrainIndexRaw = terrainGeometry.index?.array as ArrayLike<number> | undefined
-  const terrainIdx = terrainIndexRaw ? new Uint32Array(terrainIndexRaw) : new Uint32Array(terrainVerts.length / 3)
+  let terrainIdx = terrainIndexRaw ? new Uint32Array(terrainIndexRaw) : new Uint32Array(terrainVerts.length / 3)
   if (!terrainIndexRaw) for (let i = 0; i < terrainIdx.length; i++) terrainIdx[i] = i
+  if (terrainFilter) {
+    // M11 r2: carve a hole in the 512² terrain collider so the corridor chunks replace the old
+    // coarse surface there (the 46 m grid had a 1.7 m lip blocking the stairs).
+    const kept: number[] = []
+    for (let i = 0; i < terrainIdx.length; i += 3) {
+      const a = terrainIdx[i], b = terrainIdx[i + 1], c = terrainIdx[i + 2]
+      const cx = (terrainVerts[a * 3] + terrainVerts[b * 3] + terrainVerts[c * 3]) / 3
+      const cz = (terrainVerts[a * 3 + 2] + terrainVerts[b * 3 + 2] + terrainVerts[c * 3 + 2]) / 3
+      const minX = Math.min(terrainVerts[a * 3], terrainVerts[b * 3], terrainVerts[c * 3])
+      const maxX = Math.max(terrainVerts[a * 3], terrainVerts[b * 3], terrainVerts[c * 3])
+      const minZ = Math.min(terrainVerts[a * 3 + 2], terrainVerts[b * 3 + 2], terrainVerts[c * 3 + 2])
+      const maxZ = Math.max(terrainVerts[a * 3 + 2], terrainVerts[b * 3 + 2], terrainVerts[c * 3 + 2])
+      if (terrainFilter(cx, cz, minX, maxX, minZ, maxZ)) kept.push(a, b, c)
+    }
+    terrainIdx = new Uint32Array(kept)
+  }
   const terrainBody = world.createRigidBody(RAPIER.RigidBodyDesc.fixed())
   world.createCollider(RAPIER.ColliderDesc.trimesh(terrainVerts, terrainIdx).setFriction(0.9), terrainBody)
   let colliderCount = 1
@@ -131,9 +151,10 @@ export function createGamePhysics(terrainGeometry: THREE.BufferGeometry, spawnFe
 }
 
 export interface TrimeshData { vertices: Float32Array; indices: Uint32Array; triangles: number }
+export interface GltfTrimesh extends TrimeshData { scene: THREE.Object3D }
 
-/** Load a world-baked station LOD0 GLB and merge its meshes into one Rapier trimesh. */
-export async function loadGlbTrimesh(url: string): Promise<TrimeshData> {
+/** Load a world-baked GLB: keep the scene for rendering and merge its meshes into one trimesh. */
+export async function loadGltfWithTrimesh(url: string): Promise<GltfTrimesh> {
   const res = await fetch(url)
   if (!res.ok) throw new Error('HTTP ' + res.status)
   const gltf = await new GLTFLoader().parseAsync(await res.arrayBuffer(), '')
@@ -158,6 +179,14 @@ export async function loadGlbTrimesh(url: string): Promise<TrimeshData> {
     else for (let i = 0; i < pos.count; i++) is.push(base + i)
     vcount += pos.count
   })
-  return { vertices: new Float32Array(vs), indices: new Uint32Array(is), triangles: is.length / 3 }
+  return { scene: gltf.scene, vertices: new Float32Array(vs), indices: new Uint32Array(is), triangles: is.length / 3 }
 }
+
+/** Load a world-baked station LOD0 GLB and merge its meshes into one Rapier trimesh. */
+export async function loadGlbTrimesh(url: string): Promise<TrimeshData> {
+  const full = await loadGltfWithTrimesh(url)
+  return { vertices: full.vertices, indices: full.indices, triangles: full.triangles }
+}
+ 
+ 
  

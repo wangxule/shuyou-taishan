@@ -1,16 +1,16 @@
-/** M11-A2 physics spike page: free-walk with Rapier3D capsule character on the unified terrain. */
+/** M11-A2/r2 physics page: Rapier3D free-walk on the unified terrain + street/corridor streaming + third-person avatar. */
 import { useEffect, useRef, useState } from 'react'
 import * as THREE from 'three'
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
 import { asset } from '../lib/asset'
 import { useV2Data } from '../v2/useV2Data'
 import { loadUnifiedWorldAssets } from '../v2/unified/worldAssets'
 import { createGrandStage } from '../v2/grand/stage'
 import type { GamePhysics } from '../game/rapierPhysics'
 
-/** Eye height above feet (kept local so the Rapier module can stay a lazy dynamic import). */
 const EYE_HEIGHT = 1.62
 
-export type PhysicsArea = 'hongmen' | 'daimiao' | 'shibapan'
+export type PhysicsArea = 'hongmen' | 'daimiao' | 'shibapan' | 'street' | 'shibapan-corridor'
 
 interface AreaConfig {
   label: string
@@ -19,16 +19,19 @@ interface AreaConfig {
   spawnAlt: Array<[number, number]>
   yaw: number
   hint: string
+  special?: 'street' | 'corridor'
 }
 
 const AREAS: Record<PhysicsArea, AreaConfig> = {
   hongmen: { label: '红门', stopId: 'hongmengong', spawn: [-259.45, -1720], spawnAlt: [[-259.45, -1760], [-280, -1710], [-259.45, -1780.47]], yaw: 0, hint: '红门宫 · 登山起点' },
   daimiao: { label: '岱庙', stopId: 'daimiao', spawn: [46.62, 369.07], spawnAlt: [[45, 353], [0, 380], [0, 400], [46.62, 340]], yaw: 0, hint: '岱庙 · 正阳门南侧' },
   shibapan: { label: '十八盘', stopId: 'shibapan', spawn: [-2058, -6247], spawnAlt: [[-2091, -6304], [-2156, -6411], [-2120, -6340], [-2140, -6400]], yaw: 0.52, hint: '十八盘 · 开山第一级台阶' },
+  street: { label: '古街', stopId: '', spawn: [-202, 230, -1575] as unknown as [number, number], spawnAlt: [], yaw: 0, hint: '关帝庙→红门宫 古风商铺街', special: 'street' },
+  'shibapan-corridor': { label: '御道·十八盘', stopId: '', spawn: [-2057.6, -6246.3], spawnAlt: [], yaw: 0.735, hint: 'man-shibapan 起点 s=8251.5', special: 'corridor' },
 }
 
 function asArea(value: string | undefined): PhysicsArea {
-  return value === 'daimiao' || value === 'shibapan' ? value : 'hongmen'
+  return value === 'daimiao' || value === 'shibapan' || value === 'street' || value === 'shibapan-corridor' ? value : 'hongmen'
 }
 
 interface Hud {
@@ -44,15 +47,39 @@ interface Hud {
   colliders: number
   triangles: number
   locked: boolean
-  hasStationCollider: boolean
-  stationTris: number
+  third: boolean
+  avatar: string
+  sNow: number | null
+  chunks: string
 }
 
 const initialHud = (area: PhysicsArea): Hud => ({
   phase: 'loading', message: '正在载入地形与 Rapier 物理世界…', area,
   x: 0, y: 0, z: 0, grounded: false, speed: 0, fps: 0,
-  colliders: 0, triangles: 0, locked: false, hasStationCollider: false, stationTris: 0,
+  colliders: 0, triangles: 0, locked: false, third: false, avatar: '—', sNow: null, chunks: '',
 })
+
+interface CorridorProfile { arrays: { s: number[]; x: number[]; y: number[]; z: number[]; tx: number[]; tz: number[] } }
+interface CorridorChunkMeta { index: number; id: string; glb: string; fromM: number; toM: number; bounds: { min: number[]; max: number[] } }
+interface CorridorManifest { chunks: CorridorChunkMeta[] }
+
+function nearestProfileRow(p: CorridorProfile, x: number, z: number): { idx: number; s: number; lateral: number } {
+  const a = p.arrays
+  let best = -1
+  let bestD = Infinity
+  for (let i = 0; i < a.s.length; i += 6) {
+    const dx = a.x[i] - x, dz = a.z[i] - z
+    const d = dx * dx + dz * dz
+    if (d < bestD) { bestD = d; best = i }
+  }
+  for (let i = Math.max(0, best - 8); i < Math.min(a.s.length, best + 8); i++) {
+    const dx = a.x[i] - x, dz = a.z[i] - z
+    const d = dx * dx + dz * dz
+    if (d < bestD) { bestD = d; best = i }
+  }
+  const lat = (x - a.x[best]) * -a.tz[best] + (z - a.z[best]) * a.tx[best]
+  return { idx: best, s: a.s[best], lateral: lat }
+}
 
 export function HikePhysicsPage({ area: areaParam }: { area?: string }) {
   const area = asArea(areaParam)
@@ -60,7 +87,6 @@ export function HikePhysicsPage({ area: areaParam }: { area?: string }) {
   const data = useV2Data()
   const hostRef = useRef<HTMLDivElement>(null)
   const [hud, setHud] = useState<Hud>(() => initialHud(area))
-  const [reloadTick, setReloadTick] = useState(0)
 
   useEffect(() => {
     const host = hostRef.current
@@ -70,33 +96,52 @@ export function HikePhysicsPage({ area: areaParam }: { area?: string }) {
     let physics: GamePhysics | null = null
     let stage: Awaited<ReturnType<typeof createGrandStage>> | null = null
     let renderer: THREE.WebGLRenderer | null = null
+    let avatar: { root: THREE.Object3D; update: (dt: number, i: Record<string, number>) => string; snapshot: () => unknown } | null = null
+    let spring: { camera: THREE.PerspectiveCamera; update: (dt: number, t: THREE.Vector3, p: Record<string, number>) => { armLength: number; blocked: boolean }; setColliders: (o: THREE.Object3D[]) => void } | null = null
+    let thirdPerson = false
+    let avatarHeading = 0
+    let visualRoots: THREE.Object3D[] = []
+    let corridor: {
+      profile: CorridorProfile
+      chunks: CorridorChunkMeta[]
+      loaded: Map<number, { root: THREE.Object3D; collider: unknown }>
+      loading: Set<number>
+      desired: number[]
+      sNow: number
+      sAt: (x: number, z: number) => number
+    } | null = null
+    let streetLane: number[][] | null = null
     const keys = new Set<string>()
     let jumpQueued = false
     let yaw = cfg.yaw
     let pitch = -0.05
     let locked = false
     let lastHud = 0
-    let hudFrames = 0
-    let hudFpsAt = performance.now()
     let fps = 0
     let last = performance.now()
+    let extraColliders = 0
     let stationTris = 0
     let hasStationCollider = false
     const canvasListeners: Array<[string, EventListener]> = []
     const winListeners: Array<[string, EventListener]> = []
     const docListeners: Array<[string, EventListener]> = []
 
+    const updateHud = (patch: Partial<Hud>) => setHud((prev) => ({ ...prev, ...patch }))
+
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.code === 'Space' || e.code.startsWith('Arrow')) e.preventDefault()
       if (e.code === 'Space' && !keys.has('Space')) jumpQueued = true
+      if (e.code === 'KeyC' && !keys.has('KeyC')) {
+        thirdPerson = !thirdPerson
+        if (avatar) avatar.root.visible = thirdPerson
+        updateHud({ third: thirdPerson })
+      }
       keys.add(e.code)
     }
     const onKeyUp = (e: KeyboardEvent) => { keys.delete(e.code) }
     window.addEventListener('keydown', onKeyDown)
     window.addEventListener('keyup', onKeyUp)
     winListeners.push(['keydown', onKeyDown as EventListener], ['keyup', onKeyUp as EventListener])
-
-    const updateHud = (patch: Partial<Hud>) => setHud((prev) => ({ ...prev, ...patch }))
 
     const boot = async () => {
       try {
@@ -121,7 +166,6 @@ export function HikePhysicsPage({ area: areaParam }: { area?: string }) {
 
         const camera = new THREE.PerspectiveCamera(72, width / height, 0.05, 160000)
         camera.rotation.order = 'YXZ'
-
         const onMouseMove = (e: MouseEvent) => {
           if (document.pointerLockElement !== canvas) return
           yaw -= e.movementX * 0.0022
@@ -133,70 +177,195 @@ export function HikePhysicsPage({ area: areaParam }: { area?: string }) {
         document.addEventListener('pointerlockchange', onLock)
         docListeners.push(['pointerlockchange', onLock as EventListener])
 
-        // Rapier (WASM) is loaded lazily only when this physics page is opened.
         const { createGamePhysics, initRapier, loadGlbTrimesh } = await import('../game/rapierPhysics')
         const RAPIER = (await import('@dimforge/rapier3d-compat')).default
         const unified = await loadUnifiedWorldAssets()
         if (disposed) return
         stage = await createGrandStage({
-          renderer,
-          world: data.world!,
-          terrain: data.terrain!,
-          terrainCorners: data.terrainCorners,
-          anchors: unified ? unified.anchors : [],
-          routeLine: null,
-          mood: 'day',
-          detailRadius: 0,
-          showCity: false,
-          unified,
-          lod0Radius: 220,
-          maxLod0: 2,
+          renderer, world: data.world!, terrain: data.terrain!, terrainCorners: data.terrainCorners,
+          anchors: unified ? unified.anchors : [], routeLine: null, mood: 'day', detailRadius: 0, showCity: false,
+          unified, lod0Radius: 220, maxLod0: 2,
         })
         if (disposed) { stage.dispose(); return }
         stage.setViewport(width, height)
+        visualRoots = [stage.terrainMesh]
 
         const anchor = unified?.anchors.find((a) => a.id === cfg.stopId)
-        const sx = anchor?.x ?? cfg.spawn[0]
-        const sz = anchor?.z ?? cfg.spawn[1]
-        const rayc = new THREE.Raycaster(new THREE.Vector3(cfg.spawn[0], 6000, cfg.spawn[1]), new THREE.Vector3(0, -1, 0), 0, 20000)
-        const hit = rayc.intersectObject(stage.terrainMesh, false)[0]
-        const spawnY = hit ? hit.point.y : (anchor?.y ?? 0)
-        initRapier().then(() => undefined)
+        let spawnXZ: [number, number] = [cfg.spawn[0], cfg.spawn[1]]
+        let spawnGround: number | null = null
+        let terrainFilter: ((cx: number, cz: number, minX: number, maxX: number, minZ: number, maxZ: number) => boolean) | undefined
+
+        // ── area-specific world prep before the Rapier world is created ──
+        const initialChunkIndexes: number[] = []
+        if (area === 'shibapan-corridor') {
+          const [manRes, profRes] = await Promise.all([
+            fetch(asset('v3/corridor/manifest.json'), { cache: 'no-store' }),
+            fetch(asset('v3/corridor/profile.json'), { cache: 'no-store' }),
+          ])
+          const man = (await manRes.json()) as CorridorManifest
+          const prof = (await profRes.json()) as CorridorProfile
+          // Hole in the 46 m terrain collider: union bbox of chunks 040..044 (old 1.7 m lip lives here).
+          let hx0 = Infinity, hx1 = -Infinity, hz0 = Infinity, hz1 = -Infinity
+          for (const c of man.chunks) {
+            if (c.index < 40 || c.index > 44) continue
+            hx0 = Math.min(hx0, c.bounds.min[0]); hx1 = Math.max(hx1, c.bounds.max[0])
+            hz0 = Math.min(hz0, c.bounds.min[2]); hz1 = Math.max(hz1, c.bounds.max[2])
+          }
+          // Drop any 46 m terrain triangle whose XZ bounds touch the hole (a centroid-only test left
+          // stray big triangles overhanging the corridor at ~1182 m and blocking the stairs again).
+          terrainFilter = (_cx, _cz, minX, maxX, minZ, maxZ) => maxX < hx0 || minX > hx1 || maxZ < hz0 || minZ > hz1
+          corridor = {
+            profile: prof, chunks: man.chunks, loaded: new Map(), loading: new Set(), desired: [], sNow: 8251.5,
+            sAt: (x, z) => nearestProfileRow(prof, x, z).s,
+          }
+          initialChunkIndexes.push(40, 41, 42, 43)
+          const i0 = prof.arrays.s.findIndex((v) => v >= 8251.5)
+          spawnXZ = [prof.arrays.x[i0], prof.arrays.z[i0]]
+          spawnGround = prof.arrays.y[i0]
+          yaw = Math.atan2(-prof.arrays.tx[i0], -prof.arrays.tz[i0])
+        }
+
+        let streetGltfRoot: THREE.Object3D | null = null
+        if (area === 'street') {
+          const gltf = await new GLTFLoader().loadAsync(asset('v3/street/street-full.glb'))
+          streetGltfRoot = gltf.scene
+          stage.scene.add(gltf.scene)
+          visualRoots.push(gltf.scene)
+          const colRes = await fetch(asset('v3/street/street-colliders.json'), { cache: 'no-store' })
+          const cols = (await colRes.json()) as { lane: { points: number[][]; fromS: number; sampleStepM: number } }
+          streetLane = cols.lane.points
+        }
+
+        // ── Rapier world ──
+        const ray0 = new THREE.Raycaster(new THREE.Vector3(cfg.spawn[0], 6000, cfg.spawn[1]), new THREE.Vector3(0, -1, 0), 0, 20000)
+        let spawnY = ray0.intersectObject(stage.terrainMesh, false)[0]?.point.y ?? 0
+        if (spawnGround != null) spawnY = spawnGround
         await initRapier()
         if (disposed) return
-        physics = createGamePhysics(stage.terrainMesh.geometry, [cfg.spawn[0], spawnY, cfg.spawn[1]])
+        physics = createGamePhysics(stage.terrainMesh.geometry, [spawnXZ[0], spawnY, spawnXZ[1]], terrainFilter)
 
-        // Station LOD0 trimesh collider (walls / stairs / platforms) — fetched lazily for the area's stop only.
-        try {
-          if (anchor?.lod0Path) {
-            const tri = await loadGlbTrimesh(asset(anchor.lod0Path))
-            if (disposed) return
-            const body = physics.world.createRigidBody(RAPIER.RigidBodyDesc.fixed())
-            physics.world.createCollider(RAPIER.ColliderDesc.trimesh(tri.vertices, tri.indices).setFriction(0.8), body)
-            stationTris = tri.triangles
-            hasStationCollider = true
+        // ── street colliders (OBBs from street-colliders.json) ──
+        if (area === 'street') {
+          const colRes = await fetch(asset('v3/street/street-colliders.json'), { cache: 'no-store' })
+          const cols = (await colRes.json()) as { colliders: Array<{ center: number[]; halfExtents: number[]; yawRad: number }> }
+          const q = new THREE.Quaternion()
+          for (const c of cols.colliders) {
+            q.setFromAxisAngle(new THREE.Vector3(0, 1, 0), c.yawRad)
+            physics.world.createCollider(
+              RAPIER.ColliderDesc.cuboid(c.halfExtents[0], c.halfExtents[1], c.halfExtents[2])
+                .setTranslation(c.center[0], c.center[1], c.center[2])
+                .setRotation({ x: q.x, y: q.y, z: q.z, w: q.w }),
+            )
           }
-        } catch (err) {
-          console.warn('[physics] station collider unavailable:', err instanceof Error ? err.message : String(err))
+          extraColliders = cols.colliders.length
         }
 
-        // Query pipeline is populated on the first world.step().
-        physics.world.step()
-        physics.world.step()
-        // Pick an open ground spawn (avoid landing on a station roof): candidates whose top collider is
-        // within 1.2 m of the raw terrain surface.
-        let spawnXZ: [number, number] = [cfg.spawn[0], cfg.spawn[1]]
-        let spawnGround = spawnY
-        for (const cand of [cfg.spawn, ...cfg.spawnAlt]) {
-          const gy = physics.groundAt(cand[0], cand[1])
-          if (gy == null) continue
-          const rr = new THREE.Raycaster(new THREE.Vector3(cand[0], 6000, cand[1]), new THREE.Vector3(0, -1, 0), 0, 20000)
-          const th = rr.intersectObject(stage.terrainMesh, false)[0]?.point.y
-          // Allow stair/platform tops a few metres above the DEM; reject roofs/upper storeys.
-          if (th == null || gy - th <= 6) { spawnXZ = cand; spawnGround = gy; break }
+        // ── corridor chunks: visuals + trimesh colliders (initial load) ──
+        const loadCorridorChunk = async (index: number) => {
+          if (!corridor || corridor.loaded.has(index) || corridor.loading.has(index)) return
+          const meta = corridor.chunks.find((c) => c.index === index)
+          if (!meta || !physics) return
+          corridor.loading.add(index)
+          try {
+            const mod = await import('../game/rapierPhysics')
+            const g = await mod.loadGltfWithTrimesh(asset(meta.glb))
+            if (disposed || !physics) return
+            stage?.scene.add(g.scene)
+            visualRoots.push(g.scene)
+            const collider = physics.world.createCollider(RAPIER.ColliderDesc.trimesh(g.vertices, g.indices).setFriction(0.85))
+            corridor.loaded.set(index, { root: g.scene, collider })
+            extraColliders += 1
+            if (spring) spring.setColliders(visualRoots)
+            updateHud({ chunks: [...corridor.loaded.keys()].sort((a, b) => a - b).map((i) => 'c' + String(i).padStart(3, '0')).join(' ') })
+          } catch (err) {
+            console.warn('[corridor] chunk failed:', index, err instanceof Error ? err.message : String(err))
+          } finally {
+            corridor?.loading.delete(index)
+          }
         }
+        const unloadCorridorChunk = (index: number) => {
+          if (!corridor || !physics) return
+          const entry = corridor.loaded.get(index)
+          if (!entry) return
+          try { physics.world.removeCollider(entry.collider as never, true) } catch { /* already gone */ }
+          entry.root.removeFromParent()
+          visualRoots = visualRoots.filter((r) => r !== entry.root)
+          corridor.loaded.delete(index)
+          extraColliders = Math.max(0, extraColliders - 1)
+          if (spring) spring.setColliders(visualRoots)
+        }
+        const syncCorridorChunks = (desired: number[]) => {
+          if (!corridor) return
+          corridor.desired = desired
+          for (const i of [...corridor.loaded.keys()]) if (!desired.includes(i)) unloadCorridorChunk(i)
+          for (const i of desired) void loadCorridorChunk(i)
+          if (spring) spring.setColliders(visualRoots)
+        }
+        if (area === 'shibapan-corridor' && corridor) {
+          for (const i of initialChunkIndexes) await loadCorridorChunk(i)
+        }
+
+        // ── station LOD0 trimesh collider (legacy 3 areas) ──
+        if (!cfg.special) {
+          try {
+            if (anchor?.lod0Path) {
+              const tri = await loadGlbTrimesh(asset(anchor.lod0Path))
+              if (disposed) return
+              const body = physics.world.createRigidBody(RAPIER.RigidBodyDesc.fixed())
+              physics.world.createCollider(RAPIER.ColliderDesc.trimesh(tri.vertices, tri.indices).setFriction(0.8), body)
+              stationTris = tri.triangles
+              hasStationCollider = true
+            }
+          } catch (err) {
+            console.warn('[physics] station collider unavailable:', err instanceof Error ? err.message : String(err))
+          }
+        }
+
+        physics.world.step()
+        physics.world.step()
+
+        // ── spawn ──
+        if (cfg.special === 'corridor' && corridor) {
+          // spawn at s=8251.5 from the corridor profile (already set above)
+        } else if (cfg.special === 'street' && streetLane) {
+          const i = Math.max(0, Math.min(streetLane.length - 1, Math.round((1700 - 1652.6) / 1)))
+          const pt = streetLane[i]
+          spawnXZ = [pt[1], pt[3]]
+          spawnGround = physics.groundAt(spawnXZ[0], spawnXZ[1]) ?? pt[2]
+          yaw = Math.atan2(-pt[4], -pt[5])
+        } else {
+          let chosen = false
+          for (const cand of [cfg.spawn, ...cfg.spawnAlt]) {
+            if (cand.length < 2) continue
+            const gy = physics.groundAt(cand[0], cand[1])
+            if (gy == null) continue
+            const rr = new THREE.Raycaster(new THREE.Vector3(cand[0], 6000, cand[1]), new THREE.Vector3(0, -1, 0), 0, 20000)
+            const th = rr.intersectObject(stage.terrainMesh, false)[0]?.point.y
+            if (th == null || gy - th <= 6) { spawnXZ = [cand[0], cand[1]]; spawnGround = gy; chosen = true; break }
+          }
+          if (!chosen) spawnGround = physics.groundAt(spawnXZ[0], spawnXZ[1]) ?? spawnY
+        }
+        if (spawnGround == null) spawnGround = physics.groundAt(spawnXZ[0], spawnXZ[1]) ?? spawnY
         physics.teleport(spawnXZ[0], spawnGround + 0.02, spawnXZ[1])
-        if (anchor) { yaw = cfg.yaw; pitch = -0.05 }
+        pitch = -0.05
+
+        // ── avatar (third-person, C toggle; default first) ──
+        try {
+          const avMod = await import('../game/avatar')
+          const gltf = await new GLTFLoader().loadAsync(asset('v3/avatar/taishan-xingzhe.glb'))
+          const ctrl = new avMod.AvatarController(gltf, { walkSpeed: 2.7, runSpeed: 6.0 })
+          stage.scene.add(ctrl.root)
+          ctrl.root.visible = false
+          try { avMod.dressXingzhe(ctrl) } catch { /* optional hat */ }
+          avatar = ctrl as unknown as typeof avatar
+          spring = new avMod.SpringArmCamera({
+            fov: 62, near: 0.12, far: 160000, distance: 4.6, targetHeight: 1.35, pitch: 0.22,
+            collisionObjects: visualRoots, groundSampler: (x: number, z: number) => physics?.groundAt(x, z) ?? null,
+          }) as unknown as typeof spring
+          stage.scene.add(spring!.camera)
+        } catch (err) {
+          console.warn('[avatar] unavailable:', err instanceof Error ? err.message : String(err))
+        }
 
         const st0 = physics.state()
         camera.position.set(st0.x, st0.y + EYE_HEIGHT, st0.z)
@@ -208,12 +377,12 @@ export function HikePhysicsPage({ area: areaParam }: { area?: string }) {
           renderer.setSize(w, h)
           camera.aspect = w / h
           camera.updateProjectionMatrix()
+          if (spring) { spring.camera.aspect = w / h; spring.camera.updateProjectionMatrix() }
           stage?.setViewport(w, h)
         }
         window.addEventListener('resize', resize)
         winListeners.push(['resize', resize as EventListener])
 
-        // debug/QA hook
         Object.assign(window, {
           __hikePhysics: {
             area,
@@ -226,9 +395,23 @@ export function HikePhysicsPage({ area: areaParam }: { area?: string }) {
               return gy
             },
             setView: (nextYaw: number, nextPitch = 0) => { yaw = nextYaw; pitch = nextPitch },
+            setThirdPerson: (v: boolean) => { thirdPerson = v; if (avatar) avatar.root.visible = v; updateHud({ third: v }) },
+            thirdPerson: () => thirdPerson,
+            avatarSnapshot: () => avatar?.snapshot() ?? null,
+            laneAt: (s: number) => {
+              if (!streetLane) return null
+              const i = Math.round(s - 1652.6)
+              return streetLane[Math.max(0, Math.min(streetLane.length - 1, i))]
+            },
+            corridorS: (x: number, z: number) => corridor?.sAt(x, z) ?? null,
+            corridorInfo: (x: number, z: number) => {
+              if (!corridor) return null
+              const r = nearestProfileRow(corridor.profile, x, z)
+              return { s: r.s, lateral: r.lateral, tx: corridor.profile.arrays.tx[r.idx], tz: corridor.profile.arrays.tz[r.idx], cy: corridor.profile.arrays.y[r.idx] }
+            },
+            corridorChunks: () => corridor ? [...corridor.loaded.keys()].sort((a, b) => a - b) : null,
             addWall: async (x: number, z: number, yawDeg: number, w: number, h: number, d: number) => {
               if (!physics) return
-              const RAPIER = (await import('@dimforge/rapier3d-compat')).default
               const gy = physics.groundAt(x, z) ?? 0
               const q = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), (yawDeg * Math.PI) / 180)
               const body = physics.world.createRigidBody(
@@ -241,40 +424,87 @@ export function HikePhysicsPage({ area: areaParam }: { area?: string }) {
               mesh.name = 'PhysicsTestWall'
               stage?.scene.add(mesh)
             },
-            colliders: () => physics?.colliderCount ?? 0,
-            triangles: () => physics?.triangleCount ?? 0,
-            stationTris: () => stationTris,
-            stage: () => stage,
-            camera: () => camera,
-            // Deterministic fixed-step simulation for QA (independent of headless SwiftShader fps).
             simulate: (seconds: number, opts?: { forward?: number; strafe?: number; run?: boolean; jump?: boolean; yaw?: number }) => {
               if (!physics) return null
               const steps = Math.max(1, Math.round(seconds * 60))
               let st = physics.state()
               for (let i = 0; i < steps; i++) {
                 st = physics.step(1 / 60, {
-                  forward: opts?.forward ?? 0,
-                  strafe: opts?.strafe ?? 0,
-                  run: opts?.run ?? false,
-                  jump: Boolean(opts?.jump && i === 0),
-                  yaw: opts?.yaw ?? yaw,
+                  forward: opts?.forward ?? 0, strafe: opts?.strafe ?? 0, run: opts?.run ?? false,
+                  jump: Boolean(opts?.jump && i === 0), yaw: opts?.yaw ?? yaw,
                 })
               }
               return st
             },
+            /** M11 r2 QA: fixed-60Hz follow run; each step steers towards the corridor tangent (plus a
+             *  small lateral-centering term + strafe so a sharp switchback does not drift to the shoulder).
+             *  Returns the path trace + final row. */
+            simulateFollow: (seconds: number) => {
+              const cor = corridor
+              if (!physics || !cor) return null
+              let st = physics.state()
+              const steps = Math.max(1, Math.round(seconds * 60))
+              const trace: Array<{ t: number; s: number; y: number; lateral: number; g: boolean }> = []
+              let lastT = -1
+              const a = cor.profile.arrays
+              // Re-aim from the corridor tangent every 0.5 s (30 steps): per-single-step re-aiming
+              // jittered between duplicated riser rows and stalled at s≈8269; 0.5 s tangent chunks +
+              // a small lateral-centering bias climb the whole 60 m smoothly (verified).
+              const steerEvery = 30
+              let yawNow = yaw
+              let strafe = 0
+              let info = nearestProfileRow(cor.profile, st.x, st.z)
+              for (let i = 0; i < steps; i++) {
+                if (i % steerEvery === 0) {
+                  info = nearestProfileRow(cor.profile, st.x, st.z)
+                  yawNow = Math.atan2(-a.tx[info.idx], -a.tz[info.idx]) + Math.max(-0.35, Math.min(0.35, info.lateral * 0.35))
+                  strafe = Math.max(-0.6, Math.min(0.6, -info.lateral * 0.7))
+                }
+                st = physics.step(1 / 60, { forward: 1, strafe, run: false, jump: false, yaw: yawNow })
+                const t = (i + 1) / 60
+                if (t - lastT >= 0.5) {
+                  lastT = t
+                  trace.push({ t: +t.toFixed(1), s: +info.s.toFixed(1), y: +st.y.toFixed(1), lateral: +info.lateral.toFixed(2), g: st.grounded })
+                }
+                if (info.s >= 8320) break
+              }
+              const fin = nearestProfileRow(cor.profile, st.x, st.z)
+              return { s: +fin.s.toFixed(1), y: +st.y.toFixed(1), z: +st.z.toFixed(1), grounded: st.grounded, trace }
+            },
+            colliders: () => physics?.colliderCount ?? 0,
+            triangles: () => physics?.triangleCount ?? 0,
+            stationTris: () => stationTris,
+            stage: () => stage,
+            camera: () => camera,
+            spring: () => spring,
           },
         })
 
         host.dataset.physicsReady = '1'
         host.dataset.physicsArea = area
-        host.dataset.physicsColliders = String(physics.colliderCount + (hasStationCollider ? 1 : 0))
+        host.dataset.physicsColliders = String(physics.colliderCount + extraColliders + (hasStationCollider ? 1 : 0))
         host.dataset.physicsTriangles = String(physics.triangleCount + stationTris)
         updateHud({
-          phase: 'ready', message: '物理世界就绪：点击画面锁定鼠标，WASD 自由行走', area,
-          colliders: physics.colliderCount + (hasStationCollider ? 1 : 0),
+          phase: 'ready', message: '物理世界就绪：点击画面锁定鼠标，WASD 自由行走 / C 切换第三人称', area,
+          colliders: physics.colliderCount + extraColliders + (hasStationCollider ? 1 : 0),
           triangles: physics.triangleCount + stationTris,
-          hasStationCollider, stationTris, grounded: true,
+          chunks: corridor ? [...corridor.loaded.keys()].sort((a, b) => a - b).map((i) => 'c' + String(i).padStart(3, '0')).join(' ') : '',
         })
+
+        let streamAt = 0
+        const updateChunkStreaming = (now: number, x: number, z: number) => {
+          const cor = corridor
+          if (!cor || area !== 'shibapan-corridor' || now - streamAt < 350) return
+          streamAt = now
+          const nr = nearestProfileRow(cor.profile, x, z)
+          cor.sNow = nr.s
+          const ci = cor.chunks.findIndex((c) => nr.s >= c.fromM && nr.s < c.toM)
+          if (ci < 0) return
+          const desired: number[] = []
+          for (let k = Math.max(0, ci - 1); k <= Math.min(cor.chunks.length - 1, ci + 2); k++) desired.push(cor.chunks[k].index)
+          const same = desired.length === cor.desired.length && desired.every((v, i) => v === cor.desired[i])
+          if (!same) syncCorridorChunks(desired)
+        }
 
         const animate = (now: number) => {
           if (disposed || !physics || !stage || !renderer) return
@@ -291,35 +521,50 @@ export function HikePhysicsPage({ area: areaParam }: { area?: string }) {
           const jump = jumpQueued
           jumpQueued = false
           if (keys.has('KeyR')) {
-            physics.teleport(spawnXZ[0], spawnGround + 0.02, spawnXZ[1])
+            physics.teleport(spawnXZ[0], spawnGround! + 0.02, spawnXZ[1])
             yaw = cfg.yaw
             pitch = -0.05
           }
           const st = physics.step(dt, { forward: fwd, strafe, run, jump, yaw })
-          camera.position.set(st.x, st.y + EYE_HEIGHT, st.z)
-          camera.rotation.y = yaw
-          camera.rotation.x = pitch
-          stage.update(dt, camera, null, null)
-          renderer.render(stage.scene, camera)
+          updateChunkStreaming(now, st.x, st.z)
+
+          if (thirdPerson && avatar && spring) {
+            const heading = yaw + Math.PI
+            let slope = 0
+            const aheadX = st.x - Math.sin(yaw) * 0.9
+            const aheadZ = st.z - Math.cos(yaw) * 0.9
+            const gyAhead = physics.groundAt(aheadX, aheadZ)
+            if (gyAhead != null) slope = Math.atan2(gyAhead - st.y, 0.9)
+            avatar.update(dt, { speed: st.speed, slopeRadians: slope, groundY: st.y, heading, x: st.x, z: st.z })
+            spring.update(dt, new THREE.Vector3(st.x, st.y, st.z), { yaw, pitch: 0.22, distance: 4.6 })
+            spring.camera.aspect = Math.max(1, host.clientWidth) / Math.max(1, host.clientHeight)
+            spring.camera.updateProjectionMatrix()
+            stage.update(dt, spring.camera, null, null)
+            renderer.render(stage.scene, spring.camera)
+          } else {
+            camera.position.set(st.x, st.y + EYE_HEIGHT, st.z)
+            camera.rotation.y = yaw
+            camera.rotation.x = pitch
+            stage.update(dt, camera, null, null)
+            renderer.render(stage.scene, camera)
+          }
 
           if (now - lastHud > 120) {
             lastHud = now
-            hudFrames += 1
-            if (now - hudFpsAt > 600) {
-              fps = (hudFrames * 1000) / (now - hudFpsAt)
-              hudFrames = 0
-              hudFpsAt = now
-            }
             host.dataset.physicsX = st.x.toFixed(2)
             host.dataset.physicsY = st.y.toFixed(2)
             host.dataset.physicsZ = st.z.toFixed(2)
             host.dataset.physicsGrounded = st.grounded ? '1' : '0'
             host.dataset.physicsSpeed = st.speed.toFixed(2)
             host.dataset.physicsFps = String(Math.round(fps))
+            host.dataset.physicsColliders = String(physics.colliderCount + extraColliders + (hasStationCollider ? 1 : 0))
+            host.dataset.physicsThirdPerson = thirdPerson ? '1' : '0'
+            const snap = avatar ? (avatar.snapshot() as { state?: string } | null) : null
+            const sVal = corridor ? nearestProfileRow(corridor.profile, st.x, st.z).s : null
             setHud((prev) => ({
-              ...prev,
-              x: st.x, y: st.y, z: st.z, grounded: st.grounded, speed: st.speed, fps: Math.round(fps),
-              locked, colliders: prev.colliders, triangles: prev.triangles,
+              ...prev, x: st.x, y: st.y, z: st.z, grounded: st.grounded, speed: st.speed, fps: Math.round(fps),
+              locked, third: thirdPerson, avatar: snap?.state ?? '—', sNow: sVal,
+              chunks: corridor ? [...corridor.loaded.keys()].sort((a, b) => a - b).map((i) => 'c' + String(i).padStart(3, '0')).join(' ') : '',
             }))
           }
         }
@@ -343,11 +588,9 @@ export function HikePhysicsPage({ area: areaParam }: { area?: string }) {
       if (renderer && renderer.domElement.parentElement === host) host.removeChild(renderer.domElement)
       renderer?.forceContextLoss?.()
     }
-  }, [data.world, data.terrain, data.terrainCorners, area, cfg, reloadTick])
+  }, [data.world, data.terrain, data.terrainCorners, area, cfg])
 
-  const gotoArea = (next: PhysicsArea) => {
-    window.location.hash = '#/hike?physics=1&area=' + next
-  }
+  const gotoArea = (next: PhysicsArea) => { window.location.hash = '#/hike?physics=1&area=' + next }
 
   return (
     <div className="hp-page" style={{ maxWidth: 1440, margin: '0 auto', padding: '16px 20px 28px' }}>
@@ -356,55 +599,39 @@ export function HikePhysicsPage({ area: areaParam }: { area?: string }) {
           <div style={{ fontSize: 12, letterSpacing: '0.18em', color: '#8a7655' }}>M11 · PHYSICS SPIKE</div>
           <h1 style={{ margin: '4px 0 0', fontSize: 30, lineHeight: 1.1 }}>泰山 · Rapier 物理自由行走</h1>
         </div>
-        <div style={{ display: 'flex', gap: 8 }}>
+        <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
           {(Object.keys(AREAS) as PhysicsArea[]).map((id) => (
-            <button
-              key={id}
-              type="button"
-              onClick={() => gotoArea(id)}
-              style={{
-                padding: '7px 14px', borderRadius: 999, border: '1px solid ' + (id === area ? '#c79a52' : '#cbd1d6'),
-                background: id === area ? '#c79a52' : '#fff', color: id === area ? '#fff' : '#2c363d', cursor: 'pointer', fontWeight: 600,
-              }}
-            >
+            <button key={id} type="button" onClick={() => gotoArea(id)}
+              style={{ padding: '7px 14px', borderRadius: 999, border: '1px solid ' + (id === area ? '#c79a52' : '#cbd1d6'), background: id === area ? '#c79a52' : '#fff', color: id === area ? '#fff' : '#2c363d', cursor: 'pointer', fontWeight: 600, fontSize: 13 }}>
               {AREAS[id].label}
             </button>
           ))}
         </div>
         <div style={{ fontSize: 13, color: '#5b6670', marginLeft: 'auto' }}>
-          点击画面锁定鼠标 · WASD 行走 · Shift 跑 · Space 跳 · ← → 转身 · R 重生
+          点击画面锁定鼠标 · WASD 行走 · Shift 跑 · Space 跳 · C 第三人称 · ← → 转身 · R 重生
         </div>
       </div>
-      <div
-        ref={hostRef}
-        className="hp-host"
-        data-physics-ready="0"
-        data-physics-area={area}
-        style={{ position: 'relative', width: '100%', height: 'calc(100vh - 190px)', minHeight: 520, background: '#0b141a', borderRadius: 14, overflow: 'hidden' }}
-      >
+      <div ref={hostRef} className="hp-host" data-physics-ready="0" data-physics-area={area}
+        style={{ position: 'relative', width: '100%', height: 'calc(100vh - 190px)', minHeight: 520, background: '#0b141a', borderRadius: 14, overflow: 'hidden' }}>
         {hud.phase !== 'ready' && (
           <div style={{ position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#e7eef2', zIndex: 2, background: 'rgba(8,15,20,0.72)' }}>
             <div style={{ fontFamily: 'ui-monospace, monospace', fontSize: 14 }}>{hud.message}</div>
           </div>
         )}
-        <div
-          style={{
-            position: 'absolute', left: 14, top: 14, zIndex: 3, minWidth: 250, padding: '10px 13px', borderRadius: 10,
-            background: 'rgba(7,14,20,0.78)', color: '#e6eef3', fontFamily: 'ui-monospace, SFMono-Regular, Menlo, monospace', fontSize: 12, lineHeight: 1.6,
-            pointerEvents: 'none',
-          }}
-        >
+        <div style={{ position: 'absolute', left: 14, top: 14, zIndex: 3, minWidth: 270, padding: '10px 13px', borderRadius: 10, background: 'rgba(7,14,20,0.78)', color: '#e6eef3', fontFamily: 'ui-monospace, SFMono-Regular, Menlo, monospace', fontSize: 12, lineHeight: 1.6, pointerEvents: 'none' }}>
           <div style={{ color: '#f0c987', fontWeight: 700 }}>● Rapier3D 碰撞自由行走 — {AREAS[area].label}</div>
           <div>位置 x {hud.x.toFixed(1)} · y {hud.y.toFixed(1)} · z {hud.z.toFixed(1)}</div>
           <div>地面 {hud.grounded ? '✓ grounded' : '— 空中'} · 速度 {hud.speed.toFixed(1)} m/s · {hud.fps} fps</div>
           <div>碰撞体 {hud.colliders} · 三角面 {hud.triangles.toLocaleString()}</div>
-          <div>站点碰撞 {hud.hasStationCollider ? '✓ ' + hud.stationTris.toLocaleString() + ' tris' : '— (仅地形)'} · 鼠标 {hud.locked ? '已锁定' : '未锁定'}</div>
-          <div style={{ color: '#a9c4d4' }}>WASD 自由走 · Shift 跑 · Space 跳 · 鼠标/←→ 看</div>
+          <div>第三人称 {hud.third ? '✓ 开' : '关'} · avatar {hud.avatar}</div>
+          {hud.sNow != null && <div>走廊 s {hud.sNow.toFixed(1)} · chunks {hud.chunks || '—'}</div>}
+          <div style={{ color: '#a9c4d4' }}>WASD 自由走 · Shift 跑 · Space 跳 · C 第三人称 · ←→ 看</div>
         </div>
       </div>
     </div>
   )
 }
+ 
  
  
  

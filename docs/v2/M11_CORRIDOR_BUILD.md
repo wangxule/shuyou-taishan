@@ -63,3 +63,15 @@ y(s, lateral) = yC + interp(lats, crossSectionDy, lateral)   // |lateral| ≤ 6.
 - 无贴图：只有 TEXCOORD_0 + COLOR_0（顶点色含噪声/riser 变暗）；可后续给 1 张程序化石纹。
 - kit 只是 schema（balustrade est 709 / tree 600 / rock 200 等粗估），未实例化。
 - 未接 runtime / 未改 M10（lead 要求）；viewer 只是本地验证页。
+
+
+## 6. r2 physics 复核（grand-world，11:45）
+
+- 曾报 s≈8271.6 连续爬升被挡（groundAt 1182.08 vs feet 1180.36）→ 复核为 **非几何问题**：chunk 41 行数据是正常踏面/踢面
+  （riser 0.17–0.18 m；QA max stair row dy 0.175）。该处是急弯：heading 0.624→0.963 @s8272.8、→1.239 @s8273.3；
+  fixed yaw .735 会撞到路肩（如 row 8335 lat 4.5 → 1181.30 / row 8341 肩 ≈1182.0）。
+- 改为沿切向转向 + 居中后：**s8251.5 → 8320.9（69.4 m，y 1174.5→1196.2）全程 grounded，无跳变**；chunk streaming [40,41,42,43]→[41,42,43,44] ✓。
+- 每步重瞄切向会踩到 riser-row 抖动（stall @8269.4）——转向应使用 0.5 s 切向平均或低通。
+- 已知缺陷（out of scope）：中心线 s≈7619（朝阳洞）有 ~1.5 m 折返尖点 → 该处 tangent=0（row 7619），相邻 3 行切向 ~180° 翻转；
+  B2 可把 tangent 改为 centerAt(s±1.5) 或跳过尖点行（不影响 8271 段/十八盘）。
+- 本任务 corridor 资产在复核后 **未改动**。
