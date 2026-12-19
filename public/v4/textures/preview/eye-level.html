@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="zh"><head><meta charset="utf-8" /><title>M12 r2 · calibrated eye-level preview</title>
+<link rel="icon" href="data:," />
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#b9cddb;font-family:system-ui,Segoe UI,sans-serif}
+canvas{display:block}
+#hud{position:absolute;left:16px;top:14px;padding:8px 13px;background:#0e151ccc;color:#eef2f4;font-size:12.5px;line-height:1.5;border-radius:6px;pointer-events:none;letter-spacing:.1px}
+#hud b{color:#ffdc92}
+#hint{position:absolute;right:16px;bottom:12px;padding:6px 10px;background:#0e151cbb;color:#cfd8dd;font-size:11.5px;border-radius:5px}
+</style></head><body>
+<div id="hud"><b>M12 r2 · eye-level calibration</b> — 1.62 m eye height · 50° lens · daylight: sun 2.6 + sky 1.3 · ACES 1.0<br>granite_paving 4 m repeat · stair_tread 4×2 m (4 rows) · stone_balustrade 1.42×0.90 m · cliff_rock 4 m</div>
+<div id="hint">native textures · no post colour grading</div>
+<script type="importmap">{"imports":{"three":"../../corridor/lib/three.module.js"}}</script>
+<script type="module">
+import * as THREE from 'three'
+
+const q = new URLSearchParams(location.search)
+const view = q.get('view') || 'wide'
+const W = 1440, H = 900
+
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true })
+renderer.setPixelRatio(1); renderer.setSize(W, H)
+renderer.toneMapping = THREE.ACESFilmicToneMapping
+renderer.toneMappingExposure = 1.0
+renderer.outputColorSpace = THREE.SRGBColorSpace
+renderer.shadowMap.enabled = true
+renderer.shadowMap.type = THREE.PCFSoftShadowMap
+document.body.appendChild(renderer.domElement)
+
+const scene = new THREE.Scene()
+scene.background = new THREE.Color(0xc3d5e2)
+scene.fog = new THREE.Fog(0xc3d5e2, 26, 90)
+
+const camera = new THREE.PerspectiveCamera(50, W / H, 0.05, 300)
+if (view === 'steps') {
+  camera.position.set(1.05, 1.28, -1.5)
+  camera.lookAt(0.1, 0.62, -3.8)
+} else if (view === 'bal') {
+  camera.position.set(0.15, 1.55, 0.75)
+  camera.lookAt(-1.35, 0.72, -2.2)
+} else {
+  camera.position.set(0.42, 1.62, 2.62)
+  camera.lookAt(0.0, 1.05, -3.2)
+}
+
+// --- daylight: high sky dome + warm sun + faint sky fill (no tone trickery) ---
+scene.add(new THREE.HemisphereLight(0xdce8f5, 0x8d8779, 1.55))
+const sun = new THREE.DirectionalLight(0xfff2dc, 2.35)
+sun.position.set(6.5, 16, 8.5)
+sun.target.position.set(0, 0.6, -4)
+sun.castShadow = true
+sun.shadow.mapSize.set(2048, 2048)
+sun.shadow.camera.left = -13; sun.shadow.camera.right = 13
+sun.shadow.camera.top = 14; sun.shadow.camera.bottom = -10
+sun.shadow.camera.near = 1; sun.shadow.camera.far = 60
+sun.shadow.bias = -0.0006
+scene.add(sun, sun.target)
+const fill = new THREE.DirectionalLight(0xc4d5e6, 0.65)
+fill.position.set(-12, 8, 5)
+scene.add(fill)
+
+const tl = new THREE.TextureLoader()
+async function tx(path, srgb) {
+  const t = await tl.loadAsync(path)
+  t.wrapS = t.wrapT = THREE.RepeatWrapping
+  t.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy())
+  if (srgb) t.colorSpace = THREE.SRGBColorSpace
+  return t
+}
+const [pAlb, pNrm, pRgh, sAlb, sNrm, sRgh, bAlb, bNrm, bRgh, cAlb, cNrm, cRgh] = await Promise.all([
+  tx('../granite_paving/granite_paving_albedo.png', true), tx('../granite_paving/granite_paving_normal.png'), tx('../granite_paving/granite_paving_roughness.png'),
+  tx('../stair_tread/stair_tread_albedo.png', true), tx('../stair_tread/stair_tread_normal.png'), tx('../stair_tread/stair_tread_roughness.png'),
+  tx('../stone_balustrade/stone_balustrade_albedo.png', true), tx('../stone_balustrade/stone_balustrade_normal.png'), tx('../stone_balustrade/stone_balustrade_roughness.png'),
+  tx('../cliff_rock/cliff_rock_albedo.png', true), tx('../cliff_rock/cliff_rock_normal.png'), tx('../cliff_rock/cliff_rock_roughness.png'),
+])
+
+function stone(map, nm, rm, extra = {}) {
+  return new THREE.MeshStandardMaterial({
+    map, normalMap: nm, roughnessMap: rm, roughness: 1.0, metalness: 0.0,
+    normalScale: new THREE.Vector2(1, 1), ...extra,
+  })
+}
+const matPaving = stone(pAlb, pNrm, pRgh)
+const matStair = stone(sAlb, sNrm, sRgh)
+const matBal = stone(bAlb, bNrm, bRgh, { side: THREE.DoubleSide })
+const matCliff = stone(cAlb, cNrm, cRgh, { side: THREE.DoubleSide })
+
+// --- quad helper: world-space vertices/uvs, uv = metres / repeatMetres ---
+function quadGeo(pts, uvs) {
+  const g = new THREE.BufferGeometry()
+  const pos = new Float32Array(pts.flat())
+  g.setAttribute('position', new THREE.BufferAttribute(pos, 3))
+  g.setAttribute('uv', new THREE.BufferAttribute(new Float32Array(uvs.flat()), 2))
+  g.setIndex([0, 1, 2, 0, 2, 3])
+  g.computeVertexNormals()
+  return g
+}
+function addMesh(geo, mat, cast = true, recv = true) {
+  const m = new THREE.Mesh(geo, mat); m.castShadow = cast; m.receiveShadow = recv; scene.add(m); return m
+}
+
+// --- ground: granite paving, world uv = metres / 4 (repeat 4 m) ---
+addMesh(quadGeo(
+  [[-18, 0, 10], [18, 0, 10], [18, 0, -20], [-18, 0, -20]],
+  [[-18 / 4, 10 / 4], [18 / 4, 10 / 4], [18 / 4, -20 / 4], [-18 / 4, -20 / 4]]
+), matPaving, false, true)
+
+// --- staircase: 8 steps, run 0.55 m, rise 0.17 m, width 3.2 m (matches v4 corridor proportions) ---
+const RUN = 0.55, RISE = 0.17, STEP_W = 1.6, Z0 = -3.2, NSTEP = 8
+for (let i = 0; i < NSTEP; i++) {
+  const zf = Z0 - i * RUN, zb = zf - RUN, y = (i + 1) * RISE
+  const row = (i % 4) * 0.25
+  // tread (top face): v = row + 0.25 * (distance from front edge)/0.5
+  addMesh(quadGeo(
+    [[-STEP_W, y, zf], [STEP_W, y, zf], [STEP_W, y, zb], [-STEP_W, y, zb]],
+    [[0, row], [0.8, row], [0.8, row + 0.25], [0, row + 0.25]]
+  ), matStair, true, true)
+  // riser (vertical face): sample the thin joint / lower edge zone of the same row
+  const yp = i * RISE
+  addMesh(quadGeo(
+    [[-STEP_W, yp, zf], [STEP_W, yp, zf], [STEP_W, y, zf], [-STEP_W, y, zf]],
+    [[0, row + 0.035], [0.8, row + 0.035], [0.8, row + 0.235], [0, row + 0.235]]
+  ), matStair, true, true)
+  // side cheeks: simple stone strip so the stair edge reads solid
+  addMesh(quadGeo(
+    [[-STEP_W, yp, zf], [-STEP_W, y, zf], [-STEP_W, y, zb], [-STEP_W, yp, zb]],
+    [[0, row + 0.238], [0, row + 0.249], [0.1, row + 0.249], [0.1, row + 0.238]]
+  ), matStair, true, true)
+  addMesh(quadGeo(
+    [[STEP_W, yp, zf], [STEP_W, y, zf], [STEP_W, y, zb], [STEP_W, yp, zb]],
+    [[0, row + 0.238], [0, row + 0.249], [0.1, row + 0.249], [0.1, row + 0.238]]
+  ), matStair, true, true)
+}
+// upper landing at the top of the flight (paving)
+const topY = NSTEP * RISE, topZ = Z0 - NSTEP * RUN
+addMesh(quadGeo(
+  [[-18, topY, topZ], [18, topY, topZ], [18, topY, -24], [-18, topY, -24]],
+  [[-18 / 4, topZ / 4], [18 / 4, topZ / 4], [18 / 4, -24 / 4], [-18 / 4, -24 / 4]]
+), matPaving, false, true)
+addMesh(quadGeo(
+  [[-18, 0, topZ], [18, 0, topZ], [18, topY, topZ], [-18, topY, topZ]],
+  [[-18 / 4, 0], [18 / 4, 0], [18 / 4, topY / 4], [-18 / 4, topY / 4]]
+), matStair, true, true)
+
+// --- balustrade panels along the flat approach, 3 panels of 1.42 m x 0.90 m each side ---
+const PB = 1.42, BH = 0.90, BX = 1.86, BZ0 = 1.06, BZ1 = BZ0 - 3 * PB
+for (const sx of [-1, 1]) {
+  const x = sx * BX
+  // u = (BZ0 - z) / 1.42  (0..3), v = 1 - y / 0.90 (v=0 top of panel)
+  const uvs = (y, z) => [(BZ0 - z) / PB, 1 - y / BH]
+  if (sx < 0) {
+    addMesh(quadGeo(
+      [[x, 0, BZ0], [x, 0, BZ1], [x, BH, BZ1], [x, BH, BZ0]],
+      [uvs(0, BZ0), uvs(0, BZ1), uvs(BH, BZ1), uvs(BH, BZ0)]
+    ), matBal, true, true)
+  } else {
+    addMesh(quadGeo(
+      [[x, 0, BZ0], [x, BH, BZ0], [x, BH, BZ1], [x, 0, BZ1]],
+      [uvs(0, BZ0), uvs(BH, BZ0), uvs(BH, BZ1), uvs(0, BZ1)]
+    ), matBal, true, true)
+  }
+}
+
+// --- cliff backdrop behind the landing (4 m repeat; hazy via fog) ---
+addMesh(quadGeo(
+  [[-24, 0, -24], [24, 0, -24], [24, 15, -24], [-24, 15, -24]],
+  [[-24 / 4, 0], [24 / 4, 0], [24 / 4, 15 / 4], [-24 / 4, 15 / 4]]
+), matCliff, false, true)
+
+// sun shadow follow
+renderer.render(scene, camera)
+window.__eyeReady = true
+window.__eyeInfo = { view, lights: 'hemi 1.3 + sun 2.6 + fill 0.35; ACES 1.0; sRGB', textures: 'native' }
+</script></body></html>

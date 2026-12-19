@@ -67,6 +67,12 @@ def main() -> int:
             if im.width != res or im.height != res:
                 errs.append(f'{sid}.{key}: dims {im.size} != resolution {res}')
             arr = np.asarray(im)
+            if key == 'orm':
+                rg = np.asarray(Image.open(ROOT / s['files']['roughness']['path']).convert('L'))
+                if arr.ndim != 3 or arr.shape[:2] != rg.shape or not np.array_equal(arr[..., 1], rg):
+                    errs.append(f'{sid}.orm: G channel must equal roughness map')
+                if arr.ndim == 3 and (int(arr[..., 2].max()) != 0 or int(arr[..., 0].min()) != 255):
+                    errs.append(f'{sid}.orm: expected R=255 (AO neutral), B=0 (metal=0)')
             if key in ('albedo', 'normal') and arr.ndim != 3:
                 errs.append(f'{sid}.{key}: expected RGB')
             if key == 'roughness' and arr.ndim != 2:

@@ -42,13 +42,24 @@ from pbr_common import (crack_mask, fft_field, fft_noise, gauss_blur, lerp, norm
 # builders
 # --------------------------------------------------------------------------- #
 
-def build_granite_paving(N: int = 2048, seed: int = 1201):
+def build_granite_paving(N: int = 2048, seed: int = 2201):
+    """M12 r2 (realism pass): 4 m x 4 m weathered grey granite slab paving.
+    Low-contrast neutral grey-warm albedo, thin dark joints, subtle grain,
+    soft bevels, gentle normal (p95 30 deg)."""
     rng = np.random.default_rng(seed)
-    row_fracs = np.array([0.205, 0.185, 0.215, 0.175, 0.220])
+    row_fracs = np.array([0.155, 0.135, 0.145, 0.130, 0.150, 0.140, 0.145])
     row_fracs /= row_fracs.sum()
-    widths = [[0.43, 0.57], [0.29, 0.36, 0.35], [0.55, 0.45], [0.34, 0.28, 0.38], [0.62, 0.38]]
+    widths = [
+        [0.30, 0.36, 0.34],
+        [0.24, 0.28, 0.24, 0.24],
+        [0.54, 0.46],
+        [0.34, 0.30, 0.36],
+        [0.44, 0.56],
+        [0.28, 0.34, 0.38],
+        [0.36, 0.33, 0.31],
+    ]
     offsets = rng.uniform(0.0, 1.0, len(row_fracs)).tolist()
-    lay = slab_layout(N, row_fracs, widths, offsets, seed + 7, wobble_amp=9.0)
+    lay = slab_layout(N, row_fracs, widths, offsets, seed + 7, wobble_amp=5.0)
     edge, slab, u, v = lay['edge'], lay['slab'], lay['u'], lay['v']
     nsl = int(slab.max()) + 1
     srng = np.random.default_rng(seed + 99)
@@ -57,169 +68,164 @@ def build_granite_paving(N: int = 2048, seed: int = 1201):
     tx = srng.uniform(-1, 1, nsl).astype(np.float32)[slab]
     ty = srng.uniform(-1, 1, nsl).astype(np.float32)[slab]
 
-    mott = fft_field((N, N), seed + 11, beta=2.1, fmin=1.5, fmax=26)
-    micro = fft_field((N, N), seed + 12, beta=1.0, fmin=45, fmax=600)
-    grain = fft_field((N, N), seed + 13, beta=0.45, fmin=140, fmax=1024)
-    chisel = fft_field((N, N), seed + 14, beta=1.2, fmin=22, fmax=140, fscale=(0.35, 1.0))
-    patch = fft_field((N, N), seed + 15, beta=1.0, fmin=18, fmax=110)
+    mott = fft_field((N, N), seed + 11, beta=2.2, fmin=1.5, fmax=18)
+    mott2 = fft_field((N, N), seed + 12, beta=1.8, fmin=6, fmax=40)
+    micro = fft_field((N, N), seed + 13, beta=1.0, fmin=60, fmax=500)
+    grain = fft_field((N, N), seed + 14, beta=0.6, fmin=180, fmax=1024)
+    patch = fft_field((N, N), seed + 15, beta=1.0, fmin=20, fmax=90)
 
-    bevel = smoothstep(0.0, 34.0, edge)
-    joint = 1.0 - smoothstep(0.0, 8.5, edge)
-    chip = smoothstep(0.58, 0.78, patch) * (1.0 - smoothstep(10.0, 48.0, edge))
-    crack = crack_mask(N, seed + 31, count=5, steps=20, step_px=8.0, width=2)
-    tilt = (tx * (u - 0.5) + ty * (v - 0.5)) * 0.055 * smoothstep(0.0, 30.0, edge)
+    bevel = smoothstep(0.0, 20.0, edge)
+    joint = 1.0 - smoothstep(0.0, 3.2, edge)          # thin dark joint (~6 px = ~12 mm at 4 m/2048)
+    chip = smoothstep(0.70, 0.90, patch) * (1.0 - smoothstep(6.0, 26.0, edge))
+    crack = crack_mask(N, seed + 31, count=3, steps=16, step_px=6.0, width=1)
+    tilt = (tx * (u - 0.5) + ty * (v - 0.5)) * 0.04 * smoothstep(0.0, 24.0, edge)
 
-    h = (0.545 + 0.275 * bevel + 0.075 * (mott - 0.5) + 0.035 * (micro - 0.5)
-         + 0.028 * (chisel - 0.5) + 0.02 * (grain - 0.5) + tilt
-         - 0.34 * joint - 0.10 * chip - 0.12 * crack)
-    normal_rgb, nstats = normal_from_height(h, 52.0)
+    h = (0.535 + 0.20 * bevel + 0.045 * (mott - 0.5) + 0.02 * (mott2 - 0.5)
+         + 0.012 * (micro - 0.5) + 0.008 * (grain - 0.5) + tilt
+         - 0.20 * joint - 0.05 * chip - 0.04 * crack)
+    normal_rgb, nstats = normal_from_height(h, 30.0)
 
     col = np.empty((N, N, 3), dtype=np.float32)
-    col[:] = np.array([131.0, 127.0, 116.0], dtype=np.float32)
-    col *= (1.0 + 0.105 * tone)[..., None]
-    col[..., 0] += warm * 6.5
-    col[..., 2] -= warm * 6.5
-    col *= (0.89 + 0.22 * mott)[..., None]
-    col += ((grain - 0.5) * 2.0)[..., None] * 8.0
-    col += smoothstep(0.66, 0.82, grain)[..., None] * 17.0
-    col *= (1.0 - 0.22 * smoothstep(0.66, 0.84, 1.0 - grain))[..., None]
-    crystal = fft_noise((N, N), seed + 41, sigma=1.4)
-    col += smoothstep(0.78, 1.25, crystal)[..., None] * 19.0
-    col -= smoothstep(0.78, 1.25, -crystal)[..., None] * 17.0
+    col[:] = np.array([139.0, 135.0, 125.0], dtype=np.float32)
+    col *= (1.0 + 0.035 * tone)[..., None]
+    col[..., 0] += warm * 2.6
+    col[..., 2] -= warm * 2.6
+    col *= (0.955 + 0.09 * mott + 0.035 * (mott2 - 0.5))[..., None]
+    col += ((grain - 0.5) * 2.0)[..., None] * 3.5
+    crystal = fft_noise((N, N), seed + 41, sigma=1.3)
+    col += smoothstep(0.90, 1.60, crystal)[..., None] * 9.0
+    col -= smoothstep(0.90, 1.60, -crystal)[..., None] * 8.0
 
-    ochre = smoothstep(0.60, 0.86, fft_field((N, N), seed + 21, beta=2.2, fmin=2, fmax=16)) * 0.34
-    col = lerp(col, np.array([149.0, 125.0, 88.0], dtype=np.float32), ochre[..., None])
-    damp = smoothstep(0.62, 0.90, fft_field((N, N), seed + 22, beta=2.0, fmin=3, fmax=16)) * 0.34
-    col = lerp(col, np.array([72.0, 70.0, 63.0], dtype=np.float32), damp[..., None])
-    lch = smoothstep(0.78, 0.94, fft_field((N, N), seed + 23, beta=1.9, fmin=12, fmax=70)) * 0.30
-    col = lerp(col, np.array([158.0, 159.0, 134.0], dtype=np.float32), lch[..., None])
+    # subtle ochre warmth + faint damp + rare pale lichen (no sepia clouds)
+    ochre = smoothstep(0.60, 0.90, fft_field((N, N), seed + 21, beta=2.2, fmin=2, fmax=14)) * 0.16
+    col = lerp(col, np.array([146.0, 129.0, 104.0], dtype=np.float32), ochre[..., None])
+    damp = smoothstep(0.62, 0.92, fft_field((N, N), seed + 22, beta=2.0, fmin=3, fmax=20)) * 0.16
+    col = lerp(col, np.array([112.0, 110.0, 102.0], dtype=np.float32), damp[..., None])
+    lch = smoothstep(0.84, 0.96, fft_field((N, N), seed + 23, beta=1.9, fmin=14, fmax=70)) * 0.12
+    col = lerp(col, np.array([155.0, 155.0, 139.0], dtype=np.float32), lch[..., None])
 
-    col *= (0.70 + 0.30 * smoothstep(0.0, 30.0, edge))[..., None]
-    col = lerp(col, np.array([48.0, 45.0, 38.0], dtype=np.float32), (joint * 0.92)[..., None])
-    moss = joint * smoothstep(0.52, 0.82, fft_field((N, N), seed + 25, beta=1.6, fmin=10, fmax=80)) * np.exp(-edge / 26.0)
-    moss = np.clip(moss * 1.5, 0.0, 0.9)
-    col = lerp(col, np.array([76.0, 90.0, 48.0], dtype=np.float32), moss[..., None])
-    col *= (1.0 - 0.42 * crack)[..., None]
-    col = lerp(col, np.array([152.0, 148.0, 136.0], dtype=np.float32), (chip * 0.35)[..., None])
+    col *= (0.86 + 0.14 * smoothstep(0.0, 22.0, edge))[..., None]
+    col = lerp(col, np.array([70.0, 67.0, 60.0], dtype=np.float32), (joint * 0.88)[..., None])
+    moss_n = fft_field((N, N), seed + 25, beta=1.6, fmin=16, fmax=90)
+    moss = joint * smoothstep(0.78, 0.92, moss_n) * np.exp(-edge / 8.0)
+    moss = np.clip(moss * 1.1, 0.0, 0.7)
+    col = lerp(col, np.array([92.0, 99.0, 68.0], dtype=np.float32), moss[..., None])
+    col *= (1.0 - 0.22 * crack)[..., None]
+    col = lerp(col, np.array([150.0, 146.0, 134.0], dtype=np.float32), (chip * 0.28)[..., None])
     albedo = to_u8(col)
 
-    rough = 0.635 + 0.06 * tone + 0.085 * (micro - 0.5) * 2.0 + 0.035 * (grain - 0.5) * 2.0
-    worn = smoothstep(26.0, 90.0, edge) * (0.45 + 0.55 * mott)
-    rough = lerp(rough, 0.57, worn * 0.40)
-    rough = lerp(rough, 0.42, damp * 0.72)
-    rough = lerp(rough, 0.92, np.clip(lch * 1.3, 0, 1) * 0.85)
-    rough = lerp(rough, 0.82, chip * 0.55)
-    rough = lerp(rough, 0.955, joint)
-    rough = lerp(rough, 0.90, moss)
-    rough = lerp(rough, 0.84, crack * 0.5)
-    rough_u8 = np.clip(np.clip(rough, 0.30, 1.0) * 255.0 + 0.5, 0, 255).astype(np.uint8)
+    rough = 0.565 + 0.028 * tone + 0.035 * (micro - 0.5) * 2.0 + 0.02 * (grain - 0.5) * 2.0
+    worn = smoothstep(20.0, 80.0, edge) * (0.5 + 0.5 * mott)
+    rough = lerp(rough, 0.50, worn * 0.4)
+    rough = lerp(rough, 0.60, damp * 2.0)
+    rough = lerp(rough, 0.68, lch * 2.0)
+    rough = lerp(rough, 0.72, chip * 0.6)
+    rough = lerp(rough, 0.74, joint)
+    rough = lerp(rough, 0.66, moss)
+    rough_u8 = np.clip(np.clip(rough, 0.40, 0.86) * 255.0 + 0.5, 0, 255).astype(np.uint8)
 
-    # move the tile origin into the largest slab interior so the wrap seam falls on flat
-    # stone rather than on a joint bottom (cleaner normal / roughness seam)
     best_x = int(np.argmax(edge.mean(axis=0)))
     best_y = int(np.argmax(edge.mean(axis=1)))
     albedo = np.roll(albedo, (best_y, best_x), axis=(0, 1))
     normal_rgb = np.roll(normal_rgb, (best_y, best_x), axis=(0, 1))
     rough_u8 = np.roll(rough_u8, (best_y, best_x), axis=(0, 1))
-
     return {'albedo': albedo, 'normal': normal_rgb, 'roughness': rough_u8, 'normalStats': nstats}
 
 
-def build_stair_tread(N: int = 1024, seed: int = 1301):
+def build_stair_tread(N: int = 2048, seed: int = 2301):
+    """M12 r2: 4.0 m (u) x 2.0 m (v) with four 0.5 m tread rows.
+    Worn nosing band at the top of each row (v = row start), low-contrast
+    neutral grey-warm granite, thin joints, gentle normal (p95 30 deg)."""
     rng = np.random.default_rng(seed)
-    row_fracs = np.array([0.50, 0.50])
-    widths = [[1.0], [0.61, 0.39]]
-    offsets = [float(rng.uniform(0, 1)), float(rng.uniform(0, 1))]
-    lay = slab_layout(N, row_fracs, widths, offsets, seed + 7, wobble_amp=4.5)
+    row_fracs = np.array([0.25, 0.25, 0.25, 0.25])
+    widths = [[1.0], [0.57, 0.43], [1.0], [0.36, 0.64]]
+    offsets = [float(rng.uniform(0, 1)) for _ in range(4)]
+    lay = slab_layout(N, row_fracs, widths, offsets, seed + 7, wobble_amp=4.0)
     edge, slab, u, v, row = lay['edge'], lay['slab'], lay['u'], lay['v'], lay['row']
     nsl = int(slab.max()) + 1
     srng = np.random.default_rng(seed + 99)
     tone = srng.uniform(-1, 1, nsl).astype(np.float32)[slab]
     tx = srng.uniform(-1, 1, nsl).astype(np.float32)[slab]
     ty = srng.uniform(-1, 1, nsl).astype(np.float32)[slab]
-    row_start = np.where(row == 0, 0.0, 0.5).astype(np.float32)
+    row_start = (row * 0.25).astype(np.float32)
     dy_top = v - row_start
 
-    mott = fft_field((N, N), seed + 11, beta=2.1, fmin=1.5, fmax=26)
-    micro = fft_field((N, N), seed + 12, beta=1.0, fmin=40, fmax=400)
-    grain = fft_field((N, N), seed + 13, beta=0.5, fmin=100, fmax=512)
-    chisel = fft_field((N, N), seed + 14, beta=1.2, fmin=18, fmax=110, fscale=(0.35, 1.0))
-    patch = fft_field((N, N), seed + 15, beta=1.0, fmin=14, fmax=70)
+    mott = fft_field((N, N), seed + 11, beta=2.2, fmin=1.5, fmax=18)
+    mott2 = fft_field((N, N), seed + 12, beta=1.8, fmin=6, fmax=40)
+    micro = fft_field((N, N), seed + 13, beta=1.0, fmin=50, fmax=500)
+    grain = fft_field((N, N), seed + 14, beta=0.6, fmin=160, fmax=1024)
+    patch = fft_field((N, N), seed + 15, beta=1.0, fmin=18, fmax=80)
 
-    band = np.exp(-((dy_top - 0.058) / 0.038) ** 2)
-    band *= 0.55 + 0.45 * fft_field((N, N), seed + 16, beta=1.5, fmin=6, fmax=40)
-    cw = np.exp(-((u - 0.5 - 0.035 * np.sin(2 * np.pi * v * 2.0 + 0.6)) / 0.23) ** 2)
-    cw *= 0.60 + 0.40 * fft_field((N, N), seed + 17, beta=1.6, fmin=4, fmax=30)
-    nose_core = np.exp(-((dy_top - 0.038) / 0.024) ** 2)
-    nose = np.clip(np.maximum(band, 0.82 * nose_core), 0.0, 1.0)
-    wear = np.clip(np.maximum(nose, 0.55 * cw), 0.0, 1.0)
+    band = np.exp(-((dy_top - 0.036) / 0.020) ** 2)
+    band *= 0.65 + 0.35 * fft_field((N, N), seed + 16, beta=1.5, fmin=6, fmax=40)
+    nose_core = np.exp(-((dy_top - 0.024) / 0.010) ** 2)
+    nose = np.clip(np.maximum(band, 0.80 * nose_core), 0.0, 1.0)
+    cw = np.exp(-((u - 0.5 - 0.03 * np.sin(2 * np.pi * v * 2.0 + 0.6)) / 0.23) ** 2)
+    cw *= 0.65 + 0.35 * fft_field((N, N), seed + 17, beta=1.6, fmin=4, fmax=30)
 
-    bevel = smoothstep(0.0, 22.0, edge)
-    joint = 1.0 - smoothstep(0.0, 4.8, edge)
-    chip = smoothstep(0.60, 0.80, patch) * (1.0 - smoothstep(7.0, 34.0, edge))
-    crack = crack_mask(N, seed + 31, count=3, steps=14, step_px=5.0, width=2)
-    tilt = (tx * (u - 0.5) + ty * (v - 0.5)) * 0.045 * smoothstep(0.0, 22.0, edge)
+    bevel = smoothstep(0.0, 18.0, edge)
+    joint = 1.0 - smoothstep(0.0, 3.2, edge)
+    chip = smoothstep(0.72, 0.90, patch) * (1.0 - smoothstep(5.0, 22.0, edge))
+    crack = crack_mask(N, seed + 31, count=2, steps=12, step_px=5.0, width=1)
+    tilt = (tx * (u - 0.5) + ty * (v - 0.5)) * 0.035 * smoothstep(0.0, 20.0, edge)
 
-    h = (0.545 + 0.26 * bevel + 0.07 * (mott - 0.5) + 0.04 * (micro - 0.5)
-         + 0.025 * (chisel - 0.5) + 0.02 * (grain - 0.5) + tilt
-         - 0.32 * joint - 0.13 * nose - 0.04 * cw - 0.10 * chip - 0.11 * crack)
-    normal_rgb, nstats = normal_from_height(h, 52.0)
+    h = (0.535 + 0.18 * bevel + 0.04 * (mott - 0.5) + 0.02 * (mott2 - 0.5)
+         + 0.012 * (micro - 0.5) + 0.008 * (grain - 0.5) + tilt
+         - 0.20 * joint - 0.035 * nose - 0.015 * cw - 0.04 * chip - 0.04 * crack)
+    normal_rgb, nstats = normal_from_height(h, 30.0)
 
     col = np.empty((N, N, 3), dtype=np.float32)
-    col[:] = np.array([129.0, 121.0, 107.0], dtype=np.float32)
-    col *= (1.0 + 0.095 * tone)[..., None]
-    col[..., 0] += tone * 4.0
-    col *= (0.89 + 0.22 * mott)[..., None]
-    col += ((grain - 0.5) * 2.0)[..., None] * 8.0
-    col += smoothstep(0.66, 0.82, grain)[..., None] * 16.0
-    col *= (1.0 - 0.22 * smoothstep(0.66, 0.84, 1.0 - grain))[..., None]
-    crystal = fft_noise((N, N), seed + 41, sigma=1.4)
-    col += smoothstep(0.78, 1.25, crystal)[..., None] * 18.0
-    col -= smoothstep(0.78, 1.25, -crystal)[..., None] * 16.0
+    col[:] = np.array([135.0, 129.0, 118.0], dtype=np.float32)
+    col *= (1.0 + 0.035 * tone)[..., None]
+    col[..., 0] += tone * 1.5
+    col *= (0.955 + 0.09 * mott + 0.035 * (mott2 - 0.5))[..., None]
+    col += ((grain - 0.5) * 2.0)[..., None] * 3.5
+    crystal = fft_noise((N, N), seed + 41, sigma=1.3)
+    col += smoothstep(0.90, 1.60, crystal)[..., None] * 8.5
+    col -= smoothstep(0.90, 1.60, -crystal)[..., None] * 7.5
 
-    keep = 1.0 - 0.70 * nose
-    ochre = smoothstep(0.58, 0.86, fft_field((N, N), seed + 21, beta=2.2, fmin=2, fmax=14)) * 0.35 * keep
-    col = lerp(col, np.array([150.0, 124.0, 86.0], dtype=np.float32), ochre[..., None])
-    damp = smoothstep(0.62, 0.90, fft_field((N, N), seed + 22, beta=2.0, fmin=3, fmax=18)) * 0.30 * keep
-    col = lerp(col, np.array([69.0, 62.0, 51.0], dtype=np.float32), damp[..., None])
-    lch = smoothstep(0.78, 0.94, fft_field((N, N), seed + 23, beta=1.9, fmin=12, fmax=60)) * 0.26 * keep
-    col = lerp(col, np.array([158.0, 158.0, 132.0], dtype=np.float32), lch[..., None])
-    col = lerp(col, np.array([168.0, 159.0, 138.0], dtype=np.float32), (nose * 0.50)[..., None])
-    col = lerp(col, np.array([143.0, 136.0, 120.0], dtype=np.float32), (cw * 0.22)[..., None])
+    keep = 1.0 - 0.65 * nose
+    ochre = smoothstep(0.60, 0.90, fft_field((N, N), seed + 21, beta=2.2, fmin=2, fmax=14)) * 0.16 * keep
+    col = lerp(col, np.array([146.0, 128.0, 103.0], dtype=np.float32), ochre[..., None])
+    damp = smoothstep(0.62, 0.92, fft_field((N, N), seed + 22, beta=2.0, fmin=3, fmax=18)) * 0.14 * keep
+    col = lerp(col, np.array([111.0, 105.0, 93.0], dtype=np.float32), damp[..., None])
+    lch = smoothstep(0.84, 0.96, fft_field((N, N), seed + 23, beta=1.9, fmin=14, fmax=60)) * 0.10 * keep
+    col = lerp(col, np.array([155.0, 154.0, 138.0], dtype=np.float32), lch[..., None])
+    col = lerp(col, np.array([153.0, 146.0, 132.0], dtype=np.float32), (nose * 0.30)[..., None])
+    col = lerp(col, np.array([140.0, 134.0, 122.0], dtype=np.float32), (cw * 0.12)[..., None])
 
-    col *= (0.70 + 0.30 * smoothstep(0.0, 24.0, edge))[..., None]
-    col = lerp(col, np.array([47.0, 43.0, 36.0], dtype=np.float32), (joint * 0.92)[..., None])
-    moss = joint * smoothstep(0.52, 0.82, fft_field((N, N), seed + 25, beta=1.6, fmin=8, fmax=60)) * np.exp(-edge / 16.0)
-    moss = np.clip(moss * 1.4, 0.0, 0.85)
-    col = lerp(col, np.array([78.0, 90.0, 50.0], dtype=np.float32), moss[..., None])
-    col *= (1.0 - 0.42 * crack)[..., None]
-    col = lerp(col, np.array([155.0, 149.0, 132.0], dtype=np.float32), (chip * 0.35)[..., None])
+    col *= (0.86 + 0.14 * smoothstep(0.0, 20.0, edge))[..., None]
+    col = lerp(col, np.array([68.0, 64.0, 57.0], dtype=np.float32), (joint * 0.88)[..., None])
+    moss_n = fft_field((N, N), seed + 25, beta=1.6, fmin=12, fmax=70)
+    moss = joint * smoothstep(0.78, 0.92, moss_n) * np.exp(-edge / 7.0)
+    moss = np.clip(moss * 1.05, 0.0, 0.65)
+    col = lerp(col, np.array([92.0, 99.0, 68.0], dtype=np.float32), moss[..., None])
+    col *= (1.0 - 0.22 * crack)[..., None]
+    col = lerp(col, np.array([152.0, 146.0, 133.0], dtype=np.float32), (chip * 0.26)[..., None])
     albedo = to_u8(col)
 
-    rough = 0.665 + 0.06 * tone + 0.08 * (micro - 0.5) * 2.0 + 0.035 * (grain - 0.5) * 2.0
-    rough = lerp(rough, 0.43, nose * 0.85)
-    rough = lerp(rough, 0.54, cw * 0.5)
-    rough = lerp(rough, 0.56, damp * 0.6)
-    rough = lerp(rough, 0.92, np.clip(lch * 1.3, 0, 1) * 0.8)
-    rough = lerp(rough, 0.82, chip * 0.55)
-    rough = lerp(rough, 0.955, joint)
-    rough = lerp(rough, 0.90, moss)
-    rough = lerp(rough, 0.85, crack * 0.5)
-    rough_u8 = np.clip(np.clip(rough, 0.30, 1.0) * 255.0 + 0.5, 0, 255).astype(np.uint8)
-    # move the tile origin into the largest slab interior so the wrap seam falls on flat
-    # stone rather than on a joint bottom (cleaner normal / roughness seam)
+    rough = 0.545 + 0.028 * tone + 0.035 * (micro - 0.5) * 2.0 + 0.02 * (grain - 0.5) * 2.0
+    rough = lerp(rough, 0.41, nose * 0.85)
+    rough = lerp(rough, 0.47, cw * 0.5)
+    rough = lerp(rough, 0.56, damp * 2.0)
+    rough = lerp(rough, 0.66, lch * 2.0)
+    rough = lerp(rough, 0.70, chip * 0.6)
+    rough = lerp(rough, 0.72, joint)
+    rough = lerp(rough, 0.64, moss)
+    rough_u8 = np.clip(np.clip(rough, 0.36, 0.82) * 255.0 + 0.5, 0, 255).astype(np.uint8)
+
     best_x = int(np.argmax(edge.mean(axis=0)))
     best_y = int(np.argmax(edge.mean(axis=1)))
     albedo = np.roll(albedo, (best_y, best_x), axis=(0, 1))
     normal_rgb = np.roll(normal_rgb, (best_y, best_x), axis=(0, 1))
     rough_u8 = np.roll(rough_u8, (best_y, best_x), axis=(0, 1))
-
     return {'albedo': albedo, 'normal': normal_rgb, 'roughness': rough_u8, 'normalStats': nstats}
 
 
-def build_stone_balustrade(N: int = 1024, seed: int = 1401):
-    """Carved balustrade panel: handrail / neck / framed field with ruyi-cloud
-    medallion, corner clouds, lotus-petal band and bead border; plinth moulding."""
+def build_stone_balustrade(N: int = 1024, seed: int = 2401):
+    """M12 r2: carved warm-grey balustrade panel with much softer relief and
+    lower-contrast albedo (handrail / neck / framed field with ruyi-cloud
+    medallion, corner clouds, lotus petals, bead border / plinth moulding)."""
     yy, xx = np.mgrid[0:N, 0:N].astype(np.float32)
     u = (xx + 0.5) / N
     v = (yy + 0.5) / N
@@ -244,7 +250,6 @@ def build_stone_balustrade(N: int = 1024, seed: int = 1401):
         return np.stack([2.0 * 512.0 - pts[:, 0], pts[:, 1]], axis=1)
 
     cx, cy = 512.0, 545.0
-    # medallion: double ring + mirrored ruyi cloud heads + pearl
     dr.ellipse([cx - 166, cy - 166, cx + 166, cy + 166], outline=255, width=22)
     dr.ellipse([cx - 136, cy - 136, cx + 136, cy + 136], outline=255, width=8)
     lsp = spiral(cx - 74, cy + 6, 86, 12, 1.22, math.radians(196), 1)
@@ -256,7 +261,6 @@ def build_stone_balustrade(N: int = 1024, seed: int = 1401):
     dr.ellipse([cx - 30, cy + 26 - 30, cx + 30, cy + 26 + 30], fill=255)
     dr.ellipse([cx - 52, cy + 26 - 52, cx + 52, cy + 26 + 52], outline=255, width=8)
 
-    # four corner ruyi clouds
     for sx in (-1, 1):
         for sy in (-1, 1):
             ccx = cx + sx * 326
@@ -267,7 +271,6 @@ def build_stone_balustrade(N: int = 1024, seed: int = 1401):
             sp2 = spiral(ccx + sx * 44, ccy - sy * 34, 28, 6, 0.95, to_c, -1 if sx * sy > 0 else 1)
             stroke(sp2, 12)
 
-    # side cloud scrolls
     for sx in (-1, 1):
         bx = cx + sx * 350
         for sy in (-1, 1):
@@ -275,13 +278,11 @@ def build_stone_balustrade(N: int = 1024, seed: int = 1401):
             sp = spiral(bx, cy + sy * 78, 48, 8, 1.05, a0, sx)
             stroke(sp, 15)
 
-    # top centre small ruyi
     tsp = spiral(512 - 30, 286, 34, 7, 1.05, math.radians(200), 1)
     stroke(tsp, 13)
     stroke(mirror(tsp), 13)
     dr.ellipse([512 - 11, 286 - 11, 512 + 11, 286 + 11], fill=255)
 
-    # lotus-petal band at the bottom of the field
     for k in range(-3, 4):
         pcx = 512 + k * 84
         base_y, hgt, halfw = 846.0, 70.0, 27.0
@@ -294,7 +295,6 @@ def build_stone_balustrade(N: int = 1024, seed: int = 1401):
             pts.append((pcx + w, base_y - tt * hgt))
         dr.polygon(pts, fill=255)
 
-    # bead border on the frame centreline
     for bx in np.arange(86, 940, 46):
         dr.ellipse([bx - 6, 203 - 6, bx + 6, 203 + 6], fill=255)
         dr.ellipse([bx - 6, 882 - 6, bx + 6, 882 + 6], fill=255)
@@ -306,68 +306,67 @@ def build_stone_balustrade(N: int = 1024, seed: int = 1401):
     rel = gauss_blur(raw, 2.6)
     rel = smoothstep(0.06, 0.55, rel)
 
-    # structural profile: rail / neck / panel(frame + recessed field) / plinth
     rail = 1.0 - smoothstep(0.120, 0.155, v)
     neck = smoothstep(0.120, 0.155, v) * (1.0 - smoothstep(0.160, 0.195, v))
     plinth = smoothstep(0.870, 0.900, v)
     panel = np.clip(1.0 - rail - neck - plinth, 0.0, 1.0)
-    rail_h = 0.60 + 0.30 * np.cos(np.clip(v / 0.14, 0, 1) * np.pi - np.pi / 2)
-    neck_h = np.full_like(v, 0.30)
+    rail_h = 0.60 + 0.26 * np.cos(np.clip(v / 0.14, 0, 1) * np.pi - np.pi / 2)
+    neck_h = np.full_like(v, 0.34)
     dfield = np.minimum.reduce([xx - 118.0, 906.0 - xx, yy - 230.0, 855.0 - yy])
     infield = smoothstep(-12.0, 12.0, dfield)
-    panel_h = lerp(0.62, 0.335, infield)
+    panel_h = lerp(0.60, 0.36, infield)
     plinth_t = np.clip((v - 0.885) / 0.115, 0.0, 1.0)
-    plinth_h = 0.60 + 0.17 * np.sin(np.pi * plinth_t)
+    plinth_h = 0.60 + 0.14 * np.sin(np.pi * plinth_t)
     h = rail * rail_h + neck * neck_h + panel * panel_h + plinth * plinth_h
-    h = h + rel * (0.25 * infield + 0.055) * panel
+    h = h + rel * (0.155 * infield + 0.032) * panel        # softer carving relief
 
     mott = fft_field((N, N), seed + 11, beta=2.0, fmin=1.5, fmax=24)
     micro = fft_field((N, N), seed + 12, beta=1.0, fmin=30, fmax=300)
     grain = fft_field((N, N), seed + 13, beta=0.5, fmin=90, fmax=512)
     patch = fft_field((N, N), seed + 14, beta=1.0, fmin=12, fmax=70)
-    h += 0.045 * (mott - 0.5) + 0.022 * (micro - 0.5) + 0.012 * (grain - 0.5)
-    chip = smoothstep(0.62, 0.82, patch) * np.exp(-((np.abs(dfield)) / 22.0) ** 2) * 0.8
-    h -= 0.06 * chip
-    crack = crack_mask(N, seed + 31, count=3, steps=14, step_px=5.0, width=2) * 0.8
-    h -= 0.08 * crack
-    normal_rgb, nstats = normal_from_height(h, 56.0)
+    h += 0.030 * (mott - 0.5) + 0.014 * (micro - 0.5) + 0.008 * (grain - 0.5)
+    chip = smoothstep(0.72, 0.90, patch) * np.exp(-((np.abs(dfield)) / 20.0) ** 2) * 0.8
+    h -= 0.035 * chip
+    crack = crack_mask(N, seed + 31, count=2, steps=12, step_px=5.0, width=1) * 0.8
+    h -= 0.04 * crack
+    normal_rgb, nstats = normal_from_height(h, 33.0)
 
     col = np.empty((N, N, 3), dtype=np.float32)
-    col[:] = np.array([172.0, 164.0, 148.0], dtype=np.float32)
-    col *= (0.88 + 0.22 * mott)[..., None]
+    col[:] = np.array([170.0, 164.0, 150.0], dtype=np.float32)
+    col *= (0.93 + 0.13 * mott)[..., None]
     drift = fft_field((N, N), seed + 21, beta=2.0, fmin=2, fmax=16) - 0.5
-    col[..., 0] += drift * 12.0
-    col[..., 2] -= drift * 12.0
-    col += (rel * 16.0 * panel)[..., None]
+    col[..., 0] += drift * 7.0
+    col[..., 2] -= drift * 7.0
+    col += (rel * 8.0 * panel)[..., None]
     recess = infield * (1.0 - rel) * panel
     dirt_n = fft_field((N, N), seed + 22, beta=1.8, fmin=5, fmax=60)
     dirt = np.clip(recess * (0.35 + 0.65 * dirt_n), 0.0, 1.0)
-    col = lerp(col, np.array([104.0, 94.0, 78.0], dtype=np.float32), (dirt * 0.62)[..., None])
-    col *= (1.0 - 0.22 * infield * panel * (1.0 - rel))[..., None]
-    col *= (1.0 - 0.34 * neck)[..., None]
+    col = lerp(col, np.array([128.0, 120.0, 104.0], dtype=np.float32), (dirt * 0.30)[..., None])
+    col *= (1.0 - 0.12 * infield * panel * (1.0 - rel))[..., None]
+    col *= (1.0 - 0.20 * neck)[..., None]
     streak_n = fft_field((N, N), seed + 23, beta=1.7, fmin=4, fmax=30, fscale=(1.0, 3.0))
-    streak = smoothstep(0.62, 0.86, streak_n) * smoothstep(0.1, 0.4, v) * 0.45
-    col = lerp(col, np.array([120.0, 114.0, 100.0], dtype=np.float32), streak[..., None])
-    lch = smoothstep(0.72, 0.91, fft_field((N, N), seed + 24, beta=1.9, fmin=8, fmax=70)) * 0.5
-    col = lerp(col, np.array([158.0, 160.0, 134.0], dtype=np.float32), lch[..., None])
-    col = lerp(col, np.array([190.0, 182.0, 163.0], dtype=np.float32), (chip * 0.4)[..., None])
-    col *= (1.0 - 0.40 * crack)[..., None]
+    streak = smoothstep(0.66, 0.90, streak_n) * smoothstep(0.1, 0.4, v) * 0.24
+    col = lerp(col, np.array([140.0, 134.0, 120.0], dtype=np.float32), streak[..., None])
+    lch = smoothstep(0.80, 0.95, fft_field((N, N), seed + 24, beta=1.9, fmin=8, fmax=70)) * 0.20
+    col = lerp(col, np.array([162.0, 162.0, 143.0], dtype=np.float32), lch[..., None])
+    col = lerp(col, np.array([182.0, 176.0, 160.0], dtype=np.float32), (chip * 0.25)[..., None])
+    col *= (1.0 - 0.22 * crack)[..., None]
     albedo = to_u8(col)
 
-    rough = 0.60 + 0.07 * (mott - 0.5) * 2.0 + 0.05 * (micro - 0.5) * 2.0 + 0.03 * (grain - 0.5) * 2.0
-    rough = lerp(rough, 0.50, rel * 0.5 * panel)
-    rough = lerp(rough, 0.93, dirt * 0.85)
-    rough = lerp(rough, 0.88, lch * 0.8)
-    rough = lerp(rough, 0.86, np.clip(neck + 0.4 * streak, 0, 1) * 0.6)
-    rough = lerp(rough, 0.86, chip * 0.6)
-    rough = lerp(rough, 0.90, crack * 0.5)
-    rough_u8 = np.clip(np.clip(rough, 0.30, 1.0) * 255.0 + 0.5, 0, 255).astype(np.uint8)
+    rough = 0.52 + 0.035 * (mott - 0.5) * 2.0 + 0.025 * (micro - 0.5) * 2.0 + 0.015 * (grain - 0.5) * 2.0
+    rough = lerp(rough, 0.47, rel * 0.4 * panel)
+    rough = lerp(rough, 0.66, dirt * 0.8)
+    rough = lerp(rough, 0.64, lch * 0.8)
+    rough = lerp(rough, 0.66, np.clip(neck + 0.4 * streak, 0, 1) * 0.5)
+    rough = lerp(rough, 0.65, chip * 0.6)
+    rough = lerp(rough, 0.68, crack * 0.5)
+    rough_u8 = np.clip(np.clip(rough, 0.40, 0.80) * 255.0 + 0.5, 0, 255).astype(np.uint8)
     return {'albedo': albedo, 'normal': normal_rgb, 'roughness': rough_u8, 'normalStats': nstats}
 
 
-def build_cliff_rock(N: int = 2048, seed: int = 1501):
-    """Fractured, stratified granite cliff: blocky Voronoi facets (partial
-    joint masks so it does not read as cracked mud), ridged fbm crags, ledges."""
+def build_cliff_rock(N: int = 2048, seed: int = 2501):
+    """M12 r2: neutral grey fractured granite cliff; lower contrast, thinner
+    fractures, gentle strata, subtle moss/lichen, softer normal (p95 40 deg)."""
     rng = np.random.default_rng(seed)
     yy, xx = np.mgrid[0:N, 0:N].astype(np.float32)
     u = (xx + 0.5) / N
@@ -381,78 +380,92 @@ def build_cliff_rock(N: int = 2048, seed: int = 1501):
     fine = fft_field((N, N), seed + 6, beta=0.9, fmin=50, fmax=500)
     grain = fft_field((N, N), seed + 61, beta=0.5, fmin=140, fmax=900)
 
-    # large block joints, only where a low-frequency mask lets them fracture
     f1, f2, idx = voronoi(N, 4, 3, seed + 7, jitter=1.0)
-    e1 = (f2 - f1) + 0.055 * (fft_field((N, N), seed + 71, beta=1.4, fmin=18, fmax=110) - 0.5)
-    jm1 = smoothstep(0.36, 0.62, fft_field((N, N), seed + 72, beta=1.6, fmin=2, fmax=10))
-    crack1 = (1.0 - smoothstep(0.0, 0.055, e1)) * jm1
-    # secondary hairline fractures, sparse and broken up
+    e1 = (f2 - f1) + 0.045 * (fft_field((N, N), seed + 71, beta=1.4, fmin=18, fmax=110) - 0.5)
+    jm1 = smoothstep(0.42, 0.68, fft_field((N, N), seed + 72, beta=1.6, fmin=2, fmax=10))
+    crack1 = (1.0 - smoothstep(0.0, 0.040, e1)) * jm1
     f1b, f2b, idxb = voronoi(N, 9, 7, seed + 8, jitter=1.0)
-    e2 = (f2b - f1b) + 0.075 * (fft_field((N, N), seed + 73, beta=1.4, fmin=18, fmax=110) - 0.5)
-    jm2 = smoothstep(0.52, 0.78, fft_field((N, N), seed + 74, beta=1.5, fmin=3, fmax=14))
-    crack2 = (1.0 - smoothstep(0.0, 0.085, e2)) * jm2
+    e2 = (f2b - f1b) + 0.060 * (fft_field((N, N), seed + 73, beta=1.4, fmin=18, fmax=110) - 0.5)
+    jm2 = smoothstep(0.58, 0.82, fft_field((N, N), seed + 74, beta=1.5, fmin=3, fmax=14))
+    crack2 = (1.0 - smoothstep(0.0, 0.060, e2)) * jm2
 
-    # per-block vertical offset + slight planar tilt => angular rock facets
     cell_off = rng.uniform(-1.0, 1.0, 12).astype(np.float32)[idx]
     cell_gx = rng.uniform(-1.0, 1.0, 12).astype(np.float32)[idx]
     cell_gy = rng.uniform(-1.0, 1.0, 12).astype(np.float32)[idx]
     facet = cell_gx * (u - 0.5) + cell_gy * (v - 0.5)
 
     h = 0.50
-    h += 0.20 * (big - 0.5)
-    h += 0.12 * (med - 0.5)
-    h += 0.15 * (r1 - 0.5)
-    h += 0.075 * (r2 - 0.5)
-    h += 0.27 * (strata_r - 0.5)
-    h += 0.16 * cell_off
-    h += 0.16 * facet
-    h += 0.045 * (fine - 0.5)
-    h -= 0.30 * crack1
-    h -= 0.11 * crack2
-    normal_rgb, nstats = normal_from_height(h, 62.0)
+    h += 0.14 * (big - 0.5)
+    h += 0.07 * (med - 0.5)
+    h += 0.08 * (r1 - 0.5)
+    h += 0.04 * (r2 - 0.5)
+    h += 0.16 * (strata_r - 0.5)
+    h += 0.09 * cell_off
+    h += 0.09 * facet
+    h += 0.025 * (fine - 0.5)
+    h -= 0.16 * crack1
+    h -= 0.06 * crack2
+    normal_rgb, nstats = normal_from_height(h, 40.0)
 
-    ochre = smoothstep(0.56, 0.86, fft_field((N, N), seed + 21, beta=2.2, fmin=2, fmax=16))
-    ochre *= (0.45 + 0.55 * strata_r) * 0.40
+    ochre = smoothstep(0.60, 0.90, fft_field((N, N), seed + 21, beta=2.2, fmin=2, fmax=16))
+    ochre *= (0.45 + 0.55 * strata_r) * 0.22
     streak_n = fft_field((N, N), seed + 22, beta=1.8, fmin=3, fmax=22, fscale=(1.0, 3.6))
-    streak = smoothstep(0.60, 0.86, streak_n) * 0.50
+    streak = smoothstep(0.64, 0.90, streak_n) * 0.28
     lichen_n = fft_field((N, N), seed + 23, beta=1.8, fmin=8, fmax=60)
-    lichen = smoothstep(0.72, 0.92, lichen_n) * (0.35 + 0.65 * strata_r) * 0.42
+    lichen = smoothstep(0.78, 0.95, lichen_n) * (0.35 + 0.65 * strata_r) * 0.24
     moss_n = fft_field((N, N), seed + 24, beta=1.7, fmin=5, fmax=40)
-    moss = smoothstep(0.66, 0.88, moss_n) * np.clip(0.30 + 0.70 * crack1 + 0.25 * (1.0 - strata_r), 0, 1) * 0.60
+    moss = smoothstep(0.72, 0.92, moss_n) * np.clip(0.25 + 0.75 * crack1 + 0.20 * (1.0 - strata_r), 0, 1) * 0.36
 
     col = np.empty((N, N, 3), dtype=np.float32)
-    col[:] = np.array([116.0, 110.0, 96.0], dtype=np.float32)
-    col *= (0.80 + 0.40 * big)[..., None]
-    col *= (0.88 + 0.24 * med)[..., None]
-    # per-block tone tilt so the Voronoi blocks read as angular rock faces
-    col *= (0.84 + 0.30 * ((cell_off + 1.0) * 0.5))[..., None]
-    col[..., 0] += cell_gx * 7.0
-    col[..., 2] -= cell_gx * 7.0
-    col += ((fine - 0.5) * 2.0)[..., None] * 7.0
-    col = lerp(col, np.array([156.0, 143.0, 114.0], dtype=np.float32), (smoothstep(0.55, 0.9, strata_r) * 0.5)[..., None])
-    col = lerp(col, np.array([146.0, 116.0, 74.0], dtype=np.float32), ochre[..., None])
-    col = lerp(col, np.array([58.0, 60.0, 54.0], dtype=np.float32), streak[..., None])
-    col = lerp(col, np.array([158.0, 160.0, 138.0], dtype=np.float32), lichen[..., None])
-    col = lerp(col, np.array([86.0, 100.0, 55.0], dtype=np.float32), moss[..., None])
-    col += ((grain - 0.5) * 2.0)[..., None] * 9.0
+    col[:] = np.array([127.0, 122.0, 110.0], dtype=np.float32)
+    col *= (0.90 + 0.20 * big)[..., None]
+    col *= (0.94 + 0.12 * med)[..., None]
+    col *= (0.93 + 0.14 * ((cell_off + 1.0) * 0.5))[..., None]
+    col[..., 0] += cell_gx * 3.0
+    col[..., 2] -= cell_gx * 3.0
+    col += ((fine - 0.5) * 2.0)[..., None] * 3.0
+    col += ((grain - 0.5) * 2.0)[..., None] * 4.0
     crystal = fft_noise((N, N), seed + 62, sigma=1.2)
-    col += smoothstep(0.80, 1.20, crystal)[..., None] * 15.0
-    col -= smoothstep(0.80, 1.20, -crystal)[..., None] * 14.0
+    col += smoothstep(0.90, 1.60, crystal)[..., None] * 7.0
+    col -= smoothstep(0.90, 1.60, -crystal)[..., None] * 6.5
+    col = lerp(col, np.array([166.0, 156.0, 134.0], dtype=np.float32), (smoothstep(0.60, 0.95, strata_r) * 0.22)[..., None])
+    col = lerp(col, np.array([151.0, 131.0, 100.0], dtype=np.float32), ochre[..., None])
+    col = lerp(col, np.array([92.0, 92.0, 84.0], dtype=np.float32), streak[..., None])
+    col = lerp(col, np.array([158.0, 158.0, 140.0], dtype=np.float32), lichen[..., None])
+    col = lerp(col, np.array([104.0, 112.0, 78.0], dtype=np.float32), moss[..., None])
     hn = norm01(h)
-    col *= (0.62 + 0.38 * hn)[..., None]
-    crev = np.clip(crack1 * 0.85 + crack2 * 0.35, 0.0, 0.9)
-    col = lerp(col, np.array([38.0, 40.0, 35.0], dtype=np.float32), crev[..., None])
+    col *= (0.82 + 0.18 * hn)[..., None]
+    crev = np.clip(crack1 * 0.55 + crack2 * 0.18, 0.0, 0.72)
+    col = lerp(col, np.array([58.0, 58.0, 52.0], dtype=np.float32), crev[..., None])
     albedo = to_u8(col)
 
-    rough = 0.78 + 0.07 * (med - 0.5) * 2.0 + 0.04 * (fine - 0.5) * 2.0
-    rough = lerp(rough, 0.54, streak * 0.7)
-    rough = lerp(rough, 0.93, moss)
-    rough = lerp(rough, 0.88, lichen * 0.8)
-    rough = lerp(rough, 0.95, np.clip(crack1 + 0.5 * crack2, 0, 1) * 0.85)
-    rough_u8 = np.clip(np.clip(rough, 0.28, 1.0) * 255.0 + 0.5, 0, 255).astype(np.uint8)
+    rough = 0.66 + 0.04 * (med - 0.5) * 2.0 + 0.02 * (fine - 0.5) * 2.0
+    rough = lerp(rough, 0.55, streak * 0.7)
+    rough = lerp(rough, 0.78, moss)
+    rough = lerp(rough, 0.74, lichen * 0.8)
+    rough = lerp(rough, 0.80, np.clip(crack1 + 0.5 * crack2, 0, 1) * 0.8)
+    rough_u8 = np.clip(np.clip(rough, 0.44, 0.86) * 255.0 + 0.5, 0, 255).astype(np.uint8)
+
+    # choose the wrap origin where albedo is smoothest, so no fissure is cut by the tile seam
+    def _best_shift(a, axis, step=128):
+        n = a.shape[axis]
+        best_i, best_v = 0, 1e9
+        for i in range(0, n, step):
+            r = np.roll(a, i, axis=axis).astype(np.float32)
+            v = float(np.abs(r[:, 0] - r[:, -1]).mean()) if axis == 1 else float(np.abs(r[0, :] - r[-1, :]).mean())
+            if v < best_v:
+                best_i, best_v = i, v
+        return best_i
+    shx = _best_shift(albedo, 1)
+    shy = _best_shift(albedo, 0)
+    albedo = np.roll(albedo, (shy, shx), axis=(0, 1))
+    normal_rgb = np.roll(normal_rgb, (shy, shx), axis=(0, 1))
+    rough_u8 = np.roll(rough_u8, (shy, shx), axis=(0, 1))
     return {'albedo': albedo, 'normal': normal_rgb, 'roughness': rough_u8, 'normalStats': nstats}
 
-def build_moss_dirt(N: int = 1024, seed: int = 1601):
+
+def build_moss_dirt(N: int = 1024, seed: int = 2601):
+    """M12 r2: low-contrast moss/soil overlay; muted greens, subtle normal."""
     rng = np.random.default_rng(seed)
     m = fft_field((N, N), seed + 1, beta=2.0, fmin=2, fmax=12)
     m2 = fft_field((N, N), seed + 2, beta=1.8, fmin=7, fmax=44)
@@ -465,35 +478,35 @@ def build_moss_dirt(N: int = 1024, seed: int = 1601):
     cellpeb = rng.uniform(0.0, 1.0, 26 * 26).astype(np.float32)[idx] > 0.74
     peb = (1.0 - smoothstep(0.14, 0.30, f1)) * cellpeb
 
-    h = (0.42 + 0.22 * cover * (0.45 + 0.55 * bump) + 0.10 * (tuft - 0.5)
-         + 0.08 * (m2 - 0.5) + 0.03 * (fine - 0.5) + 0.07 * peb)
-    normal_rgb, nstats = normal_from_height(h, 56.0)
+    h = (0.42 + 0.16 * cover * (0.45 + 0.55 * bump) + 0.06 * (tuft - 0.5)
+         + 0.05 * (m2 - 0.5) + 0.02 * (fine - 0.5) + 0.05 * peb)
+    normal_rgb, nstats = normal_from_height(h, 34.0)
 
     col = np.empty((N, N, 3), dtype=np.float32)
-    col[:] = np.array([60.0, 49.0, 35.0], dtype=np.float32)
-    col *= (0.75 + 0.50 * m2)[..., None]
-    moss_col = lerp(np.array([48.0, 63.0, 31.0], dtype=np.float32),
-                    np.array([103.0, 115.0, 57.0], dtype=np.float32),
+    col[:] = np.array([68.0, 59.0, 46.0], dtype=np.float32)
+    col *= (0.86 + 0.28 * m2)[..., None]
+    moss_col = lerp(np.array([64.0, 76.0, 47.0], dtype=np.float32),
+                    np.array([102.0, 108.0, 70.0], dtype=np.float32),
                     smoothstep(0.2, 0.8, tuft)[..., None])
-    moss_col *= (0.82 + 0.36 * m2)[..., None]
+    moss_col *= (0.90 + 0.20 * m2)[..., None]
     col = lerp(col, moss_col, cover[..., None])
-    tip = smoothstep(0.72, 0.94, tuft) * cover
-    col = lerp(col, np.array([134.0, 128.0, 72.0], dtype=np.float32), (tip * 0.55)[..., None])
+    tip = smoothstep(0.78, 0.96, tuft) * cover
+    col = lerp(col, np.array([118.0, 116.0, 78.0], dtype=np.float32), (tip * 0.30)[..., None])
     leaf_n = fft_field((N, N), seed + 11, beta=1.4, fmin=6, fmax=40, fscale=(0.6, 1.0))
-    leaf = smoothstep(0.74, 0.90, leaf_n) * (0.55 + 0.45 * cover) * 0.6
-    col = lerp(col, np.array([108.0, 80.0, 44.0], dtype=np.float32), leaf[..., None])
-    col = lerp(col, np.array([126.0, 120.0, 104.0], dtype=np.float32), (peb * 0.8)[..., None])
+    leaf = smoothstep(0.78, 0.92, leaf_n) * (0.55 + 0.45 * cover) * 0.4
+    col = lerp(col, np.array([104.0, 86.0, 58.0], dtype=np.float32), leaf[..., None])
+    col = lerp(col, np.array([120.0, 114.0, 100.0], dtype=np.float32), (peb * 0.7)[..., None])
     damp_n = fft_field((N, N), seed + 12, beta=2.0, fmin=2, fmax=20)
-    damp = smoothstep(0.62, 0.86, damp_n) * (1.0 - cover) * 0.55
-    col = lerp(col, np.array([38.0, 33.0, 25.0], dtype=np.float32), damp[..., None])
-    col *= (0.82 + 0.30 * norm01(h))[..., None]
+    damp = smoothstep(0.66, 0.90, damp_n) * (1.0 - cover) * 0.45
+    col = lerp(col, np.array([48.0, 43.0, 34.0], dtype=np.float32), damp[..., None])
+    col *= (0.90 + 0.18 * norm01(h))[..., None]
     albedo = to_u8(col)
 
-    rough = 0.92 + 0.05 * (tuft - 0.5) * 2.0 - 0.04 * cover
-    rough = lerp(rough, 0.78, damp * 0.7)
-    rough = lerp(rough, 0.70, peb * 0.8)
-    rough = lerp(rough, 0.95, cover * 0.35)
-    rough_u8 = np.clip(np.clip(rough, 0.45, 1.0) * 255.0 + 0.5, 0, 255).astype(np.uint8)
+    rough = 0.84 + 0.04 * (tuft - 0.5) * 2.0 - 0.03 * cover
+    rough = lerp(rough, 0.74, damp * 0.7)
+    rough = lerp(rough, 0.68, peb * 0.8)
+    rough = lerp(rough, 0.86, cover * 0.25)
+    rough_u8 = np.clip(np.clip(rough, 0.55, 0.95) * 255.0 + 0.5, 0, 255).astype(np.uint8)
 
     cov_mask = smoothstep(0.28, 0.62, m * 0.75 + 0.25 * tuft + 0.10 * cover)
     mask_u8 = np.clip(cov_mask * 255.0 + 0.5, 0, 255).astype(np.uint8)
@@ -509,10 +522,10 @@ SET_DEFS = [
     {
         'id': 'granite_paving',
         'title': '风化灰花岗岩铺石 · Weathered grey granite slab paving',
-        'resolution': 2048, 'repeatMeters': [2.0, 2.0], 'builder': build_granite_paving,
+        'resolution': 2048, 'repeatMeters': [4.0, 4.0], 'builder': build_granite_paving, 'orm': True,
         'tags': ['paving', 'granite', 'slab-joints', 'path', 'plaza'],
-        'mapping': '1 UV repeat = 2.0 m x 2.0 m. Five slab rows (0.35-0.45 m deep) with randomized 2-3 slab splits and staggered joints; 8-11 mm recessed dirt joints with moss flecks, ochre stains, lichen and pits. Tile along path / plaza / stair landings.',
-        'design': 'Procedural ashlar layout + granite mineral grain, photo-sampled grey-brown palette, iron-ochre staining, damp patches, pale lichen and moss-in-joints.',
+        'mapping': 'M12 r2: 1 UV repeat = 4.0 m x 4.0 m (was 2 m). Seven slab rows (0.52-0.62 m deep), 2-4 slabs per row with randomized widths and staggered offsets; ~10-12 mm thin dark joints, soft 4 cm bevel, subtle grain, faint ochre/damp only. UV: u=lat/4, v=s/4 (world metres / 4). Tile both ways.',
+        'design': 'Low-contrast neutral grey-warm granite (mean ~#8c877d; lum p10-p90 ~121-152), per-slab tone only +/-3.5%, thin dark joints, sparse moss flecks in joints only, 3 hairline cracks, fine crystal flecks; normal p95 tilt 30 deg; roughness mean ~0.57 (0.50-0.66). 4 m tile with 7-row irregular ashlar breaks the old obvious 2 m repeat.',
         'sources': [
             ('daimiao-8', [120, 500, 980, 680], 'plaza granite slab scale + sunlit grey palette'),
             ('shengxianfang-1', [120, 330, 560, 800], 'path slab proportions + weathered grey-brown tone'),
@@ -521,10 +534,10 @@ SET_DEFS = [
     {
         'id': 'stair_tread',
         'title': '磨损石阶踏面 · Worn granite stair tread with nosing wear',
-        'resolution': 1024, 'repeatMeters': [2.0, 1.0], 'builder': build_stair_tread,
+        'resolution': 2048, 'repeatMeters': [4.0, 2.0], 'builder': build_stair_tread, 'orm': True,
         'tags': ['stairs', 'tread', 'nosing', 'granite', 'worn'],
-        'mapping': '1 UV repeat = 2.0 m (u, along stair edge) x 1.0 m (v, across two 0.5 m tread rows). Image top (v=0) of each row is the worn nosing band; place it toward the front edge of the tread. For per-step quads map v to [0,0.5] or [0.5,1]; repeat u along the step width.',
-        'design': 'Two 0.5 m tread rows, a polished grey-brown nosing band at the front of each (lighter, lower roughness), centre foot-wear polish, ochre/damp stains, joint dirt + moss, chips and hairline cracks.',
+        'mapping': 'M12 r2: 1 UV repeat = 4.0 m (u, along stair edge) x 2.0 m (v, across FOUR 0.5 m tread rows; row starts v=0, .25, .5, .75). Image top of each row is the worn nosing band -> place toward the front edge of the tread. UV: u=(lat+2.62)/4.0; v = 0.25*(step%4) + 0.25*(sB-s)/RUN. For per-step quads use v in [row, row+0.25].',
+        'design': 'Four 0.5 m rows (alternating full-width slab / two-slab splits) => 4-step variation cycle instead of 2. Low-contrast neutral grey-warm granite; subtle nosing band (albedo +6-8, roughness ~0.42), soft centre wear, thin dark joints, sparse joint moss, 2 hairline cracks; normal p95 30 deg; roughness mean ~0.55.',
         'sources': [
             ('shengxianfang-1', [120, 330, 560, 800], 'main worn tread reference: long slabs, grey-brown palette, nosing wear'),
             ('yitianmen-1', [300, 640, 900, 850], 'sunlit warm ochre-granite steps'),
@@ -534,10 +547,10 @@ SET_DEFS = [
     {
         'id': 'stone_balustrade',
         'title': '雕花石栏板 · Carved warm-grey stone balustrade panel',
-        'resolution': 1024, 'repeatMeters': [1.42, 0.90], 'builder': build_stone_balustrade, 'tilingAxes': 'u',
+        'resolution': 1024, 'repeatMeters': [1.42, 0.90], 'builder': build_stone_balustrade, 'tilingAxes': 'u', 'orm': True,
         'tags': ['balustrade', 'carving', 'ruyi-cloud', 'lotus', 'railing'],
         'mapping': '1 UV repeat = 1.42 m (u, along panel) x 0.90 m (v, height). v 0-0.135 handrail (寻杖), 0.135-0.17 shadow neck, 0.17-0.885 carved panel (raised frame + recessed field with ruyi-cloud medallion, corner clouds, lotus petals), 0.885-1.0 plinth moulding. Frame band u<0.115 or u>0.885 is suitable for 望柱 plain-stone crops.',
-        'design': 'Height-field carving: mirrored ruyi-cloud medallion with pearl, four corner cloud heads, side scrolls, top ruyi, seven lotus petals and a bead border; light warm-grey limestone palette, recess dirt, rain streaks, lichen, chips and cracks.',
+        'design': 'M12 r2: same carving layout but relief amplitude cut to 0.155 and normal p95 33 deg (was 56); pale warm-grey palette (#aaa596 mean) with light recess dirt, faint rain streaks, subtle lichen; soft chips and cracks. Low contrast, no dark recess clouding.',
         'sources': [
             ('daimiao-8', [0, 430, 260, 600], 'pale stone balustrade colour + rail/post proportions'),
             ('hongmengong-1', [0, 400, 260, 700], 'warm grey carved stone column / drum-stone relief'),
@@ -547,10 +560,10 @@ SET_DEFS = [
     {
         'id': 'cliff_rock',
         'title': '裂隙花岗岩崖壁 · Fractured granite cliff rock',
-        'resolution': 2048, 'repeatMeters': [4.0, 4.0], 'builder': build_cliff_rock,
+        'resolution': 2048, 'repeatMeters': [4.0, 4.0], 'builder': build_cliff_rock, 'orm': True,
         'tags': ['cliff', 'rock', 'granite', 'strata', 'moss', 'lichen'],
-        'mapping': '1 UV repeat = 4.0 m x 4.0 m. Stratified, fractured cliff face; tile both ways and rotate 90/180 degrees for variation. Good for cliff backdrop shells, boulders and retaining walls; optional triplanar mapping.',
-        'design': 'Layered strata ridges + periodic Voronoi fracture blocks (two scales) + ridged fbm; ochre iron staining, dark vertical water streaks, pale lichen, crevice moss, quartz veins and deep crevice dirt.',
+        'mapping': '1 UV repeat = 4.0 m x 4.0 m. Neutral grey fractured granite cliff face; tile both ways and rotate 90/180 degrees for variation. Good for cliff backdrop shells, boulders and retaining walls; optional triplanar mapping.',
+        'design': 'M12 r2: neutral grey granite (mean ~#7f7a6e), blocky Voronoi facets with partial masked joints (thinner), gentle strata ridges; subtle ochre warmth, faint water streaks, sparse lichen and crevice moss; normal p95 40 deg (was 62), roughness mean ~0.66.',
         'sources': [
             ('shibapan-1', [650, 230, 910, 560], 'cliff crag silhouette + granite tone'),
             ('yunbuqiao-1', [600, 240, 900, 580], 'wet granite rock face with moss'),
@@ -564,7 +577,7 @@ SET_DEFS = [
         'resolution': 1024, 'repeatMeters': [1.5, 1.5], 'builder': build_moss_dirt,
         'tags': ['moss', 'dirt', 'overlay', 'ground', 'cliff-edge'],
         'mapping': '1 UV repeat = 1.5 m x 1.5 m. Opaque moss/soil ground cover; moss_dirt_mask.png is a grayscale coverage mask (255 = moss cover) for blending this set over stone/cliff in a shader. Tile both ways.',
-        'design': 'Clumpy moss patches over damp soil: tufted green, yellow tips, dead leaves, small stones, damp dark soil; gives cliff edges / joints / crack fills vegetation detail.',
+        'design': 'M12 r2: muted low-contrast moss/soil overlay: softened greens, subtle yellow tips, dead leaves, small stones, damp soil; normal p95 34 deg; roughness mean ~0.84. For cliff edges / joints / crack fills only (optional).',
         'sources': [
             ('yunbuqiao-1', [600, 240, 900, 580], 'moss on wet cliff / waterfall rock'),
             ('shengxianfang-1', [0, 0, 300, 330], 'mossy cliff verge along the stair path'),
@@ -696,8 +709,8 @@ def make_preview_grid(results, sets, out_path):
         d.text((24, top + 40), st['title'].split(' · ')[0], font=f_small, fill=(196, 200, 198))
         meta = [f"{st['resolution']} x {st['resolution']} px",
                 f"repeat {st['repeatMeters'][0]} m x {st['repeatMeters'][1]} m",
-                f"normal strength {results[sid]['normalStats']['strength']} (p95 tilt {results[sid]['normalStats']['p95TiltDeg']} deg)",
-                f"mean rough {results[sid]['stats']['roughnessMean']:.2f}",
+                f"normal p95 tilt {results[sid]['normalStats']['p95TiltDeg']} deg (strength {results[sid]['normalStats']['strength']})",
+                f"mean rough {results[sid]['stats']['roughnessMean']:.2f}  |  albedo lum span p10-p90 {results[sid]['stats']['albedoLumSpan']}",
                 f"{', '.join(st['tags'][:4])}"]
         for i, line in enumerate(meta):
             d.text((24, top + 76 + i * 20), line, font=f_tiny, fill=(142, 150, 158))
@@ -788,6 +801,15 @@ def main():
             img.save(path, compress_level=6)
             files[key] = f'{sid}/{fname}'
 
+        if st.get('orm'):
+            orm = np.empty(out['roughness'].shape + (3,), dtype=np.uint8)
+            orm[..., 0] = 255
+            orm[..., 1] = out['roughness']
+            orm[..., 2] = 0
+            orm_path = set_dir / f'{sid}_orm.png'
+            Image.fromarray(orm, 'RGB').save(orm_path, compress_level=6)
+            files['orm'] = f'{sid}/{sid}_orm.png'
+
         # validation against the saved files
         alb = np.asarray(Image.open(OUT / files['albedo']).convert('RGB'))
         nrm = np.asarray(Image.open(OUT / files['normal']).convert('RGB'))
@@ -802,14 +824,20 @@ def main():
 
         nn = nrm.astype(np.float32) / 127.5 - 1.0
         nlen = np.sqrt((nn * nn).sum(-1))
+        lum = alb.mean(-1).astype(np.float32)
+        lp10 = float(np.percentile(lum, 10)); lp90 = float(np.percentile(lum, 90))
+        rstd = float(rgh.std() / 255.0)
         stats = {
             'albedoMeanSrgb': [int(round(float(v))) for v in alb.reshape(-1, 3).mean(axis=0)],
             'albedoMedianHex': to_hex(np.median(alb.reshape(-1, 3), axis=0)),
-            'albedoLumP10': int(round(float(np.percentile(alb.mean(-1), 10)))),
-            'albedoLumP90': int(round(float(np.percentile(alb.mean(-1), 90)))),
+            'albedoLumP10': int(round(lp10)),
+            'albedoLumP90': int(round(lp90)),
+            'albedoLumSpan': int(round(lp90 - lp10)),
+            'albedoLumStd': round(float(lum.std()), 2),
             'roughnessMean': round(float(rgh.mean() / 255.0), 3),
             'roughnessP5': round(float(np.percentile(rgh, 5) / 255.0), 3),
             'roughnessP95': round(float(np.percentile(rgh, 95) / 255.0), 3),
+            'roughnessStd': round(rstd, 3),
             'normalUnitLenMean': round(float(nlen.mean()), 3),
         }
         seam = {
@@ -867,6 +895,15 @@ def main():
         'schema': 'shuyou-taishan.textures-manifest/v1',
         'project': '数游泰山 M12-A 照片依据 PBR 石材贴图包',
         'generatedAt': now,
+        'revision': 'M12 r2 realism pass (2026-12-19)',
+        'revisionNotes': [
+            'albedo contrast cut hard: neutral grey-warm granite anchored on yitianmen / shengxianfang / shibapan daylight references; removed large sepia & damp clouds and moss blotches (moss = sparse flecks in joints only)',
+            'normal strength reduced to ~0.40-0.50x: p95 tilt paving 30, stair 30, balustrade 33, cliff 40, moss 34 deg (was 52/52/56/62/56)',
+            'joints darker but thin (~6 px at 4 m/2048 versus 17-19 px wide grooves before); roughness smoother (mean ~0.50-0.66, narrower range)',
+            'anti-repeat: granite_paving now 4.0 m x 4.0 m with 7 irregular slab rows (2-4 slabs each); stair_tread now 4.0 m x 2.0 m with 4 tread rows; multi-scale mottle + per-slab tone only +/-3.5%',
+            'added glTF-ready <set>_orm.png (R=255, G=roughness, B=0) for granite_paving / stair_tread / stone_balustrade / cliff_rock: wire as metallicRoughnessTexture with metallicFactor=1, roughnessFactor=1.0',
+            'calibrated eye-level lighting preview + photo comparison: public/v4/textures/calibrated-vs-photo.jpg; preview-grid.jpg regenerated',
+        ],
         'generator': 'scripts/v4/textures/build_textures.py',
         'runtime': 'Python 3.12 + numpy 2.3.5 + Pillow 12.3.0',
         'outputRoot': 'public/v4/textures',
@@ -875,6 +912,7 @@ def main():
             'normal': 'tangent-space normal map, OpenGL convention: R=+X right, G=+Y up (green up), B=+Z out; flat per-pixel normal = (128,128,255); decode n = rgb/127.5 - 1',
             'roughness': 'linear 8-bit single-channel grayscale PNG (R=G=B when read as RGB); 0=smooth, 255=rough; multiply by roughnessFactor',
             'mask': 'optional 8-bit grayscale coverage mask (moss_dirt only); 255 = full cover',
+            'orm': 'glTF-ready packed map (granite_paving, stair_tread, stone_balustrade, cliff_rock): R=255 (neutral AO), G=roughness, B=0 (metallic). Use as metallicRoughnessTexture with metallicFactor=1, roughnessFactor=1.0; three.js reads roughness=G, metalness=B=0. (A bare grayscale roughness map must NOT be used as metallicRoughnessTexture because its B would read as metalness.)',
             'tiling': 'seamless in U and V for granite_paving / stair_tread / cliff_rock / moss_dirt (periodic FFT noise, periodic Voronoi, toroidal slab layout); stone_balustrade repeats seamlessly in U only (V = full panel height); see seamRatio validation',
             'uv': 'u -> right, v -> down in image pixels; flip V where the consumer uses v-up',
             'physicalScale': 'UV repeat = world size in metres / repeatMeters; use repeatMeters[u] along the stair/path edge, [v] across it',

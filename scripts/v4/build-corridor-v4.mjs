@@ -91,18 +91,24 @@ for (let r = 0; r < R; r++) {
     if (a <= 2.3) {
       yoff = 0.035 * (1 - Math.pow(lat / 2.3, 2)) - wear * Math.exp(-Math.pow(lat / 1.3, 2))
       let slab = 0; for (const j of joints) if (j < ci) slab++
-      const tint = 0.9 + 0.18 * hash(k * 13 + slab * 5, 17)
-      let c0 = tint * (0.95 + 0.08 * hash(k * 3 + ci, 7))
-      if (joints.includes(ci)) c0 = 0.42
+      // LOOKDEV: lower contrast — softer slab tints, lighter joints
+      const tint = 0.955 + 0.085 * hash(k * 13 + slab * 5, 17)
+      let c0 = tint * (0.97 + 0.045 * hash(k * 3 + ci, 7))
+      if (joints.includes(ci)) c0 = 0.70
       col = [c0, c0 * 0.985, c0 * 0.95]
       if (joints.includes(ci)) yoff -= 0.006
-    } else if (a <= 2.62) { yoff = dyV3(lat); col = [0.78, 0.77, 0.72] }
-    else { yoff = dyV3(lat); const e = 0.5 + 0.35 * hash(k, ci); col = [0.62 + e * 0.1, 0.60 + e * 0.12, 0.48 + e * 0.06] }
+    } else if (a <= 2.62) { yoff = dyV3(lat); col = [0.86, 0.85, 0.80] }
+    else { yoff = dyV3(lat); const e = 0.5 + 0.3 * hash(k, ci); col = [0.64 + e * 0.08, 0.62 + e * 0.095, 0.52 + e * 0.05] }
     let uu, vv
     if (PHOTO) {
-      uu = (lat + 2.62) / 2.0
-      if (r === 0) vv = 0.5
-      else { const kk = (r - 1) >> 2, tt = (r - 1) & 3, sb = S0 + (kk + 1) * RUN; vv = 0.5 * (kk % 2) + 0.5 * Math.max(0, Math.min(1, (sb - row.s) / RUN)) }
+      // LOOKDEV: per-step UV jitter (u offset/mirror, v depth) → no repeated uniform stripe
+      const kk = r === 0 ? 0 : ((r - 1) >> 2); const sb = S0 + (kk + 1) * RUN
+      const h1 = hash(kk, 23), h2 = hash(kk, 31)
+      // V2TEX: 4m×2m stair_tread atlas (4 rows of 0.5m) → u=(lat+2.62)/4, v=0.25*(step%4)+0.25*t
+      uu = (lat + 2.62) / 4.0 + 0.30 * h1
+      if (h2 > 0.5) uu = 1.31 - (lat + 2.62) / 4.0 + 0.30 * h1
+      if (r === 0) vv = 0.25
+      else vv = 0.25 * (kk % 4) + 0.25 * Math.max(0, Math.min(1, (sb - row.s) / RUN))
     } else { uu = (lat + 2.62) / 2.6; vv = row.s / 2.0 }
     vtx([p.x + nx * lat, row.y + yoff, p.z + nz * lat], [uu, vv], col)
   }
@@ -137,7 +143,7 @@ function latheFinial(s, lat) {
     }
     return arr
   })
-  const col = [0.92, 0.90, 0.84]
+  const col = [1.02, 1.0, 0.94]
   for (let ri = 0; ri < rings.length - 1; ri++) for (let j = 0; j < SIDES; j++) {
     const j2 = (j + 1) % SIDES
     const a = pts[ri][j], b = pts[ri][j2], c = pts[ri + 1][j2], d = pts[ri + 1][j]
@@ -148,7 +154,8 @@ function latheFinial(s, lat) {
 
 for (const side of [-1, 1]) {
   const lat = side * RAIL_LAT
-  const stone = [0.94, 0.92, 0.86], stoneD = [0.80, 0.78, 0.72]
+  // LOOKDEV: lighter weathered-grey stone (was too dark/stark)
+  const stone = [1.04, 1.02, 0.95], stoneD = [0.94, 0.92, 0.86]
   for (const s of postS) {
     cbox(s, lat, -0.06, 0.36, 0.36, 0.18, stoneD)   // plinth
     cbox(s, lat, 0.10, 0.24, 0.24, 0.82, stone)     // shaft
@@ -159,7 +166,7 @@ for (const side of [-1, 1]) {
     const pa = postS[i], pb = postS[i + 1]; const mid = (pa + pb) / 2; const len = pb - pa - 0.26
     cbox(mid, lat, 0.03, len, 0.14, 0.16, stoneD)                    // 地栿 ground sill
     cbox(mid, lat, 0.22, len, 0.095, 0.52, stone)                    // 栏板 panel
-    cbox(mid, lat, 0.34, len * 0.62, 0.13, 0.28, stoneD)             // raised relief cartouche
+    cbox(mid, lat, 0.36, len * 0.55, 0.103, 0.24, stone)            // LOOKDEV: softer, lower relief
     cbox(mid, lat, 0.755, len, 0.16, 0.15, stone)                    // 寻杖 handrail
     cbox(mid, lat, 0.905, len, 0.20, 0.05, stoneD)                   // rail cap
   }
@@ -222,15 +229,15 @@ const balAcc = { pos: addAccessor(aBal.pos, 3, 'VEC3', bounds(aBal.pos)), nrm: a
 
 const bin = Buffer.concat(chunkB)
 const images = PHOTO ? [
-  { uri: '../textures/stair_tread/stair_tread_albedo.png' }, { uri: '../textures/stair_tread/stair_tread_normal.png' },
-  { uri: '../textures/stone_balustrade/stone_balustrade_albedo.png' }, { uri: '../textures/stone_balustrade/stone_balustrade_normal.png' },
-  { uri: '../textures/granite_paving/granite_paving_albedo.png' }, { uri: '../textures/granite_paving/granite_paving_normal.png' },
+  { uri: '../textures/stair_tread/stair_tread_albedo.png' }, { uri: '../textures/stair_tread/stair_tread_normal.png' }, { uri: '../textures/stair_tread/stair_tread_orm.png' },
+  { uri: '../textures/stone_balustrade/stone_balustrade_albedo.png' }, { uri: '../textures/stone_balustrade/stone_balustrade_normal.png' }, { uri: '../textures/stone_balustrade/stone_balustrade_orm.png' },
+  { uri: '../textures/granite_paving/granite_paving_albedo.png' }, { uri: '../textures/granite_paving/granite_paving_normal.png' }, { uri: '../textures/granite_paving/granite_paving_orm.png' },
 ] : [
   { uri: 'textures/stair_albedo.png' }, { uri: 'textures/stair_normal.png' },
   { uri: 'textures/rail_albedo.png' }, { uri: 'textures/rail_normal.png' },
   { uri: 'textures/paving_albedo.png' }, { uri: 'textures/paving_normal.png' },
 ]
-const textures = [0, 1, 2, 3, 4, 5].map((i) => ({ source: i, sampler: 0 }))
+const textures = (PHOTO ? [0,1,2,3,4,5,6,7,8] : [0,1,2,3,4,5]).map((i) => ({ source: i, sampler: 0 }))
 const gltf = {
   asset: { version: '2.0', generator: 'shuyou-taishan M12-B corridor art v4' },
   scene: 0, scenes: [{ nodes: [0] }], nodes: [{ name: 'Yudao_Man18_Start_60m_v4', mesh: 0 }],
@@ -239,9 +246,9 @@ const gltf = {
     { attributes: { POSITION: balAcc.pos, NORMAL: balAcc.nrm, TEXCOORD_0: balAcc.uv, COLOR_0: balAcc.col }, indices: balAcc.idx, material: 1 },
   ] }],
   materials: [
-    { name: 'v4_stair_stone', pbrMetallicRoughness: { baseColorTexture: { index: 0 }, metallicFactor: 0, roughnessFactor: 0.86, baseColorFactor: [1, 1, 1, 1] }, normalTexture: { index: 1, scale: 1.0 }, doubleSided: true },
-    { name: 'v4_balustrade_stone', pbrMetallicRoughness: { baseColorTexture: { index: 2 }, metallicFactor: 0, roughnessFactor: 0.8, baseColorFactor: [1, 1, 1, 1] }, normalTexture: { index: 3, scale: 1.0 }, doubleSided: true },
-    { name: 'v4_paving_slab (spec for all-length; not used in hero mesh)', pbrMetallicRoughness: { baseColorTexture: { index: 4 }, metallicFactor: 0, roughnessFactor: 0.88 }, normalTexture: { index: 5, scale: 1.0 }, doubleSided: true },
+    { name: 'v4_stair_stone', pbrMetallicRoughness: PHOTO ? { baseColorTexture: { index: 0 }, metallicRoughnessTexture: { index: 2 }, metallicFactor: 1, roughnessFactor: 1.0, baseColorFactor: [1.02, 1.01, 0.99, 1] } : { baseColorTexture: { index: 0 }, metallicFactor: 0, roughnessFactor: 0.93, baseColorFactor: [1.03, 1.02, 1.0, 1] }, normalTexture: { index: 1, scale: PHOTO ? 1.0 : 0.35 }, doubleSided: true },
+    { name: 'v4_balustrade_stone', pbrMetallicRoughness: PHOTO ? { baseColorTexture: { index: 3 }, metallicRoughnessTexture: { index: 5 }, metallicFactor: 1, roughnessFactor: 1.0, baseColorFactor: [1.02, 1.01, 0.99, 1] } : { baseColorTexture: { index: 2 }, metallicFactor: 0, roughnessFactor: 0.9, baseColorFactor: [1.04, 1.03, 1.0, 1] }, normalTexture: { index: PHOTO ? 4 : 3, scale: PHOTO ? 1.0 : 0.3 }, doubleSided: true },
+    { name: 'v4_paving_slab (spec for all-length; not used in hero mesh)', pbrMetallicRoughness: PHOTO ? { baseColorTexture: { index: 6 }, metallicRoughnessTexture: { index: 8 }, metallicFactor: 1, roughnessFactor: 1.0 } : { baseColorTexture: { index: 4 }, metallicFactor: 0, roughnessFactor: 0.93 }, normalTexture: { index: PHOTO ? 7 : 5, scale: PHOTO ? 1.0 : 0.5 }, doubleSided: true },
   ],
   textures, images, samplers: [{ magFilter: 9729, minFilter: 9987, wrapS: 10497, wrapT: 10497 }],
   accessors, bufferViews: bvs, buffers: [{ byteLength: bin.length }],

@@ -1,6 +1,6 @@
 {
  "schemaVersion": "m12-corridor-v4-1.0",
- "generatedAt": "2026-12-19T06:40:29.528Z",
+ "generatedAt": "2026-12-19T06:49:54.049Z",
  "title": "M12-B 御道写实升级：十八盘慢十八盘起点 60.4 m 高精度样段 v4",
  "status": "additive v4 asset; NOT wired to engine; v3 untouched",
  "hero": {
@@ -59,7 +59,7 @@
    "balustradeTris": 14016,
    "totalVerts": 37805,
    "totalTris": 31296,
-   "glbBytes": 2042328
+   "glbBytes": 2042708
   }
  },
  "counts": {
@@ -69,7 +69,7 @@
   "balustradeTris": 14016,
   "totalVerts": 37805,
   "totalTris": 31296,
-  "glbBytes": 2042328
+  "glbBytes": 2042708
  },
  "pavingSample": {
   "id": "yudao-paving-12m-v4",
@@ -89,7 +89,9 @@
    "hero",
    "close",
    "bal",
-   "nose"
+   "nose",
+   "eye",
+   "eye2"
   ],
   "paving": "v4/corridor/preview.html?asset=paving",
   "screenshots": [
@@ -97,17 +99,40 @@
    "docs/v2/screenshots/m12b-v4-close.png",
    "docs/v2/screenshots/m12b-v4-bal.png",
    "docs/v2/screenshots/m12b-v4-nose.png",
-   "docs/v2/screenshots/m12b-v4-paving.png"
+   "docs/v2/screenshots/m12b-v4-eye.png",
+   "docs/v2/screenshots/m12b-v4-eye2.png",
+   "docs/v2/screenshots/m12b-v4-paving.png",
+   "docs/v2/screenshots/m12b-v4-lookdev-before-after.jpg"
   ]
  },
  "textures": {
   "photo": "public/v4/textures (task-71 texture-builder): stair_tread (2.0×1.0m), stone_balustrade (1.42×0.90m), granite_paving (2×2m), 2048/1024, OpenGL +Y normal, sRGB albedo, grayscale roughness",
   "fallback": "public/v4/corridor/textures (procedural, used when V4_PHOTO!=1)",
   "maps": {
-   "stairs": "stair_tread: u=(lat+2.62)/2.0, v=0.5*(step%2)+0.5*(sB-s)/RUN",
-   "balustrade": "stone_balustrade: u=s/1.42, v=1-(y-ground)/0.90",
-   "paving": "granite_paving: u=lat/2, v=s/2"
-  }
+   "stairs": "stair_tread (v2 4.0×2.0m, 4 rows of 0.5m): u=(lat+2.62)/4.0 (+0.30 hash jitter, mirrored when hash>0.5), v=0.25*(step%4)+0.25*(sB−s)/RUN",
+   "balustrade": "stone_balustrade: u=s/1.42, v=1−(y−ground)/0.90",
+   "paving": "granite_paving (v2 4×4m): u=lat/4, v=s/4"
+  },
+  "orm": "<set>_orm.png wired as metallicRoughnessTexture (R=255,G=roughness,B=0), metallicFactor=1, roughnessFactor=1",
+  "version": "texture-builder realism pass v2 (generatedAt 14:49:48; sha in public/v4/textures/textures-manifest.json)"
  },
- "photoMode": true
+ "photoMode": true,
+ "lookdev": {
+  "pass": "v2 (14:52)",
+  "trigger": "user feedback — texture look too harsh/unrealistic",
+  "changes": [
+   "texture v2 (texture-builder): lower-contrast neutral grey albedo, thinner joints, normal strength 0.4–0.5× baked in map",
+   "normalTexture.scale reset to 1.0 (v2 maps already softened)",
+   "vertex colour contrast reduced: stair slab tint 0.955–1.04 (was 0.90–1.08), joint tint 0.70 (was 0.42), kerb/shoulder lightened",
+   "balustrade stone lightened to weathered grey: stone 1.04/1.02/0.95 (was .94/.92/.86), dark 0.94 (was .80), finial 1.02",
+   "panel relief reduced: across 0.13→0.103, height 0.28→0.24, same colour as panel (was dark)",
+   "per-step stair UV jitter: u offset + mirror (hash), v row 0.25*(step%4) + 0.25*t → no uniform stripes",
+   "new UV/repeat: stair_tread 4m×2m (u=(lat+2.62)/4, 4 rows), granite_paving 4m×4m (u=lat/4, v=s/4)",
+   "ORM wired: metallicRoughnessTexture from <set>_orm.png (G=roughness, B=0), metallicFactor=1 roughnessFactor=1",
+   "preview lighting softened: hemisphere 1.38, sun 1.45 (was 2.4), fill 0.55, ambient 0.22, exposure 1.0",
+   "new eye-level views: ?view=eye|eye2 (camera 1.68 m above tread, from centerline row positions)"
+  ],
+  "comparison": "docs/v2/screenshots/m12b-v4-lookdev-before-after.jpg (before 14:45 → after 14:52)",
+  "unchanged": "geometry counts 37805/31296, centerTopDev +0.013–0.029 m, 1633 steps — QA 11/11 PASS"
+ }
 }

@@ -1,7 +1,16 @@
 {
   "schema": "shuyou-taishan.textures-manifest/v1",
   "project": "数游泰山 M12-A 照片依据 PBR 石材贴图包",
-  "generatedAt": "2026-12-19T14:43:23+08:00",
+  "generatedAt": "2026-12-19T14:49:48+08:00",
+  "revision": "M12 r2 realism pass (2026-12-19)",
+  "revisionNotes": [
+    "albedo contrast cut hard: neutral grey-warm granite anchored on yitianmen / shengxianfang / shibapan daylight references; removed large sepia & damp clouds and moss blotches (moss = sparse flecks in joints only)",
+    "normal strength reduced to ~0.40-0.50x: p95 tilt paving 30, stair 30, balustrade 33, cliff 40, moss 34 deg (was 52/52/56/62/56)",
+    "joints darker but thin (~6 px at 4 m/2048 versus 17-19 px wide grooves before); roughness smoother (mean ~0.50-0.66, narrower range)",
+    "anti-repeat: granite_paving now 4.0 m x 4.0 m with 7 irregular slab rows (2-4 slabs each); stair_tread now 4.0 m x 2.0 m with 4 tread rows; multi-scale mottle + per-slab tone only +/-3.5%",
+    "added glTF-ready <set>_orm.png (R=255, G=roughness, B=0) for granite_paving / stair_tread / stone_balustrade / cliff_rock: wire as metallicRoughnessTexture with metallicFactor=1, roughnessFactor=1.0",
+    "calibrated eye-level lighting preview + photo comparison: public/v4/textures/calibrated-vs-photo.jpg; preview-grid.jpg regenerated"
+  ],
   "generator": "scripts/v4/textures/build_textures.py",
   "runtime": "Python 3.12 + numpy 2.3.5 + Pillow 12.3.0",
   "outputRoot": "public/v4/textures",
@@ -10,6 +19,7 @@
     "normal": "tangent-space normal map, OpenGL convention: R=+X right, G=+Y up (green up), B=+Z out; flat per-pixel normal = (128,128,255); decode n = rgb/127.5 - 1",
     "roughness": "linear 8-bit single-channel grayscale PNG (R=G=B when read as RGB); 0=smooth, 255=rough; multiply by roughnessFactor",
     "mask": "optional 8-bit grayscale coverage mask (moss_dirt only); 255 = full cover",
+    "orm": "glTF-ready packed map (granite_paving, stair_tread, stone_balustrade, cliff_rock): R=255 (neutral AO), G=roughness, B=0 (metallic). Use as metallicRoughnessTexture with metallicFactor=1, roughnessFactor=1.0; three.js reads roughness=G, metalness=B=0. (A bare grayscale roughness map must NOT be used as metallicRoughnessTexture because its B would read as metalness.)",
     "tiling": "seamless in U and V for granite_paving / stair_tread / cliff_rock / moss_dirt (periodic FFT noise, periodic Voronoi, toroidal slab layout); stone_balustrade repeats seamlessly in U only (V = full panel height); see seamRatio validation",
     "uv": "u -> right, v -> down in image pixels; flip V where the consumer uses v-up",
     "physicalScale": "UV repeat = world size in metres / repeatMeters; use repeatMeters[u] along the stair/path edge, [v] across it"
@@ -20,8 +30,8 @@
       "title": "风化灰花岗岩铺石 · Weathered grey granite slab paving",
       "resolution": 2048,
       "repeatMeters": [
-        2.0,
-        2.0
+        4.0,
+        4.0
       ],
       "alphaMode": "opaque",
       "files": {
@@ -29,26 +39,33 @@
           "path": "public/v4/textures/granite_paving/granite_paving_albedo.png",
           "width": 2048,
           "height": 2048,
-          "bytes": 7482354,
-          "sha256": "00a9a14d3d5411f932562881400281bd00ec46557c880ae8f5977959eccd605b"
+          "bytes": 4601725,
+          "sha256": "dc486eb7c8e380f52704db9801c84a487ef8341e3cbd66e3de8bed1573c609df"
         },
         "normal": {
           "path": "public/v4/textures/granite_paving/granite_paving_normal.png",
           "width": 2048,
           "height": 2048,
-          "bytes": 9971950,
-          "sha256": "a7b8f457e7979cbcf9719e05d79bf375ee68a15e0218a6d3d97832c260abeac3"
+          "bytes": 7099645,
+          "sha256": "0dab96dec9dec0b71021e67e4db4e52c96e04125b0adf3b5babd84a428cf0c89"
         },
         "roughness": {
           "path": "public/v4/textures/granite_paving/granite_paving_roughness.png",
           "width": 2048,
           "height": 2048,
-          "bytes": 2273473,
-          "sha256": "300be4adea567a54f54071f8c83e69fed747c873c2578d94811d9d564cf63f52"
+          "bytes": 1835791,
+          "sha256": "9525bd1bbccf6f5378b160ff6c081319428fbf48ee71dfe79d325f59d643a2b0"
+        },
+        "orm": {
+          "path": "public/v4/textures/granite_paving/granite_paving_orm.png",
+          "width": 2048,
+          "height": 2048,
+          "bytes": 2251962,
+          "sha256": "0d56947fced24c9027de4bf286a68f31a6603f30bab70ad11f912f6b82c8e9c3"
         }
       },
-      "mapping": "1 UV repeat = 2.0 m x 2.0 m. Five slab rows (0.35-0.45 m deep) with randomized 2-3 slab splits and staggered joints; 8-11 mm recessed dirt joints with moss flecks, ochre stains, lichen and pits. Tile along path / plaza / stair landings.",
-      "design": "Procedural ashlar layout + granite mineral grain, photo-sampled grey-brown palette, iron-ochre staining, damp patches, pale lichen and moss-in-joints.",
+      "mapping": "M12 r2: 1 UV repeat = 4.0 m x 4.0 m (was 2 m). Seven slab rows (0.52-0.62 m deep), 2-4 slabs per row with randomized widths and staggered offsets; ~10-12 mm thin dark joints, soft 4 cm bevel, subtle grain, faint ochre/damp only. UV: u=lat/4, v=s/4 (world metres / 4). Tile both ways.",
+      "design": "Low-contrast neutral grey-warm granite (mean ~#8c877d; lum p10-p90 ~121-152), per-slab tone only +/-3.5%, thin dark joints, sparse moss flecks in joints only, 3 hairline cracks, fine crystal flecks; normal p95 tilt 30 deg; roughness mean ~0.57 (0.50-0.66). 4 m tile with 7-row irregular ashlar breaks the old obvious 2 m repeat.",
       "tags": [
         "paving",
         "granite",
@@ -59,37 +76,40 @@
       "normalConvention": "OpenGL (+Y up / green up), tangent space; flat = #8080FF",
       "tilingAxes": "uv",
       "normalStats": {
-        "strength": 56.655,
-        "meanNz": 0.901,
-        "p95TiltDeg": 52.0,
-        "maxTiltDeg": 83.7
+        "strength": 37.433,
+        "meanNz": 0.97,
+        "p95TiltDeg": 30.0,
+        "maxTiltDeg": 75.5
       },
       "stats": {
         "albedoMeanSrgb": [
-          135,
-          129,
-          116
+          137,
+          133,
+          123
         ],
-        "albedoMedianHex": "#8a8476",
-        "albedoLumP10": 101,
-        "albedoLumP90": 150,
-        "roughnessMean": 0.653,
-        "roughnessP5": 0.584,
-        "roughnessP95": 0.745,
-        "normalUnitLenMean": 1.0
+        "albedoMedianHex": "#8a867b",
+        "albedoLumP10": 122,
+        "albedoLumP90": 139,
+        "albedoLumSpan": 17,
+        "albedoLumStd": 9.23,
+        "roughnessMean": 0.558,
+        "roughnessP5": 0.525,
+        "roughnessP95": 0.596,
+        "roughnessStd": 0.029,
+        "normalUnitLenMean": 1.001
       },
       "seamRatio": {
         "albedo": {
-          "u": 0.968,
-          "v": 1.006
+          "u": 0.98,
+          "v": 0.986
         },
         "normal": {
-          "u": 0.995,
-          "v": 1.017
+          "u": 0.997,
+          "v": 1.001
         },
         "roughness": {
-          "u": 0.975,
-          "v": 0.988
+          "u": 0.986,
+          "v": 1.026
         }
       },
       "sourcePhotos": [
@@ -168,37 +188,44 @@
     {
       "id": "stair_tread",
       "title": "磨损石阶踏面 · Worn granite stair tread with nosing wear",
-      "resolution": 1024,
+      "resolution": 2048,
       "repeatMeters": [
-        2.0,
-        1.0
+        4.0,
+        2.0
       ],
       "alphaMode": "opaque",
       "files": {
         "albedo": {
           "path": "public/v4/textures/stair_tread/stair_tread_albedo.png",
-          "width": 1024,
-          "height": 1024,
-          "bytes": 1804855,
-          "sha256": "11e135e47d6358046573e018e6af044c5885958227413133961f156e2e6d3bef"
+          "width": 2048,
+          "height": 2048,
+          "bytes": 4435316,
+          "sha256": "e8ef914b78f93141f15690fd35abfc8307960fa1bfdcc82cba7b6f94656af49d"
         },
         "normal": {
           "path": "public/v4/textures/stair_tread/stair_tread_normal.png",
-          "width": 1024,
-          "height": 1024,
-          "bytes": 2578096,
-          "sha256": "73c73cf627b0c89fde1769ec7621f387f28f9c66383c10de882051a95408c23b"
+          "width": 2048,
+          "height": 2048,
+          "bytes": 7271413,
+          "sha256": "93d2c8c632443e4b7d26cd0af4aa7264a25bcf597ac75ef7c5ad3643d7b519ba"
         },
         "roughness": {
           "path": "public/v4/textures/stair_tread/stair_tread_roughness.png",
-          "width": 1024,
-          "height": 1024,
-          "bytes": 589566,
-          "sha256": "7122c51833dd2e2d28df660d252af898e1d6769c1358a926c023ab2de1fe0b01"
+          "width": 2048,
+          "height": 2048,
+          "bytes": 1760692,
+          "sha256": "cc1a81963eb612023c687e8e846fbf1f368449152e80a4d5404b3953ebbeb7e9"
+        },
+        "orm": {
+          "path": "public/v4/textures/stair_tread/stair_tread_orm.png",
+          "width": 2048,
+          "height": 2048,
+          "bytes": 2164273,
+          "sha256": "a5a6ce71b138f7dbca457401a5e1ef55acef9c85d5c1317aa8abb68f6f7a8fee"
         }
       },
-      "mapping": "1 UV repeat = 2.0 m (u, along stair edge) x 1.0 m (v, across two 0.5 m tread rows). Image top (v=0) of each row is the worn nosing band; place it toward the front edge of the tread. For per-step quads map v to [0,0.5] or [0.5,1]; repeat u along the step width.",
-      "design": "Two 0.5 m tread rows, a polished grey-brown nosing band at the front of each (lighter, lower roughness), centre foot-wear polish, ochre/damp stains, joint dirt + moss, chips and hairline cracks.",
+      "mapping": "M12 r2: 1 UV repeat = 4.0 m (u, along stair edge) x 2.0 m (v, across FOUR 0.5 m tread rows; row starts v=0, .25, .5, .75). Image top of each row is the worn nosing band -> place toward the front edge of the tread. UV: u=(lat+2.62)/4.0; v = 0.25*(step%4) + 0.25*(sB-s)/RUN. For per-step quads use v in [row, row+0.25].",
+      "design": "Four 0.5 m rows (alternating full-width slab / two-slab splits) => 4-step variation cycle instead of 2. Low-contrast neutral grey-warm granite; subtle nosing band (albedo +6-8, roughness ~0.42), soft centre wear, thin dark joints, sparse joint moss, 2 hairline cracks; normal p95 30 deg; roughness mean ~0.55.",
       "tags": [
         "stairs",
         "tread",
@@ -209,37 +236,40 @@
       "normalConvention": "OpenGL (+Y up / green up), tangent space; flat = #8080FF",
       "tilingAxes": "uv",
       "normalStats": {
-        "strength": 51.143,
-        "meanNz": 0.89,
-        "p95TiltDeg": 52.0,
-        "maxTiltDeg": 82.9
+        "strength": 41.814,
+        "meanNz": 0.976,
+        "p95TiltDeg": 30.0,
+        "maxTiltDeg": 76.9
       },
       "stats": {
         "albedoMeanSrgb": [
-          131,
-          121,
-          106
+          136,
+          130,
+          118
         ],
-        "albedoMedianHex": "#857b6b",
-        "albedoLumP10": 96,
-        "albedoLumP90": 140,
-        "roughnessMean": 0.647,
-        "roughnessP5": 0.525,
-        "roughnessP95": 0.753,
-        "normalUnitLenMean": 1.0
+        "albedoMedianHex": "#898277",
+        "albedoLumP10": 121,
+        "albedoLumP90": 135,
+        "albedoLumSpan": 14,
+        "albedoLumStd": 7.82,
+        "roughnessMean": 0.532,
+        "roughnessP5": 0.463,
+        "roughnessP95": 0.58,
+        "roughnessStd": 0.038,
+        "normalUnitLenMean": 1.001
       },
       "seamRatio": {
         "albedo": {
-          "u": 1.01,
-          "v": 1.01
+          "u": 0.948,
+          "v": 1.098
         },
         "normal": {
-          "u": 1.011,
-          "v": 1.003
+          "u": 0.974,
+          "v": 0.997
         },
         "roughness": {
-          "u": 0.988,
-          "v": 1.016
+          "u": 0.981,
+          "v": 1.049
         }
       },
       "sourcePhotos": [
@@ -364,26 +394,33 @@
           "path": "public/v4/textures/stone_balustrade/stone_balustrade_albedo.png",
           "width": 1024,
           "height": 1024,
-          "bytes": 491700,
-          "sha256": "c409110035f3a591a9baac1271ef64e14b0297dc54fbf6fe6052a6e70862db66"
+          "bytes": 316868,
+          "sha256": "d296726fbf1efd100125d6eb0a2246ad4f4ccd6e603ae051991660a5d74cec56"
         },
         "normal": {
           "path": "public/v4/textures/stone_balustrade/stone_balustrade_normal.png",
           "width": 1024,
           "height": 1024,
-          "bytes": 2386554,
-          "sha256": "ce0cb53ce89dfb394765bf2cf034128063acacf83433cd1094d7c98ec1df4cc6"
+          "bytes": 1949938,
+          "sha256": "ab447b4fae35827c6afc3562b5c1b5f96ad032cdc3e834979297956a46e571ec"
         },
         "roughness": {
           "path": "public/v4/textures/stone_balustrade/stone_balustrade_roughness.png",
           "width": 1024,
           "height": 1024,
-          "bytes": 534394,
-          "sha256": "af468fdda7fbe02b7158c78cf1f77a324ddbc6700ac1f6956d430e92ee2af973"
+          "bytes": 423584,
+          "sha256": "a79f03a69805c6b7d33644a1a356cb4a27fa5cf94725bb60f4a1af6e2ad7ffa5"
+        },
+        "orm": {
+          "path": "public/v4/textures/stone_balustrade/stone_balustrade_orm.png",
+          "width": 1024,
+          "height": 1024,
+          "bytes": 525090,
+          "sha256": "2680046d66f046427ccc170294749936a1d6cdf53c9c2ea9ee68fa1d6393b2d6"
         }
       },
       "mapping": "1 UV repeat = 1.42 m (u, along panel) x 0.90 m (v, height). v 0-0.135 handrail (寻杖), 0.135-0.17 shadow neck, 0.17-0.885 carved panel (raised frame + recessed field with ruyi-cloud medallion, corner clouds, lotus petals), 0.885-1.0 plinth moulding. Frame band u<0.115 or u>0.885 is suitable for 望柱 plain-stone crops.",
-      "design": "Height-field carving: mirrored ruyi-cloud medallion with pearl, four corner cloud heads, side scrolls, top ruyi, seven lotus petals and a bead border; light warm-grey limestone palette, recess dirt, rain streaks, lichen, chips and cracks.",
+      "design": "M12 r2: same carving layout but relief amplitude cut to 0.155 and normal p95 33 deg (was 56); pale warm-grey palette (#aaa596 mean) with light recess dirt, faint rain streaks, subtle lichen; soft chips and cracks. Low contrast, no dark recess clouding.",
       "tags": [
         "balustrade",
         "carving",
@@ -394,37 +431,40 @@
       "normalConvention": "OpenGL (+Y up / green up), tangent space; flat = #8080FF",
       "tilingAxes": "u",
       "normalStats": {
-        "strength": 70.593,
-        "meanNz": 0.897,
-        "p95TiltDeg": 56.0,
-        "maxTiltDeg": 83.7
+        "strength": 40.725,
+        "meanNz": 0.962,
+        "p95TiltDeg": 33.0,
+        "maxTiltDeg": 72.6
       },
       "stats": {
         "albedoMeanSrgb": [
-          147,
-          140,
-          125
+          158,
+          152,
+          139
         ],
-        "albedoMedianHex": "#9e9889",
-        "albedoLumP10": 99,
-        "albedoLumP90": 167,
-        "roughnessMean": 0.673,
-        "roughnessP5": 0.545,
-        "roughnessP95": 0.831,
+        "albedoMedianHex": "#a49f90",
+        "albedoLumP10": 131,
+        "albedoLumP90": 165,
+        "albedoLumSpan": 35,
+        "albedoLumStd": 13.88,
+        "roughnessMean": 0.547,
+        "roughnessP5": 0.494,
+        "roughnessP95": 0.612,
+        "roughnessStd": 0.041,
         "normalUnitLenMean": 1.0
       },
       "seamRatio": {
         "albedo": {
-          "u": 1.035,
-          "v": 28.714
+          "u": 1.182,
+          "v": 21.313
         },
         "normal": {
-          "u": 1.012,
-          "v": 1.564
+          "u": 0.985,
+          "v": 1.726
         },
         "roughness": {
-          "u": 1.003,
-          "v": 1.179
+          "u": 1.069,
+          "v": 1.078
         }
       },
       "sourcePhotos": [
@@ -549,26 +589,33 @@
           "path": "public/v4/textures/cliff_rock/cliff_rock_albedo.png",
           "width": 2048,
           "height": 2048,
-          "bytes": 5699867,
-          "sha256": "a76a379326596545d6d106a5669caed9dfcde7bf94d16317171049aa70a21846"
+          "bytes": 4356045,
+          "sha256": "40096cfb9bd277f00337fd5b317cb382db6738e2b4aed8c86b37061ee1a3e7a0"
         },
         "normal": {
           "path": "public/v4/textures/cliff_rock/cliff_rock_normal.png",
           "width": 2048,
           "height": 2048,
-          "bytes": 9940605,
-          "sha256": "aa7543e7bf1d4f54b2a2215bec92ad93fccfb7b36b48750c9e01514b1841aaf1"
+          "bytes": 8840201,
+          "sha256": "b92aa0cdd6a07fc5a225abca05a2d4f06b0c1cb0e10f33486a09ea884a4e8b8f"
         },
         "roughness": {
           "path": "public/v4/textures/cliff_rock/cliff_rock_roughness.png",
           "width": 2048,
           "height": 2048,
-          "bytes": 1481160,
-          "sha256": "77c245c1032c7d00fe7a896b3e51c7a336865c1abb1968db4120d110f3b055c5"
+          "bytes": 1164070,
+          "sha256": "705597f7d1ca763b50ee9eca7b1e68c258fa875fbf2961d08991d89448d633e4"
+        },
+        "orm": {
+          "path": "public/v4/textures/cliff_rock/cliff_rock_orm.png",
+          "width": 2048,
+          "height": 2048,
+          "bytes": 1498739,
+          "sha256": "700babf4d21d6c9ef9af467cb0db75e24837b0a2e24626970b34849dc06ba3c0"
         }
       },
-      "mapping": "1 UV repeat = 4.0 m x 4.0 m. Stratified, fractured cliff face; tile both ways and rotate 90/180 degrees for variation. Good for cliff backdrop shells, boulders and retaining walls; optional triplanar mapping.",
-      "design": "Layered strata ridges + periodic Voronoi fracture blocks (two scales) + ridged fbm; ochre iron staining, dark vertical water streaks, pale lichen, crevice moss, quartz veins and deep crevice dirt.",
+      "mapping": "1 UV repeat = 4.0 m x 4.0 m. Neutral grey fractured granite cliff face; tile both ways and rotate 90/180 degrees for variation. Good for cliff backdrop shells, boulders and retaining walls; optional triplanar mapping.",
+      "design": "M12 r2: neutral grey granite (mean ~#7f7a6e), blocky Voronoi facets with partial masked joints (thinner), gentle strata ridges; subtle ochre warmth, faint water streaks, sparse lichen and crevice moss; normal p95 40 deg (was 62), roughness mean ~0.66.",
       "tags": [
         "cliff",
         "rock",
@@ -580,37 +627,40 @@
       "normalConvention": "OpenGL (+Y up / green up), tangent space; flat = #8080FF",
       "tilingAxes": "uv",
       "normalStats": {
-        "strength": 120.237,
-        "meanNz": 0.786,
-        "p95TiltDeg": 62.0,
-        "maxTiltDeg": 88.1
+        "strength": 109.244,
+        "meanNz": 0.918,
+        "p95TiltDeg": 40.0,
+        "maxTiltDeg": 85.3
       },
       "stats": {
         "albedoMeanSrgb": [
-          107,
-          100,
-          83
+          119,
+          114,
+          101
         ],
-        "albedoMedianHex": "#6c6554",
-        "albedoLumP10": 68,
-        "albedoLumP90": 125,
-        "roughnessMean": 0.783,
-        "roughnessP5": 0.71,
-        "roughnessP95": 0.859,
+        "albedoMedianHex": "#787366",
+        "albedoLumP10": 99,
+        "albedoLumP90": 124,
+        "albedoLumSpan": 25,
+        "albedoLumStd": 10.0,
+        "roughnessMean": 0.663,
+        "roughnessP5": 0.631,
+        "roughnessP95": 0.698,
+        "roughnessStd": 0.023,
         "normalUnitLenMean": 1.0
       },
       "seamRatio": {
         "albedo": {
-          "u": 1.221,
-          "v": 1.316
+          "u": 1.038,
+          "v": 0.949
         },
         "normal": {
-          "u": 0.296,
-          "v": 0.055
+          "u": 0.998,
+          "v": 0.986
         },
         "roughness": {
-          "u": 1.012,
-          "v": 0.956
+          "u": 0.975,
+          "v": 0.999
         }
       },
       "sourcePhotos": [
@@ -770,33 +820,33 @@
           "path": "public/v4/textures/moss_dirt/moss_dirt_albedo.png",
           "width": 1024,
           "height": 1024,
-          "bytes": 1218758,
-          "sha256": "8b183ef39fad433fc42bcea795104ff9ed7ec38ebd450b73ee174536bb111abe"
+          "bytes": 1093911,
+          "sha256": "c25be33e673c3b65b49f57a04f8a9e11d84067edb0af5ee830f1093bb3af05c2"
         },
         "normal": {
           "path": "public/v4/textures/moss_dirt/moss_dirt_normal.png",
           "width": 1024,
           "height": 1024,
-          "bytes": 2674388,
-          "sha256": "57bd9b6bce48f942d7e3707a55e6f338d894c46e39f788e3c6fa97f47fcdeab1"
+          "bytes": 2334700,
+          "sha256": "fa45c099c67a323246a1218c73f67f17bfa8fbdb30585440520afdeef209e3d7"
         },
         "roughness": {
           "path": "public/v4/textures/moss_dirt/moss_dirt_roughness.png",
           "width": 1024,
           "height": 1024,
-          "bytes": 367198,
-          "sha256": "d43be4caebbb8f996cbd701eb41bda8733df021dfde8851eb80b2b89cfe48ee9"
+          "bytes": 343222,
+          "sha256": "d6e98ef9dc175dd9088daf13bca0dc5ba311f886fda0233cec12ea2de9f40431"
         },
         "mask": {
           "path": "public/v4/textures/moss_dirt/moss_dirt_mask.png",
           "width": 1024,
           "height": 1024,
-          "bytes": 503960,
-          "sha256": "37345c4ae020cb213f6756ef31b7c8e7df0d6cb338bb3ac27f22aadd1b522893"
+          "bytes": 420813,
+          "sha256": "ccf314240d05066ab8b329ac9049c693a50aba59a4fd008546fd3103c0e71d8b"
         }
       },
       "mapping": "1 UV repeat = 1.5 m x 1.5 m. Opaque moss/soil ground cover; moss_dirt_mask.png is a grayscale coverage mask (255 = moss cover) for blending this set over stone/cliff in a shader. Tile both ways.",
-      "design": "Clumpy moss patches over damp soil: tufted green, yellow tips, dead leaves, small stones, damp dark soil; gives cliff edges / joints / crack fills vegetation detail.",
+      "design": "M12 r2: muted low-contrast moss/soil overlay: softened greens, subtle yellow tips, dead leaves, small stones, damp soil; normal p95 34 deg; roughness mean ~0.84. For cliff edges / joints / crack fills only (optional).",
       "tags": [
         "moss",
         "dirt",
@@ -807,37 +857,40 @@
       "normalConvention": "OpenGL (+Y up / green up), tangent space; flat = #8080FF",
       "tilingAxes": "uv",
       "normalStats": {
-        "strength": 61.926,
-        "meanNz": 0.802,
-        "p95TiltDeg": 56.0,
-        "maxTiltDeg": 78.1
+        "strength": 43.938,
+        "meanNz": 0.939,
+        "p95TiltDeg": 34.0,
+        "maxTiltDeg": 63.9
       },
       "stats": {
         "albedoMeanSrgb": [
-          65,
-          65,
-          38
+          76,
+          76,
+          53
         ],
-        "albedoMedianHex": "#3a3922",
-        "albedoLumP10": 37,
-        "albedoLumP90": 86,
-        "roughnessMean": 0.903,
-        "roughnessP5": 0.863,
-        "roughnessP95": 0.941,
+        "albedoMedianHex": "#474b32",
+        "albedoLumP10": 52,
+        "albedoLumP90": 91,
+        "albedoLumSpan": 40,
+        "albedoLumStd": 15.31,
+        "roughnessMean": 0.825,
+        "roughnessP5": 0.796,
+        "roughnessP95": 0.855,
+        "roughnessStd": 0.023,
         "normalUnitLenMean": 1.0
       },
       "seamRatio": {
         "albedo": {
-          "u": 1.007,
-          "v": 1.003
+          "u": 0.953,
+          "v": 0.979
         },
         "normal": {
-          "u": 0.992,
-          "v": 1.033
+          "u": 0.966,
+          "v": 1.015
         },
         "roughness": {
-          "u": 0.958,
-          "v": 1.005
+          "u": 0.964,
+          "v": 0.99
         }
       },
       "sourcePhotos": [
