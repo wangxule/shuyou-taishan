@@ -1,0 +1,20 @@
+# public/v4/textures-v4 — M15 real-photo-pixel granite pack
+
+New M15 pack (2026-12-19 16:39) built from hi-res real photos in docs/v2/references-m15 (29/39/61/70.jpg). **Albedo = direct photo pixels** (crop / rectified crop / patch-quilt), **normal + roughness derived from photo luminance detail**. M14 pack in ../textures is left untouched as the procedural/high-pass version.
+
+| id | px | repeat (u×v) | tiling | source |
+|---|---|---|---|---|
+| stair_tread_photo_a | 2048² | 1.6×1.6 m | uv | 29.jpg sunlit block tops |
+| stair_tread_photo_b | 2048² | 1.6×1.6 m | uv | 39.jpg wet winter stone |
+| stair_riser_photo | 1024² | 1.6×0.4 m | uv | 29/39 dark riser faces |
+| parapet_cap_photo | 2048×512 | 2.4×0.6 m | none (photo panel) | 70.jpg QUAD-rectified cap slab |
+| parapet_rubble_photo | 2048×1024 | 2.4×1.2 m | u | 61/70 rubble masonry |
+| paving_photo | 2048×1024 | 2.4×1.2 m | none (photo panel) | 61.jpg foreground paving |
+
+Files: `<id>/<id>_{albedo,normal,roughness,orm}.png`. Conventions same as M14: albedo sRGB; normal OpenGL +Y (normalTexture.scale=1.0); roughness linear L; orm R255/G=rough/B=0 (metallicRoughnessTexture + metallicFactor 1 + roughnessFactor 1).
+
+UV: world metres / repeatMeters. stair_tread a/b: per-block UV with hash offset (u=(lat+off)/1.6, v=(s+off)/1.6). riser: u=along width, v across riser height. rubble: u=s/2.4, v=(y-base)/1.2. cap/paving: non-seamless photo panels — map as strips with offsets.
+
+Previews/evidence: preview-grid.jpg, source-crops-m15.jpg, reference-crops/, textures-manifest.json (photoDerivation/sources incl. index URLs), docs/v2/M15_TEXTURES.md. Validator: scripts/v4/textures/validate_textures_v4.py → PASS (6 sets, 24 files, max seam 1.235).
+
+Licensing: third-party web media (Sohu/Baidu Baike/Qunar etc, see manifest fromurl/objurl); non-commercial research/demo only, all rights to original authors.
