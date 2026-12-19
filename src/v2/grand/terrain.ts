@@ -21,11 +21,21 @@ export function satelliteMercatorV(lat: number, latMin: number, latMax: number):
   return (top - here) / (top - bottom)
 }
 
-/** Build the 1:1 terrain mesh (same vertex ordering and triangulation as the DEM sampler in centerline.ts) with satellite UVs. */
+export interface TerrainBlendHint {
+  x: number
+  z: number
+  baseElevationM: number
+  radiusHintM: number
+}
+
+/** Build the 1:1 terrain mesh (same vertex ordering and triangulation as the DEM sampler in centerline.ts) with satellite UVs.
+ *  M8: optional blend hints smoothly pull the rendered DEM to anchor.baseElevationM inside radiusHintM
+ *  (full weight), easing back to the raw DEM by 2 x radius. */
 export function buildSatelliteTerrainGeometry(
   terrain: TerrainData,
   world: WorldData,
   corners: TerrainCorners | null,
+  blend?: TerrainBlendHint[] | null,
 ): THREE.BufferGeometry {
   const { width, height, heights, bbox } = terrain
   const count = width * height
@@ -62,6 +72,38 @@ export function buildSatelliteTerrainGeometry(
       uvs[i * 2 + 1] = satV
     }
   }
+  if (blend && blend.length > 0) {
+    for (let i = 0; i < count; i++) {
+      const x = positions[i * 3]
+      const y0 = positions[i * 3 + 1]
+      const z = positions[i * 3 + 2]
+      let weightSum = 0
+      let targetSum = 0
+      for (const hint of blend) {
+        const radius = hint.radiusHintM
+        const dx = x - hint.x
+        const dz = z - hint.z
+        if (dx > 2 * radius || dx < -2 * radius || dz > 2 * radius || dz < -2 * radius) continue
+        const d = Math.hypot(dx, dz)
+        if (d >= 2 * radius) continue
+        let w: number
+        if (d <= radius) {
+          w = 1
+        } else {
+          const t = (d - radius) / radius
+          w = 1 - t * t * (3 - 2 * t)
+        }
+        if (w <= 0) continue
+        weightSum += w
+        targetSum += w * hint.baseElevationM
+      }
+      if (weightSum > 0) {
+        const w = Math.min(1, weightSum)
+        positions[i * 3 + 1] = y0 + (targetSum / weightSum - y0) * w
+      }
+    }
+  }
+
   let p = 0
   for (let row = 0; row < height - 1; row++) {
     for (let col = 0; col < width - 1; col++) {
@@ -208,3 +250,4 @@ export function localToSatelliteUv(world: WorldData, corners: TerrainCorners | n
   return [u, satelliteMercatorV(lat, frame.bbox.latMin, frame.bbox.latMax)]
 }
 
+ 

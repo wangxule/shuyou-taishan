@@ -5,13 +5,13 @@ import { fmtInt } from '../data'
 import type { TerrainCorners } from '../useV2Data'
 import type { TerrainData, WorldData } from '../types'
 import { ElevationProfile } from './ElevationProfile'
-import { shortCameraName, shotsForStop } from './cinema'
-import { buildEssenceTour, essenceShotsFor, isEssenceStop, resolveInitialMode, timeAtDistance, type TourMode } from './essence'
-import { StopStage } from './StopStage'
+import { shortCameraName } from './cinema'
+import { buildEssenceTour, isEssenceStop, resolveInitialMode, timeAtDistance, type TourMode } from './essence'
 import { TourNarration } from './TourNarration'
 import { TourRoster } from './TourRoster'
-import { WalkWorld } from './WalkWorld'
-import { useTourAssets } from './useTourAssets'
+import { WalkWorld, type WalkDwellCamera } from './WalkWorld'
+import { useWorldCameras } from './worldCameras'
+import { resolveWorldCamera, worldFullShotCount, worldShotsFor, type WorldCinemaShot } from './worldCinema'
 import type { CenterlineRuntime, TourBeat, TourData, TourStop } from './types'
 
 const SPEEDS = [0.5, 1, 2] as const
@@ -147,21 +147,13 @@ export function TourPlayer({
           : tour.stops[tour.stops.length - 1] ?? null
   const chapter = activeStop ? tour.chapters.find((item) => item.id === activeStop.chapterId) ?? null : null
 
-  // Essence mode only loads the five dwell stops (current + upcoming), never
-  // the other 21 station GLBs; full mode keeps the original walk prefetch.
-  const essenceNextDwellId =
-    mode === 'essence'
-      ? essenceTour.timeline.find((beat) => beat.type === 'dwell' && beat.t0 > now + 0.01)?.stopId ?? null
-      : null
-  const essencePrefetchIds = useMemo(() => {
-    if (mode !== 'essence') return undefined
-    return essenceNextDwellId ? [essenceNextDwellId] : []
-  }, [mode, essenceNextDwellId])
-  let assetIndex: number | null = null
-  if (phase === 'dwell' && dwellIndex >= 0) assetIndex = dwellIndex
-  else if (mode === 'full' && phase === 'walk' && toIndex >= 0) assetIndex = toIndex
-  else if (mode === 'full' && phase === 'intro' && tour.stops.length > 0) assetIndex = 0
-  const { assets, retry: retryAsset } = useTourAssets(tour.stops, assetIndex, essencePrefetchIds)
+  // M8: dwell cameras come from public/v2/world/manifest.json camerasWorld and drive the
+  // same WalkWorld scene. No local GLB / StopStage; the unified world supplies the LOD0.
+  const worldCameras = useWorldCameras()
+  const fullShotCount = useMemo(
+    () => worldFullShotCount(worldCameras, fullTour.stops),
+    [worldCameras, fullTour.stops],
+  )
 
   const asideRef = useRef<HTMLElement | null>(null)
   useEffect(() => {
@@ -198,18 +190,12 @@ export function TourPlayer({
   }
   const remainingWalkM = phase === 'walk' ? Math.max(0, walkEnd - distance) : 0
 
-  // ── dwell cinematic shots: all layout cameras, 俯瞰 → 推近 → 穿门 / 入殿 ──
-  const dwellLayout = dwellStop ? assets.get(dwellStop.id)?.layout : undefined
-  const shots = useMemo(() => {
+  // ── dwell cinematic shots: world-space camerasWorld poses (single unified scene) ──
+  const shots = useMemo<WorldCinemaShot[]>(() => {
     if (!dwellStop) return []
-    const available = dwellLayout?.cameras?.map((camera) => camera.id) ?? null
-    return mode === 'essence'
-      ? essenceShotsFor(dwellStop.id, dwellStop.cameras, available)
-      : shotsForStop(dwellStop.id, dwellStop.cameras, available)
-  }, [dwellStop, dwellLayout, mode])
+    return worldShotsFor(dwellStop.id, worldCameras, mode)
+  }, [dwellStop, worldCameras, mode])
   const [cameraState, setCameraState] = useState<{ stopId: string; index: number } | null>(null)
-  const [cameraRequest, setCameraRequest] = useState<{ stopId: string; id: string; seq: number } | null>(null)
-  const cameraSeqRef = useRef(0)
   const manualStopRef = useRef<string | null>(null)
   const dwellSpan = dwellStop ? Math.max(0.1, dwellStop.departT - dwellStop.arriveT) : 1
   const autoShotIndex =
@@ -221,26 +207,20 @@ export function TourPlayer({
       ? Math.min(cameraState.index, Math.max(0, shots.length - 1))
       : autoShotIndex
   const currentShot = shots[shotIndex] ?? null
-  const cameraRequestForStop =
-    dwellStop && cameraRequest && cameraRequest.stopId === dwellStop.id
-      ? { id: cameraRequest.id, seq: cameraRequest.seq }
-      : null
-  const cameraLabel = (id: string): string => dwellLayout?.cameras?.find((camera) => camera.id === id)?.name ?? id
-  const shortShotName = currentShot ? shortCameraName(cameraLabel(currentShot.camera)) : ''
+  const currentCameraPose = dwellStop && currentShot ? resolveWorldCamera(worldCameras, dwellStop.id, currentShot) : null
+  const cameraNameForShot = (shot: WorldCinemaShot): string =>
+    (dwellStop ? resolveWorldCamera(worldCameras, dwellStop.id, shot)?.name : null) ?? shot.camera
+  const shortShotName = currentShot ? shortCameraName(currentCameraPose?.name ?? currentShot.camera) : ''
   const isManualShot = Boolean(dwellStop && manualStopRef.current === dwellStop.id)
 
-  const landOnShot = (index: number, markManual: boolean) => {
+  const chooseShot = (index: number) => {
     if (!dwellStop || shots.length === 0) return
-    const nextIndex = clamp(index, 0, shots.length - 1)
-    if (markManual) manualStopRef.current = dwellStop.id
-    setCameraState({ stopId: dwellStop.id, index: nextIndex })
-    cameraSeqRef.current += 1
-    setCameraRequest({ stopId: dwellStop.id, id: shots[nextIndex].camera, seq: cameraSeqRef.current })
+    manualStopRef.current = dwellStop.id
+    setCameraState({ stopId: dwellStop.id, index: clamp(index, 0, shots.length - 1) })
   }
-  const chooseShot = (index: number) => landOnShot(index, true)
   const resumeAuto = () => {
     manualStopRef.current = null
-    if (dwellStop) landOnShot(autoShotIndex, false)
+    if (dwellStop) setCameraState({ stopId: dwellStop.id, index: autoShotIndex })
   }
 
   // Reset a manual choice when leaving the dwell so a later revisit starts from the sequence again.
@@ -251,9 +231,7 @@ export function TourPlayer({
     }
   }, [phase])
 
-  // Advance the cinematic shot list with the dwell clock. The first frame adopts the shot
-  // matching the current time via initialCamera (no request), then each boundary requests
-  // the next layout camera through PilotViewer's tween.
+  // Advance the shot list with the dwell clock; changing shotIndex re-poses WalkWorld below.
   useEffect(() => {
     if (phase !== 'dwell' || !dwellStop || shots.length < 2) return
     if (manualStopRef.current === dwellStop.id) return
@@ -261,12 +239,27 @@ export function TourPlayer({
       setCameraState({ stopId: dwellStop.id, index: autoShotIndex })
       return
     }
-    if (autoShotIndex !== cameraState.index) {
-      setCameraState({ stopId: dwellStop.id, index: autoShotIndex })
-      cameraSeqRef.current += 1
-      setCameraRequest({ stopId: dwellStop.id, id: shots[autoShotIndex].camera, seq: cameraSeqRef.current })
-    }
+    if (autoShotIndex !== cameraState.index) setCameraState({ stopId: dwellStop.id, index: autoShotIndex })
   }, [phase, dwellStop, shots, autoShotIndex, cameraState])
+
+  // The current shot's world pose, handed to WalkWorld's dwellCamera: a new seq starts
+  // its 0.9 s in-scene camera fly (walk chase → shot, or shot → shot), same scene, no cut.
+  const [dwellCamera, setDwellCamera] = useState<WalkDwellCamera | null>(null)
+  const dwellSeqRef = useRef(0)
+  useEffect(() => {
+    if (phase !== 'dwell' || !dwellStop || !currentShot || !currentCameraPose) {
+      setDwellCamera(null)
+      return
+    }
+    dwellSeqRef.current += 1
+    setDwellCamera({
+      position: currentCameraPose.position,
+      target: currentCameraPose.target,
+      fov: currentCameraPose.fov,
+      seq: dwellSeqRef.current,
+    })
+  }, [phase, dwellStop, shotIndex, mode, currentShot, currentCameraPose])
+  const dwellWorldCamera = phase === 'dwell' ? dwellCamera : null
 
   // ── seeking ──
   const seekTo = useCallback(
@@ -586,22 +579,12 @@ export function TourPlayer({
       : tour.cableway?.name ?? '中天门索道'
     : null
   const nextIsCableway = nextTarget?.kind === 'cableway'
-  const isWorldPhase = phase === 'intro' || phase === 'walk' || phase === 'outro'
-  const walkMode = phase === 'walk' ? 'walk' : phase === 'outro' ? 'outro' : 'intro'
-
-  // Keep the world rendering for a moment after leaving it, so the outgoing zoom/fade
-  // actually crossfades with the incoming stop / cableway layer.
-  const [worldHold, setWorldHold] = useState(false)
-  useEffect(() => {
-    if (isWorldPhase) {
-      setWorldHold(false)
-      return
-    }
-    setWorldHold(true)
-    const timer = window.setTimeout(() => setWorldHold(false), 980)
-    return () => window.clearTimeout(timer)
-  }, [isWorldPhase, phase])
-  const worldActive = isWorldPhase || worldHold
+  // M8: the unified world stays mounted and rendered through intro / walk / dwell / outro.
+  // Walk mode is also the fallback camera while a dwell pose is not ready; dwellCamera then
+  // eases the same scene to the camerasWorld pose. Only the cableway beat hides the world.
+  const walkMode = phase === 'walk' || phase === 'dwell' ? 'walk' : phase === 'outro' ? 'outro' : 'intro'
+  const worldActive = phase !== 'cableway'
+  const focusStopId = phase === 'dwell' && dwellStop ? dwellStop.id : null
 
   // Mode switch keeps your place on the mountain: the same stop when the target
   // tour dwells there, otherwise the same distance along the aerial centerline.
@@ -622,6 +605,7 @@ export function TourPlayer({
       target = timeAtDistance(nextTour.timeline, distance) ?? 0
     }
     manualStopRef.current = null
+    setCameraState(null)
     pulseWarp(next === 'essence' ? '回到云上 · 精华' : '全山 26 站 · 全览')
     applyModeAndSeek(next, target)
   }
@@ -629,8 +613,9 @@ export function TourPlayer({
   return (
     <section
       id="tour-player"
-      className={'tour-player tour-player--' + phase + (phase === 'cableway' ? ' tour-player--cableway' : '') + + (mode === 'essence' ? ' tour-player--essence' : ' tour-player--full')}
+      className={'tour-player tour-player--' + phase + (phase === 'cableway' ? ' tour-player--cableway' : '') + (mode === 'essence' ? ' tour-player--essence' : ' tour-player--full')}
       data-mode={mode}
+      data-dwell-camera={dwellWorldCamera ? 'world' : 'none'}
       aria-label="红门朝圣自动游览播放器"
     >
       <div className="tour-modes" role="group" aria-label="游览模式">
@@ -656,12 +641,12 @@ export function TourPlayer({
             <span className="tour-mode__no">02</span>
             <span className="tour-mode__copy">
               <strong>全山 · 26 站</strong>
-              <small>26 站 139 镜全山巡礼 · {fmtClock(fullTour.totalDurationSec)}</small>
+              <small>26 站 {fullShotCount} 镜全山巡礼 · {fmtClock(fullTour.totalDurationSec)}</small>
             </span>
           </button>
         </div>
         <p className="tour-modes__hint">
-          {mode === 'essence' ? '先俯瞰泰山，再走进四处古建；想逐站点看，切到「全山 26 站」' : '全山 26 站、139 个镜头逐一停靠；想看云上精华，切回「精华 · 云上朝圣」'}
+          {mode === 'essence' ? '先俯瞰泰山，再走进四处古建；想逐站点看，切到「全山 26 站」' : '全山 26 站、' + fullShotCount + ' 个镜头逐一停靠；想看云上精华，切回「精华 · 云上朝圣」'}
         </p>
       </div>
 
@@ -683,21 +668,10 @@ export function TourPlayer({
             mode={walkMode}
             beatProgress={phase === 'intro' || phase === 'outro' ? beatFraction : 0}
             active={worldActive}
+            dwellCamera={dwellWorldCamera}
+            focusStopId={focusStopId}
           />
         </div>
-
-        {phase === 'dwell' && dwellStop && (
-          <div className="tour-player__pilot" key={dwellStop.id}>
-            <StopStage
-              stop={dwellStop}
-              asset={assets.get(dwellStop.id)}
-              initialCamera={currentShot?.camera ?? dwellStop.cameras[0]}
-              cameraRequest={cameraRequestForStop}
-              onCameraChange={() => undefined}
-              onRetry={() => retryAsset(dwellStop.id)}
-            />
-          </div>
-        )}
 
         {phase === 'cableway' && (
           <div className="tour-player__cable" key={cableNonce}>
@@ -731,6 +705,8 @@ export function TourPlayer({
                         data-shot-camera={currentShot.camera}
                         data-shot-role={currentShot.role}
                         data-shot-count={shots.length}
+                        data-shot-fov={currentCameraPose ? currentCameraPose.fov : ''}
+                        data-shot-world={currentCameraPose ? '1' : '0'}
                       >
                         <span className="tour-shotnow__role">{currentShot.role}</span>
                         <span className="tour-shotnow__no">镜头 {String(shotIndex + 1).padStart(2, '0')} / {String(shots.length).padStart(2, '0')}</span>
@@ -776,8 +752,8 @@ export function TourPlayer({
                           type="button"
                           className={'tour-shot' + (index === shotIndex ? ' is-active' : '')}
                           aria-pressed={index === shotIndex}
-                          aria-label={'镜头 ' + (index + 1) + '：' + shot.role + ' · ' + cameraLabel(shot.camera)}
-                          title={shot.role + ' · ' + cameraLabel(shot.camera)}
+                          aria-label={'镜头 ' + (index + 1) + '：' + shot.role + ' · ' + cameraNameForShot(shot)}
+                          title={shot.role + ' · ' + cameraNameForShot(shot)}
                           onClick={() => chooseShot(index)}
                         >
                           <span className="tour-shot__no">{String(index + 1).padStart(2, '0')}</span>

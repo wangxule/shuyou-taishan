@@ -2,7 +2,7 @@
 
 > **登泰山，见山河。** 从岱庙的晨钟到玉皇顶的云海，沿红门御道走过四章二十六处胜迹。
 
-[在线体验](https://wangxule.github.io/shuyou-taishan/) · [M6 云上朝圣](docs/v2/M6_GATE.md) · [M6 泰山基模](docs/v2/M6_WORLD.md) · [M5 电影镜头](docs/v2/M5_CINEMA.md) · [M4 验收](docs/v2/M4_GATE.md) · [首页实现记录](docs/v2/M4_HOME.md) · [红门朝圣升级](docs/v2/M4_TOUR.md) · [资料出处](docs/SOURCES.md) · [影像版权](docs/CREDITS.md)
+[在线体验](https://wangxule.github.io/shuyou-taishan/) · [M8 统一世界](docs/v2/M8_GATE.md) · [M8 方案](docs/v2/M8_PLAN.md) · [M6 云上朝圣](docs/v2/M6_GATE.md) · [M6 泰山基模](docs/v2/M6_WORLD.md) · [M5 电影镜头](docs/v2/M5_CINEMA.md) · [M4 验收](docs/v2/M4_GATE.md) · [首页实现记录](docs/v2/M4_HOME.md) · [红门朝圣升级](docs/v2/M4_TOUR.md) · [资料出处](docs/SOURCES.md) · [影像版权](docs/CREDITS.md)
 
 ![数游泰山首页](docs/v2/screenshots/m4-1440-home-hero.png)
 
@@ -15,7 +15,7 @@
 - **全山路线（`#/routes`）** — 7 条官方开放线路（4 乘车 + 3 徒步）与 3 条索道、10 组推荐组合，入口、时长、里程与来源一页查清。
 - **景点志（`#/atlas`）** — 26 处胜迹的详细讲解：山史典故、不可错过、行山贴士与逐条出处；支持章节筛选与搜索。
 - **影像志（`#/media`）** — 39 张实景照片、7 条视频与官方导游图，逐项附来源与版权说明。
-- **胜迹详情（`#/pilot/<id>`）** — 一处胜迹的独立页面：可环视的三维实景、观景视角、胜迹故事、到访小贴士与实景对照。
+- **胜迹详情（`#/pilot/<id>`）** — 同一座泰山里的三维近景：进入页面即聚焦该站 LOD0，周围仍是同一片山体、道路与邻近景点；下方是胜迹故事、到访小贴士与实景对照。
 
 ## 首页：从全景走进泰山
 
@@ -58,6 +58,8 @@ npm run validate   # 传统内容数据校验
 npm run validate:v2 # 1:1 世界 / 路线 / 样板校验
 npm run validate:batch # 26 站 layout / GLB / PBR / 视角 / 参考图全量校验
 npm run validate:tour # 自动游览时间线 / 26 站 / 索道数据校验
+npm run validate:placement # 26站世界放置清单 255 checks
+npm run validate:world # 世界LOD/清理几何/贴地trail 28k checks
 npm run typecheck
 ```
 

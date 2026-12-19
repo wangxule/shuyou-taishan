@@ -67,6 +67,25 @@ export interface GrandAnchor {
   focus: GrandFocus | null
   /** Approximate footprint span (m) from layout dimensionsM. */
   spanM: number
+  /** M8: model-local → world rotation around +Y (degrees, Three.js convention). 0 for legacy anchors. */
+  yawDeg?: number
+  /** M8: world-coordinate cleaned LOD GLBs (public-root-relative paths); null for legacy anchors. */
+  lod0Path?: string | null
+  lod1Path?: string | null
+  /** M8: world-space bounds of the cleaned station (for LOD0 proximity + label height). */
+  worldBounds?: { center: [number, number, number]; radiusM: number; min: [number, number, number] | null; max: [number, number, number] | null } | null
+  /** M8: world point used to project the DOM marker (defaults to y + 16). */
+  labelAnchor?: [number, number, number] | null
+  /** M8: alias stops (no own geometry) point at the owner zone whose LOD0/LOD1 is used instead. */
+  aliasOf?: string | null
+}
+
+/** Rotate a model-local offset around +Y into world axes (Three.js rotation.y convention). */
+export function localOffsetToWorld(offset: [number, number, number], yawDeg: number): [number, number, number] {
+  const r = (yawDeg * Math.PI) / 180
+  const c = Math.cos(r)
+  const s = Math.sin(r)
+  return [offset[0] * c + offset[2] * s, offset[1], -offset[0] * s + offset[2] * c]
 }
 
 function num(value: unknown): number | null {
@@ -248,3 +267,4 @@ export function stationFocusPose(anchor: GrandAnchor): { position: [number, numb
     fov: 42,
   }
 }
+ 

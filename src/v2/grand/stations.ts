@@ -15,6 +15,11 @@ export interface GrandStationStats {
   detailLoads: number
   requests: number
   errors: number
+  /** M8 unified layer extras (absent for the legacy detail layer). */
+  lod1Loaded?: number
+  lod1Total?: number
+  lod0Ids?: string[]
+  lod0Loading?: number
 }
 
 export interface GrandStationLayer {

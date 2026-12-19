@@ -1,5 +1,6 @@
 /** Assemble the shared grand-world scene (satellite terrain, atmosphere, city, stations, route) for hero and walk. */
 import * as THREE from 'three'
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
 import { Line2 } from 'three/addons/lines/Line2.js'
 import { LineGeometry } from 'three/addons/lines/LineGeometry.js'
 import { LineMaterial } from 'three/addons/lines/LineMaterial.js'
@@ -13,6 +14,8 @@ import { createGrandCity, type GrandCity } from './city'
 import { createGrandCloudSea, type GrandCloudSea } from './clouds'
 import { createGrandStationLayer, type GrandStationLayer } from './stations'
 import { applyTerrainReliefShader, buildSatelliteTerrainGeometry, sampleGrandTerrainHeight } from './terrain'
+import { createUnifiedSiteLayer } from '../unified/UnifiedSiteLayer'
+import type { UnifiedWorldAssets } from '../unified/worldAssets'
 import type { GrandMood } from './types'
 
 export interface GrandStageOptions {
@@ -28,6 +31,14 @@ export interface GrandStageOptions {
   showCity?: boolean
   showRoute?: boolean
   onWarn?: (message: string) => void
+  /** M8: unified placement anchors + world LOD assets + trail mesh. When absent the legacy (M6) stack is used. */
+  unified?: UnifiedWorldAssets | null
+  /** M8: anchors closer than this get their cleaned LOD0 (default 700; GrandWorld passes a larger radius). */
+  lod0Radius?: number
+  /** M8: max simultaneous LOD0 targets. */
+  maxLod0?: number
+  /** M8 fallback: hide LOD1 proxies closer than this to the camera (walk beats use 500 m). */
+  lod1NearHideRadius?: number
 }
 
 export interface GrandStage {
@@ -41,6 +52,9 @@ export interface GrandStage {
   terrainMesh: THREE.Mesh
   satelliteReady: boolean
   satelliteHd: boolean
+  /** M8: true when the scene runs on unified placement anchors + world LODs + trail mesh. */
+  unified: boolean
+  trailReady: boolean
   setMood: (mood: GrandMood, immediate?: boolean) => void
   update: (dt: number, camera: THREE.PerspectiveCamera, selectedId: string | null, preferredId?: string | null) => void
   setViewport: (width: number, height: number) => void
@@ -99,12 +113,38 @@ function createGrandEnvironment(renderer: THREE.WebGLRenderer): { texture: THREE
   }
 }
 
-/** Build the shared scene. Resolves once the satellite texture + station layouts are loaded. */
+async function loadTrailMesh(path: string): Promise<THREE.Object3D | null> {
+  try {
+    const response = await fetch(asset(path))
+    if (!response.ok) throw new Error('HTTP ' + response.status)
+    const buffer = await response.arrayBuffer()
+    const gltf = await new GLTFLoader().parseAsync(buffer, '')
+    gltf.scene.traverse((node) => {
+      const mesh = node as THREE.Mesh
+      if (!mesh.isMesh) return
+      mesh.frustumCulled = false
+      const materials = Array.isArray(mesh.material) ? mesh.material : [mesh.material]
+      for (const material of materials) {
+        if (!material) continue
+        material.polygonOffset = true
+        material.polygonOffsetFactor = -2
+        material.polygonOffsetUnits = -2
+      }
+    })
+    return gltf.scene
+  } catch (error) {
+    console.warn('[unified] trail mesh failed:', error instanceof Error ? error.message : String(error))
+    return null
+  }
+}
+
+/** Build the shared scene. Resolves once the satellite texture + station layouts (or unified assets) are loaded. */
 export async function createGrandStage(options: GrandStageOptions): Promise<GrandStage> {
   const { renderer, world, terrain, terrainCorners, routeLine, detailRadius } = options
+  const unified = options.unified ?? null
   const frame = terrainFrame(world)
   const [hydratedAnchors, satellite] = await Promise.all([
-    hydrateGrandAnchors(options.anchors),
+    unified ? Promise.resolve(unified.anchors) : hydrateGrandAnchors(options.anchors),
     loadSatelliteTexture(renderer),
   ])
   const anchors = hydratedAnchors
@@ -116,7 +156,7 @@ export async function createGrandStage(options: GrandStageOptions): Promise<Gran
   atmosphere.setMood(options.mood, true)
 
   // ── satellite-draped 1:1 DEM ──
-  const geometry = buildSatelliteTerrainGeometry(terrain, world, terrainCorners)
+  const geometry = buildSatelliteTerrainGeometry(terrain, world, terrainCorners, unified?.terrainAnchors ?? null)
   const material = new THREE.MeshStandardMaterial({
     color: satelliteTexture ? 0xffffff : 0x4d5a45,
     roughness: 0.97,
@@ -158,17 +198,38 @@ export async function createGrandStage(options: GrandStageOptions): Promise<Gran
   const clouds = createGrandCloudSea({ centerX: frame.centerX, centerZ: frame.centerZ })
   scene.add(clouds.group)
 
-  // ── 26 station beacons + lazy detail layer ──
-  const stations = createGrandStationLayer({ anchors, detailRadius })
+  // ── M8 unified site layer (all 26 LOD1 + near/selected LOD0) OR legacy beacons/detail ──
+  const stations = unified
+    ? createUnifiedSiteLayer({
+        anchors,
+        lod0Radius: options.lod0Radius ?? 700,
+        maxLod0: options.maxLod0 ?? 3,
+        lod1NearHideRadius: options.lod1NearHideRadius ?? 0,
+      })
+    : createGrandStationLayer({ anchors, detailRadius })
   scene.add(stations.group)
 
-  // ── route thread hugging the terrain ──
+  // ── M8: terrain-conforming trail mesh from the manifest replaces the +18 m line thread ──
+  let trailRoot: THREE.Object3D | null = null
+  let trailReady = false
+  if (unified?.trailPath && options.showRoute !== false) {
+    trailRoot = await loadTrailMesh(unified.trailPath)
+    if (trailRoot) {
+      trailRoot.name = 'UnifiedTrail'
+      scene.add(trailRoot)
+      trailReady = true
+    } else {
+      options.onWarn?.('trail.glb 未能载入，已退回线状路线。')
+    }
+  }
+
+  // ── legacy route thread (only when there is no unified trail mesh) ──
   const lineMaterials: LineMaterial[] = []
   const routeObjects: Array<Line2> = []
   const routeGeometries: LineGeometry[] = []
   const routeGroup = new THREE.Group()
   routeGroup.name = 'GrandRoute'
-  if (options.showRoute !== false && routeLine && routeLine.points.length > 1) {
+  if (!trailRoot && options.showRoute !== false && routeLine && routeLine.points.length > 1) {
     const positions: number[] = []
     for (const point of routeLine.points) {
       const surface = sampleGrandTerrainHeight(terrain, world, terrainCorners, point[0], point[2])
@@ -203,6 +264,8 @@ export async function createGrandStage(options: GrandStageOptions): Promise<Gran
     terrainMesh,
     satelliteReady: Boolean(satelliteTexture),
     satelliteHd: Boolean(satellite?.hd),
+    unified: Boolean(unified),
+    trailReady,
     setMood(mood: GrandMood, immediate = false) {
       atmosphere.setMood(mood, immediate)
     },
@@ -223,6 +286,17 @@ export async function createGrandStage(options: GrandStageOptions): Promise<Gran
       if (disposed) return
       disposed = true
       stations.dispose()
+      if (trailRoot) {
+        trailRoot.traverse((node) => {
+          const mesh = node as THREE.Mesh
+          if (!mesh.isMesh) return
+          mesh.geometry?.dispose()
+          const list = Array.isArray(mesh.material) ? mesh.material : mesh.material ? [mesh.material] : []
+          for (const item of list) item.dispose()
+        })
+        trailRoot.removeFromParent()
+        trailRoot = null
+      }
       city?.dispose()
       clouds.dispose()
       atmosphere.dispose()
@@ -244,3 +318,7 @@ export async function createGrandStage(options: GrandStageOptions): Promise<Gran
 
 
 
+ 
+ 
+ 
+ 

@@ -7,6 +7,7 @@ import type { TerrainCorners } from '../useV2Data'
 import type { Landmark, RouteLine, TerrainData, WorldData } from '../types'
 import { buildGrandAnchors, grandSitesFromLandmarks, stationFocusPose, type GrandAnchor } from './anchors'
 import { createGrandStage, type GrandStage } from './stage'
+import { loadUnifiedWorldAssets } from '../unified/worldAssets'
 import { GRAND_MOODS, GRAND_VIEWS, type GrandMood, type GrandViewId } from './types'
 import { grandViewPoses, type GrandCameraPose } from './views'
 
@@ -100,6 +101,7 @@ export function GrandWorld({
   const [uncontrolledSelected, setUncontrolledSelected] = useState<string | null>(null)
   const [ready, setReady] = useState(false)
   const [error, setError] = useState<string | null>(null)
+  const [unifiedAnchors, setUnifiedAnchors] = useState<GrandAnchor[] | null>(null)
   const readyCalledRef = useRef(false)
 
   const selected = selectedId !== undefined ? selectedId : uncontrolledSelected
@@ -120,11 +122,14 @@ export function GrandWorld({
   const prevSelectedRef = useRef<string | null>(selected)
   const prevViewRef = useRef<GrandViewId | null | undefined>(view)
 
-  const anchors = useMemo<GrandAnchor[]>(() => {
+  const legacyAnchors = useMemo<GrandAnchor[]>(() => {
     if (!world || !terrain) return []
     return buildGrandAnchors(grandSitesFromLandmarks(landmarks, world), terrain, world, terrainCorners)
   }, [landmarks, world, terrain, terrainCorners])
-  const anchorsRef = useRef(anchors)
+  // M8: the async stage build resolves placement-based anchors + world LODs; DOM markers (and the
+  // projection loop) switch to those once available. Before that, the legacy anchors keep the hero alive.
+  const anchors = unifiedAnchors && unifiedAnchors.length > 0 ? unifiedAnchors : legacyAnchors
+  const anchorsRef = useRef<GrandAnchor[]>(anchors)
   anchorsRef.current = anchors
 
   // ── selection / view / mood prop plumbing ──
@@ -286,9 +291,11 @@ export function GrandWorld({
         for (const anchor of anchorsRef.current) {
           const el = markerRefs.current[anchor.id]
           if (!el) continue
-          const tx = anchor.x
-          const ty = anchor.y + 16
-          const tz = anchor.z
+          // M8: unified anchors carry a world label point (above the cleaned station bounds).
+          const label = anchor.labelAnchor
+          const tx = label ? label[0] : anchor.x
+          const ty = label ? label[1] : anchor.y + 16
+          const tz = label ? label[2] : anchor.z
           const dx = tx - camera.position.x
           const dy = ty - camera.position.y
           const dz = tz - camera.position.z
@@ -425,12 +432,17 @@ export function GrandWorld({
         if (stage) {
           stage.update(dt, camera, selectedRef.current, undefined)
           const stats = stage.stations.stats()
-          const signature = (stats.detailId ?? '') + '|' + stats.detailState
+          const lod0Ids = stats.lod0Ids ?? stats.loadedIds
+          const lod1Loaded = stats.lod1Loaded ?? 0
+          const lod1Total = stats.lod1Total ?? 0
+          const signature = (stats.detailId ?? '') + '|' + stats.detailState + '|' + stats.loadedIds.join(',') + '|' + lod0Ids.join(',') + '|' + lod1Loaded + '/' + lod1Total
           if (signature !== prevDetailSignature) {
             prevDetailSignature = signature
             host.dataset.grandDetail = stats.detailId ?? ''
             host.dataset.grandDetailState = stats.detailState
             host.dataset.grandLoaded = stats.loadedIds.join(',')
+            host.dataset.grandLod0 = lod0Ids.join(',')
+            host.dataset.grandLod1 = lod1Loaded + '/' + lod1Total
           }
         }
         updateOverlay()
@@ -476,15 +488,21 @@ export function GrandWorld({
 
       void (async () => {
         try {
+          const unified = await loadUnifiedWorldAssets()
+          if (disposed) return
           const created = await createGrandStage({
             renderer,
             world,
             terrain,
             terrainCorners,
-            anchors: anchorsRef.current,
+            anchors: unified ? unified.anchors : anchorsRef.current,
             routeLine,
             mood: moodRef.current,
             detailRadius: 5200,
+            unified,
+            // selected station is always forced; at most 1 extra nearby LOD0 (focus views stay light)
+            lod0Radius: 900,
+            maxLod0: 2,
             onWarn: (message) => console.warn('[grand]', message),
           })
           if (disposed) {
@@ -493,6 +511,9 @@ export function GrandWorld({
           }
           stage = created
           host.dataset.grandSatellite = created.satelliteHd ? 'hd' : 'sd'
+          host.dataset.grandUnified = created.unified ? '1' : '0'
+          host.dataset.grandTrail = created.trailReady ? 'ready' : 'none'
+          setUnifiedAnchors(created.anchors)
           poses = grandViewPoses(created.frame, created.anchors)
           created.setViewport(width, height)
           Object.assign(window, {
@@ -600,3 +621,6 @@ export function GrandWorld({
     </div>
   )
 }
+
+
+

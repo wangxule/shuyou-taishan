@@ -1,0 +1,2563 @@
+{
+ "schemaVersion": "m8-world-assets-qa-1.0",
+ "generatedAt": "2026-12-19T00:40:01.979Z",
+ "complete": true,
+ "overall": {
+  "pass": true,
+  "checks": "17/17"
+ },
+ "checks": [
+  {
+   "id": "stops-count-26",
+   "ok": true,
+   "detail": "26 stops"
+  },
+  {
+   "id": "lod0-files-exist",
+   "ok": true,
+   "detail": "23 lod0 files"
+  },
+  {
+   "id": "lod1-files-exist",
+   "ok": true,
+   "detail": "23 lod1 files"
+  },
+  {
+   "id": "alias-stops-no-standalone-geometry",
+   "ok": true,
+   "detail": "yitianmen/shengxianfang/nantianmen share owner zone geometry"
+  },
+  {
+   "id": "anchors-equal-placement",
+   "ok": true,
+   "detail": "all anchors copied from world-placement.json"
+  },
+  {
+   "id": "trail-centerline-deviation<=0.3m",
+   "ok": true,
+   "detail": "max 0.2805 m over 873 centerline points"
+  },
+  {
+   "id": "trail-vertex-deviation<=0.3m",
+   "ok": true,
+   "detail": "max 0.2805 m"
+  },
+  {
+   "id": "lod1-total-triangle-budget",
+   "ok": true,
+   "detail": "158382 tris across 23 proxies"
+  },
+  {
+   "id": "lod1-excludes-ground-and-vegetation",
+   "ok": true,
+   "detail": "23 stops: ground pads + vegetation removed from LOD1 source node set"
+  },
+  {
+   "id": "lod1-bbox-retention>=0.88",
+   "ok": true,
+   "detail": "min 0.881"
+  },
+  {
+   "id": "lod0-total-smaller-than-source",
+   "ok": true,
+   "detail": "263.3 MB (original 26 GLBs ~301 MB)"
+  },
+  {
+   "id": "shibapan-lod0-debris-dropped",
+   "ok": true,
+   "detail": "5 floating debris nodes dropped; kept 9 nodes (stairs/landings/balustrades/archway/gate)"
+  },
+  {
+   "id": "lod0-override-names-valid",
+   "ok": true,
+   "detail": "all lod0ExcludedNodes are placement keep names"
+  },
+  {
+   "id": "terrain-blend-no-nantianmen-collapse",
+   "ok": true,
+   "detail": "Nantianmen band blended 1416 m vs raw DEM 1429.62 m (must stay within 20 m; current-hint collapse was 1302 vs 1430)"
+  },
+  {
+   "id": "terrain-blend-exclusions-recorded",
+   "ok": true,
+   "detail": "shengxianfang excluded from terrain anchors list"
+  },
+  {
+   "id": "terrain-blend-shibapan-fitted",
+   "ok": true,
+   "detail": "shibapan fitted hint 1249 m / r120 present: blended at anchor = 1249.0 m (anchor base 1146)"
+  },
+  {
+   "id": "clip-seam-fallback-all",
+   "ok": true,
+   "detail": "15/15 clip nodes failed seam check and were dropped -> global terrain"
+  }
+ ],
+ "clipSeamAnalysis": [
+  {
+   "id": "jingshiyu",
+   "nodes": [
+    "Terrain_Jingshiyu"
+   ],
+   "seam": [
+    {
+     "node": "Terrain_Jingshiyu",
+     "vertices": 3080,
+     "triangles": 5940,
+     "boundaryVertices": 218,
+     "boundaryEdges": 218,
+     "boundaryMeanAbsM": 4.95,
+     "boundaryP50AbsM": 5.16,
+     "boundaryMaxAbsM": 10.63,
+     "allP50AbsM": 6.5,
+     "allP90AbsM": 9.97,
+     "allP99AbsM": 12.34,
+     "within3mPct": 18.5,
+     "within8mPct": 69.6,
+     "threshold": {
+      "meanAbsM": 2,
+      "maxAbsM": 5,
+      "p50AbsM": 2,
+      "within3Pct": 80
+     },
+     "pass": false
+    }
+   ],
+   "threshold": {
+    "meanAbsM": 2,
+    "maxAbsM": 5,
+    "p50AbsM": 2,
+    "within3Pct": 80
+   },
+   "decision": "drop-fallback-global",
+   "note": "clip-corridor terrain seam check vs unified DEM failed -> per M8 plan, clip node dropped and core geometry kept on global terrain."
+  },
+  {
+   "id": "hutian",
+   "nodes": [
+    "Terrain_Hutian"
+   ],
+   "seam": [
+    {
+     "node": "Terrain_Hutian",
+     "vertices": 2679,
+     "triangles": 5152,
+     "boundaryVertices": 204,
+     "boundaryEdges": 204,
+     "boundaryMeanAbsM": 8.58,
+     "boundaryP50AbsM": 7.21,
+     "boundaryMaxAbsM": 21.81,
+     "allP50AbsM": 7.91,
+     "allP90AbsM": 14.5,
+     "allP99AbsM": 20.98,
+     "within3mPct": 1.1,
+     "within8mPct": 51.7,
+     "threshold": {
+      "meanAbsM": 2,
+      "maxAbsM": 5,
+      "p50AbsM": 2,
+      "within3Pct": 80
+     },
+     "pass": false
+    }
+   ],
+   "threshold": {
+    "meanAbsM": 2,
+    "maxAbsM": 5,
+    "p50AbsM": 2,
+    "within3Pct": 80
+   },
+   "decision": "drop-fallback-global",
+   "note": "clip-corridor terrain seam check vs unified DEM failed -> per M8 plan, clip node dropped and core geometry kept on global terrain."
+  },
+  {
+   "id": "huimaling",
+   "nodes": [
+    "HL_Terrain"
+   ],
+   "seam": [
+    {
+     "node": "HL_Terrain",
+     "vertices": 12642,
+     "triangles": 24832,
+     "boundaryVertices": 450,
+     "boundaryEdges": 450,
+     "boundaryMeanAbsM": 87.29,
+     "boundaryP50AbsM": 84.72,
+     "boundaryMaxAbsM": 131.96,
+     "allP50AbsM": 71.21,
+     "allP90AbsM": 111.37,
+     "allP99AbsM": 125.83,
+     "within3mPct": 0,
+     "within8mPct": 0,
+     "threshold": {
+      "meanAbsM": 2,
+      "maxAbsM": 5,
+      "p50AbsM": 2,
+      "within3Pct": 80
+     },
+     "pass": false
+    }
+   ],
+   "threshold": {
+    "meanAbsM": 2,
+    "maxAbsM": 5,
+    "p50AbsM": 2,
+    "within3Pct": 80
+   },
+   "decision": "drop-fallback-global",
+   "note": "clip-corridor terrain seam check vs unified DEM failed -> per M8 plan, clip node dropped and core geometry kept on global terrain."
+  },
+  {
+   "id": "zhongtianmen",
+   "nodes": [
+    "ZT_Terrain"
+   ],
+   "seam": [
+    {
+     "node": "ZT_Terrain",
+     "vertices": 20856,
+     "triangles": 41134,
+     "boundaryVertices": 576,
+     "boundaryEdges": 576,
+     "boundaryMeanAbsM": 12.05,
+     "boundaryP50AbsM": 7.02,
+     "boundaryMaxAbsM": 45.27,
+     "allP50AbsM": 7.07,
+     "allP90AbsM": 18.91,
+     "allP99AbsM": 36.9,
+     "within3mPct": 16.2,
+     "within8mPct": 59.9,
+     "threshold": {
+      "meanAbsM": 2,
+      "maxAbsM": 5,
+      "p50AbsM": 2,
+      "within3Pct": 80
+     },
+     "pass": false
+    }
+   ],
+   "threshold": {
+    "meanAbsM": 2,
+    "maxAbsM": 5,
+    "p50AbsM": 2,
+    "within3Pct": 80
+   },
+   "decision": "drop-fallback-global",
+   "note": "clip-corridor terrain seam check vs unified DEM failed -> per M8 plan, clip node dropped and core geometry kept on global terrain."
+  },
+  {
+   "id": "kuaihuosanli",
+   "nodes": [
+    "KH_Terrain"
+   ],
+   "seam": [
+    {
+     "node": "KH_Terrain",
+     "vertices": 12352,
+     "triangles": 24192,
+     "boundaryVertices": 510,
+     "boundaryEdges": 510,
+     "boundaryMeanAbsM": 27.71,
+     "boundaryP50AbsM": 26.64,
+     "boundaryMaxAbsM": 48.22,
+     "allP50AbsM": 17.8,
+     "allP90AbsM": 33.1,
+     "allP99AbsM": 43.86,
+     "within3mPct": 7,
+     "within8mPct": 17.4,
+     "threshold": {
+      "meanAbsM": 2,
+      "maxAbsM": 5,
+      "p50AbsM": 2,
+      "within3Pct": 80
+     },
+     "pass": false
+    }
+   ],
+   "threshold": {
+    "meanAbsM": 2,
+    "maxAbsM": 5,
+    "p50AbsM": 2,
+    "within3Pct": 80
+   },
+   "decision": "drop-fallback-global",
+   "note": "clip-corridor terrain seam check vs unified DEM failed -> per M8 plan, clip node dropped and core geometry kept on global terrain."
+  },
+  {
+   "id": "yunbuqiao",
+   "nodes": [
+    "Terrain_Yunbuqiao_Gorge"
+   ],
+   "seam": [
+    {
+     "node": "Terrain_Yunbuqiao_Gorge",
+     "vertices": 23384,
+     "triangles": 11692,
+     "boundaryVertices": 608,
+     "boundaryEdges": 306,
+     "boundaryMeanAbsM": 27.92,
+     "boundaryP50AbsM": 30.06,
+     "boundaryMaxAbsM": 38.68,
+     "allP50AbsM": 32.01,
+     "allP90AbsM": 37.16,
+     "allP99AbsM": 38.54,
+     "within3mPct": 0,
+     "within8mPct": 0,
+     "threshold": {
+      "meanAbsM": 2,
+      "maxAbsM": 5,
+      "p50AbsM": 2,
+      "within3Pct": 80
+     },
+     "pass": false
+    }
+   ],
+   "threshold": {
+    "meanAbsM": 2,
+    "maxAbsM": 5,
+    "p50AbsM": 2,
+    "within3Pct": 80
+   },
+   "decision": "drop-fallback-global",
+   "note": "clip-corridor terrain seam check vs unified DEM failed -> per M8 plan, clip node dropped and core geometry kept on global terrain."
+  },
+  {
+   "id": "wudafusong",
+   "nodes": [
+    "Terrain_Wudafusong_Slope"
+   ],
+   "seam": [
+    {
+     "node": "Terrain_Wudafusong_Slope",
+     "vertices": 21600,
+     "triangles": 10800,
+     "boundaryVertices": 584,
+     "boundaryEdges": 294,
+     "boundaryMeanAbsM": 17.25,
+     "boundaryP50AbsM": 22.26,
+     "boundaryMaxAbsM": 26.65,
+     "allP50AbsM": 22.11,
+     "allP90AbsM": 26.16,
+     "allP99AbsM": 27.08,
+     "within3mPct": 0,
+     "within8mPct": 9.9,
+     "threshold": {
+      "meanAbsM": 2,
+      "maxAbsM": 5,
+      "p50AbsM": 2,
+      "within3Pct": 80
+     },
+     "pass": false
+    }
+   ],
+   "threshold": {
+    "meanAbsM": 2,
+    "maxAbsM": 5,
+    "p50AbsM": 2,
+    "within3Pct": 80
+   },
+   "decision": "drop-fallback-global",
+   "note": "clip-corridor terrain seam check vs unified DEM failed -> per M8 plan, clip node dropped and core geometry kept on global terrain."
+  },
+  {
+   "id": "wangrensong",
+   "nodes": [
+    "Terrain_Wangrensong_Slope"
+   ],
+   "seam": [
+    {
+     "node": "Terrain_Wangrensong_Slope",
+     "vertices": 18496,
+     "triangles": 9248,
+     "boundaryVertices": 540,
+     "boundaryEdges": 272,
+     "boundaryMeanAbsM": 52.01,
+     "boundaryP50AbsM": 51.37,
+     "boundaryMaxAbsM": 59.95,
+     "allP50AbsM": 53.01,
+     "allP90AbsM": 57.7,
+     "allP99AbsM": 59.4,
+     "within3mPct": 0,
+     "within8mPct": 0,
+     "threshold": {
+      "meanAbsM": 2,
+      "maxAbsM": 5,
+      "p50AbsM": 2,
+      "within3Pct": 80
+     },
+     "pass": false
+    }
+   ],
+   "threshold": {
+    "meanAbsM": 2,
+    "maxAbsM": 5,
+    "p50AbsM": 2,
+    "within3Pct": 80
+   },
+   "decision": "drop-fallback-global",
+   "note": "clip-corridor terrain seam check vs unified DEM failed -> per M8 plan, clip node dropped and core geometry kept on global terrain."
+  },
+  {
+   "id": "chaoyangdong",
+   "nodes": [
+    "Terrain_Chaoyangdong_Foreground"
+   ],
+   "seam": [
+    {
+     "node": "Terrain_Chaoyangdong_Foreground",
+     "vertices": 7308,
+     "triangles": 3654,
+     "boundaryVertices": 364,
+     "boundaryEdges": 184,
+     "boundaryMeanAbsM": 19.98,
+     "boundaryP50AbsM": 20.94,
+     "boundaryMaxAbsM": 29.21,
+     "allP50AbsM": 15.61,
+     "allP90AbsM": 24.03,
+     "allP99AbsM": 27.43,
+     "within3mPct": 0,
+     "within8mPct": 0,
+     "threshold": {
+      "meanAbsM": 2,
+      "maxAbsM": 5,
+      "p50AbsM": 2,
+      "within3Pct": 80
+     },
+     "pass": false
+    }
+   ],
+   "threshold": {
+    "meanAbsM": 2,
+    "maxAbsM": 5,
+    "p50AbsM": 2,
+    "within3Pct": 80
+   },
+   "decision": "drop-fallback-global",
+   "note": "clip-corridor terrain seam check vs unified DEM failed -> per M8 plan, clip node dropped and core geometry kept on global terrain."
+  },
+  {
+   "id": "duisongshan",
+   "nodes": [
+    "Duisongshan_Terrain"
+   ],
+   "seam": [
+    {
+     "node": "Duisongshan_Terrain",
+     "vertices": 4464,
+     "triangles": 8662,
+     "boundaryVertices": 264,
+     "boundaryEdges": 264,
+     "boundaryMeanAbsM": 20.36,
+     "boundaryP50AbsM": 24.6,
+     "boundaryMaxAbsM": 34.16,
+     "allP50AbsM": 25.99,
+     "allP90AbsM": 44.31,
+     "allP99AbsM": 63.11,
+     "within3mPct": 4.3,
+     "within8mPct": 13.1,
+     "threshold": {
+      "meanAbsM": 2,
+      "maxAbsM": 5,
+      "p50AbsM": 2,
+      "within3Pct": 80
+     },
+     "pass": false
+    }
+   ],
+   "threshold": {
+    "meanAbsM": 2,
+    "maxAbsM": 5,
+    "p50AbsM": 2,
+    "within3Pct": 80
+   },
+   "decision": "drop-fallback-global",
+   "note": "clip-corridor terrain seam check vs unified DEM failed -> per M8 plan, clip node dropped and core geometry kept on global terrain."
+  },
+  {
+   "id": "shibapan",
+   "nodes": [
+    "Terrain_Gorge_Shibapan"
+   ],
+   "seam": [
+    {
+     "node": "Terrain_Gorge_Shibapan",
+     "vertices": 35855,
+     "triangles": 70800,
+     "boundaryVertices": 908,
+     "boundaryEdges": 908,
+     "boundaryMeanAbsM": 49,
+     "boundaryP50AbsM": 37.27,
+     "boundaryMaxAbsM": 182.5,
+     "allP50AbsM": 32.77,
+     "allP90AbsM": 84.44,
+     "allP99AbsM": 145.59,
+     "within3mPct": 4,
+     "within8mPct": 11.1,
+     "threshold": {
+      "meanAbsM": 2,
+      "maxAbsM": 5,
+      "p50AbsM": 2,
+      "within3Pct": 80
+     },
+     "pass": false
+    }
+   ],
+   "threshold": {
+    "meanAbsM": 2,
+    "maxAbsM": 5,
+    "p50AbsM": 2,
+    "within3Pct": 80
+   },
+   "decision": "drop-fallback-global",
+   "note": "clip-corridor terrain seam check vs unified DEM failed -> per M8 plan, clip node dropped and core geometry kept on global terrain."
+  },
+  {
+   "id": "tianjie",
+   "nodes": [
+    "Ground_天街"
+   ],
+   "seam": [
+    {
+     "node": "Ground_天街",
+     "vertices": 1152,
+     "triangles": 732,
+     "boundaryVertices": 28,
+     "boundaryEdges": 14,
+     "boundaryMeanAbsM": 17.74,
+     "boundaryP50AbsM": 8.31,
+     "boundaryMaxAbsM": 121.12,
+     "allP50AbsM": 86.98,
+     "allP90AbsM": 134.19,
+     "allP99AbsM": 150.37,
+     "within3mPct": 7.6,
+     "within8mPct": 9,
+     "threshold": {
+      "meanAbsM": 2,
+      "maxAbsM": 5,
+      "p50AbsM": 2,
+      "within3Pct": 80
+     },
+     "pass": false
+    }
+   ],
+   "threshold": {
+    "meanAbsM": 2,
+    "maxAbsM": 5,
+    "p50AbsM": 2,
+    "within3Pct": 80
+   },
+   "decision": "drop-fallback-global",
+   "note": "clip-corridor terrain seam check vs unified DEM failed -> per M8 plan, clip node dropped and core geometry kept on global terrain."
+  },
+  {
+   "id": "wuyueduzun",
+   "nodes": [
+    "Terrain_Daiding_Summit"
+   ],
+   "seam": [
+    {
+     "node": "Terrain_Daiding_Summit",
+     "vertices": 11128,
+     "triangles": 21836,
+     "boundaryVertices": 418,
+     "boundaryEdges": 418,
+     "boundaryMeanAbsM": 32.27,
+     "boundaryP50AbsM": 33.51,
+     "boundaryMaxAbsM": 123.21,
+     "allP50AbsM": 20.94,
+     "allP90AbsM": 39.42,
+     "allP99AbsM": 79.13,
+     "within3mPct": 8.8,
+     "within8mPct": 20,
+     "threshold": {
+      "meanAbsM": 2,
+      "maxAbsM": 5,
+      "p50AbsM": 2,
+      "within3Pct": 80
+     },
+     "pass": false
+    }
+   ],
+   "threshold": {
+    "meanAbsM": 2,
+    "maxAbsM": 5,
+    "p50AbsM": 2,
+    "within3Pct": 80
+   },
+   "decision": "drop-fallback-global",
+   "note": "clip-corridor terrain seam check vs unified DEM failed -> per M8 plan, clip node dropped and core geometry kept on global terrain."
+  },
+  {
+   "id": "yuhuangding",
+   "nodes": [
+    "Terrain_Tianzhu_Peak"
+   ],
+   "seam": [
+    {
+     "node": "Terrain_Tianzhu_Peak",
+     "vertices": 13338,
+     "triangles": 26216,
+     "boundaryVertices": 458,
+     "boundaryEdges": 458,
+     "boundaryMeanAbsM": 46.72,
+     "boundaryP50AbsM": 44,
+     "boundaryMaxAbsM": 148.56,
+     "allP50AbsM": 14.19,
+     "allP90AbsM": 62.51,
+     "allP99AbsM": 102.42,
+     "within3mPct": 13.8,
+     "within8mPct": 33.8,
+     "threshold": {
+      "meanAbsM": 2,
+      "maxAbsM": 5,
+      "p50AbsM": 2,
+      "within3Pct": 80
+     },
+     "pass": false
+    }
+   ],
+   "threshold": {
+    "meanAbsM": 2,
+    "maxAbsM": 5,
+    "p50AbsM": 2,
+    "within3Pct": 80
+   },
+   "decision": "drop-fallback-global",
+   "note": "clip-corridor terrain seam check vs unified DEM failed -> per M8 plan, clip node dropped and core geometry kept on global terrain."
+  },
+  {
+   "id": "riguanfeng",
+   "nodes": [
+    "Terrain_Riguan_Peak"
+   ],
+   "seam": [
+    {
+     "node": "Terrain_Riguan_Peak",
+     "vertices": 13572,
+     "triangles": 26680,
+     "boundaryVertices": 462,
+     "boundaryEdges": 462,
+     "boundaryMeanAbsM": 80.1,
+     "boundaryP50AbsM": 90.45,
+     "boundaryMaxAbsM": 184.2,
+     "allP50AbsM": 13.18,
+     "allP90AbsM": 81.45,
+     "allP99AbsM": 129.25,
+     "within3mPct": 15.5,
+     "within8mPct": 34.5,
+     "threshold": {
+      "meanAbsM": 2,
+      "maxAbsM": 5,
+      "p50AbsM": 2,
+      "within3Pct": 80
+     },
+     "pass": false
+    }
+   ],
+   "threshold": {
+    "meanAbsM": 2,
+    "maxAbsM": 5,
+    "p50AbsM": 2,
+    "within3Pct": 80
+   },
+   "decision": "drop-fallback-global",
+   "note": "clip-corridor terrain seam check vs unified DEM failed -> per M8 plan, clip node dropped and core geometry kept on global terrain."
+  }
+ ],
+ "clipDecision": {
+  "rule": "boundary (welded, open-edge) vertices vs unified DEM: pass if mean|Δ|<=2m && p50<=2m && max<=5m; otherwise fallback per M8 plan: drop clip node, keep core on global terrain",
+  "result": [
+   {
+    "id": "jingshiyu",
+    "decision": "drop-fallback-global",
+    "seam": [
+     {
+      "node": "Terrain_Jingshiyu",
+      "boundaryMeanAbsM": 4.95,
+      "boundaryMaxAbsM": 10.63,
+      "pass": false
+     }
+    ]
+   },
+   {
+    "id": "hutian",
+    "decision": "drop-fallback-global",
+    "seam": [
+     {
+      "node": "Terrain_Hutian",
+      "boundaryMeanAbsM": 8.58,
+      "boundaryMaxAbsM": 21.81,
+      "pass": false
+     }
+    ]
+   },
+   {
+    "id": "huimaling",
+    "decision": "drop-fallback-global",
+    "seam": [
+     {
+      "node": "HL_Terrain",
+      "boundaryMeanAbsM": 87.29,
+      "boundaryMaxAbsM": 131.96,
+      "pass": false
+     }
+    ]
+   },
+   {
+    "id": "zhongtianmen",
+    "decision": "drop-fallback-global",
+    "seam": [
+     {
+      "node": "ZT_Terrain",
+      "boundaryMeanAbsM": 12.05,
+      "boundaryMaxAbsM": 45.27,
+      "pass": false
+     }
+    ]
+   },
+   {
+    "id": "kuaihuosanli",
+    "decision": "drop-fallback-global",
+    "seam": [
+     {
+      "node": "KH_Terrain",
+      "boundaryMeanAbsM": 27.71,
+      "boundaryMaxAbsM": 48.22,
+      "pass": false
+     }
+    ]
+   },
+   {
+    "id": "yunbuqiao",
+    "decision": "drop-fallback-global",
+    "seam": [
+     {
+      "node": "Terrain_Yunbuqiao_Gorge",
+      "boundaryMeanAbsM": 27.92,
+      "boundaryMaxAbsM": 38.68,
+      "pass": false
+     }
+    ]
+   },
+   {
+    "id": "wudafusong",
+    "decision": "drop-fallback-global",
+    "seam": [
+     {
+      "node": "Terrain_Wudafusong_Slope",
+      "boundaryMeanAbsM": 17.25,
+      "boundaryMaxAbsM": 26.65,
+      "pass": false
+     }
+    ]
+   },
+   {
+    "id": "wangrensong",
+    "decision": "drop-fallback-global",
+    "seam": [
+     {
+      "node": "Terrain_Wangrensong_Slope",
+      "boundaryMeanAbsM": 52.01,
+      "boundaryMaxAbsM": 59.95,
+      "pass": false
+     }
+    ]
+   },
+   {
+    "id": "chaoyangdong",
+    "decision": "drop-fallback-global",
+    "seam": [
+     {
+      "node": "Terrain_Chaoyangdong_Foreground",
+      "boundaryMeanAbsM": 19.98,
+      "boundaryMaxAbsM": 29.21,
+      "pass": false
+     }
+    ]
+   },
+   {
+    "id": "duisongshan",
+    "decision": "drop-fallback-global",
+    "seam": [
+     {
+      "node": "Duisongshan_Terrain",
+      "boundaryMeanAbsM": 20.36,
+      "boundaryMaxAbsM": 34.16,
+      "pass": false
+     }
+    ]
+   },
+   {
+    "id": "shibapan",
+    "decision": "drop-fallback-global",
+    "seam": [
+     {
+      "node": "Terrain_Gorge_Shibapan",
+      "boundaryMeanAbsM": 49,
+      "boundaryMaxAbsM": 182.5,
+      "pass": false
+     }
+    ]
+   },
+   {
+    "id": "tianjie",
+    "decision": "drop-fallback-global",
+    "seam": [
+     {
+      "node": "Ground_天街",
+      "boundaryMeanAbsM": 17.74,
+      "boundaryMaxAbsM": 121.12,
+      "pass": false
+     }
+    ]
+   },
+   {
+    "id": "wuyueduzun",
+    "decision": "drop-fallback-global",
+    "seam": [
+     {
+      "node": "Terrain_Daiding_Summit",
+      "boundaryMeanAbsM": 32.27,
+      "boundaryMaxAbsM": 123.21,
+      "pass": false
+     }
+    ]
+   },
+   {
+    "id": "yuhuangding",
+    "decision": "drop-fallback-global",
+    "seam": [
+     {
+      "node": "Terrain_Tianzhu_Peak",
+      "boundaryMeanAbsM": 46.72,
+      "boundaryMaxAbsM": 148.56,
+      "pass": false
+     }
+    ]
+   },
+   {
+    "id": "riguanfeng",
+    "decision": "drop-fallback-global",
+    "seam": [
+     {
+      "node": "Terrain_Riguan_Peak",
+      "boundaryMeanAbsM": 80.1,
+      "boundaryMaxAbsM": 184.2,
+      "pass": false
+     }
+    ]
+   }
+  ],
+  "fallbackCount": 15,
+  "note": "All 17 declared clip-corridor stops failed the boundary seam check against the 512x512 DEM; clip terrain is dropped for every stop. Global terrain is used everywhere; see terrain-anchors.json for the base-vs-DEM blend hints."
+ },
+ "baseElevationVsDem": [
+  {
+   "id": "daimiao",
+   "anchor": {
+    "x": 0,
+    "z": 0,
+    "baseElevationM": 154,
+    "yawDeg": 7.2
+   },
+   "demAtAnchorM": 157.44,
+   "baseMinusDemM": -3.44,
+   "territory": "global",
+   "terrainPolicyDeclared": "global",
+   "blendRadiusHintM": 49
+  },
+  {
+   "id": "daizongfang",
+   "anchor": {
+    "x": -0.79,
+    "z": -619.26,
+    "baseElevationM": 164,
+    "yawDeg": 0
+   },
+   "demAtAnchorM": 170.84,
+   "baseMinusDemM": -6.84,
+   "territory": "global",
+   "terrainPolicyDeclared": "global",
+   "blendRadiusHintM": 57
+  },
+  {
+   "id": "guandimiao",
+   "anchor": {
+    "x": -211.82,
+    "z": -1571,
+    "baseElevationM": 229,
+    "yawDeg": 0
+   },
+   "demAtAnchorM": 227.01,
+   "baseMinusDemM": 1.99,
+   "territory": "global",
+   "terrainPolicyDeclared": "global",
+   "blendRadiusHintM": 45
+  },
+  {
+   "id": "yitianmen",
+   "anchor": {
+    "x": -246.96,
+    "z": -1783.59,
+    "baseElevationM": 240,
+    "yawDeg": 0
+   },
+   "demAtAnchorM": 255.35,
+   "baseMinusDemM": -15.35,
+   "territory": "global",
+   "terrainPolicyDeclared": "global",
+   "blendRadiusHintM": 78
+  },
+  {
+   "id": "hongmengong",
+   "anchor": {
+    "x": -259.45,
+    "z": -1780.47,
+    "baseElevationM": 243,
+    "yawDeg": 0
+   },
+   "demAtAnchorM": 257.15,
+   "baseMinusDemM": -14.15,
+   "territory": "global",
+   "terrainPolicyDeclared": "global",
+   "blendRadiusHintM": 75
+  },
+  {
+   "id": "wanxianlou",
+   "anchor": {
+    "x": -399.77,
+    "z": -2143.89,
+    "baseElevationM": 295,
+    "yawDeg": 0
+   },
+   "demAtAnchorM": 289.8,
+   "baseMinusDemM": 5.2,
+   "territory": "global",
+   "terrainPolicyDeclared": "global",
+   "blendRadiusHintM": 53
+  },
+  {
+   "id": "doumugong",
+   "anchor": {
+    "x": -735.25,
+    "z": -2923.02,
+    "baseElevationM": 380,
+    "yawDeg": 0
+   },
+   "demAtAnchorM": 385.98,
+   "baseMinusDemM": -5.98,
+   "territory": "global",
+   "terrainPolicyDeclared": "global",
+   "blendRadiusHintM": 55
+  },
+  {
+   "id": "jingshiyu",
+   "anchor": {
+    "x": -623.44,
+    "z": -3363.72,
+    "baseElevationM": 452,
+    "yawDeg": 0
+   },
+   "demAtAnchorM": 459.09,
+   "baseMinusDemM": -7.09,
+   "territory": "global",
+   "terrainPolicyDeclared": "clip-corridor",
+   "blendRadiusHintM": 58
+  },
+  {
+   "id": "hutian",
+   "anchor": {
+    "x": -1401,
+    "z": -4395.02,
+    "baseElevationM": 665,
+    "yawDeg": 0
+   },
+   "demAtAnchorM": 657.58,
+   "baseMinusDemM": 7.42,
+   "territory": "global",
+   "terrainPolicyDeclared": "clip-corridor",
+   "blendRadiusHintM": 59
+  },
+  {
+   "id": "huimaling",
+   "anchor": {
+    "x": -1515.97,
+    "z": -4511.92,
+    "baseElevationM": 669,
+    "yawDeg": 0
+   },
+   "demAtAnchorM": 716.68,
+   "baseMinusDemM": -47.68,
+   "territory": "global",
+   "terrainPolicyDeclared": "clip-corridor",
+   "blendRadiusHintM": 159
+  },
+  {
+   "id": "zhongtianmen",
+   "anchor": {
+    "x": -1441.45,
+    "z": -4891.01,
+    "baseElevationM": 843,
+    "yawDeg": 0
+   },
+   "demAtAnchorM": 839.08,
+   "baseMinusDemM": 3.92,
+   "territory": "global",
+   "terrainPolicyDeclared": "clip-corridor",
+   "blendRadiusHintM": 50
+  },
+  {
+   "id": "kuaihuosanli",
+   "anchor": {
+    "x": -1525.54,
+    "z": -5279.13,
+    "baseElevationM": 840,
+    "yawDeg": 0
+   },
+   "demAtAnchorM": 828.44,
+   "baseMinusDemM": 11.56,
+   "territory": "global",
+   "terrainPolicyDeclared": "clip-corridor",
+   "blendRadiusHintM": 69
+  },
+  {
+   "id": "yunbuqiao",
+   "anchor": {
+    "x": -1609.62,
+    "z": -5667.26,
+    "baseElevationM": 892,
+    "yawDeg": 0
+   },
+   "demAtAnchorM": 924.23,
+   "baseMinusDemM": -32.23,
+   "territory": "global",
+   "terrainPolicyDeclared": "clip-corridor",
+   "blendRadiusHintM": 121
+  },
+  {
+   "id": "wudafusong",
+   "anchor": {
+    "x": -1624.58,
+    "z": -5710.39,
+    "baseElevationM": 914,
+    "yawDeg": 0
+   },
+   "demAtAnchorM": 936.34,
+   "baseMinusDemM": -22.34,
+   "territory": "global",
+   "terrainPolicyDeclared": "clip-corridor",
+   "blendRadiusHintM": 96
+  },
+  {
+   "id": "wangrensong",
+   "anchor": {
+    "x": -1690.01,
+    "z": -5736.16,
+    "baseElevationM": 920,
+    "yawDeg": 0
+   },
+   "demAtAnchorM": 975.01,
+   "baseMinusDemM": -55.01,
+   "territory": "global",
+   "terrainPolicyDeclared": "clip-corridor",
+   "blendRadiusHintM": 178
+  },
+  {
+   "id": "chaoyangdong",
+   "anchor": {
+    "x": -1757.41,
+    "z": -5741.63,
+    "baseElevationM": 1000,
+    "yawDeg": 0
+   },
+   "demAtAnchorM": 991.1,
+   "baseMinusDemM": 8.9,
+   "territory": "global",
+   "terrainPolicyDeclared": "clip-corridor",
+   "blendRadiusHintM": 62
+  },
+  {
+   "id": "duisongshan",
+   "anchor": {
+    "x": -1887.12,
+    "z": -6135.26,
+    "baseElevationM": 1110.3,
+    "yawDeg": 0
+   },
+   "demAtAnchorM": 1116.21,
+   "baseMinusDemM": -5.91,
+   "territory": "global",
+   "terrainPolicyDeclared": "clip-corridor",
+   "blendRadiusHintM": 55
+  },
+  {
+   "id": "shibapan",
+   "anchor": {
+    "x": -2189.646,
+    "z": -6472.635,
+    "baseElevationM": 1146,
+    "yawDeg": 27.909
+   },
+   "demAtAnchorM": 1274.67,
+   "baseMinusDemM": -128.67,
+   "territory": "global",
+   "terrainPolicyDeclared": "clip-corridor",
+   "blendRadiusHintM": 120
+  },
+  {
+   "id": "shengxianfang",
+   "anchor": {
+    "x": -2259.5,
+    "z": -6649.76,
+    "baseElevationM": 1341,
+    "yawDeg": 0
+   },
+   "demAtAnchorM": 1390.79,
+   "baseMinusDemM": -49.79,
+   "territory": "clip-corridor",
+   "terrainPolicyDeclared": "clip-corridor",
+   "blendRadiusHintM": 0
+  },
+  {
+   "id": "nantianmen",
+   "anchor": {
+    "x": -2359.4,
+    "z": -6741.72,
+    "baseElevationM": 1416,
+    "yawDeg": 0
+   },
+   "demAtAnchorM": 1426.78,
+   "baseMinusDemM": -10.78,
+   "territory": "clip-corridor",
+   "terrainPolicyDeclared": "clip-corridor",
+   "blendRadiusHintM": 67
+  },
+  {
+   "id": "tianjie",
+   "anchor": {
+    "x": -2168.13,
+    "z": -6734.48,
+    "baseElevationM": 1450,
+    "yawDeg": 0
+   },
+   "demAtAnchorM": 1444.88,
+   "baseMinusDemM": 5.12,
+   "territory": "global",
+   "terrainPolicyDeclared": "clip-corridor",
+   "blendRadiusHintM": 53
+  },
+  {
+   "id": "bixiaci",
+   "anchor": {
+    "x": -1937.64,
+    "z": -6754.47,
+    "baseElevationM": 1477,
+    "yawDeg": 0
+   },
+   "demAtAnchorM": 1474.03,
+   "baseMinusDemM": 2.97,
+   "territory": "global",
+   "terrainPolicyDeclared": "global",
+   "blendRadiusHintM": 47
+  },
+  {
+   "id": "tangmoya",
+   "anchor": {
+    "x": -1900.32,
+    "z": -6809.97,
+    "baseElevationM": 1490,
+    "yawDeg": 0
+   },
+   "demAtAnchorM": 1492.1,
+   "baseMinusDemM": -2.1,
+   "territory": "global",
+   "terrainPolicyDeclared": "global",
+   "blendRadiusHintM": 45
+  },
+  {
+   "id": "wuyueduzun",
+   "anchor": {
+    "x": -1897.8,
+    "z": -6884.29,
+    "baseElevationM": 1511,
+    "yawDeg": 0
+   },
+   "demAtAnchorM": 1507.87,
+   "baseMinusDemM": 3.13,
+   "territory": "global",
+   "terrainPolicyDeclared": "clip-corridor",
+   "blendRadiusHintM": 48
+  },
+  {
+   "id": "yuhuangding",
+   "anchor": {
+    "x": -1935.38,
+    "z": -6914.75,
+    "baseElevationM": 1532.7,
+    "yawDeg": 0
+   },
+   "demAtAnchorM": 1517.34,
+   "baseMinusDemM": 15.36,
+   "territory": "global",
+   "terrainPolicyDeclared": "clip-corridor",
+   "blendRadiusHintM": 78
+  },
+  {
+   "id": "riguanfeng",
+   "anchor": {
+    "x": -1697.49,
+    "z": -6827.6,
+    "baseElevationM": 1534,
+    "yawDeg": 0
+   },
+   "demAtAnchorM": 1516.91,
+   "baseMinusDemM": 17.09,
+   "territory": "global",
+   "terrainPolicyDeclared": "clip-corridor",
+   "blendRadiusHintM": 83
+  }
+ ],
+ "perStop": [
+  {
+   "id": "daimiao",
+   "aliasOf": null,
+   "keptNodes": 32,
+   "droppedNodes": [],
+   "sourceTris": 467081,
+   "lod0Tris": 467081,
+   "lod1Tris": 5056,
+   "lod1Error": 0.0399,
+   "lod1Flags": "LockBorder,Prune",
+   "lod1Nodes": 30,
+   "lod1ExcludedNodes": [
+    "Ground_岱庙",
+    "Vegetation_古柏古槐"
+   ],
+   "lod1BboxKeep": 0.994,
+   "lod0Bytes": 31321916,
+   "lod1Bytes": 310012,
+   "bboxWorld": {
+    "min": [
+     -142.841,
+     153.561,
+     -216.084
+    ],
+    "max": [
+     157.95,
+     178.202,
+     335.683
+    ],
+    "radiusM": 314.46
+   },
+   "focusCameraId": "hero"
+  },
+  {
+   "id": "daizongfang",
+   "aliasOf": null,
+   "keptNodes": 11,
+   "droppedNodes": [],
+   "sourceTris": 29818,
+   "lod0Tris": 29818,
+   "lod1Tris": 5474,
+   "lod1Error": 0.0123,
+   "lod1Flags": "LockBorder,Prune (bbox-retry 6000)",
+   "lod1Nodes": 8,
+   "lod1ExcludedNodes": [
+    "Site_Daizongfang_Platform",
+    "Vegetation_Daizongfang_Cypress",
+    "Vegetation_LeafCards_cypress"
+   ],
+   "lod1BboxKeep": 1.001,
+   "lod0Bytes": 6022976,
+   "lod1Bytes": 447272,
+   "bboxWorld": {
+    "min": [
+     -19.231,
+     163.6,
+     -642.26
+    ],
+    "max": [
+     17.658,
+     175.646,
+     -596.26
+    ],
+    "radiusM": 30.09
+   },
+   "focusCameraId": "hero"
+  },
+  {
+   "id": "guandimiao",
+   "aliasOf": null,
+   "keptNodes": 37,
+   "droppedNodes": [],
+   "sourceTris": 117954,
+   "lod0Tris": 117954,
+   "lod1Tris": 27136,
+   "lod1Error": 0.0386,
+   "lod1Flags": "LockBorder,Prune",
+   "lod1Nodes": 33,
+   "lod1ExcludedNodes": [
+    "Site_Guandimiao_Ground",
+    "Vegetation_Guandimiao_Trees",
+    "Vegetation_LeafCards_cypress",
+    "Vegetation_LeafCards_huai"
+   ],
+   "lod1BboxKeep": 0.999,
+   "lod0Bytes": 13923464,
+   "lod1Bytes": 2261496,
+   "bboxWorld": {
+    "min": [
+     -240.845,
+     228.6,
+     -1601.89
+    ],
+    "max": [
+     -193.82,
+     241.923,
+     -1544
+    ],
+    "radiusM": 37.88
+   },
+   "focusCameraId": "hero"
+  },
+  {
+   "id": "yitianmen",
+   "aliasOf": "hongmengong",
+   "keptNodes": 0,
+   "droppedNodes": [
+    "Site_Yitianmen_Terrain"
+   ],
+   "sourceTris": null,
+   "lod0Tris": null,
+   "lod1Tris": null,
+   "lod1Error": null,
+   "lod1Flags": null,
+   "lod1Nodes": null,
+   "lod1ExcludedNodes": [],
+   "lod1BboxKeep": null,
+   "lod0Bytes": null,
+   "lod1Bytes": null,
+   "bboxWorld": {
+    "min": [
+     -287.45,
+     235.55,
+     -1764.27
+    ],
+    "max": [
+     -231.45,
+     265.55,
+     -1708.27
+    ],
+    "radiusM": 28
+   },
+   "focusCameraId": "archways"
+  },
+  {
+   "id": "hongmengong",
+   "aliasOf": null,
+   "keptNodes": 110,
+   "droppedNodes": [
+    "Site_Hillside"
+   ],
+   "sourceTris": 176938,
+   "lod0Tris": 175170,
+   "lod1Tris": 16304,
+   "lod1Error": 0.039,
+   "lod1Flags": "LockBorder,Prune",
+   "lod1Nodes": 100,
+   "lod1ExcludedNodes": [
+    "Site_EastCourt_Paving",
+    "Site_EastGateSteps",
+    "Site_Path_Steps_Plazas",
+    "Site_WestCourt_Paving",
+    "Site_WestGateLanding",
+    "Vegetation_AncientTrees",
+    "Vegetation_LeafCards_cypress",
+    "Vegetation_LeafCards_huai",
+    "Vegetation_LeafCards_pine",
+    "Vegetation_WisteriaAtKongzi"
+   ],
+   "lod1BboxKeep": 0.962,
+   "lod0Bytes": 22510576,
+   "lod1Bytes": 1349384,
+   "bboxWorld": {
+    "min": [
+     -302.184,
+     236.422,
+     -1821.47
+    ],
+    "max": [
+     -221.45,
+     255.957,
+     -1713.47
+    ],
+    "radiusM": 68.12
+   },
+   "focusCameraId": "hero"
+  },
+  {
+   "id": "wanxianlou",
+   "aliasOf": null,
+   "keptNodes": 16,
+   "droppedNodes": [],
+   "sourceTris": 31756,
+   "lod0Tris": 31756,
+   "lod1Tris": 11784,
+   "lod1Error": 0.0103,
+   "lod1Flags": "LockBorder,Prune (bbox-retry 12000)",
+   "lod1Nodes": 13,
+   "lod1ExcludedNodes": [
+    "Site_Wanxianlou_Ground",
+    "Vegetation_LeafCards_cypress",
+    "Vegetation_Wanxianlou_Trees"
+   ],
+   "lod1BboxKeep": 1,
+   "lod0Bytes": 7854736,
+   "lod1Bytes": 987624,
+   "bboxWorld": {
+    "min": [
+     -417.844,
+     294.6,
+     -2167.89
+    ],
+    "max": [
+     -381.399,
+     306.95,
+     -2119.89
+    ],
+    "radiusM": 30.76
+   },
+   "focusCameraId": "hero"
+  },
+  {
+   "id": "doumugong",
+   "aliasOf": null,
+   "keptNodes": 30,
+   "droppedNodes": [
+    "Terrain_Doumugong"
+   ],
+   "sourceTris": 140302,
+   "lod0Tris": 133050,
+   "lod1Tris": 6636,
+   "lod1Error": 0.0398,
+   "lod1Flags": "LockBorder,Prune",
+   "lod1Nodes": 24,
+   "lod1ExcludedNodes": [
+    "LeafCards_cypress",
+    "LeafCards_huai",
+    "LeafCards_pine",
+    "Site_Courtyards",
+    "Site_Path",
+    "Vegetation_Trunks"
+   ],
+   "lod1BboxKeep": 0.883,
+   "lod0Bytes": 18367504,
+   "lod1Bytes": 558924,
+   "bboxWorld": {
+    "min": [
+     -771.888,
+     375.741,
+     -2979.04
+    ],
+    "max": [
+     -697.922,
+     397.063,
+     -2867.02
+    ],
+    "radiusM": 67.96
+   },
+   "focusCameraId": "hero"
+  },
+  {
+   "id": "jingshiyu",
+   "aliasOf": null,
+   "keptNodes": 23,
+   "droppedNodes": [
+    "Terrain_Jingshiyu"
+   ],
+   "sourceTris": 83510,
+   "lod0Tris": 77570,
+   "lod1Tris": 1652,
+   "lod1Error": 0.0397,
+   "lod1Flags": "LockBorder,Prune",
+   "lod1Nodes": 19,
+   "lod1ExcludedNodes": [
+    "LeafCards_cypress",
+    "LeafCards_pine",
+    "Site_Path",
+    "Vegetation_Trunks"
+   ],
+   "lod1BboxKeep": 1,
+   "lod0Bytes": 26708896,
+   "lod1Bytes": 133280,
+   "bboxWorld": {
+    "min": [
+     -672.075,
+     450.37,
+     -3413.4
+    ],
+    "max": [
+     -577.389,
+     472.507,
+     -3323.748
+    ],
+    "radiusM": 66.13
+   },
+   "focusCameraId": "hero"
+  },
+  {
+   "id": "hutian",
+   "aliasOf": null,
+   "keptNodes": 19,
+   "droppedNodes": [
+    "Terrain_Hutian"
+   ],
+   "sourceTris": 47936,
+   "lod0Tris": 42784,
+   "lod1Tris": 3912,
+   "lod1Error": 0.0398,
+   "lod1Flags": "LockBorder,Prune",
+   "lod1Nodes": 15,
+   "lod1ExcludedNodes": [
+    "LeafCards_cypress",
+    "LeafCards_pine",
+    "Site_Paving_Stairs",
+    "Vegetation_Trunks"
+   ],
+   "lod1BboxKeep": 0.923,
+   "lod0Bytes": 11673952,
+   "lod1Bytes": 334328,
+   "bboxWorld": {
+    "min": [
+     -1427.45,
+     661.671,
+     -4430.456
+    ],
+    "max": [
+     -1375.626,
+     681.323,
+     -4367.903
+    ],
+    "radiusM": 41.79
+   },
+   "focusCameraId": "hero"
+  },
+  {
+   "id": "huimaling",
+   "aliasOf": null,
+   "keptNodes": 11,
+   "droppedNodes": [
+    "HL_Terrain_Skirt",
+    "HL_Backdrop_Ridges",
+    "HL_Terrain"
+   ],
+   "sourceTris": 89870,
+   "lod0Tris": 60090,
+   "lod1Tris": 5798,
+   "lod1Error": 0.0063,
+   "lod1Flags": "LockBorder,Prune (bbox-retry 6000)",
+   "lod1Nodes": 8,
+   "lod1ExcludedNodes": [
+    "HL_Needles",
+    "HL_Pines",
+    "HL_Shrubs"
+   ],
+   "lod1BboxKeep": 0.986,
+   "lod0Bytes": 8504228,
+   "lod1Bytes": 525756,
+   "bboxWorld": {
+    "min": [
+     -1558.168,
+     630.442,
+     -4569.576
+    ],
+    "max": [
+     -1474.913,
+     692.506,
+     -4466.074
+    ],
+    "radiusM": 73.31
+   },
+   "focusCameraId": "hero"
+  },
+  {
+   "id": "zhongtianmen",
+   "aliasOf": null,
+   "keptNodes": 19,
+   "droppedNodes": [
+    "ZT_Backdrop_Ridges",
+    "ZT_Terrain"
+   ],
+   "sourceTris": 133580,
+   "lod0Tris": 87838,
+   "lod1Tris": 5424,
+   "lod1Error": 0.0155,
+   "lod1Flags": "LockBorder,Prune (bbox-retry 6000)",
+   "lod1Nodes": 15,
+   "lod1ExcludedNodes": [
+    "ZT_Plaza_Paving",
+    "ZT_Vegetation_Needles",
+    "ZT_Vegetation_Pines",
+    "ZT_Vegetation_Shrubs"
+   ],
+   "lod1BboxKeep": 0.928,
+   "lod0Bytes": 11448840,
+   "lod1Bytes": 465052,
+   "bboxWorld": {
+    "min": [
+     -1498.349,
+     827.491,
+     -4977.486
+    ],
+    "max": [
+     -1386.019,
+     925.015,
+     -4830.133
+    ],
+    "radiusM": 104.69
+   },
+   "focusCameraId": "hero"
+  },
+  {
+   "id": "kuaihuosanli",
+   "aliasOf": null,
+   "keptNodes": 14,
+   "droppedNodes": [
+    "KH_Terrain_Skirt",
+    "KH_Backdrop_Ridges",
+    "KH_Terrain"
+   ],
+   "sourceTris": 82250,
+   "lod0Tris": 53174,
+   "lod1Tris": 668,
+   "lod1Error": 0.0252,
+   "lod1Flags": "LockBorder,Prune",
+   "lod1Nodes": 8,
+   "lod1ExcludedNodes": [
+    "KH_Autumn",
+    "KH_Needles",
+    "KH_Path_Curbs",
+    "KH_Path_Ribbon",
+    "KH_Pines",
+    "KH_Shrubs"
+   ],
+   "lod1BboxKeep": 0.979,
+   "lod0Bytes": 7905764,
+   "lod1Bytes": 57752,
+   "bboxWorld": {
+    "min": [
+     -1553.06,
+     836.66,
+     -5359.868
+    ],
+    "max": [
+     -1499.095,
+     867.512,
+     -5206.532
+    ],
+    "radiusM": 82.73
+   },
+   "focusCameraId": "hero"
+  },
+  {
+   "id": "yunbuqiao",
+   "aliasOf": null,
+   "keptNodes": 11,
+   "droppedNodes": [
+    "Terrain_Yunbuqiao_Gorge"
+   ],
+   "sourceTris": 71742,
+   "lod0Tris": 60050,
+   "lod1Tris": 2848,
+   "lod1Error": 0.0381,
+   "lod1Flags": "LockBorder,Prune",
+   "lod1Nodes": 8,
+   "lod1ExcludedNodes": [
+    "Foliage_Cards",
+    "Vegetation_Shrubs",
+    "Vegetation_Trunks"
+   ],
+   "lod1BboxKeep": 0.97,
+   "lod0Bytes": 10111036,
+   "lod1Bytes": 257284,
+   "bboxWorld": {
+    "min": [
+     -1639.791,
+     880.576,
+     -5698.76
+    ],
+    "max": [
+     -1577.362,
+     914.037,
+     -5641.167
+    ],
+    "radiusM": 45.65
+   },
+   "focusCameraId": "hero"
+  },
+  {
+   "id": "wudafusong",
+   "aliasOf": null,
+   "keptNodes": 9,
+   "droppedNodes": [
+    "Terrain_Wudafusong_Slope"
+   ],
+   "sourceTris": 86122,
+   "lod0Tris": 75322,
+   "lod1Tris": 3402,
+   "lod1Error": 0.039,
+   "lod1Flags": "LockBorder,Prune",
+   "lod1Nodes": 7,
+   "lod1ExcludedNodes": [
+    "Foliage_Cards",
+    "Vegetation_Trunks"
+   ],
+   "lod1BboxKeep": 1,
+   "lod0Bytes": 10384128,
+   "lod1Bytes": 317796,
+   "bboxWorld": {
+    "min": [
+     -1653.46,
+     912.206,
+     -5740.81
+    ],
+    "max": [
+     -1595.388,
+     934.755,
+     -5687.088
+    ],
+    "radiusM": 41.13
+   },
+   "focusCameraId": "hero"
+  },
+  {
+   "id": "wangrensong",
+   "aliasOf": null,
+   "keptNodes": 6,
+   "droppedNodes": [
+    "Backdrop_FarRidge",
+    "Terrain_Wangrensong_Slope"
+   ],
+   "sourceTris": 30368,
+   "lod0Tris": 19648,
+   "lod1Tris": 2000,
+   "lod1Error": 0.0394,
+   "lod1Flags": "LockBorder,Prune",
+   "lod1Nodes": 3,
+   "lod1ExcludedNodes": [
+    "Foliage_Cards",
+    "Foliage_Cards.001",
+    "Vegetation_Trunks"
+   ],
+   "lod1BboxKeep": 0.881,
+   "lod0Bytes": 5821596,
+   "lod1Bytes": 182536,
+   "bboxWorld": {
+    "min": [
+     -1718.125,
+     909.154,
+     -5765.652
+    ],
+    "max": [
+     -1658.493,
+     939.27,
+     -5712.415
+    ],
+    "radiusM": 42.71
+   },
+   "focusCameraId": "hero"
+  },
+  {
+   "id": "chaoyangdong",
+   "aliasOf": null,
+   "keptNodes": 9,
+   "droppedNodes": [
+    "Terrain_Chaoyangdong_Foreground"
+   ],
+   "sourceTris": 99648,
+   "lod0Tris": 95994,
+   "lod1Tris": 9180,
+   "lod1Error": 0.0382,
+   "lod1Flags": "LockBorder,Prune",
+   "lod1Nodes": 7,
+   "lod1ExcludedNodes": [
+    "Foliage_Cards",
+    "Vegetation_Trunks"
+   ],
+   "lod1BboxKeep": 0.957,
+   "lod0Bytes": 11341624,
+   "lod1Bytes": 778040,
+   "bboxWorld": {
+    "min": [
+     -1784.41,
+     996.9,
+     -5771.63
+    ],
+    "max": [
+     -1728.189,
+     1034.197,
+     -5716.137
+    ],
+    "radiusM": 43.68
+   },
+   "focusCameraId": "hero"
+  },
+  {
+   "id": "duisongshan",
+   "aliasOf": null,
+   "keptNodes": 6,
+   "droppedNodes": [
+    "Cube",
+    "Duisongshan_Terrain"
+   ],
+   "sourceTris": 95508,
+   "lod0Tris": 86834,
+   "lod1Tris": 644,
+   "lod1Error": 0.0198,
+   "lod1Flags": "LockBorder,Prune",
+   "lod1Nodes": 3,
+   "lod1ExcludedNodes": [
+    "Duisongshan_Pines",
+    "Duisongshan_Trail",
+    "Vegetation_Needles"
+   ],
+   "lod1BboxKeep": 0.933,
+   "lod0Bytes": 9750572,
+   "lod1Bytes": 61996,
+   "bboxWorld": {
+    "min": [
+     -1954.994,
+     1110.9,
+     -6193.238
+    ],
+    "max": [
+     -1820.614,
+     1203.816,
+     -6081.929
+    ],
+    "radiusM": 98.84
+   },
+   "focusCameraId": "hero"
+  },
+  {
+   "id": "shibapan",
+   "aliasOf": null,
+   "keptNodes": 9,
+   "droppedNodes": [
+    "Terrain_Block_Skirt",
+    "Backdrop_Foothills",
+    "Terrain_Gorge_Shibapan",
+    "Vegetation_Needles",
+    "Vegetation_Pines",
+    "Vegetation_Shrubs",
+    "Boulders_Outcrops",
+    "Inscriptions_Cliff"
+   ],
+   "sourceTris": 324673,
+   "lod0Tris": 114595,
+   "lod1Tris": 13680,
+   "lod1Error": 0.0342,
+   "lod1Flags": "LockBorder,Prune",
+   "lod1Nodes": 9,
+   "lod1ExcludedNodes": [
+    "Boulders_Outcrops",
+    "Inscriptions_Cliff",
+    "Vegetation_Needles",
+    "Vegetation_Pines",
+    "Vegetation_Shrubs"
+   ],
+   "lod1BboxKeep": 0.945,
+   "lod0Bytes": 11029868,
+   "lod1Bytes": 1150632,
+   "bboxWorld": {
+    "min": [
+     -2401.326,
+     1145.65,
+     -6856.222
+    ],
+    "max": [
+     -2003.787,
+     1426.472,
+     -6129.329
+    ],
+    "radiusM": 437.4
+   },
+   "focusCameraId": "overview"
+  },
+  {
+   "id": "shengxianfang",
+   "aliasOf": "shibapan",
+   "keptNodes": 0,
+   "droppedNodes": [
+    "Cube",
+    "Shengxianfang_Terrain"
+   ],
+   "sourceTris": null,
+   "lod0Tris": null,
+   "lod1Tris": null,
+   "lod1Error": null,
+   "lod1Flags": null,
+   "lod1Nodes": null,
+   "lod1ExcludedNodes": [],
+   "lod1BboxKeep": null,
+   "lod0Bytes": null,
+   "lod1Bytes": null,
+   "bboxWorld": {
+    "min": [
+     -2359.64,
+     1336,
+     -6711.69
+    ],
+    "max": [
+     -2283.64,
+     1366,
+     -6635.69
+    ],
+    "radiusM": 38
+   },
+   "focusCameraId": "shengxianfang"
+  },
+  {
+   "id": "nantianmen",
+   "aliasOf": "shibapan",
+   "keptNodes": 0,
+   "droppedNodes": [
+    "Cube",
+    "Nantianmen_Terrain"
+   ],
+   "sourceTris": null,
+   "lod0Tris": null,
+   "lod1Tris": null,
+   "lod1Error": null,
+   "lod1Flags": null,
+   "lod1Nodes": null,
+   "lod1ExcludedNodes": [],
+   "lod1BboxKeep": null,
+   "lod0Bytes": null,
+   "lod1Bytes": null,
+   "bboxWorld": {
+    "min": [
+     -2415.84,
+     1411,
+     -6861.35
+    ],
+    "max": [
+     -2325.84,
+     1441,
+     -6771.35
+    ],
+    "radiusM": 45
+   },
+   "focusCameraId": "nantianmen"
+  },
+  {
+   "id": "tianjie",
+   "aliasOf": null,
+   "keptNodes": 3,
+   "droppedNodes": [
+    "Ground_天街"
+   ],
+   "sourceTris": 65924,
+   "lod0Tris": 65192,
+   "lod1Tris": 4544,
+   "lod1Error": 0.0396,
+   "lod1Flags": "LockBorder,Prune",
+   "lod1Nodes": 2,
+   "lod1ExcludedNodes": [
+    "Vegetation_天街"
+   ],
+   "lod1BboxKeep": 1,
+   "lod0Bytes": 5444152,
+   "lod1Bytes": 325652,
+   "bboxWorld": {
+    "min": [
+     -2180.809,
+     1436.799,
+     -6759.409
+    ],
+    "max": [
+     -2063.384,
+     1465.37,
+     -6718.264
+    ],
+    "radiusM": 63.83
+   },
+   "focusCameraId": "hero"
+  },
+  {
+   "id": "bixiaci",
+   "aliasOf": null,
+   "keptNodes": 6,
+   "droppedNodes": [],
+   "sourceTris": 252554,
+   "lod0Tris": 252554,
+   "lod1Tris": 18436,
+   "lod1Error": 0.04,
+   "lod1Flags": "LockBorder,Prune",
+   "lod1Nodes": 4,
+   "lod1ExcludedNodes": [
+    "Ground_碧霞祠",
+    "Vegetation_碧霞祠"
+   ],
+   "lod1BboxKeep": 0.996,
+   "lod0Bytes": 17351400,
+   "lod1Bytes": 1097156,
+   "bboxWorld": {
+    "min": [
+     -1992.64,
+     1475.999,
+     -6809.47
+    ],
+    "max": [
+     -1882.64,
+     1491.9,
+     -6692.47
+    ],
+    "radiusM": 80.69
+   },
+   "focusCameraId": "hero"
+  },
+  {
+   "id": "tangmoya",
+   "aliasOf": null,
+   "keptNodes": 3,
+   "droppedNodes": [],
+   "sourceTris": 45324,
+   "lod0Tris": 45324,
+   "lod1Tris": 1602,
+   "lod1Error": 0.0309,
+   "lod1Flags": "LockBorder,Prune",
+   "lod1Nodes": 1,
+   "lod1ExcludedNodes": [
+    "Ground_唐摩崖",
+    "Vegetation_唐摩崖"
+   ],
+   "lod1BboxKeep": 0.994,
+   "lod0Bytes": 5306572,
+   "lod1Bytes": 114300,
+   "bboxWorld": {
+    "min": [
+     -1951.222,
+     1480.06,
+     -6862.541
+    ],
+    "max": [
+     -1849.273,
+     1515.291,
+     -6779.384
+    ],
+    "radiusM": 68.1
+   },
+   "focusCameraId": "hero"
+  },
+  {
+   "id": "wuyueduzun",
+   "aliasOf": null,
+   "keptNodes": 7,
+   "droppedNodes": [
+    "WY_CloudSea",
+    "WY_Mist",
+    "Terrain_Daiding_Summit"
+   ],
+   "sourceTris": 37616,
+   "lod0Tris": 15706,
+   "lod1Tris": 7184,
+   "lod1Error": 0.0392,
+   "lod1Flags": "LockBorder,Prune",
+   "lod1Nodes": 3,
+   "lod1ExcludedNodes": [
+    "WY_Autumn_Needles",
+    "WY_Pine_Needles",
+    "WY_Pine_Trunks",
+    "WY_Shrubs"
+   ],
+   "lod1BboxKeep": 1.001,
+   "lod0Bytes": 6355272,
+   "lod1Bytes": 626264,
+   "bboxWorld": {
+    "min": [
+     -1943.523,
+     1479.644,
+     -6932.317
+    ],
+    "max": [
+     -1844.026,
+     1519.029,
+     -6841.593
+    ],
+    "radiusM": 70.15
+   },
+   "focusCameraId": "hero"
+  },
+  {
+   "id": "yuhuangding",
+   "aliasOf": null,
+   "keptNodes": 12,
+   "droppedNodes": [
+    "YHD_CloudSea",
+    "YHD_Mist",
+    "Terrain_Tianzhu_Peak"
+   ],
+   "sourceTris": 68556,
+   "lod0Tris": 42266,
+   "lod1Tris": 2206,
+   "lod1Error": 0.0386,
+   "lod1Flags": "LockBorder,Prune",
+   "lod1Nodes": 8,
+   "lod1ExcludedNodes": [
+    "YHD_Courtyard",
+    "YHD_Pine_Needles",
+    "YHD_Pine_Trunks",
+    "YHD_Shrubs"
+   ],
+   "lod1BboxKeep": 0.945,
+   "lod0Bytes": 9339820,
+   "lod1Bytes": 190332,
+   "bboxWorld": {
+    "min": [
+     -1979.772,
+     1503.344,
+     -6962.824
+    ],
+    "max": [
+     -1877.171,
+     1541.375,
+     -6846.355
+    ],
+    "radiusM": 79.9
+   },
+   "focusCameraId": "hero"
+  },
+  {
+   "id": "riguanfeng",
+   "aliasOf": null,
+   "keptNodes": 10,
+   "droppedNodes": [
+    "RGF_CloudSea",
+    "RGF_Mist",
+    "RGF_Sun",
+    "Terrain_Riguan_Peak"
+   ],
+   "sourceTris": 62604,
+   "lod0Tris": 35670,
+   "lod1Tris": 2812,
+   "lod1Error": 0.0389,
+   "lod1Flags": "LockBorder,Prune",
+   "lod1Nodes": 7,
+   "lod1ExcludedNodes": [
+    "RGF_Pine_Needles",
+    "RGF_Pine_Trunks",
+    "RGF_Shrubs"
+   ],
+   "lod1BboxKeep": 1.001,
+   "lod0Bytes": 7562484,
+   "lod1Bytes": 243888,
+   "bboxWorld": {
+    "min": [
+     -1765.438,
+     1503.646,
+     -6878.473
+    ],
+    "max": [
+     -1650.081,
+     1557.2,
+     -6760.019
+    ],
+    "radiusM": 86.9
+   },
+   "focusCameraId": "hero"
+  }
+ ],
+ "trail": {
+  "sampler": "unified blended terrain (raw DEM + terrain-anchor blend hints)",
+  "rows": 2707,
+  "centerlinePoints": 873,
+  "triangles": 21648,
+  "vertices": 13535,
+  "widthM": 3,
+  "apronM": 2.2,
+  "lengthM": 10412.2,
+  "centerlineLengthM": 10412.2,
+  "centerlineSamples": {
+   "count": 873,
+   "maxAbsDeviationM": 0.2805,
+   "minAbsDeviationM": 0.2795,
+   "meanAbsDeviationM": 0.28,
+   "thresholdM": 0.3,
+   "pass": true
+  },
+  "allVertices": {
+   "maxAbsDeviationM": 0.2805,
+   "minAbsDeviationM": 0.0294,
+   "pass": true
+  },
+  "centerlineOfficialMinusDemM": {
+   "note": "centerline y is official-contour control (data/v2/geo/hongmen-centerline.json); trail follows the rendered DEM, so this is informational (not a seam error).",
+   "meanM": 9.1,
+   "meanAbsM": 15.89,
+   "p50AbsM": 7.08,
+   "p90AbsM": 43.24,
+   "maxAbsM": 123.14
+  },
+  "bbox": {
+   "min": [
+    -2370,
+    154.03,
+    -6917.72
+   ],
+   "max": [
+    42.22,
+    1534.28,
+    -3.95
+   ]
+  },
+  "stopSamples": [
+   {
+    "id": "daimiao",
+    "distM": 0,
+    "trailRow": 0,
+    "trailX": 26.56,
+    "trailZ": -4.3,
+    "terrainY": 154,
+    "trailY": 154.28,
+    "centerlineElevationM": 154,
+    "centerlineDemM": 158,
+    "stopAnchorX": 26.56,
+    "stopAnchorZ": -4.3
+   },
+   {
+    "id": "daizongfang",
+    "distM": 667.5,
+    "trailRow": 160,
+    "trailX": -12.5,
+    "trailZ": -619.87,
+    "terrainY": 164,
+    "trailY": 164.28,
+    "centerlineElevationM": 164,
+    "centerlineDemM": 170.5,
+    "stopAnchorX": -12.5,
+    "stopAnchorZ": -619.87
+   },
+   {
+    "id": "guandimiao",
+    "distM": 1652.6,
+    "trailRow": 392,
+    "trailX": -200.71,
+    "trailZ": -1569.14,
+    "terrainY": 229,
+    "trailY": 229.28,
+    "centerlineElevationM": 229,
+    "centerlineDemM": 227.7,
+    "stopAnchorX": -200.71,
+    "stopAnchorZ": -1569.14
+   },
+   {
+    "id": "yitianmen",
+    "distM": 1881.2,
+    "trailRow": 447,
+    "trailX": -245.9,
+    "trailZ": -1781.77,
+    "terrainY": 241.5,
+    "trailY": 241.78,
+    "centerlineElevationM": 240,
+    "centerlineDemM": 255.8,
+    "stopAnchorX": -245.9,
+    "stopAnchorZ": -1781.77
+   },
+   {
+    "id": "hongmengong",
+    "distM": 1897.5,
+    "trailRow": 453,
+    "trailX": -258.77,
+    "trailZ": -1778.61,
+    "terrainY": 241.5,
+    "trailY": 241.78,
+    "centerlineElevationM": 243,
+    "centerlineDemM": 258.2,
+    "stopAnchorX": -258.77,
+    "stopAnchorZ": -1778.61
+   },
+   {
+    "id": "wanxianlou",
+    "distM": 2305.4,
+    "trailRow": 561,
+    "trailX": -396.55,
+    "trailZ": -2144.92,
+    "terrainY": 295,
+    "trailY": 295.28,
+    "centerlineElevationM": 295,
+    "centerlineDemM": 288.5,
+    "stopAnchorX": -396.55,
+    "stopAnchorZ": -2144.92
+   },
+   {
+    "id": "doumugong",
+    "distM": 3181.5,
+    "trailRow": 781,
+    "trailX": -745.79,
+    "trailZ": -2918.69,
+    "terrainY": 380,
+    "trailY": 380.28,
+    "centerlineElevationM": 380,
+    "centerlineDemM": 387.4,
+    "stopAnchorX": -745.79,
+    "stopAnchorZ": -2918.69
+   },
+   {
+    "id": "jingshiyu",
+    "distM": 3801.8,
+    "trailRow": 943,
+    "trailX": -625.65,
+    "trailZ": -3364.64,
+    "terrainY": 452,
+    "trailY": 452.28,
+    "centerlineElevationM": 452,
+    "centerlineDemM": 461.3,
+    "stopAnchorX": -625.65,
+    "stopAnchorZ": -3364.64
+   },
+   {
+    "id": "hutian",
+    "distM": 5566.5,
+    "trailRow": 1395,
+    "trailX": -1389.26,
+    "trailZ": -4401.45,
+    "terrainY": 666.99,
+    "trailY": 667.27,
+    "centerlineElevationM": 665,
+    "centerlineDemM": 658.4,
+    "stopAnchorX": -1389.26,
+    "stopAnchorZ": -4401.45
+   },
+   {
+    "id": "huimaling",
+    "distM": 5772.3,
+    "trailRow": 1450,
+    "trailX": -1482.26,
+    "trailZ": -4509.78,
+    "terrainY": 669,
+    "trailY": 669.28,
+    "centerlineElevationM": 669,
+    "centerlineDemM": 705,
+    "stopAnchorX": -1482.26,
+    "stopAnchorZ": -4509.78
+   },
+   {
+    "id": "zhongtianmen",
+    "distM": 6269.4,
+    "trailRow": 1581,
+    "trailX": -1441.57,
+    "trailZ": -4891.94,
+    "terrainY": 843,
+    "trailY": 843.28,
+    "centerlineElevationM": 843,
+    "centerlineDemM": 838.9,
+    "stopAnchorX": -1441.57,
+    "stopAnchorZ": -4891.94
+   },
+   {
+    "id": "kuaihuosanli",
+    "distM": 6848.4,
+    "trailRow": 1730,
+    "trailX": -1469.79,
+    "trailZ": -5272.5,
+    "terrainY": 840,
+    "trailY": 840.28,
+    "centerlineElevationM": 840,
+    "centerlineDemM": 848.4,
+    "stopAnchorX": -1469.79,
+    "stopAnchorZ": -5272.5
+   },
+   {
+    "id": "yunbuqiao",
+    "distM": 7363.8,
+    "trailRow": 1870,
+    "trailX": -1606.05,
+    "trailZ": -5676.67,
+    "terrainY": 908.67,
+    "trailY": 908.95,
+    "centerlineElevationM": 892,
+    "centerlineDemM": 924.5,
+    "stopAnchorX": -1606.05,
+    "stopAnchorZ": -5676.67
+   },
+   {
+    "id": "wudafusong",
+    "distM": 7415.1,
+    "trailRow": 1885,
+    "trailX": -1619.44,
+    "trailZ": -5713.08,
+    "terrainY": 908.67,
+    "trailY": 908.95,
+    "centerlineElevationM": 914,
+    "centerlineDemM": 935.9,
+    "stopAnchorX": -1619.44,
+    "stopAnchorZ": -5713.08
+   },
+   {
+    "id": "wangrensong",
+    "distM": 7544.5,
+    "trailRow": 1922,
+    "trailX": -1689.08,
+    "trailZ": -5736.68,
+    "terrainY": 930.97,
+    "trailY": 931.25,
+    "centerlineElevationM": 920,
+    "centerlineDemM": 974.4,
+    "stopAnchorX": -1689.08,
+    "stopAnchorZ": -5736.68
+   },
+   {
+    "id": "chaoyangdong",
+    "distM": 7619,
+    "trailRow": 1944,
+    "trailX": -1750.59,
+    "trailZ": -5744.4,
+    "terrainY": 935.88,
+    "trailY": 936.16,
+    "centerlineElevationM": 1000,
+    "centerlineDemM": 994.2,
+    "stopAnchorX": -1750.59,
+    "stopAnchorZ": -5744.4
+   },
+   {
+    "id": "duisongshan",
+    "distM": 8059.1,
+    "trailRow": 2060,
+    "trailX": -1926.38,
+    "trailZ": -6117.39,
+    "terrainY": 1110.3,
+    "trailY": 1110.58,
+    "centerlineElevationM": 1120,
+    "centerlineDemM": 1107.3,
+    "stopAnchorX": -1926.38,
+    "stopAnchorZ": -6117.39
+   },
+   {
+    "id": "shibapan",
+    "distM": 8431.2,
+    "trailRow": 2161,
+    "trailX": -2146.23,
+    "trailZ": -6391.49,
+    "terrainY": 1249,
+    "trailY": 1249.28,
+    "centerlineElevationM": 1228,
+    "centerlineDemM": 1229.6,
+    "stopAnchorX": -2146.23,
+    "stopAnchorZ": -6391.49
+   },
+   {
+    "id": "shengxianfang",
+    "distM": 8732.5,
+    "trailRow": 2244,
+    "trailX": -2259.51,
+    "trailZ": -6649.74,
+    "terrainY": 1338.11,
+    "trailY": 1338.39,
+    "centerlineElevationM": 1341,
+    "centerlineDemM": 1395.5,
+    "stopAnchorX": -2259.51,
+    "stopAnchorZ": -6649.74
+   },
+   {
+    "id": "nantianmen",
+    "distM": 8890.1,
+    "trailRow": 2284,
+    "trailX": -2360.13,
+    "trailZ": -6741.22,
+    "terrainY": 1416,
+    "trailY": 1416.28,
+    "centerlineElevationM": 1416,
+    "centerlineDemM": 1426.3,
+    "stopAnchorX": -2360.13,
+    "stopAnchorZ": -6741.22
+   },
+   {
+    "id": "tianjie",
+    "distM": 9248.9,
+    "trailRow": 2381,
+    "trailX": -2162.86,
+    "trailZ": -6737.78,
+    "terrainY": 1450,
+    "trailY": 1450.28,
+    "centerlineElevationM": 1450,
+    "centerlineDemM": 1451.5,
+    "stopAnchorX": -2162.86,
+    "stopAnchorZ": -6737.78
+   },
+   {
+    "id": "bixiaci",
+    "distM": 9653.6,
+    "trailRow": 2495,
+    "trailX": -1936.16,
+    "trailZ": -6756.78,
+    "terrainY": 1481.93,
+    "trailY": 1482.21,
+    "centerlineElevationM": 1477,
+    "centerlineDemM": 1477.8,
+    "stopAnchorX": -1936.16,
+    "stopAnchorZ": -6756.78
+   },
+   {
+    "id": "tangmoya",
+    "distM": 9872.7,
+    "trailRow": 2555,
+    "trailX": -1901.4,
+    "trailZ": -6807.88,
+    "terrainY": 1499.08,
+    "trailY": 1499.36,
+    "centerlineElevationM": 1490,
+    "centerlineDemM": 1493.6,
+    "stopAnchorX": -1901.4,
+    "stopAnchorZ": -6807.88
+   },
+   {
+    "id": "wuyueduzun",
+    "distM": 10045.6,
+    "trailRow": 2606,
+    "trailX": -1900.08,
+    "trailZ": -6882.42,
+    "terrainY": 1517.25,
+    "trailY": 1517.53,
+    "centerlineElevationM": 1511,
+    "centerlineDemM": 1510.9,
+    "stopAnchorX": -1900.08,
+    "stopAnchorZ": -6882.42
+   },
+   {
+    "id": "yuhuangding",
+    "distM": 10117.7,
+    "trailRow": 2626,
+    "trailX": -1935.39,
+    "trailZ": -6915.39,
+    "terrainY": 1521.85,
+    "trailY": 1522.13,
+    "centerlineElevationM": 1532.7,
+    "centerlineDemM": 1516.5,
+    "stopAnchorX": -1935.39,
+    "stopAnchorZ": -6915.39
+   },
+   {
+    "id": "riguanfeng",
+    "distM": 10412.2,
+    "trailRow": 2706,
+    "trailX": -1697.66,
+    "trailZ": -6826.87,
+    "terrainY": 1534,
+    "trailY": 1534.28,
+    "centerlineElevationM": 1534,
+    "centerlineDemM": 1514.8,
+    "stopAnchorX": -1697.66,
+    "stopAnchorZ": -6826.87
+   }
+  ],
+  "glb": "v2/world/trail.glb",
+  "glbBytes": 856840
+ },
+ "metadata": {
+  "placement": "data/v2/world-placement.json",
+  "builder": "scripts/v2/build-world-assets.mjs",
+  "materialColors": "scripts/v2/world-assets/material-colors.json"
+ }
+}

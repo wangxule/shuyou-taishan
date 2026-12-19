@@ -5,6 +5,8 @@
 
 状态：完成（2026-12-19）；默认 #/tour 已改为「精华 · 云上朝圣」（395 s / 6:35），全山 26 站 864 s 保留为可选模式。
 
+> **M8 后注**：dwell 已改为同一 UnifiedWorld 场景内的 `camerasWorld` 世界机位（WalkWorld `dwellCamera/focusStopId`），StopStage / useTourAssets 已删除；6:35 / 139 镜 / 25 镜 / picker 保留。详见 [M8_TOUR.md](M8_TOUR.md)。
+
 ## 1. 两种模式
 
 | | 精华 · 云上朝圣（默认） | 全山 · 26 站（可选） |

@@ -5,6 +5,8 @@
 
 状态：完成；26 站 149 镜全量浏览器验证通过。
 
+> **M8 后注**：dwell 已改用 UnifiedWorld `camerasWorld` 世界机位（StopStage 删除）；全山 139 镜 / 精华 25 镜保留，机位解析见 [M8_TOUR.md](M8_TOUR.md)。
+
 > **M6 后注**：自 M6 起 `#/tour` 默认是「精华 · 云上朝圣」（6:35，5 处停靠），全山 26 站 149 镜改为可选模式（`#/tour?mode=full`，14:24 原样保留）。本文的 26 站参数/验证仍适用于全山模式；默认模式见 `M6_TOUR.md`。
 
 ## 1. 每站镜头序列（`src/v2/tour/cinema.ts`）

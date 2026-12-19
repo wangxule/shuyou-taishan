@@ -178,8 +178,9 @@
 .tour-player--intro .tour-player__world { animation: tour-world-in 1.7s cubic-bezier(0.22, 0.8, 0.3, 1) both; }
 .tour-player--walk .tour-player__world { animation: tour-world-in 0.95s cubic-bezier(0.22, 0.8, 0.3, 1) both; }
 .tour-player--outro .tour-player__world { animation: tour-world-in 1.3s cubic-bezier(0.22, 0.8, 0.3, 1) both; }
-.tour-player--dwell .tour-player__world,
 .tour-player--cableway .tour-player__world { animation: tour-world-out 0.9s cubic-bezier(0.45, 0.05, 0.75, 0.55) both; }
+/* M8: dwell is now an in-world camera pose on the same WalkWorld canvas — never hide the world. */
+.tour-player--dwell .tour-player__world { animation: none; opacity: 1; transform: none; }
 @keyframes tour-world-in {
   from { opacity: 0; transform: scale(1.09); }
   to { opacity: 1; transform: scale(1); }
