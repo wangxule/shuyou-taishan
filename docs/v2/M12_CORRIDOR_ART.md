@@ -67,7 +67,7 @@
 
 ## 4. 预览
 - 页面：`http://127.0.0.1:4174/v4/corridor/preview.html`（?view=hero|close|bal；`?asset=paving` 看铺装）。
-- 截图：docs/v2/screenshots/m12b-v4-hero.png / -close.png / -bal.png / -paving.png。
+- 截图：docs/v2/screenshots/m12b-v4-{hero,close,bal,nose,paving}.png（**14:45 用 texture-builder 最终版贴图 14:43 重拍**，validator PASS）。
 - 用 three.js r（v3 corridor-demo 的 three.module.js）+ GLTFLoader；`window.__v4ready` 供截图脚本等待。
 
 ## 5. 局限 / 下一步
