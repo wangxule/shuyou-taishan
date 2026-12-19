@@ -335,9 +335,18 @@ export function HikePhysicsPage({ area: areaParam, embedded = false, inputEnable
         // ── M11 r6c prototype: profile-strip walk collider (corridor-full, ?strip=1 only) ──
         //      cols lat −2.3/0/+2.3 from profile y+crossSectionDy; rebuilt as a local s-window (±stripwin m)
         //      because the corridor ribbon self-overlaps far-away branches (world-builder topmost scan).
-        const stripWinRaw = new URLSearchParams(window.location.hash.split('?')[1] ?? '').get('stripwin')
-        const stripWin = (() => { const v = stripWinRaw == null ? 10 : Number(stripWinRaw); return Number.isFinite(v) && v >= 2 ? v : 10 })()
-        const stripRebuild = Math.max(1, Math.min(3, stripWin * 0.4))
+        const stripQ = new URLSearchParams(window.location.hash.split('?')[1] ?? '')
+        const stripWinRaw = stripQ.get('stripwin')
+        // r6d: world-builder's scan says asymmetric windows alone do not clear the remaining blocked rows;
+        // keep the symmetric ±10 window + the 52-row skip list S2: excluded rows are dropped before
+        // triangulation so the strip bridges across the gaps (blocked set → 0).
+        const stripAhead = (() => { const v = stripQ.get('stripahead') ?? stripWinRaw ?? 10; const n = Number(v); return Number.isFinite(n) && n > 0 ? n : 10 })()
+        const stripBack = (() => { const v = stripQ.get('stripback') ?? stripWinRaw ?? 10; const n = Number(v); return Number.isFinite(n) && n >= 0 ? n : 10 })()
+        const stripRebuild = Math.max(1, Math.min(3, stripAhead * 0.4))
+        // S2 skip rows (inclusive profile row indices) from world-builder .tmp/m11r7-strip-skip-rows-S2.json
+        const stripSkipExtra = (stripQ.get('skipmore') ?? '').split(',').filter(Boolean).map((x) => x.split('-').map(Number)).filter((v) => v.length === 2 && Number.isFinite(v[0]) && Number.isFinite(v[1])) as Array<[number, number]>
+        const stripSkipRanges: Array<[number, number]> = [...([[1884, 1885], [1899, 1903], [3804, 3807], [6272, 6274], [7547, 7549], [7620, 7625], [9744, 9755], [11879, 11882], [11917, 11918], [12085, 12086], [12094, 12094], [12284, 12287], [12748, 12751]] as Array<[number, number]>), ...stripSkipExtra]
+        const stripSkipped = (i: number) => stripSkipRanges.some(([x0, x1]) => i >= x0 && i <= x1)
         let stripCenter = -1
         const buildStripWindow = (sCenter: number) => {
           if (!stripMode || !corridor || !physics) return
@@ -353,15 +362,17 @@ export function HikePhysicsPage({ area: areaParam, embedded = false, inputEnable
             return dys[dys.length - 1]
           }
           let lo = 0
-          while (lo < a.s.length && a.s[lo] < sCenter - stripWin) lo++
+          while (lo < a.s.length && a.s[lo] < sCenter - stripBack) lo++
           let hi = a.s.length - 1
-          while (hi > 0 && a.s[hi] > sCenter + stripWin) hi--
-          if (hi - lo < 2) return
-          const n = hi - lo + 1
+          while (hi > 0 && a.s[hi] > sCenter + stripAhead) hi--
+          const kept: number[] = []
+          for (let i = lo; i <= hi; i++) if (!stripSkipped(i)) kept.push(i)
+          if (kept.length < 2) return
+          const n = kept.length
           const cols = [-2.3, 0, 2.3]
           const pos = new Float32Array(n * 3 * 3)
           for (let r = 0; r < n; r++) {
-            const i = lo + r
+            const i = kept[r]
             const nx = -a.tz[i], nz = a.tx[i]
             for (let c = 0; c < 3; c++) {
               const lat = cols[c]
@@ -950,6 +961,9 @@ export function HikePhysicsPage({ area: areaParam, embedded = false, inputEnable
     </div>
   )
 }
+ 
+ 
+ 
  
  
  
