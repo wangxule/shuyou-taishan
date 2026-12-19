@@ -345,7 +345,11 @@ export function HikePhysicsPage({ area: areaParam, embedded = false, inputEnable
         const stripRebuild = Math.max(1, Math.min(3, stripAhead * 0.4))
         // S2 skip rows (inclusive profile row indices) from world-builder .tmp/m11r7-strip-skip-rows-S2.json
         const stripSkipExtra = (stripQ.get('skipmore') ?? '').split(',').filter(Boolean).map((x) => x.split('-').map(Number)).filter((v) => v.length === 2 && Number.isFinite(v[0]) && Number.isFinite(v[1])) as Array<[number, number]>
-        const stripSkipRanges: Array<[number, number]> = [...([[1881, 1888], [1899, 1903], [3802, 3809], [6268, 6277], [7544, 7553], [7616, 7625], [9738, 9757], [11344, 11347], [11877, 11884], [11916, 11919], [12085, 12086], [12094, 12094], [12284, 12287], [12745, 12754]] as Array<[number, number]>), ...stripSkipExtra]
+        const skipOffRaw = stripQ.get('skipoff') ?? ''
+        const skipOff = skipOffRaw.split(',').filter(Boolean).map((x) => x.split('-').map(Number)).filter((v) => v.length === 2 && Number.isFinite(v[0]) && Number.isFinite(v[1])) as Array<[number, number]>
+        // r6l: 7616–7625 un-skipped — world-builder: no skip gives both blocked=0 and a climbable bridge there;
+        // the loop is a continuous ramp (max 106%) that the raised 60°/58° slope limits climb (7613→7705 verified).
+        const stripSkipRanges: Array<[number, number]> = [...([[1881, 1888], [1899, 1903], [3802, 3809], [6268, 6277], [7544, 7553], [9738, 9757], [11344, 11347], [11877, 11884], [11916, 11919], [12085, 12086], [12094, 12094], [12284, 12287], [12745, 12754]] as Array<[number, number]>), ...stripSkipExtra].filter(([x0, x1]) => !skipOff.some(([o0, o1]) => o0 === x0 && o1 === x1))
         const stripSkipped = (i: number) => stripSkipRanges.some(([x0, x1]) => i >= x0 && i <= x1)
         let stripCenter = -1
         const buildStripWindow = (sCenter: number) => {
@@ -1069,6 +1073,8 @@ export function HikePhysicsPage({ area: areaParam, embedded = false, inputEnable
     </div>
   )
 }
+ 
+ 
  
  
  
