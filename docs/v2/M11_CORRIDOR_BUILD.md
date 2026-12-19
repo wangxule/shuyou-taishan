@@ -192,3 +192,11 @@ y(s, lateral) = yC + interp(lats, crossSectionDy, lateral)   // |lateral| ≤ 6.
 - 建议（已发 grand-world）：(A) 单调 progressS：在 [progressS−4, progressS+12] 局部找最近行并更新 progressS，window 中心用 progressS；(B) nearestProfileRow 平局按 |A.y − feetY| 或靠近上一 s 打破（feet 239.8→1878；240.42→1884）。
 - progressS=1884 后窗口 [1874,1894]：保留行 1874–1880 + 1889–1894 → 桥 1880→1889 在窗口内（桥面 1884≈240.50→1889 241.41→接 1890 241.59，16% 坡）→ 三角模型 blocked=0。
 - window hi/lo 扩展需在 skip 之后做（hi 延伸到 ≥hi 的首个保留行）。
+
+## 15. M11 r7d — 1896 窗口建模 + 桥接 skip 不收敛（grand-world r6e 续）
+
+- 104-skip + ±10 窗口 + bridge-aware 扩展 → 窗口 [1886,1906] 保留行 1880,1889–1898,1904–1906：
+  1896: top 242.75 vs 242.71 (+0.03) 不挡；**1897: top 243.15 vs 242.90 (+0.25) ← 桥 [1898→1904]（skip 1899–1903 造成）** → feet 242.8 时要 0.35 lip（= autostep 上限）→ 停。
+- 局部补 1898+1904 → 106-skip，1880–1910 在阈值 0.15 下 clean。
+- 但 **bridge-aware 扩展模型下 skip 不收敛**：104+2 skip 后仍 16 行 >0.35（1877–78←1880→1889, 3794–3800←3801→3810, 8620–21←8610→8630, 9728–45←9718→9758…）；再迭代 4 轮 skip=144 仍 12 行（3791–97←3798→3813, 9728–45←9715→9761…）——每加一行桥更大、覆盖更多 → snowball。
+- 结论：skip+bridge 无固定点；104-skip 的「0 blocked」只在**不带扩展行**的模型里成立，而扩展正是此前解 1878 边界 null 的手段。建议改向 ceiling clamp（groundAt = min(strip top, profile+0.35)）或接受本轮已知 blocker。
