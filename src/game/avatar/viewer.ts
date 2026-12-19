@@ -15,7 +15,7 @@ import { dressXingzhe } from './xingzheStyle'
 const AVATAR_GLB = '/v3/avatar/taishan-xingzhe.glb'
 
 type ScenarioId = 'flat' | 'steps' | 'slope'
-type DemoMode = 'idle' | 'walk' | 'run' | 'steps' | 'slope' | 'turnLeft' | 'turnRight' | 'jump'
+type DemoMode = 'idle' | 'walk' | 'run' | 'steps' | 'slope' | 'turnLeft' | 'turnRight' | 'jump' | 'strafe'
 
 interface Scenario {
   id: ScenarioId
@@ -44,6 +44,9 @@ const MODES: Record<DemoMode, ModeConfig> = {
   turnLeft: { scenario: 'flat', speed: 0, startS: 2.2 },
   turnRight: { scenario: 'flat', speed: 0, startS: 2.2 },
   jump: { scenario: 'flat', speed: 5.2, startS: 0.4 },
+  // A/D strafe test: travels along the path but sends a 90°-off input heading, like
+  // HikePhysicsPage does when D is held. Facing must follow the travel direction.
+  strafe: { scenario: 'flat', speed: 2.7, startS: 0.6 },
 }
 const STATE_LABEL: Record<string, string> = {
   idle: '站立 · IDLE',
@@ -54,7 +57,7 @@ const STATE_LABEL: Record<string, string> = {
   jump: '腾空 · JUMP',
 }
 const MODE_ORDER: DemoMode[] = ['idle', 'walk', 'run', 'steps', 'slope', 'turnLeft', 'turnRight', 'jump']
-const MODE_LABEL: Record<DemoMode, string> = { idle: '站立', walk: '行走', run: '奔跑', steps: '登阶', slope: '上坡', turnLeft: '左转', turnRight: '右转', jump: '跳跃' }
+const MODE_LABEL: Record<DemoMode, string> = { idle: '站立', walk: '行走', run: '奔跑', steps: '登阶', slope: '上坡', turnLeft: '左转', turnRight: '右转', jump: '跳跃', strafe: '横移转向' }
 
 const STAIR = { startZ: 1.9, run: 0.34, rise: 0.16, count: 40, width: 5.0 }
 const STAIR_END = STAIR.startZ + STAIR.count * STAIR.run
@@ -757,6 +760,7 @@ function frame(now: number): void {
   const p = sc.pathAt(isTurn ? turnBaseS : s)
   let slope = sc.slopeAt(isTurn ? turnBaseS : s)
   let heading = p.heading
+  if (mode === 'strafe') heading = p.heading + Math.PI / 2
   let speed = cfg.speed
   let gy = sc.groundAt(p.x, p.z)
   if (isTurn) {
@@ -786,7 +790,8 @@ function frame(now: number): void {
   const jumpSignals = isJump && !jumpInferred ? { airborne: jumpActive, verticalVelocity: jumpActive ? jumpVy : 0 } : {}
   avatar.update(dt, { speed, slopeRadians: slope, groundY: gy, heading, x: p.x, z: p.z, ...jumpSignals })
 
-  const desiredYaw = isTurn && turnCamYaw !== null ? turnCamYaw : heading + Math.PI + orbitOffset
+  const viewHeading = mode === 'strafe' ? p.heading : heading
+  const desiredYaw = isTurn && turnCamYaw !== null ? turnCamYaw : viewHeading + Math.PI + orbitOffset
   camYaw += angleDelta(camYaw, desiredYaw) * (1 - Math.exp(-6 * dt))
   feet.set(p.x, gy, p.z)
   const res = springArm.update(dt, feet, { yaw: camYaw, pitch: camPitch, distance: camDistance })
@@ -871,6 +876,7 @@ interface AvatarDemoSnapshot {
   cameraPosition: number[]
   avatarPosition: number[]
   heading: number
+  inputHeading: number
   orbitOffset: number
   pitch: number
   distance: number
@@ -939,6 +945,7 @@ const api: AvatarDemoApi = {
       cameraPosition: camera.position.toArray(),
       avatarPosition: avatar.root.position.toArray(),
       heading: snap.heading,
+      inputHeading: snap.inputHeading,
       orbitOffset,
       pitch: camPitch,
       distance: camDistance,

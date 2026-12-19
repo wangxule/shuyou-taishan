@@ -60,6 +60,10 @@ export interface AvatarControllerOptions {
   groundDamping?: number
   /** Damping rate for slope changes (jitter / stair ends). Default 8 /s. */
   slopeDamping?: number
+  /** Turn the visible facing toward the actual travel direction (A/D strafe, W+A/W+D diagonals). Default true. */
+  faceMovement?: boolean
+  /** How fast facing follows a new travel direction (1/s). Default 10. */
+  faceTurnRate?: number
   leanDamping?: number
   /** Yaw applied to the model inside the root (source GLB faces +Z, so 0). */
   modelYawOffset?: number
@@ -94,7 +98,10 @@ export interface AvatarSnapshot {
   speed: number
   timeScale: number
   slopeDegrees: number
+  /** Visible facing in radians (0 faces +Z, + turns left). Follows travel direction when moving. */
   heading: number
+  /** Heading the caller passed in (camera-forward / steering target) before facing follows movement. */
+  inputHeading: number
   groundY: number
   groundTargetY: number
   clipTime: number
@@ -123,6 +130,10 @@ function angleDelta(from: number, to: number): number {
   if (d > Math.PI) d -= Math.PI * 2
   if (d < -Math.PI) d += Math.PI * 2
   return d
+}
+
+function dampAngle(from: number, to: number, lambda: number, dt: number): number {
+  return from + angleDelta(from, to) * (1 - Math.exp(-lambda * dt))
 }
 
 /** Sample a quaternion track (values are x,y,z,w) at time t. */
@@ -236,6 +247,12 @@ export class AvatarController {
   }
   private readonly turnCurves = new Map<AvatarLocomotionState, TurnCurve>()
   private lastHeading: number | null = null
+  /** Visible facing; follows the travel direction while moving. */
+  facing = 0
+  private facingReady = false
+  private facingRate = 0
+  private lastPosX: number | null = null
+  private lastPosZ: number | null = null
   private prevGroundY: number | null = null
   private prevVy = 0
   private jumpElapsed = 0
@@ -284,6 +301,8 @@ export class AvatarController {
       jumpUpSpeed: options.jumpUpSpeed ?? 2.2,
       groundDamping: options.groundDamping ?? 16,
       slopeDamping: options.slopeDamping ?? 8,
+      faceMovement: options.faceMovement ?? true,
+      faceTurnRate: options.faceTurnRate ?? 10,
       leanDamping: options.leanDamping ?? 10,
       modelYawOffset: options.modelYawOffset ?? 0,
       hideNodes: options.hideNodes ?? [],
@@ -438,13 +457,50 @@ export class AvatarController {
     }
 
     // ---- heading turn rate (teleports / huge jumps are ignored)
+    let headingChanged = false
     if (input.heading !== undefined) {
       if (this.lastHeading !== null && step > 1e-4) {
         const d = angleDelta(this.lastHeading, input.heading)
+        headingChanged = Math.abs(d) > 1e-4
         if (Math.abs(d) < 1.2) this.turnRate = THREE.MathUtils.damp(this.turnRate, d / step, 12, step)
         else this.turnRate = 0
+      } else {
+        headingChanged = true
       }
       this.lastHeading = input.heading
+    }
+
+    // ---- visible facing follows the travel direction
+    // HikePhysicsPage always sends the camera-forward heading, so A/D strafe and
+    // W+A / W+D diagonals would otherwise slide the body sideways without turning.
+    // Derive the travel direction from the actual root displacement: when moving the
+    // facing damps onto it; when the caller steers `heading` (arrows / mouse /
+    // viewer turn clips) it snaps to that heading immediately as before.
+    if (input.heading !== undefined && !this.facingReady) {
+      this.facing = input.heading
+      this.facingReady = true
+    }
+    let moveHeading: number | null = null
+    if (input.x !== undefined && input.z !== undefined) {
+      if (this.lastPosX !== null && this.lastPosZ !== null && step > 1e-4) {
+        const mx = input.x - this.lastPosX
+        const mz = input.z - this.lastPosZ
+        const vMove = Math.hypot(mx, mz) / step
+        // >12 m/s is a teleport (setMode / respawn): keep facing at the heading input
+        if (vMove > 0.3 && vMove < 12) moveHeading = Math.atan2(mx, mz)
+      }
+      this.lastPosX = input.x
+      this.lastPosZ = input.z
+    }
+    const prevFacing = this.facing
+    if (this.options.faceMovement && moveHeading !== null) {
+      this.facing = dampAngle(this.facing, moveHeading, this.options.faceTurnRate, step)
+      this.facingRate = THREE.MathUtils.damp(this.facingRate, angleDelta(prevFacing, this.facing) / Math.max(step, 1e-4), 12, step)
+    } else if (input.heading !== undefined && headingChanged) {
+      this.facing = input.heading
+      this.facingRate = 0
+    } else if (!this.facingReady && input.heading !== undefined) {
+      this.facing = input.heading
     }
 
     // ---- jump state: explicit signals first, fallback from vertical motion
@@ -532,7 +588,8 @@ export class AvatarController {
     const leanTarget = clamp(this.slopeRadians * this.options.leanGain, -this.options.maxLeanRadians, this.options.maxLeanRadians)
     this.leanPivot.rotation.x = THREE.MathUtils.damp(this.leanPivot.rotation.x, leanTarget, this.options.leanDamping, step)
     // bank into the turn: positive turnRate (left) tilts the top toward +X
-    const bankTarget = this.state === 'walk' || this.state === 'run' ? clamp(-this.turnRate * this.options.bankGain, -this.options.maxBankRadians, this.options.maxBankRadians) : 0
+    const bankInput = this.state === 'walk' || this.state === 'run' ? this.facingRate : 0
+    const bankTarget = clamp(-bankInput * this.options.bankGain, -this.options.maxBankRadians, this.options.maxBankRadians)
     this.leanPivot.rotation.z = THREE.MathUtils.damp(this.leanPivot.rotation.z, bankTarget, this.options.leanDamping, step)
 
     this.mixer.update(step)
@@ -549,7 +606,7 @@ export class AvatarController {
       const curve = this.turnCurves.get(key)
       if (curve) yawComp += sampleCurve(curve, a.time) * w
     }
-    this.root.rotation.y = this.heading - yawComp
+    this.root.rotation.y = this.facing - yawComp
 
     this.cloak?.update(step, this)
     return this.state
@@ -576,7 +633,8 @@ export class AvatarController {
       speed: this.speed,
       timeScale: this.timeScale,
       slopeDegrees: (this.slopeRadians * 180) / Math.PI,
-      heading: this.heading,
+      heading: this.facing,
+      inputHeading: this.heading,
       groundY: this.root.position.y,
       groundTargetY: this.groundY,
       clipTime: active ? active.time : 0,

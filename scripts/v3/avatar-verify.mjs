@@ -41,6 +41,7 @@ page.on('pageerror', (e) => consoleErrors.push('pageerror: ' + String(e).slice(0
 const snap = () => page.evaluate(() => window.__avatarDemo?.getSnapshot() ?? null)
 const demo = (fn, arg) => page.evaluate(fn, arg)
 const sleep = (ms) => page.waitForTimeout(ms)
+const angleDelta = (from, to) => { let d = (to - from) % (Math.PI * 2); if (d > Math.PI) d -= Math.PI * 2; if (d < -Math.PI) d += Math.PI * 2; return d }
 const failures = []
 let passCount = 0
 const check = (name, cond, detail) => {
@@ -126,6 +127,21 @@ try {
   check('walk: state Walk / speed 1.5 / timeScale = speed / 1.495', walk.state === 'walk' && walk.clip === 'Walk' && walk.speed === 1.5 && Math.abs(walk.timeScale - walkTs) < 0.01, { state: walk.state, speed: walk.speed, ts: walk.timeScale, expected: walkTs })
   await shot('m11-avatar-walk-1440.png')
   result.screenshots.push('m11-avatar-walk-1440.png')
+
+  // --- 2b. strafe: facing follows travel direction (A/D, W+A, W+D) -----------
+  await demo(() => window.__avatarDemo.setMode('strafe'))
+  const strafe = await waitFor((s) => s.state === 'walk' && s.clip === 'Walk' && s.clipTime > 0.2 && s.clipTime < 0.5 && Math.abs(angleDelta(s.inputHeading, s.heading)) > 0.9, 'strafe facing turn')
+  result.snapshots.strafe = strafe
+  const strafeInputOff = Math.abs(angleDelta(strafe.inputHeading, strafe.heading))
+  check('strafe: facing turns away from the 90°-off input heading toward travel (~π/2)', strafeInputOff > 1.1 && strafeInputOff < 2.0, { inputHeading: strafe.inputHeading, facing: strafe.heading, off: strafeInputOff })
+  const sp1 = await snap()
+  await sleep(220)
+  const sp2 = await snap()
+  const moveDir = Math.atan2(sp2.avatarPosition[0] - sp1.avatarPosition[0], sp2.avatarPosition[2] - sp1.avatarPosition[2])
+  const faceErr = Math.abs(angleDelta(moveDir, sp2.heading))
+  result.snapshots.strafeMove = { moveDir, facing: sp2.heading, faceErr, dx: sp2.avatarPosition[0] - sp1.avatarPosition[0], dz: sp2.avatarPosition[2] - sp1.avatarPosition[2] }
+  check('strafe: visible facing matches the actual travel direction (<0.2 rad)', faceErr < 0.2, { faceErr: +faceErr.toFixed(3), moveDir: +moveDir.toFixed(3), facing: +sp2.heading.toFixed(3) })
+  await sleep(300)
 
   // --- 3. run ---------------------------------------------------------------
   await demo(() => window.__avatarDemo.setMode('run'))

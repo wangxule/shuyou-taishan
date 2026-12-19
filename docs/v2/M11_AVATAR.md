@@ -13,7 +13,7 @@
 | 状态机 | 速度三态 | 速度三态 + **原地左右转向（根朝向补偿）** + **跳跃（显式信号或从竖直位移推断）** + 落地恢复 + 坡度/侧倾 |
 | 披风 | 无 | **9×12 verlet 布料披风**：松绿金边「泰」纹章布面、锚 `Bip01 Spine2`、随奔跑/起跳/转身/风摆动、躯干胶囊 + 地面碰撞 |
 | 斗笠 | KayKit head 骨 | 重挂 Rocketbox `Bip01_Head`（比例重调） |
-| QA / 截图 | 19 断言 / 5 图 | **30 断言 0 失败** / **8 张 1440 图 + 3×3 contact sheet** |
+| QA / 截图 | 19 断言 / 5 图 | **32 断言 0 失败** / **8 张 1440 图 + 3×3 contact sheet** |
 | 集成 | 需新接线 | `new AvatarController(gltf, {...})` / `dressXingzhe(ctrl)` / `avatar.update(dt, {...})` **签名不变，直接兼容** |
 
 ## 1. TL;DR
@@ -156,7 +156,7 @@ avatar.update(dt, { speed: st.speed, slopeRadians: slope, groundY: st.y, heading
 - 转向模式：镜头固定，角色以 1.6 rad/s 原地转 90° 后停；可看到根朝向补偿（贴近自然回旋）。
 - `window.__avatarDemo` QA API：`setMode / setOrbit / setPaused / setJumpSignal(inferred) / getSnapshot / probeCollision`。
 
-**QA**：`node scripts/v3/avatar-verify.mjs`（需 dev server；`AVATAR_VIEWER_URL` 可覆盖）→ **30 PASS / 0 FAIL，console errors 0 / warnings 0**（`scripts/v3/avatar-verify-results.json`）。覆盖：
+**QA**：`node scripts/v3/avatar-verify.mjs`（需 dev server；`AVATAR_VIEWER_URL` 可覆盖）→ **32 PASS / 0 FAIL，console errors 0 / warnings 0**（`scripts/v3/avatar-verify-results.json`）。覆盖：
 - idle 状态 / 权重 / 披风存在 / 臂长；idle→walk 淡入权重（.77/.23）；walk speed 1.5 × ts 1.003；run speed 5.6 × ts 0.959；
 - 登阶 25.2°：groundTarget 1.92 = 12×0.16（仍是踏步顶）；rootY 缓动至目标（|y−target|<0.17）；WalkSlow × ts 1.205（= speed/natural × slopeFactor）；**逐帧采样 90 帧 max ΔY=0.0202 m**；12° 坡 ts 1.1084、y 随坡；
 - Jump 显式：腾空 y>0.85、ts=1、jumpElapsed>0.18；落地恢复→Idle；**推断 Jump**（无 airborne 信号）也进入 Jump；
@@ -213,6 +213,26 @@ avatar.update(dt, { speed: st.speed, slopeRadians: slope, groundY: st.y, heading
 | 披风帧数不够 / 跑偏 / 穿模 | ① 约束权重 `wA=wB=.5` 后又 ×2 → 自由-自由对每步做 2× 修正（过冲/注能）；② 帧 dt 被 clamp 到 33 ms → 低帧率步长大；③ 无 tether；④ 跳跃时把 root.y 当“地面”把布压到脚底→翻到头顶；⑤ `setMode` 传送 3 m 后披风留在原地被 tether 拉回 → 瞬间塌成披肩；⑥ 洞穴/转向时身体帧用错 | 见 §6：固定 1/60 子步、权重修正、tether、跳跃跳过地面钳制、传送重挂、heading 帧、背平面+胶囊+肩高上限、双频风。 |
 | 登阶卡顿、不连贯 | ① groundY 每级 0.16 m 瞬跳（rootY 直接等于目标）；② slope 在台阶端突跳，timeScale 抖动；③ 1.3 m/s 时台阶节奏与步幅不匹配 | ① rootY 16/s 缓动（QA 实测每帧 ΔY ≤ 0.0202 m）；② slopeRadians 8/s 阻尼；③ 登阶速度 1.0 m/s → 自动用 `WalkSlow`（natural 1.012），timeScale 1.205，步频更贴合台阶；④ 仍保留 0.16 m 目标吸附。 |
 
-- 相关 QA：30 PASS / 0 FAIL（`checks.passed=30,total=30`）；新增/更新断言：`idle: cloak hem flutters in the wind`、`steps: cloak re-hangs after the mode teleport`、`jump: cloak hangs back down after landing`、`turnLeft: cloak settles back behind after the pivot`、`steps: root Y eased…`、`steps: per-frame root-Y delta stays small (<0.08 m)`、`steps: slope-aware timeScale`（用 WalkSlow 1.012）、`steps: ground target snapped…`（用 groundTargetY）。
+- 相关 QA：32 PASS / 0 FAIL（`checks.passed=32,total=32`）；新增/更新断言：`idle: cloak hem flutters in the wind`、`steps: cloak re-hangs after the mode teleport`、`jump: cloak hangs back down after landing`、`turnLeft: cloak settles back behind after the pivot`、`steps: root Y eased…`、`steps: per-frame root-Y delta stays small (<0.08 m)`、`steps: slope-aware timeScale`（用 WalkSlow 1.012）、`steps: ground target snapped…`（用 groundTargetY）。
 - 额外发现并修复：披风锚点原先在「首次初始化时的姿态」下标定（在蹲姿 re-hang 时会把肩点抬高 ~0.3 m → 披风被拖到肩上）；改为**在构造器里用 bind rest 姿态**标定 anchorLocal，再随 Spine2 骨世界矩阵走。
 - `avatar-manifest.json` version 2.1；GLB sha 更新为 `723255cb85166ac62a0a6732cb0add491cec7bcc02754402e1da2661c1870fe8`（10,609,640 B；Jump 重定向后每骨通道数 18 + pelvis translation）。
+## 13. 用户反馈：A/D、W+A、W+D 的朝向变化（2026-12-19 r3）
+
+**现象**：`HikePhysicsPage` 每帧传 `heading = yaw + π`（相机前方）且 A/D 用 `strafe` 位移、W+A/W+D 斜走 → 角色始终面向相机前方、身体侧滑，没有转身/朝向变化。
+
+**修复（只改 `AvatarController`，`HikePhysicsPage` 未改）**：
+- 新增 `facing`（可见朝向）与 `inputHeading`：由 root 实际位移 `(dx,dz)/dt` 得到 `moveHeading = atan2(dx, dz)`；`faceMovement` 默认 true 时 `facing` 以 10/s 阻尼追向 `moveHeading`（`dampAngle`），`root.rotation.y = facing − yawComp`。
+- 当调用方**主动转 heading**（←→ / 鼠标 / viewer 的 Turn 片段）时 `facing` 直接 snap 到 input heading，原有 Turn 片段与 90° yaw 补偿不变。
+- 忽略传送：位移速度 >12 m/s（setMode / 重生）不当作移动方向，facing 跟 input heading；<0.3 m/s 的微动忽略。
+- `bank` 侧倾改用 `facingRate`（横移/斜走转向也会自然压身）；`snapshot().heading` 现在是可见 facing，新增 `snapshot().inputHeading`（调用方传入的 heading）；`turnRate` 仍由 input heading 变化算（Turn 片段触发不变）。
+- 视角：相机 yaw 仍由鼠标 / ←→ 控制（未自动跟转）；按住 A/D 时相机保持原朝向，可看到角色转向侧/斜前方行走；松键后朝向保留，再按 W 会转回相机前方。
+
+**实测（#/hike 古街，Playwright，base inputHeading=3.205 不变）**：
+- D 按住 650 ms：`heading 3.21 → 1.85`（Δ −1.36 rad，目标 −π/2），state walk 2.7 m/s；
+- W+D：`heading → 2.40`（Δ −0.81 ≈ −π/4）；W+A：`→ 3.79`（Δ +0.58，向 +π/4 收敛中）；S：`→ 3.08`（≈π，转身面向相机走）；W（从朝左 1.48 恢复）：→ 0。
+- 说明：W+D/W+A 位移是 forward+strafe 未归一化（3.82 m/s，旧物理行为）→ 触发 RunJog（阈值 3.6）；这是既有物理实现，未在本轮改动。
+
+** Viewer QA 新增**：`strafe` 模式（`__avatarDemo.setMode('strafe')`，沿路走但 input heading 偏 90°，模拟按 D）：
+- `strafe: facing turns away from the 90°-off input heading toward travel (~π/2)` → off = 1.5569 rad；
+- `strafe: visible facing matches the actual travel direction (<0.2 rad)` → faceErr = 0.0013 rad；
+- QA 合计 **32 PASS / 0 FAIL**，0 console error/warning。
