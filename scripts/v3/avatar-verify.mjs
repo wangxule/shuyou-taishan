@@ -1,10 +1,15 @@
 /**
- * M11-D avatar QA: drives the standalone viewer in headless Chromium, asserts
- * the idle/walk/run movie state machine, speed + slope scaling, stair ground
- * sync and the spring-arm collision probe, and saves the 1440x900 screenshots.
+ * M11-D v2 avatar QA (realistic Rocketbox "泰山行者 · 云阶").
+ * Drives the standalone viewer in headless Chromium and asserts:
+ *  - idle / walk / run state machine + crossfade,
+ *  - natural-speed timeScale, slope scaling + stair ground snap,
+ *  - Jump (explicit airborne + inferred from vertical motion) with landing recovery,
+ *  - TurnLeft / TurnRight pivot clips with root-yaw compensation and clean hand-back,
+ *  - spring-arm sphere-cast collision probe,
+ *  - cloak attachment and console hygiene.
+ * Saves 1440x900 screenshots to docs/v2/screenshots.
  *
- * Usage: start the Vite dev server (port 4174 by default), then
- *   node scripts/v3/avatar-verify.mjs
+ * Usage: start the Vite dev server, then: node scripts/v3/avatar-verify.mjs
  * Env: AVATAR_VIEWER_URL overrides the viewer URL.
  */
 import { chromium } from 'file:///D:/project/ai/deepseek-harness/node_modules/.pnpm/playwright@1.61.1/node_modules/playwright/index.mjs'
@@ -46,14 +51,14 @@ const check = (name, cond, detail) => {
 
 async function shot(name) {
   await page.evaluate(() => window.__avatarDemo.setPaused(true))
-  await sleep(120)
+  await sleep(140)
   const p = path.join(shotsDir, name)
   await page.screenshot({ path: p, timeout: 120000 })
   await page.evaluate(() => window.__avatarDemo.setPaused(false))
   console.log('shot', name)
 }
 
-async function waitFor(pred, label, timeout = 12000) {
+async function waitFor(pred, label, timeout = 15000) {
   const start = Date.now()
   let last = null
   while (Date.now() - start < timeout) {
@@ -68,8 +73,8 @@ const result = { url: viewerUrl, viewport: '1440x900', startedAt: new Date().toI
 
 try {
   await page.goto(viewerUrl, { waitUntil: 'domcontentloaded', timeout: 60000 })
-  await page.waitForFunction(() => !!window.__avatarDemo?.ready, undefined, { timeout: 60000 })
-  await sleep(1200)
+  await page.waitForFunction(() => !!window.__avatarDemo?.ready, undefined, { timeout: 90000 })
+  await sleep(1500)
 
   // --- 1. idle, front-facing 3/4 portrait -----------------------------------
   await demo(() => {
@@ -79,8 +84,9 @@ try {
   await sleep(1000)
   const idle = await snap()
   result.snapshots.idle = idle
-  check('idle: state', idle.state === 'idle' && idle.speed === 0 && idle.weights.idle > 0.99, { state: idle.state, w: idle.weights })
-  check('idle: camera distance/arm 3.6 (orbit unchanged, no collision)', Math.abs(idle.armLength - 3.6) < 0.02, { arm: idle.armLength })
+  check('idle: state / clip / weight', idle.state === 'idle' && idle.clip === 'Idle' && idle.speed === 0 && idle.weights.Idle > 0.99, { state: idle.state, clip: idle.clip, w: idle.weights })
+  check('idle: cloak attached', idle.cloak === true, { cloak: idle.cloak })
+  check('idle: camera arm 3.6 (orbit unchanged, no collision)', Math.abs(idle.armLength - 3.6) < 0.02, { arm: idle.armLength })
   await shot('m11-avatar-idle-standing-1440.png')
   result.screenshots.push('m11-avatar-idle-standing-1440.png')
 
@@ -91,40 +97,42 @@ try {
     d.setMode('walk')
     await new Promise((r) => setTimeout(r, 45))
     const mid = d.getSnapshot()
-    await new Promise((r) => setTimeout(r, 400))
+    await new Promise((r) => setTimeout(r, 420))
     const after = d.getSnapshot()
     return { before, mid, after }
   })
   result.snapshots.fadeIdleToWalk = fade
-  check('fade: mid-crossfade has both idle and walk weight > 0', fade.mid.weights.idle > 0 && fade.mid.weights.walk > 0, fade.mid.weights)
-  check('fade: after 445ms walk weight > .95, idle < .05', fade.after.weights.walk > 0.95 && fade.after.weights.idle < 0.05, fade.after.weights)
-  await waitFor((s) => s.state === 'walk' && s.clipTime > 0.25 && s.clipTime < 0.42, 'walk clip phase')
+  check('fade: mid-crossfade has both Idle and Walk weight > 0', fade.mid.weights.Idle > 0 && fade.mid.weights.Walk > 0, fade.mid.weights)
+  check('fade: after ~465ms Walk weight > .95, Idle < .05', fade.after.weights.Walk > 0.95 && (fade.after.weights.Idle ?? 0) < 0.05, fade.after.weights)
+  await waitFor((s) => s.state === 'walk' && s.clip === 'Walk' && s.clipTime > 0.25 && s.clipTime < 0.45 && (s.weights.Walk ?? 0) > 0.95, 'walk clip phase')
   const walk = await snap()
   result.snapshots.walk = walk
-  check('walk: state / speed 1.35 / timeScale 1', walk.state === 'walk' && walk.speed === 1.35 && Math.abs(walk.timeScale - 1) < 0.01, { state: walk.state, speed: walk.speed, ts: walk.timeScale })
+  const walkTs = 1.5 / 1.495
+  check('walk: state Walk / speed 1.5 / timeScale = speed / 1.495', walk.state === 'walk' && walk.clip === 'Walk' && walk.speed === 1.5 && Math.abs(walk.timeScale - walkTs) < 0.01, { state: walk.state, speed: walk.speed, ts: walk.timeScale, expected: walkTs })
   await shot('m11-avatar-walk-1440.png')
   result.screenshots.push('m11-avatar-walk-1440.png')
 
   // --- 3. run ---------------------------------------------------------------
   await demo(() => window.__avatarDemo.setMode('run'))
-  await waitFor((s) => s.state === 'run' && s.weights.run > 0.95 && s.clipTime > 0.2 && s.clipTime < 0.42, 'run clip phase after fade')
+  await waitFor((s) => s.state === 'run' && s.clip === 'Run' && (s.weights.Run ?? 0) > 0.95 && s.clipTime > 0.12 && s.clipTime < 0.3, 'run clip phase after fade')
   const run = await snap()
   result.snapshots.run = run
-  check('run: state / speed 4.0 / timeScale 1 / full run weight', run.state === 'run' && run.speed === 4.0 && Math.abs(run.timeScale - 1) < 0.01 && run.weights.run > 0.95, { state: run.state, speed: run.speed, ts: run.timeScale, w: run.weights })
+  const runTs = 5.6 / 5.839
+  check('run: state Run / speed 5.6 / timeScale = speed / 5.839', run.state === 'run' && run.clip === 'Run' && run.speed === 5.6 && Math.abs(run.timeScale - runTs) < 0.01, { state: run.state, clip: run.clip, speed: run.speed, ts: run.timeScale, expected: runTs })
   await shot('m11-avatar-run-1440.png')
   result.screenshots.push('m11-avatar-run-1440.png')
 
   // --- 4. stairs: ground snap + slope-aware playback -------------------------
   await demo(() => window.__avatarDemo.setMode('steps', { s: 4.6 }))
   await sleep(900)
-  const steps = await waitFor((s) => s.state === 'walk' && s.avatarPosition[1] > 1.0 && s.slopeDegrees > 25 && s.clipTime > 0.2 && s.clipTime < 0.45, 'steps climb')
+  const steps = await waitFor((s) => s.state === 'walk' && s.clip === 'Walk' && s.avatarPosition[1] > 1.0 && s.slopeDegrees > 25 && s.clipTime > 0.2 && s.clipTime < 0.45, 'steps climb')
   result.snapshots.steps = steps
   const stepY = steps.avatarPosition[1]
   const onStepTop = Math.abs(stepY / 0.16 - Math.round(stepY / 0.16)) < 1e-6
-  const expectedStepsTs = (1.0 / 1.35) * (1 + (25.201123645475068 * Math.PI / 180) * 0.5)
+  const expectedStepsTs = (1.3 / 1.495) * (1 + (25.201123645475068 * Math.PI / 180) * 0.5)
   check('steps: state walk on stair slope ~25.2°', steps.state === 'walk' && Math.abs(steps.slopeDegrees - 25.2) < 0.05, { slope: steps.slopeDegrees })
   check('steps: feet snapped to a 0.16 m stair tread top', onStepTop && stepY > 1.0, { y: stepY, z: steps.avatarPosition[2] })
-  check('steps: slope-aware timeScale = (1.0/1.35)*(1+slope*0.5)', Math.abs(steps.timeScale - expectedStepsTs) < 0.01, { got: steps.timeScale, expected: expectedStepsTs })
+  check('steps: slope-aware timeScale = (1.3/1.495)*(1+slope*0.5)', Math.abs(steps.timeScale - expectedStepsTs) < 0.01, { got: steps.timeScale, expected: expectedStepsTs })
   await shot('m11-avatar-steps-1440.png')
   result.screenshots.push('m11-avatar-steps-1440.png')
 
@@ -133,32 +141,82 @@ try {
   await sleep(900)
   const slope = await waitFor((s) => s.state === 'walk' && Math.abs(s.slopeDegrees - 12) < 0.05 && s.clipTime > 0.2 && s.clipTime < 0.45, 'slope walk')
   result.snapshots.slope = slope
-  const expectedSlopeTs = (1.25 / 1.35) * (1 + (12 * Math.PI / 180) * 0.5)
-  check('slope: 12° slope, speed 1.25, timeScale slope-aware', Math.abs(slope.slopeDegrees - 12) < 0.05 && Math.abs(slope.timeScale - expectedSlopeTs) < 0.01, { slope: slope.slopeDegrees, ts: slope.timeScale, expected: expectedSlopeTs })
+  const expectedSlopeTs = (1.5 / 1.495) * (1 + (12 * Math.PI / 180) * 0.5)
+  check('slope: 12° slope, speed 1.5, timeScale slope-aware', Math.abs(slope.slopeDegrees - 12) < 0.05 && Math.abs(slope.timeScale - expectedSlopeTs) < 0.01, { slope: slope.slopeDegrees, ts: slope.timeScale, expected: expectedSlopeTs })
   check('slope: ground Y follows 12° ramp', slope.avatarPosition[1] > 0.8 && slope.avatarPosition[1] < 2.0, { y: slope.avatarPosition[1], z: slope.avatarPosition[2] })
   await shot('m11-avatar-slope-1440.png')
   result.screenshots.push('m11-avatar-slope-1440.png')
 
-  // --- 6. spring-arm sphere-cast collision probe -----------------------------
+  // --- 6. Jump (explicit airborne signal) ------------------------------------
+  await demo(() => window.__avatarDemo.setMode('jump'))
+  const jumpAir = await waitFor((s) => s.state === 'jump' && s.clip === 'Jump' && s.avatarPosition[1] > 0.85 && s.clipTime > 0.18, 'jump apex window')
+  result.snapshots.jumpAir = jumpAir
+  check('jump: state Jump / clip Jump / airborne above 0.85 m', jumpAir.state === 'jump' && jumpAir.clip === 'Jump' && jumpAir.avatarPosition[1] > 0.85, { y: jumpAir.avatarPosition[1], clipTime: jumpAir.clipTime })
+  check('jump: play rate 1.0 + jumpElapsed tracks the clip', Math.abs(jumpAir.timeScale - 1) < 0.01 && jumpAir.jumpElapsed > 0.18, { ts: jumpAir.timeScale, je: jumpAir.jumpElapsed })
+  await shot('m11-avatar-jump-1440.png')
+  result.screenshots.push('m11-avatar-jump-1440.png')
+
+  // jump mode loops on the flat; stop it and wait for the landing recovery to end
   await demo(() => window.__avatarDemo.setMode('idle'))
-  await sleep(800)
+  const afterJump = await waitFor((s) => s.state === 'idle' && s.clip === 'Idle', 'jump landing recovery -> idle', 9000)
+  result.snapshots.afterJump = afterJump
+  check('jump: landing recovery releases to Idle', afterJump.state === 'idle', { state: afterJump.state })
+
+  // --- 7. Jump with no explicit signals (fallback inference from groundY) ----
+  await demo(async () => {
+    window.__avatarDemo.setJumpSignal(true)
+    window.__avatarDemo.setMode('jump')
+  })
+  const inferred = await waitFor((s) => s.state === 'jump' && s.avatarPosition[1] > 0.5, 'inferred jump')
+  result.snapshots.jumpInferred = inferred
+  check('jump (inferred): vertical motion alone enters Jump', inferred.state === 'jump' && inferred.clip === 'Jump' && inferred.avatarPosition[1] > 0.5, { y: inferred.avatarPosition[1] })
+  await demo(() => window.__avatarDemo.setMode('idle'))
+  await waitFor((s) => s.state === 'idle', 'inferred jump recovery -> idle', 9000)
+  await demo(() => window.__avatarDemo.setJumpSignal(false))
+  await sleep(400)
+
+  // --- 8. TurnLeft (pivot clip + root-yaw compensation) ----------------------
+  await demo(() => window.__avatarDemo.setMode('idle', { s: 2.2 }))
+  await waitFor((s) => s.state === 'idle' && s.clip === 'Idle', 'idle at turn base', 5000)
+  await sleep(400)
+  const beforeTurn = await snap()
+  await demo(() => window.__avatarDemo.setMode('turnLeft'))
+  const turnL = await waitFor((s) => s.state === 'turnLeft' && s.clip === 'TurnLeft' && s.clipTime > 1.1 && s.clipTime < 2.0, 'turnLeft late pivot (large yaw compensation)')
+  result.snapshots.turnLeft = turnL
+  check('turnLeft: state / clip / heading increased', turnL.state === 'turnLeft' && turnL.clip === 'TurnLeft' && turnL.heading - beforeTurn.heading > 0.4, { dHeading: turnL.heading - beforeTurn.heading })
+  check('turnLeft: root yaw compensated (rootYaw != heading)', Math.abs(turnL.heading - turnL.rootYaw) > 0.3, { heading: turnL.heading, rootYaw: turnL.rootYaw, delta: turnL.heading - turnL.rootYaw })
+  await shot('m11-avatar-turn-left-1440.png')
+  result.screenshots.push('m11-avatar-turn-left-1440.png')
+  const afterTurnL = await waitFor((s) => s.state === 'idle' && s.clip === 'Idle', 'turnLeft -> idle', 6000)
+  await sleep(350)
+  const settledL = await snap()
+  result.snapshots.afterTurnLeft = settledL
+  check('turnLeft: finishes at +90° and hand-back is clean', Math.abs(settledL.heading - beforeTurn.heading - Math.PI / 2) < 0.04 && Math.abs(settledL.rootYaw - settledL.heading) < 0.03, { dHeading: settledL.heading - beforeTurn.heading, rootYaw: settledL.rootYaw, heading: settledL.heading })
+
+  // --- 9. TurnRight ----------------------------------------------------------
+  await demo(() => window.__avatarDemo.setMode('turnRight'))
+  const turnR = await waitFor((s) => s.state === 'turnRight' && s.clip === 'TurnRight' && s.clipTime > 0.3 && s.clipTime < 0.95, 'turnRight mid pivot')
+  result.snapshots.turnRight = turnR
+  check('turnRight: state / clip', turnR.state === 'turnRight' && turnR.clip === 'TurnRight', { state: turnR.state, clip: turnR.clip })
+  await shot('m11-avatar-turn-right-1440.png')
+  result.screenshots.push('m11-avatar-turn-right-1440.png')
+  await waitFor((s) => s.state === 'idle' && s.clip === 'Idle', 'turnRight -> idle', 6000)
+  await sleep(350)
+  const settledR = await snap()
+  check('turnRight: ends at -90° from start, root yaw clean', Math.abs(settledR.heading - (beforeTurn.heading - Math.PI / 2)) < 0.04 && Math.abs(settledR.rootYaw - settledR.heading) < 0.03, { heading: settledR.heading, rootYaw: settledR.rootYaw })
+
+  // --- 10. spring-arm sphere-cast collision probe ----------------------------
+  await demo(() => window.__avatarDemo.setMode('idle'))
+  await waitFor((s) => s.state === 'idle', 'back to idle for probe', 5000)
+  await sleep(700)
   const probe = await demo(() => window.__avatarDemo.probeCollision())
   result.snapshots.collisionProbe = probe
   check('spring-arm: probe wall at 1.9 m shortens the arm', probe.hits && probe.blockedArm < probe.restArm - 0.5, probe)
   check('spring-arm: shortens but stays sane (>0.8 m, < wall distance)', probe.blockedArm > 0.8 && probe.blockedArm < probe.wallDistance, { rest: probe.restArm, blocked: probe.blockedArm })
-  await sleep(600)
-  const after = await snap()
-  check('spring-arm: restores rest length after wall removed', Math.abs(after.armLength - after.distance) < 0.15 || after.blocked === false, { arm: after.armLength, distance: after.distance, blocked: after.blocked })
-  result.snapshots.afterProbe = after
-
-  // --- 7. back to idle after run, weights fade back ---------------------------
-  await demo(() => window.__avatarDemo.setMode('run'))
-  await sleep(350)
-  const run2 = await snap()
-  await demo(() => window.__avatarDemo.setMode('idle'))
-  await sleep(400)
-  const idle2 = await snap()
-  check('state machine: run -> idle returns to idle with full idle weight', run2.state === 'run' && idle2.state === 'idle' && idle2.weights.idle > 0.95, { run2: run2.state, idle2: idle2.state, w: idle2.weights })
+  await sleep(700)
+  const afterProbe = await snap()
+  check('spring-arm: restores rest length after wall removed', afterProbe.blocked === false && Math.abs(afterProbe.armLength - afterProbe.distance) < 0.15, { arm: afterProbe.armLength, distance: afterProbe.distance, blocked: afterProbe.blocked })
+  result.snapshots.afterProbe = afterProbe
 
   result.checks = {
     consoleErrors: consoleErrors.length,

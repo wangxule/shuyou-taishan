@@ -166,3 +166,29 @@ y(s, lateral) = yC + interp(lats, crossSectionDy, lateral)   // |lateral| ≤ 6.
 **现状**：build-corridor.mjs 回退到 r3/r6 基线；chunks 已按基线重建（QA 15/15，steps 1633）。扫描脚本：`.tmp/m11r6b-topmost-scan.mjs` / 输出 `.tmp/m11r6b-topmost-scan.json`。
 
 **处置（lead 决定，task-68）：documented blocker — 保留基线不做全局 trim；全廊道 walk 已知有阻挡；垂直切片 = street + shibapan-corridor（不受影响）。**
+
+## 12. M11 r7 — strip collider 残余阻塞：skip 规则（task-69）
+
+- **不对称窗口**（B back / F ahead，blockers=±2.3 strip 中 |Δs|∈(4,10]、e>0.35）：**无可行解** — 只有 F=1 时 0 blocked（近邻 |Δs| 2–4 的坡面 blocker 会出现）；F≥2 都有 blocked。→ 维持 ±10 对称窗口。
+- **per-row skip 规则**：strip 三角化前排除 **52 行**（13 段）：1884–1885, 1899–1903, 3804–3807, 6272–6274, 7547–7549, 7620–7625, 9744–9755, 11879–11882, 11917–11918, 12085–12086, 12094, 12284–12287, 12748–12751
+  → 在 ±10 窗口下 blocked（|Δs|4–10）**47 → 0**；文件 `.tmp/m11r7-strip-skip-rows-S2.json`（rows+ranges；superset 71 行版 `m11r7-strip-skip-rows.json`）。
+- 残余「近邻 blocker」154 行（|Δs| 1.5–4，e 0.36–0.9）= 正常上坡弯面（实际 ±10 走 0→1875 没被挡）→ 可忽略。
+- 注意跨 gap 桥接坡度：7547–7549→ 106%（与该段 profile 原本坡度相同）、7620–7625→47%、9744–9755（十八盘内）→32%；若 bridge 坡失败需扩 range。
+- 已交 grand-world（其 (B,F) 与 skip 列表以 profile row idx 给出）；解析 QA 通过（47→0）。runtime 实测待 grand-world。
+
+## 13. M11 r7b — strip 三角形模型校正 + 104 行 skip 集（task-69 续）
+
+- grand-world 实测 S2 + ±10 窗口：s0 从 1875→**1884 仍被挡**（groundAt 241.6）。查明：**是跳行后的桥接面** 1883→1886 覆盖 1876–79（我先前「47→0」用了 |fwd|≤1.2 的行中心点采样，漏了桥接 quad 的覆盖）。
+- 改用真正三角形模型（3 lat/行、相邻保留行组成 quad、point-in-triangle）后：S2 + ±10 窗口仍有 **40 blocked 行 / 11 区**（1876–79←[1883,1886]；3798–3800←[3803,3808]；6265–68←[6271,6275]；7540–44←[7546,7550]；7549←[7551,7552]；7616←[7617,7618]；8588.8–8590.9←[9743,9756]；8858.7←[11345,11346]；9245–46←[11878,11883]；9284←[11916,11919]；10114–16←[12747,12752]）。
+- **迭代扩 skip 集**（把每个桥接 blocker 的源行也 skip；40→29→4→0）：最终 **104 行 / 14 段**：
+  1881–1888, 1899–1903, 3802–3809, 6268–6277, 7544–7553, 7616–7625, 9738–9757, 11344–11347, 11877–11884, 11916–11919, 12085–12086, 12094, 12284–12287, 12745–12754。
+  文件 `.tmp/m11r7b-iter-skip-ranges.json`（rows+ranges+gapSlope）、`.tmp/m11r7b-iter-skip.json`。
+- 桥接坡：7544–53 → 7543→7554 **93%**（原 106%）、7616–25→56%、8591.9–8595.0→34%，其余 ≤16%。
+- 已发 grand-world；runtime 实测待其确认（其时间盒已到）。模型脚本 `.tmp/m11r7b-strip-tri-model.mjs` / `.tmp/m11r7b-iter-skip.mjs`。
+
+## 14. M11 r7c — 1878/1884 xz 重影 → window 中心不前进（grand-world r6e）
+
+- grand-world 接 104-skip 后：±10 窗口边界落在 skip 内 → 无桥接 quad（已加 bridge-aware hi/lo 扩展至 1889）；从 1870 停在 1876（ahead 1 m 240.29 vs feet 239.8 = 0.49 lip）；strip autostep 1.0 可爬到 240.42（xz −248.56,−1780.22），但 nearestProfileRow 又把 s 读回 1878（1878 与 1884 同 xz）→ window 中心永不前进 → ahead null。
+- 建议（已发 grand-world）：(A) 单调 progressS：在 [progressS−4, progressS+12] 局部找最近行并更新 progressS，window 中心用 progressS；(B) nearestProfileRow 平局按 |A.y − feetY| 或靠近上一 s 打破（feet 239.8→1878；240.42→1884）。
+- progressS=1884 后窗口 [1874,1894]：保留行 1874–1880 + 1889–1894 → 桥 1880→1889 在窗口内（桥面 1884≈240.50→1889 241.41→接 1890 241.59，16% 坡）→ 三角模型 blocked=0。
+- window hi/lo 扩展需在 skip 之后做（hi 延伸到 ≥hi 的首个保留行）。

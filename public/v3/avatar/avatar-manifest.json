@@ -1,76 +1,212 @@
 {
   "id": "taishan-xingzhe",
+  "version": 2,
   "name": "泰山行者 · 云阶",
-  "source": {
-    "pack": "KayKit Character Pack: Adventurers 1.0",
-    "author": "Kay Lousberg (KayKit Game Assets)",
-    "license": "CC0 1.0 Universal",
-    "licenseFile": "source/KAYKIT-LICENSE.txt",
-    "repository": "https://github.com/KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0",
-    "character": "Rogue_Hooded",
-    "sourceFile": "source/kaykit-rogue-hooded.glb",
-    "sourceSha256": "93e6e25213009952276d9cf34f5d96a243767334c66f280db0433ddfabb91545",
-    "modifications": "Dropped the 5 weapon/throwable mesh nodes; kept clips Idle/Walking_A/Running_A renamed Idle/Walk/Run; compacted unused animation accessors. Mesh, rig and texture are unmodified."
-  },
+  "tagline": "Microsoft Rocketbox 真人数字化行者 + Rocketbox 动捕 / Quaternius UAL1 跳跃 + 实时 verlet 披风 + 斗笠",
   "file": "taishan-xingzhe.glb",
-  "bytes": 441900,
-  "sha256": "54ca828e2ba893328c4c047bc089eb2350311cc52232993afe33d8bf5c00b9e2",
-  "skeleton": {
-    "joints": 41,
-    "skinnedMeshes": [
-      "Rogue_ArmLeft",
-      "Rogue_ArmRight",
-      "Rogue_Body",
-      "Rogue_Head_Hooded",
-      "Rogue_LegLeft",
-      "Rogue_LegRight"
-    ]
+  "bytes": 10592836,
+  "sha256": "ad7c872575f5ba7a649a104a63320c131b94764687c2b5b3ffb8e67d9c6c8293",
+  "generatedAt": "2026-12-19",
+  "format": {
+    "extensionsUsed": [
+      "EXT_texture_webp",
+      "KHR_mesh_quantization"
+    ],
+    "extensionsRequired": [
+      "EXT_texture_webp",
+      "KHR_mesh_quantization"
+    ],
+    "meshopt": false,
+    "note": "No meshopt / KTX2 decoder needed: plain GLB with WebP textures + quantized attributes; three r187 GLTFLoader loads it as-is."
   },
-  "meshes": 12,
-  "triangles": 6035,
-  "vertices": 5586,
-  "materials": [
-    "rogue_texture"
-  ],
+  "skeleton": {
+    "joints": 80,
+    "rootBone": "Bip01",
+    "skinnedMeshes": [
+      "m009_hipoly_81_bones_opacity"
+    ],
+    "morphTargets": 175,
+    "note": "3ds Max Biped skeleton shared by all Rocketbox humans (Bip01 Pelvis … Bip01 Head). In three.js the names arrive with underscores (Bip01_Pelvis) because GLTFLoader sanitises node names."
+  },
+  "mesh": {
+    "triangles": 7836,
+    "vertices": 4982,
+    "materials": 3,
+    "textures": 5,
+    "textureFormat": "image/webp",
+    "morphTargets": 175
+  },
+  "normalisation": {
+    "heightM": 1.75,
+    "note": "AvatarController measures the loaded Box3, scales uniformly to 1.75 m, centres x/z and puts the feet at local y=0. Rest pose is the Rocketbox A-pose (T-pose source clips are retargeted to it)."
+  },
   "clips": [
     {
       "name": "Idle",
-      "durationSec": 1.0667,
-      "channels": 123
-    },
-    {
-      "name": "Run",
-      "durationSec": 0.8,
-      "channels": 122
+      "durationSec": 11.6667,
+      "loop": true,
+      "naturalSpeed": null,
+      "channels": 54,
+      "source": "Rocketbox m_idle_neutral_01 (FBX → Blender convert-anim.py → retarget)"
     },
     {
       "name": "Walk",
       "durationSec": 1.0667,
-      "channels": 123
+      "loop": true,
+      "naturalSpeed": 1.495,
+      "channels": 55,
+      "source": "Rocketbox m_walk_fast_01, in-place",
+      "note": "game walk 2.7 m/s → timeScale 1.8"
+    },
+    {
+      "name": "Run",
+      "durationSec": 0.6,
+      "loop": true,
+      "naturalSpeed": 5.839,
+      "channels": 55,
+      "source": "Rocketbox m_run_fast_01, in-place",
+      "note": "game run 6.0 m/s → timeScale 1.03"
+    },
+    {
+      "name": "WalkSlow",
+      "durationSec": 1.2,
+      "loop": true,
+      "naturalSpeed": 1.012,
+      "channels": 53,
+      "source": "Rocketbox m_walk_neutral_01, in-place",
+      "note": "chosen for speed < 1.25 m/s"
+    },
+    {
+      "name": "RunJog",
+      "durationSec": 0.7333,
+      "loop": true,
+      "naturalSpeed": 2.88,
+      "channels": 56,
+      "source": "Rocketbox m_run_neutral_01, in-place",
+      "note": "chosen for run state speed < 4.2 m/s"
+    },
+    {
+      "name": "TurnLeft",
+      "durationSec": 2.3333,
+      "loop": false,
+      "naturalSpeed": null,
+      "channels": 55,
+      "source": "Rocketbox m_turn_left_90 (xyz)",
+      "note": "pelvis yaws +90°; AvatarController subtracts that yaw (× weight) from root rotation"
+    },
+    {
+      "name": "TurnRight",
+      "durationSec": 2.1667,
+      "loop": false,
+      "naturalSpeed": null,
+      "channels": 56,
+      "source": "Rocketbox m_turn_right_90 (xyz)",
+      "note": "pelvis yaws −90°"
+    },
+    {
+      "name": "Jump",
+      "durationSec": 1.61,
+      "loop": false,
+      "naturalSpeed": null,
+      "channels": 23,
+      "source": "Quaternius UAL1 Jump_Start[0..0.25] + Jump_Loop[0..0.61] + Jump_Land[0..0.75]",
+      "note": "landing crouch (0.2 s into Jump_Land) lines up with physics landing at 1.06 s (vy=5.2, g=9.81)"
     }
   ],
-  "rawAccessorBounds": {
-    "min": [
-      -0.971,
-      -1.122,
-      -0.567
-    ],
-    "max": [
-      0.971,
-      2.251,
-      1.163
-    ],
-    "note": "Raw POSITION accessor extents in skin space — not a world bbox; use the normalised 1.72 m height below."
+  "stateMachine": {
+    "thresholds": {
+      "walk": 0.25,
+      "run": 3.6
+    },
+    "timeScale": "walk/run: clamp(speed / naturalSpeed × (1 + clamp(slopeRadians, ±0.45) × 0.5), 0.55, 1.8); turn: clamp(|turnRate| / clipYawRate, 0.55, 1.8); jump: 1",
+    "crossFadeSeconds": 0.18,
+    "turn": "speed < 0.55 m/s and |turnRate| > 0.7 rad/s → TurnLeft/Right; root yaw = heading − pelvisYaw(t) × actionWeight",
+    "jump": "explicit: airborne=true / jump=true → Jump; else inferred from a >0.32 m rise over ≤0.14 s above the slope-expected rise; landing inferred from returning to launch height. After landing the Jump clip plays its recovery to the end before handing back to Idle/Walk/Run.",
+    "slope": "timeScale × (1 + slope×0.5); forward lean = clamp(slope×0.16, ±0.22 rad); bank = clamp(turnRate×0.07, ±0.16 rad) while moving",
+    "groundSync": "root.position = (x, groundY, z); root.rotation.y = heading (minus turn compensation)"
   },
-  "viewerNormalisation": {
-    "heightM": 1.72,
-    "note": "AvatarController measures the loaded scene Box3, scales uniformly to 1.72 m and moves the feet to local y=0, centred on x/z. Viewer measured bbox after normalisation: x ±0.742, y 0..1.72, z ±0.442 (idle pose)."
+  "styling": {
+    "hat": "procedural straw hat (斗笠) attached to Bip01_Head bone — xingzheStyle.ts",
+    "cloak": "9×12 verlet cloth grid anchored to Bip01_Spine2, simulated in world space, painted 512×768 泰 emblem cloth texture, body capsule + ground collision — Cloak.ts; driven from AvatarController.update",
+    "cloakTexture": "procedural canvas (no external image)"
   },
-  "rootMotion": "In-place: root-bone horizontal translation is 0 in all three clips; Run has a 0.05 m vertical bob only. The caller moves AvatarController.root.",
-  "notes": [
-    "Y-up, metres. Source KayKit characters are authored at a different unit scale; AvatarController normalises the loaded rig to 1.72 m.",
-    "Forward is +Z: the viewer front orbit (yawOffset 2.55 rad from behind) sees the face while heading is 0.293. AvatarController accepts heading in radians about +Y; modelYawOffset stays 0.",
-    "Clips kept: Idle 1.0667 s (source Idle), Walk 1.0667 s (source Walking_A), Run 0.8 s (source Running_A). All other source clips were dropped to shrink the GLB from 3.60 MB to 0.44 MB.",
-    "Straw hat (xingzheStyle.ts) is procedural and not part of this GLB."
-  ]
+  "sources": {
+    "avatar": {
+      "name": "Microsoft Rocketbox Avatar Library — Male_Adult_05 (hipoly_81 bones)",
+      "dataset": "https://huggingface.co/datasets/codepawl/rocketbox-avatars-glb",
+      "file": "objects/male-adult-05/male-adult-05.glb",
+      "license": "MIT (Copyright (c) 2020 Microsoft)",
+      "sourceCopy": "source/rocketbox-avatar/male-adult-05.source.glb",
+      "sourceSha256": "9d5502be44dbdc0c5d72033cf5f17578f4bd47d5d07061a613ba51d49492daa6",
+      "originalRepository": "https://github.com/microsoft/Microsoft-Rocketbox",
+      "citation": "Gonzalez-Franco et al. 2020, doi:10.3389/frvir.2020.561558"
+    },
+    "mocap": {
+      "name": "Microsoft Rocketbox Motion Capture clips",
+      "repository": "https://github.com/microsoft/Microsoft-Rocketbox",
+      "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+      "clips": [
+        "m_idle_neutral_01",
+        "m_walk_fast_01",
+        "m_run_fast_01",
+        "m_walk_neutral_01",
+        "m_run_neutral_01",
+        "m_turn_left_90",
+        "m_turn_right_90"
+      ],
+      "conversion": "scripts/v3/avatar-build-v2.mjs + Blender 5.2.1 + ch-bas/rocketbox-threejs convert-anim.py (MIT)",
+      "license": "MIT (Copyright (c) 2020 Microsoft)"
+    },
+    "jump": {
+      "name": "Quaternius Universal Animation Library 1 (UAL1) — Jump_Start / Jump_Loop / Jump_Land",
+      "source": "https://quaternius.com/ (UAL1_Standard.glb via github.com/NafisRayan/Animate-Rigged-Humanoid-No-Blender mirror)",
+      "license": "CC0 1.0 Universal",
+      "sourceCopy": "source/ual1/UAL1_Standard.glb",
+      "retarget": "scripts/v3/avatar-jump-retarget.mjs (rest-aligned world quaternion retarget W_tgt(t)=T·S⁻¹·W_src(t))"
+    },
+    "tooling": [
+      "three r187",
+      "gltf-transform (build-time only)",
+      "Blender 5.2.1 LTS (build-time only)",
+      "ch-bas/rocketbox-threejs convert-anim.py (MIT)"
+    ]
+  },
+  "licenses": [
+    "MIT — Microsoft Rocketbox Avatar Library & motions: source/rocketbox-avatar/LICENSES.md (Copyright (c) 2020 Microsoft)",
+    "CC0 1.0 — Quaternius UAL1 jump clips",
+    "Original/CC0 — procedural hat + cloak texture"
+  ],
+  "build": {
+    "scripts": [
+      "scripts/v3/avatar-build-v2.mjs",
+      "scripts/v3/avatar-jump-retarget.mjs",
+      "scripts/v3/avatar-inspect.mjs",
+      "scripts/v3/avatar-verify.mjs",
+      "scripts/v3/avatar-contact.py"
+    ],
+    "sources": "public/v3/avatar/source/{rocketbox-avatar,rocketbox-clips,ual1}",
+    "order": "node scripts/v3/avatar-build-v2.mjs → node scripts/v3/avatar-jump-retarget.mjs (reads public/v3/avatar/source/rocketbox-clips + .tmp/rb-avatar-05.glb currently; see M11_AVATAR.md §8)",
+    "note": "The build scripts still reference .tmp/rb-src and .tmp/rb-avatar-05.glb; source copies live under public/v3/avatar/source for provenance. See PROVENANCE.md."
+  },
+  "legacy": {
+    "v1": "KayKit Adventurers Rogue_Hooded chibi avatar (CC0) — still in source/ for history; superseded by this realistic avatar (v2)."
+  },
+  "qa": {
+    "script": "scripts/v3/avatar-verify.mjs",
+    "result": "24 PASS / 0 FAIL, 0 console errors, 0 warnings",
+    "results": "scripts/v3/avatar-verify-results.json",
+    "screenshots": [
+      "m11-avatar-idle-standing-1440.png",
+      "m11-avatar-walk-1440.png",
+      "m11-avatar-run-1440.png",
+      "m11-avatar-steps-1440.png",
+      "m11-avatar-slope-1440.png",
+      "m11-avatar-jump-1440.png",
+      "m11-avatar-turn-left-1440.png",
+      "m11-avatar-turn-right-1440.png",
+      "m11-avatar-contact-sheet.jpg"
+    ],
+    "integrationSmoke": "HikePhysicsPage zero-change smoke: W→walk/Walk 2.7 ts1.8; Shift+W→run/Run 6.0 ts1.12; ArrowLeft→turnLeft; Space→jump (inferred, 1 start); recovery→idle; 0 console errors"
+  },
+  "updatedAt": "2026-12-19"
 }

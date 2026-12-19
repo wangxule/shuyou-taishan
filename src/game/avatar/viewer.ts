@@ -15,7 +15,7 @@ import { dressXingzhe } from './xingzheStyle'
 const AVATAR_GLB = '/v3/avatar/taishan-xingzhe.glb'
 
 type ScenarioId = 'flat' | 'steps' | 'slope'
-type DemoMode = 'idle' | 'walk' | 'run' | 'steps' | 'slope'
+type DemoMode = 'idle' | 'walk' | 'run' | 'steps' | 'slope' | 'turnLeft' | 'turnRight' | 'jump'
 
 interface Scenario {
   id: ScenarioId
@@ -37,14 +37,24 @@ interface ModeConfig {
 
 const MODES: Record<DemoMode, ModeConfig> = {
   idle: { scenario: 'flat', speed: 0, startS: 3.4 },
-  walk: { scenario: 'flat', speed: 1.35, startS: 0.6 },
-  run: { scenario: 'flat', speed: 4.0, startS: 0.6 },
-  steps: { scenario: 'steps', speed: 1.0, startS: 0.6 },
-  slope: { scenario: 'slope', speed: 1.25, startS: 0.8 },
+  walk: { scenario: 'flat', speed: 1.5, startS: 0.6 },
+  run: { scenario: 'flat', speed: 5.6, startS: 0.6 },
+  steps: { scenario: 'steps', speed: 1.3, startS: 0.6 },
+  slope: { scenario: 'slope', speed: 1.5, startS: 0.8 },
+  turnLeft: { scenario: 'flat', speed: 0, startS: 2.2 },
+  turnRight: { scenario: 'flat', speed: 0, startS: 2.2 },
+  jump: { scenario: 'flat', speed: 5.2, startS: 0.4 },
 }
-const STATE_LABEL: Record<string, string> = { idle: '站立 · IDLE', walk: '行走 · WALK', run: '奔跑 · RUN' }
-const MODE_ORDER: DemoMode[] = ['idle', 'walk', 'run', 'steps', 'slope']
-const MODE_LABEL: Record<DemoMode, string> = { idle: '站立', walk: '行走', run: '奔跑', steps: '登阶', slope: '上坡' }
+const STATE_LABEL: Record<string, string> = {
+  idle: '站立 · IDLE',
+  walk: '行走 · WALK',
+  run: '奔跑 · RUN',
+  turnLeft: '左转 · TURN L',
+  turnRight: '右转 · TURN R',
+  jump: '腾空 · JUMP',
+}
+const MODE_ORDER: DemoMode[] = ['idle', 'walk', 'run', 'steps', 'slope', 'turnLeft', 'turnRight', 'jump']
+const MODE_LABEL: Record<DemoMode, string> = { idle: '站立', walk: '行走', run: '奔跑', steps: '登阶', slope: '上坡', turnLeft: '左转', turnRight: '右转', jump: '跳跃' }
 
 const STAIR = { startZ: 1.9, run: 0.34, rise: 0.16, count: 40, width: 5.0 }
 const STAIR_END = STAIR.startZ + STAIR.count * STAIR.run
@@ -637,6 +647,15 @@ let avatar: AvatarController | null = null
 let mode: DemoMode = 'idle'
 let activeScenario: ScenarioId = 'flat'
 let s = MODES.idle.startS
+let turnAngle = 0
+let turnBaseHeading = 0
+let turnBaseS = 0
+let turnCamYaw: number | null = null
+let jumpActive = false
+let jumpY = 0
+let jumpVy = 0
+let jumpCooldown = 0
+let jumpInferred = false
 let orbitOffset = -0.32
 let camPitch = 0.2
 let camDistance = 4.9
@@ -666,12 +685,27 @@ function setMode(next: DemoMode, opts: { s?: number } = {}): void {
   activeScenario = cfg.scenario
   const sc = scenarios[activeScenario]
   s = opts.s ?? cfg.startS
+  turnAngle = 0
+  turnCamYaw = null
+  jumpActive = false
+  jumpY = 0
+  jumpVy = 0
+  jumpCooldown = 0
   for (const id of Object.keys(scenarios) as ScenarioId[]) scenarios[id].group.visible = id === activeScenario
   springArm.setColliders(sc.colliders)
   springArm.setGroundSampler(sc.groundAt)
 
   const p = sc.pathAt(s)
   const gy = sc.groundAt(p.x, p.z)
+  if (next === 'turnLeft' || next === 'turnRight') {
+    turnBaseS = s
+    turnBaseHeading = p.heading
+    turnCamYaw = p.heading + Math.PI + orbitOffset
+  }
+  if (next === 'jump') {
+    jumpActive = true
+    jumpVy = 5.2
+  }
   if (avatar) {
     avatar.root.position.set(p.x, gy, p.z)
     avatar.root.rotation.y = p.heading
@@ -693,7 +727,8 @@ function updateHud(armLength: number, blocked: boolean): void {
   dom.slopeVal.textContent = snap.slopeDegrees.toFixed(snap.slopeDegrees === 0 ? 0 : 1)
   dom.armVal.textContent = armLength.toFixed(2)
   dom.armVal.style.color = blocked ? '#ffb070' : ''
-  dom.stateName.style.color = snap.state === 'run' ? '#ffb070' : snap.state === 'walk' ? '#bfe0a8' : '#ffd791'
+  dom.stateName.style.color =
+    snap.state === 'run' || snap.state === 'jump' ? '#ffb070' : snap.state === 'walk' || snap.state === 'turnLeft' || snap.state === 'turnRight' ? '#bfe0a8' : '#ffd791'
 }
 
 const feet = new THREE.Vector3()
@@ -713,16 +748,45 @@ function frame(now: number): void {
   }
   const cfg = MODES[mode]
   const sc = scenarios[activeScenario]
-  if (!probeFreeze && mode !== 'idle') {
+  const isTurn = mode === 'turnLeft' || mode === 'turnRight'
+  const isJump = mode === 'jump'
+  if (!probeFreeze && mode !== 'idle' && !isTurn) {
     s += cfg.speed * dt
     if (s >= sc.length) s = 0.15
   }
-  const p = sc.pathAt(s)
-  const gy = sc.groundAt(p.x, p.z)
-  const slope = sc.slopeAt(s)
-  avatar.update(dt, { speed: cfg.speed, slopeRadians: slope, groundY: gy, heading: p.heading, x: p.x, z: p.z })
+  const p = sc.pathAt(isTurn ? turnBaseS : s)
+  let slope = sc.slopeAt(isTurn ? turnBaseS : s)
+  let heading = p.heading
+  let speed = cfg.speed
+  let gy = sc.groundAt(p.x, p.z)
+  if (isTurn) {
+    if (turnAngle < Math.PI / 2) turnAngle = Math.min(Math.PI / 2, turnAngle + 1.6 * dt)
+    heading = turnBaseHeading + (mode === 'turnLeft' ? 1 : -1) * turnAngle
+    speed = 0
+    slope = 0
+  }
+  if (isJump) {
+    if (!jumpActive && avatar.state !== 'jump' && jumpCooldown <= 0) {
+      jumpActive = true
+      jumpVy = 5.2
+      jumpY = 0
+    }
+    if (jumpActive) {
+      jumpY += jumpVy * dt
+      jumpVy -= 9.81 * dt
+      if (jumpY <= 0) {
+        jumpY = 0
+        jumpActive = false
+        jumpVy = 0
+        jumpCooldown = 0.45
+      }
+    } else if (jumpCooldown > 0) jumpCooldown -= dt
+    gy = jumpY
+  }
+  const jumpSignals = isJump && !jumpInferred ? { airborne: jumpActive, verticalVelocity: jumpActive ? jumpVy : 0 } : {}
+  avatar.update(dt, { speed, slopeRadians: slope, groundY: gy, heading, x: p.x, z: p.z, ...jumpSignals })
 
-  const desiredYaw = p.heading + Math.PI + orbitOffset
+  const desiredYaw = isTurn && turnCamYaw !== null ? turnCamYaw : heading + Math.PI + orbitOffset
   camYaw += angleDelta(camYaw, desiredYaw) * (1 - Math.exp(-6 * dt))
   feet.set(p.x, gy, p.z)
   const res = springArm.update(dt, feet, { yaw: camYaw, pitch: camPitch, distance: camDistance })
@@ -774,12 +838,12 @@ function frame(now: number): void {
     { passive: false },
   )
   window.addEventListener('keydown', (e) => {
-    const i = ['1', '2', '3', '4', '5'].indexOf(e.key)
-    if (i >= 0) setMode(MODE_ORDER[i])
+    const i = ['1', '2', '3', '4', '5', '6', '7', '8'].indexOf(e.key)
+    if (i >= 0) api.setMode(MODE_ORDER[i])
     if (e.key === 'r') orbitOffset = -0.32
   })
   for (const b of dom.buttons) {
-    b.addEventListener('click', () => setMode(b.dataset.mode as DemoMode))
+    b.addEventListener('click', () => api.setMode(b.dataset.mode as DemoMode))
   }
 }
 
@@ -810,7 +874,12 @@ interface AvatarDemoSnapshot {
   pitch: number
   distance: number
   weights: Record<string, number>
+  clip: string
   clipTime: number
+  turnRate: number
+  jumpElapsed: number
+  rootYaw: number
+  cloak: boolean
   fps: number
 }
 
@@ -820,6 +889,7 @@ interface AvatarDemoApi {
   setOrbit: (o: { yawOffset?: number; pitch?: number; distance?: number }) => void
   resetOrbit: () => void
   setPaused: (value: boolean) => void
+  setJumpSignal: (inferred: boolean) => void
   getSnapshot: () => AvatarDemoSnapshot | null
   probeCollision: () => { restArm: number; blockedArm: number; shrink: number; wallDistance: number; probeYaw: number; cameraHeight: number; hits: boolean } | null
 }
@@ -845,6 +915,9 @@ const api: AvatarDemoApi = {
   setPaused(value) {
     paused = value
   },
+  setJumpSignal(inferred) {
+    jumpInferred = inferred
+  },
   getSnapshot() {
     if (!avatar) return null
     const sc = scenarios[activeScenario]
@@ -867,7 +940,12 @@ const api: AvatarDemoApi = {
       pitch: camPitch,
       distance: camDistance,
       weights: snap.weights,
+      clip: snap.clip,
       clipTime: snap.clipTime,
+      turnRate: snap.turnRate,
+      jumpElapsed: snap.jumpElapsed,
+      rootYaw: avatar.root.rotation.y,
+      cloak: avatar.cloak != null,
       fps,
       _p: [p.x, p.z],
     } as AvatarDemoSnapshot & { _p: number[] }
@@ -919,15 +997,15 @@ async function boot(): Promise<void> {
   try {
     const gltf = await new GLTFLoader().loadAsync(AVATAR_GLB)
     avatar = new AvatarController(gltf, {
-      modelHeight: 1.72,
-      walkSpeed: 1.35,
-      runSpeed: 4.0,
+      modelHeight: 1.75,
       walkThreshold: 0.25,
-      runThreshold: 2.7,
-      crossFadeSeconds: 0.16,
+      runThreshold: 3.6,
+      crossFadeSeconds: 0.18,
       slopeGain: 0.5,
-      leanGain: 0.32,
-      maxLeanRadians: 0.35,
+      leanGain: 0.16,
+      maxLeanRadians: 0.22,
+      bankGain: 0.07,
+      maxBankRadians: 0.16,
     })
     scene.add(avatar.root)
     avatar.root.traverse((o) => {

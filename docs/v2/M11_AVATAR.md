@@ -1,169 +1,201 @@
-# M11-D：第三人称数字人「泰山行者 · 云阶」+ 走 / 跑 / 登阶动画状态机原型
+# M11-D v2：高保真「泰山行者 · 云阶」—— 真人数字人 + 全动作状态机 + 实时披风
 
-> 状态：完成（timebox）。范围：`public/v3/avatar/**`、`src/game/avatar/**`、`scripts/v3/avatar*`、本文档、`docs/v2/screenshots/m11-avatar-*`。
-> **未改 HikePage / App / hash / 其他共享文件**；不接主路由，独立 viewer 在 Vite dev 下验证，供 lead 集成。
+> 状态：**v2 完成，取代 v1 chibi 版**（v1 的 KayKit 素材留在 source/ 备查）。
+> 范围：`public/v3/avatar/**`、`src/game/avatar/**`、`scripts/v3/avatar*`、本文档、`docs/v2/screenshots/m11-avatar-*`。
+> **未改 HikePage / HikePhysicsPage / App / hash**；现有 `HikePhysicsPage` 的第三人称接线**无需改动即可直接显示 v2 真人**（见 §8）。
 
-## 0. TL;DR
+## 0. 本次升级（相对 v1）
 
-- **资产**：CC0 的 KayKit Character Pack: Adventurers 1.0（`Rogue_Hooded`）→ 去武器、只留三段动画、压缩为 **441,900 B** 的 `taishan-xingzhe.glb`（6,035 tris / 5,586 verts / 41 joints / 6 个蒙皮网格）。再叠加程序化**斗笠**（`xingzheStyle.ts`）→「泰山行者 · 云阶」。
-- **状态机**：`AvatarController` 按速度切换 Idle ↔ Walk ↔ Run（阈值 0.25 / 2.7 m/s，0.16 s 交叉淡入）；播放速率随实际速度缩放；**坡度感知**：timeScale × `(1 + slope×0.5)` + 上/下坡身体前倾/后仰；根节点贴合调用方给的 groundY，台阶逐级吸附。
-- **相机**：`SpringArmCamera` 第三人称弹簧臂：环绕 yaw/pitch、缩短即时 / 伸长阻尼、**5 射线球探（sphere cast，r=0.28 m）**、地面高度钳制。实测：1.9 m 后 6×4 m 墙使弹臂 4.90 → **1.71 m**，移墙后恢复 4.90 m。
-- **Viewer**：`/src/game/avatar/viewer.html`（Vite dev）5 个演示模式：站立 / 行走 / 奔跑 / 登阶 / 上坡。
-- **QA**：`node scripts/v3/avatar-verify.mjs` → **19 项断言全过、0 console error / 0 warning**；1440×900 截图 5 张 + contact sheet。
+| 维度 | v1（已取代） | v2（本次） |
+|---|---|---|
+| 人体 | KayKit `Rogue_Hooded` Q 版 chibi，41 骨骼，6,035 tris | **Microsoft Rocketbox 真人 `Male_Adult_05`**：80 骨骼、7,836 tris、4,982 verts、**175 面部 blendshape**、5 张 WebP 写实贴图（脸/皮肤/马甲/裤/鞋），归一 **1.75 m** |
+| 动作 | 3 段（Idle/Walk/Run） | **8 段**：Idle、Walk、Run、WalkSlow、RunJog、**TurnLeft、TurnRight、Jump**（Rocketbox 动捕 7 段 + Quaternius UAL1 跳 3 段合成） |
+| 状态机 | 速度三态 | 速度三态 + **原地左右转向（根朝向补偿）** + **跳跃（显式信号或从竖直位移推断）** + 落地恢复 + 坡度/侧倾 |
+| 披风 | 无 | **9×12 verlet 布料披风**：松绿金边「泰」纹章布面、锚 `Bip01 Spine2`、随奔跑/起跳/转身/风摆动、躯干胶囊 + 地面碰撞 |
+| 斗笠 | KayKit head 骨 | 重挂 Rocketbox `Bip01_Head`（比例重调） |
+| QA / 截图 | 19 断言 / 5 图 | **24 断言 0 失败** / **8 张 1440 图 + 3×3 contact sheet** |
+| 集成 | 需新接线 | `new AvatarController(gltf, {...})` / `dressXingzhe(ctrl)` / `avatar.update(dt, {...})` **签名不变，直接兼容** |
 
-## 1. 交付物
+## 1. TL;DR
 
-| 路径 | 内容 |
-|---|---|
-| `public/v3/avatar/taishan-xingzhe.glb` | 成品 GLB：441,900 B，sha256 `54ca828e…5c00b9e2`，6,035 tris / 5,586 verts / 41 joints / 6 skinned meshes / 3 clips |
-| `public/v3/avatar/avatar-manifest.json` | 来源、许可、SHA-256、clips 时长、骨骼/面数、归一化与 root-motion 说明 |
-| `public/v3/avatar/source/` | 原始 `kaykit-rogue-hooded.glb`（3.60 MB）+ `KAYKIT-LICENSE.txt` + `KAYKIT-README.md`（溯源/复核用） |
-| `src/game/avatar/AvatarController.ts` | glTF 加载结果 → 归一化 1.72 m 的 rig + Idle/Walk/Run `AnimationMixer` 状态机 |
-| `src/game/avatar/SpringArmCamera.ts` | 第三人称弹簧臂 + sphere-cast 碰撞 + 地面钳制 |
-| `src/game/avatar/xingzheStyle.ts` | 程序化斗笠，挂在 `head` 骨骼上跟随动画（`dressXingzhe`） |
-| `src/game/avatar/index.ts` | 对外导出（lead 从 `src/game/avatar` 引入） |
-| `src/game/avatar/viewer.html` + `viewer.ts` | 独立 dev 验证页（three.js 场景、5 模式、HUD、可重复 QA API） |
-| `scripts/v3/avatar-build.mjs` | 源 GLB → 成品 GLB 的裁剪/压缩脚本（可重复） |
-| `scripts/v3/avatar-inspect.mjs` | GLB 动画/骨骼/材质巡检小工具 |
-| `scripts/v3/avatar-verify.mjs` + `avatar-verify-results.json` | Playwright QA：断言 + 截图 + 全量快照 JSON |
-| `scripts/v3/avatar-contact.py` | 5 张截图 → 2 行 contact sheet（带标注） |
-| `docs/v2/screenshots/m11-avatar-*.png/.jpg` | 1440×900 截图 + `m11-avatar-contact-sheet.jpg` |
+- **资产**：`public/v3/avatar/taishan-xingzhe.glb` — **10,592,836 B**（sha256 `ad7c8725…c6c8293`），plain GLB（无 meshopt，无需额外 decoder；仅 `EXT_texture_webp` + `KHR_mesh_quantization`，three r187 GLTFLoader 原生支持），82 nodes / 80 joints / 7,836 tris / 175 morphs / 8 clips。
+- **来源**：人体与 7 段动捕 = Microsoft Rocketbox（**MIT**，Copyright 2020 Microsoft）；Jump 三小段 = Quaternius UAL1（**CC0**）；斗笠/披风 = 项目原创程序化。完整溯源 `public/v3/avatar/source/PROVENANCE.md`、机器可读清单 `avatar-manifest.json`。
+- **联动**：`src/game/avatar/{AvatarController,Cloak,SpringArmCamera,xingzheStyle,index}.ts` + dev viewer `viewer.html` (`/src/game/avatar/viewer.html`)。
+- **集成零改动**：`HikePhysicsPage` 现有的 `dressXingzhe(ctrl)` 会同时挂斗笠 + 披风；`avatar.update()` 读 `speed/slopeRadians/groundY/heading/x/z` 即可；速度 2.7 → Walk（timeScale 1.8 ≈ 自然速度 2.69），6.0 → Run（timeScale 1.03 ≈ 5.84）；跳跃/转向用推断（可选传 `airborne/verticalVelocity` 更精确，见 §8）。
 
-## 2. 许可与来源（CC0 1.0）
+## 2. 许可与来源
 
-- 来源：**KayKit Character Pack: Adventurers 1.0**，作者 Kay Lousberg / KayKit Game Assets（<https://github.com/KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0>，原发布页 <https://kaylousberg.itch.io/kaykit-adventurers>）。
-- 许可：**CC0 1.0 Universal**（`public/v3/avatar/source/KAYKIT-LICENSE.txt` 原文：*“This content is free to use in personal, educational and commercial projects … crediting … is not mandatory”*）。无需署名；本页与 viewer 仍自愿署名。可商用、可修改、可再分发。
-- 源文件：`source/kaykit-rogue-hooded.glb`，sha256 `93e6e252…abb91545`；仓内保留源文件与许可文本备查。
-- 修改（`scripts/v3/avatar-build.mjs` 可复现）：
-  1. 删除 5 个武器/投掷物节点：`Knife_Offhand`、`1H_Crossbow`、`2H_Crossbow`、`Knife`、`Throwable`（连同其父节点 children 引用与动画通道）→ 行者而非战斗盗贼；
-  2. 仅保留 3 段动画并改名：`Idle`→`Idle`、`Walking_A`→`Walk`、`Running_A`→`Run`（其余 73 段丢弃）；
-  3. 压缩未被引用的 accessor/bufferView；**网格、骨骼、贴图、材质未改**；`asset.generator`/`extras` 加溯源注释。
-- 体积：3,597,652 B → **441,900 B**（−87.7%）。
-- 斗笠为项目原创程序化几何（`xingzheStyle.ts`，纯 three.js 基础几何 + 纯色材质，无外部贴图）；源 rig 仍为 CC0，故整包可视为 CC0/项目自有。
+| 内容 | 来源 | 许可 |
+|---|---|---|
+| 人体 mesh/skeleton/skin/贴图/morph | **Microsoft Rocketbox Avatar Library** — `Male_Adult_05`（HF 镜像 `codepawl/rocketbox-avatars-glb` `objects/male-adult-05/male-adult-05.glb`） | **MIT**（© 2020 Microsoft）；许可文本 `source/rocketbox-avatar/LICENSES.md` |
+| 7 段动捕（idle/walk_fast/run_fast/walk/run/turn_left_90/turn_right_90） | Microsoft Rocketbox 动捕 FBX（repo commit `0943055d…`）→ ch-bas `convert-anim.py`（MIT）Blender 转换 | **MIT** |
+| Jump（Jump_Start / Jump_Loop / Jump_Land） | **Quaternius UAL1**（CC0），副本 `source/ual1/UAL1_Standard.glb`；rest-aligned 重定向 | **CC0 1.0** |
+| 斗笠、披风几何与披风贴图 | 项目原创（`xingzheStyle.ts` / `Cloak.ts`，CanvasTexture） | 随项目 |
+| v1 KayKit chibi 素材 | 留在 `source/` 备查，**不再被使用** | CC0 |
 
-## 3. 资产规格
+- 源副本：`source/rocketbox-avatar/male-adult-05.source.glb`（sha256 `9d5502be…92daa6`）、`source/rocketbox-clips/*.glb`（7 个 Blender 原始输出）、`source/ual1/UAL1_Standard.glb`。
+- 引用：Gonzalez-Franco et al., *The Rocketbox library and the utility of freely available rigged avatars*, Frontiers in Virtual Reality 2020, doi:10.3389/frvir.2020.561558。
+- 详细转换/重定向公式与修改说明见 `public/v3/avatar/source/PROVENANCE.md`。
+
+## 3. 资产规格（v2）
 
 | 项 | 值 |
 |---|---|
-| 文件 | `public/v3/avatar/taishan-xingzhe.glb` |
-| 大小 / sha256 | 441,900 B / `54ca828e2ba893328c4c047bc089eb2350311cc52232993afe33d8bf5c00b9e2` |
-| 网格 | 6,035 tris / 5,586 verts / 6 个 skinned meshes（Body、Head_Hooded、Arm L/R、Leg L/R）+ 斗笠（运行时 ~0.6k tris） |
-| 骨骼 | 41 joints，1 个 skin；单材质 `rogue_texture`（1 张 1024² 渐变图集） |
-| 坐标 | Y-up，米；**面朝 +Z**（viewer 正面机位 yawOffset=2.55 rad 能看到脸）；脚在局部 y=0，x/z 居中 |
-| 归一化 | `AvatarController` 用 `Box3` 实测后等比缩放至 **1.72 m** 并平移脚底到 y=0（viewer 实测 bbox：x ±0.742，y 0–1.72，z ±0.442） |
-| 动画 | `Idle` 1.0667 s / 123 ch，`Walk` 1.0667 s / 123 ch，`Run` 0.8 s / 122 ch |
-| Root motion | **原地动画**：三段动画 root 骨水平位移均为 0；Run 仅有 0.05 m 垂直起伏 → 位移由调用方驱动 `avatar.root` |
-| 风格 | KayKit 低模 chibi 比例（大头 Q 版）兜帽行者 + 程序化斗笠；非写实人体扫描 |
+| 文件 / 大小 / sha256 | `public/v3/avatar/taishan-xingzhe.glb` / 10,592,836 B / `ad7c872575f5ba7a649a104a63320c131b94764687c2b5b3ffb8e67d9c6c8293` |
+| 网格 | 7,836 tris / 4,982 verts / 1 个 SkinnedMesh 对象（3 个 primitive：body/head/opacity） / 3 材质 / 5 张 WebP 贴图 |
+| 骨骼 | 80 joints（3ds Max Biped：`Bip01 Pelvis`、`Bip01 Spine`/Spine1/Spine2、`Bip01 Neck`、`Bip01 Head`、四肢、手指、面部骨）; root `Bip01` |
+| 面部 | 175 个 morph target（visemes/FACS/ARKit）随 GLB 保留，**当前未驱动**（可后续做眨眼/表情） |
+| 坐标 / 朝向 | Y-up，米；面朝 +Z；归一 1.75 m，脚在局部 y=0，x/z 居中；rest 为 Rocketbox **A-pose** |
+| three 骨名 | GLTFLoader 会把空格换下划线：three 里是 `Bip01_Pelvis`、`Bip01_Head`、`Bip01_Spine2`…（`Cloak` / `xingzheStyle` 两种写法都兼容） |
+| 扩展 | only `EXT_texture_webp` + `KHR_mesh_quantization`（**不需要** MeshoptDecoder / KTX2Loader）；无动画压缩 |
+| 体积 | 10.0 MB（原 3.17 MB meshopt）→ gzip 后显著更小；比 v1 的 0.44 MB 大，但这是写实人体的贴图 + 175 morph + 8 段动作的代价 |
 
-## 4. 动画状态机（`AvatarController`）
+## 4. 动作片段（8 段）
 
-构造：`new AvatarController(gltf, options?)`；`gltf` 为 `GLTFLoader().loadAsync()` 的 `{ scene, animations }`。默认会找 clip 名 `Idle` / `Walk` / `Run`（可用 `clipNames` 覆盖）。
+| clip | 时长 | 循环 | 自然地面速度 | 来源 / 说明 |
+|---|---|---|---|---|
+| `Idle` | 11.6667 s | ✓ | — | m_idle_neutral_01（原地） |
+| `Walk` | 1.0667 s | ✓ | **1.495 m/s** | m_walk_fast_01（去水平位移→原地） |
+| `Run` | 0.6 s | ✓ | **5.839 m/s** | m_run_fast_01（原地） |
+| `WalkSlow` | 1.2 s | ✓ | **1.012 m/s** | m_walk_neutral_01；速度 < 1.25 时自动选 |
+| `RunJog` | 0.7333 s | ✓ | **2.88 m/s** | m_run_neutral_01；run 态速度 < 4.2 时自动选 |
+| `TurnLeft` | 2.3333 s | 单次 | — | m_turn_left_90：pelvis 原地转 **+90°**（根 yaw 被补偿，见 §5） |
+| `TurnRight` | 2.1667 s | 单次 | — | m_turn_right_90：−90° |
+| `Jump` | 1.61 s | 单次 | — | UAL1 `Jump_Start[0..0.25]` + `Jump_Loop[0..0.61]` + `Jump_Land[0..0.75]`；落地蹲（land+0.2 s）对齐物理落地 1.06 s |
 
-| 状态 | 进入条件（速度阈值） | 动画 | timeScale |
+- 动画通道：只保留 `rotation`（逐骨，按 >0.4° 运动过滤，通常 53–56 条）+ `Bip01 Pelvis.translation` + Jump 的 22 根映射骨；无 scale 轨道；无 root motion 轨道。
+- 重定向：ch-bas 转换骨架与 HF 骨架**世界 rest 相同、局部基不同** → 逐帧 `D=W_old(t)·W_old_rest⁻¹`，`W_new=D·W_new_rest`，`local_new=W_new_parent⁻¹·W_new`；pelvis 平移经新 `Bip01` 矩阵换算。walk/run 去掉线性前进位移并按「位移/时长」得到 naturalSpeed。Jump 则从 UAL1 的 T-pose 用 **rest 对齐** 公式 `W_tgt(t)=T·S⁻¹·W_src(t)`（T/S = target/source 世界 rest 四元数）转到 Rocketbox A-pose。
+- 构建：`node scripts/v3/avatar-build-v2.mjs` → `node scripts/v3/avatar-jump-retarget.mjs`（详见 §9）。
+
+## 5. 状态机（`AvatarController`，v2）
+
+**选择优先级**：`jump` > `turnLeft/turnRight` > `run` > `walk` > `idle`。
+
+| 状态 | 进入条件 | clip | timeScale |
 |---|---|---|---|
-| `idle` | `speed < 0.25 m/s` | `Idle` | 1 |
-| `walk` | `0.25 ≤ speed < 2.7 m/s` | `Walk` | `clamp(speed/1.35 × slopeFactor, 0.55, 1.8)` |
-| `run` | `speed ≥ 2.7 m/s` | `Run` | `clamp(speed/4.0 × slopeFactor, 0.55, 1.8)` |
+| `idle` | speed < 0.25 | `Idle` | 1 |
+| `walk` | 0.25 ≤ speed < 3.6；speed<1.25 用 `WalkSlow`，否则 `Walk` | Walk / WalkSlow | `clamp(speed/natural × (1 + clamp(slope,±0.45)×0.5), 0.55, 1.8)` |
+| `run` | speed ≥ 3.6；speed<4.2 用 `RunJog`，否则 `Run` | Run / RunJog | 同上（natural=5.839 / 2.88） |
+| `turnLeft` | speed < 0.55 **且** turnRate > +0.7 rad/s | `TurnLeft` | `clamp(|turnRate| / 0.673, 0.55, 1.8)` |
+| `turnRight` | speed < 0.55 **且** turnRate < −0.7 rad/s | `TurnRight` | 同上（0.725 rad/s） |
+| `jump` | 见下 | `Jump` | 1 |
 
-- **切换**：状态变化时 `nextAction.reset().play()` + `crossFadeFrom(prev, 0.16 s)`（不 warp）；权重线性过渡。实测 45 ms 时 idle 0.740 / walk 0.260，445 ms 后 walk 1.0 / idle 0。
-- **速度缩放**：`walkSpeed = 1.35`、`runSpeed = 4.0` 为 timeScale=1 的参考速度（默认值，可调）；速度不足/超速时时间缩放（最小 0.55，最大 1.8）。
-- **坡度感知（ascend / descend 的映射）**：没有独立的 ascend/descend clip；用 `slopeFactor = 1 + clamp(slopeRadians, ±0.45) × 0.5` 调慢上坡步频、调快下坡；`leanPivot.rotation.x` 以 10/s 阻尼趋向 `clamp(slopeRadians × 0.32, ±0.35 rad)`（约 ±20° 上限）：上坡前倾、下坡后仰。
-- **地面同步**：调用方每帧传 `groundY`（以及可选 `x`、`z`、`heading`）→ `root.position.y = groundY`、`root.rotation.y = heading`；台阶上 groundY 逐级跳 0.16 m，脚底逐级落在踏步顶面（无脚部 IK）。
-- **实测**（`avatar-verify-results.json`）：
-  - 平地 walk 1.35 m/s → timeScale 1.0；平地 run 4.0 → 1.0；
-  - 登阶（40 级，rise 0.16 / run 0.34，坡度 25.2°）速度 1.0 → timeScale **0.9036**（公式精确匹配），途中 y=2.08 恰为 13×0.16 台阶顶面；
-  - 12° 坡速度 1.25 → timeScale **1.0229**（公式精确匹配），y 随 12° 坡面抬升；
-  - Run→Idle 回切后 idle 权重 1.0。
+- **交叉淡入**：`nextAction.reset().play()` + `crossFadeFrom(prev, 0.18 s)`，不 warp。实测 45 ms 时 Idle .77 / Walk .23，约 0.42 s 后 Walk 1.0。
+- **turnRate**：由 heading 差分得到（`angleDelta(prev,cur)/dt`，12/s 阻尼；单帧 >1.2 rad 视为传送→0）。
+- **坡度**：`timeScale × (1 + clamp(slopeRadians,±0.45)×0.5)`；`leanPivot.rotation.x` 以 10/s 阻尼趋向 `clamp(slope×0.16, ±0.22 rad)`（上坡前倾、下坡后仰）；行走/奔跑时按 `turnRate` 做 `rotation.z = clamp(−turnRate×0.07, ±0.16 rad)` 的**转弯侧倾**。
+- **左右转向**：`TurnLeft/Right` 的 pelvis 自身会转 ±90°。为配合外部 `heading`，`AvatarController` 把该 yaw 曲线从根节点里减去（乘 action 权重，含淡出阶段）：
+  `root.rotation.y = heading − pelvisYaw(action.time) × actionWeight`；可见朝向始终 = `heading`。`heading` 停转后 turnRate 衰减→回 idle，权重淡到 0 时根 yaw 无缝回到 heading（实测归位后 `rootYaw === heading`，Δheading 正好 90°）。
+  turn 的倍率由 `|turnRate| / naturalRate` 决定：`HikePhysicsPage` 的 ←/→ 速度 1.8 rad/s → timeScale 1.8；90° 回旋约 0.98 s 完成。
+- **跳跃**（两种触发，等效）：
+  1. **显式**（推荐，最精确）：`airborne: true`（或 `jump:true`）→ 开始；`airborne:false` → 落地。可另给 `verticalVelocity`（仅辅助，不用于触发）；
+  2. **推断**（现有集成零改动）：看 `groundY` 在 ≤0.14 s 窗口内的上升量，减去当前坡度预期上升 `max(0,tan(slope))×speed×dtWindow` 后 **> 0.32 m** → 起跳（并 seek clip 到 0.08 s、`jumpStartY`=窗口初值）；落到 `jumpStartY+0.03` 以下或 vy 回落 → 落地。单帧 >0.9 m 视为传送（重置基线，不触发）。**上台阶（每级 0.16 m）与 25° 斜坡冲刺均不会误触**（QA 覆盖 steps 25.2°；另有 expectedRise 保护）。
+  - **落地恢复**：落地后不立刻切走——保持 `Jump` 到 clip 末尾（1.61 s；本次落地约在 1.06 s）再交还 Idle/Walk/Run，避免「蹲一半→跑」跳变。若调用方传 `airborne:false` 且落地时已靠近 clip 尾，则立即交还。
+  - 物理参考：`vy=5.2 m/s, g=9.81` → 滞空 1.06 s、最高 1.38 m；viewer 的 jump 模式即用同一抛物线驱动 `groundY`。
+- **地面同步**：每帧 `root.position=(x, groundY, z)`，`root.rotation.y=heading−yawComp`；台阶上 groundY 逐级 0.16 m → 脚落在踏步顶（无脚 IK）。登阶 QA：y=2.08 恰为 13×0.16。
+- **新输入字段**（都可选，旧调用照常）：`airborne?: boolean`、`verticalVelocity?: number`、`jump?: boolean`；输出 `snapshot()` 增加 `clip`、`turnRate`、`jumpElapsed`，`weights` 改为 `Record<string, number>`（clip 名 → 权重）。
+- **兼容**：`walkSpeed` / `runSpeed` 选项仍接受（防旧调用 TS 报错）但**不再参与 timeScale**（改用 naturalSpeed）；`runThreshold` 默认 **3.6**（原来是 2.7）——游戏 2.7 m/s 现在对应 Walk，6.0 m/s 对应 Run。
 
-`avatar.update(dt, { speed, slopeRadians, groundY, heading, x, z })` 返回本帧状态；`snapshot()` 给 HUD/QA 用（state、speed、timeScale、slopeDegrees、weights、clipTime）。
+## 6. 造型：斗笠 + 实时披风
 
-## 5. 第三人称弹簧臂相机（`SpringArmCamera`）
+- **斗笠**（`xingzheStyle.ts`）：还原 ConeGeometry + Torus 檐/箍 + 顶珠程序化几何；挂到 `Bip01_Head`（world attach，随头部动画），缩放 0.58、抬高到发际线以上，正面可见脸。
+- **披风**（`Cloak.ts`）：
+  - 9 列 × 12 行质点（108 个）verlet 布料，**世界空间**模拟；顶行锚定 `Bip01_Spine2`（随躯干动画 / 跑跳起伏）。
+  - 约束：竖 1.0 / 横 0.38 / 斜 0.2 / 弯 0.22，3 次迭代；空气阻尼 1.5/s，重力 9.8，风 1.6（行/列相位噪声）；下摆自然拖尾。
+  - 碰撞：躯干胶囊（y 0.2–1.55、r 0.235，向下收窄）+ 地面钳制（root.y+0.03）；不可穿进身体。
+  - 渲染：非蒙皮 BufferGeometry（顶行 v=1、底行 v=0），每帧 computeVertexNormals；`DoubleSide`、castShadow、`frustumCulled=false`。
+  - 贴图：512×768 Canvas（深松绿织纹 + 金边 + 云纹角 + 圆形「泰」纹章 + 「行者 · 云阶」），`MeshStandardMaterial`。
+  - 驱动：`dressXingzhe(avatar)` 创建并把 `avatar.cloak` 设上；`AvatarController.update()` 末尾调用 `cloak.update(dt, this)`（无需调用方额外 update）。
+- **性能**：108 质点 × 约 400 约束 × 3 迭代 ≈ 1,300 次距离修正/帧，可忽略；每个披风 1 draw call。
 
-默认：fov 46、distance 4.9 m、targetHeight 1.32 m（肩/头线）、pitch 0.2 rad、sphereRadius 0.28 m、groundClearance 0.35 m、armDamping 9/s、targetDamping 12/s。
+## 7. 第三人称弹簧臂相机（`SpringArmCamera`，沿用 v1）
 
-- **位置**：`target = feet + (0, targetHeight, 0)`；`camera = target + (sin(yaw)·cos(pitch), sin(pitch), cos(yaw)·cos(pitch)) × arm`，`camera.lookAt(smoothTarget)`。`yaw = heading + π` 即在角色正后方（viewer 加 `orbitOffset` 默认 −0.32 rad 取 3/4 背身）。
-- **球探碰撞（sphere cast）**：沿臂方向发 5 条射线——中心 + 在垂直于臂的平面内偏移 ±r 的 4 条（r=0.28 m）；取最小命中距离 − 0.04 作为可用臂长，上限为 rest distance。碰撞对象由 `setColliders(objects)` 传入（递归 intersect）。
-- **弹簧**：命中缩短**立即生效**（不穿墙），离开后以 9/s 阻尼回弹到 rest；目标点以 12/s 阻尼平滑，换场景/远距传送时自动 snap。
-- **地面钳制**：`setGroundSampler((x,z)=>y|null)`，相机 y 不低于 `ground(x,z)+0.35`。
-- **碰撞实测（QA 内 `probeCollision()`）**：在角色身后 1.9 m 放 6×4×0.32 m 墙，固定 yaw 朝墙 → rest arm **4.90 m** → blocked arm **1.7126 m**（缩短 3.187 m），相机离脚 1.525 m；移墙后恢复 4.90 m、`blocked=false`。
-- 公开 API：`update(dt, feetTarget, {yaw,pitch,distance,targetHeight})` → `{armLength, restLength, blocked, cameraPosition}`；`setPose / orbit / reset / setColliders / setGroundSampler`；`camera` 属性即 `PerspectiveCamera`。
+默认 fov 46、distance 4.9 m、targetHeight 1.32 m、pitch 0.2 rad、sphereRadius 0.28 m、groundClearance 0.35 m、armDamping 9/s、targetDamping 12/s。
+- `camera = target + (sin(yaw)cos(pitch), sin(pitch), cos(yaw)cos(pitch)) × arm`，`yaw=heading+π` 即正后方（viewer 默认 orbitOffset −0.32 取 3/4 背身）。
+- **球探**：中心 + 垂直臂平面内 ±r 的 4 条射线（共 5 条）取最小命中−0.04 为可用臂长；缩短**即时**、伸长 9/s 阻尼；`groundSampler` 把相机抬到地面 +0.35 以上；目标点 12/s 平滑、>8 m 跳变 snap。
+- **实测**（QA）：身后 1.9 m 处 6×4×0.32 m 墙 → rest 4.90 m → **1.7126 m**（缩 3.187 m），移墙恢复 4.90 m；相机离脚 1.525 m。
+- 未改 API：`update(dt, feetTarget, {yaw,pitch,distance,targetHeight}) → {armLength, restLength, blocked, cameraPosition}`。
 
-## 6. 集成用法（给 lead / HikePage 接线）
+## 8. 集成（给 lead / 现有 HikePhysicsPage）
 
+**当前 `HikePhysicsPage.tsx` 的接线无需改动**即可得到 v2 真人 + 披风 + 斗笠 + 转向 + 跳跃推断：
 ```ts
-import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
-import { AvatarController, SpringArmCamera, dressXingzhe } from '../game/avatar'
-
-// 1) 加载（一次性；GLB 走 public 路径）
-const gltf = await new GLTFLoader().loadAsync('/v3/avatar/taishan-xingzhe.glb')
-const avatar = new AvatarController(gltf, { walkSpeed: 1.35, runSpeed: 4.0 })
-scene.add(avatar.root)
-dressXingzhe(avatar) // 可选：斗笠；自动挂到 head 骨骼
-avatar.root.traverse((o) => { if ((o as THREE.Mesh).isMesh) { o.castShadow = true; o.receiveShadow = true } })
-
-// 2) 相机（只需建一次）
-const spring = new SpringArmCamera({
-  collisionObjects: [terrainMesh, ...solidMeshes], // 地形/走廊/建筑实体网格；勿放角色自身
-  groundSampler: (x, z) => groundAt(x, z) ?? null,
-})
-scene.add(spring.camera)
-
-// 3) 每帧：hike 现有的 path/pivot 位置 → x,z,heading；速度 m/s；坡度 rad（上坡为正）
-const state = avatar.update(dt, { speed, slopeRadians, groundY, heading, x, z })
-const arm = spring.update(dt, new THREE.Vector3(x, groundY, z), {
-  yaw: heading + Math.PI + orbitOffset, // orbitOffset: 鼠标/按键控制，0=正后方
-  pitch: 0.2,
-  distance: 4.9,
-})
-// 第一/第三人称切换：avatar.root.visible = thirdPerson; 第一人称时直接继续用现有眼高相机
+const ctrl = new avMod.AvatarController(gltf, { walkSpeed: 2.7, runSpeed: 6.0 }) // 旧参数接受但忽略
+stage.scene.add(ctrl.root); ctrl.root.visible = false
+avMod.dressXingzhe(ctrl)            // 现在 = 斗笠 + 披风（并设好 ctrl.cloak）
+...
+avatar.update(dt, { speed: st.speed, slopeRadians: slope, groundY: st.y, heading, x: st.x, z: st.z })
 ```
+- 速度映射（默认 naturalSpeed）：**2.7 m/s → `Walk` timeScale 1.806 ≈ 2.69 m/s**；**6.0 m/s → `Run` timeScale 1.028 ≈ 6.0 m/s**（跑跳间不会滑步太多）。若将来用别的速度，可直接传 `clipSpeeds` 覆盖，或调 `runThreshold`。
+- 转向：`heading` 来自 `yaw+π` 的差分 → 站定按 ←/→ 自动 `TurnLeft/Right`；跑动中的转向是侧倾（bank），不必改代码。
+- 跳跃：现有 `groundY: st.y` 的短窗口上升量已能触发 `Jump`（带坡度补偿防误触）。**想更精确/防边缘情况**，把物理状态里的两个字段传进来即可（可选，一行）：
+  ```ts
+  avatar.update(dt, { speed: st.speed, slopeRadians: slope, groundY: st.y, heading, x: st.x, z: st.z,
+                      airborne: !st.grounded, verticalVelocity: st.vy })
+  ```
+  （`CharacterState` 已有 `grounded`、`vy`；有显式 `airborne` 时不再走窗口推断。）
+- `C` 键 / 相机 / `HikePhysicsShell` 不用改：`spring` 的 `collisionObjects` 仍传 `visualRoots`；注意**不要把 avatar.root / cloak 放进 colliders**。
+- 若 HUD 想显示中文状态：`snapshot().state` 新增 `turnLeft | turnRight | jump`（原来只有 idle/walk/run）。
+- **集成冒烟（现有 HikePhysicsPage，零改动，Playwright 实测）**：`#/hike` → 古街，按 C 开第三人称 →
+  - 按住 W：`state=walk, clip=Walk, speed=2.7, timeScale=1.8`；
+  - Shift+W：`state=run, clip=Run, speed=6.0, timeScale=1.12`（含坡度因子）；
+  - 按住 ←（站定）：`state=turnLeft, clip=TurnLeft, timeScale=1.8`，松开→`idle`；
+  - 按 Space：`state=jump, clip=Jump`（推断触发，`jumpStarts=1`）；落地后恢复段播完自动回 `idle`，无二次误触发；
+  - 全程 console 无 error。
+- 可选升级：把 `walk → run` 的阈值按你的手感调；当前 3.6 让 2.7 落 Walk、6.0 落 Run。
+- 旧 v1 字段：`avatar.actions` 从 Record 变 Map（viewer 已同步；lead 未直接用）；`setState()` 保留。
 
-- **速度**：若 hike 的行走/奔跑速度不是 1.35 / 4.0，请在构造参数里设实际巡航速度（`walkSpeed` / `runSpeed`），阈值 `walkThreshold`(0.25) / `runThreshold`(2.7) 也可调；速率 clamp 可到 1.8。
-- **坡度**：从走廊中心线高程（或 ground sampler）取 `atan((h(s+1)-h(s))/1)` 即可；台阶段建议用整段平均坡度（如十八盘 ≈ 25°），HUD 可显示 `avatar.snapshot().slopeDegrees`。
-- **碰撞体**：`SpringArmCamera` 用 three `Raycaster`，只测传入的网格；若已用 Rapier，可直接传可视 terrain/corridor mesh（不必转 collider）。不要传 `avatar.root` 的 skinned mesh，否则会自遮挡。
-- **C 键**：本任务**未改 HikePage**（按要求）；lead 可在 `C` 里切换 `thirdPerson`：显示 `avatar.root`、用 `spring.update()` 的 `camera.position/quaternion` 驱替现有相机，退出时恢复。
-- **不会新增依赖**：只用项目已装的 `three` + `three/addons/loaders/GLTFLoader.js`。
+## 9. Viewer / QA / 截图
 
-## 7. Viewer 与验证
+**打开**：`npm run dev` → `http://127.0.0.1:4173/src/game/avatar/viewer.html`（本次截图用已在运行的 `http://127.0.0.1:4174/src/game/avatar/viewer.html`）。Vite dev 页面，非生产路由。
 
-**打开**：`npm run dev`（Vite dev，默认 4173）→ `http://127.0.0.1:4173/src/game/avatar/viewer.html`。本次截图使用的是已在运行的 dev 服务 `http://127.0.0.1:4174/src/game/avatar/viewer.html`。
-> viewer 是 Vite dev 页面（TS 由 Vite 即时编译），**不是生产构建入口**，未改 `index.html`/`App.tsx`/路由；生产环境请用 `src/game/avatar` 模块。
+**操作**：底部按钮或数字键 1–8：站立 / 行走 / 奔跑 / 登阶 / 上坡 / 左转 / 右转 / 跳跃；拖拽环视、滚轮缩放、R 复位。
 
-**操作**：底部按钮或数字键 `1–5`：站立 / 行走 / 奔跑 / 登阶 / 上坡；鼠标拖拽环视、滚轮缩放、`R` 复位。顶部 HUD 显示 state、speed、slope、arm；右上角「弹臂 arm」变橙表示被球探碰撞缩短。
+**场景**：flat 石板曲径 + 松树/石灯/「泰山」石碑 + 远山晨雾（站/走/跑/转/跳）；steps 40 级 5 m 宽石阶（0.16 rise / 0.34 run / +6.4 m，25.2°）+ 护栏 + 「十八盘」石碑；slope 12° 22 m 长坡。
+- 跳跃模式：原地抛物线（v=5.2, g=9.81）+ 前进 5.2 m/s；落地后播完 Jump 恢复段再循环。
+- 转向模式：镜头固定，角色以 1.6 rad/s 原地转 90° 后停；可看到根朝向补偿（贴近自然回旋）。
+- `window.__avatarDemo` QA API：`setMode / setOrbit / setPaused / setJumpSignal(inferred) / getSnapshot / probeCollision`。
 
-**场景**（均程序化搭建，仅测试用）：
-- flat：石板曲径 + 松树/山石/石灯/「泰山」石碑 + 远山晨雾（idle/walk/run 自动沿路走，绕回起点）；
-- steps：40 级石阶（5 m 宽，rise 0.16 m，run 0.34 m，+6.4 m，坡度 25.2°，两侧护栏/柱 + 「十八盘」石碑），自动登阶；
-- slope：12° 长坡（22 m，+4.68 m）+ 护栏。
+**QA**：`node scripts/v3/avatar-verify.mjs`（需 dev server；`AVATAR_VIEWER_URL` 可覆盖）→ **24 PASS / 0 FAIL，console errors 0 / warnings 0**（`scripts/v3/avatar-verify-results.json`）。覆盖：
+- idle 状态 / 权重 / 披风存在 / 臂长；idle→walk 淡入权重（.77/.23）；walk speed 1.5 × ts 1.003；run speed 5.6 × ts 0.959；
+- 登阶 25.2°、y=2.08 = 13×0.16、ts 1.0608；12° 坡 ts 1.1084、y 随坡；
+- Jump 显式：腾空 y>0.85、ts=1、jumpElapsed>0.18；落地恢复→Idle；**推断 Jump**（无 airborne 信号）也进入 Jump；
+- TurnLeft：state/clip、heading +、rootYaw 补偿（Δ1.09 rad at 1.44 rad 处）、结束 +90° 且 rootYaw===heading；TurnRight 同理 −90°；
+- 弹簧臂球探 4.90→1.7126 m 并恢复 4.90 m。
+- 性能（headless Chromium, 1440×900）：idle 约 120 fps。
 
-**QA**：
-```sh
-node scripts/v3/avatar-verify.mjs   # 需 Vite dev 已启动；AVATAR_VIEWER_URL 可覆盖
-```
-结果：**19 PASS / 0 FAIL；console errors 0；console warnings 0**（`scripts/v3/avatar-verify-results.json`）。断言覆盖：idle/walk/run 状态、权重淡入、速度与 timeScale、登阶 25.2° + 0.16 m 台阶吸附、12° 坡 timeScale、弹臂碰撞/恢复、run→idle 回切。HUD 在 1440×900 无 console 报错；headless Chromium idle 约 120 fps。
-
-**截图（1440×900，`docs/v2/screenshots/`）**
+**截图**（`docs/v2/screenshots/`，1440×900）：
 
 | 文件 | 画面 |
 |---|---|
-| `m11-avatar-idle-standing-1440.png` | 站立 Idle，正面 3/4 机位，HUD 0.00 m/s / 0° / arm 3.60 m（主动拉近的肖像机位） |
-| `m11-avatar-walk-1440.png` | 行走 Walk，1.35 m/s，平路，背身 3/4 春雾山径 |
-| `m11-avatar-run-1440.png` | 奔跑 Run，4.00 m/s，平路 |
-| `m11-avatar-steps-1440.png` | 登阶：25.2° 石阶上，HUD speed 1.00 / slope 25.2 / arm 4.90 m，脚踩台阶顶 |
-| `m11-avatar-slope-1440.png` | 12° 上坡，HUD timeScale 1.02 |
-| `m11-avatar-contact-sheet.jpg` | 以上 5 张的 2 行标注 contact sheet（2160×900） |
+| `m11-avatar-idle-standing-1440.png` | 站立，正面 3/4，斗笠+马甲+披风侧边，HUD arm 3.60 |
+| `m11-avatar-walk-1440.png` | 行走 1.50 m/s，披风（泰纹章）背面 |
+| `m11-avatar-run-1440.png` | 奔跑 5.60 m/s |
+| `m11-avatar-steps-1440.png` | 登阶 25.2°、0.16 m 台阶吸附、披风 |
+| `m11-avatar-slope-1440.png` | 12° 上坡，timeScale 1.11，前倾 |
+| `m11-avatar-jump-1440.png` | 腾空 0.9 m，Jump 姿势，披风上扬 |
+| `m11-avatar-turn-left-1440.png` | 左转 90° 回旋中（固定机位） |
+| `m11-avatar-turn-right-1440.png` | 右转 90° |
+| `m11-avatar-contact-sheet.jpg` | 以上 8 张 3×3 标注拼图（2160×1350） |
 
-## 8. 已知限制 / 后续
+## 10. 已知限制 / 后续
 
-- **风格**：KayKit 低模 chibi（大头短身）兜帽行者 + 斗笠，非写实；不是扫描/高精度人体。
-- **没有独立 ascend/descend 动画**：坡度通过 timeScale + 身体倾角映射（可选要求的替代实现）；登阶时脚与台阶顶面逐级硬吸附（0.16 m 跳变），有轻微滑步，无脚部 IK / 步幅匹配。
-- **无 strafe / 后退 / 跳跃动画**：仅 Idle/Walk/Run；如 lead 需要，可从源 GLB 的 75 段里再加 `Walking_Backwards` 等（`avatar-build.mjs` 里改 `CLIP_MAP` 即可）。
-- **状态机无迟滞**：阈值附近抖动时可能频繁淡入淡出（原型可接受；可加 hysteresis）。
-- **弹簧臂只对传入网格与 groundSampler 生效**：未做 Rapier capsule / 遮挡角色淡出 / 近裁剪面处理；不做墙体物理。
-- **未接入 `#/hike`**：`C` 仍是占位；`HikePage.tsx` 未改（按要求，由 lead 接线）。
-- **viewer 仅 dev**：Vite dev URL；未改生产入口，故生产 `dist` 不含 `/src/game/avatar/viewer.html`。
+- **写实度**：Rocketbox 是 2019 年的写实风格扫描级资产（7.8k tris、2K→WebP 贴图、175 blendshape）；比 chibi 真人化巨大一步，但不是 MetaHuman/照片级；远景/第三人称距离观感好，近景脸部贴图会显年代感。
+- **面部**：175 morph target 保留但未驱动（无眨眼/口型/表情）；可后续在 `AvatarController` 里做偶发眨眼（eyeBlink morph）。
+- **无脚 IK**：台阶逐级硬吸附；上/下坡无足部贴地修正，步幅靠 naturalSpeed 对齐；极端速度（> clamp 上限 1.8×）会滑步。
+- **Jump**：来自 Quaternius UAL1（T-pose 重定向到 A-pose），手臂/手指与 Rocketbox 动捕气质略不同，手指保持 rest；落地恢复 0.55 s 略长，可按手感在 `jumpRecovering` 里剪短。
+- **Turn**：单次 90° 回旋按箭头转头速度（1.8 rad/s）≈0.98 s；若按住转向键 >1.3 s，clip 播完后会停在末帧（权重补偿仍让角色朝 `heading`），松手才回 idle。连续长转可考虑把 turn 改 LoopRepeat（未做）。
+- **披风物理**：轻量 verlet（非 PBD 精修）；碰撞仅躯干胶囊 + 脚下地面（未接地形 sampler，陡下坡可能轻微入地）；无风场输入；极端转身可能瞬时穿身。披风不计入碰撞。
+- **弹簧臂**：仍只对传入网格 + groundSampler 生效；无角色遮挡淡出；不参与物理。
+- **体积**：10.0 MB vs 0.44 MB；首次加载会明显变久；可对 GLB 做 gzip/brotli（服务器通常自动）。
+- **viewer 仅 Vite dev**；未改生产入口。
+- **构建脚本**：读 `.tmp/rb-avatar-05.glb`、`.tmp/rb-src/*.glb`、`.tmp/ual/UAL1_Standard.glb` 与 `.tmp/gt` 依赖；这些交付后可能被清掉——同内容副本在 `public/v3/avatar/source/`，重跑时把路径指过去即可（`PROVENANCE.md` §6）。
+- 未改其他文档（`docs/v2/M11_INTEGRATION.md` 等仍是 v1 描述）。
 
-## 9. 变更文件
+## 11. 变更文件
 
-- 新增：`public/v3/avatar/{taishan-xingzhe.glb,avatar-manifest.json,source/*}`；`src/game/avatar/{AvatarController.ts,SpringArmCamera.ts,xingzheStyle.ts,index.ts,viewer.html,viewer.ts}`；`scripts/v3/avatar-{build,inspect,verify}.mjs`、`avatar-contact.py`、`avatar-verify-results.json`；`docs/v2/M11_AVATAR.md`；`docs/v2/screenshots/m11-avatar-*`（5 PNG + contact sheet）。
-- 未改：`HikePage.tsx`、`App.tsx`、`src/lib/hash.ts`、`src/game/**` 其他文件、`package.json`、`vite.config.ts`、v2/v3 其他资产。
+- **新增/替换**：`public/v3/avatar/taishan-xingzhe.glb`（v2 10.6 MB）、`avatar-manifest.json`（v2）、`source/{PROVENANCE.md,rocketbox-avatar/*,rocketbox-clips/*,ual1/*,build-info-v2.json}`。
+- **修改**：`src/game/avatar/AvatarController.ts`（v2 重写）、`xingzheStyle.ts`（斗笠+披风贴图）、`index.ts`、`viewer.ts` / `viewer.html`（8 模式 HUD）；**新增** `Cloak.ts`。
+- **新增**：`scripts/v3/avatar-build-v2.mjs`、`avatar-jump-retarget.mjs`、`avatar-verify.mjs`（重写）、`avatar-contact.py`（重写）、`avatar-verify-results.json`。
+- **截图**：`docs/v2/screenshots/m11-avatar-{idle-standing,walk,run,steps,slope,jump,turn-left,turn-right}-1440.png` + `m11-avatar-contact-sheet.jpg`。
+- **未改**：`HikePhysicsPage.tsx`、`HikePhysicsShell.tsx`、`HikePage.tsx`、`App.tsx`、`hash.ts`、`package.json`、`vite.config.ts`、v2/v3 其他资产。
+- 临时探针 `avatar-preview-*.mjs` 已删除；`.tmp` 里的 scratch 不属于交付。
