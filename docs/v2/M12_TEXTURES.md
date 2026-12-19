@@ -150,8 +150,8 @@ docs/v2/screenshots/m12-textures-preview.jpg, m12-texture-source-crops.jpg
 
 ## 6. 与 v4 御道的接入
 
-- `world-builder`（task-72）已在 **14:41** 把首批本包接入 v4 御道预览：踏面→`stair_tread`、栏杆→`stone_balustrade`、铺装采样→`granite_paving`，并保留原 fallback `public/v4/corridor/textures/`；截图 `docs/v2/screenshots/m12b-v4-{hero,close,nose,paving,bal}.png`。
-- 之后本包又做了一轮收敛（约 14:42–14:44：降低铺装/踏面污渍斑块对比、崖壁重做为块状节理、tile 原点平移、崖壁块面调子；同路径覆盖，**manifest 的 sha256 以最终版为准**）。若截图需要与最终贴图一致，请重跑 v4 预览（未改任何 v4/引擎文件）。
+- `world-builder`（task-72）已把本包接入 v4 御道预览：踏面→`stair_tread`、栏杆→`stone_balustrade`、铺装采样→`granite_paving`，并保留原 fallback `public/v4/corridor/textures/`。首版截图摄于 14:41；**最终版贴图（manifest generatedAt 14:43:23）落地后，world-builder 已于 14:45 用同一几何/UV 重拍全部 5 张**：`docs/v2/screenshots/m12b-v4-{hero,close,nose,paving,bal}.png`（14:44:55–14:45:03）。
+- 最终版相对首版的收敛：降低铺装/踏面污渍斑块对比（更接近 shengxianfang 实拍灰棕石面）、崖壁重做为“块状节理 + 层理 + 块面调子”、tile 原点平移到最大石板内部（wrap 缝落在石面）、修复预览列布局。路径/命名/UV 不变，**manifest sha256 以最终版为准**。未改任何 v4/引擎文件。
 - 未触碰任何引擎 / `src` / `public/v3` / `public/v4/corridor` 文件；写入范围仅 `public/v4/textures/**`、`scripts/v4/textures/**`、`docs/v2/M12_TEXTURES.md`、`docs/v2/screenshots/m12-*`（与 task 写范围一致）。
 
 ## 7. 许可与署名
