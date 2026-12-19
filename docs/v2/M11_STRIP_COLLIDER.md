@@ -53,3 +53,13 @@
   - 加 `enableAutostep(1.0, 0.1, true)`（strip only）→ 爬上 lip 到 y 240.42 (xz −248.56,−1780.22)；随即 ahead 0.5–3m 全 null（窗口/桥到边界）；`nearestProfileRow` 读回 1878 → 重建不触发 → 再次卡住。
   - 结论：104 skip 让脚步过了桥 lip（autostep 1.0），但**重叠区 s 来自 nearest xz 具有歧义**（同一 xz 对应 1878/1884），导致窗口不前进；需要按 progress（如沿 s 计数）推进而不是 nearest xz。
 - 现状：代码保留 104 skip + bridge-aware 扩展 + strip-only autostep 1.0；默认仍 flag off。未再跑 s0 全程（timebox）。
+
+## r6f：monotonic progressS（strip mode）
+
+- 问题：xz→s 歧义（同 xz 1878 下层 / 1884 上层）→ window center/steering 一直读回 1878。
+- 实现：`progressS`（init initialS）+ `progressRow(x,z,feetY)`：只在 `[progressS−4, progressS+12]` band 内搜行；先取最近 d²；再在 `d² ≤ bestD+0.5` 的候选里取 `|row.y − feetY|` 最小者（elevation tie-break）；`progressS = row.s`。wire 到 simulateFollow steering/trace、updateChunkStreaming nr、corridorInfo/corridorS；teleport/respawn 重置（teleport→global nearest；R/fall→initialS）。
+- 结果：
+  - s1870 → **1890**（之前 1876/1878）；fresh: 1885→1891，1890→1895，1892→1895。
+  - **s0 全程 run → 1896，y 242.8**（cps 329/572/816/1059/1302/1546/1790；call23 s1875 → call24 s1896 → 停）。
+  - 18pan：8251.5→**8320.3 allG** maxLat .34；rail **2.39→2.38** ✓。
+  - 下一 blocker 迟到 ~1891–1896（待 world-builder 模型）；本轮 timebox 到点。

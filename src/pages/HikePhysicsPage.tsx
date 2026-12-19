@@ -403,6 +403,39 @@ export function HikePhysicsPage({ area: areaParam, embedded = false, inputEnable
           host.dataset.physicsStrip = '1'
           host.dataset.physicsStripTris = String(stripTris)
         }
+
+        // ── r6f: monotonic progress-s for strip mode. xz→s is ambiguous inside switchback overlaps
+        // (same xz maps to 1878 lower leg and 1884 upper leg); search only a local band around the last
+        // progressS and tie-break by |row.y − feetY| so the walked-to level wins. ──
+        let progressS = initialS
+        const progressRow = (x: number, z: number, feetY?: number) => {
+          if (!corridor) return { idx: 0, s: progressS, lateral: 0 }
+          const a = corridor.profile.arrays
+          const sLo = progressS - 4, sHi = progressS + 12
+          let lo = 0, hi = a.s.length - 1
+          while (lo < hi) { const mid = (lo + hi) >> 1; if (a.s[mid] < sLo) lo = mid + 1; else hi = mid }
+          let best = -1, bestD = Infinity
+          for (let i = lo; i < a.s.length && a.s[i] <= sHi; i++) {
+            const dx = a.x[i] - x, dz = a.z[i] - z
+            const d = dx * dx + dz * dz
+            if (d < bestD) { bestD = d; best = i }
+          }
+          if (best < 0) { const nr = nearestProfileRow(corridor.profile, x, z); progressS = nr.s; return nr }
+          if (feetY != null) {
+            let c2 = -1, c2e = Infinity
+            for (let i = lo; i < a.s.length && a.s[i] <= sHi; i++) {
+              const dx = a.x[i] - x, dz = a.z[i] - z
+              if (dx * dx + dz * dz <= bestD + 0.5) {
+                const e = Math.abs(a.y[i] - feetY)
+                if (e < c2e) { c2e = e; c2 = i }
+              }
+            }
+            if (c2 >= 0) best = c2
+          }
+          progressS = a.s[best]
+          const lat = (x - a.x[best]) * -a.tz[best] + (z - a.z[best]) * a.tx[best]
+          return { idx: best, s: a.s[best], lateral: lat }
+        }
         if (stripMode) {
           buildStripWindow(initialS)
           // bridge quads can leave a ~0.5 m lip; strip prototype only: raise autostep to 1.0 m.
@@ -671,6 +704,7 @@ export function HikePhysicsPage({ area: areaParam, embedded = false, inputEnable
               if (!physics) return null
               const gy = physics.groundAt(x, z) ?? 0
               physics.teleport(x, gy + 0.02, z)
+              if (stripMode && corridor) progressS = nearestProfileRow(corridor.profile, x, z).s
               return gy
             },
             setView: (nextYaw: number, nextPitch = 0) => { yaw = nextYaw; pitch = nextPitch },
@@ -682,7 +716,7 @@ export function HikePhysicsPage({ area: areaParam, embedded = false, inputEnable
               const i = Math.round(s - 1652.6)
               return streetLane[Math.max(0, Math.min(streetLane.length - 1, i))]
             },
-            corridorS: (x: number, z: number) => corridor?.sAt(x, z) ?? null,
+            corridorS: (x: number, z: number) => (stripMode && corridor ? progressRow(x, z, physics?.state().y).s : corridor?.sAt(x, z) ?? null),
             profileAt: (s: number) => {
               if (!corridor) return null
               const a = corridor.profile.arrays
@@ -713,7 +747,7 @@ export function HikePhysicsPage({ area: areaParam, embedded = false, inputEnable
             },
             corridorInfo: (x: number, z: number) => {
               if (!corridor) return null
-              const r = nearestProfileRow(corridor.profile, x, z)
+              const r = stripMode ? progressRow(x, z, physics?.state().y) : nearestProfileRow(corridor.profile, x, z)
               return { s: r.s, lateral: r.lateral, tx: corridor.profile.arrays.tx[r.idx], tz: corridor.profile.arrays.tz[r.idx], cy: corridor.profile.arrays.y[r.idx] }
             },
             corridorChunks: () => corridor ? [...corridor.loaded.keys()].sort((a, b) => a - b) : null,
@@ -747,6 +781,7 @@ export function HikePhysicsPage({ area: areaParam, embedded = false, inputEnable
                   if (Math.abs(inf.lateral) > 8 || st.y < corridor.profile.arrays.y[inf.idx] - 5) {
                     fallRespawns += 1
                     physics.teleport(spawnXZ[0], spawnGround! + 0.02, spawnXZ[1])
+                    if (stripMode) progressS = initialS
                     yaw = spawnYaw
                     st = physics.state()
                     break
@@ -771,7 +806,7 @@ export function HikePhysicsPage({ area: areaParam, embedded = false, inputEnable
               const steerEvery = opts?.steerEvery ?? 6
               let yawNow = yaw
               let strafe = 0
-              let info = nearestProfileRow(cor.profile, st.x, st.z)
+              let info = stripMode ? progressRow(st.x, st.z, st.y) : nearestProfileRow(cor.profile, st.x, st.z)
               const rowAtS = (s: number) => {
                 let lo = 0, hi = a.s.length - 1
                 while (lo < hi) { const mid = (lo + hi) >> 1; if (a.s[mid] < s) lo = mid + 1; else hi = mid }
@@ -779,20 +814,20 @@ export function HikePhysicsPage({ area: areaParam, embedded = false, inputEnable
               }
               for (let i = 0; i < steps; i++) {
                 if (i % steerEvery === 0) {
-                  info = nearestProfileRow(cor.profile, st.x, st.z)
+                  info = stripMode ? progressRow(st.x, st.z, st.y) : nearestProfileRow(cor.profile, st.x, st.z)
                   const j = rowAtS(info.s + lookAhead)
                   yawNow = Math.atan2(-(a.x[j] - st.x), -(a.z[j] - st.z)) + Math.max(-0.3, Math.min(0.3, info.lateral * 0.15))
                   strafe = Math.max(-0.6, Math.min(0.6, -info.lateral * 0.7))
                 }
                 st = physics.step(1 / 60, { forward: 1, strafe, run: false, jump: false, yaw: yawNow })
                 if (i % 30 === 29) {
-                  const tr = nearestProfileRow(cor.profile, st.x, st.z)
+                  const tr = stripMode ? progressRow(st.x, st.z, st.y) : nearestProfileRow(cor.profile, st.x, st.z)
                   trace.push({ t: +((i + 1) / 60).toFixed(1), s: +tr.s.toFixed(1), y: +st.y.toFixed(1), lateral: +tr.lateral.toFixed(2), g: st.grounded })
                   if (stripMode && Math.abs(tr.s - stripCenter) > stripRebuild) buildStripWindow(tr.s)
                   if (tr.s >= stopAt) break
                 }
               }
-              const fin = nearestProfileRow(cor.profile, st.x, st.z)
+              const fin = stripMode ? progressRow(st.x, st.z, st.y) : nearestProfileRow(cor.profile, st.x, st.z)
               return { s: +fin.s.toFixed(1), y: +st.y.toFixed(1), z: +st.z.toFixed(1), grounded: st.grounded, trace }
             },
             colliders: () => physics?.colliderCount ?? 0,
@@ -820,7 +855,7 @@ export function HikePhysicsPage({ area: areaParam, embedded = false, inputEnable
           const cor = corridor
           if (!cor || (area !== 'shibapan-corridor' && area !== 'corridor') || now - streamAt < 350) return
           streamAt = now
-          const nr = nearestProfileRow(cor.profile, x, z)
+          const nr = stripMode ? progressRow(x, z, physics?.state().y) : nearestProfileRow(cor.profile, x, z)
           cor.sNow = nr.s
           if (stripMode && Math.abs(nr.s - stripCenter) > stripRebuild) buildStripWindow(nr.s)
           const ci = cor.chunks.findIndex((c) => nr.s >= c.fromM && nr.s < c.toM)
@@ -853,6 +888,7 @@ export function HikePhysicsPage({ area: areaParam, embedded = false, inputEnable
           jumpQueued = false
           if (active && keys.has('KeyR')) {
             physics.teleport(spawnXZ[0], spawnGround! + 0.02, spawnXZ[1])
+            if (stripMode) progressS = initialS
             yaw = spawnYaw
             pitch = -0.05
           }
@@ -984,6 +1020,7 @@ export function HikePhysicsPage({ area: areaParam, embedded = false, inputEnable
     </div>
   )
 }
+ 
  
  
  
