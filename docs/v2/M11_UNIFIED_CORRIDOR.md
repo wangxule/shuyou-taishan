@@ -47,3 +47,15 @@
 - 修复：`area === 'corridor'` 时在 createGrandStage 之后 `stage.stations.group.visible = false`（整个 UnifiedSites 组隐藏）。注意：unified 存在时 stage 用 unified.anchors（忽略 options.anchors），所以传 anchors:[] 无效；也无法用 lod0Radius:-1 关 LOD1。
 - 验证：s1652 截图变干净（见 docs/v2/screenshots/m11r5b-corridor-1652-sitelayer-hidden.png）；s0 仍 colliders 3 / tris 14,400；s8251.5 props=true / colliders 4 / tris 84,182 / simulateFollow→8320.9 allG。
 - 其他三处（1760 灯笼串、1800 dev bays、1880 roof）为 street 几何 → street-builder task-64。
+
+## r5c：街段隐藏旧 UnifiedTrail（最后遮挡源）
+
+- street-builder A/B：s1760 大wedge 与 s1800 overhead beam 不是 street，而是 v2/world/trail.glb 的 UnifiedTrail 穿过街段；s1880 大板为 street ground-skirt（已由 street-builder 修复）。
+- 修复：在 streamStreetSet 中查找 `stage.scene.getObjectByName('UnifiedTrail')`，streetStreamOn 时 `visible=false`，离开街段后恢复 true（与 corridor chunk 网格同生命周期）。
+- 验证（1440×900，0 console error）：
+  - s1652 → trail=false, street=true, colliders 460；
+  - simulateFollow(40) → s1760 allG；trail=false；截图干净（m11r5c-corridor-1760-trailhidden.png）；
+  - teleport s1800 → trail=false 截图干净（1800）；teleport s1880 → trail=false 截图（1880，街尾稀疏区，无 slab）；
+  - teleport s1950 → street=false → trail=true（恢复），colliders 3；
+  - s8251.5 → street=false, trail=true, props=true, colliders 4, tris 84,182；simulateFollow(45) → s8320.9 allG（props 不受影响）。
+- 截图：docs/v2/screenshots/m11r5c-corridor-1760-trailhidden.png、-1800-、-1880-。

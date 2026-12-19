@@ -428,6 +428,10 @@ export function HikePhysicsPage({ area: areaParam, embedded = false, inputEnable
             }
             // street on → hide corridor chunk meshes (colliders stay); off → show them again.
             if (corridor) for (const e of corridor.loaded.values()) e.root.visible = !streetStreamOn
+            // M11 r5c: the old UnifiedTrail mesh (v2/world/trail.glb) also runs through the street section and
+            // showed as a wedge/beam at s1760/1800. Hide it only while the street stream is on; restore after.
+            const unifiedTrail = stage?.scene.getObjectByName('UnifiedTrail')
+            if (unifiedTrail) unifiedTrail.visible = !streetStreamOn
             if (spring) spring.setColliders(visualRoots)
           } catch (err) {
             console.warn('[stream] street failed:', err instanceof Error ? err.message : String(err))
@@ -867,6 +871,7 @@ export function HikePhysicsPage({ area: areaParam, embedded = false, inputEnable
     </div>
   )
 }
+ 
  
  
  
