@@ -18,7 +18,7 @@
 | 几何 | `street-full.glb` **13.89 MB / 252,216 verts / 125,164 tris**；`street-gap-1682-1801.glb` **8.06 MB / 134,544 verts / 67,048 tris**；9 材质（5 张程序纹理 + 16 格汉字招牌 atlas + 纯顶点色）|
 | 碰撞 | `street-colliders.json` **457** 个有向盒（bay 104 / step 208 / post 86 / stall 47 / bollard 12）；gap 版 258 个；4 处门户 `openings` 全开 |
 | 通道 QA | 沿 s 每 0.5 m × 5 横向 × 3 高度采样：**0 次命中**；最近碰撞体距步行道边缘 **0.311 m**（step-R-35） |
-| 截图 | 5 张 1440×900：街景 / 俯瞰 / 商铺近景 / 一天门坊开口 / 碰撞体线框（见 §6） |
+| 截图 | 5 张 1440×900：街景 / 俯瞰 / 商铺近景 / 一天门坊开口 / 碰撞体线框（见 §6）；r5b 另加 m11r5b-* 9 张（§10） |
 | 改动 | 仅 `scripts/v3/street*`、`public/v3/street/*`、`docs/v2/M11_STREET.md`、`docs/v2/screenshots/m11-street-1440*.png`；v2/M10 只读，未动 |
 
 ## 1. 交付文件
@@ -159,3 +159,27 @@ node scripts/v3/street-shot.mjs         # 需 4174 Vite（同其它 M11 截图�
 - 没有碰撞与可走性以外的美术资产落盘图集（贴图小、程序化）；夜间灯光不是独立模式（emissive 窗纸 + 灯笼在 ACES 下泛暖）。
 - 未做 LOD / 未做动画 / 未接 runtime（按任务）；`street-layout.json` 的 `views` 可用于将来到 `#/hike`/新游戏相机。
 - 本次已用真实 lane 采样修掉：摊/篷在斜开间探入步道（删 7 摊 5 篷）、回弯左列 4 开间压步道（删 4 开间）、红门拱洞石墩落回弯道（取消该洞石墩）、NaN 宽深别名 bug。
+
+## 10. M11 r5b 统一走廊遮挡修复（task-64，2026-12-19）
+
+统一 corridor streaming 中，沿中心线视线在 s1652 / 1760 / 1800 / 1880 四处被挡（s1700 干净）。逐项 A/B（Playwright 路由拦截 / 隐藏图层 / 几何 raycast 归属）后确认是**三类不同来源**，street 修复与剩余 runtime 项如下；完整数据见 [street-r5b-qa.json](../public/v3/street/street-r5b-qa.json) 与 docs/v2/screenshots/m11r5b-*。
+
+| s | 来源 | 修复 | 证据 |
+|---|---|---|---|
+| 1652 | **非 street**：unified station layer（guandimiao/hongmengong LOD1/LOD0） | grand-world r5b site-layer fix（已落地）；street 无需改 | m11r5b-runtime-1652.png（已干净） |
+| 1760 | **v2/world/trail.glb**（unified trail 网格）三角楔形；+ street 低灯笼串 s1758（dy 1.93–2.81） | street：**1F-1F 灯笼串跳过**（1758、1836；9→7 串）；trail 需在 streetStreamOn 时隐藏（同 corridor chunk 生命周期，**不在 street 文件**） | with-trail vs notrail 对比 |
+| 1800 | street 高弦偏差开间：L/R-35（dev 1.338）、L/R-36（1.315）、L-37、R-34、R-37 弦框把立面/屋顶带进 lane；+ unified trail 顶梁 | street：11 个开间按世界 xz 平移到 lane 净空（RELOC，写回 center；104 开间/457 OBB/s 区间不变）；trail 仍需隐藏 | with-trail vs notrail |
+| 1880 | street 回弯段：R-50..R-53 / L-53 弦框错位；**ground skirt 高位支腿**在低支路上方 3 m 形成黑色“屋顶”；1 棵树（lat 20+）落到另一支路 | street：同一 RELOC 平移；**s>1862.85 不再生成 ground skirt**；skirt 四边形距任一段中线<3.4 m 即丢弃；树距任一段中线<6.5 m 即丢弃（32→30） | m11r5b-runtime-1880.png / streetonly-1880.png |
+
+**street 改动（scripts/v3/build-street.mjs、street-kit.mjs；构建时间 ~2 s）**
+- RELOC 表（米，世界 xz）：L-35 [-0.9,0.4]，L-36 [-0.9,0.4]，L-37 [-1.8,0.8]，R-34 [2,0]，R-35 [2,0]，R-36 [1,0]，R-49 [0.9,0.4]，R-50 [1,0]，R-51 [1.4,-1.4]，R-52 [4.9,-4.9]，R-53 [5.7,-5.7]；写回 bay.center → 碰撞 OBB 自动跟随（并写进 layout.relocatedM）。
+- 灯笼串：`max(eaveL, eaveR) < 4.5` 时跳过 → 去掉 1758/1836；剩余 7 串（1873/1886 原本因左侧无 bay 已跳过）。
+- ground skirt：`addGroundSkirt` 只建到 s≤1862.85（回弯段不建）；其余四边形按 17×5 双向采样，若距任意中线 <3.4 m 就丢弃（`kept/dropped` 统计）。
+- 树：放置前 `centerlineDist(x,z,s,40) < 6.5` 丢弃 → 32→30。
+- **QA 保持**：104 开间（52/侧；gap 56 面）、coverage 不变（gap 100% 双侧；全段双侧 86.2% / 至少一侧 93.12% / 可建街面 100%）、碰撞 **457**（step 208 / bay 104 / post 86 / stall 47 / bollard 12）、4 门户 open、lane 采样 0 命中；min lane-edge→collider 0.723 m（stall-R-02）。
+- 新 GLB：street-full **13,763,184 B / 248,574 verts / 123,868 tris**；gap **8,016,552 B / 66,574 tris**。layout 增加 `relocatedM`、`chordDeviationM` 字段。
+
+**仍待 grand-world/runtime（不在 street 写权限内）**
+- 统一 corridor 下 `v2/world/trail.glb`（UnifiedTrail）没有随 street 流隐藏：它正是 1760 的巨型黑楔与 1800 的顶梁。A/B：仅阻断 trail.glb（保留站点图层）后，1760/1800 完全干净（m11r5b-runtime-1760-notrail.png / -1800-notrail.png）。建议 `syncWorldStreams`/`streamStreetSet` 在 streetStreamOn 时把 trailRoot.visible=false（离开恢复），与 corridor chunk 一致。
+- s1880 现在视野打开（天空/山脊可见；右侧白色山墙为 R-49 山墙，属街面建筑边角）；回弯段为单侧街，可接受。
+**r5c 收尾验证（2026-12-19）**：grand-world 已落地 trail 隐藏（`HikePhysicsPage.tsx` ~431–434：`stage.scene.getObjectByName("UnifiedTrail").visible = !streetStreamOn`）。两方修复合并后重跑 unified corridor s=1652/1700/1760/1800/1880：**5 处全部干净**（final: `m11r5b-runtime-1652/1700/1760/1800/1880.png`；s1880 右侧白墙为 R-49 山墙，属街面建筑边角）。task-64 关闭。

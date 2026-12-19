@@ -488,27 +488,46 @@ export function addPaving(b, centerAt, s0, s1, step = 0.7) {
   return rows.length
 }
 
-/** Earth/grass skirt behind the shops so the aerial view has a ground plane. */
+/** Earth/grass skirt behind the shops; quads that would sweep over the walk lane are dropped. */
 export function addGroundSkirt(b, centerAt, s0, s1, step = 2.4, latMax = 26) {
   b.setFrame({ x: 0, y: 0, z: 0, yaw: 0 })
   const latsL = [FACADE_Z, 8.5, 12.5, 18, latMax]
   const rows = []
   for (let s = s0; s <= s1 + 1e-6; s += step) rows.push(Math.min(s, s1))
+  const samples = []
+  for (let s = s0 - 12; s <= s1 + 12; s += 2) samples.push(centerAt(s))
+  const laneDist = (x, z) => {
+    let m = 1e9
+    for (const q of samples) { const d = (x - q.x) * (x - q.x) + (z - q.z) * (z - q.z); if (d < m) m = d }
+    return Math.sqrt(m)
+  }
   const pt = (s, lat) => {
     const c = centerAt(s)
     const y = c.y - 0.16 + (Math.abs(lat) - FACADE_Z) * 0.035
     return [c.x + c.tz * lat, y, c.z - c.tx * lat]
   }
+  let kept = 0, dropped = 0
   for (let i = 0; i < rows.length - 1; i++) {
     for (const sgn of [-1, 1]) {
       for (let j = 0; j < latsL.length - 1; j++) {
         const la = sgn * latsL[j], lb = sgn * latsL[j + 1]
         const a = pt(rows[i], la), bb = pt(rows[i + 1], la), c = pt(rows[i + 1], lb), d = pt(rows[i], lb)
+        // reject any quad whose surface (sampled bilinearly) swings within 3.4 m of any centreline point
+        let md = 1e9
+        for (let u = 0; u <= 4; u++) for (let v = 0; v <= 4; v++) {
+          const fu = u / 4, fv = v / 4
+          const x = (a[0] * (1 - fu) + bb[0] * fu) * (1 - fv) + (d[0] * (1 - fu) + c[0] * fu) * fv
+          const z = (a[2] * (1 - fu) + bb[2] * fu) * (1 - fv) + (d[2] * (1 - fu) + c[2] * fu) * fv
+          const dd = laneDist(x, z); if (dd < md) md = dd
+        }
+        if (md < 3.4) { dropped++; continue }
+        kept++
         const g = 0.75 + 0.2 * Math.sin(rows[i] * 0.21 + j) + (j % 2) * 0.05
         b.quad([a, bb, c, d], [[0, 0], [1, 0], [1, 1], [0, 1]], [0.33 * g, 0.4 * g, 0.2 * g], 'flat')
       }
     }
   }
+  return { kept, dropped }
 }
 
 /** Rope + red lanterns slung across the lane (decor only, no collision, min clearance >= 3.2 m). */

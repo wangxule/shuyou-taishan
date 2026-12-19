@@ -3,7 +3,7 @@
  "id": "m11-c1-street",
  "title": "M11-C1 关帝庙→红门宫 244.9 m 双侧古风商铺街",
  "task": "task-54",
- "generatedAt": "2026-12-19T03:35:24.699Z",
+ "generatedAt": "2026-12-19T04:21:40.277Z",
  "generator": "scripts/v3/build-street.mjs (kit: scripts/v3/street-kit.mjs, textures: scripts/v3/street-textures.mjs, atlas: scripts/v3/street-sign-atlas.mjs)",
  "status": "standalone v3 asset; NOT wired into runtime; no v2/M10 files modified",
  "segment": {
@@ -183,11 +183,11 @@
    "signPlaquePerBay": 104,
    "verticalBannerPerBay": 104,
    "lanternPerBay": 2,
-   "lanternStrings": 9,
+   "lanternStrings": 7,
    "awnings": 43,
    "stalls": 47,
    "stallsSkippedForCurvature": 7,
-   "trees": 32,
+   "trees": 30,
    "bollards": 12
   }
  },
@@ -195,16 +195,16 @@
   "fullGlb": {
    "path": "public/v3/street/street-full.glb",
    "filename": "street-full.glb",
-   "bytes": 13894632,
-   "verts": 251208,
-   "tris": 125164,
+   "bytes": 13763184,
+   "verts": 248574,
+   "tris": 123868,
    "materials": 9,
    "textures": 6,
    "bounds": {
     "min": [
-     -281.002,
+     -268.193,
      228.641,
-     -1803.911
+     -1797.089
     ],
     "max": [
      -172.77,
@@ -217,9 +217,9 @@
   "gapGlb": {
    "path": "public/v3/street/street-gap-1682-1801.glb",
    "filename": "street-gap-1682-1801.glb",
-   "bytes": 8063952,
-   "verts": 134544,
-   "tris": 67048,
+   "bytes": 8016552,
+   "verts": 133596,
+   "tris": 66574,
    "materials": 9,
    "textures": 6,
    "bounds": {
@@ -238,12 +238,12 @@
   },
   "layout": {
    "path": "public/v3/street/street-layout.json",
-   "bytes": 72868,
+   "bytes": 75459,
    "bays": 104
   },
   "colliders": {
    "path": "public/v3/street/street-colliders.json",
-   "bytes": 210172,
+   "bytes": 210165,
    "total": 457,
    "byKind": {
     "step": 208,
@@ -255,7 +255,7 @@
   },
   "collidersGap": {
    "path": "public/v3/street/street-colliders-gap.json",
-   "bytes": 117539,
+   "bytes": 117532,
    "total": 258,
    "byKind": {
     "step": 112,
@@ -298,7 +298,8 @@
    "docs/v2/screenshots/m11-street-1440-shop.png",
    "docs/v2/screenshots/m11-street-1440-portal.png",
    "docs/v2/screenshots/m11-street-1440-colliders.png"
-  ]
+  ],
+  "r5bQa": "public/v3/street/street-r5b-qa.json"
  },
  "validation": {
   "coverageOk": true,
@@ -306,8 +307,8 @@
   "laneClearGap": true,
   "laneHitSamplesFull": 0,
   "laneHitSamplesGap": 0,
-  "minLaneEdgeClearanceM": 0.311,
-  "limitingCollider": "step-R-35-step-lo",
+  "minLaneEdgeClearanceM": 0.723,
+  "limitingCollider": "stall-R-02",
   "portalsOpen": true,
   "portalDetails": [
    {
@@ -364,7 +365,7 @@
   "checks": [
    "gap 1682-1801 covered 100% on both sides (28 bays/side, 4.25 m module, 56 faces)",
    "gap 1682-1801 both-side frontage 100%; full 244.9 m: both-side 86.2%, at-least-one-side 93.12%; buildable frontage (minus 4 portal clearances 16.85 m and 16.96 m switchback left opening) = 100% (>=90%)",
-   "lane |lat|<=2.7 m sampled 3 heights: zero collider hits; min lane-edge to collider clearance 0.311 m",
+   "lane |lat|<=2.7 m sampled 3 heights: zero collider hits; min lane-edge to collider clearance 0.723 m",
    "4 portal clearances (s 1827/1844/1861/1898) contain no bay and no lane collider",
    "GLB readback triangle counts equal builder counts for full + gap"
   ]
@@ -462,6 +463,42 @@
   "m11-street-1440-aerial.png",
   "m11-street-1440-shop.png",
   "m11-street-1440-portal.png",
-  "m11-street-1440-colliders.png"
- ]
+  "m11-street-1440-colliders.png",
+  "docs/v2/screenshots/m11r5b-runtime-1652.png",
+  "docs/v2/screenshots/m11r5b-runtime-1760-with-trail.png",
+  "docs/v2/screenshots/m11r5b-runtime-1760-notrail.png",
+  "docs/v2/screenshots/m11r5b-runtime-1800-with-trail.png",
+  "docs/v2/screenshots/m11r5b-runtime-1800-notrail.png",
+  "docs/v2/screenshots/m11r5b-runtime-1880.png",
+  "docs/v2/screenshots/m11r5b-streetonly-1760.png",
+  "docs/v2/screenshots/m11r5b-streetonly-1800.png",
+  "docs/v2/screenshots/m11r5b-streetonly-1880.png",
+  "docs/v2/screenshots/m11r5b-runtime-1700.png",
+  "docs/v2/screenshots/m11r5b-runtime-1760.png",
+  "docs/v2/screenshots/m11r5b-runtime-1800.png"
+ ],
+ "r5b": {
+  "task": "task-64",
+  "qaFile": "public/v3/street/street-r5b-qa.json",
+  "relocatedBays": 11,
+  "lanternStringsSkipped": 2,
+  "groundSkirtCutFromS": 1862.85,
+  "treesDropped": 2,
+  "lanesOpenAfterFix": true,
+  "note": "s1652 site-layer (grand-world fix); s1760/s1800 trail wedge -> v2/world/trail.glb must be hidden while street streams; street geometry fixes landed.",
+  "status": "resolved",
+  "finalVerification": {
+   "by": "street-builder",
+   "when": "2026-12-19",
+   "states": "s=1652/1700/1760/1800/1880 at lane lateral 0.00, eye 1.62, corridor profile spawn, stream street=true, streetColliders=457",
+   "shots": [
+    "m11r5b-runtime-1652.png",
+    "m11r5b-runtime-1700.png",
+    "m11r5b-runtime-1760.png",
+    "m11r5b-runtime-1800.png",
+    "m11r5b-runtime-1880.png"
+   ],
+   "result": "all clean / visually open (s1880: open sky+ridge, right edge = R-49 gable wall at 12 m)"
+  }
+ }
 }

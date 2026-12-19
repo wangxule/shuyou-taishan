@@ -1,0 +1,146 @@
+{
+ "schemaVersion": "m11-c1-street-r5b-qa-1.0",
+ "task": "task-64",
+ "date": "2026-12-19",
+ "title": "M11 r5b 统一走廊遮挡修复 — street-full.glb / layout",
+ "seed": "tour-ui QA: s1652 dark, s1760 black roof wedge, s1800 white wall, s1880 dark roof upper half; s1700 clean",
+ "findings": [
+  {
+   "s": 1652,
+   "cause": "NOT street: unified site layer (guandimiao/hongmengong LOD1/LOD0) + trail",
+   "fix": "grand-world r5b site-layer fix (landed); street unchanged",
+   "evidence": "m11r5b-runtime-1652.png (clean after site-layer fix)"
+  },
+  {
+   "s": 1760,
+   "cause": "v2/world/trail.glb (unified trail mesh) giant wedge; plus street low 1F-1F lantern string at s=1758 (dy 1.93-2.81)",
+   "fix": "street: skip 1F-1F lantern strings (1758, 1836); unified trail must be hidden when street streams (same as corridor chunks) — NOT in street files",
+   "evidence": "m11r5b-runtime-1760-with-trail.png (trail wedge) vs m11r5b-runtime-1760-notrail.png (clean)"
+  },
+  {
+   "s": 1800,
+   "cause": "street high chord-deviation bays L/R-35 (dev 1.338), L/R-36 (1.315), L-37, R-34, R-37 etc. chord frame pushed facade/roof into lane; plus unified trail overhead beam",
+   "fix": "street: 11 bays relocated in world xz (RELOC map in build-street.mjs) to clear lane; trail hide still needed (grand-world)",
+   "evidence": "m11r5b-runtime-1800-with-trail.png vs m11r5b-runtime-1800-notrail.png (clean)"
+  },
+  {
+   "s": 1880,
+   "cause": "street: switchback (hairpin) bays R-50..R-53 / L-53 plus ground-skirt quads from the high leg sweeping 3m above the lower lane, and a tree cone at lat 20 landing over the lane",
+   "fix": "street: relocate affected r5 bays; drop ground skirt at s>1862.85; filter ground-skirt quads near any centreline; filter trees closer than 6.5m to any centreline leg",
+   "evidence": "m11r5b-runtime-1880.png / m11r5b-streetonly-1880.png"
+  }
+ ],
+ "streetChanges": {
+  "relocatedBays": {
+   "L-35": [
+    -0.9,
+    0.4
+   ],
+   "L-36": [
+    -0.9,
+    0.4
+   ],
+   "L-37": [
+    -1.8,
+    0.8
+   ],
+   "R-34": [
+    2,
+    0
+   ],
+   "R-35": [
+    2,
+    0
+   ],
+   "R-36": [
+    1,
+    0
+   ],
+   "R-49": [
+    0.9,
+    0.4
+   ],
+   "R-50": [
+    1,
+    0
+   ],
+   "R-51": [
+    1.4,
+    -1.4
+   ],
+   "R-52": [
+    4.9,
+    -4.9
+   ],
+   "R-53": [
+    5.7,
+    -5.7
+   ]
+  },
+  "lanternStrings": "skipped when max(eaveL, eaveR) < 4.5 m -> 1758 & 1836 removed; 9 -> 7 strings (1873/1886 already skipped: no left bay at switchback)",
+  "groundSkirt": "no skirt for s > 1862.85 (switchback high leg); quads whose sampled surface comes within 3.4 m of any centreline point dropped elsewhere",
+  "trees": "dropped if centrelineDist(x,z) < 6.5 m (any leg) -> 32 -> 30",
+  "unchanged": {
+   "bays": 104,
+   "perSide": 52,
+   "gapBaysPerSide": 28,
+   "gapFaces": 56,
+   "colliders": 457,
+   "byKind": {
+    "step": 208,
+    "bay": 104,
+    "post": 86,
+    "stall": 47,
+    "bollard": 12
+   },
+   "portalsOpen": 4,
+   "coverageBothPct": 86.2,
+   "coverageAnyPct": 93.12,
+   "buildablePct": 100
+  }
+ },
+ "qaAfter": {
+  "laneColliderHitsFull": 0,
+  "laneColliderHitsGap": 0,
+  "minLaneEdgeClearanceM": 0.723,
+  "limitingCollider": "stall-R-02",
+  "portalsOpen": true,
+  "fullGlb": {
+   "bytes": 13763184,
+   "verts": 248574,
+   "tris": 123868
+  },
+  "gapGlb": {
+   "bytes": 8016552,
+   "tris": 66574
+  }
+ },
+ "remaining": "RESOLVED 2026-12-19: grand-world landed M11 r5c (HikePhysicsPage.tsx ~431-434: stage.scene.getObjectByName(\"UnifiedTrail\").visible = !streetStreamOn). Re-ran unified corridor at s1652/1700/1760/1800/1880 after both fixes: all 5 clean (final screenshots m11r5b-runtime-1652/1700/1760/1800/1880.png).",
+ "screenshots": [
+  "m11r5b-runtime-1652.png",
+  "m11r5b-runtime-1760-with-trail.png",
+  "m11r5b-runtime-1760-notrail.png",
+  "m11r5b-runtime-1800-with-trail.png",
+  "m11r5b-runtime-1800-notrail.png",
+  "m11r5b-runtime-1880.png",
+  "m11r5b-streetonly-1760.png",
+  "m11r5b-streetonly-1800.png",
+  "m11r5b-streetonly-1880.png",
+  "m11r5b-runtime-1700.png",
+  "m11r5b-runtime-1760.png",
+  "m11r5b-runtime-1800.png"
+ ],
+ "finalVerification": {
+  "by": "street-builder",
+  "when": "2026-12-19",
+  "states": "s=1652/1700/1760/1800/1880 at lane lateral 0.00, eye 1.62, corridor profile spawn, stream street=true, streetColliders=457",
+  "shots": [
+   "m11r5b-runtime-1652.png",
+   "m11r5b-runtime-1700.png",
+   "m11r5b-runtime-1760.png",
+   "m11r5b-runtime-1800.png",
+   "m11r5b-runtime-1880.png"
+  ],
+  "result": "all clean / visually open (s1880: open sky+ridge, right edge = R-49 gable wall at 12 m)"
+ }
+}

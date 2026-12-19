@@ -101,3 +101,9 @@
 - 影响：corridor 区默认 s0（岱庙）与 s8251.5（十八盘）正常；但 #/hike?area=corridor&s=1600–1910 街段会撞屋顶。street 区（古街默认）不受影响（该区沿用独立街道场景，之前 QA 正常）。
 
 - **根因数据（grand-world 量测，转 world-builder）**：street-colliders lane.points vs corridor profile centerline 在 s1652.6–1897.5 的横向偏移 ≈ 0.00 m（1652.6: lane (-200.71,-1569.14) / prof (-200.6,-1569.5)；1760: (-212.3,-1673.4)/(-212.5,-1673.8)；1800/1880 ≤0.1 m），lane Y == profile Y（229→234→239）→ 行走者在 lane 上，不是 offset；遮挡来自 street-full.glb 几何本身（或 street on 时的视觉层），不是 corridor chunks（已隐藏）或地形。故修 world-builder 的 street 资产/屋顶即可。
+
+
+### r5b 复核（grand-world commit 5297a55）：s1652 遮挡已修
+- corridor 区隐藏 unified site layer（stage.stations.group.visible=false）后，重测 1440：**s1652 现为干净古街**（两侧店肆、灯笼、远山；无深灰/屋顶），截图 docs/v2/screenshots/m11r5b-hike-corridor-s1652-1440.png。
+- 不回归：s0 colliders 3 / tris 14400 / street false；s8251.5 colliders 4 / tris 84182 / props true；s1652 仍 460 / 14400 / street true；0 console errors。
+- s1760 / s1800 / s1880 仍为 street 几何遮挡 → 已建 task-64 给 street-builder/world-builder；tour-ui 无更多动作。

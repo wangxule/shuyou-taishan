@@ -69,6 +69,18 @@ function latPoint(s, lat, h = 0) {
   return [c.x + c.tz * lat, c.y + h, c.z - c.tx * lat]
 }
 function yawAt(s) { const c = centerAt(s); return Math.atan2(-c.tz, c.tx) }
+function centerlineDist(x, z, sC, half = 40) {
+  let i0 = 0; while (i0 < C.length && C[i0] < sC - half) i0++
+  let i1 = i0; while (i1 < C.length && C[i1] <= sC + half) i1++
+  let m = 1e9
+  for (let i = i0; i < i1; i++) {
+    const ax = P[i][0], az = P[i][2], bx = P[i + 1][0], bz = P[i + 1][2]
+    const dx = bx - ax, dz = bz - az, L2 = dx * dx + dz * dz || 1
+    let t = ((x - ax) * dx + (z - az) * dz) / L2; t = Math.max(0, Math.min(1, t))
+    const d = Math.hypot(x - (ax + dx * t), z - (az + dz * t)); if (d < m) m = d
+  }
+  return m
+}
 function r3(v) { return +v.toFixed(3) }
 function hash1(n) { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x) }
 
@@ -117,6 +129,16 @@ function buildRuns() {
 }
 const runs = buildRuns()
 
+// M11 r5b: high-chord-deviation / switchback bays whose chord frame puts the bay over the lane.
+// Small world-xz relocations (metres) found by minimising clearance to the centreline polyline;
+// 104 bay records, s-coverage and 457 collider entries are unchanged (centres moved with the bay).
+const RELOC = {
+  'L-35': [-0.9, 0.4], 'L-36': [-0.9, 0.4], 'L-37': [-1.8, 0.8],
+  'R-34': [2.0, 0], 'R-35': [2.0, 0], 'R-36': [1.0, 0],
+  'R-49': [0.9, 0.4], 'R-50': [1.0, 0], 'R-51': [1.4, -1.4],
+  'R-52': [4.9, -4.9], 'R-53': [5.7, -5.7],
+}
+
 // bays
 function buildBays() {
   const all = []
@@ -144,11 +166,13 @@ function buildBays() {
         const noStall = dev > 0.5 || run.id === 'r5' // r5 is the 红门 switchback: no stall may reach into the returning lane
         const noAwning = dev > 0.5 || run.id === 'r5'
         const id = (side < 0 ? 'L' : 'R') + '-' + String(bi).padStart(2, '0')
+        const reloc = RELOC[id] || null
+        if (reloc) { center[0] += reloc[0]; center[1] += reloc[1] }
         const dropLeftSwitchback = side < 0 && run.id === 'r5' && i >= 2 && i <= 5
         if (!dropLeftSwitchback) all.push({
           id, side, sideKey: side < 0 ? 'L' : 'R', index: bi, runId: run.id, runIndex: ri, runBay: i,
           s0: r3(s0), s1: r3(s1), sCenter: r3(sMid), moduleS: r3(W), widthM: r3(chord), width: r3(chord),
-          center, groundY, yaw, typeIndex, typeId: T.id, storeys: T.storeys, depthM: depth, depth, seed, chordDeviationM: r3(dev), noStall, noAwning,
+          center, groundY, yaw, typeIndex, typeId: T.id, storeys: T.storeys, depthM: depth, depth, seed, chordDeviationM: r3(dev), noStall, noAwning, relocatedM: reloc || null,
           inGap: s0 >= GAP0 - 1e-6 && s1 <= GAP1 + 1e-6,
         })
         bi++
@@ -195,7 +219,8 @@ function buildScene(bayList, { s0, s1, withBollards }) {
     eaveAbs.set(bay.id, bay.groundY + st.eaveY)
   }
   addPaving(b, centerAt, s0, s1)
-  addGroundSkirt(b, centerAt, s0, s1)
+  // switchback r5 (s>1862.85): its high-end skirt slabs sit metres above the lower lane -> no skirt there
+  addGroundSkirt(b, centerAt, s0, Math.min(s1, 1862.85))
 
   let strings = 0
   for (const s of STRING_S) {
@@ -204,7 +229,9 @@ function buildScene(bayList, { s0, s1, withBollards }) {
     const r = bayList.find((x) => x.side > 0 && x.s0 <= s && s <= x.s1)
     if (!l || !r) continue
     const cy = centerAt(s).y
-    addLanternString(b, centerAt, s, eaveAbs.get(l.id) - cy, eaveAbs.get(r.id) - cy)
+    const relL = eaveAbs.get(l.id) - cy, relR = eaveAbs.get(r.id) - cy
+    if (Math.max(relL, relR) < 4.5) continue // both sides 1-storey: rope+lanterns would hang ~2 m over the lane
+    addLanternString(b, centerAt, s, relL, relR)
     strings++
   }
 
@@ -215,6 +242,7 @@ function buildScene(bayList, { s0, s1, withBollards }) {
     const lat = t.side * (20.5 + hash1(t.s) * 3.2)
     const wx = c.x + c.tz * lat, wz = c.z - c.tx * lat
     const wy = c.y - 0.16 + (Math.abs(lat) - FACADE_Z) * 0.035
+    if (centerlineDist(wx, wz, t.s) < 6.5) continue // switchback: a tree at lat 20+ can land on another leg's lane
     const h = 5.0 + hash1(t.s * 3.1 + t.side) * 2.8
     addTree(b, wx, wy, wz, h, Math.floor(hash1(t.s * 7.3) * 100000) + 1)
     trees++
@@ -505,7 +533,7 @@ const bayOut = bays.map((b) => {
     inGap: b.inGap,
     signCell: SHOP_TYPES[b.typeIndex].sign, bannerCell: SHOP_TYPES[b.typeIndex].banner,
     awning: SHOP_TYPES[b.typeIndex].awning && !b.noAwning, stall: SHOP_TYPES[b.typeIndex].stall && !b.noStall,
-    chordDeviationM: b.chordDeviationM,
+    chordDeviationM: b.chordDeviationM, relocatedM: b.relocatedM || null,
   }
 })
 
