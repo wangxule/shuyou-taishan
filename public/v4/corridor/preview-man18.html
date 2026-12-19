@@ -10,19 +10,19 @@ const q = new URLSearchParams(location.search)
 const chunkParam = q.get('chunk')
 const canvas = document.createElement('canvas'); document.body.appendChild(canvas)
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: true }); renderer.setPixelRatio(1); renderer.setSize(1440, 900)
-renderer.setClearColor(0x10151c); renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.0
-const scene = new THREE.Scene(); scene.fog = new THREE.Fog(0x10151c, 300, 1400)
+renderer.setClearColor(0xaab6c2); renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 0.84
+const scene = new THREE.Scene(); scene.fog = new THREE.Fog(0xaab6c2, 300, 1400)
 const camera = new THREE.PerspectiveCamera(42, 1440 / 900, 0.1, 4000)
-scene.add(new THREE.HemisphereLight(0xdde9ff, 0x6a6557, 1.38))
-const sun = new THREE.DirectionalLight(0xfff4e2, 1.45); sun.position.set(-30, 60, 25); scene.add(sun)
-const fill = new THREE.DirectionalLight(0xb7cdf5, 0.55); fill.position.set(20, 15, -30); scene.add(fill)
-scene.add(new THREE.AmbientLight(0x8796a8, 0.22))
+scene.add(new THREE.HemisphereLight(0xffffff, 0x9aa0a4, 1.0))
+const sun = new THREE.DirectionalLight(0xffffff, 1.35); sun.position.set(-25, 55, 20); scene.add(sun)
+const fill = new THREE.DirectionalLight(0xe4ecf6, 0.28); fill.position.set(20, 15, -30); scene.add(fill)
+scene.add(new THREE.AmbientLight(0x8c949c, 0.16))
 const loader = new GLTFLoader()
 const man = await (await fetch('./man18-full-manifest.json')).json()
 const list = chunkParam !== null ? [man.chunks[+chunkParam]] : man.chunks
 for (const c of list) {
   const g = await loader.loadAsync('./' + c.file.split('/').pop())
-  g.scene.traverse((o) => { if (o.isMesh) { o.material.side = THREE.DoubleSide; if (o.material.map) o.material.map.colorSpace = THREE.SRGBColorSpace } })
+  g.scene.traverse((o) => { if (o.isMesh) { o.material.side = THREE.DoubleSide; if (o.material.map) o.material.map.colorSpace = THREE.SRGBColorSpace; for (const tx of [o.material.map, o.material.normalMap, o.material.roughnessMap, o.material.metalnessMap]) if (tx) { tx.anisotropy = renderer.capabilities.getMaxAnisotropy(); tx.needsUpdate = true } } })
   scene.add(g.scene)
 }
 const box = new THREE.Box3().setFromObject(scene); const c = box.getCenter(new THREE.Vector3()); const sz = box.getSize(new THREE.Vector3()); const diag = sz.length()
@@ -33,7 +33,7 @@ if (chunkParam !== null) {
 }
 renderer.render(scene, camera)
 info.innerHTML = chunkParam !== null
-  ? '<b>M12 r1 十八盘全段 v4 — chunk ' + chunkParam + '</b> · ' + list[0].file.split('/').pop() + ' · s ' + list[0].sFrom + '→' + list[0].sTo + ' (' + list[0].lengthM + ' m, ' + list[0].steps + ' steps) · ' + list[0].verts + ' verts / ' + list[0].tris + ' tris · 同 lookdev v2 设置'
-  : '<b>M12 r1 — 十八盘全段 638.6 m v4（11 chunks）</b> · s 8251.5→8890.1 · 1633 steps · 439,493 verts / 408,420 tris · 11 chunks 24.3 MB · steps 0–1632 · 与 hero 样段同 lookdev v2（新台阶/石栏/PBR/ORM）· additive v4，未接引擎'
+  ? '<b>M14 十八盘全段 v4 — chunk ' + chunkParam + '</b> · ' + list[0].file.split('/').pop() + ' · s ' + list[0].sFrom + '→' + list[0].sTo + ' (' + list[0].lengthM + ' m, ' + list[0].steps + ' steps) · ' + list[0].verts + ' verts / ' + list[0].tris + ' tris · 长条踏石板+素面石栏墙 · M14 照片颗粒 PBR'
+  : '<b>M14 — 十八盘全段 638.6 m v4（11 chunks）</b> · s 8251.5→8890.1 · 1633 steps · ' + man.totals.verts.toLocaleString() + ' verts / ' + man.totals.tris.toLocaleString() + ' tris · ' + (man.totals.bytes / 1048576).toFixed(1) + ' MB · 长条踏石板 + 崩口鼻缘 + 素面石栏墙 + M14 照片颗粒 PBR · additive v4，未接引擎'
 window.__v4ready = true
 </script></body></html>

@@ -34,3 +34,10 @@
 ## 4. 参考依据
 - nantianmen-2 裁切（.tmp/m14-ref-nantianmen-stairs.png）：可见踏面为贯通全宽的**长条石板行**（横向无碎拼缝）、鼻缘略不齐有缺口；两侧为**素面石墙**（长条石块、平缓顶），无莲瓣望柱、无雕花栏板。
 - r2 → M14 就是把「拼花 + 雕饰」去掉、回到照片里的长条石 + 素墙。
+## 5. M14 传播到全段（task-76，15:48–16:00）
+
+- **man18_000 … man18_010（全 638.6 m，1633 steps）** 用 M14 几何重建（`scripts/v4/build-corridor-v4-full-m14.mjs`）：长条踏石板 + 崩口鼻缘 + 素面石栏墙（石栏墙按 chunk 分块、每块 ~1.45–2.35 m，缝 3.6 cm）；M14 photo-grain + ORM。
+  - 新计数 **193,001 verts / 288,784 tris / 11,995,628 B（12.0 MB）**（r2: 439,493 / 408,420 / 24.28 MB）；centerTopDev **+0.018…+0.030 m**；QA `man18-full-qa.json` 10/10 PASS。
+- **allpaving 66 chunks** 重新生成：v3 几何复用（170,391 v / 312,984 t）+ **M14 granite_paving**（Voronoi 不规则铺石、照片颗粒）4 m UV + ORM；**按 chunk%3 轮换 granite_paving → _b → _c** 破 4 m 重复；QA `allpaving/allpaving-qa.json` 6/6 PASS。
+- 预览：`preview-man18.html`（overview 或 ?chunk=N）、`preview-allpaving.html?chunk=30`，改为 M14 中性日光 + max anisotropy；截图 `m14-full-{overview,chunk0,chunk5,allpaving-chunk30}.png`。
+- **M14 hero 60 m 未动**；主 manifest 增加 `linked`（M14 数字）与 `m14_propagation`。

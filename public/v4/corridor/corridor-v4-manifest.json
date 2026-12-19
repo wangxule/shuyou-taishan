@@ -142,11 +142,39 @@
  "linked": {
   "full18pan": {
    "manifest": "v4/corridor/man18-full-manifest.json",
-   "note": "r2 geometry (ornate balustrade) — NOT yet M14-propagated; same new texture URIs"
+   "qa": "v4/corridor/man18-full-qa.json",
+   "chunks": 11,
+   "steps": 1633,
+   "lengthM": 638.6,
+   "verts": 193001,
+   "tris": 288784,
+   "bytes": 11995628,
+   "geometry": "M14 propagated (long-slab treads + chipped nosing + plain stone parapet wall)",
+   "preview": "v4/corridor/preview-man18.html",
+   "screenshots": [
+    "docs/v2/screenshots/m14-full-overview.png",
+    "docs/v2/screenshots/m14-full-chunk0.png",
+    "docs/v2/screenshots/m14-full-chunk5.png"
+   ]
   },
   "allpaving": {
    "manifest": "v4/corridor/allpaving/allpaving-manifest.json",
-   "note": "r2 paving overlay; new granite_paving maps apply automatically"
+   "qa": "v4/corridor/allpaving/allpaving-qa.json",
+   "chunks": 66,
+   "lengthM": 10412.2,
+   "verts": 170391,
+   "tris": 312984,
+   "bytes": 11369504,
+   "geometry": "v3 geometry reused; M14 granite_paving photo-grain + variants by chunk",
+   "preview": "v4/corridor/preview-allpaving.html?chunk=30",
+   "screenshots": [
+    "docs/v2/screenshots/m14-full-allpaving-chunk30.png"
+   ]
   }
+ },
+ "m14_propagation": {
+  "date": "2026-12-19 15:48-16:00",
+  "what": "M14 geometry + M14 photo-grain textures propagated to all 11 man18 chunks (638.6m, 1633 steps) and allpaving 66 chunks (variant cycling granite_paving/_b/_c by chunk%3)",
+  "heroKept": "yudao-man18-start-60m-v4.glb (M14 hero) untouched"
  }
 }

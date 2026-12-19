@@ -10,19 +10,19 @@ const q = new URLSearchParams(location.search)
 const chunkParam = q.get('chunk')
 const canvas = document.createElement('canvas'); document.body.appendChild(canvas)
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: true }); renderer.setPixelRatio(1); renderer.setSize(1440, 900)
-renderer.setClearColor(0x10151c); renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.0
-const scene = new THREE.Scene(); scene.fog = new THREE.Fog(0x10151c, 300, 1400)
+renderer.setClearColor(0xaab6c2); renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 0.84
+const scene = new THREE.Scene(); scene.fog = new THREE.Fog(0xaab6c2, 300, 1400)
 const camera = new THREE.PerspectiveCamera(42, 1440 / 900, 0.1, 4000)
-scene.add(new THREE.HemisphereLight(0xdde9ff, 0x6a6557, 1.38))
-const sun = new THREE.DirectionalLight(0xfff4e2, 1.45); sun.position.set(-30, 60, 25); scene.add(sun)
-const fill = new THREE.DirectionalLight(0xb7cdf5, 0.55); fill.position.set(20, 15, -30); scene.add(fill)
-scene.add(new THREE.AmbientLight(0x8796a8, 0.22))
+scene.add(new THREE.HemisphereLight(0xffffff, 0x9aa0a4, 1.0))
+const sun = new THREE.DirectionalLight(0xffffff, 1.35); sun.position.set(-25, 55, 20); scene.add(sun)
+const fill = new THREE.DirectionalLight(0xe4ecf6, 0.28); fill.position.set(20, 15, -30); scene.add(fill)
+scene.add(new THREE.AmbientLight(0x8c949c, 0.16))
 const loader = new GLTFLoader()
 const man = await (await fetch('./allpaving/allpaving-manifest.json')).json()
 const list = chunkParam !== null ? [man.chunks[+chunkParam]] : [man.chunks[20]]
 for (const c of list) {
   const g = await loader.loadAsync('./' + c.file.split('/').slice(-2).join('/'))
-  g.scene.traverse((o) => { if (o.isMesh) { o.material.side = THREE.DoubleSide; if (o.material.map) o.material.map.colorSpace = THREE.SRGBColorSpace } })
+  g.scene.traverse((o) => { if (o.isMesh) { o.material.side = THREE.DoubleSide; if (o.material.map) o.material.map.colorSpace = THREE.SRGBColorSpace; for (const tx of [o.material.map, o.material.normalMap, o.material.roughnessMap, o.material.metalnessMap]) if (tx) { tx.anisotropy = renderer.capabilities.getMaxAnisotropy(); tx.needsUpdate = true } } })
   scene.add(g.scene)
 }
 const box = new THREE.Box3().setFromObject(scene); const c = box.getCenter(new THREE.Vector3()); const sz = box.getSize(new THREE.Vector3()); const diag = sz.length()
@@ -33,7 +33,7 @@ if (chunkParam !== null) {
 }
 renderer.render(scene, camera)
 info.innerHTML = chunkParam !== null
-  ? '<b>M12 r1-B 全廊道铺装材质层 — chunk ' + chunkParam + '</b> · ' + list[0].file.split('/').pop() + ' · s ' + list[0].sFrom + '→' + list[0].sTo + ' (' + list[0].lengthM + ' m, ' + list[0].steps + ' steps) · ' + list[0].verts + ' verts / ' + list[0].tris + ' tris · v4_paving_slab_all granite_paving v2 4m UV + ORM'
-  : '<b>M12 r1-B — 全廊道 10.4 km v4 铺装材质层（66 chunks，复用 v3 几何）</b> · 170,391 v / 312,984 t · granite_paving v2 4m UV (u=lat/4, v=s/4) + ORM · additive v4，未接引擎'
+  ? '<b>M14 全廊道铺装材质层 — chunk ' + chunkParam + '</b> · ' + list[0].file.split('/').pop() + ' · s ' + list[0].fromM + '→' + list[0].toM + ' (' + (list[0].toM - list[0].fromM).toFixed(1) + ' m) · ' + list[0].verts + ' verts / ' + list[0].tris + ' tris · M14 granite_paving 照片颗粒 (variant ' + (list[0].variant || '') + ')'
+  : '<b>M14 — 全廊道 10.4 km v4 铺装材质层（66 chunks，复用 v3 几何）</b> · 170,391 v / 312,984 t · M14 granite_paving 4m UV + ORM · variants _b/_c by chunk · additive v4，未接引擎'
 window.__v4ready = true
 </script></body></html>

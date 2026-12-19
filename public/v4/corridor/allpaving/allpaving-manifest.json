@@ -1,10 +1,10 @@
 {
- "schemaVersion": "m12-corridor-v4-allpaving-1.0",
- "generatedAt": "2026-12-19T06:54:39.240Z",
- "title": "M12 r1-B — 全廊道 10.4 km v4 石板铺装材质层（66 chunks，复用 v3 几何）",
+ "schemaVersion": "m14-corridor-v4-allpaving-1.0",
+ "generatedAt": "2026-12-19T07:48:38.665Z",
+ "title": "M14 — 全廊道 10.4 km v4 石板铺装材质层（66 chunks，v3 几何 + M14 granite_paving 照片颗粒）",
  "status": "additive v4 material overlay; not wired; v3 untouched",
  "source": "public/v3/corridor (66 chunks, 10.4 km)",
- "material": "v4_paving_slab_all = granite_paving v2 4×4m albedo/normal + ORM (metallicRoughnessTexture)",
+ "material": "v4_paving_slab_all = granite_paving M14 4×4m photo-grain albedo/normal + ORM (metallicRoughnessTexture); variant cycling granite_paving → _b → _c by chunk index%3",
  "uvTransform": "u' = u*3.25 - 1.625 (v3 u=(lat+6.5)/13 → lat/4); v' = v (v3 v=s/4, 4m) → 4 m granite_paving repeat",
  "vertexColour": "v3 COLOR_0 lifted: new = 0.82 + 0.2*c (keeps subtle variation, avoids dark earth tint)",
  "chunks": [
@@ -16,7 +16,8 @@
    "verts": 2613,
    "tris": 4800,
    "bytes": 174320,
-   "src": "v3/corridor/corridor-000.glb"
+   "src": "v3/corridor/corridor-000.glb",
+   "variant": "granite_paving"
   },
   {
    "index": 1,
@@ -25,8 +26,9 @@
    "toM": 400,
    "verts": 2613,
    "tris": 4800,
-   "bytes": 174324,
-   "src": "v3/corridor/corridor-001.glb"
+   "bytes": 174328,
+   "src": "v3/corridor/corridor-001.glb",
+   "variant": "granite_paving_b"
   },
   {
    "index": 2,
@@ -35,8 +37,9 @@
    "toM": 600,
    "verts": 2613,
    "tris": 4800,
-   "bytes": 174320,
-   "src": "v3/corridor/corridor-002.glb"
+   "bytes": 174328,
+   "src": "v3/corridor/corridor-002.glb",
+   "variant": "granite_paving_c"
   },
   {
    "index": 3,
@@ -46,7 +49,8 @@
    "verts": 2613,
    "tris": 4800,
    "bytes": 174324,
-   "src": "v3/corridor/corridor-003.glb"
+   "src": "v3/corridor/corridor-003.glb",
+   "variant": "granite_paving"
   },
   {
    "index": 4,
@@ -55,8 +59,9 @@
    "toM": 1000,
    "verts": 2613,
    "tris": 4800,
-   "bytes": 174324,
-   "src": "v3/corridor/corridor-004.glb"
+   "bytes": 174332,
+   "src": "v3/corridor/corridor-004.glb",
+   "variant": "granite_paving_b"
   },
   {
    "index": 5,
@@ -65,8 +70,9 @@
    "toM": 1200,
    "verts": 2613,
    "tris": 4800,
-   "bytes": 174328,
-   "src": "v3/corridor/corridor-005.glb"
+   "bytes": 174336,
+   "src": "v3/corridor/corridor-005.glb",
+   "variant": "granite_paving_c"
   },
   {
    "index": 6,
@@ -76,7 +82,8 @@
    "verts": 2613,
    "tris": 4800,
    "bytes": 174332,
-   "src": "v3/corridor/corridor-006.glb"
+   "src": "v3/corridor/corridor-006.glb",
+   "variant": "granite_paving"
   },
   {
    "index": 7,
@@ -85,8 +92,9 @@
    "toM": 1600,
    "verts": 2613,
    "tris": 4800,
-   "bytes": 174332,
-   "src": "v3/corridor/corridor-007.glb"
+   "bytes": 174336,
+   "src": "v3/corridor/corridor-007.glb",
+   "variant": "granite_paving_b"
   },
   {
    "index": 8,
@@ -95,8 +103,9 @@
    "toM": 1800,
    "verts": 2613,
    "tris": 4800,
-   "bytes": 174332,
-   "src": "v3/corridor/corridor-008.glb"
+   "bytes": 174336,
+   "src": "v3/corridor/corridor-008.glb",
+   "variant": "granite_paving_c"
   },
   {
    "index": 9,
@@ -106,7 +115,8 @@
    "verts": 2613,
    "tris": 4800,
    "bytes": 174328,
-   "src": "v3/corridor/corridor-009.glb"
+   "src": "v3/corridor/corridor-009.glb",
+   "variant": "granite_paving"
   },
   {
    "index": 10,
@@ -115,8 +125,9 @@
    "toM": 2200,
    "verts": 2613,
    "tris": 4800,
-   "bytes": 174332,
-   "src": "v3/corridor/corridor-010.glb"
+   "bytes": 174336,
+   "src": "v3/corridor/corridor-010.glb",
+   "variant": "granite_paving_b"
   },
   {
    "index": 11,
@@ -125,8 +136,9 @@
    "toM": 2400,
    "verts": 2613,
    "tris": 4800,
-   "bytes": 174332,
-   "src": "v3/corridor/corridor-011.glb"
+   "bytes": 174336,
+   "src": "v3/corridor/corridor-011.glb",
+   "variant": "granite_paving_c"
   },
   {
    "index": 12,
@@ -136,7 +148,8 @@
    "verts": 2613,
    "tris": 4800,
    "bytes": 174332,
-   "src": "v3/corridor/corridor-012.glb"
+   "src": "v3/corridor/corridor-012.glb",
+   "variant": "granite_paving"
   },
   {
    "index": 13,
@@ -145,8 +158,9 @@
    "toM": 2800,
    "verts": 2613,
    "tris": 4800,
-   "bytes": 174332,
-   "src": "v3/corridor/corridor-013.glb"
+   "bytes": 174340,
+   "src": "v3/corridor/corridor-013.glb",
+   "variant": "granite_paving_b"
   },
   {
    "index": 14,
@@ -155,8 +169,9 @@
    "toM": 3000,
    "verts": 2613,
    "tris": 4800,
-   "bytes": 174332,
-   "src": "v3/corridor/corridor-014.glb"
+   "bytes": 174336,
+   "src": "v3/corridor/corridor-014.glb",
+   "variant": "granite_paving_c"
   },
   {
    "index": 15,
@@ -166,7 +181,8 @@
    "verts": 2613,
    "tris": 4800,
    "bytes": 174332,
-   "src": "v3/corridor/corridor-015.glb"
+   "src": "v3/corridor/corridor-015.glb",
+   "variant": "granite_paving"
   },
   {
    "index": 16,
@@ -175,8 +191,9 @@
    "toM": 3400,
    "verts": 2613,
    "tris": 4800,
-   "bytes": 174332,
-   "src": "v3/corridor/corridor-016.glb"
+   "bytes": 174336,
+   "src": "v3/corridor/corridor-016.glb",
+   "variant": "granite_paving_b"
   },
   {
    "index": 17,
@@ -185,8 +202,9 @@
    "toM": 3600,
    "verts": 2613,
    "tris": 4800,
-   "bytes": 174332,
-   "src": "v3/corridor/corridor-017.glb"
+   "bytes": 174340,
+   "src": "v3/corridor/corridor-017.glb",
+   "variant": "granite_paving_c"
   },
   {
    "index": 18,
@@ -196,7 +214,8 @@
    "verts": 2613,
    "tris": 4800,
    "bytes": 174332,
-   "src": "v3/corridor/corridor-018.glb"
+   "src": "v3/corridor/corridor-018.glb",
+   "variant": "granite_paving"
   },
   {
    "index": 19,
@@ -205,8 +224,9 @@
    "toM": 4000,
    "verts": 2613,
    "tris": 4800,
-   "bytes": 174332,
-   "src": "v3/corridor/corridor-019.glb"
+   "bytes": 174340,
+   "src": "v3/corridor/corridor-019.glb",
+   "variant": "granite_paving_b"
   },
   {
    "index": 20,
@@ -215,8 +235,9 @@
    "toM": 4200,
    "verts": 2613,
    "tris": 4800,
-   "bytes": 174332,
-   "src": "v3/corridor/corridor-020.glb"
+   "bytes": 174340,
+   "src": "v3/corridor/corridor-020.glb",
+   "variant": "granite_paving_c"
   },
   {
    "index": 21,
@@ -226,7 +247,8 @@
    "verts": 2613,
    "tris": 4800,
    "bytes": 174332,
-   "src": "v3/corridor/corridor-021.glb"
+   "src": "v3/corridor/corridor-021.glb",
+   "variant": "granite_paving"
   },
   {
    "index": 22,
@@ -235,8 +257,9 @@
    "toM": 4600,
    "verts": 2613,
    "tris": 4800,
-   "bytes": 174328,
-   "src": "v3/corridor/corridor-022.glb"
+   "bytes": 174336,
+   "src": "v3/corridor/corridor-022.glb",
+   "variant": "granite_paving_b"
   },
   {
    "index": 23,
@@ -245,8 +268,9 @@
    "toM": 4800,
    "verts": 2613,
    "tris": 4800,
-   "bytes": 174332,
-   "src": "v3/corridor/corridor-023.glb"
+   "bytes": 174336,
+   "src": "v3/corridor/corridor-023.glb",
+   "variant": "granite_paving_c"
   },
   {
    "index": 24,
@@ -256,7 +280,8 @@
    "verts": 2613,
    "tris": 4800,
    "bytes": 174332,
-   "src": "v3/corridor/corridor-024.glb"
+   "src": "v3/corridor/corridor-024.glb",
+   "variant": "granite_paving"
   },
   {
    "index": 25,
@@ -265,8 +290,9 @@
    "toM": 5200,
    "verts": 2613,
    "tris": 4800,
-   "bytes": 174336,
-   "src": "v3/corridor/corridor-025.glb"
+   "bytes": 174340,
+   "src": "v3/corridor/corridor-025.glb",
+   "variant": "granite_paving_b"
   },
   {
    "index": 26,
@@ -275,8 +301,9 @@
    "toM": 5400,
    "verts": 2613,
    "tris": 4800,
-   "bytes": 174332,
-   "src": "v3/corridor/corridor-026.glb"
+   "bytes": 174340,
+   "src": "v3/corridor/corridor-026.glb",
+   "variant": "granite_paving_c"
   },
   {
    "index": 27,
@@ -286,7 +313,8 @@
    "verts": 2613,
    "tris": 4800,
    "bytes": 174332,
-   "src": "v3/corridor/corridor-027.glb"
+   "src": "v3/corridor/corridor-027.glb",
+   "variant": "granite_paving"
   },
   {
    "index": 28,
@@ -295,8 +323,9 @@
    "toM": 5800,
    "verts": 2613,
    "tris": 4800,
-   "bytes": 174336,
-   "src": "v3/corridor/corridor-028.glb"
+   "bytes": 174340,
+   "src": "v3/corridor/corridor-028.glb",
+   "variant": "granite_paving_b"
   },
   {
    "index": 29,
@@ -305,8 +334,9 @@
    "toM": 6000,
    "verts": 2613,
    "tris": 4800,
-   "bytes": 174336,
-   "src": "v3/corridor/corridor-029.glb"
+   "bytes": 174340,
+   "src": "v3/corridor/corridor-029.glb",
+   "variant": "granite_paving_c"
   },
   {
    "index": 30,
@@ -316,7 +346,8 @@
    "verts": 2613,
    "tris": 4800,
    "bytes": 174332,
-   "src": "v3/corridor/corridor-030.glb"
+   "src": "v3/corridor/corridor-030.glb",
+   "variant": "granite_paving"
   },
   {
    "index": 31,
@@ -325,8 +356,9 @@
    "toM": 6400,
    "verts": 2613,
    "tris": 4800,
-   "bytes": 174336,
-   "src": "v3/corridor/corridor-031.glb"
+   "bytes": 174340,
+   "src": "v3/corridor/corridor-031.glb",
+   "variant": "granite_paving_b"
   },
   {
    "index": 32,
@@ -335,8 +367,9 @@
    "toM": 6600,
    "verts": 2613,
    "tris": 4800,
-   "bytes": 174332,
-   "src": "v3/corridor/corridor-032.glb"
+   "bytes": 174340,
+   "src": "v3/corridor/corridor-032.glb",
+   "variant": "granite_paving_c"
   },
   {
    "index": 33,
@@ -346,7 +379,8 @@
    "verts": 2613,
    "tris": 4800,
    "bytes": 174336,
-   "src": "v3/corridor/corridor-033.glb"
+   "src": "v3/corridor/corridor-033.glb",
+   "variant": "granite_paving"
   },
   {
    "index": 34,
@@ -355,8 +389,9 @@
    "toM": 7000,
    "verts": 2613,
    "tris": 4800,
-   "bytes": 174332,
-   "src": "v3/corridor/corridor-034.glb"
+   "bytes": 174340,
+   "src": "v3/corridor/corridor-034.glb",
+   "variant": "granite_paving_b"
   },
   {
    "index": 35,
@@ -365,8 +400,9 @@
    "toM": 7200,
    "verts": 2613,
    "tris": 4800,
-   "bytes": 174332,
-   "src": "v3/corridor/corridor-035.glb"
+   "bytes": 174340,
+   "src": "v3/corridor/corridor-035.glb",
+   "variant": "granite_paving_c"
   },
   {
    "index": 36,
@@ -376,7 +412,8 @@
    "verts": 2613,
    "tris": 4800,
    "bytes": 174332,
-   "src": "v3/corridor/corridor-036.glb"
+   "src": "v3/corridor/corridor-036.glb",
+   "variant": "granite_paving"
   },
   {
    "index": 37,
@@ -385,8 +422,9 @@
    "toM": 7600,
    "verts": 2613,
    "tris": 4800,
-   "bytes": 174336,
-   "src": "v3/corridor/corridor-037.glb"
+   "bytes": 174340,
+   "src": "v3/corridor/corridor-037.glb",
+   "variant": "granite_paving_b"
   },
   {
    "index": 38,
@@ -395,8 +433,9 @@
    "toM": 7800,
    "verts": 2613,
    "tris": 4800,
-   "bytes": 174336,
-   "src": "v3/corridor/corridor-038.glb"
+   "bytes": 174340,
+   "src": "v3/corridor/corridor-038.glb",
+   "variant": "granite_paving_c"
   },
   {
    "index": 39,
@@ -406,7 +445,8 @@
    "verts": 2613,
    "tris": 4800,
    "bytes": 174336,
-   "src": "v3/corridor/corridor-039.glb"
+   "src": "v3/corridor/corridor-039.glb",
+   "variant": "granite_paving"
   },
   {
    "index": 40,
@@ -415,8 +455,9 @@
    "toM": 8200,
    "verts": 2613,
    "tris": 4800,
-   "bytes": 174336,
-   "src": "v3/corridor/corridor-040.glb"
+   "bytes": 174340,
+   "src": "v3/corridor/corridor-040.glb",
+   "variant": "granite_paving_b"
   },
   {
    "index": 41,
@@ -425,8 +466,9 @@
    "toM": 8292.9,
    "verts": 2613,
    "tris": 4800,
-   "bytes": 174336,
-   "src": "v3/corridor/corridor-041.glb"
+   "bytes": 174344,
+   "src": "v3/corridor/corridor-041.glb",
+   "variant": "granite_paving_c"
   },
   {
    "index": 42,
@@ -436,7 +478,8 @@
    "verts": 2613,
    "tris": 4800,
    "bytes": 174336,
-   "src": "v3/corridor/corridor-042.glb"
+   "src": "v3/corridor/corridor-042.glb",
+   "variant": "granite_paving"
   },
   {
    "index": 43,
@@ -445,8 +488,9 @@
    "toM": 8404.7,
    "verts": 2613,
    "tris": 4800,
-   "bytes": 174336,
-   "src": "v3/corridor/corridor-043.glb"
+   "bytes": 174340,
+   "src": "v3/corridor/corridor-043.glb",
+   "variant": "granite_paving_b"
   },
   {
    "index": 44,
@@ -455,8 +499,9 @@
    "toM": 8460.7,
    "verts": 2613,
    "tris": 4800,
-   "bytes": 174336,
-   "src": "v3/corridor/corridor-044.glb"
+   "bytes": 174340,
+   "src": "v3/corridor/corridor-044.glb",
+   "variant": "granite_paving_c"
   },
   {
    "index": 45,
@@ -466,7 +511,8 @@
    "verts": 2613,
    "tris": 4800,
    "bytes": 174336,
-   "src": "v3/corridor/corridor-045.glb"
+   "src": "v3/corridor/corridor-045.glb",
+   "variant": "granite_paving"
   },
   {
    "index": 46,
@@ -475,8 +521,9 @@
    "toM": 8533.7,
    "verts": 2613,
    "tris": 4800,
-   "bytes": 174336,
-   "src": "v3/corridor/corridor-046.glb"
+   "bytes": 174340,
+   "src": "v3/corridor/corridor-046.glb",
+   "variant": "granite_paving_b"
   },
   {
    "index": 47,
@@ -485,8 +532,9 @@
    "toM": 8568.1,
    "verts": 2613,
    "tris": 4800,
-   "bytes": 174336,
-   "src": "v3/corridor/corridor-047.glb"
+   "bytes": 174344,
+   "src": "v3/corridor/corridor-047.glb",
+   "variant": "granite_paving_c"
   },
   {
    "index": 48,
@@ -496,7 +544,8 @@
    "verts": 2613,
    "tris": 4800,
    "bytes": 174336,
-   "src": "v3/corridor/corridor-048.glb"
+   "src": "v3/corridor/corridor-048.glb",
+   "variant": "granite_paving"
   },
   {
    "index": 49,
@@ -505,8 +554,9 @@
    "toM": 8637,
    "verts": 2613,
    "tris": 4800,
-   "bytes": 174336,
-   "src": "v3/corridor/corridor-049.glb"
+   "bytes": 174344,
+   "src": "v3/corridor/corridor-049.glb",
+   "variant": "granite_paving_b"
   },
   {
    "index": 50,
@@ -515,8 +565,9 @@
    "toM": 8671.5,
    "verts": 2613,
    "tris": 4800,
-   "bytes": 174336,
-   "src": "v3/corridor/corridor-050.glb"
+   "bytes": 174344,
+   "src": "v3/corridor/corridor-050.glb",
+   "variant": "granite_paving_c"
   },
   {
    "index": 51,
@@ -526,7 +577,8 @@
    "verts": 2613,
    "tris": 4800,
    "bytes": 174336,
-   "src": "v3/corridor/corridor-051.glb"
+   "src": "v3/corridor/corridor-051.glb",
+   "variant": "granite_paving"
   },
   {
    "index": 52,
@@ -535,8 +587,9 @@
    "toM": 8740.2,
    "verts": 2613,
    "tris": 4800,
-   "bytes": 174336,
-   "src": "v3/corridor/corridor-052.glb"
+   "bytes": 174344,
+   "src": "v3/corridor/corridor-052.glb",
+   "variant": "granite_paving_b"
   },
   {
    "index": 53,
@@ -545,8 +598,9 @@
    "toM": 8772.8,
    "verts": 2613,
    "tris": 4800,
-   "bytes": 174336,
-   "src": "v3/corridor/corridor-053.glb"
+   "bytes": 174340,
+   "src": "v3/corridor/corridor-053.glb",
+   "variant": "granite_paving_c"
   },
   {
    "index": 54,
@@ -556,7 +610,8 @@
    "verts": 2613,
    "tris": 4800,
    "bytes": 174332,
-   "src": "v3/corridor/corridor-054.glb"
+   "src": "v3/corridor/corridor-054.glb",
+   "variant": "granite_paving"
   },
   {
    "index": 55,
@@ -565,8 +620,9 @@
    "toM": 8838.2,
    "verts": 2613,
    "tris": 4800,
-   "bytes": 174336,
-   "src": "v3/corridor/corridor-055.glb"
+   "bytes": 174344,
+   "src": "v3/corridor/corridor-055.glb",
+   "variant": "granite_paving_b"
   },
   {
    "index": 56,
@@ -575,8 +631,9 @@
    "toM": 8870.8,
    "verts": 2613,
    "tris": 4800,
-   "bytes": 174336,
-   "src": "v3/corridor/corridor-056.glb"
+   "bytes": 174344,
+   "src": "v3/corridor/corridor-056.glb",
+   "variant": "granite_paving_c"
   },
   {
    "index": 57,
@@ -586,7 +643,8 @@
    "verts": 2613,
    "tris": 4800,
    "bytes": 174336,
-   "src": "v3/corridor/corridor-057.glb"
+   "src": "v3/corridor/corridor-057.glb",
+   "variant": "granite_paving"
   },
   {
    "index": 58,
@@ -595,8 +653,9 @@
    "toM": 9172.1,
    "verts": 2613,
    "tris": 4800,
-   "bytes": 174336,
-   "src": "v3/corridor/corridor-058.glb"
+   "bytes": 174344,
+   "src": "v3/corridor/corridor-058.glb",
+   "variant": "granite_paving_b"
   },
   {
    "index": 59,
@@ -605,8 +664,9 @@
    "toM": 9372.1,
    "verts": 2613,
    "tris": 4800,
-   "bytes": 174336,
-   "src": "v3/corridor/corridor-059.glb"
+   "bytes": 174344,
+   "src": "v3/corridor/corridor-059.glb",
+   "variant": "granite_paving_c"
   },
   {
    "index": 60,
@@ -616,7 +676,8 @@
    "verts": 2613,
    "tris": 4800,
    "bytes": 174336,
-   "src": "v3/corridor/corridor-060.glb"
+   "src": "v3/corridor/corridor-060.glb",
+   "variant": "granite_paving"
   },
   {
    "index": 61,
@@ -625,8 +686,9 @@
    "toM": 9772.1,
    "verts": 2613,
    "tris": 4800,
-   "bytes": 174336,
-   "src": "v3/corridor/corridor-061.glb"
+   "bytes": 174340,
+   "src": "v3/corridor/corridor-061.glb",
+   "variant": "granite_paving_b"
   },
   {
    "index": 62,
@@ -635,8 +697,9 @@
    "toM": 9972.1,
    "verts": 2613,
    "tris": 4800,
-   "bytes": 174336,
-   "src": "v3/corridor/corridor-062.glb"
+   "bytes": 174344,
+   "src": "v3/corridor/corridor-062.glb",
+   "variant": "granite_paving_c"
   },
   {
    "index": 63,
@@ -646,7 +709,8 @@
    "verts": 2613,
    "tris": 4800,
    "bytes": 174336,
-   "src": "v3/corridor/corridor-063.glb"
+   "src": "v3/corridor/corridor-063.glb",
+   "variant": "granite_paving"
   },
   {
    "index": 64,
@@ -655,8 +719,9 @@
    "toM": 10372.1,
    "verts": 2613,
    "tris": 4800,
-   "bytes": 174336,
-   "src": "v3/corridor/corridor-064.glb"
+   "bytes": 174344,
+   "src": "v3/corridor/corridor-064.glb",
+   "variant": "granite_paving_b"
   },
   {
    "index": 65,
@@ -665,15 +730,16 @@
    "toM": 10412.2,
    "verts": 546,
    "tris": 984,
-   "bytes": 37588,
-   "src": "v3/corridor/corridor-065.glb"
+   "bytes": 37592,
+   "src": "v3/corridor/corridor-065.glb",
+   "variant": "granite_paving_c"
   }
  ],
  "totals": {
   "chunks": 66,
   "verts": 170391,
   "tris": 312984,
-  "bytes": 11369236
+  "bytes": 11369504
  },
  "notes": "paving overlay covers the whole corridor surface incl shoulders; for 18pan (s8251.5–8890.1) the hero/ full 18pan v4 detail chunks are recommended instead. Not applied to engine."
 }
