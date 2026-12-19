@@ -90,3 +90,32 @@
 - 预览光照柔化：hemisphere 1.38 (原 1.0)、sun 1.45 (原 2.4)、fill 0.55、ambient 0.22、exposure 1.0；新增**平视（eye-level）**视图 ?view=eye / ?view=eye2（相机 1.68 m，沿中心线行位置）。
 - 对比图：docs/v2/screenshots/m12b-v4-lookdev-before-after.jpg（上：远景 before/after；下：近景 before/after）。新平视图：m12b-v4-eye.png / m12b-v4-eye2.png。
 - 未动：几何 37,805 v / 31,296 t、centerTopDev +0.013–0.029 m、108 steps / 1633、QA。
+## 7. M12 r1 — 十八盘全段 638.6 m（11 chunks）
+
+- 范围 **s 8251.5→8890.1（638.6 m, stepIdx 0–1632, 1633 steps）**，按 step 切 11 chunks（每块 ~60 m，末块 35.6 m）。
+- 合计 **439,493 verts / 408,420 tris / 24.28 MB**（`public/v4/corridor/man18_000.glb … man18_010.glb`）；manifest: `man18-full-manifest.json`；QA: `man18-full-qa.json`（10/10 PASS：chunk 连续、step 连续覆盖 0–1632、GLB 计数与 manifest 一致、centerTopDev +0.013–0.029 m、引用的贴图存在、hero/铺装样段仍在）。
+- 生成器 `scripts/v4/build-corridor-v4-full.mjs`（与 hero 同 lookdev v2：bullnose/wear/slab joints + 望柱莲瓣/栏板/寻杖/地栿/抱鼓石 + PBR v2 + ORM + per-step UV jitter）。抱鼓石只在全段起点/终点；望柱 1.82 m 间距，|lat|=2.8。
+- 预览 `public/v4/corridor/preview-man18.html`：无参数=全段 overview；`?chunk=N`=单块（0–10）。截图：docs/v2/screenshots/m12-full-overview.png、m12-full-chunk5.png（不紧不慢十八盘段）、m12-full-chunk0.png。
+- 注意：chunk 0 与 hero 样段同覆盖 step 0–107（独立生成：无 base 行、抱鼓石只在起点）；hero 样段文件未改。
+
+| chunk | file | s range | steps | verts | tris | bytes |
+|---|---|---|---|---|---|---|
+| 0 | man18_000.glb | 8251.5→8311.9 (60.4 m) | 108 (0–107) | 37677 | 31232 | 2036036 |
+| 1 | man18_001.glb | 8311.9→8372.3 (60.4 m) | 108 (108–215) | 37528 | 31128 | 2028248 |
+| 2 | man18_002.glb | 8372.3→8432.7 (60.4 m) | 108 (216–323) | 37528 | 31128 | 2028248 |
+| 3 | man18_003.glb | 8432.7→8493 (60.3 m) | 132 (324–455) | 39544 | 34968 | 2163036 |
+| 4 | man18_004.glb | 8493→8553.3 (60.3 m) | 175 (456–630) | 43156 | 41848 | 2404516 |
+| 5 | man18_005.glb | 8553.3→8613.6 (60.3 m) | 175 (631–805) | 43156 | 41848 | 2404528 |
+| 6 | man18_006.glb | 8613.6→8673.9 (60.3 m) | 175 (806–980) | 43156 | 41848 | 2404528 |
+| 7 | man18_007.glb | 8673.9→8734.2 (60.3 m) | 175 (981–1155) | 43156 | 41848 | 2404528 |
+| 8 | man18_008.glb | 8734.2→8794.4 (60.2 m) | 184 (1156–1339) | 43912 | 43288 | 2455068 |
+| 9 | man18_009.glb | 8794.4→8854.5 (60.1 m) | 184 (1340–1523) | 43912 | 43288 | 2455056 |
+| 10 | man18_010.glb | 8854.5→8890.1 (35.6 m) | 109 (1524–1632) | 26768 | 25996 | 1493228 |
+
+## 8. M12 r1-B — 全廊道 10.4 km v4 铺装材质层（66 chunks，复用 v3 几何）
+
+- `public/v4/corridor/allpaving/paving-000.glb … paving-065.glb`（66 chunks，s 0→10412.2 m）：**复用 v3 chunk 几何**（170,391 verts / 312,984 tris，与 v3 一致），只换材质+UV+顶点色。
+- 材质 **v4_paving_slab_all** = granite_paving v2（4×4 m，albedo/normal/ORM）；UV 变换 **u' = u*3.25 − 1.625**（v3 u=(lat+6.5)/13 → lat/4），**v' = v**（v3 v=s/4，全局 0–2603，4 m repeat）；v3 顶点色提亮 c'=0.82+0.2c（保留轻微变化，去土色）。
+- manifest `allpaving/allpaving-manifest.json`；QA `allpaving/allpaving-qa.json`（6/6 PASS：66 chunk、10.4 km、verts/tris == v3、材质+ORM、UV 范围、v3 未动）。
+- 预览 `public/v4/corridor/preview-allpaving.html?chunk=30`；截图 docs/v2/screenshots/m12-full-allpaving-chunk30.png。
+- 注：该层覆盖整条走廊表面（含路肩）；十八盘段（8251.5–8890.1）建议用 §7 的 v4 详细 chunk 而非此 overlay；未接引擎。

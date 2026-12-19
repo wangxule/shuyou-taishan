@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh"><head><meta charset="utf-8" /><title>M12 r1-B — 全廊道 10.4 km v4 paving material overlay preview</title><link rel="icon" href="data:,">
+<style>html,body{margin:0;height:100%;background:#10151c;color:#e8eef5;font:13px/1.4 system-ui,sans-serif}#info{position:absolute;left:16px;top:12px;padding:8px 12px;background:#0d1117cc;border:1px solid #3a4a5a;border-radius:6px;max-width:900px;pointer-events:none}#info b{color:#ffd479}canvas{display:block}</style></head>
+<body><div id="info">loading…</div>
+<script type="importmap">{"imports":{"three":"./lib/three.module.js"}}</script>
+<script type="module">
+import * as THREE from 'three'
+import { GLTFLoader } from './lib/GLTFLoader.js'
+const q = new URLSearchParams(location.search)
+const chunkParam = q.get('chunk')
+const canvas = document.createElement('canvas'); document.body.appendChild(canvas)
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true }); renderer.setPixelRatio(1); renderer.setSize(1440, 900)
+renderer.setClearColor(0x10151c); renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.0
+const scene = new THREE.Scene(); scene.fog = new THREE.Fog(0x10151c, 300, 1400)
+const camera = new THREE.PerspectiveCamera(42, 1440 / 900, 0.1, 4000)
+scene.add(new THREE.HemisphereLight(0xdde9ff, 0x6a6557, 1.38))
+const sun = new THREE.DirectionalLight(0xfff4e2, 1.45); sun.position.set(-30, 60, 25); scene.add(sun)
+const fill = new THREE.DirectionalLight(0xb7cdf5, 0.55); fill.position.set(20, 15, -30); scene.add(fill)
+scene.add(new THREE.AmbientLight(0x8796a8, 0.22))
+const loader = new GLTFLoader()
+const man = await (await fetch('./allpaving/allpaving-manifest.json')).json()
+const list = chunkParam !== null ? [man.chunks[+chunkParam]] : [man.chunks[20]]
+for (const c of list) {
+  const g = await loader.loadAsync('./' + c.file.split('/').slice(-2).join('/'))
+  g.scene.traverse((o) => { if (o.isMesh) { o.material.side = THREE.DoubleSide; if (o.material.map) o.material.map.colorSpace = THREE.SRGBColorSpace } })
+  scene.add(g.scene)
+}
+const box = new THREE.Box3().setFromObject(scene); const c = box.getCenter(new THREE.Vector3()); const sz = box.getSize(new THREE.Vector3()); const diag = sz.length()
+if (chunkParam !== null) {
+  camera.position.copy(c).add(new THREE.Vector3(diag * 0.33, diag * 0.30, diag * 0.33)); camera.lookAt(c)
+} else {
+  camera.position.copy(c).add(new THREE.Vector3(diag * 0.42, diag * 0.62, diag * 0.40)); camera.lookAt(c)
+}
+renderer.render(scene, camera)
+info.innerHTML = chunkParam !== null
+  ? '<b>M12 r1-B 全廊道铺装材质层 — chunk ' + chunkParam + '</b> · ' + list[0].file.split('/').pop() + ' · s ' + list[0].sFrom + '→' + list[0].sTo + ' (' + list[0].lengthM + ' m, ' + list[0].steps + ' steps) · ' + list[0].verts + ' verts / ' + list[0].tris + ' tris · v4_paving_slab_all granite_paving v2 4m UV + ORM'
+  : '<b>M12 r1-B — 全廊道 10.4 km v4 铺装材质层（66 chunks，复用 v3 几何）</b> · 170,391 v / 312,984 t · granite_paving v2 4m UV (u=lat/4, v=s/4) + ORM · additive v4，未接引擎'
+window.__v4ready = true
+</script></body></html>
