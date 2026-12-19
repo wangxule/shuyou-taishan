@@ -73,13 +73,39 @@ export function buildSatelliteTerrainGeometry(
     }
   }
   if (blend && blend.length > 0) {
+    // Spatial bucket: the M8 shibapan surface chain adds ~371 tiny-radius hints. Comparing every
+    // terrain vertex against every hint is O(V*H); bucket hints by the cells their 2x-radius reach
+    // touches and look each vertex up in its own cell instead.
+    const cell = 64
+    const buckets = new Map<number, TerrainBlendHint[]>()
+    const keyOf = (cx: number, cz: number) => cx * 1000000 + cz
+    for (const hint of blend) {
+      const reach = hint.radiusHintM * 2
+      const cx0 = Math.floor((hint.x - reach) / cell)
+      const cx1 = Math.floor((hint.x + reach) / cell)
+      const cz0 = Math.floor((hint.z - reach) / cell)
+      const cz1 = Math.floor((hint.z + reach) / cell)
+      for (let cx = cx0; cx <= cx1; cx++) {
+        for (let cz = cz0; cz <= cz1; cz++) {
+          const k = keyOf(cx, cz)
+          let bucket = buckets.get(k)
+          if (!bucket) {
+            bucket = []
+            buckets.set(k, bucket)
+          }
+          bucket.push(hint)
+        }
+      }
+    }
     for (let i = 0; i < count; i++) {
       const x = positions[i * 3]
       const y0 = positions[i * 3 + 1]
       const z = positions[i * 3 + 2]
+      const bucket = buckets.get(keyOf(Math.floor(x / cell), Math.floor(z / cell)))
+      if (!bucket) continue
       let weightSum = 0
       let targetSum = 0
-      for (const hint of blend) {
+      for (const hint of bucket) {
         const radius = hint.radiusHintM
         const dx = x - hint.x
         const dz = z - hint.z
@@ -250,4 +276,5 @@ export function localToSatelliteUv(world: WorldData, corners: TerrainCorners | n
   return [u, satelliteMercatorV(lat, frame.bbox.latMin, frame.bbox.latMax)]
 }
 
- 
+
+

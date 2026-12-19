@@ -105,6 +105,12 @@ Playwright 1440×900（SwiftShader）实测：
 - 随后 world-builder 落 fitted shibapan hint（lead 批准 1249 / r120；terrain-anchors 25 hints，excluded 仅 shengxianfang）：重载后 shibapan 锚点地形顶点 = 1249.0（raw DEM 1274.7），南天门带保持 1416，trail 随新混合重建（max|Δ| 0.2805 m）。复测：十八盘 focus 台阶露出变多（docs/v2/world-shots/m8-home-shibapan-focus.png 已更新），tight18 南天门仍在山脊、天空 U 带仍无；0 console error。world-builder QA 17/17、validator 28,281 checks 0 fail。
 - 其他仍绿：home 26 anchors / 23/23 LOD1 / focus 选中 / alias 升仙坊干净 / dwell camera / 0 console error。
 
+### 6.2 最终 terrain hint 状态（2026-12-19 09:50 定稿）
+
+- 最终 = **25-hint fitted**：24 regular + shibapan fitted {base 1249, r120}，excluded shengxianfang，nantianmen r67 恢复，无 gate hint，无 chain。world-builder 曾试 395-hint walkPath chain（72.8% exposure）及 85.5% gate hint；lead 发现 72.8% chain 仍会让 tight18 相机进入地形 → 最终回退到 25-hint fitted 状态（world-builder §3.7；其 tight18 截图 docs/v2/world-shots/m8-shibapan-tight18-fitted-1249.png）。
+- 运行时 reload 复测：terrain-anchors 25 anchors；shibapan 锚点地形 1249、nantianmen 带 1416、天街 1450；点击十八盘 → detail=shibapan state=ready lod0=shibapan,tianjie；0 console error；docs/v2/world-shots/m8-home-shibapan-focus.png 与 m8-home-shibapan-tight18.png 已按最终配置刷新。
+- 代码保留：terrain blend 的 64 m 空间分桶（对 25 hints 无副作用）；运行时只读 anchors[]，不依赖 chain 元数据。
+
 ## 7. 回退 / 限制
 
 - manifest 不存在：整体回退 legacy（见 §3）。

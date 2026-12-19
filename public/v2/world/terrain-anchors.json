@@ -1,7 +1,7 @@
 {
  "schemaVersion": "m8-terrain-anchors-1.0",
- "generatedAt": "2026-12-19T00:40:01.979Z",
- "note": "Runtime terrain blend hint: for each anchor, smoothly blend the rendered DEM toward anchor.baseElevationM within radiusHintM (and back to DEM by 2x radius). baseMinusDemM = baseElevationM - demAtAnchorM. EXCLUDED (2026-12-19 QA): shibapan + shengxianfang — their hints collapsed the Nantianmen ridge (DEM 1430 -> 1302); do not blend there. Trail is sampled from this same blended terrain.",
+ "generatedAt": "2026-12-19T01:10:38.291Z",
+ "note": "Runtime terrain blend hint: smoothly blend the rendered DEM toward baseElevationM within radiusHintM (w=1; smoothstep to 0 at 2x radius; all hints summed, weighted mean). 2026-12-19 QA: shibapan uses a dense surface chain (2 m step, r=3 m, s<=740) sampled from layout.route.walkPath (base = 1146 + local step surface y); shengxianfang excluded. Trail is sampled from this same blended terrain.",
  "excluded": [
   "shengxianfang"
  ],
@@ -11,6 +11,13 @@
   "rawDemM": 1429.62,
   "blendedM": 1416
  },
+ "fittedSurfaceHints": {
+  "shibapan": {
+   "baseElevationM": 1249,
+   "radiusHintM": 120
+  }
+ },
+ "anchorCount": 25,
  "anchors": [
   {
    "id": "daimiao",

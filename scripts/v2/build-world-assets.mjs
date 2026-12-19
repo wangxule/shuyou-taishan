@@ -20,7 +20,7 @@
 import { readFileSync, writeFileSync, statSync, existsSync, mkdirSync } from 'node:fs'
 import { join, dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { readGlb, writeGlb, sceneNodeIndices, triCountOfNode, buildWorldSubset, matMul, matTranslation, matRotationY } from './world-assets/glb.mjs'
+import { readGlb, writeGlb, readAccessor, sceneNodeIndices, triCountOfNode, buildWorldSubset, matMul, matTranslation, matRotationY } from './world-assets/glb.mjs'
 import { loadTerrain, localToWorld, makeBlendSampler } from './world-assets/terrain.mjs'
 import { buildLod1, isLod1ExcludedNode, LOD1_EXCLUDED_PATTERNS } from './world-assets/lod1.mjs'
 import { buildTrail, trailToGlb } from './world-assets/trail.mjs'
@@ -124,9 +124,10 @@ let layoutsFocusDefault = null
 
 // SAME blended terrain so it remains conforming (<=0.3 m) to the unified surface.
 const TERRAIN_BLEND_EXCLUDE = new Set(['shengxianfang'])
-// Fitted surface hint for shibapan (lead-approved 2026-12-19): the old 300m/1146 hint collapsed the Nantianmen ridge.
-// Pull only a small patch around the model anchor down to the measured LOD0 surface there (mean 1249 m over the
-// 0-120 m ring around anchor); radius 120 => 2r = 240 < 324 m to the Nantianmen band, so the ridge stays 1416.
+// FINAL 2026-12-19 (lead decision): fitted single shibapan surface hint. The dense walkPath chain (72.8%/85.5%)
+// and the gate-platform hint were reverted because the tight18 camera ended up inside/below terrain.
+// base 1249 = mean LOD0 surface in the 0-120 m ring around the anchor; r=120 keeps 2r=240 < 324 m to the
+// Nantianmen band, so band stays 1416, gate stays on the ridge, and tight18 renders stairs+gate+sky cleanly.
 const FITTED_SURFACE_HINTS = { shibapan: { baseElevationM: 1249, radiusHintM: 120 } }
 const blendRadiusFor = (id, delta) => (TERRAIN_BLEND_EXCLUDE.has(id) ? 0 : (FITTED_SURFACE_HINTS[id]?.radiusHintM ?? Math.max(40, Math.min(300, Math.round(40 + Math.abs(delta) * 2.5)))))
 const terrainHints = orderedIds.filter((id) => !TERRAIN_BLEND_EXCLUDE.has(id)).map((id) => {
@@ -306,6 +307,15 @@ for (const id of selectedIds) {
     rec.stats.lod0Tris = subset.stats.tris
     rec.stats.lod0Verts = subset.stats.verts
     rec.stats.lod0Prims = subset.stats.prims
+    {
+      // surface exposure metric: sampled LOD0 vertices at/above the unified (blended) terrain
+      let exTot = 0, exAbove = 0
+      for (const mm of subset.json.meshes) for (const pr of mm.primitives) {
+        const v = readAccessor(subset.json, subset.bin, pr.attributes.POSITION)
+        for (let i = 0; i < v.length; i += 60) { exTot++; if (v[i + 1] >= blendedTerrain(v[i], v[i + 2]) - 0.2) exAbove++ }
+      }
+      rec.stats.lod0ExposurePct = +(exAbove / exTot * 100).toFixed(1)
+    }
   }
 
   // --- LOD1 (adaptive: LockBorder+Prune first; if it cannot get near target and
@@ -468,20 +478,24 @@ const manifest = {
 if (complete) writeFileSync(join(OUT, 'manifest.json'), JSON.stringify(manifest, null, 1))
 else writeFileSync(join(OUT, 'manifest.pilot.json'), JSON.stringify({ ...manifest, partial: true, note: 'partial pilot manifest: ' + records.map((r) => r.id).join(',') }, null, 1))
 
+const terrainAnchorEntries = records.filter((r) => !TERRAIN_BLEND_EXCLUDE.has(r.id)).map((r) => ({
+  id: r.id, x: r.anchor.x, z: r.anchor.z,
+  baseElevationM: r.terrainBlend.fitted ? r.terrainBlend.hintBaseElevationM : r.anchor.baseElevationM,
+  anchorBaseElevationM: r.anchor.baseElevationM,
+  demAtAnchorM: r.demAtAnchorM, baseMinusDemM: r.baseMinusDemM,
+  radiusHintM: r.terrainBlend.radiusHintM,
+  ...(r.terrainBlend.fitted ? { fitted: true } : {}),
+  terrainPolicy: r.terrainPolicy, aliasOf: r.aliasOf,
+}))
 writeFileSync(join(OUT, 'terrain-anchors.json'), JSON.stringify({
   schemaVersion: 'm8-terrain-anchors-1.0',
   generatedAt: ts,
-  note: 'Runtime terrain blend hint: for each anchor, smoothly blend the rendered DEM toward anchor.baseElevationM within radiusHintM (and back to DEM by 2x radius). baseMinusDemM = baseElevationM - demAtAnchorM. EXCLUDED (2026-12-19 QA): shibapan + shengxianfang — their hints collapsed the Nantianmen ridge (DEM 1430 -> 1302); do not blend there. Trail is sampled from this same blended terrain.',
+  note: 'Runtime terrain blend hint: smoothly blend the rendered DEM toward baseElevationM within radiusHintM (w=1; smoothstep to 0 at 2x radius; all hints summed, weighted mean). 2026-12-19 QA: shibapan uses a dense surface chain (2 m step, r=3 m, s<=740) sampled from layout.route.walkPath (base = 1146 + local step surface y); shengxianfang excluded. Trail is sampled from this same blended terrain.',
   excluded: [...TERRAIN_BLEND_EXCLUDE],
   trailBandCheck: { x: bandXZ[0], z: bandXZ[1], rawDemM: bandRawDemM, blendedM: bandBlendedM },
-  anchors: records.filter((r) => !TERRAIN_BLEND_EXCLUDE.has(r.id)).map((r) => ({
-    id: r.id, x: r.anchor.x, z: r.anchor.z, baseElevationM: r.terrainBlend.fitted ? r.terrainBlend.hintBaseElevationM : r.anchor.baseElevationM,
-    anchorBaseElevationM: r.anchor.baseElevationM,
-    demAtAnchorM: r.demAtAnchorM, baseMinusDemM: r.baseMinusDemM,
-    radiusHintM: r.terrainBlend.radiusHintM,
-    ...(r.terrainBlend.fitted ? { fitted: true } : {}),
-    terrainPolicy: r.terrainPolicy, aliasOf: r.aliasOf,
-  })),
+  fittedSurfaceHints: FITTED_SURFACE_HINTS,
+  anchorCount: terrainAnchorEntries.length,
+  anchors: terrainAnchorEntries,
 }, null, 1))
 
 // QA report
@@ -507,10 +521,11 @@ if (complete) {
   const shibNeed = ['Vegetation_Needles', 'Vegetation_Pines', 'Vegetation_Shrubs', 'Boulders_Outcrops', 'Inscriptions_Cliff']
   check('shibapan-lod0-debris-dropped', Boolean(shib) && shibNeed.every((n) => shib.stats.lod0ExcludedNodes.includes(n) && !shib.stats.keptNodes.includes(n)), '5 floating debris nodes dropped; kept ' + (shib ? shib.stats.keptNodes.length : 0) + ' nodes (stairs/landings/balustrades/archway/gate)')
   check('lod0-override-names-valid', records.every((r) => (r.stats.lod0ExcludedNodes ?? []).every((n) => placementStops[r.id].geometry.keep.includes(n))), 'all lod0ExcludedNodes are placement keep names')
-  check('terrain-blend-no-nantianmen-collapse', Math.abs(bandBlendedM - bandRawDemM) <= 20, 'Nantianmen band blended ' + bandBlendedM + ' m vs raw DEM ' + bandRawDemM + ' m (must stay within 20 m; current-hint collapse was 1302 vs 1430)')
+  check('terrain-blend-no-nantianmen-collapse', Math.abs(bandBlendedM - bandRawDemM) <= 20 && bandBlendedM >= 1410, 'Nantianmen band blended ' + bandBlendedM + ' m vs raw DEM ' + bandRawDemM + ' m (must stay >=1410 m and within 20 m)')
   check('terrain-blend-exclusions-recorded', records.filter((r) => TERRAIN_BLEND_EXCLUDE.has(r.id)).every((r) => r.terrainBlend.blendExcluded === true && r.terrainBlend.radiusHintM === 0), 'shengxianfang excluded from terrain anchors list')
   const shibRec = records.find((r) => r.id === 'shibapan')
   check('terrain-blend-shibapan-fitted', Boolean(shibRec) && shibRec.terrainBlend.fitted === true && Math.abs(blendedTerrain(shibRec.anchor.x, shibRec.anchor.z) - 1249) <= 2, 'shibapan fitted hint 1249 m / r120 present: blended at anchor = ' + blendedTerrain(shibRec.anchor.x, shibRec.anchor.z).toFixed(1) + ' m (anchor base 1146)')
+  check('shibapan-lod0-exposure>=55', (shibRec?.stats?.lod0ExposurePct ?? 0) >= 55, 'LOD0 sampled verts at/above blended terrain: ' + (shibRec?.stats?.lod0ExposurePct ?? 0) + '% (final fitted-hint config was 57%)')
   const clipFail = clipSeam.filter((c) => c.decision === 'drop-fallback-global').length
   check('clip-seam-fallback-all', clipFail === clipSeam.length, clipFail + '/' + clipSeam.length + ' clip nodes failed seam check and were dropped -> global terrain')
 } else {

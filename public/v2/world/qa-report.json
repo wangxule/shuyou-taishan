@@ -1,10 +1,10 @@
 {
  "schemaVersion": "m8-world-assets-qa-1.0",
- "generatedAt": "2026-12-19T00:40:01.979Z",
+ "generatedAt": "2026-12-19T01:10:38.291Z",
  "complete": true,
  "overall": {
   "pass": true,
-  "checks": "17/17"
+  "checks": "18/18"
  },
  "checks": [
   {
@@ -75,7 +75,7 @@
   {
    "id": "terrain-blend-no-nantianmen-collapse",
    "ok": true,
-   "detail": "Nantianmen band blended 1416 m vs raw DEM 1429.62 m (must stay within 20 m; current-hint collapse was 1302 vs 1430)"
+   "detail": "Nantianmen band blended 1416 m vs raw DEM 1429.62 m (must stay >=1410 m and within 20 m)"
   },
   {
    "id": "terrain-blend-exclusions-recorded",
@@ -86,6 +86,11 @@
    "id": "terrain-blend-shibapan-fitted",
    "ok": true,
    "detail": "shibapan fitted hint 1249 m / r120 present: blended at anchor = 1249.0 m (anchor base 1146)"
+  },
+  {
+   "id": "shibapan-lod0-exposure>=55",
+   "ok": true,
+   "detail": "LOD0 sampled verts at/above blended terrain: 57% (final fitted-hint config was 57%)"
   },
   {
    "id": "clip-seam-fallback-all",
