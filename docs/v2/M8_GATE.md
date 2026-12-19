@@ -1,5 +1,7 @@
 # M8 验收记录 — 统一世界第一版（放置校准 + LOD + 贴地山路 + 世界内镜头）
 
+**09:40 Round 4：85.5% chain+gate + 20m 相机抬升仍无法看到 tight18 台阶（绿墙）；已回滚。见 [M8_BLOCKER.md](M8_BLOCKER.md)。**
+
 **状态（2026-12-19 09:15）：M8 首版落地并验证；仍有明确未结项，不能视为最终完成。**
 
 > 09:25 追加（Round 3）：尝试了“72.8% 路径链 + 新增相机地形避让”，tight18/shengxianfang 仍是整屏绿色地形墙（抬高 1.8m 仍看不到台阶）；已用 `scripts/v2/world-assets/restore-25hint.mjs` 回到 25-hint 57% 冻结态，并把 25-hint 快照（state-25hint，约 1.1MB）提交以方便回滚。
