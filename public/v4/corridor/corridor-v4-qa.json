@@ -1,0 +1,84 @@
+{
+ "schemaVersion": "m12-corridor-v4-qa-1",
+ "generatedAt": "2026-12-19T06:40:51.789Z",
+ "checks": [
+  {
+   "check": "glb magic glTF v2",
+   "ok": true
+  },
+  {
+   "check": "hero verts == manifest",
+   "ok": true
+  },
+  {
+   "check": "hero tris == manifest",
+   "ok": true
+  },
+  {
+   "check": "hero primitives == 2 (stairs, balustrade)",
+   "ok": true
+  },
+  {
+   "check": "hero materials == 3 (incl paving spec)",
+   "ok": true
+  },
+  {
+   "check": "hero has normal + albedo textures",
+   "ok": true
+  },
+  {
+   "check": "profile step count 1633 unchanged",
+   "ok": true
+  },
+  {
+   "check": "slice step count 108 (0..107)",
+   "ok": true
+  },
+  {
+   "check": "center top dev within ±0.04 m of v3 profile",
+   "ok": true
+  },
+  {
+   "check": "paving sample verts 525 / tris 960",
+   "ok": true
+  },
+  {
+   "check": "paving material = v4_paving_slab",
+   "ok": true
+  }
+ ],
+ "allPass": true,
+ "numbers": {
+  "heroVerts": 37805,
+  "heroTris": 31296,
+  "glbBytes": 2042328,
+  "heroBounds": [
+   {
+    "min": [
+     -2095.805419921875,
+     1173.4730224609375,
+     -6296.79296875
+    ],
+    "max": [
+     -2052.783447265625,
+     1193.168212890625,
+     -6241.96826171875
+    ]
+   },
+   {
+    "min": [
+     -2092.495361328125,
+     1174.375,
+     -6295.82666015625
+    ],
+    "max": [
+     -2055.3125,
+     1194.3399658203125,
+     -6244.240234375
+    ]
+   }
+  ],
+  "profileSteps": 1633,
+  "sliceSteps": 108
+ }
+}

@@ -1,0 +1,113 @@
+{
+ "schemaVersion": "m12-corridor-v4-1.0",
+ "generatedAt": "2026-12-19T06:40:29.528Z",
+ "title": "M12-B 御道写实升级：十八盘慢十八盘起点 60.4 m 高精度样段 v4",
+ "status": "additive v4 asset; NOT wired to engine; v3 untouched",
+ "hero": {
+  "id": "yudao-man18-start-60m-v4",
+  "glb": "v4/corridor/yudao-man18-start-60m-v4.glb",
+  "sFrom": 8251.5,
+  "sTo": 8311.9,
+  "lengthM": 60.4,
+  "stepFrom": 0,
+  "stepTo": 107,
+  "steps": 108,
+  "zone": "man-shibapan"
+ },
+ "inputs": {
+  "v3profile": "public/v3/corridor/profile.json",
+  "v3props": "public/v3/corridor/props-shibapan.glb",
+  "referencePhotos": [
+   "public/media/images/shibapan-1.jpg",
+   "public/media/images/nantianmen-2.jpg",
+   "public/media/images/nantianmen-1.jpg"
+  ]
+ },
+ "features": [
+  "stair: bullnose bevel (0.16 m flat → 0.085 m bevel −12 mm → nose −45 mm), per-step wear sag (6–22 mm centre), 10 joint patterns of variable slab widths, per-slab tint, joint groove −6 mm + dark vertex colour",
+  "balustrade: 望柱 square shaft + plinth + neck band + 莲瓣 lathe capital (10-sided, 8-petal modulation), 栏板 with raised relief cartouche, 寻杖 handrail + cap, 地栿 sill, 抱鼓石 (drum) at both ends, |lat|=2.8 same as v3",
+  "PBR: v4_stair_stone (albedo/normal), v4_balustrade_stone (albedo/normal); vertex colour modulates slab/joint/weathering; UV: u=(lat+2.62)/2.6, v=s/2 m (2 m repeat)",
+  "all-length paving spec: material v4_paving_slab (paving_albedo/normal 2×2 m slab atlas with running bond) — apply to full v3 corridor (see allLengthPaving)"
+ ],
+ "allLengthPaving": {
+  "material": "v4_paving_slab",
+  "textures": [
+   "textures/paving_albedo.png",
+   "textures/paving_normal.png"
+  ],
+  "uvMapping": "apply to v3 TEXCOORD_0: u_new = uv.x*13/2, v_new = uv.y*4/2 (v3 uv: u=(lat+6.5)/13, v=s/4) → 2 m texture repeat",
+  "note": "spec only — not applied (no engine edits)"
+ },
+ "qa": {
+  "sliceSteps": 108,
+  "stepIdxMin": 0,
+  "stepIdxMax": 107,
+  "s0": 8251.5,
+  "s1": 8311.9,
+  "lengthM": 60.4,
+  "centerTopDev": {
+   "minM": 0.013,
+   "maxM": 0.029,
+   "meanM": 0.021
+  },
+  "profileStepsTotal": 1633,
+  "profileUnchanged": true,
+  "counts": {
+   "stairsVerts": 9093,
+   "stairsTris": 17280,
+   "balustradeVerts": 28712,
+   "balustradeTris": 14016,
+   "totalVerts": 37805,
+   "totalTris": 31296,
+   "glbBytes": 2042328
+  }
+ },
+ "counts": {
+  "stairsVerts": 9093,
+  "stairsTris": 17280,
+  "balustradeVerts": 28712,
+  "balustradeTris": 14016,
+  "totalVerts": 37805,
+  "totalTris": 31296,
+  "glbBytes": 2042328
+ },
+ "pavingSample": {
+  "id": "yudao-paving-12m-v4",
+  "glb": "v4/corridor/yudao-paving-12m-v4.glb",
+  "sFrom": 5660,
+  "sTo": 5672,
+  "lengthM": 12,
+  "verts": 525,
+  "tris": 960,
+  "material": "v4_paving_slab",
+  "uv": "u=lat/2, v=s/2 → 2 m repeat (granite_paving 2048)",
+  "note": "all-length paving sample on flat reach (s 5660–5672)"
+ },
+ "preview": {
+  "html": "v4/corridor/preview.html",
+  "views": [
+   "hero",
+   "close",
+   "bal",
+   "nose"
+  ],
+  "paving": "v4/corridor/preview.html?asset=paving",
+  "screenshots": [
+   "docs/v2/screenshots/m12b-v4-hero.png",
+   "docs/v2/screenshots/m12b-v4-close.png",
+   "docs/v2/screenshots/m12b-v4-bal.png",
+   "docs/v2/screenshots/m12b-v4-nose.png",
+   "docs/v2/screenshots/m12b-v4-paving.png"
+  ]
+ },
+ "textures": {
+  "photo": "public/v4/textures (task-71 texture-builder): stair_tread (2.0×1.0m), stone_balustrade (1.42×0.90m), granite_paving (2×2m), 2048/1024, OpenGL +Y normal, sRGB albedo, grayscale roughness",
+  "fallback": "public/v4/corridor/textures (procedural, used when V4_PHOTO!=1)",
+  "maps": {
+   "stairs": "stair_tread: u=(lat+2.62)/2.0, v=0.5*(step%2)+0.5*(sB-s)/RUN",
+   "balustrade": "stone_balustrade: u=s/1.42, v=1-(y-ground)/0.90",
+   "paving": "granite_paving: u=lat/2, v=s/2"
+  }
+ },
+ "photoMode": true
+}

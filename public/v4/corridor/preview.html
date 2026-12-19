@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh"><head><meta charset="utf-8" /><title>M12-B 御道 v4 corridor art preview</title><link rel="icon" href="data:,">
+<style>html,body{margin:0;height:100%;background:#10151c;color:#e8eef5;font:13px/1.4 system-ui,sans-serif}#info{position:absolute;left:16px;top:12px;padding:8px 12px;background:#0d1117cc;border:1px solid #3a4a5a;border-radius:6px;max-width:860px;pointer-events:none}#info b{color:#ffd479}canvas{display:block}</style></head>
+<body><div id="info">loading…</div>
+<script type="importmap">{"imports":{"three":"./lib/three.module.js"}}</script>
+<script type="module">
+import * as THREE from 'three'
+import { GLTFLoader } from './lib/GLTFLoader.js'
+const q = new URLSearchParams(location.search)
+const view = q.get('view') || 'hero'
+const canvas = document.createElement('canvas'); document.body.appendChild(canvas)
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true }); renderer.setPixelRatio(1); renderer.setSize(1440, 900)
+renderer.setClearColor(0x10151c); renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05
+const scene = new THREE.Scene(); scene.fog = new THREE.Fog(0x10151c, 90, 260)
+const camera = new THREE.PerspectiveCamera(42, 1440 / 900, 0.1, 2000)
+scene.add(new THREE.HemisphereLight(0xcfe4ff, 0x3a3226, 1.0))
+const sun = new THREE.DirectionalLight(0xfff1d0, 2.4); sun.position.set(-30, 60, 25); scene.add(sun)
+const fill = new THREE.DirectionalLight(0x99bbff, 0.5); fill.position.set(20, 10, -30); scene.add(fill)
+
+const loader = new GLTFLoader()
+const asset = q.get('asset') === 'paving' ? './yudao-paving-12m-v4.glb' : './yudao-man18-start-60m-v4.glb'
+const gltf = await loader.loadAsync(asset)
+gltf.scene.traverse((o) => { if (o.isMesh) { o.material.side = THREE.DoubleSide; if (o.material.map) o.material.map.colorSpace = THREE.SRGBColorSpace } })
+scene.add(gltf.scene)
+const manifest = await (await fetch('./corridor-v4-manifest.json')).json()
+const box = new THREE.Box3().setFromObject(gltf.scene); const c = box.getCenter(new THREE.Vector3()); const sz = box.getSize(new THREE.Vector3()); const diag = sz.length()
+// path direction: first/last row of stairs vertices (first 21 verts = row0, last 21 = last row)
+const posAttr = gltf.scene.children[0] ? null : null
+const v = new THREE.Vector3(0, 0, -1), perp = new THREE.Vector3(1, 0, 0)
+if (view === 'nose') { camera.position.copy(c).addScaledVector(perp, diag * 0.055).add(new THREE.Vector3(0, diag * 0.045, 0)).addScaledVector(v, -diag * 0.05) }
+else if (view === 'bal') { c.add(new THREE.Vector3(2.8, 0.6, 0)); camera.position.copy(c).addScaledVector(perp, diag * 0.16).add(new THREE.Vector3(0, diag * 0.12, 0)) }
+else if (view === 'close') { camera.position.copy(c).addScaledVector(perp, diag * 0.22).add(new THREE.Vector3(0, diag * 0.13, 0)).addScaledVector(v, -diag * 0.05) }
+else { camera.position.copy(c).addScaledVector(perp, diag * 0.5).add(new THREE.Vector3(0, diag * 0.33, 0)) }
+camera.lookAt(c)
+renderer.render(scene, camera)
+const cnt = manifest.counts
+info.innerHTML = asset.includes('paving') ? '<b>M12-B 御道 v4 铺装样段</b> · s 5660–5672 平缓段 12 m · 525 verts / 960 tris · v4_paving_slab 2 m 石板块材 atlas（错缝拼缝）· 全廊道长铺装材质 spec（UV: u=lat/2, v=s/2）· additive v4，未接引擎' : '<b>M12-B 御道 v4 写实样段</b> · 十八盘慢十八盘起点 60.4 m（step 0–107）· ' + cnt.totalVerts.toLocaleString() + ' verts / ' + cnt.totalTris.toLocaleString() + ' tris · 新台阶：computed bullnose · wear · slab joints · 新石栏：望柱莲瓣/栏板/寻杖/抱鼓石 · PBR 贴图 · additive v4，未接引擎'
+window.__v4ready = true
+</script></body></html>

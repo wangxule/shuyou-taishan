@@ -1,0 +1,986 @@
+{
+  "schema": "shuyou-taishan.textures-manifest/v1",
+  "project": "数游泰山 M12-A 照片依据 PBR 石材贴图包",
+  "generatedAt": "2026-12-19T14:43:23+08:00",
+  "generator": "scripts/v4/textures/build_textures.py",
+  "runtime": "Python 3.12 + numpy 2.3.5 + Pillow 12.3.0",
+  "outputRoot": "public/v4/textures",
+  "conventions": {
+    "albedo": "sRGB 8-bit RGB PNG; baked diffuse weathering only (no lighting, no pure AO bake)",
+    "normal": "tangent-space normal map, OpenGL convention: R=+X right, G=+Y up (green up), B=+Z out; flat per-pixel normal = (128,128,255); decode n = rgb/127.5 - 1",
+    "roughness": "linear 8-bit single-channel grayscale PNG (R=G=B when read as RGB); 0=smooth, 255=rough; multiply by roughnessFactor",
+    "mask": "optional 8-bit grayscale coverage mask (moss_dirt only); 255 = full cover",
+    "tiling": "seamless in U and V for granite_paving / stair_tread / cliff_rock / moss_dirt (periodic FFT noise, periodic Voronoi, toroidal slab layout); stone_balustrade repeats seamlessly in U only (V = full panel height); see seamRatio validation",
+    "uv": "u -> right, v -> down in image pixels; flip V where the consumer uses v-up",
+    "physicalScale": "UV repeat = world size in metres / repeatMeters; use repeatMeters[u] along the stair/path edge, [v] across it"
+  },
+  "sets": [
+    {
+      "id": "granite_paving",
+      "title": "风化灰花岗岩铺石 · Weathered grey granite slab paving",
+      "resolution": 2048,
+      "repeatMeters": [
+        2.0,
+        2.0
+      ],
+      "alphaMode": "opaque",
+      "files": {
+        "albedo": {
+          "path": "public/v4/textures/granite_paving/granite_paving_albedo.png",
+          "width": 2048,
+          "height": 2048,
+          "bytes": 7482354,
+          "sha256": "00a9a14d3d5411f932562881400281bd00ec46557c880ae8f5977959eccd605b"
+        },
+        "normal": {
+          "path": "public/v4/textures/granite_paving/granite_paving_normal.png",
+          "width": 2048,
+          "height": 2048,
+          "bytes": 9971950,
+          "sha256": "a7b8f457e7979cbcf9719e05d79bf375ee68a15e0218a6d3d97832c260abeac3"
+        },
+        "roughness": {
+          "path": "public/v4/textures/granite_paving/granite_paving_roughness.png",
+          "width": 2048,
+          "height": 2048,
+          "bytes": 2273473,
+          "sha256": "300be4adea567a54f54071f8c83e69fed747c873c2578d94811d9d564cf63f52"
+        }
+      },
+      "mapping": "1 UV repeat = 2.0 m x 2.0 m. Five slab rows (0.35-0.45 m deep) with randomized 2-3 slab splits and staggered joints; 8-11 mm recessed dirt joints with moss flecks, ochre stains, lichen and pits. Tile along path / plaza / stair landings.",
+      "design": "Procedural ashlar layout + granite mineral grain, photo-sampled grey-brown palette, iron-ochre staining, damp patches, pale lichen and moss-in-joints.",
+      "tags": [
+        "paving",
+        "granite",
+        "slab-joints",
+        "path",
+        "plaza"
+      ],
+      "normalConvention": "OpenGL (+Y up / green up), tangent space; flat = #8080FF",
+      "tilingAxes": "uv",
+      "normalStats": {
+        "strength": 56.655,
+        "meanNz": 0.901,
+        "p95TiltDeg": 52.0,
+        "maxTiltDeg": 83.7
+      },
+      "stats": {
+        "albedoMeanSrgb": [
+          135,
+          129,
+          116
+        ],
+        "albedoMedianHex": "#8a8476",
+        "albedoLumP10": 101,
+        "albedoLumP90": 150,
+        "roughnessMean": 0.653,
+        "roughnessP5": 0.584,
+        "roughnessP95": 0.745,
+        "normalUnitLenMean": 1.0
+      },
+      "seamRatio": {
+        "albedo": {
+          "u": 0.968,
+          "v": 1.006
+        },
+        "normal": {
+          "u": 0.995,
+          "v": 1.017
+        },
+        "roughness": {
+          "u": 0.975,
+          "v": 0.988
+        }
+      },
+      "sourcePhotos": [
+        {
+          "photoId": "daimiao-8",
+          "file": "public/media/images/daimiao-8.jpg",
+          "cropBoxPx": [
+            120,
+            500,
+            980,
+            680
+          ],
+          "cropSizePx": [
+            860,
+            180
+          ],
+          "title": "宋天贶殿",
+          "credit": "泰山风景名胜区管理委员会（泰山景区官网）",
+          "sourcePage": "https://tsgw.taian.gov.cn/art/2021/6/13/art_198322_10286362.html",
+          "sourceUrl": "https://tsgw.taian.gov.cn/picture/0/cf396ebc819847b29f550ee185c6b83b.jpg",
+          "licenseNote": "第三方媒体，版权归原权利人所有；仅用于本项目非商业演示与学习，不作再许可，不得商用或再分发。",
+          "measured": {
+            "medianSrgb": [
+              220,
+              214,
+              205
+            ],
+            "medianHex": "#dcd6cd",
+            "meanSrgb": [
+              203,
+              195,
+              187
+            ],
+            "p10Lum": 122,
+            "p90Lum": 225
+          },
+          "role": "plaza granite slab scale + sunlit grey palette"
+        },
+        {
+          "photoId": "shengxianfang-1",
+          "file": "public/media/images/shengxianfang-1.jpg",
+          "cropBoxPx": [
+            120,
+            330,
+            560,
+            800
+          ],
+          "cropSizePx": [
+            440,
+            470
+          ],
+          "title": "升仙坊",
+          "credit": "泰山风景名胜区管理委员会（泰山景区官网）",
+          "sourcePage": "https://tsgw.taian.gov.cn/art/2021/5/26/art_198322_10286095.html",
+          "sourceUrl": "https://tsgw.taian.gov.cn/picture/0/28c6534d330d4436967a92b302800d42.jpg",
+          "licenseNote": "第三方媒体，版权归原权利人所有；仅用于本项目非商业演示与学习，不作再许可，不得商用或再分发。",
+          "measured": {
+            "medianSrgb": [
+              134,
+              129,
+              117
+            ],
+            "medianHex": "#868175",
+            "meanSrgb": [
+              129,
+              124,
+              112
+            ],
+            "p10Lum": 73,
+            "p90Lum": 160
+          },
+          "role": "path slab proportions + weathered grey-brown tone"
+        }
+      ]
+    },
+    {
+      "id": "stair_tread",
+      "title": "磨损石阶踏面 · Worn granite stair tread with nosing wear",
+      "resolution": 1024,
+      "repeatMeters": [
+        2.0,
+        1.0
+      ],
+      "alphaMode": "opaque",
+      "files": {
+        "albedo": {
+          "path": "public/v4/textures/stair_tread/stair_tread_albedo.png",
+          "width": 1024,
+          "height": 1024,
+          "bytes": 1804855,
+          "sha256": "11e135e47d6358046573e018e6af044c5885958227413133961f156e2e6d3bef"
+        },
+        "normal": {
+          "path": "public/v4/textures/stair_tread/stair_tread_normal.png",
+          "width": 1024,
+          "height": 1024,
+          "bytes": 2578096,
+          "sha256": "73c73cf627b0c89fde1769ec7621f387f28f9c66383c10de882051a95408c23b"
+        },
+        "roughness": {
+          "path": "public/v4/textures/stair_tread/stair_tread_roughness.png",
+          "width": 1024,
+          "height": 1024,
+          "bytes": 589566,
+          "sha256": "7122c51833dd2e2d28df660d252af898e1d6769c1358a926c023ab2de1fe0b01"
+        }
+      },
+      "mapping": "1 UV repeat = 2.0 m (u, along stair edge) x 1.0 m (v, across two 0.5 m tread rows). Image top (v=0) of each row is the worn nosing band; place it toward the front edge of the tread. For per-step quads map v to [0,0.5] or [0.5,1]; repeat u along the step width.",
+      "design": "Two 0.5 m tread rows, a polished grey-brown nosing band at the front of each (lighter, lower roughness), centre foot-wear polish, ochre/damp stains, joint dirt + moss, chips and hairline cracks.",
+      "tags": [
+        "stairs",
+        "tread",
+        "nosing",
+        "granite",
+        "worn"
+      ],
+      "normalConvention": "OpenGL (+Y up / green up), tangent space; flat = #8080FF",
+      "tilingAxes": "uv",
+      "normalStats": {
+        "strength": 51.143,
+        "meanNz": 0.89,
+        "p95TiltDeg": 52.0,
+        "maxTiltDeg": 82.9
+      },
+      "stats": {
+        "albedoMeanSrgb": [
+          131,
+          121,
+          106
+        ],
+        "albedoMedianHex": "#857b6b",
+        "albedoLumP10": 96,
+        "albedoLumP90": 140,
+        "roughnessMean": 0.647,
+        "roughnessP5": 0.525,
+        "roughnessP95": 0.753,
+        "normalUnitLenMean": 1.0
+      },
+      "seamRatio": {
+        "albedo": {
+          "u": 1.01,
+          "v": 1.01
+        },
+        "normal": {
+          "u": 1.011,
+          "v": 1.003
+        },
+        "roughness": {
+          "u": 0.988,
+          "v": 1.016
+        }
+      },
+      "sourcePhotos": [
+        {
+          "photoId": "shengxianfang-1",
+          "file": "public/media/images/shengxianfang-1.jpg",
+          "cropBoxPx": [
+            120,
+            330,
+            560,
+            800
+          ],
+          "cropSizePx": [
+            440,
+            470
+          ],
+          "title": "升仙坊",
+          "credit": "泰山风景名胜区管理委员会（泰山景区官网）",
+          "sourcePage": "https://tsgw.taian.gov.cn/art/2021/5/26/art_198322_10286095.html",
+          "sourceUrl": "https://tsgw.taian.gov.cn/picture/0/28c6534d330d4436967a92b302800d42.jpg",
+          "licenseNote": "第三方媒体，版权归原权利人所有；仅用于本项目非商业演示与学习，不作再许可，不得商用或再分发。",
+          "measured": {
+            "medianSrgb": [
+              134,
+              129,
+              117
+            ],
+            "medianHex": "#868175",
+            "meanSrgb": [
+              129,
+              124,
+              112
+            ],
+            "p10Lum": 73,
+            "p90Lum": 160
+          },
+          "role": "main worn tread reference: long slabs, grey-brown palette, nosing wear"
+        },
+        {
+          "photoId": "yitianmen-1",
+          "file": "public/media/images/yitianmen-1.jpg",
+          "cropBoxPx": [
+            300,
+            640,
+            900,
+            850
+          ],
+          "cropSizePx": [
+            600,
+            210
+          ],
+          "title": "一天门·孔子登临处坊",
+          "credit": "泰山风景名胜区管理委员会（泰山景区官网）",
+          "sourcePage": "https://tsgw.taian.gov.cn/art/2021/6/16/art_162237_10286433.html",
+          "sourceUrl": "https://tsgw.taian.gov.cn/picture/0/5285665edd214d4f902516bb235be0bd.jpg",
+          "licenseNote": "第三方媒体，版权归原权利人所有；仅用于本项目非商业演示与学习，不作再许可，不得商用或再分发。",
+          "measured": {
+            "medianSrgb": [
+              202,
+              153,
+              116
+            ],
+            "medianHex": "#ca9974",
+            "meanSrgb": [
+              199,
+              159,
+              126
+            ],
+            "p10Lum": 106,
+            "p90Lum": 223
+          },
+          "role": "sunlit warm ochre-granite steps"
+        },
+        {
+          "photoId": "nantianmen-2",
+          "file": "public/media/images/nantianmen-2.jpg",
+          "cropBoxPx": [
+            360,
+            640,
+            760,
+            1160
+          ],
+          "cropSizePx": [
+            400,
+            520
+          ],
+          "title": "南天门",
+          "credit": "泰山风景名胜区管理委员会（泰山景区官网）",
+          "sourcePage": "https://tsgw.taian.gov.cn/art/2026/3/23/art_363608_10320983.html",
+          "sourceUrl": "https://tsgw.taian.gov.cn/picture/0/41280495665340f6a4f659771ef2628d.png",
+          "licenseNote": "第三方媒体，版权归原权利人所有；仅用于本项目非商业演示与学习，不作再许可，不得商用或再分发。",
+          "measured": {
+            "medianSrgb": [
+              154,
+              147,
+              122
+            ],
+            "medianHex": "#9a937a",
+            "meanSrgb": [
+              145,
+              141,
+              109
+            ],
+            "p10Lum": 55,
+            "p90Lum": 197
+          },
+          "role": "steep stair run proportions / tread joints"
+        }
+      ]
+    },
+    {
+      "id": "stone_balustrade",
+      "title": "雕花石栏板 · Carved warm-grey stone balustrade panel",
+      "resolution": 1024,
+      "repeatMeters": [
+        1.42,
+        0.9
+      ],
+      "alphaMode": "opaque",
+      "files": {
+        "albedo": {
+          "path": "public/v4/textures/stone_balustrade/stone_balustrade_albedo.png",
+          "width": 1024,
+          "height": 1024,
+          "bytes": 491700,
+          "sha256": "c409110035f3a591a9baac1271ef64e14b0297dc54fbf6fe6052a6e70862db66"
+        },
+        "normal": {
+          "path": "public/v4/textures/stone_balustrade/stone_balustrade_normal.png",
+          "width": 1024,
+          "height": 1024,
+          "bytes": 2386554,
+          "sha256": "ce0cb53ce89dfb394765bf2cf034128063acacf83433cd1094d7c98ec1df4cc6"
+        },
+        "roughness": {
+          "path": "public/v4/textures/stone_balustrade/stone_balustrade_roughness.png",
+          "width": 1024,
+          "height": 1024,
+          "bytes": 534394,
+          "sha256": "af468fdda7fbe02b7158c78cf1f77a324ddbc6700ac1f6956d430e92ee2af973"
+        }
+      },
+      "mapping": "1 UV repeat = 1.42 m (u, along panel) x 0.90 m (v, height). v 0-0.135 handrail (寻杖), 0.135-0.17 shadow neck, 0.17-0.885 carved panel (raised frame + recessed field with ruyi-cloud medallion, corner clouds, lotus petals), 0.885-1.0 plinth moulding. Frame band u<0.115 or u>0.885 is suitable for 望柱 plain-stone crops.",
+      "design": "Height-field carving: mirrored ruyi-cloud medallion with pearl, four corner cloud heads, side scrolls, top ruyi, seven lotus petals and a bead border; light warm-grey limestone palette, recess dirt, rain streaks, lichen, chips and cracks.",
+      "tags": [
+        "balustrade",
+        "carving",
+        "ruyi-cloud",
+        "lotus",
+        "railing"
+      ],
+      "normalConvention": "OpenGL (+Y up / green up), tangent space; flat = #8080FF",
+      "tilingAxes": "u",
+      "normalStats": {
+        "strength": 70.593,
+        "meanNz": 0.897,
+        "p95TiltDeg": 56.0,
+        "maxTiltDeg": 83.7
+      },
+      "stats": {
+        "albedoMeanSrgb": [
+          147,
+          140,
+          125
+        ],
+        "albedoMedianHex": "#9e9889",
+        "albedoLumP10": 99,
+        "albedoLumP90": 167,
+        "roughnessMean": 0.673,
+        "roughnessP5": 0.545,
+        "roughnessP95": 0.831,
+        "normalUnitLenMean": 1.0
+      },
+      "seamRatio": {
+        "albedo": {
+          "u": 1.035,
+          "v": 28.714
+        },
+        "normal": {
+          "u": 1.012,
+          "v": 1.564
+        },
+        "roughness": {
+          "u": 1.003,
+          "v": 1.179
+        }
+      },
+      "sourcePhotos": [
+        {
+          "photoId": "daimiao-8",
+          "file": "public/media/images/daimiao-8.jpg",
+          "cropBoxPx": [
+            0,
+            430,
+            260,
+            600
+          ],
+          "cropSizePx": [
+            260,
+            170
+          ],
+          "title": "宋天贶殿",
+          "credit": "泰山风景名胜区管理委员会（泰山景区官网）",
+          "sourcePage": "https://tsgw.taian.gov.cn/art/2021/6/13/art_198322_10286362.html",
+          "sourceUrl": "https://tsgw.taian.gov.cn/picture/0/cf396ebc819847b29f550ee185c6b83b.jpg",
+          "licenseNote": "第三方媒体，版权归原权利人所有；仅用于本项目非商业演示与学习，不作再许可，不得商用或再分发。",
+          "measured": {
+            "medianSrgb": [
+              138,
+              127,
+              116
+            ],
+            "medianHex": "#8a7f74",
+            "meanSrgb": [
+              123,
+              116,
+              105
+            ],
+            "p10Lum": 11,
+            "p90Lum": 203
+          },
+          "role": "pale stone balustrade colour + rail/post proportions"
+        },
+        {
+          "photoId": "hongmengong-1",
+          "file": "public/media/images/hongmengong-1.jpg",
+          "cropBoxPx": [
+            0,
+            400,
+            260,
+            700
+          ],
+          "cropSizePx": [
+            260,
+            300
+          ],
+          "title": "红门宫",
+          "credit": "泰山风景名胜区管理委员会（泰山景区官网）",
+          "sourcePage": "https://tsgw.taian.gov.cn/art/2021/5/26/art_198322_10286095.html",
+          "sourceUrl": "https://tsgw.taian.gov.cn/picture/0/73ffa93bffaf4b8495b2109e233a00aa.jpg",
+          "licenseNote": "第三方媒体，版权归原权利人所有；仅用于本项目非商业演示与学习，不作再许可，不得商用或再分发。",
+          "measured": {
+            "medianSrgb": [
+              109,
+              48,
+              63
+            ],
+            "medianHex": "#6d303f",
+            "meanSrgb": [
+              114,
+              84,
+              89
+            ],
+            "p10Lum": 1,
+            "p90Lum": 221
+          },
+          "role": "warm grey carved stone column / drum-stone relief"
+        },
+        {
+          "photoId": "yunbuqiao-2",
+          "file": "public/media/images/yunbuqiao-2.jpg",
+          "cropBoxPx": [
+            110,
+            300,
+            470,
+            760
+          ],
+          "cropSizePx": [
+            360,
+            460
+          ],
+          "title": "云步桥（石桥与盘道）",
+          "credit": "泰山风景名胜区管理委员会（泰山景区官网）",
+          "sourcePage": "https://tsgw.taian.gov.cn/art/2018/5/16/art_363469_10321322.html",
+          "sourceUrl": "https://tsgw.taian.gov.cn/picture/0/c8e15f2c4a8a4dd39279b178d851aa12.png",
+          "licenseNote": "第三方媒体，版权归原权利人所有；仅用于本项目非商业演示与学习，不作再许可，不得商用或再分发。",
+          "measured": {
+            "medianSrgb": [
+              18,
+              34,
+              34
+            ],
+            "medianHex": "#122222",
+            "meanSrgb": [
+              33,
+              46,
+              50
+            ],
+            "p10Lum": 4,
+            "p90Lum": 101
+          },
+          "role": "stone bridge railing running along the path"
+        }
+      ]
+    },
+    {
+      "id": "cliff_rock",
+      "title": "裂隙花岗岩崖壁 · Fractured granite cliff rock",
+      "resolution": 2048,
+      "repeatMeters": [
+        4.0,
+        4.0
+      ],
+      "alphaMode": "opaque",
+      "files": {
+        "albedo": {
+          "path": "public/v4/textures/cliff_rock/cliff_rock_albedo.png",
+          "width": 2048,
+          "height": 2048,
+          "bytes": 5699867,
+          "sha256": "a76a379326596545d6d106a5669caed9dfcde7bf94d16317171049aa70a21846"
+        },
+        "normal": {
+          "path": "public/v4/textures/cliff_rock/cliff_rock_normal.png",
+          "width": 2048,
+          "height": 2048,
+          "bytes": 9940605,
+          "sha256": "aa7543e7bf1d4f54b2a2215bec92ad93fccfb7b36b48750c9e01514b1841aaf1"
+        },
+        "roughness": {
+          "path": "public/v4/textures/cliff_rock/cliff_rock_roughness.png",
+          "width": 2048,
+          "height": 2048,
+          "bytes": 1481160,
+          "sha256": "77c245c1032c7d00fe7a896b3e51c7a336865c1abb1968db4120d110f3b055c5"
+        }
+      },
+      "mapping": "1 UV repeat = 4.0 m x 4.0 m. Stratified, fractured cliff face; tile both ways and rotate 90/180 degrees for variation. Good for cliff backdrop shells, boulders and retaining walls; optional triplanar mapping.",
+      "design": "Layered strata ridges + periodic Voronoi fracture blocks (two scales) + ridged fbm; ochre iron staining, dark vertical water streaks, pale lichen, crevice moss, quartz veins and deep crevice dirt.",
+      "tags": [
+        "cliff",
+        "rock",
+        "granite",
+        "strata",
+        "moss",
+        "lichen"
+      ],
+      "normalConvention": "OpenGL (+Y up / green up), tangent space; flat = #8080FF",
+      "tilingAxes": "uv",
+      "normalStats": {
+        "strength": 120.237,
+        "meanNz": 0.786,
+        "p95TiltDeg": 62.0,
+        "maxTiltDeg": 88.1
+      },
+      "stats": {
+        "albedoMeanSrgb": [
+          107,
+          100,
+          83
+        ],
+        "albedoMedianHex": "#6c6554",
+        "albedoLumP10": 68,
+        "albedoLumP90": 125,
+        "roughnessMean": 0.783,
+        "roughnessP5": 0.71,
+        "roughnessP95": 0.859,
+        "normalUnitLenMean": 1.0
+      },
+      "seamRatio": {
+        "albedo": {
+          "u": 1.221,
+          "v": 1.316
+        },
+        "normal": {
+          "u": 0.296,
+          "v": 0.055
+        },
+        "roughness": {
+          "u": 1.012,
+          "v": 0.956
+        }
+      },
+      "sourcePhotos": [
+        {
+          "photoId": "shibapan-1",
+          "file": "public/media/images/shibapan-1.jpg",
+          "cropBoxPx": [
+            650,
+            230,
+            910,
+            560
+          ],
+          "cropSizePx": [
+            260,
+            330
+          ],
+          "title": "十八盘",
+          "credit": "泰山风景名胜区管理委员会（泰山景区官网）",
+          "sourcePage": "https://tsgw.taian.gov.cn/art/2021/5/26/art_198322_10286095.html",
+          "sourceUrl": "https://tsgw.taian.gov.cn/picture/0/4ac625a9c8f24b52966f59e6de9799a9.jpg",
+          "licenseNote": "第三方媒体，版权归原权利人所有；仅用于本项目非商业演示与学习，不作再许可，不得商用或再分发。",
+          "measured": {
+            "medianSrgb": [
+              64,
+              72,
+              76
+            ],
+            "medianHex": "#40484c",
+            "meanSrgb": [
+              78,
+              83,
+              89
+            ],
+            "p10Lum": 35,
+            "p90Lum": 152
+          },
+          "role": "cliff crag silhouette + granite tone"
+        },
+        {
+          "photoId": "yunbuqiao-1",
+          "file": "public/media/images/yunbuqiao-1.jpg",
+          "cropBoxPx": [
+            600,
+            240,
+            900,
+            580
+          ],
+          "cropSizePx": [
+            300,
+            340
+          ],
+          "title": "云步桥·云桥飞瀑",
+          "credit": "泰山风景名胜区管理委员会（泰山景区官网）",
+          "sourcePage": "https://tsgw.taian.gov.cn/art/2018/5/16/art_363469_10321322.html",
+          "sourceUrl": "https://tsgw.taian.gov.cn/picture/0/a45c170ab384485ea6daa38bb2027206.png",
+          "licenseNote": "第三方媒体，版权归原权利人所有；仅用于本项目非商业演示与学习，不作再许可，不得商用或再分发。",
+          "measured": {
+            "medianSrgb": [
+              101,
+              97,
+              83
+            ],
+            "medianHex": "#656153",
+            "meanSrgb": [
+              101,
+              97,
+              83
+            ],
+            "p10Lum": 32,
+            "p90Lum": 153
+          },
+          "role": "wet granite rock face with moss"
+        },
+        {
+          "photoId": "tangmoya-1",
+          "file": "public/media/images/tangmoya-1.jpg",
+          "cropBoxPx": [
+            280,
+            220,
+            760,
+            620
+          ],
+          "cropSizePx": [
+            480,
+            400
+          ],
+          "title": "唐摩崖《纪泰山铭》",
+          "credit": "泰山风景名胜区管理委员会（泰山景区官网）",
+          "sourcePage": "https://tsgw.taian.gov.cn/art/2021/6/16/art_162237_10286435.html",
+          "sourceUrl": "https://tsgw.taian.gov.cn/picture/0/37b39af6a30c4d70878de6ca9129a338.jpg",
+          "licenseNote": "第三方媒体，版权归原权利人所有；仅用于本项目非商业演示与学习，不作再许可，不得商用或再分发。",
+          "measured": {
+            "medianSrgb": [
+              104,
+              96,
+              78
+            ],
+            "medianHex": "#68604e",
+            "meanSrgb": [
+              105,
+              98,
+              97
+            ],
+            "p10Lum": 46,
+            "p90Lum": 155
+          },
+          "role": "ochre weathered cliff face / strata"
+        },
+        {
+          "photoId": "jingshiyu-1",
+          "file": "public/media/images/jingshiyu-1.jpg",
+          "cropBoxPx": [
+            100,
+            380,
+            900,
+            800
+          ],
+          "cropSizePx": [
+            800,
+            420
+          ],
+          "title": "经石峪《金刚经》摩崖刻石",
+          "credit": "泰山风景名胜区管理委员会（泰山景区官网）",
+          "sourcePage": "https://tsgw.taian.gov.cn/art/2021/5/26/art_198322_10286095.html",
+          "sourceUrl": "https://tsgw.taian.gov.cn/picture/0/6c396ba0c8614964954caa430729bf6f.jpg",
+          "licenseNote": "第三方媒体，版权归原权利人所有；仅用于本项目非商业演示与学习，不作再许可，不得商用或再分发。",
+          "measured": {
+            "medianSrgb": [
+              158,
+              147,
+              166
+            ],
+            "medianHex": "#9e93a6",
+            "meanSrgb": [
+              156,
+              143,
+              164
+            ],
+            "p10Lum": 118,
+            "p90Lum": 186
+          },
+          "role": "pale granite rock grain + weathering"
+        }
+      ]
+    },
+    {
+      "id": "moss_dirt",
+      "title": "苔藓与腐殖土 · Moss and forest-floor moss/dirt overlay",
+      "resolution": 1024,
+      "repeatMeters": [
+        1.5,
+        1.5
+      ],
+      "alphaMode": "opaque + coverage mask",
+      "files": {
+        "albedo": {
+          "path": "public/v4/textures/moss_dirt/moss_dirt_albedo.png",
+          "width": 1024,
+          "height": 1024,
+          "bytes": 1218758,
+          "sha256": "8b183ef39fad433fc42bcea795104ff9ed7ec38ebd450b73ee174536bb111abe"
+        },
+        "normal": {
+          "path": "public/v4/textures/moss_dirt/moss_dirt_normal.png",
+          "width": 1024,
+          "height": 1024,
+          "bytes": 2674388,
+          "sha256": "57bd9b6bce48f942d7e3707a55e6f338d894c46e39f788e3c6fa97f47fcdeab1"
+        },
+        "roughness": {
+          "path": "public/v4/textures/moss_dirt/moss_dirt_roughness.png",
+          "width": 1024,
+          "height": 1024,
+          "bytes": 367198,
+          "sha256": "d43be4caebbb8f996cbd701eb41bda8733df021dfde8851eb80b2b89cfe48ee9"
+        },
+        "mask": {
+          "path": "public/v4/textures/moss_dirt/moss_dirt_mask.png",
+          "width": 1024,
+          "height": 1024,
+          "bytes": 503960,
+          "sha256": "37345c4ae020cb213f6756ef31b7c8e7df0d6cb338bb3ac27f22aadd1b522893"
+        }
+      },
+      "mapping": "1 UV repeat = 1.5 m x 1.5 m. Opaque moss/soil ground cover; moss_dirt_mask.png is a grayscale coverage mask (255 = moss cover) for blending this set over stone/cliff in a shader. Tile both ways.",
+      "design": "Clumpy moss patches over damp soil: tufted green, yellow tips, dead leaves, small stones, damp dark soil; gives cliff edges / joints / crack fills vegetation detail.",
+      "tags": [
+        "moss",
+        "dirt",
+        "overlay",
+        "ground",
+        "cliff-edge"
+      ],
+      "normalConvention": "OpenGL (+Y up / green up), tangent space; flat = #8080FF",
+      "tilingAxes": "uv",
+      "normalStats": {
+        "strength": 61.926,
+        "meanNz": 0.802,
+        "p95TiltDeg": 56.0,
+        "maxTiltDeg": 78.1
+      },
+      "stats": {
+        "albedoMeanSrgb": [
+          65,
+          65,
+          38
+        ],
+        "albedoMedianHex": "#3a3922",
+        "albedoLumP10": 37,
+        "albedoLumP90": 86,
+        "roughnessMean": 0.903,
+        "roughnessP5": 0.863,
+        "roughnessP95": 0.941,
+        "normalUnitLenMean": 1.0
+      },
+      "seamRatio": {
+        "albedo": {
+          "u": 1.007,
+          "v": 1.003
+        },
+        "normal": {
+          "u": 0.992,
+          "v": 1.033
+        },
+        "roughness": {
+          "u": 0.958,
+          "v": 1.005
+        }
+      },
+      "sourcePhotos": [
+        {
+          "photoId": "yunbuqiao-1",
+          "file": "public/media/images/yunbuqiao-1.jpg",
+          "cropBoxPx": [
+            600,
+            240,
+            900,
+            580
+          ],
+          "cropSizePx": [
+            300,
+            340
+          ],
+          "title": "云步桥·云桥飞瀑",
+          "credit": "泰山风景名胜区管理委员会（泰山景区官网）",
+          "sourcePage": "https://tsgw.taian.gov.cn/art/2018/5/16/art_363469_10321322.html",
+          "sourceUrl": "https://tsgw.taian.gov.cn/picture/0/a45c170ab384485ea6daa38bb2027206.png",
+          "licenseNote": "第三方媒体，版权归原权利人所有；仅用于本项目非商业演示与学习，不作再许可，不得商用或再分发。",
+          "measured": {
+            "medianSrgb": [
+              101,
+              97,
+              83
+            ],
+            "medianHex": "#656153",
+            "meanSrgb": [
+              101,
+              97,
+              83
+            ],
+            "p10Lum": 32,
+            "p90Lum": 153
+          },
+          "role": "moss on wet cliff / waterfall rock"
+        },
+        {
+          "photoId": "shengxianfang-1",
+          "file": "public/media/images/shengxianfang-1.jpg",
+          "cropBoxPx": [
+            0,
+            0,
+            300,
+            330
+          ],
+          "cropSizePx": [
+            300,
+            330
+          ],
+          "title": "升仙坊",
+          "credit": "泰山风景名胜区管理委员会（泰山景区官网）",
+          "sourcePage": "https://tsgw.taian.gov.cn/art/2021/5/26/art_198322_10286095.html",
+          "sourceUrl": "https://tsgw.taian.gov.cn/picture/0/28c6534d330d4436967a92b302800d42.jpg",
+          "licenseNote": "第三方媒体，版权归原权利人所有；仅用于本项目非商业演示与学习，不作再许可，不得商用或再分发。",
+          "measured": {
+            "medianSrgb": [
+              108,
+              105,
+              80
+            ],
+            "medianHex": "#6c6950",
+            "meanSrgb": [
+              106,
+              101,
+              80
+            ],
+            "p10Lum": 24,
+            "p90Lum": 162
+          },
+          "role": "mossy cliff verge along the stair path"
+        },
+        {
+          "photoId": "shibapan-1",
+          "file": "public/media/images/shibapan-1.jpg",
+          "cropBoxPx": [
+            650,
+            230,
+            910,
+            560
+          ],
+          "cropSizePx": [
+            260,
+            330
+          ],
+          "title": "十八盘",
+          "credit": "泰山风景名胜区管理委员会（泰山景区官网）",
+          "sourcePage": "https://tsgw.taian.gov.cn/art/2021/5/26/art_198322_10286095.html",
+          "sourceUrl": "https://tsgw.taian.gov.cn/picture/0/4ac625a9c8f24b52966f59e6de9799a9.jpg",
+          "licenseNote": "第三方媒体，版权归原权利人所有；仅用于本项目非商业演示与学习，不作再许可，不得商用或再分发。",
+          "measured": {
+            "medianSrgb": [
+              64,
+              72,
+              76
+            ],
+            "medianHex": "#40484c",
+            "meanSrgb": [
+              78,
+              83,
+              89
+            ],
+            "p10Lum": 35,
+            "p90Lum": 152
+          },
+          "role": "vegetated cliff crag tones"
+        }
+      ],
+      "maskNote": "moss_dirt_mask.png (L, 0-255): 255 = moss cover, 0 = bare soil; use as blend weight when layering over stone/cliff."
+    }
+  ],
+  "preview": {
+    "grid": "public/v4/textures/preview-grid.jpg",
+    "gridSize": [
+      1680,
+      1938
+    ],
+    "referenceCropsSheet": "public/v4/textures/reference-crops.jpg",
+    "referenceCropsSheetSize": [
+      1464,
+      1468
+    ],
+    "referenceCropsDir": "public/v4/textures/reference-crops/",
+    "docsScreenshot": "docs/v2/screenshots/m12-textures-preview.jpg",
+    "docsSourceCropsScreenshot": "docs/v2/screenshots/m12-texture-source-crops.jpg"
+  },
+  "sourcePhotos": {
+    "dir": "public/media/images",
+    "usage": "Crops are evidence/palette references only; texture pixels are procedurally synthesized (not direct photo copies).",
+    "count": 15
+  },
+  "licensing": {
+    "photos": "Third-party media: copyright belongs to the original rights holders (mainly 泰山风景名胜区管理委员会 / official Taishan scenic area site). Used only for this project's non-commercial demo and study; no sublicense; do not use commercially or redistribute.",
+    "textures": "Procedurally generated derivatives grounded in the photo palettes; same non-commercial research/demo usage as the source project; source crops kept for attribution/evidence.",
+    "attribution": "See sourcePhotos[].credit / sourcePage / sourceUrl and docs/CREDITS.md."
+  },
+  "validation": {
+    "seamCheck": "computed after build: every tiling-axis seam ratio <= 1.5 (u for all maps; v for uv sets only)",
+    "seamRatioMeaning": "mean abs diff across the U/V wrap seam divided by the mean abs diff between the two pixel pairs adjacent to that border; ~1.0 means the seam is as smooth as its neighbouring pixels (<=1.5 passes). stone_balustrade tiles in U only; its V axis is the full panel height (handrail -> plinth), not a repeat axis.",
+    "resolutionRange": "1024-2048 as required",
+    "normalConvention": "OpenGL +Y (green up); for DirectX flip green channel (255 - G)",
+    "allTilingAxesPassSeamCheck": true,
+    "seamCheckFailures": []
+  }
+}
