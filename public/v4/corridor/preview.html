@@ -10,14 +10,15 @@ const q = new URLSearchParams(location.search)
 const view = q.get('view') || 'hero'
 const canvas = document.createElement('canvas'); document.body.appendChild(canvas)
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: true }); renderer.setPixelRatio(1); renderer.setSize(1440, 900)
-renderer.setClearColor(0x10151c); renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.0
-const scene = new THREE.Scene(); scene.fog = new THREE.Fog(0x10151c, 90, 260)
+renderer.setClearColor(0xaab6c2); renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.0
+const scene = new THREE.Scene(); scene.fog = new THREE.Fog(0xaab6c2, 90, 320)
 const camera = new THREE.PerspectiveCamera(42, 1440 / 900, 0.1, 2000)
 // LOOKDEV: softer, more even daylight (less harsh directional, ambient bounce)
-scene.add(new THREE.HemisphereLight(0xdde9ff, 0x6a6557, 1.38))
-const sun = new THREE.DirectionalLight(0xfff4e2, 1.45); sun.position.set(-30, 60, 25); scene.add(sun)
-const fill = new THREE.DirectionalLight(0xb7cdf5, 0.55); fill.position.set(20, 15, -30); scene.add(fill)
-scene.add(new THREE.AmbientLight(0x8796a8, 0.22))
+// M14: neutral daylight (no warm cast)
+scene.add(new THREE.HemisphereLight(0xffffff, 0x9aa0a4, 1.18))
+const sun = new THREE.DirectionalLight(0xffffff, 1.55); sun.position.set(-25, 55, 20); scene.add(sun)
+const fill = new THREE.DirectionalLight(0xe4ecf6, 0.35); fill.position.set(20, 15, -30); scene.add(fill)
+scene.add(new THREE.AmbientLight(0x8c949c, 0.28))
 
 const loader = new GLTFLoader()
 const asset = q.get('asset') === 'paving' ? './yudao-paving-12m-v4.glb' : './yudao-man18-start-60m-v4.glb'
@@ -48,6 +49,6 @@ else { camera.position.copy(c).addScaledVector(perp, diag * 0.5).add(new THREE.V
 if (!view.startsWith('eye')) camera.lookAt(c)
 renderer.render(scene, camera)
 const cnt = manifest.counts
-info.innerHTML = asset.includes('paving') ? '<b>M12-B 御道 v4 铺装样段</b> · s 5660–5672 平缓段 12 m · 525 verts / 960 tris · v4_paving_slab 4 m 石板块材 atlas（错缝拼缝）· 全廊道长铺装材质 spec（UV: u=lat/4, v=s/4）· additive v4，未接引擎' : '<b>M12-B 御道 v4 写实样段</b> · 十八盘慢十八盘起点 60.4 m（step 0–107）· ' + cnt.totalVerts.toLocaleString() + ' verts / ' + cnt.totalTris.toLocaleString() + ' tris · 新台阶：computed bullnose · wear · slab joints · 新石栏：望柱莲瓣/栏板/寻杖/抱鼓石 · PBR 贴图 · additive v4，未接引擎'
+info.innerHTML = asset.includes('paving') ? '<b>M12-B 御道 v4 铺装样段</b> · s 5660–5672 平缓段 12 m · 525 verts / 960 tris · v4_paving_slab 4 m 石板块材 atlas（错缝拼缝）· 全廊道长铺装材质 spec（UV: u=lat/4, v=s/4）· additive v4，未接引擎' : '<b>M14 御道写实 v4 — 十八盘慢十八盘起点 60.4 m（108 级, step 0–107）</b> · ' + cnt.totalVerts.toLocaleString() + ' verts / ' + cnt.totalTris.toLocaleString() + ' tris · 长条踏石板（每级一整条）+ 中心磨凹 + 崩口鼻缘 · 素面石栏墙（长条石+压顶）· 中性日光 · 照片颗粒 PBR · additive v4，未接引擎'
 window.__v4ready = true
 </script></body></html>

@@ -1,7 +1,7 @@
 {
- "schemaVersion": "m12-corridor-v4-1.0",
- "generatedAt": "2026-12-19T06:49:54.049Z",
- "title": "M12-B 御道写实升级：十八盘慢十八盘起点 60.4 m 高精度样段 v4",
+ "schemaVersion": "m14-corridor-v4-1.0",
+ "generatedAt": "2026-12-19T07:35:23.602Z",
+ "title": "M14 御道写实 v4 — 十八盘慢十八盘起点 60.4 m（长条踏石板 + 素面石栏墙 + 中性日光）",
  "status": "additive v4 asset; NOT wired to engine; v3 untouched",
  "hero": {
   "id": "yudao-man18-start-60m-v4",
@@ -24,10 +24,11 @@
   ]
  },
  "features": [
-  "stair: bullnose bevel (0.16 m flat → 0.085 m bevel −12 mm → nose −45 mm), per-step wear sag (6–22 mm centre), 10 joint patterns of variable slab widths, per-slab tint, joint groove −6 mm + dark vertex colour",
-  "balustrade: 望柱 square shaft + plinth + neck band + 莲瓣 lathe capital (10-sided, 8-petal modulation), 栏板 with raised relief cartouche, 寻杖 handrail + cap, 地栿 sill, 抱鼓石 (drum) at both ends, |lat|=2.8 same as v3",
-  "PBR: v4_stair_stone (albedo/normal), v4_balustrade_stone (albedo/normal); vertex colour modulates slab/joint/weathering; UV: u=(lat+2.62)/2.6, v=s/2 m (2 m repeat)",
-  "all-length paving spec: material v4_paving_slab (paving_albedo/normal 2×2 m slab atlas with running bond) — apply to full v3 corridor (see allLengthPaving)"
+  "M14 stair: ONE long rectangular tread slab per step (full 4.6 m road width; no lateral joint-column patchwork); worn centre; irregular CHIPPED nosing (per-column front-edge pull-back 0–6 cm + drop 1–4 cm); per-step tone 0.965–1.02 + worn centre lighter + edge grime; subtle tread relief ±1.2 mm",
+  "M14 balustrade: plain Chinese low stone parapet wall (石栏墙) — continuous sloped-top ribbon |lat| 2.42–2.90, height 0.56 m, 0.44 m thick; long blocks 1.45–2.35 m with 3.6 cm dark seams; per-block tint; NO 望柱莲瓣 / relief / 寻杖 / 抱鼓石",
+  "M14 textures: texture-builder M14 photo-grain maps (same paths & repeat as r2): stair_tread 4×2 m 4 rows, stone_balustrade plain chiselled 1.42×0.9 m, granite_paving 4×4 m; ORM wired; normalTexture.scale 1.0",
+  "M14 preview: neutral daylight (light grey-blue sky, white sun, no warm cast) + eye-level views ?view=eye|eye2",
+  "range: hero 60.4 m sample (step 0–107) revised only; full man18 chunk set / allpaving keep r2 geometry (same texture URIs → new maps apply automatically)"
  ],
  "allLengthPaving": {
   "material": "v4_paving_slab",
@@ -46,42 +47,51 @@
   "s1": 8311.9,
   "lengthM": 60.4,
   "centerTopDev": {
-   "minM": 0.013,
-   "maxM": 0.029,
-   "meanM": 0.021
+   "minM": 0.018,
+   "maxM": 0.03,
+   "meanM": 0.024
   },
   "profileStepsTotal": 1633,
   "profileUnchanged": true,
   "counts": {
    "stairsVerts": 9093,
    "stairsTris": 17280,
-   "balustradeVerts": 28712,
-   "balustradeTris": 14016,
-   "totalVerts": 37805,
-   "totalTris": 31296,
-   "glbBytes": 2042708
+   "balustradeVerts": 4120,
+   "balustradeTris": 2060,
+   "totalVerts": 13213,
+   "totalTris": 19340,
+   "glbBytes": 817184
   }
  },
  "counts": {
   "stairsVerts": 9093,
   "stairsTris": 17280,
-  "balustradeVerts": 28712,
-  "balustradeTris": 14016,
-  "totalVerts": 37805,
-  "totalTris": 31296,
-  "glbBytes": 2042708
+  "balustradeVerts": 4120,
+  "balustradeTris": 2060,
+  "totalVerts": 13213,
+  "totalTris": 19340,
+  "glbBytes": 817184
  },
- "pavingSample": {
-  "id": "yudao-paving-12m-v4",
-  "glb": "v4/corridor/yudao-paving-12m-v4.glb",
-  "sFrom": 5660,
-  "sTo": 5672,
-  "lengthM": 12,
-  "verts": 525,
-  "tris": 960,
-  "material": "v4_paving_slab",
-  "uv": "u=lat/2, v=s/2 → 2 m repeat (granite_paving 2048)",
-  "note": "all-length paving sample on flat reach (s 5660–5672)"
+ "m14": {
+  "pass": "M14",
+  "date": "2026-12-19 ~15:40-16:00",
+  "trigger": "user rejected r2: stiff / European style / no stone grain",
+  "refs": [
+   "public/media/images/nantianmen-2.jpg (stairs long tread slabs + low plain side walls)",
+   "public/media/images/yitianmen-1.jpg"
+  ],
+  "changes": [
+   "stairs: long rectangular slabs per step, no joint grid; chipped nosing; per-step tone; centre wear kept (0.005–0.017 m)",
+   "balustrade: ornate 望柱莲瓣/栏板/寻杖/抱鼓石 replaced by continuous plain sloped stone parapet wall with block seams",
+   "textures: M14 photo-grain (same paths/repeat); ORM; normal scale 1.0",
+   "lighting: neutral daylight, light sky; eye-level views added",
+   "counts: 13,213 v / 19,340 t / 817,184 B (was 37,805/31,296) — geometry simplified"
+  ],
+  "qa": {
+   "centerTopDev": "+0.018..+0.030 m",
+   "profileSteps": "1633 unchanged",
+   "sliceSteps": 108
+  }
  },
  "preview": {
   "html": "v4/corridor/preview.html",
@@ -93,69 +103,42 @@
    "eye",
    "eye2"
   ],
-  "paving": "v4/corridor/preview.html?asset=paving",
   "screenshots": [
-   "docs/v2/screenshots/m12b-v4-hero.png",
-   "docs/v2/screenshots/m12b-v4-close.png",
-   "docs/v2/screenshots/m12b-v4-bal.png",
-   "docs/v2/screenshots/m12b-v4-nose.png",
-   "docs/v2/screenshots/m12b-v4-eye.png",
-   "docs/v2/screenshots/m12b-v4-eye2.png",
-   "docs/v2/screenshots/m12b-v4-paving.png",
-   "docs/v2/screenshots/m12b-v4-lookdev-before-after.jpg"
+   "docs/v2/screenshots/m14-hero.png",
+   "docs/v2/screenshots/m14-eye.png",
+   "docs/v2/screenshots/m14-eye2.png",
+   "docs/v2/screenshots/m14-nose.png",
+   "docs/v2/screenshots/m14-close.png",
+   "docs/v2/screenshots/m14-lookdev-before-after.jpg"
   ]
  },
  "textures": {
-  "photo": "public/v4/textures (task-71 texture-builder): stair_tread (2.0×1.0m), stone_balustrade (1.42×0.90m), granite_paving (2×2m), 2048/1024, OpenGL +Y normal, sRGB albedo, grayscale roughness",
-  "fallback": "public/v4/corridor/textures (procedural, used when V4_PHOTO!=1)",
+  "dir": "public/v4/textures (texture-builder M14 photo-grain, overwritten in place; same set ids & UV/repeat as r2)",
   "maps": {
-   "stairs": "stair_tread (v2 4.0×2.0m, 4 rows of 0.5m): u=(lat+2.62)/4.0 (+0.30 hash jitter, mirrored when hash>0.5), v=0.25*(step%4)+0.25*(sB−s)/RUN",
-   "balustrade": "stone_balustrade: u=s/1.42, v=1−(y−ground)/0.90",
-   "paving": "granite_paving (v2 4×4m): u=lat/4, v=s/4"
+   "stairs": "stair_tread 4.0×2.0m (4 rows of 0.5m): u=(lat+2.62)/4.0 (+0.30 hash jitter/mirror), v=0.25*(step%4)+0.25*(sB−s)/RUN",
+   "balustrade": "stone_balustrade (plain chiselled granite) 1.42×0.90m: u=s/1.42, v=1−(y−ground)/0.90",
+   "paving": "granite_paving 4×4m: u=lat/4, v=s/4"
   },
-  "orm": "<set>_orm.png wired as metallicRoughnessTexture (R=255,G=roughness,B=0), metallicFactor=1, roughnessFactor=1",
-  "version": "texture-builder realism pass v2 (generatedAt 14:49:48; sha in public/v4/textures/textures-manifest.json)"
+  "orm": "<set>_orm.png → metallicRoughnessTexture (G=roughness, B=0), metallicFactor 1, roughnessFactor 1",
+  "fallback": "public/v4/corridor/textures (procedural, V4_PHOTO!=1)"
  },
- "photoMode": true,
- "lookdev": {
-  "pass": "v2 (14:52)",
-  "trigger": "user feedback — texture look too harsh/unrealistic",
-  "changes": [
-   "texture v2 (texture-builder): lower-contrast neutral grey albedo, thinner joints, normal strength 0.4–0.5× baked in map",
-   "normalTexture.scale reset to 1.0 (v2 maps already softened)",
-   "vertex colour contrast reduced: stair slab tint 0.955–1.04 (was 0.90–1.08), joint tint 0.70 (was 0.42), kerb/shoulder lightened",
-   "balustrade stone lightened to weathered grey: stone 1.04/1.02/0.95 (was .94/.92/.86), dark 0.94 (was .80), finial 1.02",
-   "panel relief reduced: across 0.13→0.103, height 0.28→0.24, same colour as panel (was dark)",
-   "per-step stair UV jitter: u offset + mirror (hash), v row 0.25*(step%4) + 0.25*t → no uniform stripes",
-   "new UV/repeat: stair_tread 4m×2m (u=(lat+2.62)/4, 4 rows), granite_paving 4m×4m (u=lat/4, v=s/4)",
-   "ORM wired: metallicRoughnessTexture from <set>_orm.png (G=roughness, B=0), metallicFactor=1 roughnessFactor=1",
-   "preview lighting softened: hemisphere 1.38, sun 1.45 (was 2.4), fill 0.55, ambient 0.22, exposure 1.0",
-   "new eye-level views: ?view=eye|eye2 (camera 1.68 m above tread, from centerline row positions)"
-  ],
-  "comparison": "docs/v2/screenshots/m12b-v4-lookdev-before-after.jpg (before 14:45 → after 14:52)",
-  "unchanged": "geometry counts 37805/31296, centerTopDev +0.013–0.029 m, 1633 steps — QA 11/11 PASS"
+ "pavingSample": {
+  "id": "yudao-paving-12m-v4",
+  "glb": "v4/corridor/yudao-paving-12m-v4.glb",
+  "sFrom": 5660,
+  "sTo": 5672,
+  "lengthM": 12,
+  "verts": 525,
+  "tris": 960
  },
  "linked": {
   "full18pan": {
    "manifest": "v4/corridor/man18-full-manifest.json",
-   "qa": "v4/corridor/man18-full-qa.json",
-   "chunks": 11,
-   "steps": 1633,
-   "lengthM": 638.6,
-   "verts": 439493,
-   "tris": 408420,
-   "bytes": 24277020,
-   "preview": "v4/corridor/preview-man18.html"
+   "note": "r2 geometry (ornate balustrade) — NOT yet M14-propagated; same new texture URIs"
   },
   "allpaving": {
    "manifest": "v4/corridor/allpaving/allpaving-manifest.json",
-   "qa": "v4/corridor/allpaving/allpaving-qa.json",
-   "chunks": 66,
-   "lengthM": 10412.2,
-   "verts": 170391,
-   "tris": 312984,
-   "bytes": 11369236,
-   "preview": "v4/corridor/preview-allpaving.html?chunk=30"
+   "note": "r2 paving overlay; new granite_paving maps apply automatically"
   }
  }
 }
