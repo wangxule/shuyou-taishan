@@ -71,3 +71,17 @@
 - #/hike?stop=xxx 未知物理区深链回退 street。
 - 未把旧 A1 的「站内路线」HUD 文案带入物理模式（按区域/最近站）。
 - 物理碰撞/参数均来自 grand-world 的 Rapier 世界；本轮未改。
+
+
+## 6. M11-r4：全御道 corridor（grand-world task-60 落地后 QA）
+
+- PHYSICS_AREA_OPTIONS 现 6 项（顺序）：古街 street（默认）→ **全御道 corridor** → 御道·十八盘 shibapan-corridor → 红门宫 hongmen → 岱庙 daimiao → 十八盘（旧区） shibapan。Shell intro lede 动态读取 labels；intro / pause import/export 同一数组自动出现 6 个 chip。
+- 深链 **#/hike?area=corridor&s=<m>**：full 10.4km streaming corridor（corridor chunks only collider）；s 在 mount 读一次，clamp 0..10412：
+  - 默认无 s（s=0）→ spawn (26.56, −4.30), 海拔 154.02, heading 351（岱庙起点的全御道）；
+  - s=8251.5 → (−2057.60, −6246.33), 1174.30, heading 318（十八盘起点）；
+  - s=1652 → (−200.81, −1568.55), 228.98, heading 10（关帝庙/古街段）。
+  - 3 个 deep link 均 ready=1、0 errors；截图 m11r4-hike-corridor-intro-1440.png / -hud-1440.png / -s8251-1440.png。
+- 区域选择器切到「全御道」：hash → #/hike?area=corridor；started 保持 1、menu 0、hpArea corridor、hp=(26.56,−4.30)、hpReady 1；**s 随切换丢失 → 默认 s=0 起点**（与 grand-world 约定一致；要指定 s 用 deep link）。暂停面板 6 chip 截图 m11r4-hike-corridor-pause-1440.png。
+- 390×844：corridor intro 6 chips 2 列、introScroll=client=844、开始按钮 top 323/bottom 374 可见；开始后 area corridor、hp 26.56,−4.30、sw=390；截图 m11r4-hike-mobile-corridor-{intro,hud}-390.png。
+- 回归：route=1 仍 mode=route；0 console/pageerror。tour 139/25 未改。
+- 相关：world/物理实现细节见 grand-world 的 docs/v2/M11_WORLD_WALK.md；本轮未改 HikePhysicsPage（grand-world 持有），仅 QA + shell lede 动态化 + docs/screens。
