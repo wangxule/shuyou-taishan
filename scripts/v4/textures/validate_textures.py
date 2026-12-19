@@ -108,14 +108,18 @@ def main() -> int:
             if x0 < 0 or y0 < 0 or x1 > 1200 or y1 > 1200 or x1 <= x0 or y1 <= y0:
                 errs.append(f'{sid}: bad crop box {p["cropBoxPx"]}')
     # unreferenced files under public/v4/textures (except sheets/manifest/crops sheet)
-    allow = {str((TEX / 'preview-grid.jpg').resolve()), str((TEX / 'reference-crops.jpg').resolve()),
-             str((TEX / 'textures-manifest.json').resolve()), str((TEX / 'README.md').resolve())}
+    allow = {str((TEX / 'textures-manifest.json').resolve()), str((TEX / 'README.md').resolve())}
+    for _k, _p in m.get('preview', {}).items():
+        if isinstance(_p, str):
+            _fp = ROOT / _p
+            if _fp.is_file():
+                allow.add(str(_fp.resolve()))
     for fp in TEX.rglob('*'):
         if fp.is_file() and str(fp.resolve()) not in referenced and str(fp.resolve()) not in allow:
             # reference-crops/*.jpg are referenced by sourcePhotos check above
             if fp.parent.name != 'reference-crops':
                 warns.append(f'unreferenced file: {fp.relative_to(TEX)}')
-    for key in ('grid', 'referenceCropsSheet'):
+    for key in ('grid', 'referenceCropsSheet', 'eyeLevelWide', 'eyeLevelSteps', 'eyeLevelBalustrade', 'eyeLevelHtml', 'calibratedVsPhoto'):
         fp = ROOT / m['preview'][key]
         if not fp.exists():
             errs.append(f'preview missing: {m["preview"][key]}')

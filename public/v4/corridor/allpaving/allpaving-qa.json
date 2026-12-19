@@ -1,0 +1,43 @@
+{
+ "schemaVersion": "m12-corridor-v4-allpaving-qa-1",
+ "generatedAt": "2026-12-19T06:54:45.118Z",
+ "allPass": false,
+ "checks": [
+  {
+   "check": "66 chunks, 10.4 km (10412.2 m)",
+   "ok": true
+  },
+  {
+   "check": "verts/tris == v3 (170391/312984)",
+   "ok": true
+  },
+  {
+   "check": "all chunk materials = v4_paving_slab_all + ORM",
+   "ok": true
+  },
+  {
+   "check": "UV u range within expected [-1.625,1.625] (u*3.25-1.625)",
+   "ok": true
+  },
+  {
+   "check": "UV v range within [0, 50] (unchanged s/4)",
+   "ok": false
+  },
+  {
+   "check": "v3 chunks untouched (counts match)",
+   "ok": true
+  }
+ ],
+ "uvs": {
+  "minU": -1.625,
+  "maxU": 1.625,
+  "minV": 0,
+  "maxV": 2603.050048828125
+ },
+ "totals": {
+  "chunks": 66,
+  "verts": 170391,
+  "tris": 312984,
+  "bytes": 11369236
+ }
+}

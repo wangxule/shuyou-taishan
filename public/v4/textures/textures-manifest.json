@@ -1,7 +1,7 @@
 {
   "schema": "shuyou-taishan.textures-manifest/v1",
   "project": "数游泰山 M12-A 照片依据 PBR 石材贴图包",
-  "generatedAt": "2026-12-19T14:49:48+08:00",
+  "generatedAt": "2026-12-19T14:53:34+08:00",
   "revision": "M12 r2 realism pass (2026-12-19)",
   "revisionNotes": [
     "albedo contrast cut hard: neutral grey-warm granite anchored on yitianmen / shengxianfang / shibapan daylight references; removed large sepia & damp clouds and moss blotches (moss = sparse flecks in joints only)",
@@ -1016,7 +1016,24 @@
     ],
     "referenceCropsDir": "public/v4/textures/reference-crops/",
     "docsScreenshot": "docs/v2/screenshots/m12-textures-preview.jpg",
-    "docsSourceCropsScreenshot": "docs/v2/screenshots/m12-texture-source-crops.jpg"
+    "docsSourceCropsScreenshot": "docs/v2/screenshots/m12-texture-source-crops.jpg",
+    "eyeLevelWide": "public/v4/textures/preview-eye-level.png",
+    "eyeLevelSteps": "public/v4/textures/preview/eye-level-steps.png",
+    "eyeLevelBalustrade": "public/v4/textures/preview/eye-level-balustrade.png",
+    "eyeLevelHtml": "public/v4/textures/preview/eye-level.html",
+    "eyeLevelCaptureScript": "scripts/v4/textures/eye_level_preview.mjs",
+    "calibratedVsPhoto": "public/v4/textures/calibrated-vs-photo.jpg",
+    "docsEyeLevelScreenshot": "docs/v2/screenshots/m12r2-eye-level.png",
+    "docsCalibratedVsPhotoScreenshot": "docs/v2/screenshots/m12r2-calibrated-vs-photo.jpg"
+  },
+  "eyeLevelCalibration": {
+    "renderer": "three.js r187 WebGLRenderer, antialias, 1440x900, pixelRatio 1",
+    "camera": "PerspectiveCamera fov 50 deg, 1.62 m eye height; wide view at (0.42,1.62,2.62) looking at (0,1.05,-3.2)",
+    "lighting": "HemisphereLight(sky #dce8f5, ground #8d8779, 1.55) + DirectionalLight sun (#fff2dc, 2.35) at (6.5,16,8.5) with 2048 PCFSoft shadows + fill (#c4d5e6, 0.65) at (-12,8,5)",
+    "toneMapping": "ACESFilmicToneMapping exposure 1.0, outputColorSpace sRGB; fog #c3d5e2 14-72",
+    "geometry": "procedural calibration scene: 4 m paving ground, 8 steps (run 0.55 m, rise 0.17 m, 3.2 m wide), 3 balustrade panels per side (1.42 x 0.90 m at y=0..0.90), cliff backdrop at z=-26 m",
+    "textures": "native sets at native repeatMeters; roughnessMap + normalMap at scale 1.0; no post colour grading",
+    "limits": "calibration scene is NOT the v4 corridor mesh (it matches stair run/rise proportions); for in-world evidence see docs/v2/screenshots/m12b-v4-*.png from world-builder"
   },
   "sourcePhotos": {
     "dir": "public/media/images",
