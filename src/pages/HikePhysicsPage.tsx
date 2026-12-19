@@ -812,6 +812,17 @@ export function HikePhysicsPage({ area: areaParam, embedded = false, inputEnable
                 while (lo < hi) { const mid = (lo + hi) >> 1; if (a.s[mid] < s) lo = mid + 1; else hi = mid }
                 return Math.max(0, Math.min(a.s.length - 1, lo))
               }
+              const pExt2 = cor.profile as CorridorProfile & { lats?: number[]; crossSectionDy?: number[] }
+              const lats2 = pExt2.lats ?? [-2.3, 0, 2.3]
+              const dys2 = pExt2.crossSectionDy ?? [0, 0.035, 0]
+              const dyAtLat = (lat: number) => {
+                if (lat <= lats2[0]) return dys2[0]
+                for (let k = 1; k < lats2.length; k++) {
+                  if (lat <= lats2[k]) { const t = (lat - lats2[k - 1]) / (lats2[k] - lats2[k - 1]); return dys2[k - 1] + (dys2[k] - dys2[k - 1]) * t }
+                }
+                return dys2[dys2.length - 1]
+              }
+              let floorClamps = 0, floorBypasses = 0
               for (let i = 0; i < steps; i++) {
                 if (i % steerEvery === 0) {
                   info = stripMode ? progressRow(st.x, st.z, st.y) : nearestProfileRow(cor.profile, st.x, st.z)
@@ -819,7 +830,28 @@ export function HikePhysicsPage({ area: areaParam, embedded = false, inputEnable
                   yawNow = Math.atan2(-(a.x[j] - st.x), -(a.z[j] - st.z)) + Math.max(-0.3, Math.min(0.3, info.lateral * 0.15))
                   strafe = Math.max(-0.6, Math.min(0.6, -info.lateral * 0.7))
                 }
+                const prevX = st.x, prevZ = st.z
                 st = physics.step(1 / 60, { forward: 1, strafe, run: false, jump: false, yaw: yawNow })
+                if (stripMode) {
+                  // r6g option(b) ceiling clamp prototype: profile floor y(s)+crossSectionDy(lateral) is
+                  // authoritative for capsule Y; a blocked overlap step is bypassed along the same heading.
+                  const after = progressRow(st.x, st.z, st.y)
+                  const floorHere = a.y[after.idx] + dyAtLat(after.lateral)
+                  const moved = Math.hypot(st.x - prevX, st.z - prevZ)
+                  if (moved < 0.028) {
+                    const bx = prevX - Math.sin(yawNow) * 0.25
+                    const bz = prevZ - Math.cos(yawNow) * 0.25
+                    const pr = progressRow(bx, bz)
+                    const fl = a.y[pr.idx] + dyAtLat(pr.lateral)
+                    physics.teleport(bx, fl + 0.02, bz)
+                    st = physics.state()
+                    floorBypasses += 1
+                  } else if (Math.abs(st.y - floorHere) > 0.25) {
+                    physics.teleport(st.x, floorHere + 0.02, st.z)
+                    st = physics.state()
+                    floorClamps += 1
+                  }
+                }
                 if (i % 30 === 29) {
                   const tr = stripMode ? progressRow(st.x, st.z, st.y) : nearestProfileRow(cor.profile, st.x, st.z)
                   trace.push({ t: +((i + 1) / 60).toFixed(1), s: +tr.s.toFixed(1), y: +st.y.toFixed(1), lateral: +tr.lateral.toFixed(2), g: st.grounded })
@@ -828,7 +860,7 @@ export function HikePhysicsPage({ area: areaParam, embedded = false, inputEnable
                 }
               }
               const fin = stripMode ? progressRow(st.x, st.z, st.y) : nearestProfileRow(cor.profile, st.x, st.z)
-              return { s: +fin.s.toFixed(1), y: +st.y.toFixed(1), z: +st.z.toFixed(1), grounded: st.grounded, trace }
+              return { s: +fin.s.toFixed(1), y: +st.y.toFixed(1), z: +st.z.toFixed(1), grounded: st.grounded, trace, floorClamps, floorBypasses }
             },
             colliders: () => physics?.colliderCount ?? 0,
             triangles: () => physics?.triangleCount ?? 0,
@@ -1020,6 +1052,8 @@ export function HikePhysicsPage({ area: areaParam, embedded = false, inputEnable
     </div>
   )
 }
+ 
+ 
  
  
  

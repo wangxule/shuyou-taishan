@@ -63,3 +63,10 @@
   - **s0 全程 run → 1896，y 242.8**（cps 329/572/816/1059/1302/1546/1790；call23 s1875 → call24 s1896 → 停）。
   - 18pan：8251.5→**8320.3 allG** maxLat .34；rail **2.39→2.38** ✓。
   - 下一 blocker 迟到 ~1891–1896（待 world-builder 模型）；本轮 timebox 到点。
+
+## r6g：option (b) ceiling clamp / floor bypass 原型（strip only，simulateFollow）
+
+- 在 simulateFollow 里（stripMode）：每步后 `progressRow` → profile floor = y[idx]+dyAt(lateral)；若 `|st.y − floor|>0.25` → `physics.teleport(st.x, floor+0.02, st.z)`（clamp）；若该步 moved<0.028 → 被挡：沿当前 yaw 前方 0.25m `physics.teleport(bx, floor + 0.02, bz)`（bypass），计数 floorClamps/floorBypasses 返回。
+- 结果：从 s1870 90s → **1896**（bypasses 9，clamps 2，allG true）— 与 r6f 相同，未再前进。
+- 查因（rows probe）：s1896 处 progressS=1896 → window（center 1894→1904）覆盖到 1904；1897 top 243.15 vs profile 242.90（+0.25）；1900–1903 的 strip 面反而低 1–1.4m；1905+ null。**另一主因：1898→1900 中心线折返（x 往回转），lookahead s+3=1899 点位在身后 → steering 方向乱转**（lookahead 3m 对发卡弯太远）。
+- 结论：clamp/bypass 单点没带来新进展；下一步需要处理 switchback 的 steering lookahead（如用 s+1 或沿 s 的路径方向而非坐标方向）以及 window 覆盖 1905+ 的再扩展。timebox 到点。
