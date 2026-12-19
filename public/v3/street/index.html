@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>M11-C1 · 关帝庙 → 红门宫 · 古风商铺街 244.9 m</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #1b1b1f; color: #f4ecdd; font-family: "Segoe UI", "Microsoft YaHei", system-ui, sans-serif; }
+  #c { display: block; width: 100vw; height: 100vh; }
+  #hud { position: absolute; left: 26px; top: 22px; max-width: 600px; padding: 18px 22px 16px; background: linear-gradient(135deg, rgba(24,20,17,.82), rgba(28,24,20,.58)); border: 1px solid rgba(227,196,138,.38); border-left: 3px solid #d6b26a; border-radius: 4px; backdrop-filter: blur(8px); box-shadow: 0 10px 34px rgba(0,0,0,.35); pointer-events: none; }
+  .eyebrow { font-size: 11px; letter-spacing: .24em; color: #d6b26a; text-transform: uppercase; margin-bottom: 7px; }
+  #hud h1 { margin: 0; font-family: "Songti SC", "SimSun", "STSong", Georgia, serif; font-size: 34px; font-weight: 600; letter-spacing: .06em; line-height: 1.05; text-shadow: 0 2px 10px rgba(0,0,0,.5); }
+  #hud h1 span { color: #d6b26a; font-weight: 400; margin: 0 6px; }
+  #hud .sub { margin-top: 8px; font-size: 14px; letter-spacing: .03em; color: #f0e5d0; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px 7px; margin-top: 12px; }
+  .chips span { font-size: 11.5px; padding: 4px 8px; border: 1px solid rgba(227,196,138,.33); border-radius: 2px; background: rgba(10,9,8,.35); color: #e9ddc6; white-space: nowrap; }
+  .chips b { color: #ffd98e; font-weight: 700; margin-right: 3px; }
+  #panel { position: absolute; right: 26px; top: 22px; width: 228px; padding: 13px 12px 11px; background: linear-gradient(135deg, rgba(24,20,17,.80), rgba(28,24,20,.56)); border: 1px solid rgba(227,196,138,.32); border-radius: 4px; backdrop-filter: blur(8px); box-shadow: 0 10px 34px rgba(0,0,0,.3); }
+  .panel-title { font-size: 10px; letter-spacing: .22em; color: #d6b26a; margin: 0 0 7px 4px; }
+  #views button { display: block; width: 100%; text-align: left; margin: 0 0 5px; padding: 7px 9px; font-size: 12px; color: #e9dfcb; background: rgba(255,255,255,.035); border: 1px solid rgba(227,196,138,.16); border-radius: 2px; cursor: pointer; font-family: inherit; transition: all .12s; }
+  #views button:hover { background: rgba(214,178,106,.18); border-color: rgba(227,196,138,.5); }
+  #views button.active { background: rgba(214,178,106,.24); border-color: #d6b26a; color: #fff3d6; }
+  #views button .n { display: inline-block; width: 16px; color: #d6b26a; font-size: 10px; }
+  #toolbar { display: flex; align-items: center; gap: 7px; margin-top: 8px; padding-top: 8px; border-top: 1px solid rgba(227,196,138,.18); font-size: 12px; color: #e4d5b8; }
+  #toolbar input { accent-color: #d6b26a; }
+  #hint { position: absolute; left: 26px; bottom: 20px; font-size: 11px; color: rgba(244,236,221,.74); background: rgba(20,18,16,.55); padding: 6px 10px; border-radius: 2px; letter-spacing: .02em; pointer-events: none; }
+  #hint b { color: #ffd98e; font-weight: 600; }
+  #foot { position: absolute; right: 26px; bottom: 20px; font-size: 10.5px; color: rgba(244,236,221,.62); text-align: right; padding: 6px 10px; background: rgba(20,18,16,.5); border-radius: 2px; pointer-events: none; line-height: 1.5; }
+  #loading { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: #1b1a1c; color: #e6d6b4; font-size: 14px; letter-spacing: .12em; z-index: 20; transition: opacity .4s; }
+  #loading.hide { opacity: 0; pointer-events: none; }
+  #dot { position: absolute; left: 50%; bottom: 22px; transform: translateX(-50%); display: flex; gap: 8px; align-items: center; font-size: 11px; color: #f0e2c6; background: rgba(20,18,16,.55); padding: 5px 11px; border-radius: 2px; }
+  #dot i { width: 9px; height: 9px; border-radius: 50%; display: inline-block; margin-right: 4px; }
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="hud">
+  <div class="eyebrow">M11 · PHASE C · 古风商铺街 KIT · v3</div>
+  <h1>关帝庙 <span>→</span> 红门宫</h1>
+  <div class="sub">244.9 m 双侧古风街市 · 完整填补 1682–1801 m 缺环</div>
+  <div class="chips">
+    <span><b id="m-bays">108</b>开间</span>
+    <span><b id="m-gap">28+28</b>缺环开间 @4.25 m</span>
+    <span><b id="m-cov">93.1%</b>街面覆盖（≥1侧）</span>
+    <span><b>5.4 m</b>步行道</span>
+    <span><b>2.8 m</b>前檐退线</span>
+    <span><b>4</b>门户留洞</span>
+  </div>
+</div>
+<div id="panel">
+  <div class="panel-title">视角 · VIEWS</div>
+  <div id="views"></div>
+  <div id="toolbar"><input type="checkbox" id="cbdebug"><label for="cbdebug">碰撞盒 / 门户线框</label></div>
+</div>
+<div id="hint"><b>拖拽</b> 环视　·　<b>滚轮</b> 沿街前进　·　视角面板可切换 5 个机位</div>
+<div id="foot">M11-C1 · standalone v3 asset (not wired to runtime)<br>s = centerline cumulative metres · x east / y elevation / z south<br>source: data/v2/geo/hongmen-centerline.json · build: scripts/v3/build-street.mjs</div>
+<div id="loading">正在载入街市几何 …</div>
+
+<script type="module">
+import * as THREE from './three.module.js'
+
+const canvas = document.getElementById('c')
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' })
+renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5))
+renderer.setSize(window.innerWidth, window.innerHeight, false)
+renderer.outputColorSpace = THREE.SRGBColorSpace
+renderer.toneMapping = THREE.ACESFilmicToneMapping
+renderer.toneMappingExposure = 1.12
+renderer.shadowMap.enabled = true
+renderer.shadowMap.type = THREE.PCFShadowMap
+
+const scene = new THREE.Scene()
+scene.fog = new THREE.Fog(0xd7c7ad, 70, 330)
+const camera = new THREE.PerspectiveCamera(58, window.innerWidth / window.innerHeight, 0.12, 1400)
+camera.rotation.order = 'YXZ'
+scene.add(camera)
+
+// --- sky dome ---
+const skyGeo = new THREE.SphereGeometry(900, 32, 18)
+{
+  const p = skyGeo.attributes.position
+  const cols = new Float32Array(p.count * 3)
+  const top = new THREE.Color('#5b7da6'), mid = new THREE.Color('#c9d1d4'), hor = new THREE.Color('#f4d3a2'), low = new THREE.Color('#b7a58d')
+  const c = new THREE.Color()
+  for (let i = 0; i < p.count; i++) {
+    const y = p.getY(i) / 900
+    if (y >= 0) c.copy(hor).lerp(top, Math.pow(Math.min(1, y * 1.45), 0.62))
+    else c.copy(hor).lerp(low, Math.min(1, -y * 2.4))
+    cols[i * 3] = c.r; cols[i * 3 + 1] = c.g; cols[i * 3 + 2] = c.b
+  }
+  skyGeo.setAttribute('color', new THREE.BufferAttribute(cols, 3))
+}
+const sky = new THREE.Mesh(skyGeo, new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.BackSide, fog: false, depthWrite: false, toneMapped: false }))
+scene.add(sky)
+
+let colliderGroup = null
+let colliderData = null
+let debugOn = false
+const views = []
+let currentViewId = null
+let lookYaw = 0, lookPitch = 0
+let sun = null
+
+function accArray(json, bin, idx) {
+  const a = json.accessors[idx], bv = json.bufferViews[a.bufferView]
+  const T = a.componentType === 5126 ? Float32Array : a.componentType === 5125 ? Uint32Array : a.componentType === 5123 ? Uint16Array : Uint8Array
+  const n = a.type === 'SCALAR' ? 1 : a.type === 'VEC2' ? 2 : a.type === 'VEC3' ? 3 : 4
+  return new T(bin, (bv.byteOffset || 0) + (a.byteOffset || 0), a.count * n)
+}
+
+async function loadStreetGlb(url) {
+  const buf = await (await fetch(url)).arrayBuffer()
+  const dv = new DataView(buf)
+  const jsonLen = dv.getUint32(12, true)
+  const json = JSON.parse(new TextDecoder().decode(new Uint8Array(buf, 20, jsonLen)))
+  const binStart = 20 + jsonLen + 8
+  const bin = buf.slice(binStart)
+  const bitmaps = await Promise.all(json.images.map((im) => {
+    const bv = json.bufferViews[im.bufferView]
+    return createImageBitmap(new Blob([new Uint8Array(bin, bv.byteOffset || 0, bv.byteLength)], { type: im.mimeType || 'image/png' }))
+  }))
+  const textures = json.textures.map((t) => {
+    const tex = new THREE.Texture(bitmaps[t.source])
+    tex.flipY = false
+    tex.colorSpace = THREE.SRGBColorSpace
+    tex.wrapS = THREE.RepeatWrapping
+    tex.wrapT = THREE.RepeatWrapping
+    tex.anisotropy = 4
+    tex.needsUpdate = true
+    return tex
+  })
+  const mats = json.materials.map((m) => {
+    const p = m.pbrMetallicRoughness || {}
+    const mat = new THREE.MeshStandardMaterial({
+      roughness: p.roughnessFactor == null ? 0.9 : p.roughnessFactor,
+      metalness: p.metallicFactor == null ? 0 : p.metallicFactor,
+      vertexColors: true,
+      side: THREE.DoubleSide,
+      name: m.name,
+    })
+    if (p.baseColorTexture) mat.map = textures[p.baseColorTexture.index]
+    if (m.emissiveFactor) {
+      mat.emissive = new THREE.Color().fromArray(m.emissiveFactor)
+      mat.emissiveIntensity = 1.0
+      if (m.emissiveTexture) mat.emissiveMap = textures[m.emissiveTexture.index]
+    }
+    return mat
+  })
+  const root = new THREE.Group()
+  root.name = json.nodes[0].name
+  for (const p of json.meshes[0].primitives) {
+    const geo = new THREE.BufferGeometry()
+    geo.setAttribute('position', new THREE.BufferAttribute(accArray(json, bin, p.attributes.POSITION), 3))
+    geo.setAttribute('normal', new THREE.BufferAttribute(accArray(json, bin, p.attributes.NORMAL), 3))
+    geo.setAttribute('uv', new THREE.BufferAttribute(accArray(json, bin, p.attributes.TEXCOORD_0), 2))
+    geo.setAttribute('color', new THREE.BufferAttribute(accArray(json, bin, p.attributes.COLOR_0), 3))
+    geo.setIndex(new THREE.BufferAttribute(accArray(json, bin, p.indices), 1))
+    geo.computeBoundingSphere()
+    const mesh = new THREE.Mesh(geo, mats[p.material])
+    mesh.castShadow = true
+    mesh.receiveShadow = true
+    root.add(mesh)
+  }
+  scene.add(root)
+}
+
+function buildColliderLines(data) {
+  const pos = [], colr = []
+  const palette = { bay: '#39c9ff', step: '#ffd166', stall: '#ff8a4c', post: '#9be36c', bollard: '#ff6bd6' }
+  const tmp = new THREE.Color()
+  function pushBox(c) {
+    const cs = Math.cos(c.yawRad), sn = Math.sin(c.yawRad)
+    const v = []
+    for (const sy of [-1, 1]) for (const sz of [-1, 1]) for (const sx of [-1, 1]) {
+      const lx = sx * c.halfExtents[0], ly = sy * c.halfExtents[1], lz = sz * c.halfExtents[2]
+      v.push([c.center[0] + lx * cs + lz * sn, c.center[1] + ly, c.center[2] - lx * sn + lz * cs])
+    }
+    const E = [[0, 1], [1, 3], [3, 2], [2, 0], [4, 5], [5, 7], [7, 6], [6, 4], [0, 4], [1, 5], [2, 6], [3, 7]]
+    tmp.set(palette[c.kind] || '#ffffff')
+    for (const e of E) {
+      pos.push(v[e[0]][0], v[e[0]][1], v[e[0]][2], v[e[1]][0], v[e[1]][1], v[e[1]][2])
+      colr.push(tmp.r, tmp.g, tmp.b, tmp.r, tmp.g, tmp.b)
+    }
+  }
+  for (const c of data.colliders) pushBox(c)
+  // portal clearance frames (lane width x portal height at clearance centre s)
+  tmp.set('#5dff9c')
+  for (const o of data.openings) {
+    const cs = Math.cos(o.yawRad), sn = Math.sin(o.yawRad)
+    const yBase = o.worldCenter[1]
+    const hw = data.lane.halfWidthM
+    // opening frame spans the lane across local Z (lane width along right normal); local X = tangent
+    const pt = (lx, ly, lz) => [o.worldCenter[0] + lx * cs + lz * sn, yBase + ly, o.worldCenter[2] - lx * sn + lz * cs]
+    const corners = [pt(0, 0, -hw), pt(0, 0, hw), pt(0, o.portalHeightM, hw), pt(0, o.portalHeightM, -hw)]
+    for (let i = 0; i < 4; i++) {
+      const a = corners[i], b = corners[(i + 1) % 4]
+      pos.push(a[0], a[1], a[2], b[0], b[1], b[2])
+      colr.push(tmp.r, tmp.g, tmp.b, tmp.r, tmp.g, tmp.b)
+    }
+  }
+  const geo = new THREE.BufferGeometry()
+  geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3))
+  geo.setAttribute('color', new THREE.Float32BufferAttribute(colr, 3))
+  const mat = new THREE.LineBasicMaterial({ vertexColors: true, transparent: true, opacity: 0.92, depthTest: false })
+  const lines = new THREE.LineSegments(geo, mat)
+  lines.renderOrder = 999
+  lines.visible = false
+  scene.add(lines)
+  return lines
+}
+
+function setView(id) {
+  const v = views.find((x) => x.id === id) || views[0]
+  if (!v) return
+  currentViewId = v.id
+  camera.position.set(v.position[0], v.position[1], v.position[2])
+  const dir = new THREE.Vector3(v.target[0] - v.position[0], v.target[1] - v.position[1], v.target[2] - v.position[2]).normalize()
+  lookYaw = Math.atan2(-dir.x, -dir.z)
+  lookPitch = Math.asin(Math.max(-0.99, Math.min(0.99, dir.y)))
+  camera.rotation.set(lookPitch, lookYaw, 0)
+  camera.fov = v.fov || 58
+  camera.updateProjectionMatrix()
+  document.querySelectorAll('#views button').forEach((b) => b.classList.toggle('active', b.dataset.id === v.id))
+  window.__streetView = v.id
+}
+
+function applyLook() {
+  lookPitch = Math.max(-1.15, Math.min(1.05, lookPitch))
+  camera.rotation.set(lookPitch, lookYaw, 0)
+}
+
+let dragging = false, lastX = 0, lastY = 0
+canvas.addEventListener('pointerdown', (e) => { dragging = true; lastX = e.clientX; lastY = e.clientY; try { canvas.setPointerCapture(e.pointerId) } catch (err) {} })
+canvas.addEventListener('pointermove', (e) => {
+  if (!dragging) return
+  const dx = e.clientX - lastX, dy = e.clientY - lastY
+  lastX = e.clientX; lastY = e.clientY
+  lookYaw -= dx * 0.0032
+  lookPitch -= dy * 0.0028
+  applyLook()
+})
+canvas.addEventListener('pointerup', () => { dragging = false })
+canvas.addEventListener('pointercancel', () => { dragging = false })
+canvas.addEventListener('wheel', (e) => {
+  e.preventDefault()
+  const dir = new THREE.Vector3()
+  camera.getWorldDirection(dir)
+  const step = -Math.sign(e.deltaY) * Math.min(2.2, Math.abs(e.deltaY) * 0.018)
+  camera.position.addScaledVector(dir, step)
+}, { passive: false })
+
+window.addEventListener('resize', () => {
+  camera.aspect = window.innerWidth / window.innerHeight
+  camera.updateProjectionMatrix()
+  renderer.setSize(window.innerWidth, window.innerHeight, false)
+})
+
+function syncSky() { sky.position.copy(camera.position) }
+function animate() {
+  requestAnimationFrame(animate)
+  syncSky()
+  renderer.render(scene, camera)
+}
+
+async function boot() {
+  const [manifest, layout] = await Promise.all([
+    fetch('./street-manifest.json').then((r) => r.json()),
+    fetch('./street-layout.json').then((r) => r.json()),
+  ])
+  const s = manifest.summary
+  document.getElementById('m-bays').textContent = s.bayFaces
+  document.getElementById('m-gap').textContent = s.gapBaysPerSide + '+' + s.gapBaysPerSide
+  document.getElementById('m-cov').textContent = s.coverage.anySideCoveredPct.toFixed(1) + '%'
+
+  const cX = layout.bays.reduce((n, b) => n + b.center[0], 0) / layout.bays.length
+  const cZ = layout.bays.reduce((n, b) => n + b.center[1], 0) / layout.bays.length
+  const cY = layout.bays.reduce((n, b) => n + b.groundY, 0) / layout.bays.length
+
+  scene.add(new THREE.HemisphereLight(0xc7d8ec, 0x5d4c38, 1.05))
+  sun = new THREE.DirectionalLight(0xffe2b4, 2.8)
+  sun.position.set(cX - 58, cY + 82, cZ + 68)
+  sun.target.position.set(cX, cY + 2, cZ)
+  sun.castShadow = true
+  sun.shadow.mapSize.set(2048, 2048)
+  sun.shadow.camera.left = -150; sun.shadow.camera.right = 150
+  sun.shadow.camera.top = 150; sun.shadow.camera.bottom = -150
+  sun.shadow.camera.near = 1; sun.shadow.camera.far = 460
+  sun.shadow.bias = -0.0004
+  sun.shadow.normalBias = 0.07
+  scene.add(sun); scene.add(sun.target)
+  const fill = new THREE.DirectionalLight(0x9dbde0, 0.55)
+  fill.position.set(cX + 70, cY + 38, cZ - 60)
+  scene.add(fill)
+
+  await loadStreetGlb('./street-full.glb')
+  colliderData = await fetch('./street-colliders.json').then((r) => r.json())
+  colliderGroup = buildColliderLines(colliderData)
+
+  views.push(...layout.views)
+  const box = document.getElementById('views')
+  views.forEach((v, i) => {
+    const b = document.createElement('button')
+    b.dataset.id = v.id
+    b.innerHTML = '<span class="n">' + String(i + 1).padStart(2, '0') + '</span>' + v.label
+    b.addEventListener('click', () => setView(v.id))
+    box.appendChild(b)
+  })
+
+  const params = new URLSearchParams(location.search)
+  const wanted = params.get('view') || manifest.viewer.defaultView || 'street'
+  setView(wanted)
+
+  const cb = document.getElementById('cbdebug')
+  const applyDebug = (on) => { debugOn = on; if (colliderGroup) colliderGroup.visible = on; cb.checked = on; window.__streetDebug = on }
+  cb.addEventListener('change', () => applyDebug(cb.checked))
+  if (params.get('debug') === '1') applyDebug(true)
+
+  window.__streetSetView = setView
+  window.__streetSetDebug = applyDebug
+  window.__streetManifest = manifest
+  window.__streetLayout = layout
+
+  syncSky()
+  renderer.compile(scene, camera)
+  renderer.render(scene, camera)
+  document.getElementById('loading').classList.add('hide')
+  animate()
+  window.__streetReady = true
+}
+
+boot().catch((err) => {
+  console.error(err)
+  const el = document.getElementById('loading')
+  el.textContent = '载入失败: ' + err.message
+  window.__streetError = String(err)
+})
+</script>
+</body>
+</html>

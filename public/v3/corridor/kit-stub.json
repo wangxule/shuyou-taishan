@@ -1,0 +1,68 @@
+{
+ "schemaVersion": "m11-corridor-kit-stub-1.0",
+ "status": "STUB — schema only, no assets generated",
+ "anchorFrame": {
+  "sM": "distance along corridor (same s as profile arrays)",
+  "lateralM": "signed offset from centerline (normal = (-tz, tx))",
+  "y": "profile y(s) + crossSectionDy(lateral)"
+ },
+ "kits": {
+  "balustrade": {
+   "description": "stone handrail / 望柱栏杆",
+   "lateralM": 2.55,
+   "heightM": 1.05,
+   "moduleM": 1.8,
+   "sides": [
+    "left",
+    "right"
+   ],
+   "estCount": 709,
+   "appears": "十八盘 both sides"
+  },
+  "stone_rail": {
+   "description": "low kerb stone",
+   "lateralM": 2.6,
+   "heightM": 0.45,
+   "moduleM": 1.5,
+   "estCount": 2600
+  },
+  "retaining_wall": {
+   "description": "retaining wall on downhill side",
+   "lateralM": [
+    3.2,
+    6.5
+   ],
+   "heightM": "1-3",
+   "moduleM": 3
+  },
+  "tree": {
+   "description": "pine / cypress (see M10 duisongshan reground)",
+   "lateralM": [
+    4.5,
+    9
+   ],
+   "spacingM": 6,
+   "estCount": 600
+  },
+  "rock": {
+   "description": "boulders / inscriptions",
+   "lateralM": [
+    4,
+    9
+   ],
+   "spacingM": 15,
+   "estCount": 200
+  }
+ },
+ "placeholderSlots": [
+  {
+   "id": "shibapan-rails",
+   "kit": "balustrade",
+   "sFrom": 8251.5,
+   "sTo": 8890.1,
+   "side": "both",
+   "count": 709
+  }
+ ],
+ "placementRule": "instance anchor = {kit, s, lateral, yawOffsetDeg, scale}; y from corridor heightSampler at (s,lateral); do not cross the walkable 4.6 m road."
+}

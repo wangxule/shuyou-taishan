@@ -1,0 +1,65 @@
+# M11-B1 高精度御道全廊道生成（task-53）
+
+> 状态：**B1 完成**。全 10.41 km 红门御道 corridor mesh（66 chunks，1 m 行 + 十八盘每级 2 行）生成 + 验证；
+> **未接 runtime，未改 M10**（public/v2、scripts/v2、data/v2 未动）。timebox 30 min。
+> 产物：`public/v3/corridor/`（66 GLB + manifest/profile/qa/kit-stub/viewer），`scripts/v3/build-corridor.mjs`，
+> 截图 `docs/v2/screenshots/m11-corridor-*.png`。B0 的 `public/v3/corridor-demo/` 保留不动（旧 demo）。
+
+## 1. 结果（QA 13/13 PASS）
+
+| 指标 | 值 |
+|---|---|
+| 覆盖 | 全中心线 s 0 → 10,412.2 m（红门御道）、66 chunks（row-based ~200 行/chunk，约 130–200 m 视坡度） |
+| 纵向采样 | 十八盘外 **1 m/行**；十八盘 3 段内 **每级 2 行**（tread 起点/终点，run 0.33–0.56 m） |
+| 行 / 顶点 / 三角 | **13,042 行** / **170,391 verts**（含 chunk 重叠 1 行的边界拷贝）/ **312,984 tris**（30.06 tris/m） |
+| 断面 | **13 列** lats = [-6.5,-5.5,-4.5,-3.2,-2.3,-1.6,0,1.6,2.3,3.2,4.5,5.5,6.5]；石路 **4.6 m**（±2.3，路拱 0.035 m）+ 路缘 ±3.2 + 设计肩坡 0.24 m/m（到 ±6.5 降 0.81 m，**非 DEM**） |
+| 台阶 | **1633 级** = 393+767+473 ✓；stepRise 0.1747 / 0.1298 / 0.1554 m；run 0.559 / 0.345 / 0.327 m；最大行高差 0.175 m |
+| 材质/属性 | 1 PBR stone material + **COLOR_0**(岩石冷灰路面色噪声/深色 riser/路缘/土肩) + **TEXCOORD_0**（u=lat 映射 0..1, v=s/4）+ **NORMAL**（面积加权） |
+| 体量 | 66 GLB **11.34 MB** + profile 0.67 MB + manifest/qa/kit ≈ 12.05 MB（共 71 文件） |
+| bounds | min [-2373.7, 153.2, -6922.1] → max [46.6, 1534, -3.3] |
+
+残余数据事实：十八盘之外仍有非台阶陡段（最大 1 m 行高差 **1.08 m** @ s≈7563，如中天门/云步桥一带）——B1 未量化（无官方台阶数），保留平滑坡道；
+`qa.json` 的 `smooth-steep-ramps` 记录此值。可用 `stepRise` 同样办法在 B2 给这些段加台阶（需设计坡度）。
+
+## 2. 文件（`public/v3/corridor/`）
+
+- `corridor-000.glb … corridor-065.glb` — 每 chunk 一行 node（`Corridor_041_8200-8293`），primitive attributes POSITION/NORMAL/TEXCOORD_0/COLOR_0 + indices，material `yudao_stone`。
+  标准 chunk = 2613 verts / 4800 tris / 174 KB；首尾 chunk 略小（末 chunk 7 行）。
+- `manifest.json` — schemaVersion `m11-corridor-1.0`：sampling、crossSection、stairSections、counts、bounds、**chunks[]**（fromM/toM/glb/rows/verts/tris/bytes/bounds/elevation）、**heightSampler**、**physics**、profile/qa/kitStub 路径。
+- `profile.json`（674 KB）— `arrays: {s,x,y,z,tx,tz,stepIdx,zoneIdx,riser}`（13042 行）；`lats`、`crossSectionDy`、`stairSections`。
+  `y[]` = 可行走中线高度（十八盘为量化踏面；`stepIdx>=0`，`riser[i]=1` 表示 i−1→i 之间是竖直踢面）；`x,z` 中线；`tx,tz` 单位切向。
+- `qa.json` — 13 checks（rows/chunks/tri-count/verts/tris-per-m/finite/steps-1633/stair-rise/smooth-steep/contiguous/bounds/uv/no-wasted）全 ok。
+- `kit-stub.json` — 扩展 kit **schema 占位**（balustrade/stone_rail/retaining_wall/tree/rock 的 lateralM/height/module/estCount + 一个 十八盘栏杆 slot 示例；无资产）。
+- `viewer.html` — 本地 three viewer（`/v3/corridor/viewer.html?s0=8251.5&s1=8311.5`；`?all=1` 全览；import `../corridor-demo/three.module.js`）。未接 runtime。
+- 生成器：`scripts/v3/build-corridor.mjs`（约 300 行，纯 Node，无依赖新包；`node scripts/v3/build-corridor.mjs` 重建全部）。
+- 截图：`docs/v2/screenshots/m11-corridor-60m-man18-start.png`、`m11-corridor-60m-tight18.png`、`m11-corridor-full-overview.png`。
+
+## 3. Height sampler（给 runtime / physics）
+
+`profile.json` 提供精确 1-row 表：
+```
+row = interp(arrays.s, s); yC = interp(arrays.y, s); x,z = interp(arrays.x/z)
+lateral = dot((px−x, pz−z), normal), normal = (−tz, tx)
+y(s, lateral) = yC + interp(lats, crossSectionDy, lateral)   // |lateral| ≤ 6.5
+```
+- 现成「逐行表」：直接按 `s` 找 index 取 `arrays.y[i]` 即精确踏面高度（不用公式）；`riser[i]` 可判竖直面。
+- 世界点→(s,lateral)：用 profile 的 x,z 做最近点（同 trail 搜索）；1 m 间距足够。
+- 不依赖 46 m DEM（该段 DEM 与中心线 mean|Δ| 11 m）；与地形融合属于 B2 的事。
+
+## 4. Physics 如何建 collider
+
+1. **Trimesh（推荐）**：每 chunk 的 GLB POSITION+indices 直接喂给物理 trimesh（不可背面剔除 / double-sided）。
+   66 chunks、**312,984 tris**、共 11.3 MB；按 s 范围流式加载 1–3 个 chunk（每个 4800 tris）即可。
+   台阶踢面已是竖直 quad，可行走、可阻挡；路肩 ±6.5 m 外无面（需补 side wall 或直接掉下去）。
+2. **Strip/heightfield 快速 clamp**：用 profile.json 的 row → y(s,lateral)（见 §3），适合 walker 贴地：
+   每步只需最近 row 查表（O(1) 若按 s 走）；`|lateral|>3.2` 可加「不可离开道路」约束、`>6.5` 视为坠落。
+3. **建议 collider 清单**：road walkable trimesh（chunk 级）；两侧 invisible wall（lateral ±3.2）；riser 已含在 mesh 中；
+   balustrade/rock/tree 的 collision 只会来自 kit 实例（stub 里给 anchorFrame）。
+
+## 5. 已知限制 / B2 候选
+
+- 台阶仅量化十八盘 3 段（官方 1633）；其余陡段仍平滑坡（最大 1.08 m/m）。
+- 肩坡为设计楔形（非 DEM），与真实山体地形未融合（B0 证明 46 m DEM 不够；需 B2 对 M10 terrain hints 做 cut/fill 过渡）。
+- 无贴图：只有 TEXCOORD_0 + COLOR_0（顶点色含噪声/riser 变暗）；可后续给 1 张程序化石纹。
+- kit 只是 schema（balustrade est 709 / tree 600 / rock 200 等粗估），未实例化。
+- 未接 runtime / 未改 M10（lead 要求）；viewer 只是本地验证页。

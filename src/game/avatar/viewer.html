@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>泰山行者 · 云阶 — M11-D 第三人称原型</title>
+<link rel="icon" href="data:," />
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #0e1317; color: #f3eadb; font-family: "Segoe UI", "Microsoft YaHei", system-ui, sans-serif; }
+  #stage { position: fixed; inset: 0; }
+  #stage canvas { display: block; width: 100%; height: 100%; }
+  .vignette { position: fixed; inset: 0; pointer-events: none; background: radial-gradient(ellipse at 50% 42%, transparent 52%, rgba(6, 9, 12, .52) 100%); }
+  #hud { position: fixed; left: 34px; top: 30px; pointer-events: none; text-shadow: 0 1px 14px rgba(0, 0, 0, .55); }
+  .eyebrow { display: flex; align-items: center; gap: 8px; font-size: 11px; letter-spacing: .18em; text-transform: uppercase; color: #ecc789; font-weight: 600; }
+  .eyebrow i { width: 6px; height: 6px; border-radius: 50%; background: #e8b86a; box-shadow: 0 0 12px #e8b86a; }
+  h1 { margin: 10px 0 4px; font-family: "Noto Serif SC", "Songti SC", "STSong", "SimSun", serif; font-size: 40px; font-weight: 700; letter-spacing: .06em; line-height: 1.1; }
+  h1 span { font-weight: 400; color: #e8c48d; font-size: 26px; letter-spacing: .14em; margin-left: 4px; }
+  .sub { font-size: 12px; color: rgba(243, 234, 219, .66); letter-spacing: .04em; }
+  #stats { position: fixed; right: 32px; top: 30px; display: flex; gap: 6px; }
+  .stat { min-width: 88px; padding: 10px 14px 9px; border-radius: 10px; background: rgba(13, 18, 22, .52); border: 1px solid rgba(232, 184, 106, .2); backdrop-filter: blur(8px); }
+  .stat .k { display: block; font-size: 10px; letter-spacing: .14em; color: rgba(243, 234, 219, .52); text-transform: uppercase; margin-bottom: 4px; }
+  .stat b { font-size: 18px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .stat small { font-size: 11px; font-weight: 400; opacity: .6; margin-left: 2px; }
+  #stateStat b { color: #ffd791; }
+  #modes { position: fixed; left: 50%; bottom: 30px; transform: translateX(-50%); display: flex; gap: 4px; padding: 5px; border-radius: 999px; background: rgba(13, 18, 22, .62); border: 1px solid rgba(232, 184, 106, .24); backdrop-filter: blur(12px); }
+  #modes button { appearance: none; border: 0; cursor: pointer; border-radius: 999px; padding: 9px 18px; font: inherit; font-size: 13px; color: rgba(243, 234, 219, .78); background: transparent; transition: background .18s, color .18s; }
+  #modes button:hover { background: rgba(232, 184, 106, .12); color: #fff; }
+  #modes button.active { background: #e8b86a; color: #1c1710; font-weight: 600; box-shadow: 0 4px 18px rgba(232, 184, 106, .28); }
+  #modes button em { font-style: normal; opacity: .55; font-size: 10px; margin-right: 4px; }
+  #hint { position: fixed; right: 34px; bottom: 34px; font-size: 11px; color: rgba(243, 234, 219, .52); letter-spacing: .04em; text-align: right; line-height: 1.7; pointer-events: none; }
+  #credit { position: fixed; left: 34px; bottom: 32px; font-size: 10px; line-height: 1.7; color: rgba(243, 234, 219, .45); letter-spacing: .03em; pointer-events: none; max-width: 300px; }
+  #credit b { color: rgba(236, 199, 137, .78); font-weight: 500; }
+  #loading { position: fixed; inset: 0; display: grid; place-items: center; background: #0e1317; z-index: 10; transition: opacity .5s; font-family: "Noto Serif SC", "Songti SC", serif; letter-spacing: .2em; color: #e8c48d; font-size: 18px; }
+  #loading.done { opacity: 0; pointer-events: none; }
+  #msg { position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 20; }
+  @media (max-width: 900px) { h1 { font-size: 28px; } #stats { display: none; } #hint { display: none; } #credit { display: none; } #modes { bottom: 16px; } #modes button { padding: 8px 12px; font-size: 12px; } }
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<div class="vignette"></div>
+<div id="hud">
+  <div class="eyebrow"><i></i> M11-D · THIRD-PERSON AVATAR PROTOTYPE</div>
+  <h1>泰山行者<span>· 云阶</span></h1>
+  <div class="sub">KayKit Adventurers 1.0 · CC0 · 41 骨骼 · Idle / Walk / Run</div>
+</div>
+<div id="stats">
+  <div class="stat" id="stateStat"><span class="k">状态 state</span><b id="stateName">—</b></div>
+  <div class="stat"><span class="k">速度 speed</span><b id="speedVal">0.00</b><small>m/s</small></div>
+  <div class="stat"><span class="k">坡度 slope</span><b id="slopeVal">0</b><small>°</small></div>
+  <div class="stat"><span class="k">弹臂 arm</span><b id="armVal">4.6</b><small>m</small></div>
+</div>
+<div id="modes">
+  <button data-mode="idle"><em>1</em>站立</button>
+  <button data-mode="walk"><em>2</em>行走</button>
+  <button data-mode="run"><em>3</em>奔跑</button>
+  <button data-mode="steps"><em>4</em>登阶</button>
+  <button data-mode="slope"><em>5</em>上坡</button>
+</div>
+<div id="hint">拖拽环视 · 滚轮缩放 · 1–5 切换<br />弹簧臂 + 球探碰撞 · 地面吸附 · 坡度倾斜</div>
+<div id="credit"><b>泰山行者 · 云阶</b> — 源：KayKit Character Pack: Adventurers 1.0（Kay Lousberg，CC0 1.0）<br />去武器 · 仅保留 Idle / Walk / Run 三段动画 · 非商用亦无署名义务，此处自愿署名</div>
+<div id="loading">加载 泰山行者 · 云阶 …</div>
+<div id="msg"></div>
+<script type="module" src="./viewer.ts"></script>
+</body>
+</html>

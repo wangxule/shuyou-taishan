@@ -1,0 +1,467 @@
+{
+ "schemaVersion": "m11-c1-street-manifest-1.0",
+ "id": "m11-c1-street",
+ "title": "M11-C1 关帝庙→红门宫 244.9 m 双侧古风商铺街",
+ "task": "task-54",
+ "generatedAt": "2026-12-19T03:35:24.699Z",
+ "generator": "scripts/v3/build-street.mjs (kit: scripts/v3/street-kit.mjs, textures: scripts/v3/street-textures.mjs, atlas: scripts/v3/street-sign-atlas.mjs)",
+ "status": "standalone v3 asset; NOT wired into runtime; no v2/M10 files modified",
+ "segment": {
+  "name": "关帝庙 -> 红门宫 古风商铺街 (M11 Phase C)",
+  "fromS": 1652.6,
+  "toS": 1897.5,
+  "lengthM": 244.9,
+  "stops": {
+   "from": "guandimiao (s 1652.6)",
+   "to": "hongmengong (s 1897.5)"
+  },
+  "elevation": {
+   "fromY": 229,
+   "toY": 243,
+   "riseM": 14,
+   "avgGradePct": 5.72
+  }
+ },
+ "summary": {
+  "lengthM": 244.9,
+  "gapM": [
+   1682,
+   1801
+  ],
+  "gapLengthM": 119,
+  "baysPerSide": 52,
+  "bayFaces": 104,
+  "gapBaysPerSide": 28,
+  "gapFaces": 56,
+  "storeys": {
+   "one": 66,
+   "two": 38
+  },
+  "depthRangeM": [
+   6.5,
+   9.95
+  ],
+  "laneWidthM": 5.4,
+  "facadeSetbackM": 2.8,
+  "facadeToFacadeM": 11,
+  "portals": [
+   {
+    "id": "yitianmen-fang",
+    "name": "一天门坊",
+    "s": 1827,
+    "clearanceS": [
+     1825.075,
+     1828.925
+    ],
+    "widthM": 2.65,
+    "heightM": 2.8,
+    "open": true
+   },
+   {
+    "id": "kongzi-denglinchu-fang",
+    "name": "孔子登临处坊",
+    "s": 1844,
+    "clearanceS": [
+     1841.85,
+     1846.15
+    ],
+    "widthM": 3.1,
+    "heightM": 3.1,
+    "open": true
+   },
+   {
+    "id": "tianjie-fang",
+    "name": "天阶坊",
+    "s": 1861,
+    "clearanceS": [
+     1859.15,
+     1862.85
+    ],
+    "widthM": 2.5,
+    "heightM": 2.8,
+    "open": true
+   },
+   {
+    "id": "hongmen-arch",
+    "name": "红门拱洞",
+    "s": 1898,
+    "clearanceS": [
+     1892.5,
+     1897.5
+    ],
+    "widthM": 2.95,
+    "heightM": 2.6,
+    "open": true
+   }
+  ],
+  "coverage": {
+   "segmentLengthM": 244.9,
+   "builtLengthLeftM": 211.107,
+   "builtLengthRightM": 228.05,
+   "bothSidesBuiltM": 211.107,
+   "bothSidesCoveredPct": 86.2,
+   "anySideBuiltM": 228.05,
+   "anySideCoveredPct": 93.12,
+   "gapRangeM": [
+    1682,
+    1801
+   ],
+   "gapLengthM": 119,
+   "gapCoveredBothM": 119,
+   "gapCoveragePct": 100,
+   "gapCoveredAnyM": 119,
+   "gapAnyCoveragePct": 100,
+   "gapFullyCoveredBothSides": true,
+   "portalClearanceM": 16.85,
+   "switchbackLeftOpeningM": 16.943,
+   "buildableFrontageM": 211.107,
+   "buildableFrontageCoveragePct": 100,
+   "anySideOver90Pct": true,
+   "buildableOver90Pct": true,
+   "continuousFrontageOver90Pct": true,
+   "uncoveredBoth": [
+    {
+     "s0": 1825.075,
+     "s1": 1828.925,
+     "lengthM": 3.85,
+     "reason": "portal:yitianmen-fang"
+    },
+    {
+     "s0": 1841.85,
+     "s1": 1846.15,
+     "lengthM": 4.3,
+     "reason": "portal:kongzi-denglinchu-fang"
+    },
+    {
+     "s0": 1859.15,
+     "s1": 1862.85,
+     "lengthM": 3.7,
+     "reason": "portal:tianjie-fang"
+    },
+    {
+     "s0": 1871.321,
+     "s1": 1888.264,
+     "lengthM": 16.943,
+     "reason": "switchback-left-opening"
+    },
+    {
+     "s0": 1892.5,
+     "s1": 1897.5,
+     "lengthM": 5,
+     "reason": "portal:hongmen-arch"
+    }
+   ],
+   "uncoveredAny": [
+    {
+     "s0": 1825.075,
+     "s1": 1828.925,
+     "lengthM": 3.85,
+     "reason": "portal:yitianmen-fang"
+    },
+    {
+     "s0": 1841.85,
+     "s1": 1846.15,
+     "lengthM": 4.3,
+     "reason": "portal:kongzi-denglinchu-fang"
+    },
+    {
+     "s0": 1859.15,
+     "s1": 1862.85,
+     "lengthM": 3.7,
+     "reason": "portal:tianjie-fang"
+    },
+    {
+     "s0": 1892.5,
+     "s1": 1897.5,
+     "lengthM": 5,
+     "reason": "portal:hongmen-arch"
+    }
+   ],
+   "note": "红门宫前回弯段 (OSM centerline self-approach ~4.8 m < 5.4 m = 2 x lane half width): left side opened for 1871.3-1888.3 (16.96 m), right-side shop row continues; all other gaps are the 4 mandated portal clearances. Coverage over buildable frontage (244.9 - portal 16.85 - switchback 16.96 = 211.09 m) = 100%."
+  },
+  "composition": {
+   "signPlaquePerBay": 104,
+   "verticalBannerPerBay": 104,
+   "lanternPerBay": 2,
+   "lanternStrings": 9,
+   "awnings": 43,
+   "stalls": 47,
+   "stallsSkippedForCurvature": 7,
+   "trees": 32,
+   "bollards": 12
+  }
+ },
+ "files": {
+  "fullGlb": {
+   "path": "public/v3/street/street-full.glb",
+   "filename": "street-full.glb",
+   "bytes": 13894632,
+   "verts": 251208,
+   "tris": 125164,
+   "materials": 9,
+   "textures": 6,
+   "bounds": {
+    "min": [
+     -281.002,
+     228.641,
+     -1803.911
+    ],
+    "max": [
+     -172.77,
+     249.442,
+     -1564.852
+    ]
+   },
+   "node": "M11_C1_Street_Full_244p9m"
+  },
+  "gapGlb": {
+   "path": "public/v3/street/street-gap-1682-1801.glb",
+   "filename": "street-gap-1682-1801.glb",
+   "bytes": 8063952,
+   "verts": 134544,
+   "tris": 67048,
+   "materials": 9,
+   "textures": 6,
+   "bounds": {
+    "min": [
+     -252.079,
+     230.078,
+     -1720.534
+    ],
+    "max": [
+     -173.111,
+     243.961,
+     -1597.849
+    ]
+   },
+   "node": "M11_C1_Street_Gap_119m"
+  },
+  "layout": {
+   "path": "public/v3/street/street-layout.json",
+   "bytes": 72868,
+   "bays": 104
+  },
+  "colliders": {
+   "path": "public/v3/street/street-colliders.json",
+   "bytes": 210172,
+   "total": 457,
+   "byKind": {
+    "step": 208,
+    "bay": 104,
+    "post": 86,
+    "stall": 47,
+    "bollard": 12
+   }
+  },
+  "collidersGap": {
+   "path": "public/v3/street/street-colliders-gap.json",
+   "bytes": 117539,
+   "total": 258,
+   "byKind": {
+    "step": 112,
+    "bay": 56,
+    "post": 60,
+    "stall": 30
+   }
+  },
+  "textures": [
+   {
+    "path": "public/v3/street/textures/paving.png",
+    "bytes": 311485
+   },
+   {
+    "path": "public/v3/street/textures/wood.png",
+    "bytes": 72244
+   },
+   {
+    "path": "public/v3/street/textures/plaster.png",
+    "bytes": 43325
+   },
+   {
+    "path": "public/v3/street/textures/rooftile.png",
+    "bytes": 87009
+   },
+   {
+    "path": "public/v3/street/textures/window.png",
+    "bytes": 70682
+   },
+   {
+    "path": "public/v3/street/textures/signs-atlas.png",
+    "bytes": 743718
+   }
+  ],
+  "viewer": "public/v3/street/index.html",
+  "docs": "docs/v2/M11_STREET.md",
+  "screenshots": [
+   "docs/v2/screenshots/m11-street-1440.png",
+   "docs/v2/screenshots/m11-street-1440-aerial.png",
+   "docs/v2/screenshots/m11-street-1440-shop.png",
+   "docs/v2/screenshots/m11-street-1440-portal.png",
+   "docs/v2/screenshots/m11-street-1440-colliders.png"
+  ]
+ },
+ "validation": {
+  "coverageOk": true,
+  "laneClearFull": true,
+  "laneClearGap": true,
+  "laneHitSamplesFull": 0,
+  "laneHitSamplesGap": 0,
+  "minLaneEdgeClearanceM": 0.311,
+  "limitingCollider": "step-R-35-step-lo",
+  "portalsOpen": true,
+  "portalDetails": [
+   {
+    "id": "yitianmen-fang",
+    "name": "一天门坊",
+    "clearanceS": [
+     1825.075,
+     1828.925
+    ],
+    "clearanceM": 3.85,
+    "bayOverlaps": [],
+    "laneHitsInClearance": 0,
+    "open": true
+   },
+   {
+    "id": "kongzi-denglinchu-fang",
+    "name": "孔子登临处坊",
+    "clearanceS": [
+     1841.85,
+     1846.15
+    ],
+    "clearanceM": 4.3,
+    "bayOverlaps": [],
+    "laneHitsInClearance": 0,
+    "open": true
+   },
+   {
+    "id": "tianjie-fang",
+    "name": "天阶坊",
+    "clearanceS": [
+     1859.15,
+     1862.85
+    ],
+    "clearanceM": 3.7,
+    "bayOverlaps": [],
+    "laneHitsInClearance": 0,
+    "open": true
+   },
+   {
+    "id": "hongmen-arch",
+    "name": "红门拱洞",
+    "clearanceS": [
+     1892.5,
+     1897.5
+    ],
+    "clearanceM": 5,
+    "bayOverlaps": [],
+    "laneHitsInClearance": 0,
+    "open": true
+   }
+  ],
+  "bayFaceCount": 104,
+  "gapBayFaceCount": 56,
+  "checks": [
+   "gap 1682-1801 covered 100% on both sides (28 bays/side, 4.25 m module, 56 faces)",
+   "gap 1682-1801 both-side frontage 100%; full 244.9 m: both-side 86.2%, at-least-one-side 93.12%; buildable frontage (minus 4 portal clearances 16.85 m and 16.96 m switchback left opening) = 100% (>=90%)",
+   "lane |lat|<=2.7 m sampled 3 heights: zero collider hits; min lane-edge to collider clearance 0.311 m",
+   "4 portal clearances (s 1827/1844/1861/1898) contain no bay and no lane collider",
+   "GLB readback triangle counts equal builder counts for full + gap"
+  ]
+ },
+ "viewer": {
+  "entry": "public/v3/street/index.html",
+  "defaultView": "street",
+  "views": [
+   {
+    "id": "street",
+    "label": "街景 · 缺环 1682–1801",
+    "description": "human-eye view uphill inside the filled 119 m gap",
+    "position": [
+     -199.7195557061863,
+     232.22732142857143,
+     -1601.8618164096397
+    ],
+    "target": [
+     -205.07598837209304,
+     235.2389534883721,
+     -1657.3857558139537
+    ],
+    "fov": 58
+   },
+   {
+    "id": "aerial",
+    "label": "俯瞰 · 全段 244.9 m",
+    "description": "high oblique showing full double-sided street and gap",
+    "position": [
+     -231.1479782302024,
+     253.56333333333333,
+     -1561.4252396623183
+    ],
+    "target": [
+     -215.6815789473684,
+     237.60204678362572,
+     -1681.0918128654969
+    ],
+    "fov": 44
+   },
+   {
+    "id": "shop",
+    "label": "商铺近景 · 茶肆",
+    "description": "left-side tea shop facade: plaque, lattice windows, lanterns, awning, stall",
+    "position": [
+     -201.886847300832,
+     234.2414880952381,
+     -1640.5172979221136
+    ],
+    "target": [
+     -206.24053020159607,
+     234.64928571428572,
+     -1644.7267136780113
+    ],
+    "fov": 56
+   },
+   {
+    "id": "portal-yitianmen",
+    "label": "一天门坊开口 · s 1827",
+    "description": "portal clearance gap viewed from the lane before 一天门坊",
+    "position": [
+     -227.98878841192686,
+     238.49117647058824,
+     -1724.4909978276842
+    ],
+    "target": [
+     -230.98510590289126,
+     238.92204678362575,
+     -1733.5203200184712
+    ],
+    "fov": 62
+   },
+   {
+    "id": "portal-hongmen",
+    "label": "红门拱洞前 · s 1892.5–1897.5",
+    "description": "last shop row stops 5 m early to keep the 11 m deep 红门拱洞 clear",
+    "position": [
+     -246.49818181818188,
+     241.58818181818182,
+     -1781.4199999999998
+    ],
+    "target": [
+     -258.2395652173913,
+     244.50434782608696,
+     -1777.7273913043477
+    ],
+    "fov": 62
+   }
+  ],
+  "needsDevServer": "serves from public/ (e.g. Vite on 4174): /v3/street/index.html",
+  "query": "?view=street|aerial|shop|portal-yitianmen|portal-hongmen  (add &debug=1 to show collider wireframes)"
+ },
+ "screenshots": [
+  "m11-street-1440.png",
+  "m11-street-1440-aerial.png",
+  "m11-street-1440-shop.png",
+  "m11-street-1440-portal.png",
+  "m11-street-1440-colliders.png"
+ ]
+}

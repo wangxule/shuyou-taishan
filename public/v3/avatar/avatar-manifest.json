@@ -1,0 +1,76 @@
+{
+  "id": "taishan-xingzhe",
+  "name": "泰山行者 · 云阶",
+  "source": {
+    "pack": "KayKit Character Pack: Adventurers 1.0",
+    "author": "Kay Lousberg (KayKit Game Assets)",
+    "license": "CC0 1.0 Universal",
+    "licenseFile": "source/KAYKIT-LICENSE.txt",
+    "repository": "https://github.com/KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0",
+    "character": "Rogue_Hooded",
+    "sourceFile": "source/kaykit-rogue-hooded.glb",
+    "sourceSha256": "93e6e25213009952276d9cf34f5d96a243767334c66f280db0433ddfabb91545",
+    "modifications": "Dropped the 5 weapon/throwable mesh nodes; kept clips Idle/Walking_A/Running_A renamed Idle/Walk/Run; compacted unused animation accessors. Mesh, rig and texture are unmodified."
+  },
+  "file": "taishan-xingzhe.glb",
+  "bytes": 441900,
+  "sha256": "54ca828e2ba893328c4c047bc089eb2350311cc52232993afe33d8bf5c00b9e2",
+  "skeleton": {
+    "joints": 41,
+    "skinnedMeshes": [
+      "Rogue_ArmLeft",
+      "Rogue_ArmRight",
+      "Rogue_Body",
+      "Rogue_Head_Hooded",
+      "Rogue_LegLeft",
+      "Rogue_LegRight"
+    ]
+  },
+  "meshes": 12,
+  "triangles": 6035,
+  "vertices": 5586,
+  "materials": [
+    "rogue_texture"
+  ],
+  "clips": [
+    {
+      "name": "Idle",
+      "durationSec": 1.0667,
+      "channels": 123
+    },
+    {
+      "name": "Run",
+      "durationSec": 0.8,
+      "channels": 122
+    },
+    {
+      "name": "Walk",
+      "durationSec": 1.0667,
+      "channels": 123
+    }
+  ],
+  "rawAccessorBounds": {
+    "min": [
+      -0.971,
+      -1.122,
+      -0.567
+    ],
+    "max": [
+      0.971,
+      2.251,
+      1.163
+    ],
+    "note": "Raw POSITION accessor extents in skin space — not a world bbox; use the normalised 1.72 m height below."
+  },
+  "viewerNormalisation": {
+    "heightM": 1.72,
+    "note": "AvatarController measures the loaded scene Box3, scales uniformly to 1.72 m and moves the feet to local y=0, centred on x/z. Viewer measured bbox after normalisation: x ±0.742, y 0..1.72, z ±0.442 (idle pose)."
+  },
+  "rootMotion": "In-place: root-bone horizontal translation is 0 in all three clips; Run has a 0.05 m vertical bob only. The caller moves AvatarController.root.",
+  "notes": [
+    "Y-up, metres. Source KayKit characters are authored at a different unit scale; AvatarController normalises the loaded rig to 1.72 m.",
+    "Forward is +Z: the viewer front orbit (yawOffset 2.55 rad from behind) sees the face while heading is 0.293. AvatarController accepts heading in radians about +Y; modelYawOffset stays 0.",
+    "Clips kept: Idle 1.0667 s (source Idle), Walk 1.0667 s (source Walking_A), Run 0.8 s (source Running_A). All other source clips were dropped to shrink the GLB from 3.60 MB to 0.44 MB.",
+    "Straw hat (xingzheStyle.ts) is procedural and not part of this GLB."
+  ]
+}

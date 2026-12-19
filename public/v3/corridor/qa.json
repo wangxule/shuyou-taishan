@@ -1,0 +1,102 @@
+{
+ "schemaVersion": "m11-corridor-qa-1.0",
+ "generatedAt": "2026-12-19T03:22:34.999Z",
+ "ok": true,
+ "checks": [
+  {
+   "id": "rows-13042",
+   "ok": true,
+   "detail": "rows 13042 (1 m outside stairs + 2 rows per step in 十八盘)"
+  },
+  {
+   "id": "chunks-66",
+   "ok": true,
+   "detail": "chunks 66"
+  },
+  {
+   "id": "tri-count",
+   "ok": true,
+   "detail": "312984 tris == (rows-1)*(cols-1)*2"
+  },
+  {
+   "id": "verts-count",
+   "ok": true,
+   "detail": "170391 verts = rows*cols + (chunks-1)*cols shared boundary rows"
+  },
+  {
+   "id": "tris-per-m",
+   "ok": true,
+   "detail": "30.06 tris/m (1 m rows x 24 + 2 extra rows per step)"
+  },
+  {
+   "id": "finite-positions",
+   "ok": true,
+   "detail": "all positions finite"
+  },
+  {
+   "id": "steps-1633",
+   "ok": true,
+   "detail": "[{\"id\":\"man-shibapan\",\"official\":393,\"computed\":393,\"ok\":true},{\"id\":\"bujinbuman-shibapan\",\"official\":767,\"computed\":767,\"ok\":true},{\"id\":\"jin-shibapan\",\"official\":473,\"computed\":473,\"ok\":true}]"
+  },
+  {
+   "id": "stair-rise<=0.2m",
+   "ok": true,
+   "detail": "max stair row dy = 0.175 m (十八盘 stepRise 0.130-0.175)"
+  },
+  {
+   "id": "smooth-steep-ramps",
+   "ok": true,
+   "detail": "outside 十八盘 max 1 m row dy = 1.08 m at s=7563 (steep non-十八盘 sections left as smooth ramps in B1)"
+  },
+  {
+   "id": "chunk-ranges-contiguous",
+   "ok": true,
+   "detail": "chunk toM == next fromM"
+  },
+  {
+   "id": "bounds-union",
+   "ok": true,
+   "detail": "{\"min\":[-2373.7,153.2,-6922.1],\"max\":[46.6,1534,-3.3]}"
+  },
+  {
+   "id": "uv-range",
+   "ok": true,
+   "detail": "u 0..1, v = s/4 (0..2603)"
+  },
+  {
+   "id": "no-wasted-chunk",
+   "ok": true,
+   "detail": "every chunk has rows*COLS verts and >0 tris"
+  }
+ ],
+ "perZone": [
+  {
+   "id": "man-shibapan",
+   "official": 393,
+   "computed": 393,
+   "ok": true
+  },
+  {
+   "id": "bujinbuman-shibapan",
+   "official": 767,
+   "computed": 767,
+   "ok": true
+  },
+  {
+   "id": "jin-shibapan",
+   "official": 473,
+   "computed": 473,
+   "ok": true
+  }
+ ],
+ "maxRiserM": 0.175,
+ "totals": {
+  "chunks": 66,
+  "rows": 13042,
+  "verts": 170391,
+  "tris": 312984,
+  "glbBytes": 11337440,
+  "glbMB": 10.81
+ },
+ "profileBytes": 674293
+}

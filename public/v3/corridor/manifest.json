@@ -1,0 +1,2058 @@
+{
+ "schemaVersion": "m11-corridor-1.0",
+ "generatedAt": "2026-12-19T03:22:34.989Z",
+ "status": "B1 complete — standalone v3 corridor; NOT hooked to runtime",
+ "source": {
+  "centerline": "data/v2/geo/hongmen-centerline.json",
+  "lengthM": 10412.2,
+  "crs": {
+   "geographic": "EPSG:4326",
+   "projected": "EPSG:32650",
+   "zone": "50N",
+   "datum": "WGS84",
+   "local": "x=east, y=elevation above sea level, z=south; origin = data/v2/world.json origin (岱庙, easting 511195.767 / northing 4005547.405)"
+  }
+ },
+ "sampling": {
+  "baseStepM": 1,
+  "rows": 13042,
+  "columns": 13,
+  "lats": [
+   -6.5,
+   -5.5,
+   -4.5,
+   -3.2,
+   -2.3,
+   -1.6,
+   0,
+   1.6,
+   2.3,
+   3.2,
+   4.5,
+   5.5,
+   6.5
+  ],
+  "crossSectionDy": [
+   -0.807,
+   -0.567,
+   -0.327,
+   -0.015,
+   0,
+   0.018,
+   0.035,
+   0.018,
+   0,
+   -0.015,
+   -0.327,
+   -0.567,
+   -0.807
+  ]
+ },
+ "crossSection": {
+  "roadWidthM": 4.6,
+  "roadHalf": 2.3,
+  "edgeHalf": 3.2,
+  "shoulderHalf": 6.5,
+  "roadSurface": "crown 0.035 m",
+  "shoulders": "design wedge 0.24 m per m, not DEM"
+ },
+ "stairSections": [
+  {
+   "id": "man-shibapan",
+   "name": "慢十八盘",
+   "fromM": 8251.5,
+   "toM": 8471.3,
+   "steps": 393,
+   "riseM": 68.7,
+   "elevStartM": 1174.28,
+   "elevEndM": 1242.94,
+   "stepRiseM": 0.1747,
+   "runM": 0.559
+  },
+  {
+   "id": "bujinbuman-shibapan",
+   "name": "不紧不慢又十八盘",
+   "fromM": 8471.3,
+   "toM": 8735.6,
+   "steps": 767,
+   "riseM": 99.5,
+   "elevStartM": 1242.94,
+   "elevEndM": 1342.49,
+   "stepRiseM": 0.1298,
+   "runM": 0.345
+  },
+  {
+   "id": "jin-shibapan",
+   "name": "紧十八盘",
+   "fromM": 8735.6,
+   "toM": 8890.1,
+   "steps": 473,
+   "riseM": 73.5,
+   "elevStartM": 1342.49,
+   "elevEndM": 1416,
+   "stepRiseM": 0.1554,
+   "runM": 0.327
+  }
+ ],
+ "stepsOfficial": 1633,
+ "counts": {
+  "chunks": 66,
+  "rows": 13042,
+  "verts": 170391,
+  "tris": 312984,
+  "glbBytes": 11337440,
+  "trisPerMetre": 30.06
+ },
+ "bounds": {
+  "min": [
+   -2373.7,
+   153.2,
+   -6922.1
+  ],
+  "max": [
+   46.6,
+   1534,
+   -3.3
+  ]
+ },
+ "chunks": [
+  {
+   "index": 0,
+   "id": "corridor-000",
+   "glb": "v3/corridor/corridor-000.glb",
+   "fromM": 0,
+   "toM": 200,
+   "rows": 201,
+   "verts": 2613,
+   "tris": 4800,
+   "bytes": 173836,
+   "bounds": {
+    "min": [
+     -3.7,
+     153.2,
+     -158.8
+    ],
+    "max": [
+     46.6,
+     156.4,
+     -3.3
+    ]
+   },
+   "elevation": {
+    "from": 154,
+    "to": 156.4,
+    "min": 154,
+    "max": 156.4
+   }
+  },
+  {
+   "index": 1,
+   "id": "corridor-001",
+   "glb": "v3/corridor/corridor-001.glb",
+   "fromM": 200,
+   "toM": 400,
+   "rows": 201,
+   "verts": 2613,
+   "tris": 4800,
+   "bytes": 173840,
+   "bounds": {
+    "min": [
+     16.4,
+     155.6,
+     -358.4
+    ],
+    "max": [
+     43.6,
+     159.5,
+     -158.2
+    ]
+   },
+   "elevation": {
+    "from": 156.4,
+    "to": 159.49,
+    "min": 156.4,
+    "max": 159.49
+   }
+  },
+  {
+   "index": 2,
+   "id": "corridor-002",
+   "glb": "v3/corridor/corridor-002.glb",
+   "fromM": 400,
+   "toM": 600,
+   "rows": 201,
+   "verts": 2613,
+   "tris": 4800,
+   "bytes": 173840,
+   "bounds": {
+    "min": [
+     0,
+     158.7,
+     -557.9
+    ],
+    "max": [
+     29.3,
+     162.8,
+     -357.5
+    ]
+   },
+   "elevation": {
+    "from": 159.49,
+    "to": 162.77,
+    "min": 159.49,
+    "max": 162.77
+   }
+  },
+  {
+   "index": 3,
+   "id": "corridor-003",
+   "glb": "v3/corridor/corridor-003.glb",
+   "fromM": 600,
+   "toM": 800,
+   "rows": 201,
+   "verts": 2613,
+   "tris": 4800,
+   "bytes": 173840,
+   "bounds": {
+    "min": [
+     -19.1,
+     162,
+     -751.6
+    ],
+    "max": [
+     12.9,
+     172.8,
+     -556.7
+    ]
+   },
+   "elevation": {
+    "from": 162.77,
+    "to": 172.73,
+    "min": 162.77,
+    "max": 172.73
+   }
+  },
+  {
+   "index": 4,
+   "id": "corridor-004",
+   "glb": "v3/corridor/corridor-004.glb",
+   "fromM": 800,
+   "toM": 1000,
+   "rows": 201,
+   "verts": 2613,
+   "tris": 4800,
+   "bytes": 173844,
+   "bounds": {
+    "min": [
+     -56.8,
+     171.9,
+     -948.4
+    ],
+    "max": [
+     -6,
+     186.2,
+     -750.5
+    ]
+   },
+   "elevation": {
+    "from": 172.73,
+    "to": 186.18,
+    "min": 172.73,
+    "max": 186.18
+   }
+  },
+  {
+   "index": 5,
+   "id": "corridor-005",
+   "glb": "v3/corridor/corridor-005.glb",
+   "fromM": 1000,
+   "toM": 1200,
+   "rows": 201,
+   "verts": 2613,
+   "tris": 4800,
+   "bytes": 173848,
+   "bounds": {
+    "min": [
+     -122.5,
+     185.4,
+     -1137.3
+    ],
+    "max": [
+     -44.5,
+     198.9,
+     -944.4
+    ]
+   },
+   "elevation": {
+    "from": 186.18,
+    "to": 198.83,
+    "min": 186.18,
+    "max": 198.83
+   }
+  },
+  {
+   "index": 6,
+   "id": "corridor-006",
+   "glb": "v3/corridor/corridor-006.glb",
+   "fromM": 1200,
+   "toM": 1400,
+   "rows": 201,
+   "verts": 2613,
+   "tris": 4800,
+   "bytes": 173848,
+   "bounds": {
+    "min": [
+     -188.3,
+     198,
+     -1325.9
+    ],
+    "max": [
+     -110.2,
+     212.1,
+     -1133.1
+    ]
+   },
+   "elevation": {
+    "from": 198.83,
+    "to": 212.04,
+    "min": 198.83,
+    "max": 212.04
+   }
+  },
+  {
+   "index": 7,
+   "id": "corridor-007",
+   "glb": "v3/corridor/corridor-007.glb",
+   "fromM": 1400,
+   "toM": 1600,
+   "rows": 201,
+   "verts": 2613,
+   "tris": 4800,
+   "bytes": 173848,
+   "bounds": {
+    "min": [
+     -206.6,
+     211.2,
+     -1516.9
+    ],
+    "max": [
+     -175.8,
+     225.5,
+     -1322.4
+    ]
+   },
+   "elevation": {
+    "from": 212.04,
+    "to": 225.48,
+    "min": 212.04,
+    "max": 225.48
+   }
+  },
+  {
+   "index": 8,
+   "id": "corridor-008",
+   "glb": "v3/corridor/corridor-008.glb",
+   "fromM": 1600,
+   "toM": 1800,
+   "rows": 201,
+   "verts": 2613,
+   "tris": 4800,
+   "bytes": 173848,
+   "bounds": {
+    "min": [
+     -234.4,
+     224.7,
+     -1713.1
+    ],
+    "max": [
+     -192.2,
+     236.1,
+     -1516.4
+    ]
+   },
+   "elevation": {
+    "from": 225.48,
+    "to": 236.09,
+    "min": 225.48,
+    "max": 236.09
+   }
+  },
+  {
+   "index": 9,
+   "id": "corridor-009",
+   "glb": "v3/corridor/corridor-009.glb",
+   "fromM": 1800,
+   "toM": 2000,
+   "rows": 201,
+   "verts": 2613,
+   "tris": 4800,
+   "bytes": 173848,
+   "bounds": {
+    "min": [
+     -301.6,
+     235.3,
+     -1865.3
+    ],
+    "max": [
+     -218.5,
+     256,
+     -1705.3
+    ]
+   },
+   "elevation": {
+    "from": 236.09,
+    "to": 256,
+    "min": 236.09,
+    "max": 256
+   }
+  },
+  {
+   "index": 10,
+   "id": "corridor-010",
+   "glb": "v3/corridor/corridor-010.glb",
+   "fromM": 2000,
+   "toM": 2200,
+   "rows": 201,
+   "verts": 2613,
+   "tris": 4800,
+   "bytes": 173848,
+   "bounds": {
+    "min": [
+     -365.3,
+     255.2,
+     -2048.9
+    ],
+    "max": [
+     -290.1,
+     281.9,
+     -1859.3
+    ]
+   },
+   "elevation": {
+    "from": 256,
+    "to": 281.84,
+    "min": 256,
+    "max": 281.84
+   }
+  },
+  {
+   "index": 11,
+   "id": "corridor-011",
+   "glb": "v3/corridor/corridor-011.glb",
+   "fromM": 2200,
+   "toM": 2400,
+   "rows": 201,
+   "verts": 2613,
+   "tris": 4800,
+   "bytes": 173848,
+   "bounds": {
+    "min": [
+     -445.3,
+     281,
+     -2224.9
+    ],
+    "max": [
+     -353.4,
+     304.4,
+     -2043.8
+    ]
+   },
+   "elevation": {
+    "from": 281.84,
+    "to": 304.33,
+    "min": 281.84,
+    "max": 304.33
+   }
+  },
+  {
+   "index": 12,
+   "id": "corridor-012",
+   "glb": "v3/corridor/corridor-012.glb",
+   "fromM": 2400,
+   "toM": 2600,
+   "rows": 201,
+   "verts": 2613,
+   "tris": 4800,
+   "bytes": 173852,
+   "bounds": {
+    "min": [
+     -547.3,
+     303.5,
+     -2388.4
+    ],
+    "max": [
+     -437.2,
+     323.6,
+     -2214.8
+    ]
+   },
+   "elevation": {
+    "from": 304.33,
+    "to": 323.58,
+    "min": 304.33,
+    "max": 323.58
+   }
+  },
+  {
+   "index": 13,
+   "id": "corridor-013",
+   "glb": "v3/corridor/corridor-013.glb",
+   "fromM": 2600,
+   "toM": 2800,
+   "rows": 201,
+   "verts": 2613,
+   "tris": 4800,
+   "bytes": 173852,
+   "bounds": {
+    "min": [
+     -626.2,
+     322.8,
+     -2567.6
+    ],
+    "max": [
+     -532.7,
+     342.4,
+     -2387.6
+    ]
+   },
+   "elevation": {
+    "from": 323.58,
+    "to": 342.32,
+    "min": 323.58,
+    "max": 342.32
+   }
+  },
+  {
+   "index": 14,
+   "id": "corridor-014",
+   "glb": "v3/corridor/corridor-014.glb",
+   "fromM": 2800,
+   "toM": 3000,
+   "rows": 201,
+   "verts": 2613,
+   "tris": 4800,
+   "bytes": 173848,
+   "bounds": {
+    "min": [
+     -702,
+     341.5,
+     -2747.4
+    ],
+    "max": [
+     -614.7,
+     361.8,
+     -2561.4
+    ]
+   },
+   "elevation": {
+    "from": 342.32,
+    "to": 361.8,
+    "min": 342.32,
+    "max": 361.8
+   }
+  },
+  {
+   "index": 15,
+   "id": "corridor-015",
+   "glb": "v3/corridor/corridor-015.glb",
+   "fromM": 3000,
+   "toM": 3200,
+   "rows": 201,
+   "verts": 2613,
+   "tris": 4800,
+   "bytes": 173852,
+   "bounds": {
+    "min": [
+     -758.8,
+     361,
+     -2938.3
+    ],
+    "max": [
+     -690.1,
+     382.2,
+     -2742.1
+    ]
+   },
+   "elevation": {
+    "from": 361.8,
+    "to": 382.12,
+    "min": 361.8,
+    "max": 382.12
+   }
+  },
+  {
+   "index": 16,
+   "id": "corridor-016",
+   "glb": "v3/corridor/corridor-016.glb",
+   "fromM": 3200,
+   "toM": 3400,
+   "rows": 201,
+   "verts": 2613,
+   "tris": 4800,
+   "bytes": 173848,
+   "bounds": {
+    "min": [
+     -797.1,
+     381.3,
+     -3127.5
+    ],
+    "max": [
+     -746.8,
+     406.7,
+     -2933.3
+    ]
+   },
+   "elevation": {
+    "from": 382.12,
+    "to": 406.64,
+    "min": 382.12,
+    "max": 406.64
+   }
+  },
+  {
+   "index": 17,
+   "id": "corridor-017",
+   "glb": "v3/corridor/corridor-017.glb",
+   "fromM": 3400,
+   "toM": 3600,
+   "rows": 201,
+   "verts": 2613,
+   "tris": 4800,
+   "bytes": 173852,
+   "bounds": {
+    "min": [
+     -800.6,
+     405.8,
+     -3311.7
+    ],
+    "max": [
+     -747.3,
+     428.7,
+     -3126
+    ]
+   },
+   "elevation": {
+    "from": 406.64,
+    "to": 428.68,
+    "min": 406.64,
+    "max": 428.68
+   }
+  },
+  {
+   "index": 18,
+   "id": "corridor-018",
+   "glb": "v3/corridor/corridor-018.glb",
+   "fromM": 3600,
+   "toM": 3800,
+   "rows": 201,
+   "verts": 2613,
+   "tris": 4800,
+   "bytes": 173852,
+   "bounds": {
+    "min": [
+     -760.4,
+     427.9,
+     -3365.5
+    ],
+    "max": [
+     -620.3,
+     451.8,
+     -3292.2
+    ]
+   },
+   "elevation": {
+    "from": 428.68,
+    "to": 451.79,
+    "min": 428.68,
+    "max": 451.79
+   }
+  },
+  {
+   "index": 19,
+   "id": "corridor-019",
+   "glb": "v3/corridor/corridor-019.glb",
+   "fromM": 3800,
+   "toM": 4000,
+   "rows": 201,
+   "verts": 2613,
+   "tris": 4800,
+   "bytes": 173852,
+   "bounds": {
+    "min": [
+     -760.4,
+     451,
+     -3367
+    ],
+    "max": [
+     -619.7,
+     472.9,
+     -3292.2
+    ]
+   },
+   "elevation": {
+    "from": 451.79,
+    "to": 472.82,
+    "min": 451.79,
+    "max": 472.82
+   }
+  },
+  {
+   "index": 20,
+   "id": "corridor-020",
+   "glb": "v3/corridor/corridor-020.glb",
+   "fromM": 4000,
+   "toM": 4200,
+   "rows": 201,
+   "verts": 2613,
+   "tris": 4800,
+   "bytes": 173852,
+   "bounds": {
+    "min": [
+     -827.5,
+     472,
+     -3315.2
+    ],
+    "max": [
+     -747.3,
+     492.7,
+     -3189.3
+    ]
+   },
+   "elevation": {
+    "from": 472.82,
+    "to": 492.64,
+    "min": 472.82,
+    "max": 492.64
+   }
+  },
+  {
+   "index": 21,
+   "id": "corridor-021",
+   "glb": "v3/corridor/corridor-021.glb",
+   "fromM": 4200,
+   "toM": 4400,
+   "rows": 201,
+   "verts": 2613,
+   "tris": 4800,
+   "bytes": 173852,
+   "bounds": {
+    "min": [
+     -899.9,
+     491.8,
+     -3430.9
+    ],
+    "max": [
+     -813.5,
+     515.9,
+     -3254.2
+    ]
+   },
+   "elevation": {
+    "from": 492.64,
+    "to": 515.91,
+    "min": 492.64,
+    "max": 515.91
+   }
+  },
+  {
+   "index": 22,
+   "id": "corridor-022",
+   "glb": "v3/corridor/corridor-022.glb",
+   "fromM": 4400,
+   "toM": 4600,
+   "rows": 201,
+   "verts": 2613,
+   "tris": 4800,
+   "bytes": 173848,
+   "bounds": {
+    "min": [
+     -950.3,
+     515.1,
+     -3594.8
+    ],
+    "max": [
+     -886.3,
+     537.4,
+     -3424.2
+    ]
+   },
+   "elevation": {
+    "from": 515.91,
+    "to": 537.37,
+    "min": 515.91,
+    "max": 537.37
+   }
+  },
+  {
+   "index": 23,
+   "id": "corridor-023",
+   "glb": "v3/corridor/corridor-023.glb",
+   "fromM": 4600,
+   "toM": 4800,
+   "rows": 201,
+   "verts": 2613,
+   "tris": 4800,
+   "bytes": 173848,
+   "bounds": {
+    "min": [
+     -996,
+     536.6,
+     -3771.5
+    ],
+    "max": [
+     -940.1,
+     562.6,
+     -3586.7
+    ]
+   },
+   "elevation": {
+    "from": 537.37,
+    "to": 562.53,
+    "min": 537.37,
+    "max": 562.53
+   }
+  },
+  {
+   "index": 24,
+   "id": "corridor-024",
+   "glb": "v3/corridor/corridor-024.glb",
+   "fromM": 4800,
+   "toM": 5000,
+   "rows": 201,
+   "verts": 2613,
+   "tris": 4800,
+   "bytes": 173848,
+   "bounds": {
+    "min": [
+     -1105.9,
+     561.7,
+     -3930.1
+    ],
+    "max": [
+     -985.1,
+     590.2,
+     -3764.4
+    ]
+   },
+   "elevation": {
+    "from": 562.53,
+    "to": 590.16,
+    "min": 562.53,
+    "max": 590.16
+   }
+  },
+  {
+   "index": 25,
+   "id": "corridor-025",
+   "glb": "v3/corridor/corridor-025.glb",
+   "fromM": 5000,
+   "toM": 5200,
+   "rows": 201,
+   "verts": 2613,
+   "tris": 4800,
+   "bytes": 173852,
+   "bounds": {
+    "min": [
+     -1214.9,
+     589.4,
+     -4096.9
+    ],
+    "max": [
+     -1093.3,
+     617.1,
+     -3926.8
+    ]
+   },
+   "elevation": {
+    "from": 590.16,
+    "to": 617.06,
+    "min": 590.16,
+    "max": 617.06
+   }
+  },
+  {
+   "index": 26,
+   "id": "corridor-026",
+   "glb": "v3/corridor/corridor-026.glb",
+   "fromM": 5200,
+   "toM": 5400,
+   "rows": 201,
+   "verts": 2613,
+   "tris": 4800,
+   "bytes": 173852,
+   "bounds": {
+    "min": [
+     -1303.6,
+     616.3,
+     -4266.2
+    ],
+    "max": [
+     -1203.4,
+     644,
+     -4091
+    ]
+   },
+   "elevation": {
+    "from": 617.06,
+    "to": 643.98,
+    "min": 617.06,
+    "max": 643.98
+   }
+  },
+  {
+   "index": 27,
+   "id": "corridor-027",
+   "glb": "v3/corridor/corridor-027.glb",
+   "fromM": 5400,
+   "toM": 5600,
+   "rows": 201,
+   "verts": 2613,
+   "tris": 4800,
+   "bytes": 173852,
+   "bounds": {
+    "min": [
+     -1407.5,
+     643.2,
+     -4434.4
+    ],
+    "max": [
+     -1293.2,
+     665.9,
+     -4258.5
+    ]
+   },
+   "elevation": {
+    "from": 643.98,
+    "to": 665.9,
+    "min": 643.98,
+    "max": 665.9
+   }
+  },
+  {
+   "index": 28,
+   "id": "corridor-028",
+   "glb": "v3/corridor/corridor-028.glb",
+   "fromM": 5600,
+   "toM": 5800,
+   "rows": 201,
+   "verts": 2613,
+   "tris": 4800,
+   "bytes": 173852,
+   "bounds": {
+    "min": [
+     -1488.2,
+     665.1,
+     -4538.4
+    ],
+    "max": [
+     -1395.1,
+     678.6,
+     -4425.2
+    ]
+   },
+   "elevation": {
+    "from": 665.9,
+    "to": 678.61,
+    "min": 665.9,
+    "max": 678.61
+   }
+  },
+  {
+   "index": 29,
+   "id": "corridor-029",
+   "glb": "v3/corridor/corridor-029.glb",
+   "fromM": 5800,
+   "toM": 6000,
+   "rows": 201,
+   "verts": 2613,
+   "tris": 4800,
+   "bytes": 173852,
+   "bounds": {
+    "min": [
+     -1476.4,
+     677.8,
+     -4644.4
+    ],
+    "max": [
+     -1405.5,
+     745.4,
+     -4526
+    ]
+   },
+   "elevation": {
+    "from": 678.61,
+    "to": 745.4,
+    "min": 678.61,
+    "max": 745.4
+   }
+  },
+  {
+   "index": 30,
+   "id": "corridor-030",
+   "glb": "v3/corridor/corridor-030.glb",
+   "fromM": 6000,
+   "toM": 6200,
+   "rows": 201,
+   "verts": 2613,
+   "tris": 4800,
+   "bytes": 173852,
+   "bounds": {
+    "min": [
+     -1459.2,
+     744.6,
+     -4838
+    ],
+    "max": [
+     -1422.8,
+     819,
+     -4643.7
+    ]
+   },
+   "elevation": {
+    "from": 745.4,
+    "to": 819,
+    "min": 745.4,
+    "max": 819
+   }
+  },
+  {
+   "index": 31,
+   "id": "corridor-031",
+   "glb": "v3/corridor/corridor-031.glb",
+   "fromM": 6200,
+   "toM": 6400,
+   "rows": 201,
+   "verts": 2613,
+   "tris": 4800,
+   "bytes": 173852,
+   "bounds": {
+    "min": [
+     -1478.8,
+     818.2,
+     -4984.2
+    ],
+    "max": [
+     -1420.6,
+     843,
+     -4838
+    ]
+   },
+   "elevation": {
+    "from": 819,
+    "to": 841.61,
+    "min": 819,
+    "max": 843
+   }
+  },
+  {
+   "index": 32,
+   "id": "corridor-032",
+   "glb": "v3/corridor/corridor-032.glb",
+   "fromM": 6400,
+   "toM": 6600,
+   "rows": 201,
+   "verts": 2613,
+   "tris": 4800,
+   "bytes": 173852,
+   "bounds": {
+    "min": [
+     -1449.1,
+     839.5,
+     -5109.7
+    ],
+    "max": [
+     -1350.6,
+     841.6,
+     -4974.5
+    ]
+   },
+   "elevation": {
+    "from": 841.61,
+    "to": 840.27,
+    "min": 840.27,
+    "max": 841.61
+   }
+  },
+  {
+   "index": 33,
+   "id": "corridor-033",
+   "glb": "v3/corridor/corridor-033.glb",
+   "fromM": 6600,
+   "toM": 6800,
+   "rows": 201,
+   "verts": 2613,
+   "tris": 4800,
+   "bytes": 173852,
+   "bounds": {
+    "min": [
+     -1467.6,
+     839.2,
+     -5238.4
+    ],
+    "max": [
+     -1395,
+     840.3,
+     -5097.4
+    ]
+   },
+   "elevation": {
+    "from": 840.27,
+    "to": 840,
+    "min": 840,
+    "max": 840.27
+   }
+  },
+  {
+   "index": 34,
+   "id": "corridor-034",
+   "glb": "v3/corridor/corridor-034.glb",
+   "fromM": 6800,
+   "toM": 7000,
+   "rows": 201,
+   "verts": 2613,
+   "tris": 4800,
+   "bytes": 173852,
+   "bounds": {
+    "min": [
+     -1488,
+     839.2,
+     -5393.9
+    ],
+    "max": [
+     -1439.5,
+     854.1,
+     -5226.6
+    ]
+   },
+   "elevation": {
+    "from": 840,
+    "to": 854.04,
+    "min": 840,
+    "max": 854.04
+   }
+  },
+  {
+   "index": 35,
+   "id": "corridor-035",
+   "glb": "v3/corridor/corridor-035.glb",
+   "fromM": 7000,
+   "toM": 7200,
+   "rows": 201,
+   "verts": 2613,
+   "tris": 4800,
+   "bytes": 173852,
+   "bounds": {
+    "min": [
+     -1572.8,
+     853.2,
+     -5534.7
+    ],
+    "max": [
+     -1472.9,
+     874.1,
+     -5392.7
+    ]
+   },
+   "elevation": {
+    "from": 854.04,
+    "to": 874.11,
+    "min": 854.04,
+    "max": 874.11
+   }
+  },
+  {
+   "index": 36,
+   "id": "corridor-036",
+   "glb": "v3/corridor/corridor-036.glb",
+   "fromM": 7200,
+   "toM": 7400,
+   "rows": 201,
+   "verts": 2613,
+   "tris": 4800,
+   "bytes": 173852,
+   "bounds": {
+    "min": [
+     -1629.2,
+     873.3,
+     -5703.7
+    ],
+    "max": [
+     -1557.2,
+     907.5,
+     -5533.9
+    ]
+   },
+   "elevation": {
+    "from": 874.11,
+    "to": 907.47,
+    "min": 874.11,
+    "max": 907.47
+   }
+  },
+  {
+   "index": 37,
+   "id": "corridor-037",
+   "glb": "v3/corridor/corridor-037.glb",
+   "fromM": 7400,
+   "toM": 7600,
+   "rows": 201,
+   "verts": 2613,
+   "tris": 4800,
+   "bytes": 173852,
+   "bounds": {
+    "min": [
+     -1737.7,
+     906.7,
+     -5766.3
+    ],
+    "max": [
+     -1608.8,
+     979.8,
+     -5695.2
+    ]
+   },
+   "elevation": {
+    "from": 907.47,
+    "to": 979.76,
+    "min": 907.47,
+    "max": 979.76
+   }
+  },
+  {
+   "index": 38,
+   "id": "corridor-038",
+   "glb": "v3/corridor/corridor-038.glb",
+   "fromM": 7600,
+   "toM": 7800,
+   "rows": 201,
+   "verts": 2613,
+   "tris": 4800,
+   "bytes": 173852,
+   "bounds": {
+    "min": [
+     -1827,
+     979,
+     -5887.9
+    ],
+    "max": [
+     -1732.9,
+     1047.3,
+     -5729.2
+    ]
+   },
+   "elevation": {
+    "from": 979.76,
+    "to": 1047.29,
+    "min": 979.76,
+    "max": 1047.29
+   }
+  },
+  {
+   "index": 39,
+   "id": "corridor-039",
+   "glb": "v3/corridor/corridor-039.glb",
+   "fromM": 7800,
+   "toM": 8000,
+   "rows": 201,
+   "verts": 2613,
+   "tris": 4800,
+   "bytes": 173852,
+   "bounds": {
+    "min": [
+     -1904.1,
+     1046.5,
+     -6070
+    ],
+    "max": [
+     -1814.3,
+     1103.8,
+     -5885.5
+    ]
+   },
+   "elevation": {
+    "from": 1047.29,
+    "to": 1103.73,
+    "min": 1047.29,
+    "max": 1103.73
+   }
+  },
+  {
+   "index": 40,
+   "id": "corridor-040",
+   "glb": "v3/corridor/corridor-040.glb",
+   "fromM": 8000,
+   "toM": 8200,
+   "rows": 201,
+   "verts": 2613,
+   "tris": 4800,
+   "bytes": 173852,
+   "bounds": {
+    "min": [
+     -2020.5,
+     1102.9,
+     -6221.8
+    ],
+    "max": [
+     -1895.1,
+     1158.9,
+     -6060.6
+    ]
+   },
+   "elevation": {
+    "from": 1103.73,
+    "to": 1158.91,
+    "min": 1103.73,
+    "max": 1158.91
+   }
+  },
+  {
+   "index": 41,
+   "id": "corridor-041",
+   "glb": "v3/corridor/corridor-041.glb",
+   "fromM": 8200,
+   "toM": 8292.9,
+   "rows": 201,
+   "verts": 2613,
+   "tris": 4800,
+   "bytes": 173856,
+   "bounds": {
+    "min": [
+     -2090.3,
+     1158.1,
+     -6279
+    ],
+    "max": [
+     -2009.8,
+     1187.2,
+     -6213
+    ]
+   },
+   "elevation": {
+    "from": 1158.91,
+    "to": 1187.21,
+    "min": 1158.91,
+    "max": 1187.21
+   }
+  },
+  {
+   "index": 42,
+   "id": "corridor-042",
+   "glb": "v3/corridor/corridor-042.glb",
+   "fromM": 8292.9,
+   "toM": 8348.8,
+   "rows": 201,
+   "verts": 2613,
+   "tris": 4800,
+   "bytes": 173856,
+   "bounds": {
+    "min": [
+     -2109.3,
+     1186.4,
+     -6332.3
+    ],
+    "max": [
+     -2078.3,
+     1204.7,
+     -6273.9
+    ]
+   },
+   "elevation": {
+    "from": 1187.21,
+    "to": 1204.68,
+    "min": 1187.21,
+    "max": 1204.68
+   }
+  },
+  {
+   "index": 43,
+   "id": "corridor-043",
+   "glb": "v3/corridor/corridor-043.glb",
+   "fromM": 8348.8,
+   "toM": 8404.7,
+   "rows": 201,
+   "verts": 2613,
+   "tris": 4800,
+   "bytes": 173852,
+   "bounds": {
+    "min": [
+     -2137.5,
+     1203.9,
+     -6374.2
+    ],
+    "max": [
+     -2094.7,
+     1222.2,
+     -6326.8
+    ]
+   },
+   "elevation": {
+    "from": 1204.68,
+    "to": 1222.15,
+    "min": 1204.68,
+    "max": 1222.15
+   }
+  },
+  {
+   "index": 44,
+   "id": "corridor-044",
+   "glb": "v3/corridor/corridor-044.glb",
+   "fromM": 8404.7,
+   "toM": 8460.7,
+   "rows": 201,
+   "verts": 2613,
+   "tris": 4800,
+   "bytes": 173852,
+   "bounds": {
+    "min": [
+     -2165.1,
+     1221.3,
+     -6419.8
+    ],
+    "max": [
+     -2127,
+     1239.7,
+     -6366.6
+    ]
+   },
+   "elevation": {
+    "from": 1222.15,
+    "to": 1239.62,
+    "min": 1222.15,
+    "max": 1239.62
+   }
+  },
+  {
+   "index": 45,
+   "id": "corridor-045",
+   "glb": "v3/corridor/corridor-045.glb",
+   "fromM": 8460.7,
+   "toM": 8499.2,
+   "rows": 201,
+   "verts": 2613,
+   "tris": 4800,
+   "bytes": 173856,
+   "bounds": {
+    "min": [
+     -2183.1,
+     1238.8,
+     -6452.9
+    ],
+    "max": [
+     -2153.1,
+     1253.5,
+     -6414.8
+    ]
+   },
+   "elevation": {
+    "from": 1239.62,
+    "to": 1253.45,
+    "min": 1239.62,
+    "max": 1253.45
+   }
+  },
+  {
+   "index": 46,
+   "id": "corridor-046",
+   "glb": "v3/corridor/corridor-046.glb",
+   "fromM": 8499.2,
+   "toM": 8533.7,
+   "rows": 201,
+   "verts": 2613,
+   "tris": 4800,
+   "bytes": 173852,
+   "bounds": {
+    "min": [
+     -2194.7,
+     1252.6,
+     -6486.3
+    ],
+    "max": [
+     -2170.5,
+     1266.5,
+     -6449.7
+    ]
+   },
+   "elevation": {
+    "from": 1253.45,
+    "to": 1266.43,
+    "min": 1253.45,
+    "max": 1266.43
+   }
+  },
+  {
+   "index": 47,
+   "id": "corridor-047",
+   "glb": "v3/corridor/corridor-047.glb",
+   "fromM": 8533.7,
+   "toM": 8568.1,
+   "rows": 201,
+   "verts": 2613,
+   "tris": 4800,
+   "bytes": 173856,
+   "bounds": {
+    "min": [
+     -2209.7,
+     1265.6,
+     -6515.2
+    ],
+    "max": [
+     -2183.3,
+     1279.4,
+     -6480.1
+    ]
+   },
+   "elevation": {
+    "from": 1266.43,
+    "to": 1279.41,
+    "min": 1266.43,
+    "max": 1279.41
+   }
+  },
+  {
+   "index": 48,
+   "id": "corridor-048",
+   "glb": "v3/corridor/corridor-048.glb",
+   "fromM": 8568.1,
+   "toM": 8602.6,
+   "rows": 201,
+   "verts": 2613,
+   "tris": 4800,
+   "bytes": 173852,
+   "bounds": {
+    "min": [
+     -2220.2,
+     1278.6,
+     -6543.6
+    ],
+    "max": [
+     -2196.9,
+     1292.4,
+     -6513.2
+    ]
+   },
+   "elevation": {
+    "from": 1279.41,
+    "to": 1292.39,
+    "min": 1279.41,
+    "max": 1292.39
+   }
+  },
+  {
+   "index": 49,
+   "id": "corridor-049",
+   "glb": "v3/corridor/corridor-049.glb",
+   "fromM": 8602.6,
+   "toM": 8637,
+   "rows": 201,
+   "verts": 2613,
+   "tris": 4800,
+   "bytes": 173856,
+   "bounds": {
+    "min": [
+     -2231.4,
+     1291.6,
+     -6574.1
+    ],
+    "max": [
+     -2205,
+     1305.4,
+     -6538.9
+    ]
+   },
+   "elevation": {
+    "from": 1292.39,
+    "to": 1305.37,
+    "min": 1292.39,
+    "max": 1305.37
+   }
+  },
+  {
+   "index": 50,
+   "id": "corridor-050",
+   "glb": "v3/corridor/corridor-050.glb",
+   "fromM": 8637,
+   "toM": 8671.5,
+   "rows": 201,
+   "verts": 2613,
+   "tris": 4800,
+   "bytes": 173856,
+   "bounds": {
+    "min": [
+     -2247.3,
+     1304.6,
+     -6605.2
+    ],
+    "max": [
+     -2219.5,
+     1318.4,
+     -6569
+    ]
+   },
+   "elevation": {
+    "from": 1305.37,
+    "to": 1318.35,
+    "min": 1305.37,
+    "max": 1318.35
+   }
+  },
+  {
+   "index": 51,
+   "id": "corridor-051",
+   "glb": "v3/corridor/corridor-051.glb",
+   "fromM": 8671.5,
+   "toM": 8706,
+   "rows": 201,
+   "verts": 2613,
+   "tris": 4800,
+   "bytes": 173852,
+   "bounds": {
+    "min": [
+     -2247.3,
+     1317.5,
+     -6634.3
+    ],
+    "max": [
+     -2226.5,
+     1331.4,
+     -6599.2
+    ]
+   },
+   "elevation": {
+    "from": 1318.35,
+    "to": 1331.33,
+    "min": 1318.35,
+    "max": 1331.33
+   }
+  },
+  {
+   "index": 52,
+   "id": "corridor-052",
+   "glb": "v3/corridor/corridor-052.glb",
+   "fromM": 8706,
+   "toM": 8740.2,
+   "rows": 201,
+   "verts": 2613,
+   "tris": 4800,
+   "bytes": 173856,
+   "bounds": {
+    "min": [
+     -2269.4,
+     1330.5,
+     -6659.2
+    ],
+    "max": [
+     -2235,
+     1344.7,
+     -6628.6
+    ]
+   },
+   "elevation": {
+    "from": 1331.33,
+    "to": 1344.67,
+    "min": 1331.33,
+    "max": 1344.67
+   }
+  },
+  {
+   "index": 53,
+   "id": "corridor-053",
+   "glb": "v3/corridor/corridor-053.glb",
+   "fromM": 8740.2,
+   "toM": 8772.8,
+   "rows": 201,
+   "verts": 2613,
+   "tris": 4800,
+   "bytes": 173852,
+   "bounds": {
+    "min": [
+     -2293.4,
+     1343.9,
+     -6681.2
+    ],
+    "max": [
+     -2262.8,
+     1360.2,
+     -6647.9
+    ]
+   },
+   "elevation": {
+    "from": 1344.67,
+    "to": 1360.21,
+    "min": 1344.67,
+    "max": 1360.21
+   }
+  },
+  {
+   "index": 54,
+   "id": "corridor-054",
+   "glb": "v3/corridor/corridor-054.glb",
+   "fromM": 8772.8,
+   "toM": 8805.5,
+   "rows": 201,
+   "verts": 2613,
+   "tris": 4800,
+   "bytes": 173852,
+   "bounds": {
+    "min": [
+     -2313,
+     1359.4,
+     -6707.4
+    ],
+    "max": [
+     -2282.8,
+     1375.8,
+     -6673.6
+    ]
+   },
+   "elevation": {
+    "from": 1360.21,
+    "to": 1375.75,
+    "min": 1360.21,
+    "max": 1375.75
+   }
+  },
+  {
+   "index": 55,
+   "id": "corridor-055",
+   "glb": "v3/corridor/corridor-055.glb",
+   "fromM": 8805.5,
+   "toM": 8838.2,
+   "rows": 201,
+   "verts": 2613,
+   "tris": 4800,
+   "bytes": 173856,
+   "bounds": {
+    "min": [
+     -2335.2,
+     1374.9,
+     -6731.1
+    ],
+    "max": [
+     -2302.8,
+     1391.3,
+     -6699.4
+    ]
+   },
+   "elevation": {
+    "from": 1375.75,
+    "to": 1391.29,
+    "min": 1375.75,
+    "max": 1391.29
+   }
+  },
+  {
+   "index": 56,
+   "id": "corridor-056",
+   "glb": "v3/corridor/corridor-056.glb",
+   "fromM": 8838.2,
+   "toM": 8870.8,
+   "rows": 201,
+   "verts": 2613,
+   "tris": 4800,
+   "bytes": 173856,
+   "bounds": {
+    "min": [
+     -2355.9,
+     1390.5,
+     -6750.5
+    ],
+    "max": [
+     -2327.4,
+     1406.9,
+     -6720.8
+    ]
+   },
+   "elevation": {
+    "from": 1391.29,
+    "to": 1406.83,
+    "min": 1391.29,
+    "max": 1406.83
+   }
+  },
+  {
+   "index": 57,
+   "id": "corridor-057",
+   "glb": "v3/corridor/corridor-057.glb",
+   "fromM": 8870.8,
+   "toM": 8972.1,
+   "rows": 201,
+   "verts": 2613,
+   "tris": 4800,
+   "bytes": 173856,
+   "bounds": {
+    "min": [
+     -2373.7,
+     1406,
+     -6798.8
+    ],
+    "max": [
+     -2340.6,
+     1423.7,
+     -6732.1
+    ]
+   },
+   "elevation": {
+    "from": 1406.83,
+    "to": 1423.68,
+    "min": 1406.83,
+    "max": 1423.68
+   }
+  },
+  {
+   "index": 58,
+   "id": "corridor-058",
+   "glb": "v3/corridor/corridor-058.glb",
+   "fromM": 8972.1,
+   "toM": 9172.1,
+   "rows": 201,
+   "verts": 2613,
+   "tris": 4800,
+   "bytes": 173856,
+   "bounds": {
+    "min": [
+     -2349.9,
+     1422.9,
+     -6813.3
+    ],
+    "max": [
+     -2187.4,
+     1445.5,
+     -6753.2
+    ]
+   },
+   "elevation": {
+    "from": 1423.68,
+    "to": 1445.48,
+    "min": 1423.68,
+    "max": 1445.48
+   }
+  },
+  {
+   "index": 59,
+   "id": "corridor-059",
+   "glb": "v3/corridor/corridor-059.glb",
+   "fromM": 9172.1,
+   "toM": 9372.1,
+   "rows": 201,
+   "verts": 2613,
+   "tris": 4800,
+   "bytes": 173856,
+   "bounds": {
+    "min": [
+     -2198.6,
+     1444.7,
+     -6798.8
+    ],
+    "max": [
+     -2082.8,
+     1461.2,
+     -6733.2
+    ]
+   },
+   "elevation": {
+    "from": 1445.48,
+    "to": 1461.16,
+    "min": 1445.48,
+    "max": 1461.16
+   }
+  },
+  {
+   "index": 60,
+   "id": "corridor-060",
+   "glb": "v3/corridor/corridor-060.glb",
+   "fromM": 9372.1,
+   "toM": 9572.1,
+   "rows": 201,
+   "verts": 2613,
+   "tris": 4800,
+   "bytes": 173856,
+   "bounds": {
+    "min": [
+     -2086.1,
+     1460.4,
+     -6799.1
+    ],
+    "max": [
+     -1938.5,
+     1470.9,
+     -6714.1
+    ]
+   },
+   "elevation": {
+    "from": 1461.16,
+    "to": 1470.83,
+    "min": 1461.16,
+    "max": 1470.83
+   }
+  },
+  {
+   "index": 61,
+   "id": "corridor-061",
+   "glb": "v3/corridor/corridor-061.glb",
+   "fromM": 9572.1,
+   "toM": 9772.1,
+   "rows": 201,
+   "verts": 2613,
+   "tris": 4800,
+   "bytes": 173852,
+   "bounds": {
+    "min": [
+     -1950.3,
+     1470,
+     -6763.7
+    ],
+    "max": [
+     -1872.9,
+     1482.9,
+     -6701.5
+    ]
+   },
+   "elevation": {
+    "from": 1470.83,
+    "to": 1482.9,
+    "min": 1470.83,
+    "max": 1482.9
+   }
+  },
+  {
+   "index": 62,
+   "id": "corridor-062",
+   "glb": "v3/corridor/corridor-062.glb",
+   "fromM": 9772.1,
+   "toM": 9972.1,
+   "rows": 201,
+   "verts": 2613,
+   "tris": 4800,
+   "bytes": 173856,
+   "bounds": {
+    "min": [
+     -1936.3,
+     1482.1,
+     -6850
+    ],
+    "max": [
+     -1870.3,
+     1502.5,
+     -6725.5
+    ]
+   },
+   "elevation": {
+    "from": 1482.9,
+    "to": 1502.44,
+    "min": 1482.9,
+    "max": 1502.44
+   }
+  },
+  {
+   "index": 63,
+   "id": "corridor-063",
+   "glb": "v3/corridor/corridor-063.glb",
+   "fromM": 9972.1,
+   "toM": 10172.1,
+   "rows": 201,
+   "verts": 2613,
+   "tris": 4800,
+   "bytes": 173856,
+   "bounds": {
+    "min": [
+     -1935.1,
+     1501.6,
+     -6922.1
+    ],
+    "max": [
+     -1879.4,
+     1532.9,
+     -6839.3
+    ]
+   },
+   "elevation": {
+    "from": 1502.44,
+    "to": 1532.84,
+    "min": 1502.44,
+    "max": 1532.84
+   }
+  },
+  {
+   "index": 64,
+   "id": "corridor-064",
+   "glb": "v3/corridor/corridor-064.glb",
+   "fromM": 10172.1,
+   "toM": 10372.1,
+   "rows": 201,
+   "verts": 2613,
+   "tris": 4800,
+   "bytes": 173856,
+   "bounds": {
+    "min": [
+     -1909.6,
+     1532,
+     -6888.6
+    ],
+    "max": [
+     -1727.9,
+     1533.8,
+     -6816.8
+    ]
+   },
+   "elevation": {
+    "from": 1532.84,
+    "to": 1533.75,
+    "min": 1532.84,
+    "max": 1533.75
+   }
+  },
+  {
+   "index": 65,
+   "id": "corridor-065",
+   "glb": "v3/corridor/corridor-065.glb",
+   "fromM": 10372.1,
+   "toM": 10412.2,
+   "rows": 42,
+   "verts": 546,
+   "tris": 984,
+   "bytes": 37104,
+   "bounds": {
+    "min": [
+     -1729.3,
+     1532.9,
+     -6838.6
+    ],
+    "max": [
+     -1696.8,
+     1534,
+     -6818.2
+    ]
+   },
+   "elevation": {
+    "from": 1533.75,
+    "to": 1534,
+    "min": 1533.75,
+    "max": 1534
+   }
+  }
+ ],
+ "profile": "v3/corridor/profile.json",
+ "qa": "v3/corridor/qa.json",
+ "kitStub": "v3/corridor/kit-stub.json",
+ "heightSampler": {
+  "type": "corridor-strip",
+  "source": "v3/corridor/profile.json arrays",
+  "sampleCentre": "row = interp(s) in arrays.s; y = interp(arrays.y); x,z = interp(arrays.x/z)",
+  "sampleSurface": "lateral = dot(p - (x,z), normal), normal = (-tz, tx); y(s, lateral) = interp(arrays.y) + crossSectionDy(lateral) (piecewise linear over lats)",
+  "worldToCorridor": "nearest s via the 1 m centerline (profile x,z) or the trail-like nearest search; lateral = signed perpendicular distance",
+  "stepRisers": "arrays.riser / arrays.stepIdx: table lookup by row is exact (rows duplicate s at riser boundaries)"
+ },
+ "physics": {
+  "trimesh": "use each chunk GLB POSITION + indices as triangle-mesh collider (double-sided / no backface cull): 66 chunks, 312,936 tris total; stream only chunks overlapping the walker s range.",
+  "strip": "cheap ground clamp: find nearest row i (arrays s,x,z), lateral = dot(p-c, normal), y = arrays.y[i] + crossSectionDy(lateral); valid |lateral| <= 6.5.",
+  "collidersToBuild": [
+   "road walkable surface (trimesh)",
+   "optional side walls at lateral > 3.2 (block leaving corridor)",
+   "risers already in the mesh (vertical quads)"
+  ]
+ },
+ "notes": [
+  "chunks include boundary rows on both sides (1-row overlap -> no seam)",
+  "1 PBR stone material (vertex colours + TEXCOORD_0 for a future procedural stone texture); no embedded images yet"
+ ]
+}
