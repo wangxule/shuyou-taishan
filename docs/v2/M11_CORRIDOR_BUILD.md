@@ -123,3 +123,20 @@ y(s, lateral) = yC + interp(lats, crossSectionDy, lateral)   // |lateral| ≤ 6.
 - 验证：831 props / 69,782 tris → colliders 6，triangles 611,098，ready 4.2 s；simulateFollow 60 m allG，maxLat .43；
   横移在 lateral 2.33 被栏杆挡住。截图 docs/v2/screenshots/m11r4b-shibapan-props.png、m11r4b-shibapan-60m.png；
   完整记录见 docs/v2/M11_WORLD_WALK.md。
+
+## 10. M11 r6 — 全御道剩余路段环境散点 + 云步桥桥例（task-67）
+
+- 新脚本 `scripts/v3/build-corridor-scatter-rest.mjs` → `public/v3/corridor/props-corridor-rest.glb`（7.98 MB，276,984 verts，111,176 tris）
+  + `props-corridor-rest.json`（2575 props + counts + skipped + railRuns + bridge + QA）。
+- 范围：全御道 **除去 street 1600–1910 与 十八盘 8251.5–8890.1** → [0,1600] ∪ [1910,8251.5] ∪ [8890.1,10412.2]（约 9.46 km）。
+- 内容：**pine 651、cypress 448、broadleaf 147、rock 556**（树 |lat|≥4.2，阔叶≥5.6，石 ≥3.6；其它支路 <5 m 则 skip：
+  skipped tree 569 / rock 87；朝阳洞 hairpin 7600–7660 整段排除散点），**rail 758** 件（陡坡段两侧低石栏：
+  |grade|≥20%/20 m 的 3 个区 5770–6270 / 7530–8270 / 10040–10120 → 安全跨度 `railRuns` 合计 2286 m，栏高 0.90、厚 0.20、柱距 3.2 m、|lat|=2.8）。
+- QA：**ok**；roadClearMinAbsLateralM **2.34**（>2.3 路净空）；全部 grounded（surf = profile y + crossSectionDy）。
+- **云步桥示例**（s 7356.4–7368.6，中心 7362.5）：官方桥长 **12.2 m**、宽 **4.35 m**、单孔跨度 **11.8 m**；
+  桥面直接使用 corridor 网格；新增两侧石栏（柱距 1.82 m + 压顶）、拱券 spandrel 墙、桶拱内弧（intrados）、
+  桥台（abutments）；arch springY 888.26 → crownY 891.42（rise 3.16 m）。`manifest.bridge` + `props[kind=bridge]` 记录。
+- 查看页：`/v3/corridor/props-rest-viewer.html?kit=1`（默认取 s 7340–7390 云步桥视角；支持 `&s0=&s1=&zoom=` 以及
+  focus 参数 `&cx=&cy=&cz=&dist=`）。截图：`docs/v2/screenshots/m11r6-rest-bridge.png`（桥栏近景）、
+  `m11r6-rest-rail-scatter.png`（s 5920–6000 陡坡石栏+树石）、`m11r6-rest-scatter-2600.png`（s 2580–2660 散点）。
+- 未接 runtime（grand-world 后续接线）；未动 60m/十八盘 props 与 street 文件。

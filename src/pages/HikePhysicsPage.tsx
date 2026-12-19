@@ -601,6 +601,14 @@ export function HikePhysicsPage({ area: areaParam, embedded = false, inputEnable
               return streetLane[Math.max(0, Math.min(streetLane.length - 1, i))]
             },
             corridorS: (x: number, z: number) => corridor?.sAt(x, z) ?? null,
+            profileAt: (s: number) => {
+              if (!corridor) return null
+              const a = corridor.profile.arrays
+              let lo = 0, hi = a.s.length - 1
+              while (lo < hi) { const mid = (lo + hi) >> 1; if (a.s[mid] < s) lo = mid + 1; else hi = mid }
+              const i = Math.max(0, Math.min(a.s.length - 1, lo))
+              return { s: a.s[i], x: a.x[i], y: a.y[i], z: a.z[i], tx: a.tx[i], tz: a.tz[i] }
+            },
             respawns: () => fallRespawns,
             chunkTris: () => chunkTris,
             propsTris: () => propsTris,
@@ -648,37 +656,41 @@ export function HikePhysicsPage({ area: areaParam, embedded = false, inputEnable
               }
               return st
             },
-            /** M11 r2 QA: fixed-60Hz follow run; each step steers towards the corridor tangent (plus a
-             *  small lateral-centering term + strafe so a sharp switchback does not drift to the shoulder).
-             *  Returns the path trace + final row. */
-            simulateFollow: (seconds: number) => {
+            /** M11 r6 QA: fixed-60Hz follow run, re-aimed every steerEvery steps toward a look-ahead
+             *  centreline point (handles hairpins where per-row tangents are noisy) plus a small lateral
+             *  centering bias + strafe. Returns the path trace + final row.
+             *  opts.stopAt default 8320 (the 18pan 60m QA); full route uses stopAt:10412. */
+            simulateFollow: (seconds: number, opts?: { stopAt?: number; lookAhead?: number; steerEvery?: number }) => {
               const cor = corridor
               if (!physics || !cor) return null
               let st = physics.state()
               const steps = Math.max(1, Math.round(seconds * 60))
               const trace: Array<{ t: number; s: number; y: number; lateral: number; g: boolean }> = []
-              let lastT = -1
               const a = cor.profile.arrays
-              // Re-aim from the corridor tangent every 0.5 s (30 steps): per-single-step re-aiming
-              // jittered between duplicated riser rows and stalled at s≈8269; 0.5 s tangent chunks +
-              // a small lateral-centering bias climb the whole 60 m smoothly (verified).
-              const steerEvery = 30
+              const stopAt = opts?.stopAt ?? 8320
+              const lookAhead = opts?.lookAhead ?? 3
+              const steerEvery = opts?.steerEvery ?? 6
               let yawNow = yaw
               let strafe = 0
               let info = nearestProfileRow(cor.profile, st.x, st.z)
+              const rowAtS = (s: number) => {
+                let lo = 0, hi = a.s.length - 1
+                while (lo < hi) { const mid = (lo + hi) >> 1; if (a.s[mid] < s) lo = mid + 1; else hi = mid }
+                return Math.max(0, Math.min(a.s.length - 1, lo))
+              }
               for (let i = 0; i < steps; i++) {
                 if (i % steerEvery === 0) {
                   info = nearestProfileRow(cor.profile, st.x, st.z)
-                  yawNow = Math.atan2(-a.tx[info.idx], -a.tz[info.idx]) + Math.max(-0.35, Math.min(0.35, info.lateral * 0.35))
+                  const j = rowAtS(info.s + lookAhead)
+                  yawNow = Math.atan2(-(a.x[j] - st.x), -(a.z[j] - st.z)) + Math.max(-0.3, Math.min(0.3, info.lateral * 0.15))
                   strafe = Math.max(-0.6, Math.min(0.6, -info.lateral * 0.7))
                 }
                 st = physics.step(1 / 60, { forward: 1, strafe, run: false, jump: false, yaw: yawNow })
-                const t = (i + 1) / 60
-                if (t - lastT >= 0.5) {
-                  lastT = t
-                  trace.push({ t: +t.toFixed(1), s: +info.s.toFixed(1), y: +st.y.toFixed(1), lateral: +info.lateral.toFixed(2), g: st.grounded })
+                if (i % 30 === 29) {
+                  const tr = nearestProfileRow(cor.profile, st.x, st.z)
+                  trace.push({ t: +((i + 1) / 60).toFixed(1), s: +tr.s.toFixed(1), y: +st.y.toFixed(1), lateral: +tr.lateral.toFixed(2), g: st.grounded })
+                  if (tr.s >= stopAt) break
                 }
-                if (info.s >= 8320) break
               }
               const fin = nearestProfileRow(cor.profile, st.x, st.z)
               return { s: +fin.s.toFixed(1), y: +st.y.toFixed(1), z: +st.z.toFixed(1), grounded: st.grounded, trace }
@@ -871,6 +883,8 @@ export function HikePhysicsPage({ area: areaParam, embedded = false, inputEnable
     </div>
   )
 }
+ 
+ 
  
  
  
