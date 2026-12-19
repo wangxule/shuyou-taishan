@@ -57,6 +57,8 @@ interface CameraTween {
   toTarget: THREE.Vector3
   fromFov: number
   toFov: number
+  fromNear: number
+  toNear: number
 }
 
 interface GrandRuntime {
@@ -231,12 +233,20 @@ export function GrandWorld({
       }
       orbit.addEventListener('start', onOrbitStart)
 
+      // M10: close-range station focus cameras sit only a few metres above the terrain; the wide-angle
+      // orbit camera used near=20, which clipped the whole foreground (nantianmen 'blue void'). Pull the
+      // near plane in with the focus distance (presets keep 20).
+      const nearForPose = (pose: GrandCameraPose) => {
+        const dist = Math.hypot(pose.position[0] - pose.target[0], pose.position[1] - pose.target[1], pose.position[2] - pose.target[2])
+        return Math.max(0.3, Math.min(20, dist * 0.04))
+      }
       const applyPose = (pose: GrandCameraPose, immediate: boolean) => {
         if (immediate) {
           tween = null
           camera.position.set(pose.position[0], pose.position[1], pose.position[2])
           orbit.target.set(pose.target[0], pose.target[1], pose.target[2])
           camera.fov = pose.fov
+          camera.near = nearForPose(pose)
           camera.updateProjectionMatrix()
           orbit.update()
           return
@@ -250,6 +260,8 @@ export function GrandWorld({
           toTarget: new THREE.Vector3(pose.target[0], pose.target[1], pose.target[2]),
           fromFov: camera.fov,
           toFov: pose.fov,
+          fromNear: camera.near,
+          toNear: nearForPose(pose),
         }
       }
 
@@ -422,8 +434,10 @@ export function GrandWorld({
           camera.position.lerpVectors(tween.fromPos, tween.toPos, k)
           orbit.target.lerpVectors(tween.fromTarget, tween.toTarget, k)
           const fov = tween.fromFov + (tween.toFov - tween.fromFov) * k
-          if (Math.abs(fov - camera.fov) > 1e-4) {
+          const near = tween.fromNear + (tween.toNear - tween.fromNear) * k
+          if (Math.abs(fov - camera.fov) > 1e-4 || Math.abs(near - camera.near) > 1e-4) {
             camera.fov = fov
+            camera.near = near
             camera.updateProjectionMatrix()
           }
           if (t >= 1) tween = null
@@ -621,6 +635,7 @@ export function GrandWorld({
     </div>
   )
 }
+
 
 
 

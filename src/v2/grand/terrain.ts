@@ -28,6 +28,9 @@ export interface TerrainBlendHint {
   radiusHintM: number
 }
 
+/** M10 blend rule: 'mean' = legacy weighted mean of all covering hints; 'nearest' = the closest covering hint wins. */
+export type TerrainBlendRule = 'nearest' | 'mean'
+
 /** Build the 1:1 terrain mesh (same vertex ordering and triangulation as the DEM sampler in centerline.ts) with satellite UVs.
  *  M8: optional blend hints smoothly pull the rendered DEM to anchor.baseElevationM inside radiusHintM
  *  (full weight), easing back to the raw DEM by 2 x radius. */
@@ -36,6 +39,7 @@ export function buildSatelliteTerrainGeometry(
   world: WorldData,
   corners: TerrainCorners | null,
   blend?: TerrainBlendHint[] | null,
+  blendRule: TerrainBlendRule = 'mean',
 ): THREE.BufferGeometry {
   const { width, height, heights, bbox } = terrain
   const count = width * height
@@ -105,6 +109,9 @@ export function buildSatelliteTerrainGeometry(
       if (!bucket) continue
       let weightSum = 0
       let targetSum = 0
+      let bestD = Infinity
+      let bestW = 0
+      let bestBase = 0
       for (const hint of bucket) {
         const radius = hint.radiusHintM
         const dx = x - hint.x
@@ -120,10 +127,22 @@ export function buildSatelliteTerrainGeometry(
           w = 1 - t * t * (3 - 2 * t)
         }
         if (w <= 0) continue
-        weightSum += w
-        targetSum += w * hint.baseElevationM
+        if (blendRule === 'nearest') {
+          // M10: dense overlapping hints made the weighted mean drift from every station's base.
+          // Nearest covering hint wins (tie → larger weight).
+          if (d < bestD || (d === bestD && w > bestW)) {
+            bestD = d
+            bestW = w
+            bestBase = hint.baseElevationM
+          }
+        } else {
+          weightSum += w
+          targetSum += w * hint.baseElevationM
+        }
       }
-      if (weightSum > 0) {
+      if (blendRule === 'nearest') {
+        if (bestW > 0) positions[i * 3 + 1] = y0 + (bestBase - y0) * Math.min(1, bestW)
+      } else if (weightSum > 0) {
         const w = Math.min(1, weightSum)
         positions[i * 3 + 1] = y0 + (targetSum / weightSum - y0) * w
       }
@@ -278,3 +297,4 @@ export function localToSatelliteUv(world: WorldData, corners: TerrainCorners | n
 
 
 
+ 

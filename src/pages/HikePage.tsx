@@ -43,7 +43,9 @@ export function HikePage({ initialStopId = null }: HikePageProps) {
   const tourState = useJson<TourData>(asset('v2/data/tours/hongmen.json'))
   const centerlineState = useJson<unknown>(asset('v2/data/geo/hongmen-centerline.json'))
   const trailState = useJson<{ centerlineWorld?: number[][] } | null>(asset('v2/world/trail-hike.json'))
-  const hintsState = useJson<{ anchors?: Array<{ x: number; z: number; baseElevationM: number; radiusHintM: number }> } | null>(asset('v2/world/terrain-anchors-hike.json'))
+  const hintsState = useJson<{ anchors?: Array<{ x: number; z: number; baseElevationM: number; radiusHintM: number }>; blendRule?: string } | null>(asset('v2/world/terrain-anchors-hike.json'))
+  const routeState = useJson<{ routes?: Record<string, { label?: string; dIn: number; dOut: number; points: number[][] }> } | null>(asset('v2/world/hike-route.json'))
+  const clearanceBlendRule = hintsState.data?.blendRule === 'nearest' ? ('nearest' as const) : ('mean' as const)
 
   const tour = tourState.data
   const centerline = useMemo(() => {
@@ -68,7 +70,9 @@ export function HikePage({ initialStopId = null }: HikePageProps) {
   }, [hintsState.data])
   const trailSettled = trailState.data !== null || trailState.error !== null
   const hintsSettled = hintsState.data !== null || hintsState.error !== null
-  const ready = Boolean(tour && centerline && data.world && data.terrain) && trailSettled && hintsSettled
+  const routeSettled = routeState.data !== null || routeState.error !== null
+  const hikeRoutes = routeState.data?.routes ?? null
+  const ready = Boolean(tour && centerline && data.world && data.terrain) && trailSettled && hintsSettled && routeSettled
   const loadError = data.error || tourState.error || centerlineState.error
 
   const totalM = centerline?.totalM ?? 0
@@ -224,6 +228,13 @@ export function HikePage({ initialStopId = null }: HikePageProps) {
   const section = tour
     ? tour.sections.find((item) => item.fromDistM != null && distance >= item.fromDistM && distance < (item.toDistM ?? totalM)) ?? null
     : null
+  const localRoute = useMemo(() => {
+    if (!hikeRoutes) return null
+    for (const [id, route] of Object.entries(hikeRoutes)) {
+      if (route && distance >= route.dIn && distance < route.dOut) return { id, label: route.label ?? id }
+    }
+    return null
+  }, [hikeRoutes, distance])
   const pct = totalM > 0 ? clamp((distance / totalM) * 100, 0, 100) : 0
   const canStart = ready && ready2
 
@@ -272,6 +283,8 @@ export function HikePage({ initialStopId = null }: HikePageProps) {
                 centerline={centerline}
                 trail={trail}
                 clearanceAnchors={clearanceAnchors}
+                clearanceBlendRule={clearanceBlendRule}
+                hikeRoutes={hikeRoutes}
                 stops={tour.stops}
                 initialDistance={initialDistance}
                 seekDistance={seekDistance}
@@ -320,11 +333,13 @@ export function HikePage({ initialStopId = null }: HikePageProps) {
                   <p className="hike-hud__kicker">
                     第 {String(nextStop.order).padStart(2, '0')} 站 · {nextStop.chapter}
                     {section ? ' · ' + section.name : ''}
+                    {localRoute ? ' · 站内路线' : ''}
                   </p>
                   <h2>{nextStop.name}</h2>
                   <p className="hike-hud__meta">
                     {nextRemaining <= 1 ? '已到站' : '还有 ' + fmtInt(nextRemaining) + ' m'} · 海拔 {fmtInt(elev)} m · {(distance / 1000).toFixed(2)} / {(totalM / 1000).toFixed(2)} km
                   </p>
+                  {localRoute && <p className="hike-hud__route">站内路线 · {localRoute.label}</p>}
                 </div>
               ) : null}
             </div>
@@ -442,3 +457,4 @@ export function HikePage({ initialStopId = null }: HikePageProps) {
     </main>
   )
 }
+

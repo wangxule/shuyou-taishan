@@ -83,3 +83,10 @@ now → shotIndex = floor(f*n)（或手动选镜）
   `overview 俯瞰 → slow18 推近 → shengxianfang 推近 → tight18 仰望 → lookback 回望`（source: shibapan）。
 - 全山 139 镜 / 精华 25 镜不变。实测 `#/tour?stop=nantianmen`（essence）5 镜按上述顺序、`tour-walk grand-lod0=shibapan`、console 0；`#/tour?mode=full&stop=nantianmen` 同序列。
 - 其它序列/相机解析未改；`#/tour` 6:35 默认、全山、picker 仍正常。已重拍 nantianmen 相关截图（`m9-warp2-nantianmen-*.png` 为验证帧；docs 旧 m8 nantianmen 截图代表 pre-warp）。
+
+
+## M10 terrain rebuild（10:31）后 3 站相机替换
+- chaoyangdong: overview→stele→hero→stele→hero（原 interior + cave_front 在 rebuild 后为 blank green terrain，均换 stele/hero；5 镜）；
+- wuyueduzun: aerial→hero→detail→clouds→aerial（原 group=bush filling screen）；
+- duisongshan: overlook→hero→hero_valley→inscriptions→hero（原 pines 在 pines dropped 后为空）；
+- 全山 139 / 精华 25 计数不变；详见 docs/v2/M10_HIKE_ROUTE.md §7。

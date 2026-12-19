@@ -156,7 +156,13 @@ export async function createGrandStage(options: GrandStageOptions): Promise<Gran
   atmosphere.setMood(options.mood, true)
 
   // ── satellite-draped 1:1 DEM ──
-  const geometry = buildSatelliteTerrainGeometry(terrain, world, terrainCorners, unified?.terrainAnchors ?? null)
+  const geometry = buildSatelliteTerrainGeometry(
+    terrain,
+    world,
+    terrainCorners,
+    unified?.terrainAnchors ?? null,
+    unified?.blendRule ?? 'mean',
+  )
   const material = new THREE.MeshStandardMaterial({
     color: satelliteTexture ? 0xffffff : 0x4d5a45,
     roughness: 0.97,
@@ -318,6 +324,7 @@ export async function createGrandStage(options: GrandStageOptions): Promise<Gran
 
 
 
+ 
  
  
  

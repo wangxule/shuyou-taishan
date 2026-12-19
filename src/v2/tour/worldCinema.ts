@@ -28,6 +28,29 @@ const FULL_OVERRIDES: Record<string, WorldCinemaShot[]> = {
     { camera: 'tianmen_yunti', role: '细看', source: 'shibapan' },
     { camera: 'lookback', role: '回望', source: 'shibapan' },
   ],
+  // M10 terrain rebuild (2026-12-19): flagged occluded/empty cameras replaced with safe
+  // cameras from the same stop (counts unchanged; the unsafe id is simply reused-safe).
+  chaoyangdong: [
+    { camera: 'overview', role: '俯瞰' },
+    { camera: 'stele', role: '细看' },
+    { camera: 'hero', role: '推近' },
+    { camera: 'stele', role: '细看' },
+    { camera: 'hero', role: '回望' },
+  ],
+  wuyueduzun: [
+    { camera: 'aerial', role: '俯瞰' },
+    { camera: 'hero', role: '推近' },
+    { camera: 'detail', role: '细看' },
+    { camera: 'clouds', role: '远眺' },
+    { camera: 'aerial', role: '回望' },
+  ],
+  duisongshan: [
+    { camera: 'overlook', role: '俯瞰' },
+    { camera: 'hero', role: '推近' },
+    { camera: 'hero_valley', role: '远眺' },
+    { camera: 'inscriptions', role: '细看' },
+    { camera: 'hero', role: '回望' },
+  ],
   nantianmen: [
     // M9 warp: the two nantianmen alias close cameras are distorted by the shibapan warp
     // (marble slabs / hairpin). Use safe shibapan-owner cameras only; same count (5):

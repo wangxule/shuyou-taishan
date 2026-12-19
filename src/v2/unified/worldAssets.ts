@@ -1,5 +1,6 @@
 /** M8 unified-world data: read public/v2/world/manifest.json (+ world-placement.json) and build placement-based anchors. */
 import { asset } from '../../lib/asset'
+import type { TerrainBlendRule } from '../grand/terrain'
 import { grandSitesFromSeed, loadGrandLayout, localOffsetToWorld, type GrandAnchor, type GrandFocus } from '../grand/anchors'
 
 type Rec = Record<string, unknown>
@@ -81,6 +82,8 @@ export interface UnifiedWorldAssets {
   trailPath: string | null
   /** M8 terrain blend hints (terrain-anchors.json): smooth the rendered DEM toward each anchor base. */
   terrainAnchors: TerrainAnchorHint[]
+  /** M10: blend rule from terrain-anchors.json top-level `blendRule` ('nearest' | 'mean', default 'mean'). */
+  blendRule: TerrainBlendRule
 }
 
 export interface TerrainAnchorHint {
@@ -301,9 +304,11 @@ export function loadUnifiedWorldAssets(): Promise<UnifiedWorldAssets | null> {
       if (anchors.length === 0) return null
       if (anchors.length < 26) console.warn('[unified] manifest has ' + anchors.length + '/26 stops')
       const terrainAnchors: TerrainAnchorHint[] = []
+      let blendRule: TerrainBlendRule = 'mean'
       if (hintsResponse && hintsResponse.ok) {
         try {
-          const hintsRaw = (await hintsResponse.json()) as { anchors?: unknown }
+          const hintsRaw = (await hintsResponse.json()) as { anchors?: unknown; blendRule?: unknown }
+          if (hintsRaw.blendRule === 'nearest') blendRule = 'nearest'
           if (Array.isArray(hintsRaw.anchors)) {
             for (const item of hintsRaw.anchors) {
               const r = rec(item)
@@ -326,7 +331,7 @@ export function loadUnifiedWorldAssets(): Promise<UnifiedWorldAssets | null> {
           // blend hints are optional
         }
       }
-      return { manifest, anchors, trailPath: manifest.trailPath, terrainAnchors }
+      return { manifest, anchors, trailPath: manifest.trailPath, terrainAnchors, blendRule }
     } catch (error) {
       console.warn('[unified] assets unavailable → legacy anchors:', error instanceof Error ? error.message : String(error))
       return null
@@ -334,6 +339,7 @@ export function loadUnifiedWorldAssets(): Promise<UnifiedWorldAssets | null> {
   })()
   return assetsPromise
 }
+ 
  
  
  

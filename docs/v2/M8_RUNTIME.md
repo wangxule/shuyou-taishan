@@ -137,3 +137,14 @@ Playwright 1440×900（SwiftShader）实测：
 - LOD0 阈值 lod0Radius/maxLod0 是初始值，待真实 LOD 大小/帧率观察后可调；所有数字都在 GrandWorld.tsx / WalkWorld.tsx 的 createGrandStage 参数里。
 - placement ownerZones 的 3 个 stop（shengxianfang/nantianmen→shibapan，yitianmen→hongmengong）若没有独立 lod 资产，则只有标记/相机、没有独立几何；它们的 focus 由 layout 推导。
 - 行走段 LOD0 在相机 480 m 内加载；若清理后的 LOD0 仍与地形有缝/遮挡，可把 WalkWorld 的 lod0Radius 调小或设 0（只留 26 个 LOD1 + trail）。
+
+## 8. M10 runtime 支持（nearest blend + 自适应 near + float 审计）
+
+- **blendRule: 'nearest'**：terrain-anchors.json / terrain-anchors-hike.json 顶层 blendRule（'nearest' | 'mean'，缺省 mean）。runtime 在 worldAssets loader 读取 → UnifiedWorldAssets.blendRule → stage → buildSatelliteTerrainGeometry(…, blendRule)；hike 经 HikePage→HikeWorld clearanceBlendRule 传入 hikeUnified。nearest 规则：覆盖该顶点的 hint 中取 min d 者（并列取更大 w），以其 base 和自身 w(d,r) 混合：y0+(base−y0)·min(1,w)。（地形网格 512×512 顶点上逐点求值后插值；分析采样器与渲染网格不同，float/exposure QA 必须用 world-builder 的 makeMeshBlendSampler。）
+- **自适应近裁剪面**：GrandWorld 原 camera.near=20，导致 nantianmen focus（相机 y 1408.9 ↔ 网格地形 1402.8，仅 6.1m 余量）前景整片被裁掉（“蓝洞”）。现 applyPose 里 near = clamp(|pos−target|·0.04, 0.3, 20)（tween 时插值；presets 仍 20）。验证：点南天门 → near 0.52，门楼/台阶可见；关闭选中 → near 回 ~20。
+- **float 审计**：scripts/v2/world-assets/audit-exposure-deltas.mjs [tour|hike] [--json out] 用 makeMeshBlendSampler 在 LOD0 每 60 顶点上计算 delta = y_lod0 − y_mesh；exposure = share(delta ≥ −0.2)，p5/p50/p95；flags BURIED<90 / FLOAT p50>18 / FLOAT-TAIL p95>30。输出 docs/v2/m10-exposure-deltas-{tour,hike}.json。
+- M10 首轮（nearest，未加 pedestal 前）：tour BURIED huimaling 39.3 / wangrensong 48.8 / yunbuqiao 51.0 / wuyueduzun 63.8 / tianjie 79.5 / shibapan 81.4 / kuaihuosanli 85.5 / zhongtianmen 86.7 / doumugong 87.8 / daimiao 89.0 / bixiaci 89.1；FLOAT duisongshan p50 31.8 p95 76.9；hike 变体 shibapan 62.7（其余同）。
+- 已确认：nearest 后旧 trail（analytic 采样）与 mesh-nearest 地形不符（南天门附近差 5–12m）→ world-builder 用 makeMeshBlendSampler 重建 trail；待 pedestal/topRigid 数据落地后复测 Nantianmen、tianjie 上方与 hike。
+
+- M10 定稿复测（10:31 数据，971 hints、pedestal+offset、topRigid、duisongshan 去树）：tour all 23 exposure ≥92.3（mean 97.1）；residual flags huimaling p50 21.2/p95 34、chaoyangdong p95 37、tangmoya p95 27.7；duisongshan 100 / p50 9.0 已修。hike variant 全部 ≥92.3，shibapan 93.9。tour/hike trail GLB 顶点 vs mesh 最大偏差 0.28m（已贴合）。home 南天门（near 0.77，门楼直立）、回马岭、云步桥可见；tour t=690 / hike 8431·8890 0 error。
+- 遗留：tianjie hero 视角里 天街牌坊 后面可见平坦绿色地形台地边缘（nearest 46m 网格硬边：tianjie 1442 → 南天门 1416）。已验证是地形不是 LOD0；已交 world-builder 判断是否加过渡 hint。ruden_tianji 相机 tour 未使用，可忽略。

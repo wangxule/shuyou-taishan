@@ -72,6 +72,25 @@ export function buildShibapanWarp({ anchor, layout, centerline }) {
   function nearestS(x, z) { return nearestOnPath(x, z) }
 
 
+  // M10 (lead): top/gate zone rigid blend — the centreline hairpin near 南天门 sheared the gate tower & terrace.
+  // For model s > fromS ease from the nonrigid warp into a rigid transform that pins 南天门 anchor->centreline anchor
+  // and rotates by the old-vs-new end tangent delta. Cameras at the top use the same blended map.
+  const topRigid = (() => {
+    const la = layout.anchors?.nantianmen?.position
+    if (!la) return { enabled: false, fromS: 760, fullS: 790, theta: 0, ax: 0, ay: 0, az: 0, bx: 0, by: 0, bz: 0 }
+    const aOld = localToWorld(anchor, anchor.yawDeg ?? 0, la[0], la[1], la[2])
+    const cNew = centerAt(clAnchorDist[3])
+    let i0 = wp.length - 1
+    while (i0 > 0 && cum[i0] > 770) i0--
+    const otx = wp[wp.length - 1][0] - wp[i0][0], otz = wp[wp.length - 1][2] - wp[i0][2]
+    const c1 = centerAt(clAnchorDist[3] - 30)
+    const ntx = cNew.x - c1.x, ntz = cNew.z - c1.z
+    const ol = Math.hypot(otx, otz) || 1, nl = Math.hypot(ntx, ntz) || 1
+    const theta = Math.atan2((otx * ntz - otz * ntx) / (ol * nl), (otx * ntx + otz * ntz) / (ol * nl))
+    return { enabled: true, fromS: 760, fullS: 790, theta, ax: aOld[0], ay: aOld[1], az: aOld[2], bx: cNew.x, by: cNew.y, bz: cNew.z }
+  })()
+
+
   // nearest point on model route (allow extrapolation on the first/last segment for beyond-end geometry)
   function nearestOnPath(x, z) {
     let bestD = Infinity, best = null
@@ -109,10 +128,24 @@ export function buildShibapanWarp({ anchor, layout, centerline }) {
     if (s2 <= clAnchorDist[0]) cy = 1174.3
     const ny = cy + (y - pr.y)
     const theta = Math.atan2(pr.tx * c.tz - pr.tz * c.tx, pr.tx * c.tx + pr.tz * c.tz)
-    return { x: c.x + nx * lateral, y: ny, z: c.z + nz * lateral, s: pr.s, s2, lateral, tangent: [c.tx, c.tz], theta }
+    let ox = c.x + nx * lateral, oy = ny, oz = c.z + nz * lateral, otheta = theta
+    if (topRigid.enabled && pr.s > topRigid.fromS) {
+      const w = Math.min(1, Math.max(0, (pr.s - topRigid.fromS) / (topRigid.fullS - topRigid.fromS)))
+      const sw = w * w * (3 - 2 * w)
+      const ct = Math.cos(topRigid.theta), st = Math.sin(topRigid.theta)
+      const dx = x - topRigid.ax, dz = z - topRigid.az
+      const rx = topRigid.bx + dx * ct - dz * st
+      const ry = topRigid.by + (y - topRigid.ay)
+      const rz = topRigid.bz + dx * st + dz * ct
+      ox = ox * (1 - sw) + rx * sw
+      oy = oy * (1 - sw) + ry * sw
+      oz = oz * (1 - sw) + rz * sw
+      otheta = otheta * (1 - sw) + topRigid.theta * sw
+    }
+    return { x: ox, y: oy, z: oz, s: pr.s, s2, lateral, tangent: [c.tx, c.tz], theta: otheta }
   }
 
-  return { warpPoint, nearestOnPath, mapS, modelAnchorS, clAnchorDist, sEnd, wp, cum, centerAt }
+  return { warpPoint, nearestOnPath, mapS, modelAnchorS, clAnchorDist, sEnd, wp, cum, centerAt, topRigid }
 }
 
 /** Warp POSITION (and rotate NORMAL by the local tangent delta) of a world-baked GLB in place. Returns the new bbox. */

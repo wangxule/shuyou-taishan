@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import * as THREE from 'three'
 import { terrainFrame } from '../geo'
 import { createGrandStage, type GrandStage } from '../grand/stage'
+import type { TerrainBlendRule } from '../grand/terrain'
 import { loadUnifiedWorldAssets } from '../unified/worldAssets'
 import type { HikeClearanceHint } from './terrainClearance'
 import type { TerrainCorners } from '../useV2Data'
@@ -25,6 +26,15 @@ export interface HikeTrailLine {
   cumulative: number[]
 }
 
+/** M10: station-local walk route (world xz) used inside the centerline window dIn..dOut. */
+export interface HikeRoute {
+  label?: string
+  dIn: number
+  dOut: number
+  points: number[][]
+}
+export type HikeRouteMap = Record<string, HikeRoute>
+
 export interface HikeWorldProps {
   world: WorldData
   terrain: TerrainData
@@ -34,6 +44,10 @@ export interface HikeWorldProps {
   trail?: HikeTrailLine | null
   /** Raw terrain-anchors hints for eye clearance (not the clamped worldAssets copy). */
   clearanceAnchors?: HikeClearanceHint[]
+  /** M10: blend rule from terrain-anchors-hike.json top-level blendRule ('nearest' | 'mean'). */
+  clearanceBlendRule?: TerrainBlendRule
+  /** M10 station-local routes: inside dIn..dOut follow the attraction's own gate/courtyard axis. */
+  hikeRoutes?: HikeRouteMap | null
   stops: TourStop[]
   initialDistance: number
   /** Stop-list / slider jump request (bump seq). */
@@ -68,6 +82,8 @@ export function HikeWorld({
   centerline,
   trail = null,
   clearanceAnchors = [],
+  clearanceBlendRule = 'mean',
+  hikeRoutes = null,
   stops,
   initialDistance,
   seekDistance,
@@ -146,6 +162,48 @@ export function HikeWorld({
         return { x: a[0] + (b[0] - a[0]) * f, y: a[1] + (b[1] - a[1]) * f, z: a[2] + (b[2] - a[2]) * f }
       }
 
+      // M10 station-local routes (world xz): inside a route window follow the site's own
+      // gate/courtyard axis, then rejoin the (smoothed) centerline. Elevation stays centerline.sample(d).y.
+      type RouteTable = { dIn: number; dOut: number; cum: number[]; total: number; points: number[][] }
+      const routeTables: RouteTable[] = []
+      if (hikeRoutes) {
+        for (const route of Object.values(hikeRoutes)) {
+          if (!route || !Array.isArray(route.points) || route.points.length < 2) continue
+          if (!(route.dOut > route.dIn)) continue
+          const pts = route.points.map((p) => [Number(p[0]), Number(p[1])])
+          const cum = [0]
+          for (let k = 1; k < pts.length; k += 1) {
+            cum.push(cum[k - 1] + Math.hypot(pts[k][0] - pts[k - 1][0], pts[k][1] - pts[k - 1][1]))
+          }
+          routeTables.push({ dIn: route.dIn, dOut: route.dOut, cum, total: cum[cum.length - 1], points: pts })
+        }
+      }
+      const sampleAtWorld = (d: number): { x: number; y: number; z: number } => {
+        for (const route of routeTables) {
+          if (d >= route.dIn && d < route.dOut && route.total > 0.001) {
+            const p = Math.min(1, Math.max(0, (d - route.dIn) / (route.dOut - route.dIn)))
+            const target = p * route.total
+            let lo = 0
+            let hi = route.cum.length - 2
+            let best = 0
+            while (lo <= hi) {
+              const mid = (lo + hi) >> 1
+              if (route.cum[mid] <= target) {
+                best = mid
+                lo = mid + 1
+              } else hi = mid - 1
+            }
+            const i = Math.max(0, Math.min(route.points.length - 2, best))
+            const span = route.cum[i + 1] - route.cum[i]
+            const f = span > 0 ? (target - route.cum[i]) / span : 0
+            const a = route.points[i]
+            const b = route.points[i + 1]
+            return { x: a[0] + (b[0] - a[0]) * f, y: centerline.sample(d).y, z: a[1] + (b[1] - a[1]) * f }
+          }
+        }
+        return sampleAt(d)
+      }
+
       const size = { w: width, h: height }
       const resize = () => {
         const w = Math.max(1, host.clientWidth)
@@ -201,8 +259,8 @@ export function HikeWorld({
         if (turn !== 0) yawRef.current += turn * HIKE_TURN_RATE * dt
 
         const d = distanceRef.current
-        const cur = sampleAt(d)
-        const aheadSample = sampleAt(Math.min(centerline.totalM, d + 14))
+        const cur = sampleAtWorld(d)
+        const aheadSample = sampleAtWorld(Math.min(centerline.totalM, d + 14))
         let fx = aheadSample.x - cur.x
         let fz = aheadSample.z - cur.z
         const fl = Math.hypot(fx, fz)
@@ -309,6 +367,7 @@ export function HikeWorld({
                   radiusHintM: h.radiusHintM,
                 })),
                 trailPath: 'v2/world/trail-hike.glb',
+                blendRule: clearanceBlendRule,
               }
             : null
           const created = await createGrandStage({
@@ -355,7 +414,7 @@ export function HikeWorld({
       disposed = true
       cleanup()
     }
-  }, [world, terrain, terrainCorners, centerline, trail, clearanceAnchors, stops, keysRef, yawRef, pitchRef, zoomRef])
+  }, [world, terrain, terrainCorners, centerline, trail, clearanceAnchors, clearanceBlendRule, hikeRoutes, stops, keysRef, yawRef, pitchRef, zoomRef])
 
   return (
     <div className="hike-canvas" ref={hostRef}>
@@ -374,3 +433,4 @@ export function HikeWorld({
     </div>
   )
 }
+ 
