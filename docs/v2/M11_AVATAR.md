@@ -13,7 +13,7 @@
 | 状态机 | 速度三态 | 速度三态 + **原地左右转向（根朝向补偿）** + **跳跃（显式信号或从竖直位移推断）** + 落地恢复 + 坡度/侧倾 |
 | 披风 | 无 | **9×12 verlet 布料披风**：松绿金边「泰」纹章布面、锚 `Bip01 Spine2`、随奔跑/起跳/转身/风摆动、躯干胶囊 + 地面碰撞 |
 | 斗笠 | KayKit head 骨 | 重挂 Rocketbox `Bip01_Head`（比例重调） |
-| QA / 截图 | 19 断言 / 5 图 | **26 断言 0 失败** / **8 张 1440 图 + 3×3 contact sheet** |
+| QA / 截图 | 19 断言 / 5 图 | **30 断言 0 失败** / **8 张 1440 图 + 3×3 contact sheet** |
 | 集成 | 需新接线 | `new AvatarController(gltf, {...})` / `dressXingzhe(ctrl)` / `avatar.update(dt, {...})` **签名不变，直接兼容** |
 
 ## 1. TL;DR
@@ -156,13 +156,14 @@ avatar.update(dt, { speed: st.speed, slopeRadians: slope, groundY: st.y, heading
 - 转向模式：镜头固定，角色以 1.6 rad/s 原地转 90° 后停；可看到根朝向补偿（贴近自然回旋）。
 - `window.__avatarDemo` QA API：`setMode / setOrbit / setPaused / setJumpSignal(inferred) / getSnapshot / probeCollision`。
 
-**QA**：`node scripts/v3/avatar-verify.mjs`（需 dev server；`AVATAR_VIEWER_URL` 可覆盖）→ **26 PASS / 0 FAIL，console errors 0 / warnings 0**（`scripts/v3/avatar-verify-results.json`）。覆盖：
+**QA**：`node scripts/v3/avatar-verify.mjs`（需 dev server；`AVATAR_VIEWER_URL` 可覆盖）→ **30 PASS / 0 FAIL，console errors 0 / warnings 0**（`scripts/v3/avatar-verify-results.json`）。覆盖：
 - idle 状态 / 权重 / 披风存在 / 臂长；idle→walk 淡入权重（.77/.23）；walk speed 1.5 × ts 1.003；run speed 5.6 × ts 0.959；
 - 登阶 25.2°：groundTarget 1.92 = 12×0.16（仍是踏步顶）；rootY 缓动至目标（|y−target|<0.17）；WalkSlow × ts 1.205（= speed/natural × slopeFactor）；**逐帧采样 90 帧 max ΔY=0.0202 m**；12° 坡 ts 1.1084、y 随坡；
 - Jump 显式：腾空 y>0.85、ts=1、jumpElapsed>0.18；落地恢复→Idle；**推断 Jump**（无 airborne 信号）也进入 Jump；
 - TurnLeft：state/clip、heading +、rootYaw 补偿（Δ1.09 rad @ heading 1.44）、结束 +90° 且 rootYaw===heading；TurnRight 同理 −90°；
 - 弹簧臂球探 4.90→1.7126 m 并恢复 4.90 m。
-- 性能（headless Chromium, 1440×900）：idle 约 120 fps。
+- **披风健康（v2.1 新增）**：idle 风摆 90 帧 hem 波动 0.013 m（有风、不飘走）；登阶传送后重挂正常；落地/转身后披风回到身后（bottomCenterY<0.9、maxY<1.5）。
+- 性能（headless Chromium, 1440×900）：idle 约 114–120 fps。
 
 **截图**（`docs/v2/screenshots/`，1440×900）：
 
@@ -212,5 +213,6 @@ avatar.update(dt, { speed: st.speed, slopeRadians: slope, groundY: st.y, heading
 | 披风帧数不够 / 跑偏 / 穿模 | ① 约束权重 `wA=wB=.5` 后又 ×2 → 自由-自由对每步做 2× 修正（过冲/注能）；② 帧 dt 被 clamp 到 33 ms → 低帧率步长大；③ 无 tether；④ 跳跃时把 root.y 当“地面”把布压到脚底→翻到头顶；⑤ `setMode` 传送 3 m 后披风留在原地被 tether 拉回 → 瞬间塌成披肩；⑥ 洞穴/转向时身体帧用错 | 见 §6：固定 1/60 子步、权重修正、tether、跳跃跳过地面钳制、传送重挂、heading 帧、背平面+胶囊+肩高上限、双频风。 |
 | 登阶卡顿、不连贯 | ① groundY 每级 0.16 m 瞬跳（rootY 直接等于目标）；② slope 在台阶端突跳，timeScale 抖动；③ 1.3 m/s 时台阶节奏与步幅不匹配 | ① rootY 16/s 缓动（QA 实测每帧 ΔY ≤ 0.0202 m）；② slopeRadians 8/s 阻尼；③ 登阶速度 1.0 m/s → 自动用 `WalkSlow`（natural 1.012），timeScale 1.205，步频更贴合台阶；④ 仍保留 0.16 m 目标吸附。 |
 
-- 相关 QA：26 PASS / 0 FAIL；新增/更新断言：`steps: root Y eased…`、`steps: per-frame root-Y delta stays small (<0.08 m)`、`steps: slope-aware timeScale`（用 WalkSlow 1.012）、`steps: ground target snapped…`（用 groundTargetY）。
+- 相关 QA：30 PASS / 0 FAIL（`checks.passed=30,total=30`）；新增/更新断言：`idle: cloak hem flutters in the wind`、`steps: cloak re-hangs after the mode teleport`、`jump: cloak hangs back down after landing`、`turnLeft: cloak settles back behind after the pivot`、`steps: root Y eased…`、`steps: per-frame root-Y delta stays small (<0.08 m)`、`steps: slope-aware timeScale`（用 WalkSlow 1.012）、`steps: ground target snapped…`（用 groundTargetY）。
+- 额外发现并修复：披风锚点原先在「首次初始化时的姿态」下标定（在蹲姿 re-hang 时会把肩点抬高 ~0.3 m → 披风被拖到肩上）；改为**在构造器里用 bind rest 姿态**标定 anchorLocal，再随 Spine2 骨世界矩阵走。
 - `avatar-manifest.json` version 2.1；GLB sha 更新为 `723255cb85166ac62a0a6732cb0add491cec7bcc02754402e1da2661c1870fe8`（10,609,640 B；Jump 重定向后每骨通道数 18 + pelvis translation）。

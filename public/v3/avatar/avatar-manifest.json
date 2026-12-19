@@ -196,7 +196,7 @@
   },
   "qa": {
     "script": "scripts/v3/avatar-verify.mjs",
-    "result": "26 PASS / 0 FAIL, 0 console errors, 0 warnings",
+    "result": "30 PASS / 0 FAIL, 0 console errors, 0 warnings",
     "results": "scripts/v3/avatar-verify-results.json",
     "screenshots": [
       "m11-avatar-idle-standing-1440.png",
@@ -210,8 +210,9 @@
       "m11-avatar-contact-sheet.jpg"
     ],
     "integrationSmoke": "HikePhysicsPage zero-change smoke (before its concurrent edit): W→walk/Walk 2.7 ts1.8; Shift+W→run/Run 6.0 ts1.12; ArrowLeft→turnLeft; Space→jump (inferred, 1 start); recovery→idle; 0 console errors",
-    "extra": "stair trace: 90 frames, max per-frame root-Y delta 0.02 m (was 0.16 m pops); steps use WalkSlow @ 1.0 m/s (timeScale 1.205)",
-    "note": "HikePhysicsPage.tsx had temporary TS syntax errors from another agent's concurrent edit at handoff time; this avatar work did not touch it."
+    "extra": "idle cloak flutter: 90-frame hem range 0.013 m; stair trace: 90 frames, max per-frame root-Y delta 0.02 m (was 0.16 m pops); steps use WalkSlow @ 1.0 m/s (timeScale 1.205); cloak health after jump/turn/stairs; cloak anchor calibrated from bind rest pose",
+    "note": "HikePhysicsPage.tsx had temporary TS syntax errors from another agent's concurrent edit at handoff time; this avatar work did not touch it.",
+    "checks": "checks.passed=30, total=30 (avatar-verify-results.json)"
   },
   "updatedAt": "2026-12-19",
   "revisions": [

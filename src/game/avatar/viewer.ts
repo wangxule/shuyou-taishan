@@ -881,7 +881,7 @@ interface AvatarDemoSnapshot {
   jumpElapsed: number
   rootYaw: number
   cloak: boolean
-  cloakStats?: { minY: number; maxY: number; bottomCenterY: number; topY: number }
+  cloakStats?: { minY: number; maxY: number; bottomCenterY: number; topY: number; anchorY: number; rootY: number }
   fps: number
 }
 
@@ -949,7 +949,7 @@ const api: AvatarDemoApi = {
       jumpElapsed: snap.jumpElapsed,
       rootYaw: avatar.root.rotation.y,
       cloak: avatar.cloak != null,
-      cloakStats: (avatar.cloak as { stats?: () => { minY: number; maxY: number; bottomCenterY: number; topY: number } } | null)?.stats?.(),
+      cloakStats: (avatar.cloak as { stats?: () => { minY: number; maxY: number; bottomCenterY: number; topY: number; anchorY: number; rootY: number } } | null)?.stats?.(),
       fps,
       _p: [p.x, p.z],
     } as AvatarDemoSnapshot & { _p: number[] }

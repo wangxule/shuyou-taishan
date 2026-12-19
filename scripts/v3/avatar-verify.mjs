@@ -42,8 +42,10 @@ const snap = () => page.evaluate(() => window.__avatarDemo?.getSnapshot() ?? nul
 const demo = (fn, arg) => page.evaluate(fn, arg)
 const sleep = (ms) => page.waitForTimeout(ms)
 const failures = []
+let passCount = 0
 const check = (name, cond, detail) => {
   const ok = !!cond
+  if (ok) passCount++
   if (!ok) failures.push(name + (detail ? ' :: ' + JSON.stringify(detail) : ''))
   console.log((ok ? 'PASS ' : 'FAIL ') + name + (detail ? '  ' + JSON.stringify(detail) : ''))
   return ok
@@ -87,6 +89,19 @@ try {
   check('idle: state / clip / weight', idle.state === 'idle' && idle.clip === 'Idle' && idle.speed === 0 && idle.weights.Idle > 0.99, { state: idle.state, clip: idle.clip, w: idle.weights })
   check('idle: cloak attached', idle.cloak === true, { cloak: idle.cloak })
   check('idle: camera arm 3.6 (orbit unchanged, no collision)', Math.abs(idle.armLength - 3.6) < 0.02, { arm: idle.armLength })
+  const idleCloak = await page.evaluate(() => new Promise((resolve) => {
+    const out = []
+    let n = 0
+    const tick = () => {
+      out.push(+window.__avatarDemo.getSnapshot().cloakStats.bottomCenterY.toFixed(4))
+      if (++n < 90) requestAnimationFrame(tick)
+      else resolve(out)
+    }
+    requestAnimationFrame(tick)
+  }))
+  const cloakRange = Math.max(...idleCloak) - Math.min(...idleCloak)
+  result.snapshots.idleCloakTrace = { frames: idleCloak.length, min: Math.min(...idleCloak), max: Math.max(...idleCloak), range: +cloakRange.toFixed(4) }
+  check('idle: cloak hem flutters in the wind (90-frame range 0.005–0.2 m)', cloakRange > 0.005 && cloakRange < 0.2, { range: +cloakRange.toFixed(4), frames: idleCloak.length })
   await shot('m11-avatar-idle-standing-1440.png')
   result.screenshots.push('m11-avatar-idle-standing-1440.png')
 
@@ -133,6 +148,7 @@ try {
   const stepsNatural = steps.clip === 'WalkSlow' ? 1.012 : 1.495
   const expectedStepsTs = (1.0 / stepsNatural) * (1 + (steps.slopeDegrees * Math.PI / 180) * 0.5)
   check('steps: state walk on stair slope ~25.2°', steps.state === 'walk' && Math.abs(steps.slopeDegrees - 25.2) < 0.05, { slope: steps.slopeDegrees })
+  check('steps: cloak re-hangs after the mode teleport (hem low, no flip)', steps.cloakStats && steps.cloakStats.bottomCenterY < 0.9 && steps.cloakStats.maxY < 1.52, steps.cloakStats)
   check('steps: ground target snapped to a 0.16 m stair tread top', onStepTop && stepTarget > 1.0, { target: stepTarget, y: stepY, z: steps.avatarPosition[2] })
   check('steps: root Y eased toward the tread target (no 0.16 m pop)', Math.abs(stepY - stepTarget) < 0.17, { y: stepY, target: stepTarget })
   check('steps: slope-aware timeScale = (speed/natural)*(1+slope*0.5)', Math.abs(steps.timeScale - expectedStepsTs) < 0.01, { got: steps.timeScale, expected: expectedStepsTs, clip: steps.clip })
@@ -181,6 +197,10 @@ try {
   const afterJump = await waitFor((s) => s.state === 'idle' && s.clip === 'Idle', 'jump landing recovery -> idle', 9000)
   result.snapshots.afterJump = afterJump
   check('jump: landing recovery releases to Idle', afterJump.state === 'idle', { state: afterJump.state })
+  await sleep(600)
+  const afterJumpCloak = await snap()
+  result.snapshots.afterJumpCloak = afterJumpCloak.cloakStats
+  check('jump: cloak hangs back down after landing (not bunched on the shoulders)', afterJumpCloak.cloakStats.bottomCenterY < 0.9 && afterJumpCloak.cloakStats.minY < 0.8 && afterJumpCloak.cloakStats.maxY < 1.5, afterJumpCloak.cloakStats)
 
   // --- 7. Jump with no explicit signals (fallback inference from groundY) ----
   await demo(async () => {
@@ -211,6 +231,7 @@ try {
   await sleep(350)
   const settledL = await snap()
   result.snapshots.afterTurnLeft = settledL
+  check('turnLeft: cloak settles back behind after the pivot', settledL.cloakStats.bottomCenterY < 0.9 && settledL.cloakStats.maxY < 1.5, settledL.cloakStats)
   check('turnLeft: finishes at +90° and hand-back is clean', Math.abs(settledL.heading - beforeTurn.heading - Math.PI / 2) < 0.04 && Math.abs(settledL.rootYaw - settledL.heading) < 0.03, { dHeading: settledL.heading - beforeTurn.heading, rootYaw: settledL.rootYaw, heading: settledL.heading })
 
   // --- 9. TurnRight ----------------------------------------------------------
@@ -239,6 +260,8 @@ try {
   result.snapshots.afterProbe = afterProbe
 
   result.checks = {
+    passed: passCount,
+    total: passCount + failures.length,
     consoleErrors: consoleErrors.length,
     consoleWarnings: consoleWarnings.length,
     failures,

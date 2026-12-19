@@ -122,6 +122,25 @@ export class Cloak {
           this.options.topZ + 0.075 * (2 * u - 1) * (2 * u - 1) - 0.11 * v - 0.045 * Math.sin(v * Math.PI)
       }
     }
+    // Anchor offsets come from the bind (rest) pose, not from the animation that happens
+    // to be playing at the first update: a re-hang during a crouch would otherwise
+    // calibrate the spine offset ~0.3 m too high and lift the cloth over the shoulders
+    // once the spine straightens.
+    this.avatar.root.updateMatrixWorld(true)
+    for (let c = 0; c < this.cols; c++) {
+      if (this.anchorBone) {
+        this.tmpV.set(this.rest[c * 3], this.rest[c * 3 + 1], this.rest[c * 3 + 2])
+        this.avatar.root.localToWorld(this.tmpV)
+        this.anchorBone.worldToLocal(this.tmpV)
+        this.anchorLocal[c * 3] = this.tmpV.x
+        this.anchorLocal[c * 3 + 1] = this.tmpV.y
+        this.anchorLocal[c * 3 + 2] = this.tmpV.z
+      } else {
+        this.anchorLocal[c * 3] = this.rest[c * 3]
+        this.anchorLocal[c * 3 + 1] = this.rest[c * 3 + 1]
+        this.anchorLocal[c * 3 + 2] = this.rest[c * 3 + 2]
+      }
+    }
     for (let i = 0; i < this.n; i++) {
       const c = i % this.cols
       const dx = this.rest[i * 3] - this.rest[c * 3]
@@ -197,21 +216,6 @@ export class Cloak {
   private init(avatar: AvatarController): void {
     const root = avatar.root
     root.updateMatrixWorld(true)
-    const bone = this.anchorBone
-    for (let c = 0; c < this.cols; c++) {
-      if (bone) {
-        this.tmpV.set(this.rest[c * 3], this.rest[c * 3 + 1], this.rest[c * 3 + 2])
-        root.localToWorld(this.tmpV)
-        bone.worldToLocal(this.tmpV)
-        this.anchorLocal[c * 3] = this.tmpV.x
-        this.anchorLocal[c * 3 + 1] = this.tmpV.y
-        this.anchorLocal[c * 3 + 2] = this.tmpV.z
-      } else {
-        this.anchorLocal[c * 3] = this.rest[c * 3]
-        this.anchorLocal[c * 3 + 1] = this.rest[c * 3 + 1]
-        this.anchorLocal[c * 3 + 2] = this.rest[c * 3 + 2]
-      }
-    }
     for (let i = 0; i < this.n; i++) {
       this.tmpV.set(this.rest[i * 3], this.rest[i * 3 + 1], this.rest[i * 3 + 2])
       root.localToWorld(this.tmpV)
@@ -397,7 +401,7 @@ export class Cloak {
   }
 
   /** QA diagnostics: root-local bounds of the cloth and its bottom hem height. */
-  stats(): { minY: number; maxY: number; bottomCenterY: number; topY: number } {
+  stats(): { minY: number; maxY: number; bottomCenterY: number; topY: number; anchorY: number; rootY: number } {
     const inv = new THREE.Matrix4().copy(this.avatar.root.matrixWorld).invert()
     const v = new THREE.Vector3()
     let minY = 1e9
@@ -409,7 +413,7 @@ export class Cloak {
     }
     const bc = (this.rows - 1) * this.cols + Math.floor(this.cols / 2)
     v.set(this.wx[bc], this.wy[bc], this.wz[bc]).applyMatrix4(inv)
-    return { minY: +minY.toFixed(3), maxY: +maxY.toFixed(3), bottomCenterY: +v.y.toFixed(3), topY: this.options.topY }
+    return { minY: +minY.toFixed(3), maxY: +maxY.toFixed(3), bottomCenterY: +v.y.toFixed(3), topY: this.options.topY, anchorY: +this.anchorWorld[Math.floor(this.cols / 2) * 3 + 1].toFixed(3), rootY: +this.avatar.root.position.y.toFixed(3) }
   }
 
   dispose(): void {
