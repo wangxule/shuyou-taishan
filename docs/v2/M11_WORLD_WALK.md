@@ -1,4 +1,4 @@
-# M11 r4：全 10.4 km 御道走廊流式行走 + 十八盘 60m 道具碰撞
+# M11 r4：全 10.4 km 御道走廊流式行走 + 十八盘 638.6m 道具碰撞 (r4b)
 
 状态：完成（task-60）· 2026-12-19 · v2 · 入口 #/hike?area=corridor&s=<0..10412>
 
@@ -15,13 +15,14 @@
   - HUD 显示 s 与 chunks（c000…）；host dataset physicsColliders / physicsTriangles 随加载更新。
 - **掉落 → 重生**：当 |lateral| > 8 m 或 y < profileY(s) − 5 m（全 corridor 模式，无地形 collider）→ teleport 回初始 s 的 spawn 点，respawn 计数 +1（动画循环与 simulate 两处都做）。hook: __hikePhysics.respawns()；host data-physics-respawns。
 
-## 2) 十八盘 60m 道具（props-man18-60m.glb）
+## 2) 十八盘 638.6m 道具（props-shibapan.glb）— r4b 替换 60m 版
 
-- shibapan-corridor 区域在 chunks 40–43 之后加载 v3/corridor/props-man18-60m.glb（93 props：70 balustrade / 6 pine / 5 cypress / 12 rock；7,374 tris）：
-  - GLTF scene 加入 stage.scene；合并 trimesh 建 fixed collider（trimesh）；加入 visualRoots → SpringArmCamera collisionObjects（第三人称臂也会被栏杆/树挡）；
-  - extraColliders +1；host dataset physicsProps=7374；HUD triangles 计入。
-- 该区域结果：colliders **6**（terrain 1 + chunks 4 + props 1）；triangles **548,690**（terrain 522,116 + chunk 19,200 + props 7,374）。
-- 验证栏杆：沿 corridor simulateFollow(4) → s 8261；然后横移 strafe 2.5s → lateral **0 → 2.27 m**，再 2.5s 仍 **2.27 m**（被 balustrade 挡住，无法越过），grounded 保持 true。road clear ≥2.39 m 保留。
+- **r4b：shibapan-corridor 区域改为加载 v3/corridor/props-shibapan.glb（全 638.6 m，s 8251.5→8890.1），不再加载 props-man18-60m.glb（不重复）。**
+  - 831 props：635 balustrade / 60 pine / 45 cypress / 88 rock / 3 stele；144,534 verts / **69,782 tris** / 4.31 MB；GLB 单个 vertex-colour primitive（Kit_Shibapan_638m）。
+  - skipBalustradeZones：s 8584–8602 / 8854–8884（switchback 重叠区不设栏杆，文档记录）；qa roadClearMinAbsLateralM 2.31、groundedMaxOffsetM 0.18。
+  - 加载：GLTF scene 加入 stage.scene；loadGltfWithTrimesh 合并 → fixed trimesh collider（69,782 tris）；加入 visualRoots → SpringArmCamera collisionObjects。
+  - 统计：colliders **6**（terrain 1 + chunks 4 + props 1）；triangles **611,098**（terrain 522,116 + chunks 19,200 + props 69,782）；host dataset physicsProps=69782；ready ~4.2 s（无明显变慢）。
+  - 验证：simulateFollow(45) → s 8320.9, y 1196.2, allG, maxLat 0.43；横移 strafe 2.5s → lateral −0.01 → 2.33，再 2.5s 仍 2.33（被栏杆挡住，grounded true）。
 
 ## 3) 实测（1440×900，headless Chromium SwiftShader，0 console error）
 
@@ -31,7 +32,7 @@
 | corridor s=0 继续 | — | 累计 90 s → s=239 (y 156.8) allG | 进入 chunk 1 → 流后 chunks [1,2,3]（卸载 0、加载 3），tris 14,400 |
 | corridor s=1652 | [8,9,10] | 40 s → s=1760 (y 234.3) allG | 古街段 108 m 连续 |
 | corridor s=8251.5 | [41,42,43] | 45 s → s=8320.9 (y 1196.2) maxLat 0.43 allG | 十八盘 60m 连续；流后 [42,43,44] |
-| shibapan-corridor（旧区） | [40..43] + props, colliders 6, tris 548,690 | 4s → s8261；横移被栏杆挡在 lat 2.27 | 60m 仍可在 steering 下走通（simulateFollow）|
+| shibapan-corridor（r4b） | [40..43] + 638.6m props, colliders 6, tris 611,098 | 45s → s8320.9, y1196.2, allG, maxLat .43；横移 lat 2.33 被挡 | 60m 连续 + 栏杆有效 |
 | 掉落测试 corridor s=0 | — | strafe 6 s | respawns=1，回到 spawn (26.6,154,−4.3) |
 | 旧 street | spawn lane s1700, colliders 458 | — | 正常（−199.5,230.1,−1616）|
 | 旧 hongmen | spawn −1720 | — | 正常（colliders 2）|
@@ -44,5 +45,5 @@
 - src/pages/HikePhysicsPage.tsx：corridor 区域与 s 参数；no-terrain 全走廊；流窗口；props 加载；掉落重生；统计/数据集/hook（respawns/chunkTris/propsTris）。
 - src/game/rapierPhysics.ts：createGamePhysics 第 4 参数 noTerrain。
 - 未改 HikePhysicsShell.tsx（tour-ui 负责）；未改旧 5 区逻辑（street/hongmen 已 smoke）。
-- 截图：docs/v2/screenshots/m11r4-walk-corridor-s0.png、-s0-100m.png、-1652.png、-8251.png、-stream-239.png、m11r4-walk-man18-props.png。
+- 截图：docs/v2/screenshots/m11r4-walk-corridor-s0.png、-s0-100m.png、-1652.png、-8251.png、-stream-239.png、m11r4-walk-man18-props.png（r4 旧 60m）；**r4b**: docs/v2/screenshots/m11r4b-shibapan-props.png、m11r4b-shibapan-60m.png。
 - 已知限制：full corridor 的 props 仅 shibapan-corridor 区域加载（full 走 8251.5 段时无道具碰撞）；未做全 10.4km 一次走完；s 参数需刷新页面生效。

@@ -376,11 +376,12 @@ export function HikePhysicsPage({ area: areaParam, embedded = false, inputEnable
           for (const i of initialChunkIndexes) await loadCorridorChunk(i)
         }
 
-        // ── M11 r4: 18pan 60m props kit (balustrades 70 / pines 6 / cypress 5 / rocks 12) → visual + collider ──
+        // ── M11 r4b: full 十八盘 638.6m props kit (831 props: 635 balustrade / pine 60 / cypress 45 / rock 88 / stele 3)
+        //    supersedes props-man18-60m.glb (do NOT load both). One vertex-colour mesh + trimesh collider. ──
         if (area === 'shibapan-corridor' && corridor) {
           try {
             const pm = await import('../game/rapierPhysics')
-            const pg = await pm.loadGltfWithTrimesh(asset('v3/corridor/props-man18-60m.glb'))
+            const pg = await pm.loadGltfWithTrimesh(asset('v3/corridor/props-shibapan.glb'))
             if (disposed) return
             stage.scene.add(pg.scene)
             visualRoots.push(pg.scene)
@@ -390,7 +391,7 @@ export function HikePhysicsPage({ area: areaParam, embedded = false, inputEnable
             if (spring) spring.setColliders(visualRoots)
             host.dataset.physicsProps = String(propsTris)
           } catch (err) {
-            console.warn('[props] man18-60m unavailable:', err instanceof Error ? err.message : String(err))
+            console.warn('[props] props-shibapan unavailable:', err instanceof Error ? err.message : String(err))
           }
         }
 
@@ -759,6 +760,7 @@ export function HikePhysicsPage({ area: areaParam, embedded = false, inputEnable
     </div>
   )
 }
+ 
  
  
  
