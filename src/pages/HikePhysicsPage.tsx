@@ -174,6 +174,15 @@ export function HikePhysicsPage({ area: areaParam, embedded = false, inputEnable
     let spawnYaw = cfg.yaw
     let chunkTris = 0
     let propsTris = 0
+    let streetStreamOn = false
+    let streetStreaming = false
+    let streetStreamRoot: THREE.Object3D | null = null
+    let streetStreamColliders: unknown[] = []
+    let streetStreamColliderCount = 0
+    let propsStreamOn = false
+    let propsStreaming = false
+    let propsStreamRoot: THREE.Object3D | null = null
+    let propsStreamCollider: unknown = null
     const canvasListeners: Array<[string, EventListener]> = []
     const winListeners: Array<[string, EventListener]> = []
     const docListeners: Array<[string, EventListener]> = []
@@ -340,6 +349,9 @@ export function HikePhysicsPage({ area: areaParam, embedded = false, inputEnable
             const g = await mod.loadGltfWithTrimesh(asset(meta.glb))
             if (disposed || !physics) return
             stage?.scene.add(g.scene)
+            // street owns the look inside s 1600–1910: hide the corridor chunk mesh (collider stays) so its
+            // road strip does not poke through the street paving (visual clash seen at s~1760).
+            if (streetStreamOn) g.scene.visible = false
             visualRoots.push(g.scene)
             const collider = physics.world.createCollider(RAPIER.ColliderDesc.trimesh(g.vertices, g.indices).setFriction(0.85))
             corridor.loaded.set(index, { root: g.scene, collider, tris: g.triangles })
@@ -372,6 +384,89 @@ export function HikePhysicsPage({ area: areaParam, embedded = false, inputEnable
           for (const i of desired) void loadCorridorChunk(i)
           if (spring) spring.setColliders(visualRoots)
         }
+        // ── M11 r5: full 御道 = one continuous route. Based on current s, stream the street visuals +
+        //    457 OBB colliders around s 1600–1910 and props-shibapan (638.6m kit) + collider around 8240–8900.
+        //    They are unloaded when the walker leaves the range. shibapan-corridor keeps its static props.
+        const streamStreetSet = async (on: boolean) => {
+          if (!isFullCorridor || streetStreaming || on === streetStreamOn) return
+          streetStreaming = true
+          try {
+            if (on) {
+              const gltf = await new GLTFLoader().loadAsync(asset('v3/street/street-full.glb'))
+              if (disposed || !physics) return
+              const colRes = await fetch(asset('v3/street/street-colliders.json'), { cache: 'no-store' })
+              const cols = (await colRes.json()) as { colliders: Array<{ center: number[]; halfExtents: number[]; yawRad: number }> }
+              streetStreamRoot = gltf.scene
+              stage?.scene.add(gltf.scene)
+              visualRoots.push(gltf.scene)
+              const q = new THREE.Quaternion()
+              for (const c of cols.colliders) {
+                q.setFromAxisAngle(new THREE.Vector3(0, 1, 0), c.yawRad)
+                streetStreamColliders.push(physics.world.createCollider(
+                  RAPIER.ColliderDesc.cuboid(c.halfExtents[0], c.halfExtents[1], c.halfExtents[2])
+                    .setTranslation(c.center[0], c.center[1], c.center[2])
+                    .setRotation({ x: q.x, y: q.y, z: q.z, w: q.w }),
+                ))
+              }
+              streetStreamColliderCount = cols.colliders.length
+              extraColliders += streetStreamColliderCount
+              streetStreamOn = true
+            } else {
+              for (const c of streetStreamColliders) { try { physics?.world.removeCollider(c as never, true) } catch { /* gone */ } }
+              streetStreamColliders = []
+              extraColliders = Math.max(0, extraColliders - streetStreamColliderCount)
+              streetStreamColliderCount = 0
+              streetStreamRoot?.removeFromParent()
+              visualRoots = visualRoots.filter((r) => r !== streetStreamRoot)
+              streetStreamRoot = null
+              streetStreamOn = false
+            }
+            // street on → hide corridor chunk meshes (colliders stay); off → show them again.
+            if (corridor) for (const e of corridor.loaded.values()) e.root.visible = !streetStreamOn
+            if (spring) spring.setColliders(visualRoots)
+          } catch (err) {
+            console.warn('[stream] street failed:', err instanceof Error ? err.message : String(err))
+          } finally {
+            streetStreaming = false
+          }
+        }
+        const streamPropsSet = async (on: boolean) => {
+          if (!isFullCorridor || propsStreaming || on === propsStreamOn) return
+          propsStreaming = true
+          try {
+            if (on) {
+              const pm = await import('../game/rapierPhysics')
+              const pg = await pm.loadGltfWithTrimesh(asset('v3/corridor/props-shibapan.glb'))
+              if (disposed || !physics) return
+              propsStreamRoot = pg.scene
+              stage?.scene.add(pg.scene)
+              visualRoots.push(pg.scene)
+              propsStreamCollider = physics.world.createCollider(RAPIER.ColliderDesc.trimesh(pg.vertices, pg.indices).setFriction(0.8))
+              propsTris = pg.triangles
+              extraColliders += 1
+              propsStreamOn = true
+            } else {
+              if (propsStreamCollider) { try { physics?.world.removeCollider(propsStreamCollider as never, true) } catch { /* gone */ } }
+              propsStreamCollider = null
+              extraColliders = Math.max(0, extraColliders - 1)
+              propsStreamRoot?.removeFromParent()
+              visualRoots = visualRoots.filter((r) => r !== propsStreamRoot)
+              propsStreamRoot = null
+              propsTris = 0
+              propsStreamOn = false
+            }
+            if (spring) spring.setColliders(visualRoots)
+          } catch (err) {
+            console.warn('[stream] props failed:', err instanceof Error ? err.message : String(err))
+          } finally {
+            propsStreaming = false
+          }
+        }
+        const syncWorldStreams = async (sNow: number) => {
+          if (!isFullCorridor) return
+          await streamStreetSet(sNow >= 1600 && sNow <= 1910)
+          await streamPropsSet(sNow >= 8240 && sNow <= 8900)
+        }
         if ((area === 'shibapan-corridor' || isFullCorridor) && corridor) {
           for (const i of initialChunkIndexes) await loadCorridorChunk(i)
         }
@@ -394,6 +489,9 @@ export function HikePhysicsPage({ area: areaParam, embedded = false, inputEnable
             console.warn('[props] props-shibapan unavailable:', err instanceof Error ? err.message : String(err))
           }
         }
+
+        // full corridor: preload whatever s-range assets apply to the initial spawn s (street or 18pan props).
+        if (isFullCorridor) await syncWorldStreams(initialS)
 
         // ── station LOD0 trimesh collider (legacy 3 areas) ──
         if (!cfg.special) {
@@ -503,6 +601,7 @@ export function HikePhysicsPage({ area: areaParam, embedded = false, inputEnable
               return { s: r.s, lateral: r.lateral, tx: corridor.profile.arrays.tx[r.idx], tz: corridor.profile.arrays.tz[r.idx], cy: corridor.profile.arrays.y[r.idx] }
             },
             corridorChunks: () => corridor ? [...corridor.loaded.keys()].sort((a, b) => a - b) : null,
+            streams: () => ({ street: streetStreamOn, props: propsStreamOn, streetColliders: streetStreamColliderCount }),
             addWall: async (x: number, z: number, yawDeg: number, w: number, h: number, d: number) => {
               if (!physics) return
               const gy = physics.groundAt(x, z) ?? 0
@@ -611,6 +710,8 @@ export function HikePhysicsPage({ area: areaParam, embedded = false, inputEnable
           for (let k = lo; k <= Math.min(cor.chunks.length - 1, ci + 2); k++) desired.push(cor.chunks[k].index)
           const same = desired.length === cor.desired.length && desired.every((v, i) => v === cor.desired[i])
           if (!same) syncCorridorChunks(desired)
+          // M11 r5: based on current s, stream the street visuals/colliders and the 18pan props.
+          if (isFullCorridor) void syncWorldStreams(nr.s)
         }
 
         const animate = (now: number) => {
@@ -679,6 +780,7 @@ export function HikePhysicsPage({ area: areaParam, embedded = false, inputEnable
             host.dataset.physicsColliders = String(physics.colliderCount + extraColliders + (hasStationCollider ? 1 : 0))
             host.dataset.physicsTriangles = String(physics.triangleCount + stationTris + chunkTris + propsTris)
             host.dataset.physicsRespawns = String(fallRespawns)
+            host.dataset.physicsStreams = [streetStreamOn ? 'street' : '', propsStreamOn ? 'props' : ''].filter(Boolean).join('+')
             host.dataset.physicsThirdPerson = thirdPerson ? '1' : '0'
             const snap = avatar ? (avatar.snapshot() as { state?: string } | null) : null
             const sVal = corridor ? nearestProfileRow(corridor.profile, st.x, st.z).s : null
@@ -760,6 +862,8 @@ export function HikePhysicsPage({ area: areaParam, embedded = false, inputEnable
     </div>
   )
 }
+ 
+ 
  
  
  
