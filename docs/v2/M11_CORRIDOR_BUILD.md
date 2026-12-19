@@ -116,3 +116,10 @@ y(s, lateral) = yC + interp(lats, crossSectionDy, lateral)   // |lateral| ≤ 6.
 - 截图：`docs/v2/screenshots/m11r4-shibapan-638m-kit.png`（638.6 m 全景）、`m11r4-shibapan-638m-kit-mid.png`（s 8471→8620）、
   `m11r4-shibapan-638m-kit-close.png`（s 8300→8400 近景）。
 - 60m kit 仍可用于当前接线；全段 kit 记录 `supersedes: v3/corridor/props-man18-60m.glb`（同一算法；全段含 60m 区，重复内容请勿双载）。
+
+## 9. r4b 整合（grand-world，task-62，commit aaa046a）
+
+- shibapan-corridor 加载路径已从 props-man18-60m.glb 切到 **props-shibapan.glb**（全 638.6 m，不再加载 60m 版）；skipBalustradeZones 已记录。
+- 验证：831 props / 69,782 tris → colliders 6，triangles 611,098，ready 4.2 s；simulateFollow 60 m allG，maxLat .43；
+  横移在 lateral 2.33 被栏杆挡住。截图 docs/v2/screenshots/m11r4b-shibapan-props.png、m11r4b-shibapan-60m.png；
+  完整记录见 docs/v2/M11_WORLD_WALK.md。
