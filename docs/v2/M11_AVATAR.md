@@ -1,6 +1,6 @@
-# M11-D v2：高保真「泰山行者 · 云阶」—— 真人数字人 + 全动作状态机 + 实时披风
+# M11-D v2.1：高保真「泰山行者 · 云阶」—— 真人数字人 + 全动作状态机 + 实时披风
 
-> 状态：**v2 完成，取代 v1 chibi 版**（v1 的 KayKit 素材留在 source/ 备查）。
+> 状态：**v2.1 完成，取代 v1 chibi 版**（v1 的 KayKit 素材留在 source/ 备查）。v2.1 为用户反馈修复：披风纹章镜像 / 跳跃扭曲 / 披风连贯与穿模 / 登阶卡顿，详见 §12。
 > 范围：`public/v3/avatar/**`、`src/game/avatar/**`、`scripts/v3/avatar*`、本文档、`docs/v2/screenshots/m11-avatar-*`。
 > **未改 HikePage / HikePhysicsPage / App / hash**；现有 `HikePhysicsPage` 的第三人称接线**无需改动即可直接显示 v2 真人**（见 §8）。
 
@@ -13,12 +13,12 @@
 | 状态机 | 速度三态 | 速度三态 + **原地左右转向（根朝向补偿）** + **跳跃（显式信号或从竖直位移推断）** + 落地恢复 + 坡度/侧倾 |
 | 披风 | 无 | **9×12 verlet 布料披风**：松绿金边「泰」纹章布面、锚 `Bip01 Spine2`、随奔跑/起跳/转身/风摆动、躯干胶囊 + 地面碰撞 |
 | 斗笠 | KayKit head 骨 | 重挂 Rocketbox `Bip01_Head`（比例重调） |
-| QA / 截图 | 19 断言 / 5 图 | **24 断言 0 失败** / **8 张 1440 图 + 3×3 contact sheet** |
+| QA / 截图 | 19 断言 / 5 图 | **26 断言 0 失败** / **8 张 1440 图 + 3×3 contact sheet** |
 | 集成 | 需新接线 | `new AvatarController(gltf, {...})` / `dressXingzhe(ctrl)` / `avatar.update(dt, {...})` **签名不变，直接兼容** |
 
 ## 1. TL;DR
 
-- **资产**：`public/v3/avatar/taishan-xingzhe.glb` — **10,592,836 B**（sha256 `ad7c8725…c6c8293`），plain GLB（无 meshopt，无需额外 decoder；仅 `EXT_texture_webp` + `KHR_mesh_quantization`，three r187 GLTFLoader 原生支持），82 nodes / 80 joints / 7,836 tris / 175 morphs / 8 clips。
+- **资产**：`public/v3/avatar/taishan-xingzhe.glb` — **10,609,640 B**（sha256 `723255cb…870fe8`），plain GLB（无 meshopt，无需额外 decoder；仅 `EXT_texture_webp` + `KHR_mesh_quantization`，three r187 GLTFLoader 原生支持），82 nodes / 80 joints / 7,836 tris / 175 morphs / 8 clips。
 - **来源**：人体与 7 段动捕 = Microsoft Rocketbox（**MIT**，Copyright 2020 Microsoft）；Jump 三小段 = Quaternius UAL1（**CC0**）；斗笠/披风 = 项目原创程序化。完整溯源 `public/v3/avatar/source/PROVENANCE.md`、机器可读清单 `avatar-manifest.json`。
 - **联动**：`src/game/avatar/{AvatarController,Cloak,SpringArmCamera,xingzheStyle,index}.ts` + dev viewer `viewer.html` (`/src/game/avatar/viewer.html`)。
 - **集成零改动**：`HikePhysicsPage` 现有的 `dressXingzhe(ctrl)` 会同时挂斗笠 + 披风；`avatar.update()` 读 `speed/slopeRadians/groundY/heading/x/z` 即可；速度 2.7 → Walk（timeScale 1.8 ≈ 自然速度 2.69），6.0 → Run（timeScale 1.03 ≈ 5.84）；跳跃/转向用推断（可选传 `airborne/verticalVelocity` 更精确，见 §8）。
@@ -41,7 +41,7 @@
 
 | 项 | 值 |
 |---|---|
-| 文件 / 大小 / sha256 | `public/v3/avatar/taishan-xingzhe.glb` / 10,592,836 B / `ad7c872575f5ba7a649a104a63320c131b94764687c2b5b3ffb8e67d9c6c8293` |
+| 文件 / 大小 / sha256 | `public/v3/avatar/taishan-xingzhe.glb` / 10,609,640 B / `723255cb85166ac62a0a6732cb0add491cec7bcc02754402e1da2661c1870fe8` |
 | 网格 | 7,836 tris / 4,982 verts / 1 个 SkinnedMesh 对象（3 个 primitive：body/head/opacity） / 3 材质 / 5 张 WebP 贴图 |
 | 骨骼 | 80 joints（3ds Max Biped：`Bip01 Pelvis`、`Bip01 Spine`/Spine1/Spine2、`Bip01 Neck`、`Bip01 Head`、四肢、手指、面部骨）; root `Bip01` |
 | 面部 | 175 个 morph target（visemes/FACS/ARKit）随 GLB 保留，**当前未驱动**（可后续做眨眼/表情） |
@@ -61,10 +61,10 @@
 | `RunJog` | 0.7333 s | ✓ | **2.88 m/s** | m_run_neutral_01；run 态速度 < 4.2 时自动选 |
 | `TurnLeft` | 2.3333 s | 单次 | — | m_turn_left_90：pelvis 原地转 **+90°**（根 yaw 被补偿，见 §5） |
 | `TurnRight` | 2.1667 s | 单次 | — | m_turn_right_90：−90° |
-| `Jump` | 1.61 s | 单次 | — | UAL1 `Jump_Start[0..0.25]` + `Jump_Loop[0..0.61]` + `Jump_Land[0..0.75]`；落地蹲（land+0.2 s）对齐物理落地 1.06 s |
+| `Jump` | 1.61 s | 单次 | — | UAL1 `Jump_Start[0..0.25]` + `Jump_Loop[0..0.61]` + `Jump_Land[0..0.75]`；**v2.1 混合重定向**（躯干/头/锁骨 delta；四肢 aim 到源子关节方向；见 §12.2），18 骨轨道；落地蹲（land+0.2 s）对齐物理落地 1.06 s |
 
 - 动画通道：只保留 `rotation`（逐骨，按 >0.4° 运动过滤，通常 53–56 条）+ `Bip01 Pelvis.translation` + Jump 的 22 根映射骨；无 scale 轨道；无 root motion 轨道。
-- 重定向：ch-bas 转换骨架与 HF 骨架**世界 rest 相同、局部基不同** → 逐帧 `D=W_old(t)·W_old_rest⁻¹`，`W_new=D·W_new_rest`，`local_new=W_new_parent⁻¹·W_new`；pelvis 平移经新 `Bip01` 矩阵换算。walk/run 去掉线性前进位移并按「位移/时长」得到 naturalSpeed。Jump 则从 UAL1 的 T-pose 用 **rest 对齐** 公式 `W_tgt(t)=T·S⁻¹·W_src(t)`（T/S = target/source 世界 rest 四元数）转到 Rocketbox A-pose。
+- 重定向：ch-bas 转换骨架与 HF 骨架**世界 rest 相同、局部基不同** → 逐帧 `D=W_old(t)·W_old_rest⁻¹`，`W_new=D·W_new_rest`，`local_new=W_new_parent⁻¹·W_new`；pelvis 平移经新 `Bip01` 矩阵换算。walk/run 去掉线性前进位移并按「位移/时长」得到 naturalSpeed。Jump 的 UAL1 是 T-pose rest、Rocketbox 是 A-pose rest：v2.1 改为**混合重定向** — 躯干/头/锁骨用 world delta `W_tgt=W_src(t)·S⁻¹·T`（世界轴动作正确），四肢用 **aim**（把目标 rest 的「骨→子关节」世界方向转到源当前方向，避免 T→A 过冲）；手掌/脚趾随其后骨保持 rest。
 - 构建：`node scripts/v3/avatar-build-v2.mjs` → `node scripts/v3/avatar-jump-retarget.mjs`（详见 §9）。
 
 ## 5. 状态机（`AvatarController`，v2）
@@ -91,20 +91,21 @@
   2. **推断**（现有集成零改动）：看 `groundY` 在 ≤0.14 s 窗口内的上升量，减去当前坡度预期上升 `max(0,tan(slope))×speed×dtWindow` 后 **> 0.32 m** → 起跳（并 seek clip 到 0.08 s、`jumpStartY`=窗口初值）；落到 `jumpStartY+0.03` 以下或 vy 回落 → 落地。单帧 >0.9 m 视为传送（重置基线，不触发）。**上台阶（每级 0.16 m）与 25° 斜坡冲刺均不会误触**（QA 覆盖 steps 25.2°；另有 expectedRise 保护）。
   - **落地恢复**：落地后不立刻切走——保持 `Jump` 到 clip 末尾（1.61 s；本次落地约在 1.06 s）再交还 Idle/Walk/Run，避免「蹲一半→跑」跳变。若调用方传 `airborne:false` 且落地时已靠近 clip 尾，则立即交还。
   - 物理参考：`vy=5.2 m/s, g=9.81` → 滞空 1.06 s、最高 1.38 m；viewer 的 jump 模式即用同一抛物线驱动 `groundY`。
-- **地面同步**：每帧 `root.position=(x, groundY, z)`，`root.rotation.y=heading−yawComp`；台阶上 groundY 逐级 0.16 m → 脚落在踏步顶（无脚 IK）。登阶 QA：y=2.08 恰为 13×0.16。
+- **地面同步**：每帧 `root.position=(x, groundY, z)`，`root.rotation.y=heading−yawComp`；台阶上 groundY 目标逐级 0.16 m → 脚落在踏步顶（无脚 IK）。**v2.1 台阶缓动**：walk/run 时若 `|ΔgroundY| ≤ 0.25 m`，`root.position.y` 以 16/s 阻尼趋向目标（不再 0.16 m 瞬跳）；跳跃/传送/idle 直接对齐。`slopeRadians` 以 8/s 阻尼（过滤台阶端与射线抖动）。`snapshot().groundTargetY` 为未缓动的目标值。QA 采样 90 帧：max 每帧 ΔY = **0.0202 m**（此前 0.16 m 跳变），groundTarget 仍精确为 0.16 的倍数。
 - **新输入字段**（都可选，旧调用照常）：`airborne?: boolean`、`verticalVelocity?: number`、`jump?: boolean`；输出 `snapshot()` 增加 `clip`、`turnRate`、`jumpElapsed`，`weights` 改为 `Record<string, number>`（clip 名 → 权重）。
 - **兼容**：`walkSpeed` / `runSpeed` 选项仍接受（防旧调用 TS 报错）但**不再参与 timeScale**（改用 naturalSpeed）；`runThreshold` 默认 **3.6**（原来是 2.7）——游戏 2.7 m/s 现在对应 Walk，6.0 m/s 对应 Run。
 
 ## 6. 造型：斗笠 + 实时披风
 
 - **斗笠**（`xingzheStyle.ts`）：还原 ConeGeometry + Torus 檐/箍 + 顶珠程序化几何；挂到 `Bip01_Head`（world attach，随头部动画），缩放 0.58、抬高到发际线以上，正面可见脸。
-- **披风**（`Cloak.ts`）：
+- **披风**（`Cloak.ts`，v2.1）：
   - 9 列 × 12 行质点（108 个）verlet 布料，**世界空间**模拟；顶行锚定 `Bip01_Spine2`（随躯干动画 / 跑跳起伏）。
-  - 约束：竖 1.0 / 横 0.38 / 斜 0.2 / 弯 0.22，3 次迭代；空气阻尼 1.5/s，重力 9.8，风 1.6（行/列相位噪声）；下摆自然拖尾。
-  - 碰撞：躯干胶囊（y 0.2–1.55、r 0.235，向下收窄）+ 地面钳制（root.y+0.03）；不可穿进身体。
-  - 渲染：非蒙皮 BufferGeometry（顶行 v=1、底行 v=0），每帧 computeVertexNormals；`DoubleSide`、castShadow、`frustumCulled=false`。
-  - 贴图：512×768 Canvas（深松绿织纹 + 金边 + 云纹角 + 圆形「泰」纹章 + 「行者 · 云阶」），`MeshStandardMaterial`。
-  - 驱动：`dressXingzhe(avatar)` 创建并把 `avatar.cloak` 设上；`AvatarController.update()` 末尾调用 `cloak.update(dt, this)`（无需调用方额外 update）。
+  - **v2.1：UV 反向修正**（`u = 1 − c/(cols−1)`）：从身后看，「泰」纹章与「行者·云阶」正向可读（此前是镜像）。
+  - **v2.1：固定步长子步**：每帧把 dt 拆成 ≤1/60 s 的子步（≤6 步），低帧率下也平滑稳定，不再用 clamp 把动作拖慢；约束权重修正（此前 free-free 对每端各做 100% 修正 = 2× 过冲，会注入能量导致上飘/抖动）。
+  - **v2.1：防飘/防穿**：每个质点对列锚点做 tether（rest 距离 ×1.07，超出即拉回）；躯干胶囊（按身高收窄，用 **heading** 而非 root.rotation.y 作身体朝向帧）、「不可越过躯干正面」平面（local z ≤ −0.045）、地面钳制（**跳跃时跳过**，否则会把布压到空中脚底→翻到头顶）、肩高 +8 cm 上限；传送（单帧 root 位移 >0.8 m）时披风瞬时重挂到新姿态，不再被拖拽 3 m 而塌缩。
+  - 风：两频叠加 `sin(2.6t+…) + sin(6.3t+…)` × 阵风包络（2.1 m/s²），行/列相位差 → 可见的连续抖动；阻尼 1.15/s、重力 9.8；约束 竖 1.0 / 横 0.38 / 斜 0.2 / 弯 0.22，3 迭代。
+  - 渲染：非蒙皮 BufferGeometry（顶行 v=1、底行 v=0），每帧 computeVertexNormals；`DoubleSide`、castShadow、`frustumCulled=false`；512×768 Canvas 贴图（松绿织纹 + 金边 + 云纹 + 圆形「泰」纹章 + 「行者 · 云阶」）。
+  - 驱动：`dressXingzhe(avatar)` 创建并把 `avatar.cloak` 设上；`AvatarController.update()` 末尾调用 `cloak.update(dt, this)`；`cloak.stats()` 给 QA 看 root-local 边界。
 - **性能**：108 质点 × 约 400 约束 × 3 迭代 ≈ 1,300 次距离修正/帧，可忽略；每个披风 1 draw call。
 
 ## 7. 第三人称弹簧臂相机（`SpringArmCamera`，沿用 v1）
@@ -155,11 +156,11 @@ avatar.update(dt, { speed: st.speed, slopeRadians: slope, groundY: st.y, heading
 - 转向模式：镜头固定，角色以 1.6 rad/s 原地转 90° 后停；可看到根朝向补偿（贴近自然回旋）。
 - `window.__avatarDemo` QA API：`setMode / setOrbit / setPaused / setJumpSignal(inferred) / getSnapshot / probeCollision`。
 
-**QA**：`node scripts/v3/avatar-verify.mjs`（需 dev server；`AVATAR_VIEWER_URL` 可覆盖）→ **24 PASS / 0 FAIL，console errors 0 / warnings 0**（`scripts/v3/avatar-verify-results.json`）。覆盖：
+**QA**：`node scripts/v3/avatar-verify.mjs`（需 dev server；`AVATAR_VIEWER_URL` 可覆盖）→ **26 PASS / 0 FAIL，console errors 0 / warnings 0**（`scripts/v3/avatar-verify-results.json`）。覆盖：
 - idle 状态 / 权重 / 披风存在 / 臂长；idle→walk 淡入权重（.77/.23）；walk speed 1.5 × ts 1.003；run speed 5.6 × ts 0.959；
-- 登阶 25.2°、y=2.08 = 13×0.16、ts 1.0608；12° 坡 ts 1.1084、y 随坡；
+- 登阶 25.2°：groundTarget 1.92 = 12×0.16（仍是踏步顶）；rootY 缓动至目标（|y−target|<0.17）；WalkSlow × ts 1.205（= speed/natural × slopeFactor）；**逐帧采样 90 帧 max ΔY=0.0202 m**；12° 坡 ts 1.1084、y 随坡；
 - Jump 显式：腾空 y>0.85、ts=1、jumpElapsed>0.18；落地恢复→Idle；**推断 Jump**（无 airborne 信号）也进入 Jump；
-- TurnLeft：state/clip、heading +、rootYaw 补偿（Δ1.09 rad at 1.44 rad 处）、结束 +90° 且 rootYaw===heading；TurnRight 同理 −90°；
+- TurnLeft：state/clip、heading +、rootYaw 补偿（Δ1.09 rad @ heading 1.44）、结束 +90° 且 rootYaw===heading；TurnRight 同理 −90°；
 - 弹簧臂球探 4.90→1.7126 m 并恢复 4.90 m。
 - 性能（headless Chromium, 1440×900）：idle 约 120 fps。
 
@@ -168,11 +169,11 @@ avatar.update(dt, { speed: st.speed, slopeRadians: slope, groundY: st.y, heading
 | 文件 | 画面 |
 |---|---|
 | `m11-avatar-idle-standing-1440.png` | 站立，正面 3/4，斗笠+马甲+披风侧边，HUD arm 3.60 |
-| `m11-avatar-walk-1440.png` | 行走 1.50 m/s，披风（泰纹章）背面 |
+| `m11-avatar-walk-1440.png` | 行走 1.50 m/s，披风（泰纹章正向）背面 |
 | `m11-avatar-run-1440.png` | 奔跑 5.60 m/s |
 | `m11-avatar-steps-1440.png` | 登阶 25.2°、0.16 m 台阶吸附、披风 |
 | `m11-avatar-slope-1440.png` | 12° 上坡，timeScale 1.11，前倾 |
-| `m11-avatar-jump-1440.png` | 腾空 0.9 m，Jump 姿势，披风上扬 |
+| `m11-avatar-jump-1440.png` | 腾空 0.9 m：混合重定向 Jump 姿势（提膝/张臂），披风拖在身后、纹章正向 |
 | `m11-avatar-turn-left-1440.png` | 左转 90° 回旋中（固定机位） |
 | `m11-avatar-turn-right-1440.png` | 右转 90° |
 | `m11-avatar-contact-sheet.jpg` | 以上 8 张 3×3 标注拼图（2160×1350） |
@@ -181,10 +182,10 @@ avatar.update(dt, { speed: st.speed, slopeRadians: slope, groundY: st.y, heading
 
 - **写实度**：Rocketbox 是 2019 年的写实风格扫描级资产（7.8k tris、2K→WebP 贴图、175 blendshape）；比 chibi 真人化巨大一步，但不是 MetaHuman/照片级；远景/第三人称距离观感好，近景脸部贴图会显年代感。
 - **面部**：175 morph target 保留但未驱动（无眨眼/口型/表情）；可后续在 `AvatarController` 里做偶发眨眼（eyeBlink morph）。
-- **无脚 IK**：台阶逐级硬吸附；上/下坡无足部贴地修正，步幅靠 naturalSpeed 对齐；极端速度（> clamp 上限 1.8×）会滑步。
-- **Jump**：来自 Quaternius UAL1（T-pose 重定向到 A-pose），手臂/手指与 Rocketbox 动捕气质略不同，手指保持 rest；落地恢复 0.55 s 略长，可按手感在 `jumpRecovering` 里剪短。
+- **无脚 IK**：台阶 groundTarget 仍按 0.16 m 逐级（现已用 rootY 16/s 缓动 + slope 8/s 平滑，消除瞬跳）；脚掌没有独立落地 IK，极端速度（> clamp 1.8×）仍会滑步。
+- **Jump**：UAL1 混合重定向（躯干 delta + 四肢 aim）后与源姿态一致；手指保持 rest、肩/手细节与 Rocketbox 动捕略有风格差；跳跃过程地面钳制关闭（避免布被压到脚底）；落地恢复约 0.55 s 可在 `jumpRecovering` 里剪短。
 - **Turn**：单次 90° 回旋按箭头转头速度（1.8 rad/s）≈0.98 s；若按住转向键 >1.3 s，clip 播完后会停在末帧（权重补偿仍让角色朝 `heading`），松手才回 idle。连续长转可考虑把 turn 改 LoopRepeat（未做）。
-- **披风物理**：轻量 verlet（非 PBD 精修）；碰撞仅躯干胶囊 + 脚下地面（未接地形 sampler，陡下坡可能轻微入地）；无风场输入；极端转身可能瞬时穿身。披风不计入碰撞。
+- **披风物理**：轻量 verlet（非 PBD 精修）；碰撞用躯干胶囊 + 背平面 + 脚下地面（未接地形 sampler，陡下坡可能轻微入地/前摆时靠背平面兜底）；极端快速 180° 转身仍可能瞬间穿身；披风不计入碰撞。
 - **弹簧臂**：仍只对传入网格 + groundSampler 生效；无角色遮挡淡出；不参与物理。
 - **体积**：10.0 MB vs 0.44 MB；首次加载会明显变久；可对 GLB 做 gzip/brotli（服务器通常自动）。
 - **viewer 仅 Vite dev**；未改生产入口。
@@ -199,3 +200,17 @@ avatar.update(dt, { speed: st.speed, slopeRadians: slope, groundY: st.y, heading
 - **截图**：`docs/v2/screenshots/m11-avatar-{idle-standing,walk,run,steps,slope,jump,turn-left,turn-right}-1440.png` + `m11-avatar-contact-sheet.jpg`。
 - **未改**：`HikePhysicsPage.tsx`、`HikePhysicsShell.tsx`、`HikePage.tsx`、`App.tsx`、`hash.ts`、`package.json`、`vite.config.ts`、v2/v3 其他资产。
 - 临时探针 `avatar-preview-*.mjs` 已删除；`.tmp` 里的 scratch 不属于交付。
+
+## 12. v2.1 反馈修复记录（2026-12-19 r2）
+
+用户反馈四类问题及处理：
+
+| 反馈 | 根因 | 修复 |
+|---|---|---|
+| 披风「泰」字从后面看是反的 | 从背后看屏幕右 = local −X，而 UV 的 u 从 −X→+X 递增，文字被水平镜像 | `Cloak.ts` 生成 UV 时 **u = 1 − c/(cols−1)**；纹章/文字从背后正向可读（见 `m11-avatar-walk-1440.png`）。同时把碰撞用的身体局部帧从 `root.rotation.y` 改为 `avatar.heading`（转向补偿时 root 带 yaw 偏移，原帧是错的）。 |
+| 跳跃动作扭曲、腿部不对 | UAL1 是 T-pose rest，Rocketbox 是 A-pose rest（世界 rest 朝向差 100–165°）。v2 的 rest-aligned 公式 `T·S⁻¹·W_src` 对躯干轴线/四肢方向都不对 | `avatar-jump-retarget.mjs` 改为**混合重定向**：躯干/头/锁骨用 world delta `W_src(t)·S⁻¹·T`；四肢（上臂→前臂、前臂→手、大腿→小腿、小腿→脚、脚→趾）用 **aim**：`q = setFromUnitVectors(targetRestDir, sourceCurrentDir)`，`W = q·T`。手掌/脚趾保留 rest 局部。18 根骨轨道（原 22）。对照 UAL1 源姿态截图：提膝、张臂、落地蹲一致。 |
+| 披风帧数不够 / 跑偏 / 穿模 | ① 约束权重 `wA=wB=.5` 后又 ×2 → 自由-自由对每步做 2× 修正（过冲/注能）；② 帧 dt 被 clamp 到 33 ms → 低帧率步长大；③ 无 tether；④ 跳跃时把 root.y 当“地面”把布压到脚底→翻到头顶；⑤ `setMode` 传送 3 m 后披风留在原地被 tether 拉回 → 瞬间塌成披肩；⑥ 洞穴/转向时身体帧用错 | 见 §6：固定 1/60 子步、权重修正、tether、跳跃跳过地面钳制、传送重挂、heading 帧、背平面+胶囊+肩高上限、双频风。 |
+| 登阶卡顿、不连贯 | ① groundY 每级 0.16 m 瞬跳（rootY 直接等于目标）；② slope 在台阶端突跳，timeScale 抖动；③ 1.3 m/s 时台阶节奏与步幅不匹配 | ① rootY 16/s 缓动（QA 实测每帧 ΔY ≤ 0.0202 m）；② slopeRadians 8/s 阻尼；③ 登阶速度 1.0 m/s → 自动用 `WalkSlow`（natural 1.012），timeScale 1.205，步频更贴合台阶；④ 仍保留 0.16 m 目标吸附。 |
+
+- 相关 QA：26 PASS / 0 FAIL；新增/更新断言：`steps: root Y eased…`、`steps: per-frame root-Y delta stays small (<0.08 m)`、`steps: slope-aware timeScale`（用 WalkSlow 1.012）、`steps: ground target snapped…`（用 groundTargetY）。
+- `avatar-manifest.json` version 2.1；GLB sha 更新为 `723255cb85166ac62a0a6732cb0add491cec7bcc02754402e1da2661c1870fe8`（10,609,640 B；Jump 重定向后每骨通道数 18 + pelvis translation）。

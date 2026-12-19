@@ -23,13 +23,13 @@
 
 - 来源：**Quaternius Universal Animation Library 1 (UAL1)** — `Jump_Start`、`Jump_Loop`、`Jump_Land`；CC0 1.0。
 - 取用副本：`ual1/UAL1_Standard.glb`（7,618,436 B，来自 <https://github.com/NafisRayan/Animate-Rigged-Humanoid-No-Blender> 对 UAL1 的镜像；原始发布 <https://quaternius.com/>）。
-- 重定向：`scripts/v3/avatar-jump-retarget.mjs`。UAL1 是 T-pose，Rocketbox rest 是 A-pose，故使用「rest 对齐的世界朝向」公式 `W_tgt(t)=T·S⁻¹·W_src(t)`（T/S 为 target/source 的世界 rest 四元数），再转局部；21 根躯干/四肢骨骼映射，手指/面部保持 rest。
+- 重定向：`scripts/v3/avatar-jump-retarget.mjs`。UAL1 是 T-pose rest，Rocketbox 是 A-pose rest（两者世界 rest 朝向差 100–165°），v2.1 起用**混合重定向**：躯干/头/锁骨 = world delta `W_tgt=W_src(t)·S⁻¹·T`；四肢 = **aim**（把目标 rest 的「骨→子关节」世界方向转到源当前方向，`q=setFromUnitVectors(restDir,srcDir)`, `W=q·T`）；18 根骨轨道（pelvis、spine×3、neck、head、clavicle×2、upperarm/lowerarm×2、thigh/calf/foot×2）；手掌/脚趾/面部保持 rest。v2 曾用 rest 对齐公式 `T·S⁻¹·W_src`，会对 T→A 的四肢过度旋转（已废弃）。
 - 合成：`Jump_Start[0..0.25s] + Jump_Loop[0..0.61s] + Jump_Land[0..0.75s]` → 1.61 s；`Jump_Land` 从 0.86 s 开始，使落地蹲（0.2 s 处）对齐物理落地时刻（vy=5.2、g=9.81 → 1.06 s）。
 
 ## 4. 斗笠 / 披风（项目原创）
 
 - `src/game/avatar/xingzheStyle.ts`：CanvasTexture 披风贴图（松绿织纹 + 金边 + 「泰」纹章）与程序化斗笠（ConeGeometry + Torus …，挂 `Bip01_Head`）。
-- `src/game/avatar/Cloak.ts`：9×12 verlet 布料网格，锚定 `Bip01_Spine2`，世界空间模拟 + 躯干胶囊/地面碰撞 + 风，逐帧写回非蒙皮 Mesh。
+- `src/game/avatar/Cloak.ts`：9×12 verlet 布料网格，锚定 `Bip01_Spine2`，世界空间模拟 + 躯干胶囊/背平面/地面碰撞 + 风，逐帧写回非蒙皮 Mesh。v2.1：UV 反向修正（背后看「泰」正向）、固定 1/60 子步、约束权重修正、tether、传送重挂、heading 碰撞帧、跳跃时跳过地面钳制、肩高上限、双频风。
 - 原创几何/贴图，随项目许可；无外部图片。
 
 ## 5. v1（已取代）
@@ -39,6 +39,6 @@
 ## 6. 构建脚本
 
 - `scripts/v3/avatar-build-v2.mjs` — decode meshopt avatar → retarget 7 Rocketbox clips → merge → write `taishan-xingzhe.glb`（约 10.0 MB）。
-- `scripts/v3/avatar-jump-retarget.mjs` — retarget UAL1 jump set → append `Jump` clip → 最终 10,592,836 B，sha256 `ad7c8725…c6c8293`。
+- `scripts/v3/avatar-jump-retarget.mjs` — retarget UAL1 jump set → append `Jump` clip → 最终 10,609,640 B，sha256 `723255cb85166ac62a0a6732cb0add491cec7bcc02754402e1da2661c1870fe8`（v2.1）。
 - `scripts/v3/avatar-inspect.mjs`、`avatar-verify.mjs`（Playwright QA）、`avatar-contact.py`。
 - 构建期依赖：`.tmp/gt` 中安装的 `@gltf-transform/core|extensions`、`meshoptimizer`（仅构建时，不进产品依赖）；Blender 5.2.1（仅构建时）。

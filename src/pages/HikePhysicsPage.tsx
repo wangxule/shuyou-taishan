@@ -438,6 +438,12 @@ export function HikePhysicsPage({ area: areaParam, embedded = false, inputEnable
         }
         if (stripMode) {
           buildStripWindow(initialS)
+          // r6k: s 7544–7626 is a 106–109% grade ramp (45–47.5°); default slide angle 36° makes the capsule
+          // slide / lose grounding there. Strip prototype only: raise climb/slide limits above 47.5°.
+          try {
+            physics.controller.setMaxSlopeClimbAngle((60 * Math.PI) / 180)
+            physics.controller.setMinSlopeSlideAngle((58 * Math.PI) / 180)
+          } catch { /* controller api */ }
           // bridge quads can leave a ~0.5 m lip; strip prototype only: raise autostep to 1.0 m.
           try { physics.controller.enableAutostep(1.0, 0.1, true) } catch { /* controller api */ }
         }
@@ -1058,6 +1064,7 @@ export function HikePhysicsPage({ area: areaParam, embedded = false, inputEnable
     </div>
   )
 }
+ 
  
  
  

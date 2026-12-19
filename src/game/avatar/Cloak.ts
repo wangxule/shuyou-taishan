@@ -1,11 +1,15 @@
 /**
- * Procedural travel cloak (披风) for 泰山行者 · 云阶.
+ * Procedural travel cloak (披风) for 泰山行者 · 云阶 — v2.
  *
- * A verlet cloth grid (9 x 12 by default) hangs from the avatar's upper-back
- * bone and is simulated in world space, then written back as a non-skinned
- * mesh parented to the avatar root. Inertia makes it trail when running, lift
- * on a jump, swing on turns and flutter in the wind; simple body-capsule and
- * ground collision keep it out of the torso.
+ * A 9 x 12 verlet cloth grid hangs from the upper-back bone and is simulated in
+ * world space. Changes vs v1:
+ *  - UVs are mirrored so the back-side 泰 emblem reads left-to-right from behind
+ *    (the viewer sees the cloth's back face, where +X is screen-right);
+ *  - fixed-timestep sub-stepping (<=1/60 s per step, up to 6) keeps the motion
+ *    smooth and stable on low frame rates instead of clamping dt;
+ *  - the lower hem is tethered to the shoulders (max stretch) so it can't drift;
+ *  - richer wind (two frequencies + gusts), stronger local body capsule, a
+ *    "stay behind the torso" plane and a ground clamp prevent clipping.
  */
 import * as THREE from 'three'
 import type { AvatarController } from './AvatarController'
@@ -18,7 +22,7 @@ export interface CloakOptions {
   topY?: number
   topZ?: number
   length?: number
-  /** Skeleton bone the top row follows (default 'Bip01 Spine2'). */
+  /** Skeleton bone the top row follows (default 'Bip01 Spine2'; underscore variant is tried too). */
   anchorBone?: string
   texture?: THREE.Texture
   gravity?: number
@@ -26,6 +30,7 @@ export interface CloakOptions {
   drag?: number
   wind?: number
   iterations?: number
+  /** chest-body capsule radius used by the collision guard. */
   bodyRadius?: number
 }
 
@@ -52,6 +57,8 @@ export class Cloak {
   private readonly anchorLocal: Float32Array
   private readonly anchorWorld: Float32Array
   private readonly rest: Float32Array
+  /** max distance from the column anchor (rest length * 1.07) — stops drift */
+  private readonly maxLen: Float32Array
   private readonly wx: Float32Array
   private readonly wy: Float32Array
   private readonly wz: Float32Array
@@ -64,6 +71,7 @@ export class Cloak {
 
   private initialized = false
   private time = 0
+  private readonly lastRoot = new THREE.Vector3(Infinity, Infinity, Infinity)
 
   private readonly options: Required<Omit<CloakOptions, 'texture'>>
 
@@ -79,8 +87,8 @@ export class Cloak {
       length: options.length ?? 1.02,
       anchorBone: options.anchorBone ?? 'Bip01 Spine2',
       gravity: options.gravity ?? 9.8,
-      drag: options.drag ?? 1.5,
-      wind: options.wind ?? 1.6,
+      drag: options.drag ?? 1.15,
+      wind: options.wind ?? 2.1,
       iterations: options.iterations ?? 3,
       bodyRadius: options.bodyRadius ?? 0.235,
     }
@@ -93,6 +101,7 @@ export class Cloak {
     this.anchorLocal = new Float32Array(this.cols * 3)
     this.anchorWorld = new Float32Array(this.cols * 3)
     this.rest = new Float32Array(this.n * 3)
+    this.maxLen = new Float32Array(this.n)
     this.wx = new Float32Array(this.n)
     this.wy = new Float32Array(this.n)
     this.wz = new Float32Array(this.n)
@@ -113,6 +122,13 @@ export class Cloak {
           this.options.topZ + 0.075 * (2 * u - 1) * (2 * u - 1) - 0.11 * v - 0.045 * Math.sin(v * Math.PI)
       }
     }
+    for (let i = 0; i < this.n; i++) {
+      const c = i % this.cols
+      const dx = this.rest[i * 3] - this.rest[c * 3]
+      const dy = this.rest[i * 3 + 1] - this.rest[c * 3 + 1]
+      const dz = this.rest[i * 3 + 2] - this.rest[c * 3 + 2]
+      this.maxLen[i] = Math.hypot(dx, dy, dz) * 1.07
+    }
 
     // distance constraints from the rest layout
     const add = (a: number, b: number, stiff: number) => {
@@ -132,7 +148,8 @@ export class Cloak {
       }
     }
 
-    // geometry
+    // geometry: u MUST increase toward screen-right when seen from behind, i.e.
+    // toward local -X.  (Camera behind the avatar looks along +Z: screen right = -X.)
     const geo = new THREE.BufferGeometry()
     const pos = new Float32Array(this.n * 3)
     const uv = new Float32Array(this.n * 2)
@@ -142,7 +159,7 @@ export class Cloak {
         pos[i * 3] = this.rest[i * 3]
         pos[i * 3 + 1] = this.rest[i * 3 + 1]
         pos[i * 3 + 2] = this.rest[i * 3 + 2]
-        uv[i * 2] = c / (this.cols - 1)
+        uv[i * 2] = 1 - c / (this.cols - 1)
         uv[i * 2 + 1] = 1 - r / (this.rows - 1)
       }
     }
@@ -206,16 +223,18 @@ export class Cloak {
   }
 
   update(dt: number, avatar: AvatarController): void {
-    const step = clamp(dt, 0, 0.033)
-    if (step <= 0) return
-    if (!this.initialized) this.init(avatar)
-    this.time += step
+    const total = clamp(dt, 0, 0.1)
+    if (total <= 0) return
     const root = avatar.root
     root.updateMatrixWorld(true)
+    // teleport (setMode / respawn): re-hang the cloth at the new pose instead of
+    // dragging it metres across the world (which would tether-collapse it)
+    const teleported = !this.initialized || this.lastRoot.distanceTo(root.position) > 0.8
+    if (teleported) this.init(avatar)
+    this.lastRoot.copy(root.position)
+    this.time += total
     const bone = this.anchorBone
     const boneMatrix = bone ? bone.matrixWorld : root.matrixWorld
-
-    // anchors follow the upper-back bone
     for (let c = 0; c < this.cols; c++) {
       this.tmpV.set(this.anchorLocal[c * 3], this.anchorLocal[c * 3 + 1], this.anchorLocal[c * 3 + 2]).applyMatrix4(boneMatrix)
       this.anchorWorld[c * 3] = this.tmpV.x
@@ -223,24 +242,37 @@ export class Cloak {
       this.anchorWorld[c * 3 + 2] = this.tmpV.z
     }
 
+    // fixed-timestep sub-stepping: no matter the frame rate the cloth advances in
+    // <= 1/60 s steps (up to 6 per frame), so it stays smooth and stable.
+    const sub = Math.min(6, Math.max(1, Math.ceil(total / (1 / 60))))
+    const h = total / sub
+    for (let s = 0; s < sub; s++) this.substep(h, avatar, root)
+    this.writeGeometry(root)
+  }
+
+  private substep(h: number, avatar: AvatarController, root: THREE.Object3D): void {
+    const drag = Math.exp(-this.options.drag * h)
+    const gdt2 = this.options.gravity * h * h
+    const t = this.time
+    const windA = this.options.wind * (0.62 + 0.38 * Math.sin(t * 0.83 + 1.1))
+
     // integrate (world space, verlet)
-    const damp = Math.exp(-this.options.drag * step)
-    const gdt2 = this.options.gravity * step * step
-    const windA = this.options.wind
     for (let i = this.cols; i < this.n; i++) {
       const row = Math.floor(i / this.cols)
+      const col = i % this.cols
       const vf = row / (this.rows - 1)
-      const vx = (this.wx[i] - this.px[i]) * damp
-      const vy = (this.wy[i] - this.py[i]) * damp
-      const vz = (this.wz[i] - this.pz[i]) * damp
+      const vx = (this.wx[i] - this.px[i]) * drag
+      const vy = (this.wy[i] - this.py[i]) * drag
+      const vz = (this.wz[i] - this.pz[i]) * drag
       this.px[i] = this.wx[i]
       this.py[i] = this.wy[i]
       this.pz[i] = this.wz[i]
-      const windX = Math.sin(this.time * 1.9 + row * 0.55 + i * 0.33) * windA * (0.25 + 0.75 * vf)
-      const windZ = Math.cos(this.time * 1.4 + row * 0.4) * windA * 0.5 * vf
-      this.wx[i] += vx + windX * step * step
+      const flutter = 0.6 * Math.sin(t * 2.6 + row * 0.62 + col * 0.52) + 0.4 * Math.sin(t * 6.3 + row * 1.25 - col * 0.8)
+      const windX = windA * flutter * (0.25 + 0.75 * vf)
+      const windZ = windA * 0.45 * Math.sin(t * 1.9 + row * 0.45 + col * 0.35) * vf
+      this.wx[i] += vx + windX * h * h
       this.wy[i] += vy - gdt2
-      this.wz[i] += vz + windZ * step * step
+      this.wz[i] += vz + windZ * h * h
     }
     for (let c = 0; c < this.cols; c++) {
       this.wx[c] = this.anchorWorld[c * 3]
@@ -251,7 +283,7 @@ export class Cloak {
       this.pz[c] = this.wz[c]
     }
 
-    // constraints
+    // distance constraints
     const cons = this.constraints
     for (let it = 0; it < this.options.iterations; it++) {
       for (let k = 0; k < cons.length; k++) {
@@ -264,17 +296,20 @@ export class Cloak {
         const dist = Math.sqrt(dx * dx + dy * dy + dz * dz)
         if (dist < 1e-6) continue
         const diff = ((dist - cn.rest) / dist) * cn.stiff
+        // Proper half-weights: pinned anchor => the free end takes the whole correction;
+        // two free particles each take half (a 2x factor here would overshoot / inject energy).
         const wA = a < this.cols ? 0 : 0.5
         const wB = b < this.cols ? 0 : 0.5
+        const wSum = wA + wB || 1
         dx *= diff
         dy *= diff
         dz *= diff
-        this.wx[a] += dx * wA * 2
-        this.wy[a] += dy * wA * 2
-        this.wz[a] += dz * wA * 2
-        this.wx[b] -= dx * wB * 2
-        this.wy[b] -= dy * wB * 2
-        this.wz[b] -= dz * wB * 2
+        this.wx[a] += (dx * wA) / wSum
+        this.wy[a] += (dy * wA) / wSum
+        this.wz[a] += (dz * wA) / wSum
+        this.wx[b] -= (dx * wB) / wSum
+        this.wy[b] -= (dy * wB) / wSum
+        this.wz[b] -= (dz * wB) / wSum
       }
       for (let c = 0; c < this.cols; c++) {
         this.wx[c] = this.anchorWorld[c * 3]
@@ -283,32 +318,72 @@ export class Cloak {
       }
     }
 
-    // soft body capsule + ground
+    // collision: capsule + "stay behind the torso" plane + ground; all in root-local
+    // x/z (root only yaws), so it survives turns and slope lean.
     const rx = root.position.x
     const ry = root.position.y
     const rz = root.position.z
+    // body facing (heading), not root.rotation.y: during turn clips the root yaw is
+    // compensated by the pelvis yaw, so only `heading` matches the visible torso.
+    const ca = Math.cos(avatar.heading)
+    const sa = Math.sin(avatar.heading)
     const br = this.options.bodyRadius
+    // during a jump `root.y` follows the ballistic height, not the floor: clamping to
+    // root.y+0.03 would pin the cloth to the airborne feet and bunch it over the head.
+    const skipGround = avatar.state === 'jump'
     for (let i = this.cols; i < this.n; i++) {
       const relY = this.wy[i] - ry
-      if (relY > 0.2 && relY < 1.55) {
-        const dx = this.wx[i] - rx
-        const dz = this.wz[i] - rz
-        const d = Math.hypot(dx, dz)
-        const r = relY > 1.2 ? br : br * 0.86
-        if (d > 1e-4 && d < r) {
-          const f = r / d
-          this.wx[i] = rx + dx * f
-          this.wz[i] = rz + dz * f
+      let dx = this.wx[i] - rx
+      let dz = this.wz[i] - rz
+      let lx = ca * dx - sa * dz
+      let lz = sa * dx + ca * dz
+      if (relY > 0.18 && relY < 1.58) {
+        const r = br * (relY > 1.15 ? 1.06 : relY > 0.72 ? 0.96 : 0.81)
+        const d = Math.hypot(lx, lz)
+        if (d < r) {
+          if (d > 1e-4) {
+            lx *= r / d
+            lz *= r / d
+          } else {
+            lz = -r
+          }
         }
+        // never let the cloth cross to the front of the torso
+        if (Math.abs(lx) < 0.33 && lz > -0.045) lz = -0.045
       }
-      if (this.wy[i] < ry + 0.03) {
+      this.wx[i] = rx + ca * lx + sa * lz
+      this.wz[i] = rz - sa * lx + ca * lz
+      // don't let the hem flip up over the head on a jump: cap at shoulder height + 8 cm
+      const yCap = ry + this.options.topY + 0.08
+      if (this.wy[i] > yCap) this.wy[i] = yCap
+      if (!skipGround && this.wy[i] < ry + 0.03) {
         this.wy[i] = ry + 0.03
         this.px[i] = this.wx[i]
         this.pz[i] = this.wz[i]
       }
     }
 
-    // write to geometry in root-local space
+    // tether every particle to its column anchor so the hem cannot drift away
+    for (let i = this.cols; i < this.n; i++) {
+      const c = i % this.cols
+      const ax = this.anchorWorld[c * 3]
+      const ay = this.anchorWorld[c * 3 + 1]
+      const az = this.anchorWorld[c * 3 + 2]
+      const dx = this.wx[i] - ax
+      const dy = this.wy[i] - ay
+      const dz = this.wz[i] - az
+      const d = Math.sqrt(dx * dx + dy * dy + dz * dz)
+      const maxD = this.maxLen[i]
+      if (d > maxD && d > 1e-6) {
+        const f = maxD / d
+        this.wx[i] = ax + dx * f
+        this.wy[i] = ay + dy * f
+        this.wz[i] = az + dz * f
+      }
+    }
+  }
+
+  private writeGeometry(root: THREE.Object3D): void {
     this.tmpInv.copy(root.matrixWorld).invert()
     const pos = this.geometry.getAttribute('position') as THREE.BufferAttribute
     for (let i = 0; i < this.n; i++) {
@@ -319,6 +394,22 @@ export class Cloak {
     this.geometry.computeVertexNormals()
     const nrm = this.geometry.getAttribute('normal') as THREE.BufferAttribute
     if (nrm) nrm.needsUpdate = true
+  }
+
+  /** QA diagnostics: root-local bounds of the cloth and its bottom hem height. */
+  stats(): { minY: number; maxY: number; bottomCenterY: number; topY: number } {
+    const inv = new THREE.Matrix4().copy(this.avatar.root.matrixWorld).invert()
+    const v = new THREE.Vector3()
+    let minY = 1e9
+    let maxY = -1e9
+    for (let i = 0; i < this.n; i++) {
+      v.set(this.wx[i], this.wy[i], this.wz[i]).applyMatrix4(inv)
+      minY = Math.min(minY, v.y)
+      maxY = Math.max(maxY, v.y)
+    }
+    const bc = (this.rows - 1) * this.cols + Math.floor(this.cols / 2)
+    v.set(this.wx[bc], this.wy[bc], this.wz[bc]).applyMatrix4(inv)
+    return { minY: +minY.toFixed(3), maxY: +maxY.toFixed(3), bottomCenterY: +v.y.toFixed(3), topY: this.options.topY }
   }
 
   dispose(): void {

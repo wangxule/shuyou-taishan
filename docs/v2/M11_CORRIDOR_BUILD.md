@@ -208,3 +208,26 @@ y(s, lateral) = yC + interp(lats, crossSectionDy, lateral)   // |lateral| ≤ 6.
   建议：lookahead 用**下一个保留 strip 行**（跳过 skip 行，即桥接弦）而不是中心线 s+3：1896→1904 chord heading −43°（2.56 m，+1.10）；1897→1904 −67°（2.49 m，+0.91）；到 1904 后 heading 24° 连续到 1907。
 - 「1900–1903 strip 比 profile 低 1–1.4 m」是 [1898→1904] 桥接弦不经过中心线回环点所致（正常）；那段不能用中心线 lookahead。
 - 仍注意 1897 lip +0.25（feet 242.8 → 0.35 = autostep 上限）：autostep ≥0.4 或补 skip 1898/1904。
+
+## 17. M11 r7f — 3598 窗口建模：strip 干净；经石峪双层同 xz（progressS 陷阱）
+
+- 104-skip + ±10 窗口 + expansion：**3440–3620 无 strip blocker**（excess ≤0.04；3516 top 420.31 / 3598 top 428.45）。
+- 该区是 经石峪「双层」：3516–3598（y420–428）正上方是后段支路 4003–4088（y473–481，xz 距离 0.4–0.5 m；3598↔4005/4006，3516↔4088，3540↔4064，3580↔4024）。
+  ⇒ 若 progressS/window 中心落到 ~4000（global nearest tie/teleport reset/band jump），窗口 [3990,4010] 的 strip 就会在 3598 处高 +45 m → 挡。
+- 中心 3598 时窗口 [3588,3608] 不含 4000 → 模型预测可走至 ≥3620。`call45-47 3474 g=false` 也符合同样原因（progressS 仍 3598、窗口无 3474 的地面）。
+- 建议查 progressS/window centre/lo/hi/rowCount；下一 blocker 可能要到 3800 回环处。
+
+## 18. M11 r7g — 4104→10412 模型扫描：clean（附 3794–3800 扩展桥 caveat）
+
+- grand-world 4c65313：fall-check 改为 progressRow（全球 nearestProfileRow 在 3598 同 xz 取到 4005 → 误判 fall → respawn 3474）。修后 3516→3598→3680→3764→3858→3940→4022→4104 通过经石峪双层。
+- 我用「104-skip + ±10 窗口 + bridge-aware 扩展」模型扫 4104→10412：**clean**（仅 8251.5–8254.9 7 行 0.15–0.22 = 十八盘起始台阶自然升高，benign）。修了一个扩展代码 bug：阶梯区 s≠index 导致索引错位（曾污染十八盘结果）。
+- CAVEAT：该扩展模型仍预测 **3794–3800 blocked (1.85 ← bridge 3801→3810)**。grand-world 的检查点是 3764→3858（没显式测 3794–3800）——若真走过则其扩展行为与模型不同，若只是采样跳过则是下一个 blocker。请先确认 3764→3858 连续。
+
+## 19. M11 r7h — 7554 卡点：不是 skip/桥，是 106–109% 陡坡（>minSlopeSlide 36°）
+
+- 模型（104-skip + ±10 + 扩展）7520–7660：excess 0 → 无碰撞 overhang。
+- 坡度：7544–7626 抬升 81.7 m / 82 m = **106–109% (45–47.5°)**，全程最陡（7544 89%, 7616 61%, 7620 52%, 7624 30%）；7544 之前的最大坡度仅 48% (25.6° @7379)。
+- 控制器现设 maxSlopeClimb 50°、**minSlopeSlide 36°** → 45–47° 远超 slide 阈值 → 滑落/g=false/s static；每步海拔 +1.07 m > clamp 0.35 → cl/byp 600。
+- 快测：strip/corridor-full 下 setMaxSlopeClimbAngle(60°) + setMinSlopeSlideAngle(58°)（两者都要 >47.5°），并把 groundAt clamp 设为 slope-aware（或该段关闭）。
+- 内容级修：7544–7626 像十八盘一样阶梯化（0.16 级）——目前 corridor 只量化十八盘。
+- 已发 grand-world；lead 同知。

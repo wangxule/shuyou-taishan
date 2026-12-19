@@ -39,7 +39,7 @@ const MODES: Record<DemoMode, ModeConfig> = {
   idle: { scenario: 'flat', speed: 0, startS: 3.4 },
   walk: { scenario: 'flat', speed: 1.5, startS: 0.6 },
   run: { scenario: 'flat', speed: 5.6, startS: 0.6 },
-  steps: { scenario: 'steps', speed: 1.3, startS: 0.6 },
+  steps: { scenario: 'steps', speed: 1.0, startS: 0.6 },
   slope: { scenario: 'slope', speed: 1.5, startS: 0.8 },
   turnLeft: { scenario: 'flat', speed: 0, startS: 2.2 },
   turnRight: { scenario: 'flat', speed: 0, startS: 2.2 },
@@ -865,6 +865,7 @@ interface AvatarDemoSnapshot {
   speed: number
   timeScale: number
   slopeDegrees: number
+  groundTargetY: number
   armLength: number
   blocked: boolean
   cameraPosition: number[]
@@ -880,6 +881,7 @@ interface AvatarDemoSnapshot {
   jumpElapsed: number
   rootYaw: number
   cloak: boolean
+  cloakStats?: { minY: number; maxY: number; bottomCenterY: number; topY: number }
   fps: number
 }
 
@@ -931,6 +933,7 @@ const api: AvatarDemoApi = {
       speed: snap.speed,
       timeScale: snap.timeScale,
       slopeDegrees: snap.slopeDegrees,
+      groundTargetY: snap.groundTargetY,
       armLength: springArm.armLength,
       blocked: springArm.blocked,
       cameraPosition: camera.position.toArray(),
@@ -946,6 +949,7 @@ const api: AvatarDemoApi = {
       jumpElapsed: snap.jumpElapsed,
       rootYaw: avatar.root.rotation.y,
       cloak: avatar.cloak != null,
+      cloakStats: (avatar.cloak as { stats?: () => { minY: number; maxY: number; bottomCenterY: number; topY: number } } | null)?.stats?.(),
       fps,
       _p: [p.x, p.z],
     } as AvatarDemoSnapshot & { _p: number[] }

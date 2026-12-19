@@ -5,9 +5,10 @@
  *
  * UAL1's rest pose is a T-pose while Rocketbox rests in an A-pose, so plain
  * world-space copying would rotate the arms by the rest difference. Retarget
- * uses the rest-aligned world orientation:  W_tgt(t) = T * S^-1 * W_src(t)
- * (T / S = target / source rest world quaternion; same rotation, rest frame
- * mapped), then local = parent_world(t)^-1 * W_tgt(t).  Pelvis translation is
+ * uses a hybrid retarget: torso/head/clavicles copy the world-space rotation delta
+ * (W_tgt = W_src(t) * S^-1 * T); limbs aim the target's rest world direction to
+ * the source's current child direction (T-pose vs A-pose rest would otherwise
+ * overshoot). local = parent_world(t)^-1 * W_tgt(t). Pelvis translation is
  * mapped by the pelvis-height ratio and the avatar's Bip01 frame.
  *
  * Timeline (1.61 s): Jump_Start[0..0.25] + Jump_Loop[0..0.61] + Jump_Land[0..0.75].
@@ -32,33 +33,36 @@ const io = new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies(
 const AVATAR = path.join(root, 'public/v3/avatar/taishan-xingzhe.glb')
 const UAL1 = path.join(root, '.tmp/ual/UAL1_Standard.glb')
 
-// UAL1 bone -> Rocketbox bone
-const MAP = {
-  pelvis: 'Bip01 Pelvis',
-  spine_01: 'Bip01 Spine',
-  spine_02: 'Bip01 Spine1',
-  spine_03: 'Bip01 Spine2',
-  neck_01: 'Bip01 Neck',
-  Head: 'Bip01 Head',
-  clavicle_l: 'Bip01 L Clavicle',
-  upperarm_l: 'Bip01 L UpperArm',
-  lowerarm_l: 'Bip01 L Forearm',
-  hand_l: 'Bip01 L Hand',
-  thigh_l: 'Bip01 L Thigh',
-  calf_l: 'Bip01 L Calf',
-  foot_l: 'Bip01 L Foot',
-  ball_l: 'Bip01 L Toe0',
-  clavicle_r: 'Bip01 R Clavicle',
-  upperarm_r: 'Bip01 R UpperArm',
-  lowerarm_r: 'Bip01 R Forearm',
-  hand_r: 'Bip01 R Hand',
-  thigh_r: 'Bip01 R Thigh',
-  calf_r: 'Bip01 R Calf',
-  foot_r: 'Bip01 R Foot',
-  ball_r: 'Bip01 R Toe0',
-}
-const TARGET_BONES = Object.values(MAP)
-
+// Hybrid retarget table.
+//  - delta: world-space rotation from the source's rest -> current, applied to the
+//    target's rest world orientation:  W_tgt(t) = W_src(t) * S^-1 * T
+//    (torso, head, clavicles: where the rest bone frames describe the same world axes).
+//  - aim: rotate the target's rest world orientation so the bone's rest world direction
+//    to its child matches the source's current world direction to its child.
+//    (limbs: T-pose UAL1 rest vs A-pose Rocketbox rest would otherwise overshoot).
+// Hands and toes follow their forearms/feet with their rest local pose.
+const RETARGET = [
+  { src: 'pelvis', tgt: 'Bip01 Pelvis', mode: 'delta' },
+  { src: 'spine_01', tgt: 'Bip01 Spine', mode: 'delta' },
+  { src: 'spine_02', tgt: 'Bip01 Spine1', mode: 'delta' },
+  { src: 'spine_03', tgt: 'Bip01 Spine2', mode: 'delta' },
+  { src: 'neck_01', tgt: 'Bip01 Neck', mode: 'delta' },
+  { src: 'Head', tgt: 'Bip01 Head', mode: 'delta' },
+  { src: 'clavicle_l', tgt: 'Bip01 L Clavicle', mode: 'delta' },
+  { src: 'clavicle_r', tgt: 'Bip01 R Clavicle', mode: 'delta' },
+  { src: 'upperarm_l', tgt: 'Bip01 L UpperArm', mode: 'aim', sChild: 'lowerarm_l', tChild: 'Bip01 L Forearm' },
+  { src: 'lowerarm_l', tgt: 'Bip01 L Forearm', mode: 'aim', sChild: 'hand_l', tChild: 'Bip01 L Hand' },
+  { src: 'thigh_l', tgt: 'Bip01 L Thigh', mode: 'aim', sChild: 'calf_l', tChild: 'Bip01 L Calf' },
+  { src: 'calf_l', tgt: 'Bip01 L Calf', mode: 'aim', sChild: 'foot_l', tChild: 'Bip01 L Foot' },
+  { src: 'foot_l', tgt: 'Bip01 L Foot', mode: 'aim', sChild: 'ball_l', tChild: 'Bip01 L Toe0' },
+  { src: 'upperarm_r', tgt: 'Bip01 R UpperArm', mode: 'aim', sChild: 'lowerarm_r', tChild: 'Bip01 R Forearm' },
+  { src: 'lowerarm_r', tgt: 'Bip01 R Forearm', mode: 'aim', sChild: 'hand_r', tChild: 'Bip01 R Hand' },
+  { src: 'thigh_r', tgt: 'Bip01 R Thigh', mode: 'aim', sChild: 'calf_r', tChild: 'Bip01 R Calf' },
+  { src: 'calf_r', tgt: 'Bip01 R Calf', mode: 'aim', sChild: 'foot_r', tChild: 'Bip01 R Foot' },
+  { src: 'foot_r', tgt: 'Bip01 R Foot', mode: 'aim', sChild: 'ball_r', tChild: 'Bip01 R Toe0' },
+]
+const TARGET_BONES = RETARGET.map((r) => r.tgt)
+const BY_TGT = new Map(RETARGET.map((r) => [r.tgt, r]))
 function describe(doc) {
   const root = doc.getRoot()
   const nodes = root.listNodes()
@@ -181,22 +185,32 @@ for (let i = 0; i < N; i++) {
   else if (t < LOOP_END) { clipName = 'Jump_Loop'; ct = t - START }
   else { clipName = 'Jump_Land'; ct = t - LOOP_END }
   const pose = srcPose(clipName, ct)
-  // target world quats via rest-aligned formula, parent-first over target skeleton order
+  // target world quats: hybrid retarget, parent-first over the target skeleton order
   for (const name of avSk.order) {
     const p = avSk.parent.get(name)
     const parentW = p ? wTgt.get(p) ?? avSk.worldRestQ.get(p) : new THREE.Quaternion()
-    if (!TARGET_BONES.includes(name)) {
-      // unmapped: keep rest world orientation (its local stays rest)
+    const spec = BY_TGT.get(name)
+    if (!spec) {
       wTgt.set(name, avSk.worldRestQ.get(name).clone())
       continue
     }
-    const srcName = Object.keys(MAP).find((k) => MAP[k] === name)
-    const S = srcSk.worldRestQ.get(srcName)
     const T = avSk.worldRestQ.get(name)
-    const ws = pose.wq.get(srcName)
-    const aligned = T.clone().multiply(S.clone().invert()).multiply(ws)
-    wTgt.set(name, aligned)
-    const local = parentW.clone().invert().multiply(aligned).normalize()
+    let wt
+    if (spec.mode === 'delta') {
+      const S = srcSk.worldRestQ.get(spec.src)
+      wt = pose.wq.get(spec.src).clone().multiply(S.clone().invert()).multiply(T)
+    } else {
+      const sBone = new THREE.Vector3().setFromMatrixPosition(pose.wm.get(spec.src))
+      const sChild = new THREE.Vector3().setFromMatrixPosition(pose.wm.get(spec.sChild))
+      const srcDir = sChild.sub(sBone).normalize()
+      const restDir = new THREE.Vector3().setFromMatrixPosition(avSk.worldRestM.get(spec.tChild))
+        .sub(new THREE.Vector3().setFromMatrixPosition(avSk.worldRestM.get(name)))
+        .normalize()
+      const qa = new THREE.Quaternion().setFromUnitVectors(restDir, srcDir)
+      wt = qa.multiply(T)
+    }
+    wTgt.set(name, wt)
+    const local = parentW.clone().invert().multiply(wt).normalize()
     outQ.get(name).set([local.x, local.y, local.z, local.w], i * 4)
   }
   // pelvis translation: world target = tgtRest + (srcWorld - srcRest) * scale

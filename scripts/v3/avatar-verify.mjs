@@ -125,16 +125,36 @@ try {
   // --- 4. stairs: ground snap + slope-aware playback -------------------------
   await demo(() => window.__avatarDemo.setMode('steps', { s: 4.6 }))
   await sleep(900)
-  const steps = await waitFor((s) => s.state === 'walk' && s.clip === 'Walk' && s.avatarPosition[1] > 1.0 && s.slopeDegrees > 25 && s.clipTime > 0.2 && s.clipTime < 0.45, 'steps climb')
+  const steps = await waitFor((s) => s.state === 'walk' && (s.clip === 'WalkSlow' || s.clip === 'Walk') && s.avatarPosition[1] > 1.0 && s.slopeDegrees > 25 && s.clipTime > 0.2 && s.clipTime < 0.45, 'steps climb')
   result.snapshots.steps = steps
   const stepY = steps.avatarPosition[1]
-  const onStepTop = Math.abs(stepY / 0.16 - Math.round(stepY / 0.16)) < 1e-6
-  const expectedStepsTs = (1.3 / 1.495) * (1 + (25.201123645475068 * Math.PI / 180) * 0.5)
+  const stepTarget = steps.groundTargetY
+  const onStepTop = Math.abs(stepTarget / 0.16 - Math.round(stepTarget / 0.16)) < 1e-6
+  const stepsNatural = steps.clip === 'WalkSlow' ? 1.012 : 1.495
+  const expectedStepsTs = (1.0 / stepsNatural) * (1 + (steps.slopeDegrees * Math.PI / 180) * 0.5)
   check('steps: state walk on stair slope ~25.2°', steps.state === 'walk' && Math.abs(steps.slopeDegrees - 25.2) < 0.05, { slope: steps.slopeDegrees })
-  check('steps: feet snapped to a 0.16 m stair tread top', onStepTop && stepY > 1.0, { y: stepY, z: steps.avatarPosition[2] })
-  check('steps: slope-aware timeScale = (1.3/1.495)*(1+slope*0.5)', Math.abs(steps.timeScale - expectedStepsTs) < 0.01, { got: steps.timeScale, expected: expectedStepsTs })
+  check('steps: ground target snapped to a 0.16 m stair tread top', onStepTop && stepTarget > 1.0, { target: stepTarget, y: stepY, z: steps.avatarPosition[2] })
+  check('steps: root Y eased toward the tread target (no 0.16 m pop)', Math.abs(stepY - stepTarget) < 0.17, { y: stepY, target: stepTarget })
+  check('steps: slope-aware timeScale = (speed/natural)*(1+slope*0.5)', Math.abs(steps.timeScale - expectedStepsTs) < 0.01, { got: steps.timeScale, expected: expectedStepsTs, clip: steps.clip })
   await shot('m11-avatar-steps-1440.png')
   result.screenshots.push('m11-avatar-steps-1440.png')
+
+  // stair smoothness: sample root Y every rendered frame while climbing and measure the max jump
+  const stairTrace = await page.evaluate(() => new Promise((resolve) => {
+    const out = []
+    let n = 0
+    const tick = () => {
+      const s = window.__avatarDemo.getSnapshot()
+      out.push([+s.avatarPosition[1].toFixed(4), +s.groundTargetY.toFixed(4), s.state])
+      if (++n < 90) requestAnimationFrame(tick)
+      else resolve(out)
+    }
+    requestAnimationFrame(tick)
+  }))
+  let maxDy = 0
+  for (let i = 1; i < stairTrace.length; i++) maxDy = Math.max(maxDy, Math.abs(stairTrace[i][0] - stairTrace[i - 1][0]))
+  result.snapshots.stairTrace = { frames: stairTrace.length, maxFrameDeltaY: +maxDy.toFixed(4), first: stairTrace[0], last: stairTrace[stairTrace.length - 1] }
+  check('steps: per-frame root-Y delta stays small (<0.08 m) — eased, no stair pop', maxDy < 0.08, { maxDy: +maxDy.toFixed(4), frames: stairTrace.length })
 
   // --- 5. 12° ramp -----------------------------------------------------------
   await demo(() => window.__avatarDemo.setMode('slope', { s: 4.0 }))

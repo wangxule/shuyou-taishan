@@ -54,8 +54,12 @@ export interface AvatarControllerOptions {
   /** Pivot-in-place turn detection: |turnRate| above this (rad/s) while speed < turnMinSpeed. */
   turnThreshold?: number
   turnMinSpeed?: number
-  /** Fallback jump detection from (groundY - prevGroundY) / dt. Default 2.2 m/s. */
+  /** Fallback jump detection threshold (legacy; current inference uses a rising window). */
   jumpUpSpeed?: number
+  /** Damping rate for small ground-height steps (stairs) — 0 snaps. Default 16 /s. */
+  groundDamping?: number
+  /** Damping rate for slope changes (jitter / stair ends). Default 8 /s. */
+  slopeDamping?: number
   leanDamping?: number
   /** Yaw applied to the model inside the root (source GLB faces +Z, so 0). */
   modelYawOffset?: number
@@ -92,6 +96,7 @@ export interface AvatarSnapshot {
   slopeDegrees: number
   heading: number
   groundY: number
+  groundTargetY: number
   clipTime: number
   turnRate: number
   jumpElapsed: number
@@ -277,6 +282,8 @@ export class AvatarController {
       turnThreshold: options.turnThreshold ?? 0.7,
       turnMinSpeed: options.turnMinSpeed ?? 0.55,
       jumpUpSpeed: options.jumpUpSpeed ?? 2.2,
+      groundDamping: options.groundDamping ?? 16,
+      slopeDamping: options.slopeDamping ?? 8,
       leanDamping: options.leanDamping ?? 10,
       modelYawOffset: options.modelYawOffset ?? 0,
       hideNodes: options.hideNodes ?? [],
@@ -383,13 +390,21 @@ export class AvatarController {
     this.time += step
     const speed = Math.max(0, input.speed)
     this.speed = speed
-    this.slopeRadians = input.slopeRadians ?? 0
+    // slope smoothing: stairs / jittery raycast samples should not pop timeScale or lean
+    const rawSlope = input.slopeRadians ?? 0
+    if (this.options.slopeDamping > 0) this.slopeRadians = THREE.MathUtils.damp(this.slopeRadians, rawSlope, this.options.slopeDamping, step)
+    else this.slopeRadians = rawSlope
     if (input.heading !== undefined) this.heading = input.heading
     if (input.x !== undefined) this.root.position.x = input.x
     if (input.z !== undefined) this.root.position.z = input.z
     if (input.groundY !== undefined) {
+      const dyGround = input.groundY - this.groundY
       this.groundY = input.groundY
-      this.root.position.y = input.groundY
+      // stairs: small upward steps (<=0.25 m) are eased, so the root does not pop 0.16 m
+      // per tread and the camera / cloak stay continuous. Jumps, teleports and idle snap.
+      const ease = this.options.groundDamping > 0 && (this.state === 'walk' || this.state === 'run') && Math.abs(dyGround) <= 0.25
+      if (ease) this.root.position.y = THREE.MathUtils.damp(this.root.position.y, input.groundY, this.options.groundDamping, step)
+      else this.root.position.y = input.groundY
     }
 
     // ---- vertical velocity (for fallback jump detection)
@@ -563,6 +578,7 @@ export class AvatarController {
       slopeDegrees: (this.slopeRadians * 180) / Math.PI,
       heading: this.heading,
       groundY: this.root.position.y,
+      groundTargetY: this.groundY,
       clipTime: active ? active.time : 0,
       turnRate: this.turnRate,
       jumpElapsed: this.jumpElapsed,
