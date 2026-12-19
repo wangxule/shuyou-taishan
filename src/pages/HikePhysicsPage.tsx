@@ -30,11 +30,19 @@ const AREAS: Record<PhysicsArea, AreaConfig> = {
   'shibapan-corridor': { label: '御道·十八盘', stopId: '', spawn: [-2057.6, -6246.3], spawnAlt: [], yaw: 0.735, hint: 'man-shibapan 起点 s=8251.5', special: 'corridor' },
 }
 
-function asArea(value: string | undefined): PhysicsArea {
-  return value === 'daimiao' || value === 'shibapan' || value === 'street' || value === 'shibapan-corridor' ? value : 'hongmen'
+export function asPhysicsArea(value: string | undefined): PhysicsArea {
+  return value === 'hongmen' || value === 'daimiao' || value === 'shibapan' || value === 'street' || value === 'shibapan-corridor' ? value : 'street'
 }
 
-interface Hud {
+export const PHYSICS_AREA_OPTIONS: Array<{ id: PhysicsArea; label: string; hint: string }> = [
+  { id: 'street', label: '古街', hint: '关帝庙→红门宫 古风商铺街 · 默认' },
+  { id: 'shibapan-corridor', label: '御道·十八盘', hint: '十八盘精修走廊 · 御道登顶' },
+  { id: 'hongmen', label: '红门宫', hint: '红门宫 · 登山起点' },
+  { id: 'daimiao', label: '岱庙', hint: '岱庙 · 正阳门南侧' },
+  { id: 'shibapan', label: '十八盘（旧区）', hint: '十八盘 · 开山第一级台阶' },
+]
+
+export interface PhysicsHudState {
   phase: 'loading' | 'ready' | 'error'
   message: string
   area: PhysicsArea
@@ -51,12 +59,14 @@ interface Hud {
   avatar: string
   sNow: number | null
   chunks: string
+  yaw: number
+  pitch: number
 }
 
-const initialHud = (area: PhysicsArea): Hud => ({
+const initialHud = (area: PhysicsArea): PhysicsHudState => ({
   phase: 'loading', message: '正在载入地形与 Rapier 物理世界…', area,
   x: 0, y: 0, z: 0, grounded: false, speed: 0, fps: 0,
-  colliders: 0, triangles: 0, locked: false, third: false, avatar: '—', sNow: null, chunks: '',
+  colliders: 0, triangles: 0, locked: false, third: false, avatar: '—', sNow: null, chunks: '', yaw: 0, pitch: -0.05,
 })
 
 interface CorridorProfile { arrays: { s: number[]; x: number[]; y: number[]; z: number[]; tx: number[]; tz: number[] } }
@@ -81,12 +91,43 @@ function nearestProfileRow(p: CorridorProfile, x: number, z: number): { idx: num
   return { idx: best, s: a.s[best], lateral: lat }
 }
 
-export function HikePhysicsPage({ area: areaParam }: { area?: string }) {
-  const area = asArea(areaParam)
+export interface HikePhysicsPageProps {
+  area?: string
+  /** M11-r3: render only the fill-stage host (shell owns HUD/chrome). */
+  embedded?: boolean
+  /** Shell: pause/menu/start gate for keyboard + look input. */
+  inputEnabled?: boolean
+  /** Shell settings (deg); default 72. */
+  fov?: number
+  /** Shell settings multiplier for pointer-lock look; default 1. */
+  sensitivity?: number
+  /** Shell HUD data feed (throttled hud state, includes yaw/third/phase). */
+  onHudChange?: (hud: PhysicsHudState) => void
+}
+
+export function HikePhysicsPage({ area: areaParam, embedded = false, inputEnabled = true, fov = 72, sensitivity = 1, onHudChange }: HikePhysicsPageProps) {
+  const area = asPhysicsArea(areaParam)
   const cfg = AREAS[area]
   const data = useV2Data()
   const hostRef = useRef<HTMLDivElement>(null)
-  const [hud, setHud] = useState<Hud>(() => initialHud(area))
+  const [hud, setHud] = useState<PhysicsHudState>(() => initialHud(area))
+  const keysRef = useRef(new Set<string>())
+  const activeRef = useRef(true)
+  activeRef.current = inputEnabled
+  const sensRef = useRef(1)
+  sensRef.current = sensitivity
+  const fovRef = useRef(72)
+  fovRef.current = fov
+  const camRef = useRef<THREE.PerspectiveCamera | null>(null)
+
+  useEffect(() => { if (!inputEnabled) keysRef.current.clear() }, [inputEnabled])
+  useEffect(() => { onHudChange?.(hud) }, [hud, onHudChange])
+  useEffect(() => {
+    const cam = camRef.current
+    if (!cam) return
+    cam.fov = fov
+    cam.updateProjectionMatrix()
+  }, [fov])
 
   useEffect(() => {
     const host = hostRef.current
@@ -111,7 +152,7 @@ export function HikePhysicsPage({ area: areaParam }: { area?: string }) {
       sAt: (x: number, z: number) => number
     } | null = null
     let streetLane: number[][] | null = null
-    const keys = new Set<string>()
+    const keys = keysRef.current
     let jumpQueued = false
     let yaw = cfg.yaw
     let pitch = -0.05
@@ -126,9 +167,10 @@ export function HikePhysicsPage({ area: areaParam }: { area?: string }) {
     const winListeners: Array<[string, EventListener]> = []
     const docListeners: Array<[string, EventListener]> = []
 
-    const updateHud = (patch: Partial<Hud>) => setHud((prev) => ({ ...prev, ...patch }))
+    const updateHud = (patch: Partial<PhysicsHudState>) => setHud((prev) => ({ ...prev, ...patch }))
 
     const onKeyDown = (e: KeyboardEvent) => {
+      if (!activeRef.current) return
       if (e.code === 'Space' || e.code.startsWith('Arrow')) e.preventDefault()
       if (e.code === 'Space' && !keys.has('Space')) jumpQueued = true
       if (e.code === 'KeyC' && !keys.has('KeyC')) {
@@ -160,20 +202,25 @@ export function HikePhysicsPage({ area: areaParam }: { area?: string }) {
         canvas.tabIndex = 0
         canvas.setAttribute('aria-label', '泰山 Rapier 物理自由行走原型')
         host.appendChild(canvas)
-        const onCanvasClick = () => { if (document.pointerLockElement !== canvas) void canvas.requestPointerLock?.() }
+        const onCanvasClick = () => {
+          if (!activeRef.current) return
+          if (typeof window.matchMedia === 'function' && window.matchMedia('(pointer: coarse)').matches) return
+          if (document.pointerLockElement !== canvas) void canvas.requestPointerLock?.()
+        }
         canvas.addEventListener('click', onCanvasClick)
         canvasListeners.push(['click', onCanvasClick as EventListener])
 
-        const camera = new THREE.PerspectiveCamera(72, width / height, 0.05, 160000)
+        const camera = new THREE.PerspectiveCamera(fovRef.current, width / height, 0.05, 160000)
         camera.rotation.order = 'YXZ'
+        camRef.current = camera
         const onMouseMove = (e: MouseEvent) => {
-          if (document.pointerLockElement !== canvas) return
-          yaw -= e.movementX * 0.0022
-          pitch = Math.max(-1.35, Math.min(1.35, pitch - e.movementY * 0.0022))
+          if (document.pointerLockElement !== canvas || !activeRef.current) return
+          yaw -= e.movementX * 0.0022 * sensRef.current
+          pitch = Math.max(-1.35, Math.min(1.35, pitch - e.movementY * 0.0022 * sensRef.current))
         }
         document.addEventListener('mousemove', onMouseMove)
         docListeners.push(['mousemove', onMouseMove as EventListener])
-        const onLock = () => { locked = document.pointerLockElement === canvas }
+        const onLock = () => { locked = document.pointerLockElement === canvas; updateHud({ locked }) }
         document.addEventListener('pointerlockchange', onLock)
         docListeners.push(['pointerlockchange', onLock as EventListener])
 
@@ -513,14 +560,15 @@ export function HikePhysicsPage({ area: areaParam }: { area?: string }) {
           last = now
           fps = fps ? fps * 0.92 + (1 / dt) * 0.08 : 1 / dt
 
-          const fwd = (keys.has('KeyW') || keys.has('ArrowUp') ? 1 : 0) - (keys.has('KeyS') || keys.has('ArrowDown') ? 1 : 0)
-          const strafe = (keys.has('KeyD') ? 1 : 0) - (keys.has('KeyA') ? 1 : 0)
-          if (keys.has('ArrowLeft')) yaw += 1.8 * dt
-          if (keys.has('ArrowRight')) yaw -= 1.8 * dt
-          const run = keys.has('ShiftLeft') || keys.has('ShiftRight')
-          const jump = jumpQueued
+          const active = activeRef.current
+          const fwd = active ? (keys.has('KeyW') || keys.has('ArrowUp') ? 1 : 0) - (keys.has('KeyS') || keys.has('ArrowDown') ? 1 : 0) : 0
+          const strafe = active ? (keys.has('KeyD') ? 1 : 0) - (keys.has('KeyA') ? 1 : 0) : 0
+          if (active && keys.has('ArrowLeft')) yaw += 1.8 * dt
+          if (active && keys.has('ArrowRight')) yaw -= 1.8 * dt
+          const run = active && (keys.has('ShiftLeft') || keys.has('ShiftRight'))
+          const jump = active && jumpQueued
           jumpQueued = false
-          if (keys.has('KeyR')) {
+          if (active && keys.has('KeyR')) {
             physics.teleport(spawnXZ[0], spawnGround! + 0.02, spawnXZ[1])
             yaw = cfg.yaw
             pitch = -0.05
@@ -563,7 +611,7 @@ export function HikePhysicsPage({ area: areaParam }: { area?: string }) {
             const sVal = corridor ? nearestProfileRow(corridor.profile, st.x, st.z).s : null
             setHud((prev) => ({
               ...prev, x: st.x, y: st.y, z: st.z, grounded: st.grounded, speed: st.speed, fps: Math.round(fps),
-              locked, third: thirdPerson, avatar: snap?.state ?? '—', sNow: sVal,
+              locked, third: thirdPerson, avatar: snap?.state ?? '—', sNow: sVal, yaw, pitch,
               chunks: corridor ? [...corridor.loaded.keys()].sort((a, b) => a - b).map((i) => 'c' + String(i).padStart(3, '0')).join(' ') : '',
             }))
           }
@@ -591,6 +639,14 @@ export function HikePhysicsPage({ area: areaParam }: { area?: string }) {
   }, [data.world, data.terrain, data.terrainCorners, area, cfg])
 
   const gotoArea = (next: PhysicsArea) => { window.location.hash = '#/hike?physics=1&area=' + next }
+
+  if (embedded) {
+    return (
+      <div ref={hostRef} className="hp-host hp-host--embedded" data-physics-ready="0" data-physics-area={area}>
+        {hud.phase === 'error' && <div className="hp-embedded-error" role="alert">{hud.message}</div>}
+      </div>
+    )
+  }
 
   return (
     <div className="hp-page" style={{ maxWidth: 1440, margin: '0 auto', padding: '16px 20px 28px' }}>

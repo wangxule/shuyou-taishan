@@ -75,3 +75,27 @@ y(s, lateral) = yC + interp(lats, crossSectionDy, lateral)   // |lateral| ≤ 6.
 - 已知缺陷（out of scope）：中心线 s≈7619（朝阳洞）有 ~1.5 m 折返尖点 → 该处 tangent=0（row 7619），相邻 3 行切向 ~180° 翻转；
   B2 可把 tangent 改为 centerAt(s±1.5) 或跳过尖点行（不影响 8271 段/十八盘）。
 - 本任务 corridor 资产在复核后 **未改动**。
+
+## 7. M11 r3 — s7619 尖刺修复 + 60 m 慢十八盘环境 kit（task-59）
+
+### 7.1 s7619 切线尖刺修复
+- 根因：centerline pts 583→584→585（s 7616.5→7619→7621.5）是 **1.5 m 折返支线**（回到同一 xz），
+  导致 1 m 重采样后 row 7619 的 `centerAt(s±0.5)` 切线=0（cross-section 塌缩），邻行切向 ~180° 翻转。
+- 修法：生成器新增 `corridorPos(s)`：s∈(7616.5, 7624.5) 用 chord（centerAt(7616.5)→centerAt(7624.5)）直线连接，
+  **位置与切向都来自修补后的路径**；其余 s 不变。（另保留 centerline 原数据不动。）
+- 结果：全部 13,042 行 `|tangent|=1.0000`（修前 min 0）；spike 内部 heading 变化 0.00 rad（修前 1.23–1.92）；
+  边界 2.87 rad = 朝阳洞真实 yaw 急转（发卡弯），非尖刺。`manifest.spikeFix` 记录 7616.5→7624.5 及方法。
+- 重建全部 66 chunks（chunk 38 = s 7616.4→7790.5 受影响）→ QA **15/15 ok**（原 13 项 + `tangent-nonzero` + `spike-tangent-fixed`）；
+  行数 13,042 / verts 170,391 / tris 312,984 **不变**；台阶 393/767/473 = **1633** 不变。
+
+### 7.2 60 m 慢十八盘环境 kit（s 8251.5 → 8311.5）
+- 生成器 `scripts/v3/build-corridor-kit.mjs` → `public/v3/corridor/props-man18-60m.glb` (457 KB, 15,318 verts, 7,374 tris) +
+  `props-man18-60m.json`（manifest：93 个 props 的 s/lateral/x/y/z + kit 类型 + 尺寸参数）。
+- 内容：**石栏杆 70 件**（两侧各 34 根望柱：0.24×1.02 m 柱身 + 0.30 柱帽 + 0.20 顶饰；2 条通长栏梁 top 0.80–0.98、mid 0.42–0.54，lat=±2.80）；
+  **松 6 株**（3 层锥冠 + 干，4.0–5.1 m）、**柏 5 株**（4.4–5.2 m）、**岩石 12 块**（jitter 二十面体 0.35–0.6 m）。全部顶点色（石/树/岩 palette）。
+- **road clear**：全体 prop 顶点到中心线最小 |lateral| = **2.39 m > 2.3 m**（路半宽）✓；石栏在 ±2.80（避开路缘 ±2.3）。
+- **grounded**：底座按 `profile y(s)+crossSectionDy(lateral)` 放置（柱基下沉 0.12 m，树/岩 −0.08/+r*0.35），
+  groundedMaxOffsetM = **0**（props 锚点与地表一致）。
+- 查看：`/v3/corridor/viewer.html?s0=8251.5&s1=8311.5&kit=1`（`&zoom=0.5/0.35` 近景；`?all=1` 全览）。**未接 runtime**。
+- 截图：`docs/v2/screenshots/m11r3-man18-60m-kit.png`（60 m 全景）、`m11r3-man18-60m-kit-close.png`、`m11r3-man18-60m-kit-close2.png`（近景）。
+- 说明：kit 是 **procedural** 占位品质（锥形树、方块栏杆、twenty面体石），用于验证布点/避让/接地；不是 M10 级别写实资产。

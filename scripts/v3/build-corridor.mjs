@@ -35,6 +35,19 @@ function centerAt(s) {
   return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t]
 }
 
+// M11 r3: centerline out-and-back spur at 朝阳洞 (s 7616.5 -> 7624.5: 583 -> 584 -> 585 returns to the same xz).
+// It made tangent=0 at row 7619 and flipped the cross-section 180 deg for the neighbours. Fix: shortcut the spur
+// with a straight chord from centerAt(7616.5) to centerAt(7624.5) for the corridor geometry/tangent.
+const SPIKE = { from: 7616.5, to: 7624.5 }
+const _spikeA = centerAt(SPIKE.from), _spikeB = centerAt(SPIKE.to)
+function corridorPos(s) {
+  if (s > SPIKE.from && s < SPIKE.to) {
+    const t = (s - SPIKE.from) / (SPIKE.to - SPIKE.from)
+    return [_spikeA[0] + (_spikeB[0] - _spikeA[0]) * t, _spikeA[1] + (_spikeB[1] - _spikeA[1]) * t, _spikeA[2] + (_spikeB[2] - _spikeA[2]) * t]
+  }
+  return centerAt(s)
+}
+
 // 十八盘 stair zones (official step counts)
 const zones = cl.sections.map((sec) => ({
   id: sec.id, name: sec.name, fromM: sec.fromDistM, toM: sec.toDistM, steps: sec.stepsOfficial,
@@ -68,7 +81,7 @@ const stepIdx = new Int32Array(ROWS).fill(-1)
 const zoneIdx = new Int32Array(ROWS).fill(-1)
 for (let i = 0; i < ROWS; i++) {
   const s = sArr[i]
-  const p = centerAt(s)
+  const p = corridorPos(s)
   cx[i] = p[0]; cz[i] = p[2]
   let y = p[1]
   if (kinds[i] === 1) {
@@ -82,7 +95,7 @@ for (let i = 0; i < ROWS; i++) {
 // tangents from centerline geometry (duplicate-s riser rows need real tangents)
 const tx = new Float64Array(ROWS), tz = new Float64Array(ROWS)
 for (let i = 0; i < ROWS; i++) {
-  const a = centerAt(Math.max(0, sArr[i] - 0.5)), b = centerAt(Math.min(L, sArr[i] + 0.5))
+  const a = corridorPos(Math.max(0, sArr[i] - 0.5)), b = corridorPos(Math.min(L, sArr[i] + 0.5))
   const dx = b[0] - a[0], dz = b[2] - a[2], l = Math.hypot(dx, dz) || 1
   tx[i] = dx / l; tz[i] = dz / l
 }
@@ -221,6 +234,7 @@ const totalTris = chunkMeta.reduce((a, c) => a + c.tris, 0)
 const gmin = [Infinity, Infinity, Infinity], gmax = [-Infinity, -Infinity, -Infinity]
 for (const c of chunkMeta) for (let d = 0; d < 3; d++) { gmin[d] = Math.min(gmin[d], c.bounds.min[d]); gmax[d] = Math.max(gmax[d], c.bounds.max[d]) }
 const manifest = {
+  spikeFix: { fromM: 7616.5, toM: 7624.5, method: 'shortcut chord: centerline out-and-back spur at 朝阳洞 replaced by straight chord through corridorPos() (tangent rederived from patched path)', note: 's7619 tangent zero + 180deg cross-section flip fixed; rows s7617-7624 use chord direction' },
   schemaVersion: 'm11-corridor-1.0', generatedAt: new Date().toISOString(),
   status: 'B1 complete — standalone v3 corridor; NOT hooked to runtime',
   source: { centerline: 'data/v2/geo/hongmen-centerline.json', lengthM: +L.toFixed(1), crs: cl.crs },
@@ -287,6 +301,16 @@ let uvMin = Infinity, uvMax = -Infinity
 for (let k = 0; k < uv.length; k++) { if (uv[k] < uvMin) uvMin = uv[k]; if (uv[k] > uvMax) uvMax = uv[k] }
 ck('uv-range', uvMin >= 0 && uvMax <= Math.max(10413 / 4, 13) + 1, 'u 0..1, v = s/4 (0..' + uvMax.toFixed(0) + ')')
 ck('no-wasted-chunk', chunkMeta.every((c) => c.tris > 0 && c.verts === c.rows * COLS), 'every chunk has rows*COLS verts and >0 tris')
+let minTan = 1
+for (let i = 0; i < ROWS; i++) { const l = Math.hypot(tx[i], tz[i]); if (l < minTan) minTan = l }
+ck('tangent-nonzero', minTan > 0.999, 'min |tangent| = ' + minTan.toFixed(4) + ' (was 0 at row 7619 before the spike fix)')
+let spikeHeading = 0
+{ const h = Math.atan2(-tx[7619], -tz[7619]); spikeHeading = h }
+let spikeJump = 0
+for (let i = 1; i < ROWS; i++) { if (sArr[i] < SPIKE.from || sArr[i] > SPIKE.to + 1) continue; let d = Math.abs(Math.atan2(-tx[i], -tz[i]) - Math.atan2(-tx[i - 1], -tz[i - 1])); if (d > Math.PI) d = 2 * Math.PI - d; if (d > spikeJump) spikeJump = d }
+let spikeInteriorJump = 0
+for (let i = 1; i < ROWS; i++) { if (sArr[i] <= SPIKE.from + 1 || sArr[i] >= SPIKE.to - 1) continue; let d = Math.abs(Math.atan2(-tx[i], -tz[i]) - Math.atan2(-tx[i - 1], -tz[i - 1])); if (d > Math.PI) d = 2 * Math.PI - d; if (d > spikeInteriorJump) spikeInteriorJump = d }
+ck('spike-tangent-fixed', minTan > 0.999 && spikeInteriorJump < 0.2, 's7619 interior heading jump ' + spikeInteriorJump.toFixed(2) + ' rad (was 1.23-1.92 before); boundary hairpin jumps ' + spikeJump.toFixed(2) + ' rad = real 朝阳洞 switchback; |tangent| min ' + minTan.toFixed(4)) 
 const qa = { schemaVersion: 'm11-corridor-qa-1.0', generatedAt: new Date().toISOString(), ok: qaChecks.every((c) => c.ok), checks: qaChecks, perZone, maxRiserM: +maxRiser.toFixed(3), totals: { chunks: CHUNKS, rows: ROWS, verts: totalVerts, tris: totalTris, glbBytes: glbBytesTotal, glbMB: +(glbBytesTotal / 1048576).toFixed(2) }, profileBytes: JSON.stringify(profile).length }
 writeFileSync(join(OUT, 'qa.json'), JSON.stringify(qa, null, 1))
 console.log('M11-B1 corridor:', JSON.stringify(qa.totals), 'qa ok', qa.ok, 'maxRiser', qa.maxRiserM)

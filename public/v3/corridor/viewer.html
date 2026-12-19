@@ -44,6 +44,25 @@ geo.setAttribute('uv', new THREE.BufferAttribute(new Float32Array(U), 2))
 geo.setIndex(new THREE.BufferAttribute(new Uint32Array(I), 1))
 const mesh = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.92, metalness: 0, side: THREE.DoubleSide, flatShading: true }))
 scene.add(mesh)
+const kit = q.get('kit') === '1'
+let kitV = 0, kitT = 0
+if (kit) {
+  const kbuf = await (await fetch('./props-man18-60m.glb')).arrayBuffer()
+  const kdv = new DataView(kbuf); const kjl = kdv.getUint32(12, true)
+  const kj = JSON.parse(new TextDecoder().decode(new Uint8Array(kbuf, 20, kjl)))
+  const kbs = 20 + kjl + 8
+  const ka = kj.accessors, kb = kj.bufferViews
+  const kp = new Float32Array(kbuf, kbs + (kb[ka[0].bufferView].byteOffset || 0), ka[0].count * 3)
+  const kc = new Float32Array(kbuf, kbs + (kb[ka[1].bufferView].byteOffset || 0), ka[1].count * 3)
+  const ki = new Uint32Array(kbuf, kbs + (kb[ka[2].bufferView].byteOffset || 0), ka[2].count)
+  const kg = new THREE.BufferGeometry()
+  kg.setAttribute('position', new THREE.BufferAttribute(kp, 3))
+  kg.setAttribute('color', new THREE.BufferAttribute(kc, 3))
+  kg.setIndex(new THREE.BufferAttribute(ki, 1))
+  kg.computeVertexNormals()
+  const km = new THREE.Mesh(kg, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.9, metalness: 0, flatShading: true, side: THREE.DoubleSide }))
+  scene.add(km); kitV = ka[0].count; kitT = ka[2].count / 3
+}
 geo.computeBoundingBox(); const bb = geo.boundingBox
 const c = bb.getCenter(new THREE.Vector3()); const sz = bb.getSize(new THREE.Vector3()); const diag = sz.length()
 // corridor direction: first & last vertex of first and last row (13 cols per row)
@@ -51,8 +70,11 @@ const first = new THREE.Vector3(P[0], P[1], P[2]); const last = new THREE.Vector
 const v = last.clone().sub(first).normalize(); const perp = new THREE.Vector3(-v.z, 0, v.x).normalize()
 if (all) camera.position.copy(c).addScaledVector(perp, -diag * 0.75).addScaledVector(v, -diag * 0.15).add(new THREE.Vector3(0, diag * 1.1, 0))
 else camera.position.copy(c).addScaledVector(perp, diag * 0.52).addScaledVector(v, -diag * 0.12).add(new THREE.Vector3(0, diag * 0.34, 0))
+const zoom = parseFloat(q.get('zoom') ?? '1')
+if (zoom !== 1) { const off = camera.position.clone().sub(c); camera.position.copy(c).addScaledVector(off, zoom) }
 camera.lookAt(c)
 renderer.render(scene, camera)
 info.innerHTML = '<b>M11-B1 御道 corridor</b> — ' + (all ? 'full 10.41 km (66 chunks)' : ('s ' + s0 + ' → ' + s1 + ' m')) + ' · ' + totalV.toLocaleString() + ' verts / ' + totalT.toLocaleString() + ' tris · 1 m rows + 2 rows/step in 十八盘 (1633 steps) · 4.6 m stone road · vertex colour + UV + normals · NOT hooked to runtime'
+if (kit) info.innerHTML += ' · KIT ' + kitV.toLocaleString() + ' verts / ' + kitT.toLocaleString() + ' tris: 石栏 + 松/柏 + 岩石 (60 m, road clear)'
 window.__corridorReady = true
 </script></body></html>

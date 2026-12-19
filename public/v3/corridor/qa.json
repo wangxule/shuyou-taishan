@@ -1,6 +1,6 @@
 {
  "schemaVersion": "m11-corridor-qa-1.0",
- "generatedAt": "2026-12-19T03:22:34.999Z",
+ "generatedAt": "2026-12-19T03:50:02.798Z",
  "ok": true,
  "checks": [
   {
@@ -67,6 +67,16 @@
    "id": "no-wasted-chunk",
    "ok": true,
    "detail": "every chunk has rows*COLS verts and >0 tris"
+  },
+  {
+   "id": "tangent-nonzero",
+   "ok": true,
+   "detail": "min |tangent| = 1.0000 (was 0 at row 7619 before the spike fix)"
+  },
+  {
+   "id": "spike-tangent-fixed",
+   "ok": true,
+   "detail": "s7619 interior heading jump 0.00 rad (was 1.23-1.92 before); boundary hairpin jumps 2.87 rad = real 朝阳洞 switchback; |tangent| min 1.0000"
   }
  ],
  "perZone": [

@@ -72,3 +72,6 @@
 - pointer lock 依赖浏览器许可（headless Chromium 键盘 Enter 后成功；若被拒只回退 drag look，不报错）。
 - 未改 App.tsx；hike 独占是通过 body class + `position:fixed` 的 CSS，离开 hike 自动恢复（已验证）。
 - 时间盒 ~25min：已覆盖核心 A1 验收；未做额外的音效、键盘按键图标美术、手柄。
+
+
+> **M11-r3 更新（2026-12-19）**：#/hike 默认已改为全屏物理自由行走（HikePhysicsShell 包 HikePhysicsPage）；本文件描述的 M11 A1 path-walk 壳保留在 #/hike?route=1。见 [M11_FULLSCREEN_PHYSICS.md](M11_FULLSCREEN_PHYSICS.md)。

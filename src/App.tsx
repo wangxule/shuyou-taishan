@@ -3,7 +3,6 @@ import { SiteHeader, type ViewName } from './components/SiteHeader'
 import { SiteFooter } from './components/SiteFooter'
 import { AtlasPage } from './pages/AtlasPage'
 import { HikePage } from './pages/HikePage'
-import { HikePhysicsPage } from './pages/HikePhysicsPage'
 import { HomePage } from './pages/HomePage'
 import { MediaPage } from './pages/MediaPage'
 import { PilotPage } from './pages/PilotPage'
@@ -44,9 +43,7 @@ export default function App() {
         {view === 'home' && <HomePage />}
         {view === 'pilot' && <PilotPage pilotId={route.pilotId ?? 'daimiao'} />}
         {view === 'tour' && <TourPage initialStopId={initialStopId} initialT={initialT} />}
-        {view === 'hike' && (route.params.get('physics') === '1'
-          ? <HikePhysicsPage key={route.params.get('area') ?? 'hongmen'} area={route.params.get('area') ?? undefined} />
-          : <HikePage initialStopId={initialStopId} />)}
+        {view === 'hike' && <HikePage initialStopId={initialStopId} />}
         {view === 'routes' && <RoutesPage />}
         {view === 'atlas' && <AtlasPage stops={stops} media={media} initialStopId={initialStopId} />}
         {view === 'media' && <MediaPage stops={stops} media={media} />}

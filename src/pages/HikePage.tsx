@@ -7,6 +7,7 @@ import { buildCenterlineRuntime } from '../v2/tour/centerline'
 import type { TourData, TourStop } from '../v2/tour/types'
 import { useV2Data } from '../v2/useV2Data'
 import { HikeWorld, HIKE_DEFAULT_ZOOM, HIKE_ZOOM_MAX, HIKE_ZOOM_MIN, type HikeViewMode } from '../v2/hike/HikeWorld'
+import { HikePhysicsShell } from './HikePhysicsShell'
 
 export interface HikePageProps {
   initialStopId?: string | null
@@ -28,7 +29,7 @@ function isTypingTarget(target: EventTarget | null): boolean {
  * now inside a fullscreen game shell: pointer-lock mouse look, minimal cinematic HUD,
  * pause/settings menu (Esc), Fullscreen API (F), HUD toggle (Tab), touch joystick + drag.
  */
-export function HikePage({ initialStopId = null }: HikePageProps) {
+function HikePathPage({ initialStopId = null }: HikePageProps) {
   const data = useV2Data()
   const tourState = useJson<TourData>(asset('v2/data/tours/hongmen.json'))
   const centerlineState = useJson<unknown>(asset('v2/data/geo/hongmen-centerline.json'))
@@ -446,6 +447,7 @@ export function HikePage({ initialStopId = null }: HikePageProps) {
   return (
     <main
       className={'hike-page hike-game' + (hudVisible ? '' : ' is-hud-hidden') + (menuOpen ? ' is-paused' : '')}
+      data-hike-mode="route"
       data-hike-view={viewMode}
       data-hike-distance={Math.round(distance)}
       data-hike-ready={canStart ? '1' : '0'}
@@ -622,6 +624,7 @@ export function HikePage({ initialStopId = null }: HikePageProps) {
             </ul>
             <p className="hike-intro__hint">开始后点击画面锁定鼠标 · <kbd>Tab</kbd> 隐藏界面 · <kbd>F</kbd> 全屏 · Esc 打开暂停/设置<br />触屏：左下摇杆行走，拖动画面环视，右下按钮奔跑/俯瞰/暂停。</p>
             <div className="hike-intro__links">
+              <a href="#/hike">物理自由行走</a>
               <a href="#/tour">红门朝圣 <ArrowUpRight size={12} aria-hidden="true" /></a>
               <a href="#/">回全山</a>
             </div>
@@ -691,6 +694,7 @@ export function HikePage({ initialStopId = null }: HikePageProps) {
             </div>
 
             <div className="hike-pause__links">
+              <a href="#/hike">物理自由行走</a>
               <a href="#/tour">红门朝圣 <ArrowUpRight size={12} aria-hidden="true" /></a>
               <a href="#/routes">全山路线</a>
               <a href="#/">回全山</a>
@@ -706,4 +710,23 @@ export function HikePage({ initialStopId = null }: HikePageProps) {
       )}
     </main>
   )
+}
+
+
+/** M11-r3: the physics free-walk is the default #/hike; old path-walk retains via ?route=1. */
+function areaForStop(stopId: string | null): string | undefined {
+  if (!stopId) return undefined
+  if (stopId === 'daimiao') return 'daimiao'
+  if (stopId === 'hongmengong' || stopId === 'yitianmen') return 'hongmen'
+  if (stopId === 'shibapan' || stopId === 'shengxianfang' || stopId === 'nantianmen') return 'shibapan'
+  return undefined
+}
+
+export function HikePage({ initialStopId = null }: HikePageProps) {
+  const raw = window.location.hash.split('?')[1] ?? ''
+  const params = new URLSearchParams(raw)
+  if (params.get('route') === '1') return <HikePathPage initialStopId={initialStopId} />
+  const stopId = params.get('stop') ?? initialStopId ?? null
+  const areaParam = params.get('area') ?? areaForStop(stopId) ?? ''
+  return <HikePhysicsShell areaParam={areaParam} initialStopId={stopId} />
 }

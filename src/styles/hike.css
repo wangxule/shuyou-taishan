@@ -453,3 +453,47 @@ body.hike-immersive #main-content { padding-top: 0 !important; }
   .hike-game__now .hike-hud__route { display: none; }
   .hike-hudpeek { bottom: 22px; }
 }
+
+
+/* ── M11-r3: physics free-walk is the default #/hike — embedded host + area picker ── */
+.hike-game .hp-host--embedded {
+  position: absolute !important; inset: 0; width: 100% !important; height: 100% !important; min-height: 0 !important;
+  border-radius: 0 !important; overflow: hidden; background: #0b141a; z-index: 0;
+}
+.hike-game .hp-host--embedded canvas { display: block; width: 100%; height: 100%; }
+.hp-embedded-error {
+  position: absolute; inset: 0; z-index: 4; display: flex; align-items: center; justify-content: center; padding: 24px;
+  color: #f2e9d6; background: rgba(8, 15, 20, 0.84); font-size: 0.8rem; text-align: center;
+}
+.hike-phys-loading { z-index: 6; }
+
+.hike-area-picker { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin: 16px auto 0; max-width: 800px; }
+.hike-area-picker--menu { justify-content: flex-start; margin: 0; }
+.hike-areachip {
+  display: flex; flex-direction: column; gap: 2px; text-align: left; padding: 7px 10px; min-width: 128px; max-width: 230px;
+  border: 1px solid rgba(240, 232, 215, 0.22); border-radius: 2px; background: rgba(5, 12, 14, 0.55);
+  color: rgba(241, 235, 220, 0.78); font-family: var(--sans); cursor: pointer;
+  transition: border-color 0.2s, background 0.2s;
+}
+.hike-areachip strong { font-family: var(--serif); font-size: 0.76rem; font-weight: 600; letter-spacing: 0.05em; color: var(--cream); }
+.hike-areachip span { font-size: 0.48rem; line-height: 1.5; color: rgba(241, 235, 220, 0.52); }
+.hike-areachip:hover { border-color: var(--gold); }
+.hike-areachip.is-active { border-color: var(--gold); background: rgba(227, 191, 128, 0.14); box-shadow: inset 0 0 0 1px rgba(227, 191, 128, 0.42); }
+.hike-areachip.is-active strong { color: var(--gold-strong); }
+.hike-pause__areas { margin-top: 12px; border-top: 1px solid var(--line); padding-top: 10px; }
+.hike-pause__areatitle { display: flex; justify-content: space-between; align-items: baseline; margin: 0 0 6px; font-size: 0.58rem; letter-spacing: 0.08em; color: var(--gold-strong); }
+.hike-pause__areatitle span { font-size: 0.5rem; letter-spacing: 0.02em; color: rgba(241, 235, 220, 0.46); }
+
+@media (max-width: 860px), (pointer: coarse) {
+  .hike-intro { place-items: start center; padding-top: 20px; padding-bottom: 24px; }
+  .hike-area-picker { margin-top: 12px; gap: 5px; }
+  .hike-areachip { flex: 1 1 calc(50% - 5px); min-width: 0; max-width: none; padding: 6px 8px; }
+  .hike-areachip span { display: none; }
+  .hike-areachip strong { font-size: 0.72rem; }
+  .hike-pause__areas .hike-areachip { flex: 1 1 100%; }
+  .hike-pause__areas .hike-areachip span { display: block; }
+}
+
+@media (max-width: 860px), (pointer: coarse) {
+  .hike-touch .hike-tbtn--text { width: 52px; font-size: 0.58rem; letter-spacing: 0; white-space: nowrap; }
+}
