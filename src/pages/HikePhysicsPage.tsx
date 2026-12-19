@@ -858,7 +858,12 @@ export function HikePhysicsPage({ area: areaParam, embedded = false, inputEnable
                     st = physics.state()
                     floorBypasses += 1
                     buildStripWindow(pr.s) // re-centre the ±10 window at the new progress s
-                  } else if (Math.abs(st.y - floorHere) > 0.25) {
+                  } else if (Math.abs(st.y - floorHere) > 0.25 && (() => {
+                    // r6k: on very steep ramps (>50% grade) a per-step y residual is normal — skip clamping there.
+                    const ni = Math.min(a.s.length - 1, after.idx + 1)
+                    const ds = Math.max(0.05, a.s[ni] - a.s[after.idx])
+                    return Math.abs(a.y[ni] - a.y[after.idx]) / ds <= 0.5
+                  })()) {
                     physics.teleport(st.x, floorHere + 0.02, st.z)
                     st = physics.state()
                     floorClamps += 1
@@ -1064,6 +1069,7 @@ export function HikePhysicsPage({ area: areaParam, embedded = false, inputEnable
     </div>
   )
 }
+ 
  
  
  

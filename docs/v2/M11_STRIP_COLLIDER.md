@@ -97,3 +97,10 @@
 - 7554 诊断：fresh page 从 7554/7565 起步立即 thrash（每 call byp 600, cl 598–600，g=false）→ 7544–7625 的 skip/bridge 区（world-builder 曾警告 7543→7554 bridge 93% 坡）是真实 hard blocker。
 - 18pan 重测（fall-check 改动后）：follow45 → **8320.9**，rail **2.38** ✓。
 - 距 10412 还差 ~2858m；下一 blocker 区域 ~7544–7625。
+
+## r6k：坡度限制 60°/58° 修复 → 7554→7613；7613 卡在 7616–7625 的 loop-skip 桥
+
+- 7554 不是 skip/bridge：7544–7626 是最陡段（106–109% ≈45–47.5°）> 默认 minSlopeSlide 36° → 滑落。strip 模式设 `setMaxSlopeClimbAngle(60°)` + `setMinSlopeSlideAngle(58°)`；同时 clamp 在坡度 >50% 处跳过（避免每步 clamp）。
+- 结果：fresh 7554 → **7613**（clamp 306→0 后；g=true）。但 fresh 7613 → 卡 7613：cl=0、byp=0、s 不动、lat 0.41→0.66 振荡。
+- 诊断：7616–7625 是 skip（loop 折返段）；7615→7626 的桥 = (2.0m 水平, +6.2m) → **~310% 坡**；且 chord target 7626 几乎同位（dx0.3,dz−0.4）→ steering yaw 几乎不动/侧向 → 原地打转。
+- 结论：该 loop skip（7616–7625）需要特殊处理（要么不 skip，要么用多段/不同 target），不是单纯坡度问题。
