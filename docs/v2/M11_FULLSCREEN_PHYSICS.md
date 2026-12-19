@@ -107,3 +107,14 @@
 - corridor 区隐藏 unified site layer（stage.stations.group.visible=false）后，重测 1440：**s1652 现为干净古街**（两侧店肆、灯笼、远山；无深灰/屋顶），截图 docs/v2/screenshots/m11r5b-hike-corridor-s1652-1440.png。
 - 不回归：s0 colliders 3 / tris 14400 / street false；s8251.5 colliders 4 / tris 84182 / props true；s1652 仍 460 / 14400 / street true；0 console errors。
 - s1760 / s1800 / s1880 仍为 street 几何遮挡 → 已建 task-64 给 street-builder/world-builder；tour-ui 无更多动作。
+
+
+### r5c 复核（grand-world commit e39545e）：street 段遮挡全部清除
+- 在 streetStreamOn 时隐藏旧 UnifiedTrail mesh（离开 street 恢复）。重测（1440，Enter 5s）：
+  - **s1760**：干净古街（黑屋顶楔形消失）；
+  - **s1800**：街景干净（一侧白墙+店肆，无遮挡）、
+  - **s1880**：街尾稀疏段干净（右侧白墙 + 山景，屋顶板消失）；
+  - **s1950**：street off → trail 恢复可见（colliders 3 / tris 14400 / street false）；
+  - s1652 仍干净；s8251.5 / s0 未受影响（colliders 4/3）。
+- 0 console/pageerror。截图 docs/v2/screenshots/m11r5c-hike-corridor-{1760,1800,1880,1950}-1440.png + m11r5c-hike-corridor-sheet.png。
+- 结论：r5 系列发现的 corridor street 段（s1600–1910）遮挡已全部解决（r5b site-layer + r5c UnifiedTrail）。
