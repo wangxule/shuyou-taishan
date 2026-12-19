@@ -164,3 +164,5 @@ y(s, lateral) = yC + interp(lats, crossSectionDy, lateral)   // |lateral| ≤ 6.
 2) 把 19 区中真正「上层=别支路」的部分改成隧道/剪桥（需要逐区判断）；3805–4136（经石峪支线）考虑按支线移除/折叠；
 3) 仅修两个点名区：把 1902-03 / 1909-10 / 8862 的肩坡（lat≥2.3）裁掉（初步试 trim 肩坡该局部有效但会留 1881/1898 hole，需按行细化）。
 **现状**：build-corridor.mjs 回退到 r3/r6 基线；chunks 已按基线重建（QA 15/15，steps 1633）。扫描脚本：`.tmp/m11r6b-topmost-scan.mjs` / 输出 `.tmp/m11r6b-topmost-scan.json`。
+
+**处置（lead 决定，task-68）：documented blocker — 保留基线不做全局 trim；全廊道 walk 已知有阻挡；垂直切片 = street + shibapan-corridor（不受影响）。**
