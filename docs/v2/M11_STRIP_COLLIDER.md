@@ -88,3 +88,12 @@
 - 结果（从 3516 起，external loop，每次 simulateFollow(30)+900ms）：3598 → 3680 → 3764 → 3858 (byp 7) → 3940 → 4022 → 4104 → （随后 page context destroyed）。**穿过双层段**，原 3598 停点消失。
 - 全 s0 再跑：external loop 每次跑到 call 30–47 左右出现 `Execution context was destroyed`（随机：2460 / 2947 / 之前 3516 后）→ 长跑被页面 context 丢失打断。最佳全 s0 仍是 3516（r6h）；修复后续跑 3516→4104+。
 - 18pan 未在本轮 fall-check 改动后重测（应不受影响）。下一步：查 context destroyed 原因（疑似反复 buildStripWindow collider 重建/内存或 Vite reload）；下一 blocker 需从 4104 继续找。
+
+## r6j：分段续跑 4104→7554（fresh page per ~1.5km）
+
+- 做法：每段 fresh page `#/hike?area=corridor&s=<checkpoint>&strip=1` → simulateFollow(30)×（≤60 call，段长≤1500m）→ context destroyed 时用最后的 s 重开新页。
+- 段结果：4104→4187（context err → 重开）→ 5002 → 6413 → 7554 → **STUCK at 7554**。checkpoints: 4513, 5002, 5570, 6080, 6579, 7076, 7554。
+- 途中 3794–3800 在 r6i 的 3764→3858 段里是**真的通过了**（byp 7）→ 不是 blocker。
+- 7554 诊断：fresh page 从 7554/7565 起步立即 thrash（每 call byp 600, cl 598–600，g=false）→ 7544–7625 的 skip/bridge 区（world-builder 曾警告 7543→7554 bridge 93% 坡）是真实 hard blocker。
+- 18pan 重测（fall-check 改动后）：follow45 → **8320.9**，rail **2.38** ✓。
+- 距 10412 还差 ~2858m；下一 blocker 区域 ~7544–7625。
