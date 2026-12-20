@@ -1,0 +1,287 @@
+{
+  "schema": "shuyou-taishan.textures-manifest/v4-granite-face",
+  "revision": "M20 seam-free granite faces (derived from mainline granite_paving a/b/c)",
+  "generatedAt": "2026-12-20T11:18:00+08:00",
+  "generator": "scripts/v4/textures/build_granite_face.py",
+  "outputRoot": "public/v4/textures/granite_face",
+  "purpose": "User: steps are rectangular cuboid blocks; texture seams must be perpendicular to stair direction -> remove baked Voronoi joints. These are seam-free granite surface tiles; per-block geometric joints supply all seams.",
+  "source": "public/v4/textures/granite_paving/ (M14 granite_paving a/b/c = mainline allpaving variants). Faces sampled only: joints/bevel excluded.",
+  "conventions": {
+    "albedo": "sRGB RGB PNG",
+    "normal": "tangent-space OpenGL +Y, flat #8080FF, normalTexture.scale=1.0",
+    "roughness": "linear gray PNG",
+    "orm": "R=255,G=roughness,B=0 (metallicRoughnessTexture + metallicFactor 1 + roughnessFactor 1)",
+    "uv": "world metres / 4.0 m; u=lat/4; v=local tread depth/4 or any offset (texture is statistically uniform)"
+  },
+  "sets": [
+    {
+      "id": "granite_face_a",
+      "sourceVariant": "granite_paving",
+      "title": "Seam-free granite face a (from mainline granite_paving)",
+      "resolution": [
+        2048,
+        2048
+      ],
+      "repeatMeters": [
+        4.0,
+        4.0
+      ],
+      "tilingAxes": "uv",
+      "files": {
+        "albedo": {
+          "path": "public/v4/textures/granite_face/granite_face_a_albedo.png",
+          "width": 2048,
+          "height": 2048,
+          "bytes": 5127638,
+          "sha256": "dc8b4b8a16f19af19dec01700b6bc0a2bc7091e5d8ef05d0bd60bc36fb5c0f33"
+        },
+        "normal": {
+          "path": "public/v4/textures/granite_face/granite_face_a_normal.png",
+          "width": 2048,
+          "height": 2048,
+          "bytes": 8636172,
+          "sha256": "a1993fd53e490fecda02a9da894e0c4e7da4e9169375e8506b4e98b0e3dd14ef"
+        },
+        "roughness": {
+          "path": "public/v4/textures/granite_face/granite_face_a_roughness.png",
+          "width": 2048,
+          "height": 2048,
+          "bytes": 2002221,
+          "sha256": "4a7705937f5572719fe92aeb17304068a859266de4079489dd190297c580f211"
+        },
+        "orm": {
+          "path": "public/v4/textures/granite_face/granite_face_a_orm.png",
+          "width": 2048,
+          "height": 2048,
+          "bytes": 2434043,
+          "sha256": "a07fbe0e615580d43c60edd16c67aeb332edaf4e3fb25a3beed8365383bf5c8b"
+        }
+      },
+      "stats": {
+        "albedoMeanSrgb": [
+          133,
+          132,
+          123
+        ],
+        "albedoMedianHex": "#85847b",
+        "albedoLumP10": 116,
+        "albedoLumP90": 144,
+        "albedoLumSpan": 28,
+        "albedoLumStd": 11.15,
+        "sourceFaceLumMean": 128,
+        "sourceFaceLumStd": 11.15,
+        "darkJointPixelsFrac": 0.0013,
+        "roughnessMean": 0.618,
+        "roughnessP5": 0.569,
+        "roughnessP95": 0.667
+      },
+      "seamRatio": {
+        "albedo": {
+          "u": 0.839,
+          "v": 0.893
+        },
+        "normal": {
+          "u": 1.185,
+          "v": 1.139
+        },
+        "roughness": {
+          "u": 0.984,
+          "v": 0.981
+        }
+      },
+      "normalNote": "quilted from normal-map interiors of the same face patches; renormalised (OpenGL +Y)",
+      "mapping": "M20: 1 UV repeat = 4.0 m x 4.0 m, fully tileable U+V, NO baked seams/joints. Same UV as granite_paving (u=lat/4, v=(s-stepStart)/4 etc). Use ANY band (no bright-band offsets needed); geometric per-block joints supply seams.",
+      "derivation": "interior-only sampling of mainline granite_paving a/b/c: stone mask (lum>100), eroded ~22px from joints/bevel (gauss mask >0.975); 160px face patches; toroidal feather quilt to 2048; normal/roughness quilted with identical patch list+seed; no procedural pixels added.",
+      "normalStats": {
+        "meanNz": 0.941,
+        "p95TiltDeg": 34.2,
+        "maxTiltDeg": 53.1,
+        "strength": 1.0
+      }
+    },
+    {
+      "id": "granite_face_b",
+      "sourceVariant": "granite_paving_b",
+      "title": "Seam-free granite face b (from mainline granite_paving_b)",
+      "resolution": [
+        2048,
+        2048
+      ],
+      "repeatMeters": [
+        4.0,
+        4.0
+      ],
+      "tilingAxes": "uv",
+      "files": {
+        "albedo": {
+          "path": "public/v4/textures/granite_face/granite_face_b_albedo.png",
+          "width": 2048,
+          "height": 2048,
+          "bytes": 5138382,
+          "sha256": "db205769744bb1bc01fa0bbe01bd23fe10fbcb331faea29aab5b0480ccbb69c4"
+        },
+        "normal": {
+          "path": "public/v4/textures/granite_face/granite_face_b_normal.png",
+          "width": 2048,
+          "height": 2048,
+          "bytes": 8630133,
+          "sha256": "9bbb0b8c06ad47d7363557b33c28b7c829c6c9cc3e4bde6ad2629cfcb9342e2c"
+        },
+        "roughness": {
+          "path": "public/v4/textures/granite_face/granite_face_b_roughness.png",
+          "width": 2048,
+          "height": 2048,
+          "bytes": 2041089,
+          "sha256": "be0374e51326a27a3e5cf98b3624232799637742e67240f95357174e6e9da5c5"
+        },
+        "orm": {
+          "path": "public/v4/textures/granite_face/granite_face_b_orm.png",
+          "width": 2048,
+          "height": 2048,
+          "bytes": 2480374,
+          "sha256": "8a2e571bafb7835b6b10de3e669324f7a44edf48e6c208e182985226bce391aa"
+        }
+      },
+      "stats": {
+        "albedoMeanSrgb": [
+          133,
+          128,
+          117
+        ],
+        "albedoMedianHex": "#858075",
+        "albedoLumP10": 113,
+        "albedoLumP90": 139,
+        "albedoLumSpan": 26,
+        "albedoLumStd": 10.5,
+        "sourceFaceLumMean": 126,
+        "sourceFaceLumStd": 10.5,
+        "darkJointPixelsFrac": 0.0019,
+        "roughnessMean": 0.612,
+        "roughnessP5": 0.561,
+        "roughnessP95": 0.667
+      },
+      "seamRatio": {
+        "albedo": {
+          "u": 0.84,
+          "v": 0.917
+        },
+        "normal": {
+          "u": 1.284,
+          "v": 1.092
+        },
+        "roughness": {
+          "u": 1.031,
+          "v": 1.036
+        }
+      },
+      "normalNote": "quilted from normal-map interiors of the same face patches; renormalised (OpenGL +Y)",
+      "mapping": "M20: 1 UV repeat = 4.0 m x 4.0 m, fully tileable U+V, NO baked seams/joints. Same UV as granite_paving (u=lat/4, v=(s-stepStart)/4 etc). Use ANY band (no bright-band offsets needed); geometric per-block joints supply seams.",
+      "derivation": "interior-only sampling of mainline granite_paving a/b/c: stone mask (lum>100), eroded ~22px from joints/bevel (gauss mask >0.975); 160px face patches; toroidal feather quilt to 2048; normal/roughness quilted with identical patch list+seed; no procedural pixels added.",
+      "normalStats": {
+        "meanNz": 0.943,
+        "p95TiltDeg": 32.5,
+        "maxTiltDeg": 52.0,
+        "strength": 1.0
+      }
+    },
+    {
+      "id": "granite_face_c",
+      "sourceVariant": "granite_paving_c",
+      "title": "Seam-free granite face c (from mainline granite_paving_c)",
+      "resolution": [
+        2048,
+        2048
+      ],
+      "repeatMeters": [
+        4.0,
+        4.0
+      ],
+      "tilingAxes": "uv",
+      "files": {
+        "albedo": {
+          "path": "public/v4/textures/granite_face/granite_face_c_albedo.png",
+          "width": 2048,
+          "height": 2048,
+          "bytes": 4868136,
+          "sha256": "fd1decee8975503b4584197f5b0620575f05edf48f97a3bff56e873ffac8a172"
+        },
+        "normal": {
+          "path": "public/v4/textures/granite_face/granite_face_c_normal.png",
+          "width": 2048,
+          "height": 2048,
+          "bytes": 8606326,
+          "sha256": "333f85dc7fe903174b28c0f0666d8c19a3392f38d9c14094b80b8102db36188e"
+        },
+        "roughness": {
+          "path": "public/v4/textures/granite_face/granite_face_c_roughness.png",
+          "width": 2048,
+          "height": 2048,
+          "bytes": 1868618,
+          "sha256": "bb16248c62470fa5790df207cd8d560ae7f1c1242c424bef9bf15da45af2c592"
+        },
+        "orm": {
+          "path": "public/v4/textures/granite_face/granite_face_c_orm.png",
+          "width": 2048,
+          "height": 2048,
+          "bytes": 2285131,
+          "sha256": "5302013fd786480e58828f398408772bce05230aa7af67c13bd919dd4d952f76"
+        }
+      },
+      "stats": {
+        "albedoMeanSrgb": [
+          131,
+          128,
+          120
+        ],
+        "albedoMedianHex": "#828078",
+        "albedoLumP10": 113,
+        "albedoLumP90": 140,
+        "albedoLumSpan": 27,
+        "albedoLumStd": 10.54,
+        "sourceFaceLumMean": 126,
+        "sourceFaceLumStd": 10.53,
+        "darkJointPixelsFrac": 0.001,
+        "roughnessMean": 0.612,
+        "roughnessP5": 0.561,
+        "roughnessP95": 0.663
+      },
+      "seamRatio": {
+        "albedo": {
+          "u": 1.15,
+          "v": 1.05
+        },
+        "normal": {
+          "u": 0.85,
+          "v": 0.958
+        },
+        "roughness": {
+          "u": 1.001,
+          "v": 0.99
+        }
+      },
+      "normalNote": "quilted from normal-map interiors of the same face patches; renormalised (OpenGL +Y)",
+      "mapping": "M20: 1 UV repeat = 4.0 m x 4.0 m, fully tileable U+V, NO baked seams/joints. Same UV as granite_paving (u=lat/4, v=(s-stepStart)/4 etc). Use ANY band (no bright-band offsets needed); geometric per-block joints supply seams.",
+      "derivation": "interior-only sampling of mainline granite_paving a/b/c: stone mask (lum>100), eroded ~22px from joints/bevel (gauss mask >0.975); 160px face patches; toroidal feather quilt to 2048; normal/roughness quilted with identical patch list+seed; no procedural pixels added.",
+      "normalStats": {
+        "meanNz": 0.944,
+        "p95TiltDeg": 33.4,
+        "maxTiltDeg": 53.1,
+        "strength": 1.0
+      }
+    }
+  ],
+  "preview": {
+    "grid": "public/v4/textures/granite_face/preview-grid.jpg",
+    "gridSize": [
+      1680,
+      1234
+    ],
+    "sourceCompare": "public/v4/textures/granite_face/source-compare.jpg",
+    "sourceCompareSize": [
+      984,
+      1304
+    ],
+    "docsPreviewGrid": "docs/v2/screenshots/m20-preview-grid.jpg",
+    "docsSourceCompare": "docs/v2/screenshots/m20-source-compare.jpg"
+  }
+}

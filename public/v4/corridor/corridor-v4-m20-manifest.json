@@ -1,0 +1,98 @@
+{
+ "schemaVersion": "m20-corridor-v4-candidate-1.0",
+ "generatedAt": "2026-12-20T03:15:47.851Z",
+ "title": "M20 候选 — M19 错缝块几何 + SEAM-FREE granite_face a/b/c（无烘焙缝）",
+ "status": "M20 candidate for user review — NOT the current hero (M14 hero intact); not propagated",
+ "hero": {
+  "id": "yudao-man18-start-60m-m20-seamfree-face",
+  "glb": "v4/corridor/yudao-man18-start-60m-m20-seamfree-face.glb",
+  "sFrom": 8251.5,
+  "sTo": 8311.9,
+  "lengthM": 60.4,
+  "stepFrom": 0,
+  "stepTo": 107,
+  "steps": 108,
+  "zone": "man-shibapan"
+ },
+ "inputs": {
+  "v3profile": "public/v3/corridor/profile.json",
+  "v3props": "public/v3/corridor/props-shibapan.glb",
+  "referencePhotos": [
+   "public/media/images/shibapan-1.jpg",
+   "public/media/images/nantianmen-2.jpg",
+   "public/media/images/nantianmen-1.jpg"
+  ]
+ },
+ "features": [
+  "M20 = M19 geometry unchanged: 2–4 long blocks per step, staggered geometric 2cm joints (straight, constant-lat → perpendicular to stair direction), flat tops, small chips; per-block random offset/flip/tint and block variant a/b/c",
+  "M20 textures: texture-builder SEAM-FREE granite_face_a/b/c (public/v4/textures/granite_face, 2048², 4m repeat, albedo + normal + ORM), derived from mainline granite_paving faces ONLY — no baked Voronoi joints → only real geometric joints + step edges remain",
+  "M18b UV rules kept: tread u=lat/4, v=local tread depth/4; riser duplicated verts v=heightDelta/4; wall u=s/4 v=y/4; cap u=lat/4 v=s/4; neutral daylight/anisotropy; vertex boost 2.8",
+  "no stair_tread_photo, no rubble/rail; M14 hero untouched; not propagated"
+ ],
+ "allLengthPaving": {
+  "material": "v4_paving_slab",
+  "textures": [
+   "textures/paving_albedo.png",
+   "textures/paving_normal.png"
+  ],
+  "uvMapping": "apply to v3 TEXCOORD_0: u_new = uv.x*13/2, v_new = uv.y*4/2 (v3 uv: u=(lat+6.5)/13, v=s/4) → 2 m texture repeat",
+  "note": "spec only — not applied (no engine edits)"
+ },
+ "qa": {
+  "sliceSteps": 108,
+  "stepIdxMin": 0,
+  "stepIdxMax": 107,
+  "s0": 8251.5,
+  "s1": 8311.9,
+  "lengthM": 60.4,
+  "centerTopDev": {
+   "minM": 0.018,
+   "maxM": 0.03,
+   "meanM": 0.024
+  },
+  "profileStepsTotal": 1633,
+  "profileUnchanged": true,
+  "counts": {
+   "stairsVerts": 46656,
+   "stairsTris": 23328,
+   "balustradeVerts": 4120,
+   "balustradeTris": 2060,
+   "totalVerts": 50776,
+   "totalTris": 25388,
+   "glbBytes": 2544332
+  }
+ },
+ "counts": {
+  "stairsVerts": 46656,
+  "stairsTris": 23328,
+  "balustradeVerts": 4120,
+  "balustradeTris": 2060,
+  "totalVerts": 50776,
+  "totalTris": 25388,
+  "glbBytes": 2544332
+ },
+ "m20": {
+  "candidate": true,
+  "date": "2026-12-20 11:11–11:31",
+  "trigger": "user: texture seams wrong — seams should be perpendicular to stair direction → seam-free granite_face tiles, only geometric joints",
+  "textures": "granite_face_a/b/c (public/v4/textures/granite_face)",
+  "geometry": "same as M19"
+ },
+ "preview": {
+  "html": "v4/corridor/preview-m20.html",
+  "views": [
+   "hero",
+   "eye",
+   "eye2",
+   "lookdown",
+   "nose",
+   "close"
+  ],
+  "screenshots": [
+   "docs/v2/screenshots/m20-hero.png",
+   "docs/v2/screenshots/m20-eye2.png",
+   "docs/v2/screenshots/m20-lookdown.png",
+   "docs/v2/screenshots/m20-vs-m19.jpg"
+  ]
+ }
+}
