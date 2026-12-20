@@ -1,10 +1,10 @@
 {
- "schemaVersion": "m14-corridor-v4-1.0",
+ "schemaVersion": "m19-corridor-v4-candidate-1.0",
  "generatedAt": "2026-12-20T03:02:16.013Z",
- "title": "M14 御道写实 v4 — 18盘慢十八盘起点 60.4 m 高精度样段（M14 重做：长条踏石板 + 石栏墙）",
- "status": "additive v4 asset; NOT wired to engine; v3 untouched",
+ "title": "M19 候选 — 错缝 2–4 石块/级 × granite_paving a/b/c 随机 + UV 偏移/翻转 + 色差",
+ "status": "M19 candidate for user review — NOT the current hero (M14 hero intact); not propagated",
  "hero": {
-  "id": "yudao-man18-start-60m-v4",
+  "id": "yudao-man18-start-60m-m19-block-variant",
   "glb": "v4/corridor/yudao-man18-start-60m-m19-block-variant.glb",
   "sFrom": 8251.5,
   "sTo": 8311.9,
@@ -24,10 +24,10 @@
   ]
  },
  "features": [
-  "stair: bullnose bevel (0.16 m flat → 0.085 m bevel −12 mm → nose −45 mm), per-step wear sag (6–22 mm centre), 10 joint patterns of variable slab widths, per-slab tint, joint groove −6 mm + dark vertex colour",
-  "balustrade: 望柱 square shaft + plinth + neck band + 莲瓣 lathe capital (10-sided, 8-petal modulation), 栏板 with raised relief cartouche, 寻杖 handrail + cap, 地栿 sill, 抱鼓石 (drum) at both ends, |lat|=2.8 same as v3",
-  "PBR: v4_stair_stone (albedo/normal), v4_balustrade_stone (albedo/normal); vertex colour modulates slab/joint/weathering; UV: u=(lat+2.62)/2.6, v=s/2 m (2 m repeat)",
-  "all-length paving spec: material v4_paving_slab (paving_albedo/normal 2×2 m slab atlas with running bond) — apply to full v3 corridor (see allLengthPaving)"
+  "M19 stairs: 2–4 long blocks per step with staggered joints (M16 block patterns, paired columns ±1 cm → 2 cm gap dark quad), flat & watertight (chips ≤1.5cm y-only)",
+  "per-block random: granite_paving variant a/b/c (separate material per variant) + UV offset (bright-band v offsets per variant, random u offset) + u/v flip + tint ±14% + block height ±1.5mm + chip",
+  "M18b UV rules kept: tread local v (0..0.14); riser duplicated verts v=heightDelta/4; wall u=s/4 v=y/4; cap u=lat/4 v=s/4; vertex boost 2.8 (brightness calibrated to M18b); neutral daylight + anisotropy",
+  "no stair_tread_photo, no rubble/rail; M14 hero untouched; not propagated"
  ],
  "allLengthPaving": {
   "material": "v4_paving_slab",
@@ -70,5 +70,31 @@
   "totalVerts": 50776,
   "totalTris": 25388,
   "glbBytes": 2544360
+ },
+ "m19": {
+  "candidate": true,
+  "date": "2026-12-20 10:58–11:23",
+  "trigger": "user: 台阶不要全都一样 — per-step/per-block variation, random texture, varied block counts",
+  "blocks": "2–4 per step staggered",
+  "variants": "granite_paving a/b/c per block",
+  "uv": "M18b local tread / riser + per-block offset/flip",
+  "damage": "small chips only (0–1.5 cm)"
+ },
+ "preview": {
+  "html": "v4/corridor/preview-m19.html",
+  "views": [
+   "hero",
+   "eye",
+   "eye2",
+   "lookdown",
+   "nose",
+   "close"
+  ],
+  "screenshots": [
+   "docs/v2/screenshots/m19-hero.png",
+   "docs/v2/screenshots/m19-eye2.png",
+   "docs/v2/screenshots/m19-lookdown.png",
+   "docs/v2/screenshots/m19-vs-m18b.jpg"
+  ]
  }
 }
