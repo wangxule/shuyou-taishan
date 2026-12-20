@@ -1,0 +1,236 @@
+{
+  "note": "M21 joint colour: sampled from docs/v2/references-m16 real dark-gap/dirt pixels",
+  "sampling": "luma=0.2126R+0.7152G+0.0722B; dark<50 mask; per-ref pixel means; other bands for gradient/dirt/moss",
+  "per_ref_dark_lt50": {
+    "ref-01": {
+      "darkLT50_mean": [
+        35,
+        29,
+        23
+      ],
+      "darkLT50_mean_hex": "#231d17",
+      "darkLT50_median": [
+        37,
+        31,
+        24
+      ],
+      "dark30_50_mean": [
+        46,
+        40,
+        32
+      ],
+      "lum50_70_mean": [
+        65,
+        60,
+        52
+      ],
+      "dirt_mean": [
+        74,
+        62,
+        50
+      ],
+      "moss_mean": [
+        57,
+        70,
+        48
+      ],
+      "darkLT50_frac": 0.1315,
+      "n_dark": 148528
+    },
+    "ref-02": {
+      "darkLT50_mean": [
+        25,
+        29,
+        31
+      ],
+      "darkLT50_mean_hex": "#191d1f",
+      "darkLT50_median": [
+        25,
+        31,
+        31
+      ],
+      "dark30_50_mean": [
+        37,
+        42,
+        40
+      ],
+      "lum50_70_mean": [
+        57,
+        61,
+        56
+      ],
+      "dirt_mean": [
+        59,
+        65,
+        49
+      ],
+      "moss_mean": [
+        55,
+        67,
+        50
+      ],
+      "darkLT50_frac": 0.1487,
+      "n_dark": 94396
+    },
+    "ref-03": {
+      "darkLT50_mean": [
+        27,
+        34,
+        25
+      ],
+      "darkLT50_mean_hex": "#1b2219",
+      "darkLT50_median": [
+        28,
+        37,
+        26
+      ],
+      "dark30_50_mean": [
+        35,
+        43,
+        32
+      ],
+      "lum50_70_mean": [
+        55,
+        63,
+        51
+      ],
+      "dirt_mean": [
+        53,
+        75,
+        44
+      ],
+      "moss_mean": [
+        55,
+        76,
+        46
+      ],
+      "darkLT50_frac": 0.0882,
+      "n_dark": 29406
+    }
+  },
+  "pooled_dark_lt50_mean": {
+    "srgb": [
+      30,
+      30,
+      26
+    ],
+    "hex": "#1e1e1a"
+  },
+  "daylight_dark_lt50_mean_ref01_ref03": {
+    "srgb": [
+      33,
+      30,
+      23
+    ],
+    "hex": "#211e17"
+  },
+  "lead_reported_dark_lt50_means": [
+    [
+      34,
+      32,
+      26
+    ],
+    [
+      40,
+      38,
+      36
+    ],
+    [
+      38,
+      38,
+      35
+    ]
+  ],
+  "lead_mean": {
+    "srgb": [
+      37,
+      36,
+      32
+    ],
+    "hex": "#252420"
+  },
+  "recommended_targets_srgb": {
+    "gap_bottom": {
+      "srgb": [
+        35,
+        33,
+        28
+      ],
+      "hex": "#23211c",
+      "linear": [
+        0.0171,
+        0.0152,
+        0.0115
+      ]
+    },
+    "gap_bottom_deep": {
+      "srgb": [
+        29,
+        27,
+        22
+      ],
+      "hex": "#1d1b16"
+    },
+    "gap_wall_top": {
+      "srgb": [
+        62,
+        58,
+        51
+      ],
+      "hex": "#3e3a33"
+    },
+    "dirt_accent": {
+      "srgb": [
+        74,
+        62,
+        50
+      ],
+      "hex": "#4a3e32"
+    },
+    "moss_accent": {
+      "srgb": [
+        55,
+        75,
+        46
+      ],
+      "hex": "#374b2e"
+    },
+    "shadow_cool": {
+      "srgb": [
+        25,
+        29,
+        31
+      ],
+      "hex": "#191d1f"
+    }
+  },
+  "face_linear_mean": [
+    0.2346,
+    0.2307,
+    0.1981
+  ],
+  "gap_bottom_linear_ratio_to_face": [
+    0.073,
+    0.0659,
+    0.0581
+  ],
+  "vertex_colour_notes": "glTF COLOR_0 and baseColorFactor are LINEAR. If splitting by vertex colour on granite_face (mean linear 0.234/0.230/0.198): effective_mul = face_tint(~0.9-1.1) * 2.8 * dm. For gap_bottom≈(37,35,30) sRGB -> linear 0.0185/0.0165/0.0129 -> effective_mul≈0.079/0.072/0.065 -> dm≈0.031 (with tint 0.9, boost 2.8). For wall_top≈(62,58,51) -> dm≈0.076. Current M21 dm=0.14(bottom)/0.42(top) is ~2-5x too light.",
+  "texture": {
+    "file": "public/v4/textures/granite_face/joint_dirt_512.png",
+    "size": 512,
+    "tileable": true,
+    "mean_srgb": [
+      48,
+      44,
+      38
+    ],
+    "mean_hex": "#302c26",
+    "std": [
+      14.5,
+      13.1,
+      12.7
+    ],
+    "source": "64px dark-gap patches from ref-01 (20) + ref-03 mossy (8) + ref-02 cool (4), toroidal quilt 512; real pixels only"
+  },
+  "build": "scripts/v4/textures/build_joint_dirt.py"
+}

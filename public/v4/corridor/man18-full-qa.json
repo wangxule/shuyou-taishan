@@ -1,6 +1,6 @@
 {
- "schemaVersion": "m12-corridor-v4-full-qa-1",
- "generatedAt": "2026-12-19T07:49:23.096Z",
+ "schemaVersion": "m22-corridor-v4-full-qa-1",
+ "generatedAt": "2026-12-20T03:38:05.977Z",
  "allPass": true,
  "checks": [
   {
@@ -20,7 +20,7 @@
    "ok": true
   },
   {
-   "check": "totals verts/tris/bytes",
+   "check": "totals verts/tris/bytes == manifest",
    "ok": true
   },
   {
@@ -32,28 +32,41 @@
    "ok": true
   },
   {
-   "check": "all chunk GLBs have 2 prims (stairs, balustrade)",
+   "check": "all 11 chunks: 5 prims (3 stair variants + parapet + dirt)",
    "ok": true
   },
   {
-   "check": "hero sample still present",
+   "check": "all 11 chunks: 4 mats (granite_face a/b/c + v4_seam_dirt)",
    "ok": true
   },
   {
-   "check": "paving sample still present",
+   "check": "all 11 chunks: 10 imgs — 9 granite_face + joint_dirt_512 only",
+   "ok": true
+  },
+  {
+   "check": "allpaving M14 unchanged (66 chunks / 170391 / 312984)",
+   "ok": true
+  },
+  {
+   "check": "hero sample present (yudao-man18-start-60m-v4.glb)",
+   "ok": true
+  },
+  {
+   "check": "M22 hero candidate present",
    "ok": true
   }
  ],
  "numbers": {
   "chunks": 11,
   "steps": 1633,
-  "verts": 193001,
-  "tris": 288784,
-  "bytes": 11995628,
+  "verts": 1050376,
+  "tris": 525188,
+  "bytes": 52591792,
   "centerTopDev": {
    "minM": 0.018,
    "maxM": 0.03,
    "meanM": 0.024
-  }
+  },
+  "heroSha1": "eca97a32c881a38e1680006e37d5afe5aaa2bd00"
  }
 }

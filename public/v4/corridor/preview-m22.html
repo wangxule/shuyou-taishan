@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh"><head><meta charset="utf-8" /><title>M12-B 御道 v4 corridor art preview</title><link rel="icon" href="data:,">
+<style>html,body{margin:0;height:100%;background:#10151c;color:#e8eef5;font:13px/1.4 system-ui,sans-serif}#info{position:absolute;left:16px;top:12px;padding:8px 12px;background:#0d1117cc;border:1px solid #3a4a5a;border-radius:6px;max-width:860px;pointer-events:none}#info b{color:#ffd479}canvas{display:block}</style></head>
+<body><div id="info">loading…</div>
+<script type="importmap">{"imports":{"three":"./lib/three.module.js"}}</script>
+<script type="module">
+import * as THREE from 'three'
+import { GLTFLoader } from './lib/GLTFLoader.js'
+const q = new URLSearchParams(location.search)
+const view = q.get('view') || 'hero'
+const canvas = document.createElement('canvas'); document.body.appendChild(canvas)
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true }); renderer.setPixelRatio(1); renderer.setSize(1440, 900)
+renderer.setClearColor(0xaab6c2); renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 0.84
+const scene = new THREE.Scene(); scene.fog = new THREE.Fog(0xaab6c2, 90, 320)
+const camera = new THREE.PerspectiveCamera(42, 1440 / 900, 0.1, 2000)
+// LOOKDEV: softer, more even daylight (less harsh directional, ambient bounce)
+// M14: neutral daylight (no warm cast)
+scene.add(new THREE.HemisphereLight(0xffffff, 0x9aa0a4, 1.0))
+const sun = new THREE.DirectionalLight(0xffffff, 1.35); sun.position.set(-25, 55, 20); scene.add(sun)
+const fill = new THREE.DirectionalLight(0xe4ecf6, 0.28); fill.position.set(20, 15, -30); scene.add(fill)
+scene.add(new THREE.AmbientLight(0x8c949c, 0.16))
+
+const loader = new GLTFLoader()
+const asset = q.get('asset') === 'paving' ? './yudao-paving-12m-v4.glb' : './yudao-man18-start-60m-m22-dirt-joints.glb'
+const gltf = await loader.loadAsync(asset)
+const maxAniso = renderer.capabilities.getMaxAnisotropy()
+gltf.scene.traverse((o) => { if (o.isMesh) { o.material.side = THREE.DoubleSide; if (o.material.map) o.material.map.colorSpace = THREE.SRGBColorSpace; for (const tx of [o.material.map, o.material.normalMap, o.material.roughnessMap, o.material.metalnessMap]) if (tx) { tx.anisotropy = maxAniso; tx.needsUpdate = true } } })
+scene.add(gltf.scene)
+const manifest = await (await fetch('./corridor-v4-m22-manifest.json')).json()
+const CPT = [[-2057.6,1174.45,-6246.33],[-2058,1174.63,-6246.78],[-2058.4,1174.8,-6247.24],[-2058.81,1174.98,-6247.69],[-2059.21,1175.15,-6248.14],[-2059.61,1175.33,-6248.6],[-2060,1175.5,-6249.05],[-2060.41,1175.68,-6249.51],[-2060.82,1175.85,-6249.96],[-2061.22,1176.03,-6250.41],[-2061.62,1176.2,-6250.87],[-2062.02,1176.38,-6251.32],[-2062.43,1176.55,-6251.77],[-2062.82,1176.9,-6252.23],[-2063.22,1177.08,-6252.68],[-2063.62,1177.25,-6253.13],[-2064.02,1177.42,-6253.59],[-2064.43,1177.6,-6254.04],[-2064.81,1177.77,-6254.51],[-2065.16,1177.95,-6255],[-2065.52,1178.12,-6255.5],[-2065.88,1178.3,-6255.99],[-2066.22,1178.47,-6256.48],[-2066.58,1178.65,-6256.97],[-2066.93,1178.82,-6257.46],[-2067.29,1179.17,-6257.95],[-2067.64,1179.35,-6258.45],[-2067.99,1179.52,-6258.93],[-2068.35,1179.7,-6259.43],[-2068.7,1179.87,-6259.92],[-2069.06,1180.05,-6260.41],[-2069.41,1180.22,-6260.9],[-2069.76,1180.39,-6261.39],[-2070.12,1180.57,-6261.89],[-2070.47,1180.74,-6262.38],[-2070.84,1180.92,-6262.86],[-2071.37,1181.09,-6263.1],[-2071.94,1181.27,-6263.29],[-2072.5,1181.62,-6263.49],[-2073.07,1181.79,-6263.68],[-2073.63,1181.97,-6263.88],[-2074.2,1182.14,-6264.07],[-2074.77,1182.32,-6264.26],[-2075.33,1182.49,-6264.46],[-2075.9,1182.67,-6264.65],[-2076.45,1182.84,-6264.87],[-2076.93,1183.02,-6265.23],[-2077.37,1183.19,-6265.65],[-2077.82,1183.36,-6266.07],[-2078.26,1183.54,-6266.49],[-2078.7,1183.89,-6266.91],[-2079.14,1184.06,-6267.34],[-2079.57,1184.24,-6267.76],[-2079.99,1184.41,-6268.2],[-2080.29,1184.59,-6268.71],[-2080.57,1184.76,-6269.25],[-2080.85,1184.94,-6269.78],[-2081.13,1185.11,-6270.31],[-2081.41,1185.29,-6270.84],[-2081.69,1185.46,-6271.38],[-2081.97,1185.64,-6271.91],[-2082.25,1185.81,-6272.45],[-2082.53,1185.99,-6272.98],[-2082.81,1186.33,-6273.52],[-2083.09,1186.51,-6274.05],[-2083.36,1186.68,-6274.58],[-2083.64,1186.86,-6275.11],[-2083.92,1187.03,-6275.65],[-2084.2,1187.21,-6276.18],[-2084.44,1187.38,-6276.73],[-2084.61,1187.56,-6277.31],[-2084.78,1187.73,-6277.88],[-2084.94,1187.91,-6278.47],[-2085.11,1188.08,-6279.06],[-2085.27,1188.26,-6279.64],[-2085.44,1188.61,-6280.21],[-2085.6,1188.78,-6280.79],[-2085.76,1188.96,-6281.37],[-2085.93,1189.13,-6281.95],[-2086.1,1189.3,-6282.53],[-2086.26,1189.48,-6283.11],[-2086.43,1189.65,-6283.69],[-2086.59,1189.83,-6284.27],[-2086.75,1190,-6284.85],[-2086.92,1190.18,-6285.43],[-2087.09,1190.35,-6286.02],[-2087.25,1190.53,-6286.6],[-2087.41,1190.7,-6287.18],[-2087.58,1191.05,-6287.76],[-2087.75,1191.23,-6288.34],[-2087.91,1191.4,-6288.92],[-2088.07,1191.58,-6289.5],[-2088.24,1191.75,-6290.08],[-2088.4,1191.93,-6290.66],[-2088.57,1192.1,-6291.24],[-2088.73,1192.27,-6291.82],[-2088.9,1192.45,-6292.4],[-2089.07,1192.62,-6292.98],[-2089.26,1192.8,-6293.56],[-2089.46,1192.97,-6294.13],[-2089.65,1193.32,-6294.7]].map(a => new THREE.Vector3(a[0], a[1], a[2]))
+const box = new THREE.Box3().setFromObject(gltf.scene); const c = box.getCenter(new THREE.Vector3()); const sz = box.getSize(new THREE.Vector3()); const diag = sz.length()
+// path direction: first/last row of stairs vertices (first 21 verts = row0, last 21 = last row)
+const posAttr = gltf.scene.children[0] ? null : null
+const v = new THREE.Vector3(0, 0, -1), perp = new THREE.Vector3(1, 0, 0)
+let stairGeo = null
+gltf.scene.traverse((o) => { if (o.isMesh && !stairGeo) stairGeo = o.geometry })
+const pa = stairGeo.attributes.position
+const pA = new THREE.Vector3().fromBufferAttribute(pa, 0), pB = new THREE.Vector3().fromBufferAttribute(pa, pa.count - 1)
+if (view === 'jointzoom') { const i = 90; const p0 = CPT[i].clone(); const dir = new THREE.Vector3().subVectors(CPT[i + 1], CPT[i - 1]).normalize(); const nrm = new THREE.Vector3(-dir.z, 0, dir.x).normalize(); const eye = p0.clone().addScaledVector(nrm, 0.53).add(new THREE.Vector3(0, 0.62, 0)).addScaledVector(dir, -0.55); const look = p0.clone().addScaledVector(nrm, 0.53).add(new THREE.Vector3(0, 0.15, 0)).addScaledVector(dir, 0.30); camera.position.copy(eye); camera.lookAt(look) } else if (view === 'topdebug') { camera.position.set(c.x, c.y + diag * 0.55, c.z); camera.lookAt(c) } else if (view === 'lookdown') {
+  const cAt = (t) => CPT[Math.round(t * (CPT.length - 1))].clone()
+  const eye = cAt(0.10); eye.y += 1.68
+  const look = cAt(0.145); look.y += 0.15
+  camera.position.copy(eye); camera.lookAt(look)
+} else if (view.startsWith('eye')) {
+  const t0 = view === 'eye' ? 0.06 : (view === 'eye2' ? 0.66 : 0.72)
+  const t1 = view === 'eye' ? 0.55 : (view === 'eye2' ? 0.97 : 0.12)
+  const cAt = (t) => CPT[Math.round(t * (CPT.length - 1))].clone()
+  const eye = cAt(t0); eye.y += 1.68
+  const look = cAt(t1); look.y += 1.15
+  camera.position.copy(eye); camera.lookAt(look)
+} else if (view === 'nose') { camera.position.copy(c).addScaledVector(perp, diag * 0.055).add(new THREE.Vector3(0, diag * 0.045, 0)).addScaledVector(v, -diag * 0.05) }
+else if (view === 'bal') { c.add(new THREE.Vector3(2.8, 0.6, 0)); camera.position.copy(c).addScaledVector(perp, diag * 0.16).add(new THREE.Vector3(0, diag * 0.12, 0)) }
+else if (view === 'close') { camera.position.copy(c).addScaledVector(perp, diag * 0.22).add(new THREE.Vector3(0, diag * 0.13, 0)).addScaledVector(v, -diag * 0.05) }
+else { camera.position.copy(c).addScaledVector(perp, diag * 0.5).add(new THREE.Vector3(0, diag * 0.33, 0)) }
+if (!view.startsWith('eye')) camera.lookAt(c)
+renderer.render(scene, camera)
+const cnt = manifest.counts
+info.innerHTML = '<b>M22 候选 — M21 深缝几何 + 专用泥土/土垢缝色（暖深棕灰, 非黑, 非缩放花岗岩）</b> · ' + cnt.totalVerts.toLocaleString() + ' verts / ' + cnt.totalTris.toLocaleString() + ' tris · granite_face a/b/c · 中性日光'
+window.__v4ready = true
+</script></body></html>

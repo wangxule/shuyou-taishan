@@ -1,0 +1,105 @@
+{
+ "schemaVersion": "m22-corridor-v4-candidate-1.0",
+ "generatedAt": "2026-12-20T03:36:02.390Z",
+ "title": "M22 候选 — M21 深缝几何 + 专用泥土/土垢缝色（暖深棕灰）",
+ "status": "M22 candidate for user review — NOT the current hero (M14 hero intact); not propagated",
+ "hero": {
+  "id": "yudao-man18-start-60m-m22-dirt-joints",
+  "glb": "v4/corridor/yudao-man18-start-60m-m22-dirt-joints.glb",
+  "sFrom": 8251.5,
+  "sTo": 8311.9,
+  "lengthM": 60.4,
+  "stepFrom": 0,
+  "stepTo": 107,
+  "steps": 108,
+  "zone": "man-shibapan"
+ },
+ "inputs": {
+  "v3profile": "public/v3/corridor/profile.json",
+  "v3props": "public/v3/corridor/props-shibapan.glb",
+  "referencePhotos": [
+   "public/media/images/shibapan-1.jpg",
+   "public/media/images/nantianmen-2.jpg",
+   "public/media/images/nantianmen-1.jpg"
+  ]
+ },
+ "features": [
+  "M22 = M21 geometry unchanged (2/3 blocks, 3–5 cm deep joints with walls, bevel/AO, tilt/chip, granite_face a/b/c)",
+  "M22 gap colour: dedicated material v4_seam_dirt (no texture; baseColorFactor linear [0.042,0.035,0.025] = warm dark brown-gray ≈ #3A352C, roughnessFactor 0.9, metallicFactor 0) — NOT scaled granite, not blue-black",
+  "depth gradient: top wall = lighter warm-grey broken edge (≈#4A4438), bottom dirt darkest (≈#2C2820); per-gap hue: moss (greenish), ochre, dust, plain + vertex jitter",
+  "gap quads moved to a 5th primitive (dirt material); stair variants unchanged; no stair_tread_photo; no rubble/rail; M14 hero untouched"
+ ],
+ "allLengthPaving": {
+  "material": "v4_paving_slab",
+  "textures": [
+   "textures/paving_albedo.png",
+   "textures/paving_normal.png"
+  ],
+  "uvMapping": "apply to v3 TEXCOORD_0: u_new = uv.x*13/2, v_new = uv.y*4/2 (v3 uv: u=(lat+6.5)/13, v=s/4) → 2 m texture repeat",
+  "note": "spec only — not applied (no engine edits)"
+ },
+ "qa": {
+  "sliceSteps": 108,
+  "stepIdxMin": 0,
+  "stepIdxMax": 107,
+  "s0": 8251.5,
+  "s1": 8311.9,
+  "lengthM": 60.4,
+  "centerTopDev": {
+   "minM": 0.015,
+   "maxM": 0.031,
+   "meanM": 0.023
+  },
+  "profileStepsTotal": 1633,
+  "profileUnchanged": true,
+  "counts": {
+   "stairsVerts": 58664,
+   "stairsTris": 29332,
+   "dirtVerts": 6400,
+   "dirtTris": 3200,
+   "balustradeVerts": 4120,
+   "balustradeTris": 2060,
+   "totalVerts": 69184,
+   "totalTris": 34592,
+   "glbBytes": 3465856
+  }
+ },
+ "counts": {
+  "stairsVerts": 58664,
+  "stairsTris": 29332,
+  "dirtVerts": 6400,
+  "dirtTris": 3200,
+  "balustradeVerts": 4120,
+  "balustradeTris": 2060,
+  "totalVerts": 69184,
+  "totalTris": 34592,
+  "glbBytes": 3465856
+ },
+ "m22": {
+  "candidate": true,
+  "date": "2026-12-20 11:33–11:53",
+  "dirtBase": "linear [0.042,0.035,0.025] ≈ #3A352C",
+  "roughness": 0.9,
+  "hue": "moss / ochre / dust / plain per gap",
+  "gradient": "top wall lighter grey → bottom dirt darkest"
+ },
+ "preview": {
+  "html": "v4/corridor/preview-m22.html",
+  "views": [
+   "hero",
+   "eye",
+   "eye2",
+   "lookdown",
+   "jointzoom",
+   "nose",
+   "close"
+  ],
+  "screenshots": [
+   "docs/v2/screenshots/m22-hero.png",
+   "docs/v2/screenshots/m22-eye2.png",
+   "docs/v2/screenshots/m22-lookdown.png",
+   "docs/v2/screenshots/m22-jointzoom.png",
+   "docs/v2/screenshots/m22-vs-m21.jpg"
+  ]
+ }
+}

@@ -33,7 +33,7 @@ if (chunkParam !== null) {
 }
 renderer.render(scene, camera)
 info.innerHTML = chunkParam !== null
-  ? '<b>M14 十八盘全段 v4 — chunk ' + chunkParam + '</b> · ' + list[0].file.split('/').pop() + ' · s ' + list[0].sFrom + '→' + list[0].sTo + ' (' + list[0].lengthM + ' m, ' + list[0].steps + ' steps) · ' + list[0].verts + ' verts / ' + list[0].tris + ' tris · 长条踏石板+素面石栏墙 · M14 照片颗粒 PBR'
-  : '<b>M14 — 十八盘全段 638.6 m v4（11 chunks）</b> · s 8251.5→8890.1 · 1633 steps · ' + man.totals.verts.toLocaleString() + ' verts / ' + man.totals.tris.toLocaleString() + ' tris · ' + (man.totals.bytes / 1048576).toFixed(1) + ' MB · 长条踏石板 + 崩口鼻缘 + 素面石栏墙 + M14 照片颗粒 PBR · additive v4，未接引擎'
+  ? '<b>M22 十八盘全段 v4 — chunk ' + chunkParam + '</b> · ' + list[0].file.split('/').pop() + ' · s ' + list[0].sFrom + '→' + list[0].sTo + ' (' + list[0].lengthM + ' m, ' + list[0].steps + ' steps) · ' + list[0].verts + ' verts / ' + list[0].tris + ' tris · M21 块石错缝 2/3 块 + 3–5cm 深缝 + M22 泥缝 · granite_face a/b/c + joint_dirt_512'
+  : '<b>M14 — 十八盘全段 638.6 m v4（11 chunks）</b> · s 8251.5→8890.1 · 1633 steps · ' + man.totals.verts.toLocaleString() + ' verts / ' + man.totals.tris.toLocaleString() + ' tris · ' + (man.totals.bytes / 1048576).toFixed(1) + ' MB · 长条踏石板 + 崩口鼻缘 + 素面石栏墙 + granite_face a/b/c + joint_dirt_512 · additive v4，未接引擎'
 window.__v4ready = true
 </script></body></html>

@@ -146,16 +146,18 @@
    "chunks": 11,
    "steps": 1633,
    "lengthM": 638.6,
-   "verts": 193001,
-   "tris": 288784,
-   "bytes": 11995628,
-   "geometry": "M14 propagated (long-slab treads + chipped nosing + plain stone parapet wall)",
+   "verts": 1050376,
+   "tris": 525188,
+   "bytes": 52591792,
+   "geometry": "M22 propagated (M21 dynamic 2/3 blocks + 3–5cm deep dirt joints + granite_face a/b/c)",
    "preview": "v4/corridor/preview-man18.html",
    "screenshots": [
-    "docs/v2/screenshots/m14-full-overview.png",
-    "docs/v2/screenshots/m14-full-chunk0.png",
-    "docs/v2/screenshots/m14-full-chunk5.png"
-   ]
+    "docs/v2/screenshots/m22-hero.png",
+    "docs/v2/screenshots/m22-eye2.png",
+    "docs/v2/screenshots/m22-lookdown.png",
+    "docs/v2/screenshots/m22-jointzoom.png"
+   ],
+   "heroSample": "v4/corridor/yudao-man18-start-60m-m22-dirt-joints.glb"
   },
   "allpaving": {
    "manifest": "v4/corridor/allpaving/allpaving-manifest.json",
@@ -169,12 +171,20 @@
    "preview": "v4/corridor/preview-allpaving.html?chunk=30",
    "screenshots": [
     "docs/v2/screenshots/m14-full-allpaving-chunk30.png"
-   ]
+   ],
+   "note": "unchanged (M14) — verify: 66 chunks / 170391 v / 312984 t / 11369504 B"
   }
  },
  "m14_propagation": {
   "date": "2026-12-19 15:48-16:00",
   "what": "M14 geometry + M14 photo-grain textures propagated to all 11 man18 chunks (638.6m, 1633 steps) and allpaving 66 chunks (variant cycling granite_paving/_b/_c by chunk%3)",
   "heroKept": "yudao-man18-start-60m-v4.glb (M14 hero) untouched"
+ },
+ "m22_propagation": {
+  "date": "2026-12-20 11:37",
+  "what": "M22 propagated to all 11 man18 chunks (638.6m, 1633 steps): M21 dynamic 2/3-block geometry, 3–5cm deep dirt joints (v4_seam_dirt + joint_dirt_512), granite_face a/b/c; physical wall/cap UV; allpaving untouched (M14)",
+  "generator": "scripts/v4/build-corridor-v4-full-m22.mjs",
+  "qa": "scripts/v4/qa-corridor-v4-full-m22.mjs",
+  "heroKept": "yudao-man18-start-60m-v4.glb (M14 hero sample) untouched; M22 hero candidate separate: yudao-man18-start-60m-m22-dirt-joints.glb"
  }
 }

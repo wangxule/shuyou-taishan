@@ -1,0 +1,57 @@
+{
+ "schemaVersion": "m22-corridor-v4-candidate-qa-1",
+ "allPass": true,
+ "checks": [
+  {
+   "check": "candidate glb exists",
+   "ok": true
+  },
+  {
+   "check": "5 primitives: 3 stair + parapet + dirt",
+   "ok": true
+  },
+  {
+   "check": "4 materials: 3 granite_face + v4_seam_dirt",
+   "ok": true
+  },
+  {
+   "check": "dirt material no texture-scaled granite (baseColorTexture joint_dirt_512)",
+   "ok": true
+  },
+  {
+   "check": "dirt roughness 0.9, metallic 0",
+   "ok": true
+  },
+  {
+   "check": "dirt vertex colour warm-neutral (R≈G>B; moss hue variation)",
+   "ok": true
+  },
+  {
+   "check": "verts/tris 69184/34592 match manifest",
+   "ok": true
+  },
+  {
+   "check": "centerTopDev 0.015..0.031",
+   "ok": true
+  },
+  {
+   "check": "108 steps",
+   "ok": true
+  },
+  {
+   "check": "hero still M14 (not overwritten)",
+   "ok": true
+  }
+ ],
+ "numbers": {
+  "verts": 69184,
+  "tris": 34592,
+  "bytes": 3465856,
+  "dirtVerts": 6400,
+  "dirtMeanColor": [
+   3.066,
+   3.082,
+   2.619
+  ]
+ }
+}
