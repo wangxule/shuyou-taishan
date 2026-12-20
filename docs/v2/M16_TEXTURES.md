@@ -42,12 +42,18 @@
 ## 协调 / 时间线（重要）
 
 - 10:14:52 lead 指示：新 refs → 只做 a/b 最小校准，支持 world-builder M16 60m（20min 时间盒）。
-- 10:15:47–10:16:21 world-builder 拍下 `m16-*` 截图（使用 **校准前** 的 M15 a/b）；10:16:36 写 `M16_REALISM_REDO.md`。
+- 10:15:47–10:16:21 world-builder 首拍 `m16-*`（**校准前** a/b）。
+- **10:16:51 lead 把 M16 hero 回退到 M14**（`docs/v2/M16_REVERTED.md`；当前 corridor-v4 hero 是 M14）。
 - **10:16:56 本次 a/b 校准完成**（新 sha；same paths）。
-- **10:16:59 world-builder 写 `M16_REVERTED.md`：M16 几何试验未采纳，已回退 M14 稳定基线**；M15/M16 贴图保留在 `textures-v4` 但未接入 openworld。
-- 已把 a/b 新 sha/来源/统计发给 world-builder。若 lead 要继续，同路径直接重渲染即可（无需改 UV）；若按 M16_REVERTED 的结论（只接受多视角照片集/点云），则本校准仅作为候选资料保留。
+- **10:18:55–10:19:09 world-builder 用校准后的 a 重拍了一轮 M16 证据截图**：`docs/v2/screenshots/m16-{hero,eye,eye2,nose,close,bal}.png` + `m16-vs-ref01.jpg` + `m16-vs-m15.jpg`。**= M16 几何 + 校准后贴图，EVIDENCE ONLY（非当前 hero；M16 已回退 M14、未接入 openworld）。**
+- 已把 a/b 新 sha/来源/统计发给了 world-builder。若要继续重渲染即可（同路径、无需改 UV）；按 M16_REVERTED 的结论（只接受多视角照片集/点云），本校准仅作候选资料保留。
 - M16 仅 60 m hero 样板（不 broad redo；不 propagate）。
 
-## 复现
+## 引擎内 M16 证据截图（10:18:55–10:19:09，校准后 a）
 
-`python scripts/v4/textures/build_textures_v4.py`（~20 s，整包 6 set；a/b 新 seeds 2501–2504 / 2601–2604）→ `m15_previews.py` → `validate_textures_v4.py`。manifest 有 `m16Calibration` 字段（含 before/after 与 notChanged）。
+- `m16-hero.png` / `m16-eye.png` / `m16-eye2.png` / `m16-nose.png` / `m16-close.png` / `m16-bal.png`
+- `m16-vs-ref01.jpg`（左 ref-01 参考，右 M16 eye2）· `m16-vs-m15.jpg`（before/after）
+- 状态：**M16 已回退 M14**（约 10:16:51；`M16_REVERTED.md`）；当前 `public/v4/corridor/yudao-man18-start-60m-v4.glb` 是 M14。M16 截图只作实验证据；可见校准后 a 的粗粒花岗岩颗粒已出现在踏面，但引擎 UV 拉伸仍明显（world-builder 记录了该问题），所以实验未采纳。
+
+![M16 vs ref-01 (evidence only)](screenshots/m16-vs-ref01.jpg)
+
