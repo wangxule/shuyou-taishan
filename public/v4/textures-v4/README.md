@@ -23,3 +23,8 @@ Licensing: third-party web media (Sohu/Baidu Baike/Qunar etc, see manifest fromu
 - Wired: stair_tread_photo_a (continuous UV, no per-block offsets; per-block tint ±1.5%, block feel from 4cm joints + dy/tilt/chip), parapet_rubble_photo, parapet_cap_photo. paving_photo = spec only. NOT used yet: stair_tread_photo_b, stair_riser_photo.
 - Shots: docs/v2/screenshots/m15-{hero,eye,eye2,nose,close,bal}.png, m15-lookdev-before-after.jpg. Only 60.4m hero; man18/allpaving still M14.
 - Docs: docs/v2/M15_TEXTURES.md §4–5; docs/v2/M15_REALISM_REDO.md.
+
+## M16 calibration (2026-12-20 10:20)
+- Only `stair_tread_photo_a` and `stair_tread_photo_b` rebuilt in place from new user refs docs/v2/references-m16 (coarse grey granite granule, no wood grain): a = ref-01+ref-03, b = ref-02. Same ids/paths/UV/repeat 1.6×1.6 uv; other 4 sets untouched. Validator PASS (max seam 1.425).
+- Stats a: mean 132,130,125 span 47 rough 0.665 tilt 34 strength 0.507 seam V 1.425. b: 117,115,110 span 40 rough 0.748 tilt 34 strength 0.528 seam V 1.327.
+- Docs: docs/v2/M16_TEXTURES.md; manifest.m16Calibration. M15 in-world shots predate this calibration; world-builder to re-shoot M16 60m.

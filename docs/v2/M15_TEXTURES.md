@@ -2,6 +2,7 @@
 
 > `task-71` 续作 · texture-builder · 2026-12-19 · 时间盒 16:31–17:01
 > 新素材：`docs/v2/references-m15/{29,39,61,70,09,31,22}.jpg`（百度 CDN 高分辨率实拍，index.json 记来源）。
+> **M16 校准（2026-12-20 10:20）**：用户提供 3 张新参考 `docs/v2/references-m16/`（粗粒花岗岩 granule、灰、无木纹）。只对 `stair_tread_photo_a` / `_b` 做了**原地最小校准**（同 id、同路径、同 UV/repeat 1.6×1.6 uv）：a 改用 **ref-01 + ref-03**，b 改用 **ref-02**；其余 4 套未动。详见 [M16_TEXTURES.md](M16_TEXTURES.md)。M15 引擎截图是校准前（16:39 包）的，world-builder 将用新 a/b 重拍 M16 60m。
 > 用户/lead 最新方向：**直接用真实照片像素**（透视校正/裁切真实踏面、踏鼻、块缝、毛石栏墙、压顶石、铺地），不再只做 procedural 调色/high-pass。
 
 **M15 包在 `public/v4/textures-v4/`，不改动 M14 的 `public/v4/textures/`。** 6 个 set / 24 张 PNG（albedo+normal+roughness+orm），共 ~70.3 MiB。
@@ -13,8 +14,8 @@
 
 | id | 来源照片（裁切框） | 像素 | repeatMeters | tiling | 内容 |
 |---|---|---|---|---|---|
-| `stair_tread_photo_a` | 29.jpg [900,3200,3456,4608] 下部石阶 | 2048² | 1.6×1.6 m | uv | 阳光下的**真实石块踏面**（29 的石块顶面纹理，含块缘/风化/磨损）；按块 UV 哈希偏移打破重复 |
-| `stair_tread_photo_b` | 39.jpg [0,1400,3264,2448] 冬雾湿阶 | 2048² | 1.6×1.6 m | uv | 更暗、潮湿的冬雾石阶石块（39）；可与 a 交替 |
+| `stair_tread_photo_a` | **M16 ref-01** [30,650,930,1177] + **ref-03** [0,330,500,667]（原 29.jpg） | 2048² | 1.6×1.6 m | uv | **粗粒灰花岗岩**（M16 校准：granule、无木纹）**真实石块踏面**；连续 UV（world-builder 实测） |
+| `stair_tread_photo_b` | **M16 ref-02** [0,520,690,920]（原 39.jpg） | 2048² | 1.6×1.6 m | uv | **暮色粗粒灰花岗岩**（M16 校准）；可与 a 交替 |
 | `stair_riser_photo` | 29.jpg + 39.jpg 低亮度暗面 | 1024² | 1.6×0.4 m | uv | 踏面立面/阴面较粗糙暗石（做踢面 riser） |
 | `parapet_cap_photo` | 70.jpg [1380,763,1920,962] QUAD 透视校正 | 2048×512 | 2.4×0.6 m | none（照片板） | 暖阳下的**真实压顶石**（顶面 + 前棱 + 裂缝/接缝），亮度对比已校准 |
 | `parapet_rubble_photo` | 61.jpg [0,1040,480,1440] + 70.jpg [1380,860,1900,1400] | 2048×1024 | 2.4×1.2 m | u | **真实毛石砌墙**（饱和度和纹理过滤去掉手杖/扶手）→ 拼贴；沿路可平铺 |
@@ -36,8 +37,8 @@
 
 | id | 分辨率 | repeat | tiling | mean sRGB | lum span | rough mean (p5–p95) | p95 tilt | strength | max seam（平铺轴） |
 |---|---|---|---|---|---|---|---|---|---|
-| stair_tread_photo_a | 2048² | 1.6×1.6 | uv | 137,131,120 | 41 | 0.657 (0.584–0.792) | 34.0° | 0.755 | 1.229 |
-| stair_tread_photo_b | 2048² | 1.6×1.6 | uv | 116,114,106 | 39 | 0.746 (0.667–0.886) | 34.0° | 0.655 | 1.235 |
+| stair_tread_photo_a | 2048² | 1.6×1.6 | uv | **132,130,125** | **47** | 0.665 (0.588–0.800) | 34.0° | 0.507 | **1.425** |
+| stair_tread_photo_b | 2048² | 1.6×1.6 | uv | **117,115,110** | **40** | 0.748 (0.667–0.890) | 34.0° | 0.528 | **1.327** |
 | stair_riser_photo | 1024² | 1.6×0.4 | uv | 89,87,81 | 34 | 0.824 (0.757–0.949) | 36.0° | 0.532 | 0.999 |
 | parapet_cap_photo | 2048×512 | 2.4×0.6 | none | 147,139,128 | 56 | 0.636 (0.557–0.800) | 32.0° | 0.853 | —（照片板） |
 | parapet_rubble_photo | 2048×1024 | 2.4×1.2 | u | 112,104,92 | 43 | 0.782 (0.706–0.925) | 38.0° | 0.603 | 0.0（U；V 3.69 非平铺轴） |
@@ -61,10 +62,10 @@
 ```powershell
 & $PY scripts/v4/textures/build_textures_v4.py     # 6 sets, ~18 s
 & $PY scripts/v4/textures/m15_previews.py          # preview-grid / source-crops + manifest preview
-& $PY scripts/v4/textures/validate_textures_v4.py  # → sets: 6 files: 24 max seam 1.235 referenced: 36 → PASS
+& $PY scripts/v4/textures/validate_textures_v4.py  # → sets: 6 files: 24 max seam 1.425 referenced: 37 → PASS
 ```
 
-`validate_textures_v4.py`：6 个 set id 与预期一致；24 文件存在/字节/sha；尺寸与 manifest resolution 一致；normal 单位长（mean 1.000）；ORM G==rough/B==0/R==255；平铺轴 seam ≤1.5（最大 1.235）；seamRatio 与重算一致；photo sources + cropFile 存在；预览存在；无未引用文件 → **PASS**。
+`validate_textures_v4.py`：6 个 set id 与预期一致；24 文件存在/字节/sha；尺寸与 manifest resolution 一致；normal 单位长（mean 1.000）；ORM G==rough/B==0/R==255；平铺轴 seam ≤1.5（最大 1.425，M16 a）；seamRatio 与重算一致；photo sources + cropFile 存在；预览存在；无未引用文件 → **PASS**。
 
 **world-builder 引擎内 M15 截图（16:40:59–16:41:16，用当前 16:39:21 FINAL 包）**：`docs/v2/screenshots/m15-{hero,eye,eye2,nose,close,bal}.png`、`m15-lookdev-before-after.jpg`（M14 → M15 四组）；配套 `docs/v2/M15_REALISM_REDO.md`（几何：2–4 长条石块错缝踏面、逐块磨损/崩鼻、乱石栏墙 + 压顶石 + 圆管扶手；44,300 verts / 39,416 tris）。已接 set：**stair_tread_photo_a（连续 UV）、parapet_rubble_photo、parapet_cap_photo**（paving_photo 仅 spec）；未用：**stair_tread_photo_b、stair_riser_photo**。
 
