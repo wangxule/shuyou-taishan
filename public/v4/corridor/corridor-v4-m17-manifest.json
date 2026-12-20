@@ -1,0 +1,114 @@
+{
+ "schemaVersion": "m17-corridor-v4-candidate-1.0",
+ "generatedAt": "2026-12-20T02:26:43.768Z",
+ "title": "M17 候选 — 60.4 m hero × 主线全路线同款石材（granite_paving Voronoi 4m；稳定 M14 几何）",
+ "status": "M17 candidate for user review — NOT the current hero (M14 hero intact, unchanged); not propagated to man18/allpaving",
+ "hero": {
+  "id": "yudao-man18-start-60m-m17-mainline-stone",
+  "glb": "v4/corridor/yudao-man18-start-60m-m17-mainline-stone.glb",
+  "sFrom": 8251.5,
+  "sTo": 8311.9,
+  "lengthM": 60.4,
+  "stepFrom": 0,
+  "stepTo": 107,
+  "steps": 108,
+  "zone": "man-shibapan"
+ },
+ "inputs": {
+  "v3profile": "public/v3/corridor/profile.json",
+  "v3props": "public/v3/corridor/props-shibapan.glb",
+  "referencePhotos": [
+   "public/media/images/shibapan-1.jpg",
+   "public/media/images/nantianmen-2.jpg",
+   "public/media/images/nantianmen-1.jpg"
+  ]
+ },
+ "features": [
+  "geometry = stable M14 hero geometry (unchanged): long-slab treads, wear, chipped nosing, plain stone parapet ribbon — 13,213 v / 19,340 t, centerTopDev +0.018–0.030 m",
+  "material = same as full-route mainline allpaving: single v4_paving_slab_all (granite_paving Voronoi 4×4 m albedo/normal/ORM, metallicFactor 1, roughnessFactor 1, normal 1.0) applied to stairs + parapet",
+  "UV = same mapping as allpaving: u=lat/4, v=s/4 (4 m repeat, global s); parapet: u=s/4, v=(y−ground)/4",
+  "no stair_tread_photo textures, no rubble/rail additions; neutral daylight + anisotropy; eye-level view"
+ ],
+ "allLengthPaving": {
+  "material": "v4_paving_slab",
+  "textures": [
+   "textures/paving_albedo.png",
+   "textures/paving_normal.png"
+  ],
+  "uvMapping": "apply to v3 TEXCOORD_0: u_new = uv.x*13/2, v_new = uv.y*4/2 (v3 uv: u=(lat+6.5)/13, v=s/4) → 2 m texture repeat",
+  "note": "spec only — not applied (no engine edits)"
+ },
+ "qa": {
+  "sliceSteps": 108,
+  "stepIdxMin": 0,
+  "stepIdxMax": 107,
+  "s0": 8251.5,
+  "s1": 8311.9,
+  "lengthM": 60.4,
+  "centerTopDev": {
+   "minM": 0.018,
+   "maxM": 0.03,
+   "meanM": 0.024
+  },
+  "profileStepsTotal": 1633,
+  "profileUnchanged": true,
+  "counts": {
+   "stairsVerts": 9093,
+   "stairsTris": 17280,
+   "balustradeVerts": 4120,
+   "balustradeTris": 2060,
+   "totalVerts": 13213,
+   "totalTris": 19340,
+   "glbBytes": 816180
+  }
+ },
+ "counts": {
+  "stairsVerts": 9093,
+  "stairsTris": 17280,
+  "balustradeVerts": 4120,
+  "balustradeTris": 2060,
+  "totalVerts": 13213,
+  "totalTris": 19340,
+  "glbBytes": 816180
+ },
+ "m17": {
+  "candidate": true,
+  "date": "2026-12-20 10:25–10:45",
+  "trigger": "user: use mainline stone texture instead of special photo textures; compare then decide",
+  "geometry": "M14 (stable)",
+  "material": "v4_paving_slab_all / granite_paving (same as allpaving)",
+  "uvs": "u=lat/4, v=s/4",
+  "files": {
+   "glb": "v4/corridor/yudao-man18-start-60m-m17-mainline-stone.glb",
+   "preview": "v4/corridor/preview-m17.html"
+  },
+  "screens": [
+   "docs/v2/screenshots/m17-hero.png",
+   "docs/v2/screenshots/m17-eye2.png",
+   "docs/v2/screenshots/m17-eye.png",
+   "docs/v2/screenshots/m17-nose.png"
+  ],
+  "heroIntact": "public/v4/corridor/yudao-man18-start-60m-v4.glb unchanged = M14 (sha verified)"
+ },
+ "preview": {
+  "html": "v4/corridor/preview-m17.html",
+  "views": [
+   "hero",
+   "eye",
+   "eye2",
+   "nose",
+   "close"
+  ],
+  "screenshots": [
+   "docs/v2/screenshots/m17-hero.png",
+   "docs/v2/screenshots/m17-eye.png",
+   "docs/v2/screenshots/m17-eye2.png",
+   "docs/v2/screenshots/m17-nose.png"
+  ]
+ },
+ "textures": {
+  "set": "public/v4/textures/granite_paving (v4 granite_paving Voronoi 4×4 m + _b/_c variants; same as allpaving)",
+  "orm": "granite_paving_orm.png → metallicRoughnessTexture (G=roughness,B=0)",
+  "normal": "granite_paving_normal.png scale 1.0"
+ }
+}
