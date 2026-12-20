@@ -23,3 +23,7 @@
 
 ## 说明
 - 当前候选是「主线石材铺在 M14 台阶几何上」。若用户想更像 mainline 截图那样的大块 Voronoi 石块，可再评估是否把 UV 缩放/旋转（当前完全同 allpaving 映射 u=lat/4, v=s/4）。
+## 附加：lookdown 视图
+- preview-m17.html?view=lookdown — 眼高 1.68m 向下看台阶（对齐 mainline 截屏视角）；截图 docs/v2/screenshots/m17-lookdown.png。
+- 观察：因 UV = allpaving 同款 u=lat/4, v=s/4，台阶进深只有 0.56m → 纹理在踏面上被斜视压缩，眼平下呈纵向条纹感；俯视 hero 图可见花岗岩 Voronoi 质感。
+

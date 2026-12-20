@@ -35,7 +35,13 @@ let stairGeo = null
 gltf.scene.traverse((o) => { if (o.isMesh && !stairGeo) stairGeo = o.geometry })
 const pa = stairGeo.attributes.position
 const pA = new THREE.Vector3().fromBufferAttribute(pa, 0), pB = new THREE.Vector3().fromBufferAttribute(pa, pa.count - 1)
-if (view.startsWith('eye')) {
+if (view === 'lookdown') {
+  const RN = Math.round(pa.count / 21)
+  const cAt = (t) => new THREE.Vector3().fromBufferAttribute(pa, Math.max(0, Math.min(RN - 1, Math.round(t * (RN - 1)))) * 21 + 10)
+  const eye = cAt(0.10); eye.y += 1.68
+  const look = cAt(0.145); look.y += 0.15
+  camera.position.copy(eye); camera.lookAt(look)
+} else if (view.startsWith('eye')) {
   const t0 = view === 'eye' ? 0.06 : (view === 'eye2' ? 0.66 : 0.72)
   const t1 = view === 'eye' ? 0.55 : (view === 'eye2' ? 0.97 : 0.12)
   const RN = Math.round(pa.count / 21)
