@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh"><head><meta charset="utf-8" /><title>M12-B 御道 v4 corridor art preview</title><link rel="icon" href="data:,">
+<style>html,body{margin:0;height:100%;background:#10151c;color:#e8eef5;font:13px/1.4 system-ui,sans-serif}#info{position:absolute;left:16px;top:12px;padding:8px 12px;background:#0d1117cc;border:1px solid #3a4a5a;border-radius:6px;max-width:860px;pointer-events:none}#info b{color:#ffd479}canvas{display:block}</style></head>
+<body><div id="info">loading…</div>
+<script type="importmap">{"imports":{"three":"./lib/three.module.js"}}</script>
+<script type="module">
+import * as THREE from 'three'
+import { GLTFLoader } from './lib/GLTFLoader.js'
+const q = new URLSearchParams(location.search)
+const view = q.get('view') || 'hero'
+const canvas = document.createElement('canvas'); document.body.appendChild(canvas)
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true }); renderer.setPixelRatio(1); renderer.setSize(1440, 900)
+renderer.setClearColor(0xaab6c2); renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 0.84
+const scene = new THREE.Scene(); scene.fog = new THREE.Fog(0xaab6c2, 90, 320)
+const camera = new THREE.PerspectiveCamera(42, 1440 / 900, 0.1, 2000)
+// LOOKDEV: softer, more even daylight (less harsh directional, ambient bounce)
+// M14: neutral daylight (no warm cast)
+scene.add(new THREE.HemisphereLight(0xffffff, 0x9aa0a4, 1.0))
+const sun = new THREE.DirectionalLight(0xffffff, 1.35); sun.position.set(-25, 55, 20); scene.add(sun)
+const fill = new THREE.DirectionalLight(0xe4ecf6, 0.28); fill.position.set(20, 15, -30); scene.add(fill)
+scene.add(new THREE.AmbientLight(0x8c949c, 0.16))
+
+const loader = new GLTFLoader()
+const asset = q.get('asset') === 'paving' ? './yudao-paving-12m-v4.glb' : './yudao-man18-start-60m-m18-mainline-stone-uvfix.glb'
+const gltf = await loader.loadAsync(asset)
+const maxAniso = renderer.capabilities.getMaxAnisotropy()
+gltf.scene.traverse((o) => { if (o.isMesh) { o.material.side = THREE.DoubleSide; if (o.material.map) o.material.map.colorSpace = THREE.SRGBColorSpace; for (const tx of [o.material.map, o.material.normalMap, o.material.roughnessMap, o.material.metalnessMap]) if (tx) { tx.anisotropy = maxAniso; tx.needsUpdate = true } } })
+scene.add(gltf.scene)
+const manifest = await (await fetch('./corridor-v4-m18-manifest.json')).json()
+const box = new THREE.Box3().setFromObject(gltf.scene); const c = box.getCenter(new THREE.Vector3()); const sz = box.getSize(new THREE.Vector3()); const diag = sz.length()
+// path direction: first/last row of stairs vertices (first 21 verts = row0, last 21 = last row)
+const posAttr = gltf.scene.children[0] ? null : null
+const v = new THREE.Vector3(0, 0, -1), perp = new THREE.Vector3(1, 0, 0)
+let stairGeo = null
+gltf.scene.traverse((o) => { if (o.isMesh && !stairGeo) stairGeo = o.geometry })
+const pa = stairGeo.attributes.position
+const pA = new THREE.Vector3().fromBufferAttribute(pa, 0), pB = new THREE.Vector3().fromBufferAttribute(pa, pa.count - 1)
+if (view === 'lookdown') {
+  const RN = 433 /* original top-row count: 1 base + 108*4 (riser verts appended after) */
+  const cAt = (t) => new THREE.Vector3().fromBufferAttribute(pa, Math.max(0, Math.min(RN - 1, Math.round(t * (RN - 1)))) * 21 + 10)
+  const eye = cAt(0.10); eye.y += 1.68
+  const look = cAt(0.145); look.y += 0.15
+  camera.position.copy(eye); camera.lookAt(look)
+} else if (view.startsWith('eye')) {
+  const t0 = view === 'eye' ? 0.06 : (view === 'eye2' ? 0.66 : 0.72)
+  const t1 = view === 'eye' ? 0.55 : (view === 'eye2' ? 0.97 : 0.12)
+  const RN = 433 /* original top-row count: 1 base + 108*4 (riser verts appended after) */
+  const cAt = (t) => new THREE.Vector3().fromBufferAttribute(pa, Math.max(0, Math.min(RN - 1, Math.round(t * (RN - 1)))) * 21 + 10)
+  const eye = cAt(t0); eye.y += 1.68
+  const look = cAt(t1); look.y += 1.15
+  camera.position.copy(eye); camera.lookAt(look)
+} else if (view === 'nose') { camera.position.copy(c).addScaledVector(perp, diag * 0.055).add(new THREE.Vector3(0, diag * 0.045, 0)).addScaledVector(v, -diag * 0.05) }
+else if (view === 'bal') { c.add(new THREE.Vector3(2.8, 0.6, 0)); camera.position.copy(c).addScaledVector(perp, diag * 0.16).add(new THREE.Vector3(0, diag * 0.12, 0)) }
+else if (view === 'close') { camera.position.copy(c).addScaledVector(perp, diag * 0.22).add(new THREE.Vector3(0, diag * 0.13, 0)).addScaledVector(v, -diag * 0.05) }
+else { camera.position.copy(c).addScaledVector(perp, diag * 0.5).add(new THREE.Vector3(0, diag * 0.33, 0)) }
+if (!view.startsWith('eye')) camera.lookAt(c)
+renderer.render(scene, camera)
+const cnt = manifest.counts
+info.innerHTML = '<b>M18 候选 — 60.4 m hero × 主线 granite_paving_c 石材 + UV 修正（无拉伸/无折叠）</b> · ' + cnt.totalVerts.toLocaleString() + ' verts / ' + cnt.totalTris.toLocaleString() + ' tris · M14 几何 + 平展逐级 UV：踏面 u=lat/4, v=局部踏深/4 (0–0.14)；立面独立顶点 v=heightDelta/4 · 中性日光'
+window.__v4ready = true
+</script></body></html>

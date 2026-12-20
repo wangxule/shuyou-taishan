@@ -1,0 +1,105 @@
+{
+ "schemaVersion": "m18b-corridor-v4-candidate-1.0",
+ "generatedAt": "2026-12-20T02:46:30.586Z",
+ "title": "M18b 候选 — M18 UV 修正 + 石栏墙/压顶物理尺度 UV + 浅色 granite_paving",
+ "status": "M18b candidate for user review — NOT the current hero (M14 hero intact); not propagated",
+ "hero": {
+  "id": "yudao-man18-start-60m-m18b-mainline-stone-uvfix",
+  "glb": "v4/corridor/yudao-man18-start-60m-m18b-mainline-stone-uvfix.glb",
+  "sFrom": 8251.5,
+  "sTo": 8311.9,
+  "lengthM": 60.4,
+  "stepFrom": 0,
+  "stepTo": 107,
+  "steps": 108,
+  "zone": "man-shibapan"
+ },
+ "inputs": {
+  "v3profile": "public/v3/corridor/profile.json",
+  "v3props": "public/v3/corridor/props-shibapan.glb",
+  "referencePhotos": [
+   "public/media/images/shibapan-1.jpg",
+   "public/media/images/nantianmen-2.jpg",
+   "public/media/images/nantianmen-1.jpg"
+  ]
+ },
+ "features": [
+  "treads: u=lat/4, v=(s−stepStart)/4 local 0..0.14; risers duplicated verts u=lat/4, v=heightDelta/4 (M18 rules, no stretch/fold)",
+  "M18b wall UV: u=s/4, v=y/4 (world y) ; cap-top UV: u=lat/4, v=s/4 — each quad owns its vertices → hard edges duplicated, no fold across top edge",
+  "material: granite_paving PRIMARY variant (same as user mainline screenshot at s≈1, allpaving chunk 0) instead of _c; v4_paving_slab_all (albedo/normal/ORM, 4m); no stair_tread_photo, no rubble/rail",
+  "neutral daylight + anisotropy; eye2/lookdown/hero screens"
+ ],
+ "allLengthPaving": {
+  "material": "v4_paving_slab",
+  "textures": [
+   "textures/paving_albedo.png",
+   "textures/paving_normal.png"
+  ],
+  "uvMapping": "apply to v3 TEXCOORD_0: u_new = uv.x*13/2, v_new = uv.y*4/2 (v3 uv: u=(lat+6.5)/13, v=s/4) → 2 m texture repeat",
+  "note": "spec only — not applied (no engine edits)"
+ },
+ "qa": {
+  "sliceSteps": 108,
+  "stepIdxMin": 0,
+  "stepIdxMax": 107,
+  "s0": 8251.5,
+  "s1": 8311.9,
+  "lengthM": 60.4,
+  "centerTopDev": {
+   "minM": 0.018,
+   "maxM": 0.03,
+   "meanM": 0.024
+  },
+  "profileStepsTotal": 1633,
+  "profileUnchanged": true,
+  "counts": {
+   "stairsVerts": 17733,
+   "stairsTris": 17280,
+   "balustradeVerts": 4120,
+   "balustradeTris": 2060,
+   "totalVerts": 21853,
+   "totalTris": 19340,
+   "glbBytes": 1196344
+  }
+ },
+ "counts": {
+  "stairsVerts": 17733,
+  "stairsTris": 17280,
+  "balustradeVerts": 4120,
+  "balustradeTris": 2060,
+  "totalVerts": 21853,
+  "totalTris": 19340,
+  "glbBytes": 1196344
+ },
+ "m18b": {
+  "candidate": true,
+  "date": "2026-12-20 10:43–10:58",
+  "trigger": "lead: wall+cap still s/4 striped; tread band dark (charcoal) → wall/cap physical-scale UV + lighter band/variant",
+  "geometry": "M14 (stable)",
+  "material": "v4_paving_slab_all / granite_paving (primary)",
+  "uvs": "treads local v; risers dup verts; wall u=s/4 v=y/4; cap u=lat/4 v=s/4"
+ },
+ "preview": {
+  "html": "v4/corridor/preview-m18b.html",
+  "views": [
+   "hero",
+   "eye",
+   "eye2",
+   "lookdown",
+   "nose",
+   "close"
+  ],
+  "screenshots": [
+   "docs/v2/screenshots/m18b-hero.png",
+   "docs/v2/screenshots/m18b-eye2.png",
+   "docs/v2/screenshots/m18b-lookdown.png",
+   "docs/v2/screenshots/m18b-eye.png",
+   "docs/v2/screenshots/m18b-nose.png",
+   "docs/v2/screenshots/m18b-vs-m18.jpg"
+  ]
+ },
+ "textures": {
+  "set": "public/v4/textures/granite_paving (primary granite_paving alpha variant now; _b/_c exist)",
+  "orm": "granite_paving_orm.png"
+ }
+}

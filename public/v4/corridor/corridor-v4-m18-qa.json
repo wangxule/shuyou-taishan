@@ -1,0 +1,48 @@
+{
+ "schemaVersion": "m18-corridor-v4-candidate-qa-1",
+ "allPass": true,
+ "checks": [
+  {
+   "check": "candidate glb exists (separate path)",
+   "ok": true
+  },
+  {
+   "check": "2 primitives (stairs + parapet)",
+   "ok": true
+  },
+  {
+   "check": "1 material v4_paving_slab_all",
+   "ok": true
+  },
+  {
+   "check": "material = granite_paving_c albedo/normal/ORM",
+   "ok": true
+  },
+  {
+   "check": "tris == M14 geometry 19340; verts 21853 (seam-duplicated +8640)",
+   "ok": true
+  },
+  {
+   "check": "counts match manifest",
+   "ok": true
+  },
+  {
+   "check": "centerTopDev +0.018..0.030",
+   "ok": true
+  },
+  {
+   "check": "108 steps stepIdx 0-107",
+   "ok": true
+  },
+  {
+   "check": "current hero still M14 (not overwritten)",
+   "ok": true
+  }
+ ],
+ "numbers": {
+  "verts": 21853,
+  "tris": 19340,
+  "bytes": 1196352,
+  "material": "v4_paving_slab_all"
+ }
+}

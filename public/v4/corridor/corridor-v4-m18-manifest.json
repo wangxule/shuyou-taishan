@@ -1,0 +1,109 @@
+{
+ "schemaVersion": "m18-corridor-v4-candidate-1.0",
+ "generatedAt": "2026-12-20T02:45:33.188Z",
+ "title": "M18 候选 — 60.4 m hero × 主线 granite_paving_c 石材 + UV 修正（无拉伸/无折叠）",
+ "status": "M18 candidate for user review — NOT the current hero (M14 hero intact, unchanged); not propagated",
+ "hero": {
+  "id": "yudao-man18-start-60m-m18-mainline-stone-uvfix",
+  "glb": "v4/corridor/yudao-man18-start-60m-m18-mainline-stone-uvfix.glb",
+  "sFrom": 8251.5,
+  "sTo": 8311.9,
+  "lengthM": 60.4,
+  "stepFrom": 0,
+  "stepTo": 107,
+  "steps": 108,
+  "zone": "man-shibapan"
+ },
+ "inputs": {
+  "v3profile": "public/v3/corridor/profile.json",
+  "v3props": "public/v3/corridor/props-shibapan.glb",
+  "referencePhotos": [
+   "public/media/images/shibapan-1.jpg",
+   "public/media/images/nantianmen-2.jpg",
+   "public/media/images/nantianmen-1.jpg"
+  ]
+ },
+ "features": [
+  "geometry = M14 stable hero geometry (13,213 original verts; 17,733 stairs verts after UV-seam duplication; 19,340 tris)",
+  "M18 UV FIX: tread-top u=lat/4, v=(s − stepStart)/4 → local tread depth 0..0.14 (0.56 m /4); riser faces are separate duplicated vertices with u=lat/4, v=heightDelta/4 (0..~0.051) → UV seam at nosing hard edge, NO interpolate/fold across the edge; NO s/4 continuity across steps",
+  "material = same as full-route mainline allpaving: v4_paving_slab_all / granite_paving_c (allpaving chunk 41 variant), 4m, ORM, metallicFactor 1, roughnessFactor 1, normal 1.0",
+  "parapet UV unchanged from M17: u=s/4, v=(y−ground)/4; no rubble/rail additions; neutral daylight + anisotropy"
+ ],
+ "allLengthPaving": {
+  "material": "v4_paving_slab",
+  "textures": [
+   "textures/paving_albedo.png",
+   "textures/paving_normal.png"
+  ],
+  "uvMapping": "apply to v3 TEXCOORD_0: u_new = uv.x*13/2, v_new = uv.y*4/2 (v3 uv: u=(lat+6.5)/13, v=s/4) → 2 m texture repeat",
+  "note": "spec only — not applied (no engine edits)"
+ },
+ "qa": {
+  "sliceSteps": 108,
+  "stepIdxMin": 0,
+  "stepIdxMax": 107,
+  "s0": 8251.5,
+  "s1": 8311.9,
+  "lengthM": 60.4,
+  "centerTopDev": {
+   "minM": 0.018,
+   "maxM": 0.03,
+   "meanM": 0.024
+  },
+  "profileStepsTotal": 1633,
+  "profileUnchanged": true,
+  "counts": {
+   "stairsVerts": 17733,
+   "stairsTris": 17280,
+   "balustradeVerts": 4120,
+   "balustradeTris": 2060,
+   "totalVerts": 21853,
+   "totalTris": 19340,
+   "glbBytes": 1196352
+  }
+ },
+ "counts": {
+  "stairsVerts": 17733,
+  "stairsTris": 17280,
+  "balustradeVerts": 4120,
+  "balustradeTris": 2060,
+  "totalVerts": 21853,
+  "totalTris": 19340,
+  "glbBytes": 1196352
+ },
+ "m18": {
+  "candidate": true,
+  "date": "2026-12-20 10:41–11:01",
+  "trigger": "user: M17 texture stretched & folded on stairs; fix UV only — world-scale planar projection matched to stair size, duplicate vertices at hard edges",
+  "geometry": "M14 (stable)",
+  "material": "v4_paving_slab_all / granite_paving_c",
+  "uvs": "treads u=lat/4 v=localTreadDepth/4; risers u=lat/4 v=heightDelta/4 (duplicated vertices)",
+  "screens": [
+   "docs/v2/screenshots/m18-hero.png",
+   "docs/v2/screenshots/m18-eye.png",
+   "docs/v2/screenshots/m18-eye2.png",
+   "docs/v2/screenshots/m18-lookdown.png",
+   "docs/v2/screenshots/m18-nose.png"
+  ],
+  "heroIntact": "public/v4/corridor/yudao-man18-start-60m-v4.glb unchanged = M14 (sha verified)"
+ },
+ "preview": {
+  "html": "v4/corridor/preview-m18.html",
+  "views": [
+   "hero",
+   "eye",
+   "eye2",
+   "lookdown",
+   "nose",
+   "close"
+  ],
+  "screenshots": [
+   "docs/v2/screenshots/m18-hero.png",
+   "docs/v2/screenshots/m18-eye.png",
+   "docs/v2/screenshots/m18-eye2.png",
+   "docs/v2/screenshots/m18-lookdown.png",
+   "docs/v2/screenshots/m18-nose.png",
+   "docs/v2/screenshots/m18-vs-m17.jpg"
+  ]
+ }
+}
