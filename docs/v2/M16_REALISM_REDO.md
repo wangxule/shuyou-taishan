@@ -1,3 +1,6 @@
+> ⛔ **状态：已按 lead 还原至 M14（见 docs/v2/M16_REVERTED.md）。** 本文为 M16 试验记录；current hero = M14。
+> 截图已用 texture-builder M16 校准后的 stair_tread_photo_a 重拍（10:19，证据用，非 current）。
+
 # M16 御道写实 v4 — 60 m hero 稳定基线重做（平顶长条石块错缝 + 细缝 2cm + 简素石栏墙）
 
 > 用户反馈：M15 hero 有 broken spikes → 从稳定基线（M14）重做；只做 60 m hero，不 propagate
