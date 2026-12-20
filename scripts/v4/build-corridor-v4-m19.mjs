@@ -98,7 +98,7 @@ function blkParams(k, b) {
   return { variant, uflip, vflip, ou, ov, bt }
 }
 
-// vertex data grid (M16 block logic + M18b UV basis + tread colour boost 1.55)
+// vertex data grid (M16 block logic + M18b UV basis + tread colour boost 2.8)
 const V = []
 for (let r = 0; r < R; r++) {
   const row = rows[r]
@@ -117,7 +117,7 @@ for (let r = 0; r < R; r++) {
     let yoff, col
     if (a <= 2.3) {
       yoff = 0.035 * (1 - Math.pow(lat / 2.3, 2)) - wear * Math.exp(-Math.pow(lat / 1.3, 2))
-      if (isJoint) { yoff -= 0.006; col = [0.56 * 1.55, 0.56 * 1.55, 0.54 * 1.55] }
+      if (isJoint) { yoff -= 0.006; col = [0.56 * 2.8, 0.56 * 2.8, 0.54 * 2.8] }
       else {
         yoff += (hash(k * 5 + block * 3, 29) - 0.5) * 0.003
         if (typ === 3) yoff -= 0.003 + 0.012 * hash(k * 7 + block * 11, 91)
@@ -127,7 +127,7 @@ for (let r = 0; r < R; r++) {
         c0 += 0.02 * Math.exp(-Math.pow(lat / 1.1, 2))
         c0 -= 0.03 * Math.pow(Math.abs(lat) / 2.3, 3)
         if (typ === 3) c0 *= 0.98
-        col = [c0 * 1.55, c0 * 0.995 * 1.55, c0 * 0.975 * 1.55]
+        col = [c0 * 2.8, c0 * 0.995 * 2.8, c0 * 0.975 * 2.8]
       }
     } else if (a <= 2.62) { yoff = dyV3(lat); col = [0.88, 0.87, 0.83] }
     else { yoff = dyV3(lat); const e = 0.5 + 0.3 * hash(k, c); col = [0.66 + e * 0.08, 0.65 + e * 0.09, 0.55 + e * 0.05] }
