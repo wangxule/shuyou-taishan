@@ -1,0 +1,99 @@
+{
+ "schemaVersion": "m21-corridor-v4-candidate-1.0",
+ "generatedAt": "2026-12-20T03:24:27.035Z",
+ "title": "M21 候选 — 2/3 块小|大|小布局 + 3–5cm 深缝(带侧壁) + 边缘倒角/AO + 更大随机",
+ "status": "M21 candidate for user review — NOT the current hero (M14 hero intact); not propagated",
+ "hero": {
+  "id": "yudao-man18-start-60m-m21-deep-joint-blocks",
+  "glb": "v4/corridor/yudao-man18-start-60m-m21-deep-joint-blocks.glb",
+  "sFrom": 8251.5,
+  "sTo": 8311.9,
+  "lengthM": 60.4,
+  "stepFrom": 0,
+  "stepTo": 107,
+  "steps": 108,
+  "zone": "man-shibapan"
+ },
+ "inputs": {
+  "v3profile": "public/v3/corridor/profile.json",
+  "v3props": "public/v3/corridor/props-shibapan.glb",
+  "referencePhotos": [
+   "public/media/images/shibapan-1.jpg",
+   "public/media/images/nantianmen-2.jpg",
+   "public/media/images/nantianmen-1.jpg"
+  ]
+ },
+ "features": [
+  "M21 blocks: per step random 2 or 3 blocks. 3-block = small|BIG|small (w1/w3 0.18–0.26, middle ≥0.48). 2-block split 0.35–0.65. Joint width 3–5 cm per step.",
+  "M21 joints: deep gap with 3D walls + bottom (depth 2.8–5.3 cm, dark AO colours), plus nose end cap; edge bevel 0.8–2.0 cm at block edges; AO darkening at edges (×0.78) and near-edge (×0.93); corner chip / occasional big chip 1.8–4 cm (22% blocks).",
+  "M21 random: per-block variant a/b/c, u/v flip, u/v offset, tint 0.78–1.22, tilt ±12 mm across block, per-block height jitter, per-step wear 0.004–0.020, chip.",
+  "M20 seam-free granite_face a/b/c + M18b UV rules (tread local v, riser duplicated verts, wall/cap physical UV) kept; vertex boost 2.8."
+ ],
+ "allLengthPaving": {
+  "material": "v4_paving_slab",
+  "textures": [
+   "textures/paving_albedo.png",
+   "textures/paving_normal.png"
+  ],
+  "uvMapping": "apply to v3 TEXCOORD_0: u_new = uv.x*13/2, v_new = uv.y*4/2 (v3 uv: u=(lat+6.5)/13, v=s/4) → 2 m texture repeat",
+  "note": "spec only — not applied (no engine edits)"
+ },
+ "qa": {
+  "sliceSteps": 108,
+  "stepIdxMin": 0,
+  "stepIdxMax": 107,
+  "s0": 8251.5,
+  "s1": 8311.9,
+  "lengthM": 60.4,
+  "centerTopDev": {
+   "minM": 0.015,
+   "maxM": 0.031,
+   "meanM": 0.023
+  },
+  "profileStepsTotal": 1633,
+  "profileUnchanged": true,
+  "counts": {
+   "stairsVerts": 65064,
+   "stairsTris": 32532,
+   "balustradeVerts": 4120,
+   "balustradeTris": 2060,
+   "totalVerts": 69184,
+   "totalTris": 34592,
+   "glbBytes": 3464732
+  }
+ },
+ "counts": {
+  "stairsVerts": 65064,
+  "stairsTris": 32532,
+  "balustradeVerts": 4120,
+  "balustradeTris": 2060,
+  "totalVerts": 69184,
+  "totalTris": 34592,
+  "glbBytes": 3464732
+ },
+ "m21": {
+  "candidate": true,
+  "date": "2026-12-20 11:23–11:43",
+  "layouts": "2 or 3 blocks/step (small|BIG|small), joint 3–5cm",
+  "jointDepth": "2.8–5.3 cm with walls + bottom + nose cap",
+  "bevel": "0.8–2.0 cm edge bevel + AO",
+  "chip": "normal + 22% big chip"
+ },
+ "preview": {
+  "html": "v4/corridor/preview-m21.html",
+  "views": [
+   "hero",
+   "eye",
+   "eye2",
+   "lookdown",
+   "nose",
+   "close"
+  ],
+  "screenshots": [
+   "docs/v2/screenshots/m21-hero.png",
+   "docs/v2/screenshots/m21-eye2.png",
+   "docs/v2/screenshots/m21-lookdown.png",
+   "docs/v2/screenshots/m21-vs-m20.jpg"
+  ]
+ }
+}
