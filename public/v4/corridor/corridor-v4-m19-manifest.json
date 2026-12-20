@@ -1,0 +1,74 @@
+{
+ "schemaVersion": "m14-corridor-v4-1.0",
+ "generatedAt": "2026-12-20T03:01:03.918Z",
+ "title": "M14 御道写实 v4 — 18盘慢十八盘起点 60.4 m 高精度样段（M14 重做：长条踏石板 + 石栏墙）",
+ "status": "additive v4 asset; NOT wired to engine; v3 untouched",
+ "hero": {
+  "id": "yudao-man18-start-60m-v4",
+  "glb": "v4/corridor/yudao-man18-start-60m-m19-block-variant.glb",
+  "sFrom": 8251.5,
+  "sTo": 8311.9,
+  "lengthM": 60.4,
+  "stepFrom": 0,
+  "stepTo": 107,
+  "steps": 108,
+  "zone": "man-shibapan"
+ },
+ "inputs": {
+  "v3profile": "public/v3/corridor/profile.json",
+  "v3props": "public/v3/corridor/props-shibapan.glb",
+  "referencePhotos": [
+   "public/media/images/shibapan-1.jpg",
+   "public/media/images/nantianmen-2.jpg",
+   "public/media/images/nantianmen-1.jpg"
+  ]
+ },
+ "features": [
+  "stair: bullnose bevel (0.16 m flat → 0.085 m bevel −12 mm → nose −45 mm), per-step wear sag (6–22 mm centre), 10 joint patterns of variable slab widths, per-slab tint, joint groove −6 mm + dark vertex colour",
+  "balustrade: 望柱 square shaft + plinth + neck band + 莲瓣 lathe capital (10-sided, 8-petal modulation), 栏板 with raised relief cartouche, 寻杖 handrail + cap, 地栿 sill, 抱鼓石 (drum) at both ends, |lat|=2.8 same as v3",
+  "PBR: v4_stair_stone (albedo/normal), v4_balustrade_stone (albedo/normal); vertex colour modulates slab/joint/weathering; UV: u=(lat+2.62)/2.6, v=s/2 m (2 m repeat)",
+  "all-length paving spec: material v4_paving_slab (paving_albedo/normal 2×2 m slab atlas with running bond) — apply to full v3 corridor (see allLengthPaving)"
+ ],
+ "allLengthPaving": {
+  "material": "v4_paving_slab",
+  "textures": [
+   "textures/paving_albedo.png",
+   "textures/paving_normal.png"
+  ],
+  "uvMapping": "apply to v3 TEXCOORD_0: u_new = uv.x*13/2, v_new = uv.y*4/2 (v3 uv: u=(lat+6.5)/13, v=s/4) → 2 m texture repeat",
+  "note": "spec only — not applied (no engine edits)"
+ },
+ "qa": {
+  "sliceSteps": 108,
+  "stepIdxMin": 0,
+  "stepIdxMax": 107,
+  "s0": 8251.5,
+  "s1": 8311.9,
+  "lengthM": 60.4,
+  "centerTopDev": {
+   "minM": 0.018,
+   "maxM": 0.03,
+   "meanM": 0.024
+  },
+  "profileStepsTotal": 1633,
+  "profileUnchanged": true,
+  "counts": {
+   "stairsVerts": 46656,
+   "stairsTris": 23328,
+   "balustradeVerts": 4120,
+   "balustradeTris": 2060,
+   "totalVerts": 50776,
+   "totalTris": 25388,
+   "glbBytes": 2544360
+  }
+ },
+ "counts": {
+  "stairsVerts": 46656,
+  "stairsTris": 23328,
+  "balustradeVerts": 4120,
+  "balustradeTris": 2060,
+  "totalVerts": 50776,
+  "totalTris": 25388,
+  "glbBytes": 2544360
+ }
+}
