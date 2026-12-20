@@ -1,7 +1,7 @@
 {
- "schemaVersion": "m15-corridor-v4-1.0",
- "generatedAt": "2026-12-19T08:40:54.896Z",
- "title": "M15 御道写实 v4 — 十八盘慢十八盘起点 60.4 m（2–4 长条石块错缝踏面 + 乱石石栏墙/压顶石/圆管扶手 + 实拍贴图）",
+ "schemaVersion": "m14-corridor-v4-1.0",
+ "generatedAt": "2026-12-19T07:35:23.602Z",
+ "title": "M14 御道写实 v4 — 十八盘慢十八盘起点 60.4 m（长条踏石板 + 素面石栏墙 + 中性日光）",
  "status": "additive v4 asset; NOT wired to engine; v3 untouched",
  "hero": {
   "id": "yudao-man18-start-60m-v4",
@@ -24,11 +24,11 @@
   ]
  },
  "features": [
-  "M15 stair: each step = 2–4 LONG rectangular blocks with STAGGERED joints (block patterns 12 种: 2/3/4 块; joints at −1.75/−1.2/−0.6/0/0.6/1.2/1.75 candidates, paired joint columns → crisp 4 cm dark groove); per-block wear/tilt/tint + per-block chipped nosing (front-edge pull-back 0–8 cm, drop 1.5–5 cm)",
-  "M15 parapet: RUBBLE masonry wall (3 courses of irregular stones, 0.26–0.60 m wide, random tints) + big flat CAP slabs (0.75–1.45 m long, 0.56 m wide, 0.09 m thick, warm buff) + round METAL handrail tube (r=0.024, 8-sided, dark rust metal) on small posts every 1.9 m",
-  "M15 textures: texture-builder real-photo pack public/v4/textures-v4/: stair_tread_photo_a (1.6 m tile, per-block hash UV offset), parapet_rubble_photo (2.4×1.2 m), parapet_cap_photo (2.4×0.6 m), paving_photo (2.4 m; spec only); ORM wired; normalTexture.scale 1.0",
-  "M15 preview: neutral daylight (sky #aab6c2, sun 1.35, hemisphere 1.0, ambient 0.16, exposure 0.84, max anisotropy) + eye-level views ?view=eye|eye2",
-  "range: 60.4 m hero sample only (step 0–107) — NOT propagated; full man18/allpaving remain M14 state"
+  "M14 stair: ONE long rectangular tread slab per step (full 4.6 m road width; no lateral joint-column patchwork); worn centre; irregular CHIPPED nosing (per-column front-edge pull-back 0–6 cm + drop 1–4 cm); per-step tone 0.965–1.02 + worn centre lighter + edge grime; subtle tread relief ±1.2 mm",
+  "M14 balustrade: plain Chinese low stone parapet wall (石栏墙) — continuous sloped-top ribbon |lat| 2.42–2.90, height 0.56 m, 0.44 m thick; long blocks 1.45–2.35 m with 3.6 cm dark seams; per-block tint; NO 望柱莲瓣 / relief / 寻杖 / 抱鼓石",
+  "M14 textures: texture-builder M14 photo-grain maps (same paths & repeat as r2): stair_tread 4×2 m 4 rows, stone_balustrade plain chiselled 1.42×0.9 m, granite_paving 4×4 m; ORM wired; normalTexture.scale 1.0",
+  "M14 preview: neutral daylight (light grey-blue sky, white sun, no warm cast) + eye-level views ?view=eye|eye2",
+  "range: hero 60.4 m sample (step 0–107) revised only; full man18 chunk set / allpaving keep r2 geometry (same texture URIs → new maps apply automatically)"
  ],
  "allLengthPaving": {
   "material": "v4_paving_slab",
@@ -54,58 +54,51 @@
   "profileStepsTotal": 1633,
   "profileUnchanged": true,
   "counts": {
-   "stairsVerts": 12124,
-   "stairsTris": 23328,
-   "parapetVerts": 21048,
-   "parapetTris": 10524,
-   "capVerts": 2616,
-   "capTris": 1308,
-   "railVerts": 8512,
-   "railTris": 4256,
-   "totalVerts": 44300,
-   "totalTris": 39416,
-   "glbBytes": 2428516
+   "stairsVerts": 9093,
+   "stairsTris": 17280,
+   "balustradeVerts": 4120,
+   "balustradeTris": 2060,
+   "totalVerts": 13213,
+   "totalTris": 19340,
+   "glbBytes": 817184
   }
  },
  "counts": {
-  "stairsVerts": 12124,
-  "stairsTris": 23328,
-  "parapetVerts": 21048,
-  "parapetTris": 10524,
-  "capVerts": 2616,
-  "capTris": 1308,
-  "railVerts": 8512,
-  "railTris": 4256,
-  "totalVerts": 44300,
-  "totalTris": 39416,
-  "glbBytes": 2428516
+  "stairsVerts": 9093,
+  "stairsTris": 17280,
+  "balustradeVerts": 4120,
+  "balustradeTris": 2060,
+  "totalVerts": 13213,
+  "totalTris": 19340,
+  "glbBytes": 817184
  },
- "m15": {
-  "pass": "M15",
-  "date": "2026-12-19 16:31–17:01",
-  "trigger": "user rejected M14 as not real: needs 2–4 long blocks per step with staggered joints + rubble parapet + cap slabs + round metal handrail + real photo texture",
+ "m14": {
+  "pass": "M14",
+  "date": "2026-12-19 ~15:40-16:00",
+  "trigger": "user rejected r2: stiff / European style / no stone grain",
   "refs": [
-   "docs/v2/references-m15/29.jpg",
-   "docs/v2/references-m15/39.jpg",
-   "docs/v2/references-m15/31.jpg",
-   "docs/v2/references-m15/09.jpg"
+   "public/media/images/nantianmen-2.jpg (stairs long tread slabs + low plain side walls)",
+   "public/media/images/yitianmen-1.jpg"
   ],
   "changes": [
-   "stairs: M14 single full-width slab → 2–4 long rectangular blocks per step with staggered joints (12 patterns), paired-column dark joints, per-block tint/wear/tilt + per-block chips",
-   "parapet: M14 plain continuous wall → 3-course rubble masonry stones + big flat cap slabs + round metal handrail tube + posts",
-   "textures: new photo-derived pack in public/v4/textures-v4 (stair_tread_photo_a, parapet_rubble_photo, parapet_cap_photo, paving_photo); UV world-metre based; ORM; anisotropy",
-   "UV note: per-block UV offsets tested (1.6/0.35/0.4 m) → quilt contrast; final = continuous UV (ou=ov=0) + block tint ±1.5%, block identity from joints"
+   "stairs: long rectangular slabs per step, no joint grid; chipped nosing; per-step tone; centre wear kept (0.005–0.017 m)",
+   "balustrade: ornate 望柱莲瓣/栏板/寻杖/抱鼓石 replaced by continuous plain sloped stone parapet wall with block seams",
+   "textures: M14 photo-grain (same paths/repeat); ORM; normal scale 1.0",
+   "lighting: neutral daylight, light sky; eye-level views added",
+   "counts: 13,213 v / 19,340 t / 817,184 B (was 37,805/31,296) — geometry simplified",
+   "lighting: neutral daylight — sky #aab6c2, white sun 1.35, hemisphere 1.0, ambient 0.16, exposure 0.84; max texture anisotropy in preview"
   ],
-  "unchanged": [
-   "profile/chunk range s 8251.5–8311.9, 108 steps / 1633; centerTopDev +0.018–0.030 m; QA 11/11 PASS"
-  ],
-  "counts": {
-   "totalVerts": 44300,
-   "totalTris": 39416,
-   "glbBytes": 2428516
+  "qa": {
+   "centerTopDev": "+0.018..+0.030 m",
+   "profileSteps": "1633 unchanged",
+   "sliceSteps": 108
   },
   "screenshots": {
-   "beforeAfter": "docs/v2/screenshots/m15-lookdev-before-after.jpg"
+   "beforeAfter": "docs/v2/screenshots/m14-lookdev-before-after.jpg",
+   "hero": "docs/v2/screenshots/m14-hero.png",
+   "eye": "docs/v2/screenshots/m14-eye.png",
+   "eye2": "docs/v2/screenshots/m14-eye2.png",
+   "nose": "docs/v2/screenshots/m14-nose.png"
   }
  },
  "preview": {
@@ -113,40 +106,75 @@
   "views": [
    "hero",
    "close",
+   "bal",
    "nose",
    "eye",
    "eye2"
   ],
   "screenshots": [
-   "docs/v2/screenshots/m15-hero.png",
-   "docs/v2/screenshots/m15-eye.png",
-   "docs/v2/screenshots/m15-eye2.png",
-   "docs/v2/screenshots/m15-nose.png",
-   "docs/v2/screenshots/m15-close.png",
-   "docs/v2/screenshots/m15-bal.png",
-   "docs/v2/screenshots/m15-lookdev-before-after.jpg"
+   "docs/v2/screenshots/m14-hero.png",
+   "docs/v2/screenshots/m14-eye.png",
+   "docs/v2/screenshots/m14-eye2.png",
+   "docs/v2/screenshots/m14-nose.png",
+   "docs/v2/screenshots/m14-close.png",
+   "docs/v2/screenshots/m14-lookdev-before-after.jpg"
   ]
  },
  "textures": {
-  "set": "public/v4/textures-v4 (texture-builder M15 real-photo-pixel pack; manifest generatedAt 16:39:21, 6 sets / 24 PNG / validator PASS; M14 pack in public/v4/textures untouched)",
+  "dir": "public/v4/textures (texture-builder M14 photo-grain, overwritten in place; same set ids & UV/repeat as r2)",
   "maps": {
-   "stairs": "stair_tread_photo_a 1.6×1.6 m: u=(lat+2.3)/1.6, v=s/1.6 (continuous across blocks, no per-block UV offset — avoids quilt look)",
-   "rubble": "parapet_rubble_photo 2.4×1.2 m: u=s/2.4, v=(y−ground)/1.2",
-   "cap": "parapet_cap_photo 2.4×0.6 m: u=s/2.4, v=(|lat|−2.42)/0.56",
-   "paving": "paving_photo 2.4×1.2 m (spec only)"
+   "stairs": "stair_tread 4.0×2.0m (4 rows of 0.5m): u=(lat+2.62)/4.0 (+0.30 hash jitter/mirror), v=0.25*(step%4)+0.25*(sB−s)/RUN",
+   "balustrade": "stone_balustrade (plain chiselled granite) 1.42×0.90m: u=s/1.42, v=1−(y−ground)/0.90",
+   "paving": "granite_paving 4×4m: u=lat/4, v=s/4"
   },
-  "unused_sets": "stair_tread_photo_b (alternate step), stair_riser_photo (riser faces) — available for next pass",
   "orm": "<set>_orm.png → metallicRoughnessTexture (G=roughness, B=0), metallicFactor 1, roughnessFactor 1",
-  "normal": "OpenGL +Y, scale 1.0"
+  "fallback": "public/v4/corridor/textures (procedural, V4_PHOTO!=1)"
+ },
+ "pavingSample": {
+  "id": "yudao-paving-12m-v4",
+  "glb": "v4/corridor/yudao-paving-12m-v4.glb",
+  "sFrom": 5660,
+  "sTo": 5672,
+  "lengthM": 12,
+  "verts": 525,
+  "tris": 960
  },
  "linked": {
-  "M14_full18pan": {
+  "full18pan": {
    "manifest": "v4/corridor/man18-full-manifest.json",
-   "state": "M14 geometry — NOT M15 (M15 only 60m hero until accepted)"
+   "qa": "v4/corridor/man18-full-qa.json",
+   "chunks": 11,
+   "steps": 1633,
+   "lengthM": 638.6,
+   "verts": 193001,
+   "tris": 288784,
+   "bytes": 11995628,
+   "geometry": "M14 propagated (long-slab treads + chipped nosing + plain stone parapet wall)",
+   "preview": "v4/corridor/preview-man18.html",
+   "screenshots": [
+    "docs/v2/screenshots/m14-full-overview.png",
+    "docs/v2/screenshots/m14-full-chunk0.png",
+    "docs/v2/screenshots/m14-full-chunk5.png"
+   ]
   },
-  "M14_allpaving": {
+  "allpaving": {
    "manifest": "v4/corridor/allpaving/allpaving-manifest.json",
-   "state": "M14 granite_paving"
+   "qa": "v4/corridor/allpaving/allpaving-qa.json",
+   "chunks": 66,
+   "lengthM": 10412.2,
+   "verts": 170391,
+   "tris": 312984,
+   "bytes": 11369504,
+   "geometry": "v3 geometry reused; M14 granite_paving photo-grain + variants by chunk",
+   "preview": "v4/corridor/preview-allpaving.html?chunk=30",
+   "screenshots": [
+    "docs/v2/screenshots/m14-full-allpaving-chunk30.png"
+   ]
   }
+ },
+ "m14_propagation": {
+  "date": "2026-12-19 15:48-16:00",
+  "what": "M14 geometry + M14 photo-grain textures propagated to all 11 man18 chunks (638.6m, 1633 steps) and allpaving 66 chunks (variant cycling granite_paving/_b/_c by chunk%3)",
+  "heroKept": "yudao-man18-start-60m-v4.glb (M14 hero) untouched"
  }
 }

@@ -16,6 +16,12 @@ if str(HERE) not in sys.path: sys.path.insert(0, str(HERE))
 ROOT = HERE.parents[2]
 OUT = ROOT / 'public' / 'v4' / 'textures-v4'
 REFS = ROOT / 'docs' / 'v2' / 'references-m15'
+REFS16 = ROOT / 'docs' / 'v2' / 'references-m16'
+M16_CROPBOX = {'ref-01-huge-stair-granite-blocks': [30, 650, 930, 1177], 'ref-03-stone-stair': [0, 330, 500, 667], 'ref-02-dusk-handrail-stair': [0, 520, 690, 920]}
+
+
+def load16(name):
+    return np.asarray(Image.open(REFS16 / f'{name}.png').convert('RGB'), dtype=np.float32)
 TZ = timezone(timedelta(hours=8))
 from pbr_common import fft_field, fft_noise, gauss_blur, lerp, normal_from_height, seam_ratio, smoothstep, to_hex, to_u8
 import m14_photo as ph
@@ -43,7 +49,7 @@ def resize_rgb(a, size):
     return np.asarray(im, dtype=np.float32)
 
 
-def sample_patches(img, tile, n, seed, mean_range, std_range=(5, 45), dark_max=0.35, hard_max=0.12):
+def sample_patches(img, tile, n, seed, mean_range, std_range=(5, 45), dark_max=0.35, hard_max=0.12, gmax=None, aniso=1.5):
     rng = np.random.default_rng(seed)
     H, W = img.shape[:2]
     out = []
@@ -57,8 +63,12 @@ def sample_patches(img, tile, n, seed, mean_range, std_range=(5, 45), dark_max=0
         if not (std_range[0] <= s <= std_range[1]): continue
         if float((L < 55).mean()) > dark_max: continue
         # reject very sharp straight edges (handrail, joints): fraction of gradient outliers
-        gx = np.abs(np.diff(L, axis=1)).mean(); gy = np.abs(np.diff(L, axis=0)).mean()
-        if max(gx, gy) > 14 + 0.08 * s: continue
+        gx = float(np.abs(np.diff(L, axis=1)).mean()); gy = float(np.abs(np.diff(L, axis=0)).mean())
+        if gmax is not None:
+            if max(gx, gy) > gmax: continue
+            if max(gx, gy) / max(1e-6, min(gx, gy)) > aniso: continue
+        elif max(gx, gy) > 14 + 0.08 * s:
+            continue
         out.append(p)
     print(f'  sampled {len(out)} patches tile={tile} from {W}x{H}', flush=True)
     return out
@@ -115,21 +125,23 @@ def make_set(sid, albedo, target_tilt=34.0, rough_base=0.48, rough_gain=0.28, ro
 # --------------------------------------------------------------------------- #
 
 def build_stair_tread_a():
-    # 29.jpg (sunlit dry steps) lower flight, use only block-top surfaces (bright, no joints/shadows)
-    img = load_photo('29', box=(900, 3200, 3456, 4608))
-    patches = sample_patches(img, 256, 64, 1501, mean_range=(115, 225), std_range=(6, 42), dark_max=0.18, hard_max=10)
-    patches = calibrate_patches(patches, 1502, target_rgb=(137, 131, 120), target_std=26.0)
-    al = quilt_rgb(patches, 1024, 256, 1503)
+    # M16 calibration: new user refs ref-01 (960x1177) + ref-03 (500x667): coarse grey granite granules, no wood grain.
+    img1 = load16('ref-01-huge-stair-granite-blocks')[650:1177, 30:930]
+    img3 = load16('ref-03-stone-stair')[330:667, 0:500]
+    p1 = sample_patches(img1, 192, 40, 2501, mean_range=(110, 200), std_range=(30, 65), dark_max=0.25, gmax=55, aniso=1.5)
+    p3 = sample_patches(img3, 192, 24, 2502, mean_range=(110, 200), std_range=(30, 65), dark_max=0.25, gmax=55, aniso=1.5)
+    patches = calibrate_patches(p1 + p3, 2503, target_rgb=(131, 129, 124), target_std=29.0, tone_jitter=0.05)
+    al = quilt_rgb(patches, 1024, 192, 2504)
     al = resize_rgb(al, (2048, 2048))
     return make_set('stair_tread_photo_a', al, target_tilt=34.0, rough_base=0.46, rough_gain=0.26, rough_hf=0.20)
 
 
 def build_stair_tread_b():
-    # 39.jpg (winter fog, wet dark steps) lower flight
-    img = load_photo('39', box=(0, 1400, 3264, 2448))
-    patches = sample_patches(img, 256, 64, 1601, mean_range=(55, 135), std_range=(8, 40), dark_max=0.30, hard_max=10)
-    patches = calibrate_patches(patches, 1602, target_rgb=(116, 114, 106), target_std=24.0)
-    al = quilt_rgb(patches, 1024, 256, 1603)
+    # M16 calibration: new user ref ref-02 (dusk, 690x920) -> darker cool-grey coarse granite tread.
+    img2 = load16('ref-02-dusk-handrail-stair')[520:920, 0:690]
+    p2 = sample_patches(img2, 192, 48, 2601, mean_range=(90, 190), std_range=(15, 65), dark_max=0.30, gmax=45, aniso=1.5)
+    patches = calibrate_patches(p2, 2602, target_rgb=(116, 114, 110), target_std=26.0, tone_jitter=0.05)
+    al = quilt_rgb(patches, 1024, 192, 2604)
     al = resize_rgb(al, (2048, 2048))
     return make_set('stair_tread_photo_b', al, target_tilt=34.0, rough_base=0.50, rough_gain=0.30, rough_hf=0.22)
 
@@ -198,12 +210,12 @@ def build_paving():
 
 
 SETS = [
-    ('stair_tread_photo_a', '阳光干石阶踏面（29.jpg 石块表面） · Sunlit worn granite stair tread (photo blocks)', build_stair_tread_a,
-     2048, [1.6, 1.6], 'uv', '29', [900, 3200, 3456, 4608],
-     '2048², repeat 1.6 x 1.6 m, tileable. Photo block-top patches from 29.jpg lower flight (bright, joint-free) -> patch quilt -> albedo (light-calibrated), normal/roughness from photo luminance. Per-block UV: u=(lat+off)/1.6, v=(s+off)/1.6 with hash offset (breaks repeat).'),
-    ('stair_tread_photo_b', '冬雾湿石阶踏面（39.jpg 石块表面） · Wet winter granite stair tread (photo blocks)', build_stair_tread_b,
-     2048, [1.6, 1.6], 'uv', '39', [0, 1400, 3264, 2448],
-     '2048², repeat 1.6 x 1.6 m, tileable. Darker wet stone patches from 39.jpg lower flight; alternate with _a by step/block hash.'),
+    ('stair_tread_photo_a', '粗粒灰花岗岩踏面（M16 ref-01+ref-03 实拍） · Coarse-grain grey granite stair tread (M16 refs)', build_stair_tread_a,
+     2048, [1.6, 1.6], 'uv', 'm16:ref-01-huge-stair-granite-blocks+m16:ref-03-stone-stair', [30, 650, 930, 1177],
+     'M16 calibration (2026-12-20): rebuilt from new user refs ref-01 + ref-03 — coarse grey granite granules, no horizontal wood-grain. 2048², repeat 1.6 x 1.6 m, tileable (uv). Photo block/granule patches -> quilt -> albedo (light-calibrated) -> normal/roughness from photo luminance. World-builder M15 wiring: continuous UV (ou=ov=0).'),
+    ('stair_tread_photo_b', '暮色粗粒灰花岗岩踏面（M16 ref-02 实拍） · Dusk coarse-grain granite stair tread (M16 ref-02)', build_stair_tread_b,
+     2048, [1.6, 1.6], 'uv', 'm16:ref-02-dusk-handrail-stair', [0, 520, 690, 920],
+     'M16 calibration: rebuilt from new user ref ref-02 (dusk, cooler/darker coarse grey granite). 2048², repeat 1.6 x 1.6 m, tileable; use to alternate with _a (e.g. adjacent steps / blocks).'),
     ('stair_riser_photo', '石阶立面/踢面（29 & 39 暗面） · Granite riser face / shadowed step front', build_stair_riser,
      1024, [1.6, 0.4], 'uv', '29+39', [900, 3200, 3456, 4608],
      '1024², repeat 1.6 m (u) x 0.4 m (v), tileable. Dark vertical stone patches from 29 & 39 (low luminance) -> riser faces. Map riser quads with u along the step width, v across riser height.'),
@@ -304,6 +316,14 @@ def main():
         # source refs: photo(s) + index metadata
         srcs = []
         for ps in photos.split('+'):
+            if ps.startswith('m16:'):
+                nm = ps[4:]
+                srcs.append({'photo': f'docs/v2/references-m16/{nm}.png', 'stem': nm,
+                             'cropBoxPx': M16_CROPBOX.get(nm, cropbox),
+                             'title': f'M16 user-supplied reference {nm}', 'objurl': None,
+                             'fromurl': 'docs/v2/references-m16 (user supplied 2026-12-20)',
+                             'license': 'user-supplied reference for this project; non-commercial demo/study only'})
+                continue
             e = idx_by_stem.get(ps, {})
             srcs.append({'photo': f'docs/v2/references-m15/{ps}.jpg', 'stem': ps, 'cropBoxPx': cropbox,
                          'title': e.get('title'), 'objurl': e.get('objurl'), 'fromurl': e.get('fromurl'),

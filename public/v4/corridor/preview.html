@@ -50,6 +50,6 @@ else { camera.position.copy(c).addScaledVector(perp, diag * 0.5).add(new THREE.V
 if (!view.startsWith('eye')) camera.lookAt(c)
 renderer.render(scene, camera)
 const cnt = manifest.counts
-info.innerHTML = asset.includes('paving') ? '<b>M12-B 御道 v4 铺装样段</b> · s 5660–5672 平缓段 12 m · 525 verts / 960 tris · v4_paving_slab 4 m 石板块材 atlas（错缝拼缝）· 全廊道长铺装材质 spec（UV: u=lat/4, v=s/4）· additive v4，未接引擎' : info.innerHTML = asset.includes('paving') ? '...' : '<b>M15 御道写实 v4 — 十八盘慢十八盘起点 60.4 m（108 级, step 0–107）</b> · ' + cnt.totalVerts.toLocaleString() + ' verts / ' + cnt.totalTris.toLocaleString() + ' tris · 每级 2–4 长条石块错缝 + 逐块磨损/崩口 · 乱石石栏墙 + 压顶石板 + 圆管金属扶手 · 实拍贴图 · 中性日光 · additive v4'
+info.innerHTML = asset.includes('paving') ? '<b>M12-B 御道 v4 铺装样段</b> · s 5660–5672 平缓段 12 m · 525 verts / 960 tris · v4_paving_slab 4 m 石板块材 atlas（错缝拼缝）· 全廊道长铺装材质 spec（UV: u=lat/4, v=s/4）· additive v4，未接引擎' : '<b>M14 御道写实 v4 — 十八盘慢十八盘起点 60.4 m（108 级, step 0–107）</b> · ' + cnt.totalVerts.toLocaleString() + ' verts / ' + cnt.totalTris.toLocaleString() + ' tris · 长条踏石板（每级一整条）+ 中心磨凹 + 崩口鼻缘 · 素面石栏墙（长条石+压顶）· 中性日光 · 照片颗粒 PBR · additive v4，未接引擎'
 window.__v4ready = true
 </script></body></html>

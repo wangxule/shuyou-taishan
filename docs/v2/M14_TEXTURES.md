@@ -1,3 +1,5 @@
+> **补充（M15，2026-12-19 16:39）**：新增**真实照片像素材质包** [`public/v4/textures-v4`](../../public/v4/textures-v4/)（见 [M15_TEXTURES.md](M15_TEXTURES.md)）。M14 的 `public/v4/textures` 保留为程序/high-pass 版本，供对比与回退；用户最新方向以 M15 为准。
+
 # M14 照片颗粒自然花岗岩贴图 — 全量重做（textures-v3）
 
 > `task-71` 续作 · texture-builder · 2026-12-19 · 时间盒 15:33–16:08

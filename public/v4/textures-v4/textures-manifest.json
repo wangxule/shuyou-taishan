@@ -2,7 +2,7 @@
   "schema": "shuyou-taishan.textures-manifest/v4",
   "project": "数游泰山 M15 真实照片像素材质包（高分辨率实拍裁切）",
   "revision": "M15 photo-pixel source pack (v4 / 2026-12-19)",
-  "generatedAt": "2026-12-19T16:39:21+08:00",
+  "generatedAt": "2026-12-20T10:16:56+08:00",
   "generator": "scripts/v4/textures/build_textures_v4.py (+ m14_photo.py quilt)",
   "outputRoot": "public/v4/textures-v4",
   "note": "M15 = direct photo pixels (albedo) + photo-derived normal/roughness from hi-res Baidu CDN references in docs/v2/references-m15. M14 procedural/high-pass pack in public/v4/textures remains untouched.",
@@ -16,7 +16,7 @@
   "sets": [
     {
       "id": "stair_tread_photo_a",
-      "title": "阳光干石阶踏面（29.jpg 石块表面） · Sunlit worn granite stair tread (photo blocks)",
+      "title": "粗粒灰花岗岩踏面（M16 ref-01+ref-03 实拍） · Coarse-grain grey granite stair tread (M16 refs)",
       "resolution": [
         2048,
         2048
@@ -31,66 +31,66 @@
           "path": "public/v4/textures-v4/stair_tread_photo_a/stair_tread_photo_a_albedo.png",
           "width": 2048,
           "height": 2048,
-          "bytes": 4216407,
-          "sha256": "7836faf4ff7bf899b7b701906f2c669c4757a89a1575a966c4155d3cc9223f75"
+          "bytes": 5797781,
+          "sha256": "e87fe0573bacc15c868ed5c6164dfddeeacaf7fa53b8d5fe6d24ea7c6ed480f9"
         },
         "normal": {
           "path": "public/v4/textures-v4/stair_tread_photo_a/stair_tread_photo_a_normal.png",
           "width": 2048,
           "height": 2048,
-          "bytes": 8225139,
-          "sha256": "21c64c837a718fe879d085d64841f464423cb37c84a0e47cbded6407cdd3057e"
+          "bytes": 9268498,
+          "sha256": "0b4a40f56db090361ad6ff95d3f7f3c4f682293ffdaae3beabdc14d3d386c201"
         },
         "roughness": {
           "path": "public/v4/textures-v4/stair_tread_photo_a/stair_tread_photo_a_roughness.png",
           "width": 2048,
           "height": 2048,
-          "bytes": 2551989,
-          "sha256": "8da24bd84a4c3231c752af23aaeddcc1685aadd0784792f346865279a549c20d"
+          "bytes": 2925433,
+          "sha256": "8e19ed74b5f9e909cfb16a534a4b4d5481da008280b90b8349b6c9d4dcf98072"
         },
         "orm": {
           "path": "public/v4/textures-v4/stair_tread_photo_a/stair_tread_photo_a_orm.png",
           "width": 2048,
           "height": 2048,
-          "bytes": 3253937,
-          "sha256": "cb46f3d6ec034d7c3f7b048377f90816406ca271500ea51e30d3bb6cd88bd43f"
+          "bytes": 3876845,
+          "sha256": "9d49116563a9cb488e3ace572c41be13c591de7bbca21d9845e2bc9dd12990c6"
         }
       },
-      "mapping": "2048², repeat 1.6 x 1.6 m, tileable. Photo block-top patches from 29.jpg lower flight (bright, joint-free) -> patch quilt -> albedo (light-calibrated), normal/roughness from photo luminance. Per-block UV: u=(lat+off)/1.6, v=(s+off)/1.6 with hash offset (breaks repeat).",
+      "mapping": "M16 calibration (2026-12-20): rebuilt from new user refs ref-01 + ref-03 — coarse grey granite granules, no horizontal wood-grain. 2048², repeat 1.6 x 1.6 m, tileable (uv). Photo block/granule patches -> quilt -> albedo (light-calibrated) -> normal/roughness from photo luminance. World-builder M15 wiring: continuous UV (ou=ov=0).",
       "normalStats": {
-        "strength": 0.755,
-        "meanNz": 0.951,
-        "p95TiltDeg": 34,
-        "maxTiltDeg": 70.4
+        "strength": 0.507,
+        "meanNz": 0.946,
+        "p95TiltDeg": 34.0,
+        "maxTiltDeg": 61.9
       },
       "stats": {
         "albedoMeanSrgb": [
-          137,
-          131,
-          120
+          132,
+          130,
+          125
         ],
-        "albedoMedianHex": "#8a8479",
-        "albedoLumP10": 108,
-        "albedoLumP90": 149,
-        "albedoLumSpan": 41,
-        "albedoLumStd": 16.38,
-        "roughnessMean": 0.657,
-        "roughnessP5": 0.584,
-        "roughnessP95": 0.792,
-        "normalUnitLenMean": 1
+        "albedoMedianHex": "#84837e",
+        "albedoLumP10": 105,
+        "albedoLumP90": 152,
+        "albedoLumSpan": 47,
+        "albedoLumStd": 18.43,
+        "roughnessMean": 0.665,
+        "roughnessP5": 0.588,
+        "roughnessP95": 0.8,
+        "normalUnitLenMean": 1.0
       },
       "seamRatio": {
         "albedo": {
-          "u": 0,
-          "v": 1.229
+          "u": 0.0,
+          "v": 1.425
         },
         "normal": {
-          "u": 0,
-          "v": 0.698
+          "u": 0.0,
+          "v": 0.541
         },
         "roughness": {
-          "u": 0,
-          "v": 1.219
+          "u": 0.0,
+          "v": 1.332
         }
       },
       "photoDerivation": {
@@ -99,26 +99,41 @@
         "roughness": "from luminance + high-frequency amplitude: 0.48 + 0.28*(1-lum) + 0.18*hf",
         "sources": [
           {
-            "photo": "docs/v2/references-m15/29.jpg",
-            "stem": "29",
+            "photo": "docs/v2/references-m16/ref-01-huge-stair-granite-blocks.png",
+            "stem": "ref-01-huge-stair-granite-blocks",
             "cropBoxPx": [
-              900,
-              3200,
-              3456,
-              4608
+              30,
+              650,
+              930,
+              1177
             ],
-            "title": "登泰山之巅,悟人生道理",
-            "objurl": "https://p7.itc.cn/q_70/images01/20211224/31b5a3e9d4554520977b3857b078ee7d.jpeg",
-            "fromurl": "http://www.sohu.com/a/511235795_120627547?_trans_=000019_wzwza",
-            "license": "third-party web media; non-commercial research / demo only, all rights to original authors",
-            "cropFile": "public/v4/textures-v4/reference-crops/stair_tread_photo_a__29__0.jpg"
+            "title": "M16 user-supplied reference ref-01-huge-stair-granite-blocks",
+            "objurl": null,
+            "fromurl": "docs/v2/references-m16 (user supplied 2026-12-20)",
+            "license": "user-supplied reference for this project; non-commercial demo/study only",
+            "cropFile": "public/v4/textures-v4/reference-crops/stair_tread_photo_a__ref-01-huge-stair-granite-blocks__0.jpg"
+          },
+          {
+            "photo": "docs/v2/references-m16/ref-03-stone-stair.png",
+            "stem": "ref-03-stone-stair",
+            "cropBoxPx": [
+              0,
+              330,
+              500,
+              667
+            ],
+            "title": "M16 user-supplied reference ref-03-stone-stair",
+            "objurl": null,
+            "fromurl": "docs/v2/references-m16 (user supplied 2026-12-20)",
+            "license": "user-supplied reference for this project; non-commercial demo/study only",
+            "cropFile": "public/v4/textures-v4/reference-crops/stair_tread_photo_a__ref-03-stone-stair__1.jpg"
           }
         ]
       }
     },
     {
       "id": "stair_tread_photo_b",
-      "title": "冬雾湿石阶踏面（39.jpg 石块表面） · Wet winter granite stair tread (photo blocks)",
+      "title": "暮色粗粒灰花岗岩踏面（M16 ref-02 实拍） · Dusk coarse-grain granite stair tread (M16 ref-02)",
       "resolution": [
         2048,
         2048
@@ -133,66 +148,66 @@
           "path": "public/v4/textures-v4/stair_tread_photo_b/stair_tread_photo_b_albedo.png",
           "width": 2048,
           "height": 2048,
-          "bytes": 4856829,
-          "sha256": "81014245421edf810b9d3988837e51f72050dd05eec9a51d00b143c71b874876"
+          "bytes": 5975268,
+          "sha256": "efbb3f51fd5401f334a7ec72a0e89edc29a564ff77dee0adcd7841008d17fe29"
         },
         "normal": {
           "path": "public/v4/textures-v4/stair_tread_photo_b/stair_tread_photo_b_normal.png",
           "width": 2048,
           "height": 2048,
-          "bytes": 8482921,
-          "sha256": "7a56d3d9fd2a9ac9746f4640fa53287d9aa33ea8f833ff2288b7f89926584bfc"
+          "bytes": 9192686,
+          "sha256": "0e8cbc9d7f1dee6df9f8dd2401fcf2e07d24a627dccfd97795b6a4b95e5bdf88"
         },
         "roughness": {
           "path": "public/v4/textures-v4/stair_tread_photo_b/stair_tread_photo_b_roughness.png",
           "width": 2048,
           "height": 2048,
-          "bytes": 2703214,
-          "sha256": "58a52cbd876210138cc419b53a4dfc02cab72253991d8820ded7534e610ede9d"
+          "bytes": 2930131,
+          "sha256": "5f32c0746df033ffded2b18916c5d9114135bf2c2d75f7a339a973f4ef9c67f0"
         },
         "orm": {
           "path": "public/v4/textures-v4/stair_tread_photo_b/stair_tread_photo_b_orm.png",
           "width": 2048,
           "height": 2048,
-          "bytes": 3506263,
-          "sha256": "5da5897b53c142f9bca591a08de09819dd641f7f61eead9621ad3882f963db5f"
+          "bytes": 3883415,
+          "sha256": "b1563b8c7f3195e35603fa64a10112e8737ed948bd017f1dc6188671fc106bc6"
         }
       },
-      "mapping": "2048², repeat 1.6 x 1.6 m, tileable. Darker wet stone patches from 39.jpg lower flight; alternate with _a by step/block hash.",
+      "mapping": "M16 calibration: rebuilt from new user ref ref-02 (dusk, cooler/darker coarse grey granite). 2048², repeat 1.6 x 1.6 m, tileable; use to alternate with _a (e.g. adjacent steps / blocks).",
       "normalStats": {
-        "strength": 0.655,
-        "meanNz": 0.952,
-        "p95TiltDeg": 34,
-        "maxTiltDeg": 73.8
+        "strength": 0.528,
+        "meanNz": 0.946,
+        "p95TiltDeg": 34.0,
+        "maxTiltDeg": 65.0
       },
       "stats": {
         "albedoMeanSrgb": [
-          116,
-          114,
-          106
+          117,
+          115,
+          110
         ],
-        "albedoMedianHex": "#74726a",
-        "albedoLumP10": 93,
-        "albedoLumP90": 132,
-        "albedoLumSpan": 39,
-        "albedoLumStd": 15.25,
-        "roughnessMean": 0.746,
+        "albedoMedianHex": "#76736e",
+        "albedoLumP10": 94,
+        "albedoLumP90": 134,
+        "albedoLumSpan": 40,
+        "albedoLumStd": 15.82,
+        "roughnessMean": 0.748,
         "roughnessP5": 0.667,
-        "roughnessP95": 0.886,
-        "normalUnitLenMean": 1
+        "roughnessP95": 0.89,
+        "normalUnitLenMean": 1.0
       },
       "seamRatio": {
         "albedo": {
-          "u": 0,
-          "v": 1.235
+          "u": 0.0,
+          "v": 1.327
         },
         "normal": {
-          "u": 0,
-          "v": 0.59
+          "u": 0.0,
+          "v": 0.573
         },
         "roughness": {
-          "u": 0,
-          "v": 1.164
+          "u": 0.0,
+          "v": 1.226
         }
       },
       "photoDerivation": {
@@ -201,19 +216,19 @@
         "roughness": "from luminance + high-frequency amplitude: 0.48 + 0.28*(1-lum) + 0.18*hf",
         "sources": [
           {
-            "photo": "docs/v2/references-m15/39.jpg",
-            "stem": "39",
+            "photo": "docs/v2/references-m16/ref-02-dusk-handrail-stair.png",
+            "stem": "ref-02-dusk-handrail-stair",
             "cropBoxPx": [
               0,
-              1400,
-              3264,
-              2448
+              520,
+              690,
+              920
             ],
-            "title": "十八盘",
-            "objurl": "https://bkimg.cdn.bcebos.com/pic/a9d3fd1f4134970a758842cf9ccad1c8a6865d52",
-            "fromurl": "http://baike.baidu.com/item/%E5%8D%81%E5%85%AB%E7%9B%98/854706",
-            "license": "third-party web media; non-commercial research / demo only, all rights to original authors",
-            "cropFile": "public/v4/textures-v4/reference-crops/stair_tread_photo_b__39__0.jpg"
+            "title": "M16 user-supplied reference ref-02-dusk-handrail-stair",
+            "objurl": null,
+            "fromurl": "docs/v2/references-m16 (user supplied 2026-12-20)",
+            "license": "user-supplied reference for this project; non-commercial demo/study only",
+            "cropFile": "public/v4/textures-v4/reference-crops/stair_tread_photo_b__ref-02-dusk-handrail-stair__0.jpg"
           }
         ]
       }
@@ -264,7 +279,7 @@
       "normalStats": {
         "strength": 0.532,
         "meanNz": 0.946,
-        "p95TiltDeg": 36,
+        "p95TiltDeg": 36.0,
         "maxTiltDeg": 72.4
       },
       "stats": {
@@ -281,19 +296,19 @@
         "roughnessMean": 0.824,
         "roughnessP5": 0.757,
         "roughnessP95": 0.949,
-        "normalUnitLenMean": 1
+        "normalUnitLenMean": 1.0
       },
       "seamRatio": {
         "albedo": {
-          "u": 0,
+          "u": 0.0,
           "v": 0.989
         },
         "normal": {
-          "u": 0,
+          "u": 0.0,
           "v": 0.978
         },
         "roughness": {
-          "u": 0,
+          "u": 0.0,
           "v": 0.999
         }
       },
@@ -381,8 +396,8 @@
       "normalStats": {
         "strength": 0.853,
         "meanNz": 0.965,
-        "p95TiltDeg": 32,
-        "maxTiltDeg": 79
+        "p95TiltDeg": 32.0,
+        "maxTiltDeg": 79.0
       },
       "stats": {
         "albedoMeanSrgb": [
@@ -398,7 +413,7 @@
         "roughnessMean": 0.636,
         "roughnessP5": 0.557,
         "roughnessP95": 0.8,
-        "normalUnitLenMean": 1
+        "normalUnitLenMean": 1.0
       },
       "seamRatio": {
         "albedo": {
@@ -483,8 +498,8 @@
       "normalStats": {
         "strength": 0.603,
         "meanNz": 0.945,
-        "p95TiltDeg": 38,
-        "maxTiltDeg": 72
+        "p95TiltDeg": 38.0,
+        "maxTiltDeg": 72.0
       },
       "stats": {
         "albedoMeanSrgb": [
@@ -500,19 +515,19 @@
         "roughnessMean": 0.782,
         "roughnessP5": 0.706,
         "roughnessP95": 0.925,
-        "normalUnitLenMean": 1
+        "normalUnitLenMean": 1.0
       },
       "seamRatio": {
         "albedo": {
-          "u": 0,
+          "u": 0.0,
           "v": 3.69
         },
         "normal": {
-          "u": 0,
+          "u": 0.0,
           "v": 0.646
         },
         "roughness": {
-          "u": 0,
+          "u": 0.0,
           "v": 1.72
         }
       },
@@ -600,7 +615,7 @@
       "normalStats": {
         "strength": 0.62,
         "meanNz": 0.957,
-        "p95TiltDeg": 32,
+        "p95TiltDeg": 32.0,
         "maxTiltDeg": 76.5
       },
       "stats": {
@@ -617,7 +632,7 @@
         "roughnessMean": 0.637,
         "roughnessP5": 0.565,
         "roughnessP95": 0.773,
-        "normalUnitLenMean": 1
+        "normalUnitLenMean": 1.0
       },
       "seamRatio": {
         "albedo": {
@@ -647,62 +662,4 @@
               1790,
               1440
             ],
-            "title": "2023十八盘游玩攻略,泰山十八盘一直给我一种黄山",
-            "objurl": "https://youimg1.c-ctrip.com/target/100w1g000001hihskCAB9.jpg",
-            "fromurl": "http://touch.travel.qunar.com/comment/10163498502?from=client&bd_source=bdglxzh",
-            "license": "third-party web media; non-commercial research / demo only, all rights to original authors",
-            "cropFile": "public/v4/textures-v4/reference-crops/paving_photo__61__0.jpg"
-          }
-        ]
-      }
-    }
-  ],
-  "sourcePhotosDir": "docs/v2/references-m15/",
-  "licensing": {
-    "photos": "Third-party web media from Baidu image CDN / Ctrip / Sohu / Baike etc. (see sourcePhotos[].fromurl/objurl); non-commercial research & demo only, copyright original authors; no sublicense.",
-    "textures": "Photo-derived texture crops for this project; same non-commercial usage."
-  },
-  "validation": {
-    "note": "run scripts/v4/textures/validate_textures_v4.py"
-  },
-  "preview": {
-    "grid": "public/v4/textures-v4/preview-grid.jpg",
-    "gridSize": [
-      1680,
-      2290
-    ],
-    "sourceCompare": "public/v4/textures-v4/source-crops-m15.jpg",
-    "sourceCompareSize": [
-      1376,
-      2054
-    ],
-    "referenceCropsDir": "public/v4/textures-v4/reference-crops/",
-    "docsPreviewGrid": "docs/v2/screenshots/m15-preview-grid.jpg",
-    "docsSourceCompare": "docs/v2/screenshots/m15-source-crops-m15.jpg",
-    "sourcePhotosDir": "docs/v2/references-m15/",
-    "inWorldShots": [
-      "docs/v2/screenshots/m15-hero.png",
-      "docs/v2/screenshots/m15-eye.png",
-      "docs/v2/screenshots/m15-eye2.png",
-      "docs/v2/screenshots/m15-nose.png",
-      "docs/v2/screenshots/m15-close.png",
-      "docs/v2/screenshots/m15-bal.png",
-      "docs/v2/screenshots/m15-lookdev-before-after.jpg"
-    ],
-    "inWorldNote": "world-builder M15 60.4m hero (2-4 long staggered blocks + rubble parapet + cap + round rail), shots 16:40:59-16:41:16 with FINAL 16:39:21 pack; used stair_tread_photo_a (continuous UV), parapet_rubble_photo, parapet_cap_photo; paving_photo spec only; NOT used yet: stair_tread_photo_b, stair_riser_photo.",
-    "inWorldDoc": "docs/v2/M15_REALISM_REDO.md"
-  },
-  "wiring": {
-    "actual": {
-      "stair_tread_photo_a": "continuous UV (ou=ov=0) + per-block tint ±1.5%; per-block UV offsets rejected (quilt contrast) — block feel from 4cm joints + per-block dy/tilt/chip",
-      "parapet_rubble_photo": "u=s/2.4, v across wall height",
-      "parapet_cap_photo": "photo panel along cap length (2.4x0.6 m nominal)",
-      "paving_photo": "spec only, not on mesh"
-    },
-    "notUsedYet": [
-      "stair_tread_photo_b",
-      "stair_riser_photo"
-    ],
-    "propagated": "60.4m hero only (108 steps); man18/allpaving still M14"
-  }
-}
+            "title": "2023十八盘游玩攻略,泰山十八盘一直给

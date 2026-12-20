@@ -61,7 +61,7 @@ def main():
     cdir.mkdir(exist_ok=True)
     for s in sets:
         for i, src in enumerate(s['photoDerivation']['sources']):
-            im = Image.open(REFS / f"{src['stem']}.jpg").convert('RGB')
+            im = Image.open(ROOT / src['photo']).convert('RGB')
             x0, y0, x1, y1 = src['cropBoxPx']
             rel = f"reference-crops/{s['id']}__{src['stem']}__{i}.jpg"
             im.crop((x0, y0, x1, y1)).save(OUT / rel, quality=90)
@@ -126,7 +126,7 @@ def main():
         for ci in range(3):
             if ci < len(srcs):
                 src = srcs[ci]
-                im = Image.open(REFS / f"{src['stem']}.jpg").convert('RGB')
+                im = Image.open(ROOT / src['photo']).convert('RGB')
                 x0, y0, x1, y1 = src['cropBoxPx']
                 cr = im.crop((x0, y0, x1, y1))
                 sheet2.paste(cover(cr, cw - 6, chh), (16 + ci * cw, y))
