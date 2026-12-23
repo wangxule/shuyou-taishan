@@ -1,0 +1,68 @@
+{
+  "schemaVersion": "b2-street-tail-extension-design-1",
+  "id": "street-tail-extension-design",
+  "title": "B2 D-02 street tail candidate — linear continuation of the hairpin-chord tangent 1896.6→1897.5",
+  "appliesTo": "street",
+  "status": "candidate-pending-field-validation",
+  "confidence": "designed",
+  "license": "MIT-project-original",
+  "decisionId": "b2-street-tail-extension-candidate",
+  "gap": {
+    "fromS": 1896.6,
+    "toS": 1897.5,
+    "lengthM": 0.9,
+    "reason": "street route.sMax = lane.toS = 1897.5 but generated/street.normalized.json lane.points (1 m grid from 1652.6) has 245 rows ending at s=1896.6: Q-04 tail gap (route 21/6860, endpoint 7, street-c overlap 35), contract §7.5-4."
+  },
+  "rule": {
+    "type": "linear-extension-of-final-tangent",
+    "input": "the last normalized lane row (s=1896.6) and its unit horizontal tangent (identical to the ADR 0002 hairpin-chord direction)",
+    "dsM": 0.9,
+    "formula": "newRow = [1897.5, last.x + last.tx*0.9, last.y + dyPerM*0.9, last.z + last.tz*0.9, last.tx, last.tz]; dyPerM = (last.y - prev.y)/(last.s - prev.s)",
+    "dyPerM": 0.14236363636362626,
+    "slopeDeg": 8.102390136214696,
+    "tangent": [
+      -0.9975552360077301,
+      -0.06988240918544443
+    ],
+    "baseRow": [
+      1896.6,
+      -258.293,
+      242.824,
+      -1777.816,
+      -0.9975552360077301,
+      -0.06988240918544443
+    ],
+    "previousRow": [
+      1895.6,
+      -257.8018181818182,
+      242.6816363636364,
+      -1777.781590909091,
+      -0.9975552360077301,
+      -0.06988240918544443
+    ],
+    "addedRow": [
+      1897.5,
+      -259.190799712,
+      242.952127273,
+      -1777.878894168,
+      -0.9975552360077301,
+      -0.06988240918544443
+    ]
+  },
+  "rejectedAlternatives": [
+    "upstream data/v2/geo/hongmen-centerline.json s=1897.5 point [-258.77, 243, -1778.61]: a 55 deg heading change against the chord endpoint (switchback apex), would create a sharp kink at the tail",
+    "lower route.sMax to 1896.6: would require cell.s / portal sRange / contentHash rework and shorten the declared route, D-02 default was to keep sMax and extend the lane"
+  ],
+  "checks": {
+    "slopeDeg": 8.102390136214696,
+    "colliderHits": 0,
+    "clearanceSample": "s 1896.6..1897.5 step 0.1; lat [-2.7,-2.5,-1.5,0,1.5,2.5,2.7]; heights [0.15,0.9,1.6] above ramp y, against the 457 source OBBs",
+    "minHorizontalClearanceM": 5.337,
+    "minHorizontalClearanceCollider": "step-L-53-step-lo"
+  },
+  "notes": [
+    "Design-level candidate only — pending field validation; the missing 0.9 m has no surveyed centerline. It continues the ADR 0002 hairpin-chord direction, not measured data.",
+    "Applies only to generated/street.normalized.json lane.points (one appended row). It does not edit raw street-colliders.json lane or the upstream centerline.",
+    "sMax 1897.5, cell.s (street-c ends 1897.5) and portal hongmen-arch sRange [1892.5,1897.5] stay unchanged; the portal center xz mismatch WARN (D-15) remains."
+  ]
+}

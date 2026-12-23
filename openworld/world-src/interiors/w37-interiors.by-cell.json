@@ -1,0 +1,4095 @@
+{
+ "schemaVersion": "w37-interiors-bylcell-1",
+ "generatedAt": "2026-12-22T01:48:42.027Z",
+ "baseWorldContentHash": "97a719c6a1e38302",
+ "interiors": {
+  "schemaVersion": "w37-interiors-1",
+  "contract": "world.v4.interiors",
+  "generatedAt": "2026-12-22T01:48:42.027Z",
+  "generator": "scripts/build-w37-interiors.mjs (W37 task-154 content-interiors)",
+  "design": "DESIGN-LEVEL sites/content: chosen on the full-profile arc axis by union GroundSampler/SolidSampler clearance; not surveyed.",
+  "contentHash": "2d00039554336e45",
+  "streaming": {
+   "mode": "portal-lease",
+   "anchorKind": "cells",
+   "requiredLayers": [
+    "collision",
+    "navigation"
+   ],
+   "leaseLayers": [
+    "gameplay",
+    "collision",
+    "navigation",
+    "visual",
+    "audio",
+    "hlod"
+   ],
+   "loadRadiusM": 16,
+   "unloadRadiusM": 24,
+   "owner": "w37-interior",
+   "note": "WorldStreamer.acquire(interiorId, owner, layers) keeps the interior cell loaded while the player is at the door/inside; releasing the lease + leaving the radius lets the standard evict grace unload it (B3 §6.6 lease path). Route anchor is kept (the route streamer keeps the host cell loaded)."
+  },
+  "counts": {
+   "interiors": 6,
+   "portals": 6,
+   "anchors": 24,
+   "layers": 36,
+   "mainCells": 80
+  },
+  "cells": [
+   {
+    "id": "w37-hongmen-tea",
+    "kind": "interior",
+    "routeId": "full",
+    "title": "红门茶肆 · 内景",
+    "host": {
+     "routeId": "full",
+     "s": 1874.611,
+     "chunkId": "full-009",
+     "stationId": "yitianmen",
+     "stationName": "一天门·孔子登临处",
+     "heroArea": "红门街市",
+     "side": -1,
+     "lateralM": 2.2,
+     "rowIndex": 1854
+    },
+    "s": [
+     1874.611,
+     1876.611
+    ],
+    "bounds": {
+     "min": [
+      -248.774,
+      239.24,
+      -1759.756
+     ],
+     "max": [
+      -239.957,
+      245.79,
+      -1752.653
+     ]
+    },
+    "contentHash": "3722d37355c0a855",
+    "localFrame": {
+     "origin": [
+      -242.187,
+      240.45,
+      -1757.115
+     ],
+     "ux": -0.3297,
+     "uz": -0.9441,
+     "vx": -0.9441,
+     "vz": 0.3297,
+     "yawRad": -1.235
+    },
+    "roomLocal": {
+     "aMin": -1.86,
+     "aMax": 1.86,
+     "bMin": 0.34,
+     "bMax": 5.26,
+     "floorY": 240.45
+    },
+    "portalId": "w37:portal:w37-hongmen-tea",
+    "anchors": {
+     "door": {
+      "id": "anchor:w37-hongmen-tea:door",
+      "cellId": "w37-hongmen-tea",
+      "role": "door",
+      "position": [
+       -242.168,
+       240.45,
+       -1757.121
+      ],
+      "yawRad": -1.235
+     },
+     "entry": {
+      "id": "anchor:w37-hongmen-tea:entry",
+      "cellId": "w37-hongmen-tea",
+      "role": "entry",
+      "position": [
+       -243.462,
+       240.45,
+       -1756.67
+      ],
+      "yawRad": -1.235
+     },
+     "exit": {
+      "id": "anchor:w37-hongmen-tea:exit",
+      "cellId": "w37-hongmen-tea",
+      "role": "exit",
+      "position": [
+       -241.668,
+       240.45,
+       -1757.296
+      ],
+      "yawRad": 1.907
+     },
+     "center": {
+      "id": "anchor:w37-hongmen-tea:center",
+      "cellId": "w37-hongmen-tea",
+      "role": "center",
+      "position": [
+       -244.83,
+       242.05,
+       -1756.192
+      ],
+      "yawRad": -1.235
+     },
+     "lookAt": [
+      -244.83,
+      241.95,
+      -1756.192
+     ],
+     "list": [
+      {
+       "id": "anchor:w37-hongmen-tea:door",
+       "cellId": "w37-hongmen-tea",
+       "role": "door",
+       "position": [
+        -242.168,
+        240.45,
+        -1757.121
+       ],
+       "yawRad": -1.235
+      },
+      {
+       "id": "anchor:w37-hongmen-tea:entry",
+       "cellId": "w37-hongmen-tea",
+       "role": "entry",
+       "position": [
+        -243.462,
+        240.45,
+        -1756.67
+       ],
+       "yawRad": -1.235
+      },
+      {
+       "id": "anchor:w37-hongmen-tea:exit",
+       "cellId": "w37-hongmen-tea",
+       "role": "exit",
+       "position": [
+        -241.668,
+        240.45,
+        -1757.296
+       ],
+       "yawRad": 1.907
+      },
+      {
+       "id": "anchor:w37-hongmen-tea:center",
+       "cellId": "w37-hongmen-tea",
+       "role": "center",
+       "position": [
+        -244.83,
+        242.05,
+        -1756.192
+       ],
+       "yawRad": -1.235
+      }
+     ]
+    },
+    "portal": {
+     "id": "w37:portal:w37-hongmen-tea",
+     "portalId": "w37-portal-hongmen",
+     "kind": "interior-door",
+     "cellId": "w37-hongmen-tea",
+     "name": "红门茶肆",
+     "center": [
+      -244.83,
+      242.05,
+      -1756.192
+     ],
+     "yawRad": -1.235,
+     "clearWidthM": 1.4,
+     "clearHeightM": 2.3,
+     "passable": true,
+     "anchors": {
+      "door": {
+       "id": "anchor:w37-hongmen-tea:door",
+       "cellId": "w37-hongmen-tea",
+       "role": "door",
+       "position": [
+        -242.168,
+        240.45,
+        -1757.121
+       ],
+       "yawRad": -1.235
+      },
+      "entry": {
+       "id": "anchor:w37-hongmen-tea:entry",
+       "cellId": "w37-hongmen-tea",
+       "role": "entry",
+       "position": [
+        -243.462,
+        240.45,
+        -1756.67
+       ],
+       "yawRad": -1.235
+      },
+      "exit": {
+       "id": "anchor:w37-hongmen-tea:exit",
+       "cellId": "w37-hongmen-tea",
+       "role": "exit",
+       "position": [
+        -241.668,
+        240.45,
+        -1757.296
+       ],
+       "yawRad": 1.907
+      },
+      "center": {
+       "id": "anchor:w37-hongmen-tea:center",
+       "cellId": "w37-hongmen-tea",
+       "role": "center",
+       "position": [
+        -244.83,
+        242.05,
+        -1756.192
+       ],
+       "yawRad": -1.235
+      },
+      "lookAt": [
+       -244.83,
+       241.95,
+       -1756.192
+      ],
+      "list": [
+       {
+        "id": "anchor:w37-hongmen-tea:door",
+        "cellId": "w37-hongmen-tea",
+        "role": "door",
+        "position": [
+         -242.168,
+         240.45,
+         -1757.121
+        ],
+        "yawRad": -1.235
+       },
+       {
+        "id": "anchor:w37-hongmen-tea:entry",
+        "cellId": "w37-hongmen-tea",
+        "role": "entry",
+        "position": [
+         -243.462,
+         240.45,
+         -1756.67
+        ],
+        "yawRad": -1.235
+       },
+       {
+        "id": "anchor:w37-hongmen-tea:exit",
+        "cellId": "w37-hongmen-tea",
+        "role": "exit",
+        "position": [
+         -241.668,
+         240.45,
+         -1757.296
+        ],
+        "yawRad": 1.907
+       },
+       {
+        "id": "anchor:w37-hongmen-tea:center",
+        "cellId": "w37-hongmen-tea",
+        "role": "center",
+        "position": [
+         -244.83,
+         242.05,
+         -1756.192
+        ],
+        "yawRad": -1.235
+       }
+      ]
+     },
+     "host": {
+      "routeId": "full",
+      "s": 1874.611,
+      "chunkId": "full-009",
+      "stationId": "yitianmen"
+     },
+     "sourceRef": {
+      "sourceId": "w37-interior-design",
+      "confidence": "designed",
+      "license": "project-original",
+      "pointer": "world-src/interiors/w37-interiors.design.json#/interiors/w37-hongmen-tea"
+     }
+    },
+    "streaming": {
+     "mode": "portal-lease",
+     "anchorKind": "cells",
+     "loadRadiusM": 16,
+     "unloadRadiusM": 24,
+     "layers": [
+      "gameplay",
+      "collision",
+      "navigation",
+      "visual",
+      "audio",
+      "hlod"
+     ],
+     "owner": "w37-interior"
+    },
+    "approach": {
+     "hostS": 1874.611,
+     "side": -1,
+     "lateralM": 2.2,
+     "floorY": 240.45,
+     "doorGround": 240.236,
+     "steps": [
+      {
+       "a0": -2.2,
+       "a1": 2.2,
+       "b0": -1.5,
+       "b1": -0.9,
+       "top": 240.3
+      }
+     ],
+     "stepEdgeB": -1.5,
+     "finalGap": 0.04,
+     "apronHits": 0
+    },
+    "content": {
+     "codex": {
+      "name": "红门茶肆 · 泰山女儿茶",
+      "category": "w37-interior",
+      "description": "一天门旁的茶肆，卖一壶泰山女儿茶。茶色清黄，入口先涩后回甘；炭炉上的水汽把「红门茶肆」四个字洇得温润。"
+     },
+     "interact": [
+      {
+       "key": "sign",
+       "kind": "inspect",
+       "label": "红门茶肆 · 匾额",
+       "prompt": "看匾",
+       "codex": "codex.w37.hongmen"
+      },
+      {
+       "key": "tea",
+       "kind": "use",
+       "label": "炭炉茶壶 · 泰山女儿茶",
+       "prompt": "斟一碗女儿茶",
+       "item": "item.w37.tea_hongmen",
+       "codex": "codex.w37.tea"
+      },
+      {
+       "key": "menu",
+       "kind": "inspect",
+       "label": "茶柜上的茶牌",
+       "prompt": "看茶牌",
+       "codex": "codex.w37.tea"
+      }
+     ],
+     "hear": {
+      "label": "茶肆人声 · 炭火与壶鸣",
+      "text": "帘外一天门人声往来，帘内炭火细细地响，壶嘴冒着白气。"
+     },
+     "quest": {
+      "takeKey": "visa",
+      "visitKey": "visit"
+     }
+    },
+    "description": "一天门旁、红门街市尽头的一间茶肆。推门见案，炭炉上坐着一壶泰山女儿茶。",
+    "interiorMood": "木梁低垂，茶烟暖红；窗纸外是一天门的人声。",
+    "theme": "teahouse",
+    "designLevel": true,
+    "layers": {
+     "visual": {
+      "format": "glb",
+      "schemaVersion": "gltf2",
+      "bytes": 113472,
+      "records": [
+       {
+        "schemaVersion": "gltf2",
+        "url": "interiors/w37-hongmen-tea.visual.glb",
+        "bytes": 113472,
+        "sha256": "439e6871410f1bb6",
+        "sha256Full": "439e6871410f1bb627179d9ed05c2dfe713e98356724dde888c35f8b1a19beb6",
+        "triangles": 844
+       }
+      ],
+      "triangles": 844,
+      "vertices": 2532,
+      "note": "W37 interior room GLB: walls with a real 1.4x2.3 m doorway, roof, furniture, lantern glow; vertex-coloured glTF primitives."
+     },
+     "collision": {
+      "format": "collider-proxy-v1",
+      "bytes": 13513,
+      "records": [
+       {
+        "schemaVersion": "collider-proxy-v1",
+        "url": "interiors/w37-hongmen-tea.collider-proxy.json",
+        "bytes": 13513,
+        "sha256": "66427c526f35fc22",
+        "sha256Full": "66427c526f35fc2259368570db414958577f1b418ae141f9858b9f3094eea758"
+       }
+      ],
+      "proxies": 15,
+      "semanticCounts": {
+       "ground": 2,
+       "solid": 13,
+       "rail": 0,
+       "door": 0,
+       "water": 0,
+       "trigger": 0
+      },
+      "portals": 1,
+      "overlapM": 1.2,
+      "note": "W37 interior combined collider: ground slab + steps + walls (door gap) + ceiling + furniture."
+     },
+     "navigation": {
+      "format": "nav-cell-v1",
+      "bytes": 1797,
+      "records": [
+       {
+        "schemaVersion": "nav-cell-v1",
+        "url": "generated/nav/interior/cells/w37-hongmen-tea.nav.json",
+        "bytes": 1797,
+        "sha256": "1762db74c4bfa6cd",
+        "sha256Full": "1762db74c4bfa6cd686d159afe04e86a2e8629fb3417021932a8cc45c4f36795"
+       }
+      ],
+      "nodes": 15,
+      "edges": 22,
+      "firstNodeId": 0,
+      "lastNodeId": 14,
+      "lanes": [
+       -1.2,
+       0,
+       1.2
+      ]
+     },
+     "gameplay": {
+      "format": "cell-gameplay-v1",
+      "schemaVersion": "cell-gameplay-v1",
+      "bytes": 4852,
+      "records": [
+       {
+        "schemaVersion": "cell-gameplay-v1",
+        "url": "interiors/w37-hongmen-tea.gameplay.json",
+        "bytes": 4852,
+        "sha256": "9cb3cb8082a7b0d6",
+        "sha256Full": "9cb3cb8082a7b0d6bbdb3df40b8e1764b58e4dfede8d903d4604871346108dcd"
+       }
+      ],
+      "nodes": 9,
+      "byCategory": {
+       "see": 4,
+       "hear": 1,
+       "do": 3,
+       "keep": 1
+      },
+      "questStages": 2,
+      "contentRefNodes": 6,
+      "note": "W37 interior cell gameplay index (see/hear/do/keep)."
+     },
+     "audio": {
+      "format": "cell-audio-v1",
+      "schemaVersion": "cell-audio-v1",
+      "bytes": 3818,
+      "records": [
+       {
+        "schemaVersion": "cell-audio-v1",
+        "url": "audio/cells/w37-hongmen-tea.audio.json",
+        "bytes": 3818,
+        "sha256": "8bd98c25c956b446",
+        "sha256Full": "8bd98c25c956b44613e545a83a8d48541fe96793b8996acccd2e25b69ea7f117"
+       }
+      ],
+      "musicSection": "hongmen",
+      "musicTitle": "红门朝圣",
+      "guideStations": 0,
+      "guidePois": 0,
+      "poems": 0,
+      "activeAmbience": [
+       "wind",
+       "birds",
+       "market",
+       "temple"
+      ],
+      "note": "W37 interior audio plan (cell-audio-v1): music movement + ambience mix + interiorAudio cue."
+     },
+     "hlod": {
+      "format": "hlod-glb-set-v1",
+      "schemaVersion": "cell-hlod-v1",
+      "strategy": "interior-shell-massing-v1",
+      "bytes": 3256,
+      "triangles": 16,
+      "records": [
+       {
+        "schemaVersion": "hlod-cell-massing-v1",
+        "role": "cell-massing",
+        "url": "hlod/cells/w37-hongmen-tea.hlod.glb",
+        "bytes": 3256,
+        "sha256": "bbeaa0eff62e98f0",
+        "sha256Full": "bbeaa0eff62e98f0fcdbb250c6606560c8656ffb272a54917a9aacc0b3e1cb0d",
+        "triangles": 16,
+        "vertices": 48,
+        "samplingM": 0,
+        "halfWidthM": 2.2,
+        "skirtDepthM": 0.5,
+        "colors": true,
+        "textures": 0,
+        "source": "W37 interior shell+roof massing proxy"
+       }
+      ],
+      "attractionIds": [],
+      "budget": {
+       "hlodTrianglesMax": 12000,
+       "note": "W37 interior cell massing proxy; hidden by default (W39 hlod loader), never gates."
+      }
+     }
+    },
+    "stats": {
+     "visualBytes": 113472,
+     "triangles": 844,
+     "colliderBodies": 15,
+     "groundTriangles": 24,
+     "gameplayNodes": 9,
+     "audioGuideStations": 0,
+     "hlodTriangles": 16,
+     "hlodBytes": 3256,
+     "navNodes": 15
+    }
+   },
+   {
+    "id": "w37-hutian-tea",
+    "kind": "interior",
+    "routeId": "full",
+    "title": "壶天茶寮 · 内景",
+    "host": {
+     "routeId": "full",
+     "s": 5457.435,
+     "chunkId": "full-027",
+     "stationId": "hutian",
+     "stationName": "壶天阁",
+     "heroArea": "松石溪桥",
+     "side": -1,
+     "lateralM": 2.2,
+     "rowIndex": 8154
+    },
+    "s": [
+     5457.435,
+     5459.435
+    ],
+    "bounds": {
+     "min": [
+      -1402.318,
+      664.56,
+      -4411.228
+     ],
+     "max": [
+      -1393.774,
+      671.11,
+      -4403.522
+     ]
+    },
+    "contentHash": "7dcdd120ca42c7d3",
+    "localFrame": {
+     "origin": [
+      -1395.749,
+      665.77,
+      -4408.722
+     ],
+     "ux": -0.481,
+     "uz": -0.8767,
+     "vx": -0.8767,
+     "vz": 0.481,
+     "yawRad": -1.069
+    },
+    "roomLocal": {
+     "aMin": -1.86,
+     "aMax": 1.86,
+     "bMin": 0.34,
+     "bMax": 5.26,
+     "floorY": 665.77
+    },
+    "portalId": "w37:portal:w37-hutian-tea",
+    "anchors": {
+     "door": {
+      "id": "anchor:w37-hutian-tea:door",
+      "cellId": "w37-hutian-tea",
+      "role": "door",
+      "position": [
+       -1395.731,
+       665.77,
+       -4408.731
+      ],
+      "yawRad": -1.069
+     },
+     "entry": {
+      "id": "anchor:w37-hutian-tea:entry",
+      "cellId": "w37-hutian-tea",
+      "role": "entry",
+      "position": [
+       -1396.932,
+       665.77,
+       -4408.072
+      ],
+      "yawRad": -1.069
+     },
+     "exit": {
+      "id": "anchor:w37-hutian-tea:exit",
+      "cellId": "w37-hutian-tea",
+      "role": "exit",
+      "position": [
+       -1395.267,
+       665.77,
+       -4408.986
+      ],
+      "yawRad": 2.073
+     },
+     "center": {
+      "id": "anchor:w37-hutian-tea:center",
+      "cellId": "w37-hutian-tea",
+      "role": "center",
+      "position": [
+       -1398.204,
+       667.37,
+       -4407.375
+      ],
+      "yawRad": -1.069
+     },
+     "lookAt": [
+      -1398.204,
+      667.27,
+      -4407.375
+     ],
+     "list": [
+      {
+       "id": "anchor:w37-hutian-tea:door",
+       "cellId": "w37-hutian-tea",
+       "role": "door",
+       "position": [
+        -1395.731,
+        665.77,
+        -4408.731
+       ],
+       "yawRad": -1.069
+      },
+      {
+       "id": "anchor:w37-hutian-tea:entry",
+       "cellId": "w37-hutian-tea",
+       "role": "entry",
+       "position": [
+        -1396.932,
+        665.77,
+        -4408.072
+       ],
+       "yawRad": -1.069
+      },
+      {
+       "id": "anchor:w37-hutian-tea:exit",
+       "cellId": "w37-hutian-tea",
+       "role": "exit",
+       "position": [
+        -1395.267,
+        665.77,
+        -4408.986
+       ],
+       "yawRad": 2.073
+      },
+      {
+       "id": "anchor:w37-hutian-tea:center",
+       "cellId": "w37-hutian-tea",
+       "role": "center",
+       "position": [
+        -1398.204,
+        667.37,
+        -4407.375
+       ],
+       "yawRad": -1.069
+      }
+     ]
+    },
+    "portal": {
+     "id": "w37:portal:w37-hutian-tea",
+     "portalId": "w37-portal-hutian",
+     "kind": "interior-door",
+     "cellId": "w37-hutian-tea",
+     "name": "壶天茶寮",
+     "center": [
+      -1398.204,
+      667.37,
+      -4407.375
+     ],
+     "yawRad": -1.069,
+     "clearWidthM": 1.4,
+     "clearHeightM": 2.3,
+     "passable": true,
+     "anchors": {
+      "door": {
+       "id": "anchor:w37-hutian-tea:door",
+       "cellId": "w37-hutian-tea",
+       "role": "door",
+       "position": [
+        -1395.731,
+        665.77,
+        -4408.731
+       ],
+       "yawRad": -1.069
+      },
+      "entry": {
+       "id": "anchor:w37-hutian-tea:entry",
+       "cellId": "w37-hutian-tea",
+       "role": "entry",
+       "position": [
+        -1396.932,
+        665.77,
+        -4408.072
+       ],
+       "yawRad": -1.069
+      },
+      "exit": {
+       "id": "anchor:w37-hutian-tea:exit",
+       "cellId": "w37-hutian-tea",
+       "role": "exit",
+       "position": [
+        -1395.267,
+        665.77,
+        -4408.986
+       ],
+       "yawRad": 2.073
+      },
+      "center": {
+       "id": "anchor:w37-hutian-tea:center",
+       "cellId": "w37-hutian-tea",
+       "role": "center",
+       "position": [
+        -1398.204,
+        667.37,
+        -4407.375
+       ],
+       "yawRad": -1.069
+      },
+      "lookAt": [
+       -1398.204,
+       667.27,
+       -4407.375
+      ],
+      "list": [
+       {
+        "id": "anchor:w37-hutian-tea:door",
+        "cellId": "w37-hutian-tea",
+        "role": "door",
+        "position": [
+         -1395.731,
+         665.77,
+         -4408.731
+        ],
+        "yawRad": -1.069
+       },
+       {
+        "id": "anchor:w37-hutian-tea:entry",
+        "cellId": "w37-hutian-tea",
+        "role": "entry",
+        "position": [
+         -1396.932,
+         665.77,
+         -4408.072
+        ],
+        "yawRad": -1.069
+       },
+       {
+        "id": "anchor:w37-hutian-tea:exit",
+        "cellId": "w37-hutian-tea",
+        "role": "exit",
+        "position": [
+         -1395.267,
+         665.77,
+         -4408.986
+        ],
+        "yawRad": 2.073
+       },
+       {
+        "id": "anchor:w37-hutian-tea:center",
+        "cellId": "w37-hutian-tea",
+        "role": "center",
+        "position": [
+         -1398.204,
+         667.37,
+         -4407.375
+        ],
+        "yawRad": -1.069
+       }
+      ]
+     },
+     "host": {
+      "routeId": "full",
+      "s": 5457.435,
+      "chunkId": "full-027",
+      "stationId": "hutian"
+     },
+     "sourceRef": {
+      "sourceId": "w37-interior-design",
+      "confidence": "designed",
+      "license": "project-original",
+      "pointer": "world-src/interiors/w37-interiors.design.json#/interiors/w37-hutian-tea"
+     }
+    },
+    "streaming": {
+     "mode": "portal-lease",
+     "anchorKind": "cells",
+     "loadRadiusM": 16,
+     "unloadRadiusM": 24,
+     "layers": [
+      "gameplay",
+      "collision",
+      "navigation",
+      "visual",
+      "audio",
+      "hlod"
+     ],
+     "owner": "w37-interior"
+    },
+    "approach": {
+     "hostS": 5457.435,
+     "side": -1,
+     "lateralM": 2.2,
+     "floorY": 665.77,
+     "doorGround": 665.752,
+     "steps": [],
+     "stepEdgeB": -0.9,
+     "finalGap": 0,
+     "apronHits": 0
+    },
+    "content": {
+     "codex": {
+      "name": "壶天茶寮 · 松萝茶",
+      "category": "w37-interior",
+      "description": "壶天阁前的林间茶寮，以山泉煮松萝。茶烟一起，松风便进了屋。"
+     },
+     "interact": [
+      {
+       "key": "sign",
+       "kind": "inspect",
+       "label": "壶天茶寮 · 竹匾",
+       "prompt": "看匾",
+       "codex": "codex.w37.hutian"
+      },
+      {
+       "key": "tea",
+       "kind": "use",
+       "label": "泥炉砂铫 · 松萝茶",
+       "prompt": "候一壶松萝",
+       "item": "item.w37.tea_hutian",
+       "codex": "codex.w37.hutian_tea"
+      },
+      {
+       "key": "spring",
+       "kind": "inspect",
+       "label": "竹筒引来的壶天泉",
+       "prompt": "听泉",
+       "codex": "codex.w37.hutian_spring"
+      }
+     ],
+     "hear": {
+      "label": "松风 · 壶天泉水声",
+      "text": "竹筒里的泉水滴进石缸，一声一声，配着窗外松涛。"
+     },
+     "quest": {
+      "takeKey": "visa",
+      "visitKey": "visit"
+     }
+    },
+    "description": "壶天阁前一间林间茶寮。松针落在檐角，山泉煮松萝。",
+    "interiorMood": "竹木本色，茶烟与松风；壶天石壁仿佛就在墙外。",
+    "theme": "teahouse",
+    "designLevel": true,
+    "layers": {
+     "visual": {
+      "format": "glb",
+      "schemaVersion": "gltf2",
+      "bytes": 108696,
+      "records": [
+       {
+        "schemaVersion": "gltf2",
+        "url": "interiors/w37-hutian-tea.visual.glb",
+        "bytes": 108696,
+        "sha256": "07ab68c00a2225b8",
+        "sha256Full": "07ab68c00a2225b888b86644c5a260b4e81f9026397f6934f6aadaacbf7923de",
+        "triangles": 808
+       }
+      ],
+      "triangles": 808,
+      "vertices": 2424,
+      "note": "W37 interior room GLB: walls with a real 1.4x2.3 m doorway, roof, furniture, lantern glow; vertex-coloured glTF primitives."
+     },
+     "collision": {
+      "format": "collider-proxy-v1",
+      "bytes": 12022,
+      "records": [
+       {
+        "schemaVersion": "collider-proxy-v1",
+        "url": "interiors/w37-hutian-tea.collider-proxy.json",
+        "bytes": 12022,
+        "sha256": "e443076598b06c76",
+        "sha256Full": "e443076598b06c766496808294f37f5dc7066d3d79f95c9796f3493ccd5ef17d"
+       }
+      ],
+      "proxies": 13,
+      "semanticCounts": {
+       "ground": 1,
+       "solid": 12,
+       "rail": 0,
+       "door": 0,
+       "water": 0,
+       "trigger": 0
+      },
+      "portals": 1,
+      "overlapM": 1.2,
+      "note": "W37 interior combined collider: ground slab + steps + walls (door gap) + ceiling + furniture."
+     },
+     "navigation": {
+      "format": "nav-cell-v1",
+      "bytes": 1811,
+      "records": [
+       {
+        "schemaVersion": "nav-cell-v1",
+        "url": "generated/nav/interior/cells/w37-hutian-tea.nav.json",
+        "bytes": 1811,
+        "sha256": "3d93d235f5a86d9a",
+        "sha256Full": "3d93d235f5a86d9a83e8e99e1471ce4d2f23d39716e5440e05a817a1f6e4948f"
+       }
+      ],
+      "nodes": 15,
+      "edges": 22,
+      "firstNodeId": 0,
+      "lastNodeId": 14,
+      "lanes": [
+       -1.2,
+       0,
+       1.2
+      ]
+     },
+     "gameplay": {
+      "format": "cell-gameplay-v1",
+      "schemaVersion": "cell-gameplay-v1",
+      "bytes": 4053,
+      "records": [
+       {
+        "schemaVersion": "cell-gameplay-v1",
+        "url": "interiors/w37-hutian-tea.gameplay.json",
+        "bytes": 4053,
+        "sha256": "6b0753043d10d1ba",
+        "sha256Full": "6b0753043d10d1ba149bd1e39b7fa9ef629477d2ba49186983f2d921b7764ca7"
+       }
+      ],
+      "nodes": 8,
+      "byCategory": {
+       "see": 4,
+       "hear": 1,
+       "do": 2,
+       "keep": 1
+      },
+      "questStages": 1,
+      "contentRefNodes": 5,
+      "note": "W37 interior cell gameplay index (see/hear/do/keep)."
+     },
+     "audio": {
+      "format": "cell-audio-v1",
+      "schemaVersion": "cell-audio-v1",
+      "bytes": 3779,
+      "records": [
+       {
+        "schemaVersion": "cell-audio-v1",
+        "url": "audio/cells/w37-hutian-tea.audio.json",
+        "bytes": 3779,
+        "sha256": "bc2a07a1258ca236",
+        "sha256Full": "bc2a07a1258ca2360fcc7d08c52825fc0abe16e3da51eb9677a6248899ea2298"
+       }
+      ],
+      "musicSection": "shandao",
+      "musicTitle": "林泉问道",
+      "guideStations": 0,
+      "guidePois": 0,
+      "poems": 0,
+      "activeAmbience": [
+       "wind",
+       "birds",
+       "insects"
+      ],
+      "note": "W37 interior audio plan (cell-audio-v1): music movement + ambience mix + interiorAudio cue."
+     },
+     "hlod": {
+      "format": "hlod-glb-set-v1",
+      "schemaVersion": "cell-hlod-v1",
+      "strategy": "interior-shell-massing-v1",
+      "bytes": 3244,
+      "triangles": 16,
+      "records": [
+       {
+        "schemaVersion": "hlod-cell-massing-v1",
+        "role": "cell-massing",
+        "url": "hlod/cells/w37-hutian-tea.hlod.glb",
+        "bytes": 3244,
+        "sha256": "8fd0d7280358a480",
+        "sha256Full": "8fd0d7280358a48045bc3dbb4eeb1e06ed920476074e9005d7c7a79e2df644da",
+        "triangles": 16,
+        "vertices": 48,
+        "samplingM": 0,
+        "halfWidthM": 2.2,
+        "skirtDepthM": 0.5,
+        "colors": true,
+        "textures": 0,
+        "source": "W37 interior shell+roof massing proxy"
+       }
+      ],
+      "attractionIds": [],
+      "budget": {
+       "hlodTrianglesMax": 12000,
+       "note": "W37 interior cell massing proxy; hidden by default (W39 hlod loader), never gates."
+      }
+     }
+    },
+    "stats": {
+     "visualBytes": 108696,
+     "triangles": 808,
+     "colliderBodies": 13,
+     "groundTriangles": 12,
+     "gameplayNodes": 8,
+     "audioGuideStations": 0,
+     "hlodTriangles": 16,
+     "hlodBytes": 3244,
+     "navNodes": 15
+    }
+   },
+   {
+    "id": "w37-yunbu-tea",
+    "kind": "interior",
+    "routeId": "full",
+    "title": "云步茶亭 · 内景",
+    "host": {
+     "routeId": "full",
+     "s": 7026.337,
+     "chunkId": "full-036",
+     "stationId": "yunbuqiao",
+     "stationName": "云步桥",
+     "heroArea": "松石溪桥",
+     "side": 1,
+     "lateralM": 2.2,
+     "rowIndex": 12452
+    },
+    "s": [
+     7026.337,
+     7028.337
+    ],
+    "bounds": {
+     "min": [
+      -1593.448,
+      896.24,
+      -5676.178
+     ],
+     "max": [
+      -1584.876,
+      902.79,
+      -5668.349
+     ]
+    },
+    "contentHash": "153e0d89e1bdffac",
+    "localFrame": {
+     "origin": [
+      -1591.416,
+      897.45,
+      -5670.827
+     ],
+     "ux": -0.5141,
+     "uz": -0.8577,
+     "vx": 0.8577,
+     "vz": -0.5141,
+     "yawRad": 2.111
+    },
+    "roomLocal": {
+     "aMin": -1.86,
+     "aMax": 1.86,
+     "bMin": 0.34,
+     "bMax": 5.26,
+     "floorY": 897.45
+    },
+    "portalId": "w37:portal:w37-yunbu-tea",
+    "anchors": {
+     "door": {
+      "id": "anchor:w37-yunbu-tea:door",
+      "cellId": "w37-yunbu-tea",
+      "role": "door",
+      "position": [
+       -1591.433,
+       897.45,
+       -5670.817
+      ],
+      "yawRad": 2.111
+     },
+     "entry": {
+      "id": "anchor:w37-yunbu-tea:entry",
+      "cellId": "w37-yunbu-tea",
+      "role": "entry",
+      "position": [
+       -1590.258,
+       897.45,
+       -5671.521
+      ],
+      "yawRad": 2.111
+     },
+     "exit": {
+      "id": "anchor:w37-yunbu-tea:exit",
+      "cellId": "w37-yunbu-tea",
+      "role": "exit",
+      "position": [
+       -1591.888,
+       897.45,
+       -5670.544
+      ],
+      "yawRad": 5.252
+     },
+     "center": {
+      "id": "anchor:w37-yunbu-tea:center",
+      "cellId": "w37-yunbu-tea",
+      "role": "center",
+      "position": [
+       -1589.014,
+       899.05,
+       -5672.267
+      ],
+      "yawRad": 2.111
+     },
+     "lookAt": [
+      -1589.014,
+      898.95,
+      -5672.267
+     ],
+     "list": [
+      {
+       "id": "anchor:w37-yunbu-tea:door",
+       "cellId": "w37-yunbu-tea",
+       "role": "door",
+       "position": [
+        -1591.433,
+        897.45,
+        -5670.817
+       ],
+       "yawRad": 2.111
+      },
+      {
+       "id": "anchor:w37-yunbu-tea:entry",
+       "cellId": "w37-yunbu-tea",
+       "role": "entry",
+       "position": [
+        -1590.258,
+        897.45,
+        -5671.521
+       ],
+       "yawRad": 2.111
+      },
+      {
+       "id": "anchor:w37-yunbu-tea:exit",
+       "cellId": "w37-yunbu-tea",
+       "role": "exit",
+       "position": [
+        -1591.888,
+        897.45,
+        -5670.544
+       ],
+       "yawRad": 5.252
+      },
+      {
+       "id": "anchor:w37-yunbu-tea:center",
+       "cellId": "w37-yunbu-tea",
+       "role": "center",
+       "position": [
+        -1589.014,
+        899.05,
+        -5672.267
+       ],
+       "yawRad": 2.111
+      }
+     ]
+    },
+    "portal": {
+     "id": "w37:portal:w37-yunbu-tea",
+     "portalId": "w37-portal-yunbu",
+     "kind": "interior-door",
+     "cellId": "w37-yunbu-tea",
+     "name": "云步茶亭",
+     "center": [
+      -1589.014,
+      899.05,
+      -5672.267
+     ],
+     "yawRad": 2.111,
+     "clearWidthM": 1.4,
+     "clearHeightM": 2.3,
+     "passable": true,
+     "anchors": {
+      "door": {
+       "id": "anchor:w37-yunbu-tea:door",
+       "cellId": "w37-yunbu-tea",
+       "role": "door",
+       "position": [
+        -1591.433,
+        897.45,
+        -5670.817
+       ],
+       "yawRad": 2.111
+      },
+      "entry": {
+       "id": "anchor:w37-yunbu-tea:entry",
+       "cellId": "w37-yunbu-tea",
+       "role": "entry",
+       "position": [
+        -1590.258,
+        897.45,
+        -5671.521
+       ],
+       "yawRad": 2.111
+      },
+      "exit": {
+       "id": "anchor:w37-yunbu-tea:exit",
+       "cellId": "w37-yunbu-tea",
+       "role": "exit",
+       "position": [
+        -1591.888,
+        897.45,
+        -5670.544
+       ],
+       "yawRad": 5.252
+      },
+      "center": {
+       "id": "anchor:w37-yunbu-tea:center",
+       "cellId": "w37-yunbu-tea",
+       "role": "center",
+       "position": [
+        -1589.014,
+        899.05,
+        -5672.267
+       ],
+       "yawRad": 2.111
+      },
+      "lookAt": [
+       -1589.014,
+       898.95,
+       -5672.267
+      ],
+      "list": [
+       {
+        "id": "anchor:w37-yunbu-tea:door",
+        "cellId": "w37-yunbu-tea",
+        "role": "door",
+        "position": [
+         -1591.433,
+         897.45,
+         -5670.817
+        ],
+        "yawRad": 2.111
+       },
+       {
+        "id": "anchor:w37-yunbu-tea:entry",
+        "cellId": "w37-yunbu-tea",
+        "role": "entry",
+        "position": [
+         -1590.258,
+         897.45,
+         -5671.521
+        ],
+        "yawRad": 2.111
+       },
+       {
+        "id": "anchor:w37-yunbu-tea:exit",
+        "cellId": "w37-yunbu-tea",
+        "role": "exit",
+        "position": [
+         -1591.888,
+         897.45,
+         -5670.544
+        ],
+        "yawRad": 5.252
+       },
+       {
+        "id": "anchor:w37-yunbu-tea:center",
+        "cellId": "w37-yunbu-tea",
+        "role": "center",
+        "position": [
+         -1589.014,
+         899.05,
+         -5672.267
+        ],
+        "yawRad": 2.111
+       }
+      ]
+     },
+     "host": {
+      "routeId": "full",
+      "s": 7026.337,
+      "chunkId": "full-036",
+      "stationId": "yunbuqiao"
+     },
+     "sourceRef": {
+      "sourceId": "w37-interior-design",
+      "confidence": "designed",
+      "license": "project-original",
+      "pointer": "world-src/interiors/w37-interiors.design.json#/interiors/w37-yunbu-tea"
+     }
+    },
+    "streaming": {
+     "mode": "portal-lease",
+     "anchorKind": "cells",
+     "loadRadiusM": 16,
+     "unloadRadiusM": 24,
+     "layers": [
+      "gameplay",
+      "collision",
+      "navigation",
+      "visual",
+      "audio",
+      "hlod"
+     ],
+     "owner": "w37-interior"
+    },
+    "approach": {
+     "hostS": 7026.337,
+     "side": 1,
+     "lateralM": 2.2,
+     "floorY": 897.45,
+     "doorGround": 897.434,
+     "steps": [],
+     "stepEdgeB": -0.9,
+     "finalGap": 0,
+     "apronHits": 0
+    },
+    "content": {
+     "codex": {
+      "name": "云步茶亭 · 云步山泉",
+      "category": "w37-interior",
+      "description": "云步桥头茶亭，取桥下泉水烹茶。水声从窗缝里进来，茶汤里晃着半座泰山的影子。"
+     },
+     "interact": [
+      {
+       "key": "sign",
+       "kind": "inspect",
+       "label": "云步茶亭 · 木匾",
+       "prompt": "看匾",
+       "codex": "codex.w37.yunbu"
+      },
+      {
+       "key": "tea",
+       "kind": "use",
+       "label": "石案 · 云步山泉",
+       "prompt": "饮一盏山泉",
+       "item": "item.w37.tea_yunbu",
+       "codex": "codex.w37.yunbu_spring"
+      },
+      {
+       "key": "view",
+       "kind": "inspect",
+       "label": "临瀑窗 · 云步桥水声",
+       "prompt": "临窗听瀑",
+       "codex": "codex.w37.yunbu_view"
+      }
+     ],
+     "hear": {
+      "label": "云步桥瀑布 · 茶盏轻响",
+      "text": "窗外云步桥的去水声一阵紧一阵松，茶盏在石案上跟着轻轻发颤。"
+     },
+     "quest": {
+      "takeKey": "visa",
+      "visitKey": "visit"
+     }
+    },
+    "description": "云步桥头一间小茶亭，窗外是云步桥的飞瀑。茶汤里映着山色。",
+    "interiorMood": "临崖小榭，半边朝山；石案上摆着一碗云步山泉。",
+    "theme": "teahouse",
+    "designLevel": true,
+    "layers": {
+     "visual": {
+      "format": "glb",
+      "schemaVersion": "gltf2",
+      "bytes": 97596,
+      "records": [
+       {
+        "schemaVersion": "gltf2",
+        "url": "interiors/w37-yunbu-tea.visual.glb",
+        "bytes": 97596,
+        "sha256": "fbc1c6b058a43810",
+        "sha256Full": "fbc1c6b058a43810b4e23cb22e2062b59b04df978491035575ad8bdff1891910",
+        "triangles": 724
+       }
+      ],
+      "triangles": 724,
+      "vertices": 2172,
+      "note": "W37 interior room GLB: walls with a real 1.4x2.3 m doorway, roof, furniture, lantern glow; vertex-coloured glTF primitives."
+     },
+     "collision": {
+      "format": "collider-proxy-v1",
+      "bytes": 11225,
+      "records": [
+       {
+        "schemaVersion": "collider-proxy-v1",
+        "url": "interiors/w37-yunbu-tea.collider-proxy.json",
+        "bytes": 11225,
+        "sha256": "c0f60063b29d206f",
+        "sha256Full": "c0f60063b29d206f0661a1953ff623073cf5b0db2b61bd7163013b9ab58ccb8a"
+       }
+      ],
+      "proxies": 12,
+      "semanticCounts": {
+       "ground": 1,
+       "solid": 11,
+       "rail": 0,
+       "door": 0,
+       "water": 0,
+       "trigger": 0
+      },
+      "portals": 1,
+      "overlapM": 1.2,
+      "note": "W37 interior combined collider: ground slab + steps + walls (door gap) + ceiling + furniture."
+     },
+     "navigation": {
+      "format": "nav-cell-v1",
+      "bytes": 1808,
+      "records": [
+       {
+        "schemaVersion": "nav-cell-v1",
+        "url": "generated/nav/interior/cells/w37-yunbu-tea.nav.json",
+        "bytes": 1808,
+        "sha256": "9189586618716e04",
+        "sha256Full": "9189586618716e04dce6c06528e00a24d61a894c145ef539194d6470b421a122"
+       }
+      ],
+      "nodes": 15,
+      "edges": 22,
+      "firstNodeId": 0,
+      "lastNodeId": 14,
+      "lanes": [
+       -1.2,
+       0,
+       1.2
+      ]
+     },
+     "gameplay": {
+      "format": "cell-gameplay-v1",
+      "schemaVersion": "cell-gameplay-v1",
+      "bytes": 4061,
+      "records": [
+       {
+        "schemaVersion": "cell-gameplay-v1",
+        "url": "interiors/w37-yunbu-tea.gameplay.json",
+        "bytes": 4061,
+        "sha256": "85faf693cd63d142",
+        "sha256Full": "85faf693cd63d142278a6ae355d3f6ea81951feaf2c0be421a7afd3fbccc3593"
+       }
+      ],
+      "nodes": 8,
+      "byCategory": {
+       "see": 4,
+       "hear": 1,
+       "do": 2,
+       "keep": 1
+      },
+      "questStages": 1,
+      "contentRefNodes": 5,
+      "note": "W37 interior cell gameplay index (see/hear/do/keep)."
+     },
+     "audio": {
+      "format": "cell-audio-v1",
+      "schemaVersion": "cell-audio-v1",
+      "bytes": 3814,
+      "records": [
+       {
+        "schemaVersion": "cell-audio-v1",
+        "url": "audio/cells/w37-yunbu-tea.audio.json",
+        "bytes": 3814,
+        "sha256": "416ed2ed0ef8650e",
+        "sha256Full": "416ed2ed0ef8650e1550403b1afd9386b2b0707c4fa951e4e1ac68c817cb4133"
+       }
+      ],
+      "musicSection": "yunti",
+      "musicTitle": "云梯天险",
+      "guideStations": 0,
+      "guidePois": 0,
+      "poems": 0,
+      "activeAmbience": [
+       "wind",
+       "birds",
+       "stream",
+       "waterfall"
+      ],
+      "note": "W37 interior audio plan (cell-audio-v1): music movement + ambience mix + interiorAudio cue."
+     },
+     "hlod": {
+      "format": "hlod-glb-set-v1",
+      "schemaVersion": "cell-hlod-v1",
+      "strategy": "interior-shell-massing-v1",
+      "bytes": 3236,
+      "triangles": 16,
+      "records": [
+       {
+        "schemaVersion": "hlod-cell-massing-v1",
+        "role": "cell-massing",
+        "url": "hlod/cells/w37-yunbu-tea.hlod.glb",
+        "bytes": 3236,
+        "sha256": "facde4b7a79469a4",
+        "sha256Full": "facde4b7a79469a435b67bfd87b91a639f4d60624277fd2f549d9a4cf262607c",
+        "triangles": 16,
+        "vertices": 48,
+        "samplingM": 0,
+        "halfWidthM": 2.2,
+        "skirtDepthM": 0.5,
+        "colors": true,
+        "textures": 0,
+        "source": "W37 interior shell+roof massing proxy"
+       }
+      ],
+      "attractionIds": [],
+      "budget": {
+       "hlodTrianglesMax": 12000,
+       "note": "W37 interior cell massing proxy; hidden by default (W39 hlod loader), never gates."
+      }
+     }
+    },
+    "stats": {
+     "visualBytes": 97596,
+     "triangles": 724,
+     "colliderBodies": 12,
+     "groundTriangles": 12,
+     "gameplayNodes": 8,
+     "audioGuideStations": 0,
+     "hlodTriangles": 16,
+     "hlodBytes": 3236,
+     "navNodes": 15
+    }
+   },
+   {
+    "id": "w37-tianjie-inn",
+    "kind": "interior",
+    "routeId": "full",
+    "title": "天街客舍 · 内景",
+    "host": {
+     "routeId": "full",
+     "s": 8849.662,
+     "chunkId": "full-059",
+     "stationId": "tianjie",
+     "stationName": "天街",
+     "heroArea": "天门天街",
+     "side": -1,
+     "lateralM": 2.2,
+     "rowIndex": 20437
+    },
+    "s": [
+     8849.662,
+     8851.662
+    ],
+    "bounds": {
+     "min": [
+      -2139.459,
+      1456.31,
+      -6768.382
+     ],
+     "max": [
+      -2131.331,
+      1462.86,
+      -6759.797
+     ]
+    },
+    "contentHash": "3bddf7151bbe5718",
+    "localFrame": {
+     "origin": [
+      -2133.766,
+      1457.52,
+      -6761.957
+     ],
+     "ux": 0.805,
+     "uz": -0.5933,
+     "vx": -0.5933,
+     "vz": -0.805,
+     "yawRad": -2.506
+    },
+    "roomLocal": {
+     "aMin": -1.86,
+     "aMax": 1.86,
+     "bMin": 0.34,
+     "bMax": 5.26,
+     "floorY": 1457.52
+    },
+    "portalId": "w37:portal:w37-tianjie-inn",
+    "anchors": {
+     "door": {
+      "id": "anchor:w37-tianjie-inn:door",
+      "cellId": "w37-tianjie-inn",
+      "role": "door",
+      "position": [
+       -2133.754,
+       1457.52,
+       -6761.941
+      ],
+      "yawRad": -2.506
+     },
+     "entry": {
+      "id": "anchor:w37-tianjie-inn:entry",
+      "cellId": "w37-tianjie-inn",
+      "role": "entry",
+      "position": [
+       -2134.567,
+       1457.52,
+       -6763.044
+      ],
+      "yawRad": -2.506
+     },
+     "exit": {
+      "id": "anchor:w37-tianjie-inn:exit",
+      "cellId": "w37-tianjie-inn",
+      "role": "exit",
+      "position": [
+       -2133.44,
+       1457.52,
+       -6761.514
+      ],
+      "yawRad": 0.635
+     },
+     "center": {
+      "id": "anchor:w37-tianjie-inn:center",
+      "cellId": "w37-tianjie-inn",
+      "role": "center",
+      "position": [
+       -2135.427,
+       1459.12,
+       -6764.211
+      ],
+      "yawRad": -2.506
+     },
+     "lookAt": [
+      -2135.427,
+      1459.02,
+      -6764.211
+     ],
+     "list": [
+      {
+       "id": "anchor:w37-tianjie-inn:door",
+       "cellId": "w37-tianjie-inn",
+       "role": "door",
+       "position": [
+        -2133.754,
+        1457.52,
+        -6761.941
+       ],
+       "yawRad": -2.506
+      },
+      {
+       "id": "anchor:w37-tianjie-inn:entry",
+       "cellId": "w37-tianjie-inn",
+       "role": "entry",
+       "position": [
+        -2134.567,
+        1457.52,
+        -6763.044
+       ],
+       "yawRad": -2.506
+      },
+      {
+       "id": "anchor:w37-tianjie-inn:exit",
+       "cellId": "w37-tianjie-inn",
+       "role": "exit",
+       "position": [
+        -2133.44,
+        1457.52,
+        -6761.514
+       ],
+       "yawRad": 0.635
+      },
+      {
+       "id": "anchor:w37-tianjie-inn:center",
+       "cellId": "w37-tianjie-inn",
+       "role": "center",
+       "position": [
+        -2135.427,
+        1459.12,
+        -6764.211
+       ],
+       "yawRad": -2.506
+      }
+     ]
+    },
+    "portal": {
+     "id": "w37:portal:w37-tianjie-inn",
+     "portalId": "w37-portal-tianjie",
+     "kind": "interior-door",
+     "cellId": "w37-tianjie-inn",
+     "name": "天街客舍",
+     "center": [
+      -2135.427,
+      1459.12,
+      -6764.211
+     ],
+     "yawRad": -2.506,
+     "clearWidthM": 1.4,
+     "clearHeightM": 2.3,
+     "passable": true,
+     "anchors": {
+      "door": {
+       "id": "anchor:w37-tianjie-inn:door",
+       "cellId": "w37-tianjie-inn",
+       "role": "door",
+       "position": [
+        -2133.754,
+        1457.52,
+        -6761.941
+       ],
+       "yawRad": -2.506
+      },
+      "entry": {
+       "id": "anchor:w37-tianjie-inn:entry",
+       "cellId": "w37-tianjie-inn",
+       "role": "entry",
+       "position": [
+        -2134.567,
+        1457.52,
+        -6763.044
+       ],
+       "yawRad": -2.506
+      },
+      "exit": {
+       "id": "anchor:w37-tianjie-inn:exit",
+       "cellId": "w37-tianjie-inn",
+       "role": "exit",
+       "position": [
+        -2133.44,
+        1457.52,
+        -6761.514
+       ],
+       "yawRad": 0.635
+      },
+      "center": {
+       "id": "anchor:w37-tianjie-inn:center",
+       "cellId": "w37-tianjie-inn",
+       "role": "center",
+       "position": [
+        -2135.427,
+        1459.12,
+        -6764.211
+       ],
+       "yawRad": -2.506
+      },
+      "lookAt": [
+       -2135.427,
+       1459.02,
+       -6764.211
+      ],
+      "list": [
+       {
+        "id": "anchor:w37-tianjie-inn:door",
+        "cellId": "w37-tianjie-inn",
+        "role": "door",
+        "position": [
+         -2133.754,
+         1457.52,
+         -6761.941
+        ],
+        "yawRad": -2.506
+       },
+       {
+        "id": "anchor:w37-tianjie-inn:entry",
+        "cellId": "w37-tianjie-inn",
+        "role": "entry",
+        "position": [
+         -2134.567,
+         1457.52,
+         -6763.044
+        ],
+        "yawRad": -2.506
+       },
+       {
+        "id": "anchor:w37-tianjie-inn:exit",
+        "cellId": "w37-tianjie-inn",
+        "role": "exit",
+        "position": [
+         -2133.44,
+         1457.52,
+         -6761.514
+        ],
+        "yawRad": 0.635
+       },
+       {
+        "id": "anchor:w37-tianjie-inn:center",
+        "cellId": "w37-tianjie-inn",
+        "role": "center",
+        "position": [
+         -2135.427,
+         1459.12,
+         -6764.211
+        ],
+        "yawRad": -2.506
+       }
+      ]
+     },
+     "host": {
+      "routeId": "full",
+      "s": 8849.662,
+      "chunkId": "full-059",
+      "stationId": "tianjie"
+     },
+     "sourceRef": {
+      "sourceId": "w37-interior-design",
+      "confidence": "designed",
+      "license": "project-original",
+      "pointer": "world-src/interiors/w37-interiors.design.json#/interiors/w37-tianjie-inn"
+     }
+    },
+    "streaming": {
+     "mode": "portal-lease",
+     "anchorKind": "cells",
+     "loadRadiusM": 16,
+     "unloadRadiusM": 24,
+     "layers": [
+      "gameplay",
+      "collision",
+      "navigation",
+      "visual",
+      "audio",
+      "hlod"
+     ],
+     "owner": "w37-interior"
+    },
+    "approach": {
+     "hostS": 8849.662,
+     "side": -1,
+     "lateralM": 2.2,
+     "floorY": 1457.52,
+     "doorGround": 1457.484,
+     "steps": [],
+     "stepEdgeB": -0.9,
+     "finalGap": 0.02,
+     "apronHits": 0
+    },
+    "content": {
+     "codex": {
+      "name": "天街客舍 · 宿帖",
+      "category": "w37-interior",
+      "description": "天街中段的一间客舍。木榻一张、炭盆一只、檐下一盏风灯。宿帖上写着：山高风大，且住为佳。"
+     },
+     "interact": [
+      {
+       "key": "sign",
+       "kind": "inspect",
+       "label": "天街客舍 · 门匾",
+       "prompt": "看匾",
+       "codex": "codex.w37.tianjie"
+      },
+      {
+       "key": "rest",
+       "kind": "use",
+       "label": "木榻 · 天街宿帖",
+       "prompt": "在宿帖上留名",
+       "item": "item.w37.inn_note",
+       "codex": "codex.w37.tianjie_rest"
+      },
+      {
+       "key": "lantern",
+       "kind": "inspect",
+       "label": "檐下风灯",
+       "prompt": "看灯",
+       "codex": "codex.w37.tianjie_lantern"
+      }
+     ],
+     "hear": {
+      "label": "天街风声 · 檐铃",
+      "text": "风从天街口灌进来，檐铃响成一片；炭盆里噼啪轻响。"
+     },
+     "quest": {
+      "takeKey": "visa",
+      "visitKey": "visit"
+     }
+    },
+    "description": "天街中段的一间客舍。风大，灯暖；赶路的人在这里歇脚，饮一碗热汤。",
+    "interiorMood": "红漆木榻、暖灯一盏；窗外天街风声与远处人语。",
+    "theme": "inn",
+    "designLevel": true,
+    "layers": {
+     "visual": {
+      "format": "glb",
+      "schemaVersion": "gltf2",
+      "bytes": 107120,
+      "records": [
+       {
+        "schemaVersion": "gltf2",
+        "url": "interiors/w37-tianjie-inn.visual.glb",
+        "bytes": 107120,
+        "sha256": "52ac604dc7c8083a",
+        "sha256Full": "52ac604dc7c8083ad02661667eb6c2ab3cf8709119469e696ab14ab4ca666474",
+        "triangles": 796
+       }
+      ],
+      "triangles": 796,
+      "vertices": 2388,
+      "note": "W37 interior room GLB: walls with a real 1.4x2.3 m doorway, roof, furniture, lantern glow; vertex-coloured glTF primitives."
+     },
+     "collision": {
+      "format": "collider-proxy-v1",
+      "bytes": 12163,
+      "records": [
+       {
+        "schemaVersion": "collider-proxy-v1",
+        "url": "interiors/w37-tianjie-inn.collider-proxy.json",
+        "bytes": 12163,
+        "sha256": "9d2c1746e48afe10",
+        "sha256Full": "9d2c1746e48afe10bd60931b37b94875133662f20cca87e892cb2c2ec045b2c0"
+       }
+      ],
+      "proxies": 13,
+      "semanticCounts": {
+       "ground": 1,
+       "solid": 12,
+       "rail": 0,
+       "door": 0,
+       "water": 0,
+       "trigger": 0
+      },
+      "portals": 1,
+      "overlapM": 1.2,
+      "note": "W37 interior combined collider: ground slab + steps + walls (door gap) + ceiling + furniture."
+     },
+     "navigation": {
+      "format": "nav-cell-v1",
+      "bytes": 1824,
+      "records": [
+       {
+        "schemaVersion": "nav-cell-v1",
+        "url": "generated/nav/interior/cells/w37-tianjie-inn.nav.json",
+        "bytes": 1824,
+        "sha256": "2f0412ec27230e2a",
+        "sha256Full": "2f0412ec27230e2a952b08a896576c2a936a4814d0ac90a784836f0977e07645"
+       }
+      ],
+      "nodes": 15,
+      "edges": 22,
+      "firstNodeId": 0,
+      "lastNodeId": 14,
+      "lanes": [
+       -1.2,
+       0,
+       1.2
+      ]
+     },
+     "gameplay": {
+      "format": "cell-gameplay-v1",
+      "schemaVersion": "cell-gameplay-v1",
+      "bytes": 4055,
+      "records": [
+       {
+        "schemaVersion": "cell-gameplay-v1",
+        "url": "interiors/w37-tianjie-inn.gameplay.json",
+        "bytes": 4055,
+        "sha256": "0bc3d75085f25c22",
+        "sha256Full": "0bc3d75085f25c2292839a665b0c25849b2d7f3b8e5b34e1342028f300db03a7"
+       }
+      ],
+      "nodes": 8,
+      "byCategory": {
+       "see": 4,
+       "hear": 1,
+       "do": 2,
+       "keep": 1
+      },
+      "questStages": 1,
+      "contentRefNodes": 5,
+      "note": "W37 interior cell gameplay index (see/hear/do/keep)."
+     },
+     "audio": {
+      "format": "cell-audio-v1",
+      "schemaVersion": "cell-audio-v1",
+      "bytes": 3792,
+      "records": [
+       {
+        "schemaVersion": "cell-audio-v1",
+        "url": "audio/cells/w37-tianjie-inn.audio.json",
+        "bytes": 3792,
+        "sha256": "9cdffbc7e4416fab",
+        "sha256Full": "9cdffbc7e4416fabfc97e4171151f646932421d4d8796837dc15de24d33a5c36"
+       }
+      ],
+      "musicSection": "tiandao",
+      "musicTitle": "天街云阙",
+      "guideStations": 0,
+      "guidePois": 0,
+      "poems": 0,
+      "activeAmbience": [
+       "wind",
+       "birds",
+       "market"
+      ],
+      "note": "W37 interior audio plan (cell-audio-v1): music movement + ambience mix + interiorAudio cue."
+     },
+     "hlod": {
+      "format": "hlod-glb-set-v1",
+      "schemaVersion": "cell-hlod-v1",
+      "strategy": "interior-shell-massing-v1",
+      "bytes": 3248,
+      "triangles": 16,
+      "records": [
+       {
+        "schemaVersion": "hlod-cell-massing-v1",
+        "role": "cell-massing",
+        "url": "hlod/cells/w37-tianjie-inn.hlod.glb",
+        "bytes": 3248,
+        "sha256": "182aa326330fe923",
+        "sha256Full": "182aa326330fe9231e4ba6e0afd736f085a1849c1a4d4499ac07f3e14fb107f0",
+        "triangles": 16,
+        "vertices": 48,
+        "samplingM": 0,
+        "halfWidthM": 2.2,
+        "skirtDepthM": 0.5,
+        "colors": true,
+        "textures": 0,
+        "source": "W37 interior shell+roof massing proxy"
+       }
+      ],
+      "attractionIds": [],
+      "budget": {
+       "hlodTrianglesMax": 12000,
+       "note": "W37 interior cell massing proxy; hidden by default (W39 hlod loader), never gates."
+      }
+     }
+    },
+    "stats": {
+     "visualBytes": 107120,
+     "triangles": 796,
+     "colliderBodies": 13,
+     "groundTriangles": 12,
+     "gameplayNodes": 8,
+     "audioGuideStations": 0,
+     "hlodTriangles": 16,
+     "hlodBytes": 3248,
+     "navNodes": 15
+    }
+   },
+   {
+    "id": "w37-yuhuang-hall",
+    "kind": "interior",
+    "routeId": "full",
+    "title": "玉皇殿 · 内景",
+    "host": {
+     "routeId": "full",
+     "s": 9594.935,
+     "chunkId": "full-063",
+     "stationId": "yuhuangding",
+     "stationName": "玉皇顶",
+     "heroArea": "岱顶",
+     "side": -1,
+     "lateralM": 2.2,
+     "rowIndex": 21943
+    },
+    "s": [
+     9594.935,
+     9596.935
+    ],
+    "bounds": {
+     "min": [
+      -1906.424,
+      1531.56,
+      -6952.996
+     ],
+     "max": [
+      -1899.549,
+      1538.11,
+      -6944.818
+     ]
+    },
+    "contentHash": "3f9f13fa5bb3f03a",
+    "localFrame": {
+     "origin": [
+      -1903.791,
+      1532.77,
+      -6946.434
+     ],
+     "ux": 0.9578,
+     "uz": 0.2873,
+     "vx": 0.2873,
+     "vz": -0.9578,
+     "yawRad": 2.85
+    },
+    "roomLocal": {
+     "aMin": -1.86,
+     "aMax": 1.86,
+     "bMin": 0.34,
+     "bMax": 5.26,
+     "floorY": 1532.77
+    },
+    "portalId": "w37:portal:w37-yuhuang-hall",
+    "anchors": {
+     "door": {
+      "id": "anchor:w37-yuhuang-hall:door",
+      "cellId": "w37-yuhuang-hall",
+      "role": "door",
+      "position": [
+       -1903.797,
+       1532.77,
+       -6946.415
+      ],
+      "yawRad": 2.85
+     },
+     "entry": {
+      "id": "anchor:w37-yuhuang-hall:entry",
+      "cellId": "w37-yuhuang-hall",
+      "role": "entry",
+      "position": [
+       -1903.403,
+       1532.77,
+       -6947.727
+      ],
+      "yawRad": 2.85
+     },
+     "exit": {
+      "id": "anchor:w37-yuhuang-hall:exit",
+      "cellId": "w37-yuhuang-hall",
+      "role": "exit",
+      "position": [
+       -1903.949,
+       1532.77,
+       -6945.907
+      ],
+      "yawRad": 5.992
+     },
+     "center": {
+      "id": "anchor:w37-yuhuang-hall:center",
+      "cellId": "w37-yuhuang-hall",
+      "role": "center",
+      "position": [
+       -1902.986,
+       1534.37,
+       -6949.116
+      ],
+      "yawRad": 2.85
+     },
+     "lookAt": [
+      -1902.986,
+      1534.27,
+      -6949.116
+     ],
+     "list": [
+      {
+       "id": "anchor:w37-yuhuang-hall:door",
+       "cellId": "w37-yuhuang-hall",
+       "role": "door",
+       "position": [
+        -1903.797,
+        1532.77,
+        -6946.415
+       ],
+       "yawRad": 2.85
+      },
+      {
+       "id": "anchor:w37-yuhuang-hall:entry",
+       "cellId": "w37-yuhuang-hall",
+       "role": "entry",
+       "position": [
+        -1903.403,
+        1532.77,
+        -6947.727
+       ],
+       "yawRad": 2.85
+      },
+      {
+       "id": "anchor:w37-yuhuang-hall:exit",
+       "cellId": "w37-yuhuang-hall",
+       "role": "exit",
+       "position": [
+        -1903.949,
+        1532.77,
+        -6945.907
+       ],
+       "yawRad": 5.992
+      },
+      {
+       "id": "anchor:w37-yuhuang-hall:center",
+       "cellId": "w37-yuhuang-hall",
+       "role": "center",
+       "position": [
+        -1902.986,
+        1534.37,
+        -6949.116
+       ],
+       "yawRad": 2.85
+      }
+     ]
+    },
+    "portal": {
+     "id": "w37:portal:w37-yuhuang-hall",
+     "portalId": "w37-portal-yuhuang",
+     "kind": "interior-door",
+     "cellId": "w37-yuhuang-hall",
+     "name": "玉皇殿",
+     "center": [
+      -1902.986,
+      1534.37,
+      -6949.116
+     ],
+     "yawRad": 2.85,
+     "clearWidthM": 1.4,
+     "clearHeightM": 2.3,
+     "passable": true,
+     "anchors": {
+      "door": {
+       "id": "anchor:w37-yuhuang-hall:door",
+       "cellId": "w37-yuhuang-hall",
+       "role": "door",
+       "position": [
+        -1903.797,
+        1532.77,
+        -6946.415
+       ],
+       "yawRad": 2.85
+      },
+      "entry": {
+       "id": "anchor:w37-yuhuang-hall:entry",
+       "cellId": "w37-yuhuang-hall",
+       "role": "entry",
+       "position": [
+        -1903.403,
+        1532.77,
+        -6947.727
+       ],
+       "yawRad": 2.85
+      },
+      "exit": {
+       "id": "anchor:w37-yuhuang-hall:exit",
+       "cellId": "w37-yuhuang-hall",
+       "role": "exit",
+       "position": [
+        -1903.949,
+        1532.77,
+        -6945.907
+       ],
+       "yawRad": 5.992
+      },
+      "center": {
+       "id": "anchor:w37-yuhuang-hall:center",
+       "cellId": "w37-yuhuang-hall",
+       "role": "center",
+       "position": [
+        -1902.986,
+        1534.37,
+        -6949.116
+       ],
+       "yawRad": 2.85
+      },
+      "lookAt": [
+       -1902.986,
+       1534.27,
+       -6949.116
+      ],
+      "list": [
+       {
+        "id": "anchor:w37-yuhuang-hall:door",
+        "cellId": "w37-yuhuang-hall",
+        "role": "door",
+        "position": [
+         -1903.797,
+         1532.77,
+         -6946.415
+        ],
+        "yawRad": 2.85
+       },
+       {
+        "id": "anchor:w37-yuhuang-hall:entry",
+        "cellId": "w37-yuhuang-hall",
+        "role": "entry",
+        "position": [
+         -1903.403,
+         1532.77,
+         -6947.727
+        ],
+        "yawRad": 2.85
+       },
+       {
+        "id": "anchor:w37-yuhuang-hall:exit",
+        "cellId": "w37-yuhuang-hall",
+        "role": "exit",
+        "position": [
+         -1903.949,
+         1532.77,
+         -6945.907
+        ],
+        "yawRad": 5.992
+       },
+       {
+        "id": "anchor:w37-yuhuang-hall:center",
+        "cellId": "w37-yuhuang-hall",
+        "role": "center",
+        "position": [
+         -1902.986,
+         1534.37,
+         -6949.116
+        ],
+        "yawRad": 2.85
+       }
+      ]
+     },
+     "host": {
+      "routeId": "full",
+      "s": 9594.935,
+      "chunkId": "full-063",
+      "stationId": "yuhuangding"
+     },
+     "sourceRef": {
+      "sourceId": "w37-interior-design",
+      "confidence": "designed",
+      "license": "project-original",
+      "pointer": "world-src/interiors/w37-interiors.design.json#/interiors/w37-yuhuang-hall"
+     }
+    },
+    "streaming": {
+     "mode": "portal-lease",
+     "anchorKind": "cells",
+     "loadRadiusM": 16,
+     "unloadRadiusM": 24,
+     "layers": [
+      "gameplay",
+      "collision",
+      "navigation",
+      "visual",
+      "audio",
+      "hlod"
+     ],
+     "owner": "w37-interior"
+    },
+    "approach": {
+     "hostS": 9594.935,
+     "side": -1,
+     "lateralM": 2.2,
+     "floorY": 1532.77,
+     "doorGround": 1532.752,
+     "steps": [],
+     "stepEdgeB": -0.9,
+     "finalGap": 0,
+     "apronHits": 0
+    },
+    "content": {
+     "codex": {
+      "name": "玉皇殿 · 岱顶金身",
+      "category": "w37-interior",
+      "description": "玉皇顶玉皇殿。金身端坐，香案上长明灯不灭；殿外就是泰山极顶的风。"
+     },
+     "interact": [
+      {
+       "key": "sign",
+       "kind": "inspect",
+       "label": "玉皇殿 · 金匾",
+       "prompt": "瞻匾",
+       "codex": "codex.w37.yuhuang"
+      },
+      {
+       "key": "incense",
+       "kind": "use",
+       "label": "香案 · 三炷清香",
+       "prompt": "敬一炷香",
+       "item": "item.w37.yuhuang_fu",
+       "codex": "codex.w37.yuhuang_altar"
+      },
+      {
+       "key": "lamp",
+       "kind": "inspect",
+       "label": "长明灯",
+       "prompt": "看灯",
+       "codex": "codex.w37.yuhuang_lamp"
+      }
+     ],
+     "hear": {
+      "label": "殿内钟磬 · 长明灯花",
+      "text": "殿内极静，只有灯花轻爆，遥遥传来一声钟磬。"
+     },
+     "quest": {
+      "takeKey": "visa",
+      "visitKey": "visit"
+     }
+    },
+    "description": "玉皇顶上的玉皇殿。殿门一开，金身、香案、长明灯都在眼前。",
+    "interiorMood": "金瓦朱柱，香烟缭绕；长明灯把殿内照成一片暖金。",
+    "theme": "shrine",
+    "designLevel": true,
+    "layers": {
+     "visual": {
+      "format": "glb",
+      "schemaVersion": "gltf2",
+      "bytes": 102908,
+      "records": [
+       {
+        "schemaVersion": "gltf2",
+        "url": "interiors/w37-yuhuang-hall.visual.glb",
+        "bytes": 102908,
+        "sha256": "7ab86300a4d9dd07",
+        "sha256Full": "7ab86300a4d9dd070f6dcb3ee5ab96bfb77373a3814c059fe9a79a83beadeb2d",
+        "triangles": 764
+       }
+      ],
+      "triangles": 764,
+      "vertices": 2292,
+      "note": "W37 interior room GLB: walls with a real 1.4x2.3 m doorway, roof, furniture, lantern glow; vertex-coloured glTF primitives."
+     },
+     "collision": {
+      "format": "collider-proxy-v1",
+      "bytes": 12214,
+      "records": [
+       {
+        "schemaVersion": "collider-proxy-v1",
+        "url": "interiors/w37-yuhuang-hall.collider-proxy.json",
+        "bytes": 12214,
+        "sha256": "9633013a2e5aefb9",
+        "sha256Full": "9633013a2e5aefb9c57b48ad7946815afeff5d18c7df91eed2c1fcae68107bb3"
+       }
+      ],
+      "proxies": 13,
+      "semanticCounts": {
+       "ground": 1,
+       "solid": 12,
+       "rail": 0,
+       "door": 0,
+       "water": 0,
+       "trigger": 0
+      },
+      "portals": 1,
+      "overlapM": 1.2,
+      "note": "W37 interior combined collider: ground slab + steps + walls (door gap) + ceiling + furniture."
+     },
+     "navigation": {
+      "format": "nav-cell-v1",
+      "bytes": 1826,
+      "records": [
+       {
+        "schemaVersion": "nav-cell-v1",
+        "url": "generated/nav/interior/cells/w37-yuhuang-hall.nav.json",
+        "bytes": 1826,
+        "sha256": "cb137cecddd1d128",
+        "sha256Full": "cb137cecddd1d128bab1dec4c480e1070a0854d6a28ceb337719da66f7b3969a"
+       }
+      ],
+      "nodes": 15,
+      "edges": 22,
+      "firstNodeId": 0,
+      "lastNodeId": 14,
+      "lanes": [
+       -1.2,
+       0,
+       1.2
+      ]
+     },
+     "gameplay": {
+      "format": "cell-gameplay-v1",
+      "schemaVersion": "cell-gameplay-v1",
+      "bytes": 4811,
+      "records": [
+       {
+        "schemaVersion": "cell-gameplay-v1",
+        "url": "interiors/w37-yuhuang-hall.gameplay.json",
+        "bytes": 4811,
+        "sha256": "c0398de9056863f7",
+        "sha256Full": "c0398de9056863f742db4486e5cbc570c78296f9ef19b5c3c3f66ec7e9fe492b"
+       }
+      ],
+      "nodes": 9,
+      "byCategory": {
+       "see": 4,
+       "hear": 1,
+       "do": 3,
+       "keep": 1
+      },
+      "questStages": 2,
+      "contentRefNodes": 6,
+      "note": "W37 interior cell gameplay index (see/hear/do/keep)."
+     },
+     "audio": {
+      "format": "cell-audio-v1",
+      "schemaVersion": "cell-audio-v1",
+      "bytes": 3775,
+      "records": [
+       {
+        "schemaVersion": "cell-audio-v1",
+        "url": "audio/cells/w37-yuhuang-hall.audio.json",
+        "bytes": 3775,
+        "sha256": "0f82f6398988c6f9",
+        "sha256Full": "0f82f6398988c6f9c85603b74bd34d0f20dadb1caf979dc6a54ded4b79027af0"
+       }
+      ],
+      "musicSection": "tiandao",
+      "musicTitle": "天街云阙",
+      "guideStations": 0,
+      "guidePois": 0,
+      "poems": 0,
+      "activeAmbience": [
+       "wind",
+       "birds",
+       "temple"
+      ],
+      "note": "W37 interior audio plan (cell-audio-v1): music movement + ambience mix + interiorAudio cue."
+     },
+     "hlod": {
+      "format": "hlod-glb-set-v1",
+      "schemaVersion": "cell-hlod-v1",
+      "strategy": "interior-shell-massing-v1",
+      "bytes": 3256,
+      "triangles": 16,
+      "records": [
+       {
+        "schemaVersion": "hlod-cell-massing-v1",
+        "role": "cell-massing",
+        "url": "hlod/cells/w37-yuhuang-hall.hlod.glb",
+        "bytes": 3256,
+        "sha256": "38f622061969cba6",
+        "sha256Full": "38f622061969cba69ca71e75d0f720e4a0771cbe25d91ee14c566bd16d4519c0",
+        "triangles": 16,
+        "vertices": 48,
+        "samplingM": 0,
+        "halfWidthM": 2.2,
+        "skirtDepthM": 0.5,
+        "colors": true,
+        "textures": 0,
+        "source": "W37 interior shell+roof massing proxy"
+       }
+      ],
+      "attractionIds": [],
+      "budget": {
+       "hlodTrianglesMax": 12000,
+       "note": "W37 interior cell massing proxy; hidden by default (W39 hlod loader), never gates."
+      }
+     }
+    },
+    "stats": {
+     "visualBytes": 102908,
+     "triangles": 764,
+     "colliderBodies": 13,
+     "groundTriangles": 12,
+     "gameplayNodes": 9,
+     "audioGuideStations": 0,
+     "hlodTriangles": 16,
+     "hlodBytes": 3256,
+     "navNodes": 15
+    }
+   },
+   {
+    "id": "w37-tangmoya-study",
+    "kind": "interior",
+    "routeId": "full",
+    "title": "唐摩崖 · 拓经书坊 · 内景",
+    "host": {
+     "routeId": "full",
+     "s": 9342.978,
+     "chunkId": "full-062",
+     "stationId": "tangmoya",
+     "stationName": "唐摩崖",
+     "heroArea": "岱顶",
+     "side": 1,
+     "lateralM": 2.2,
+     "rowIndex": 21170
+    },
+    "s": [
+     9342.978,
+     9344.978
+    ],
+    "bounds": {
+     "min": [
+      -1888.706,
+      1489.36,
+      -6793.584
+     ],
+     "max": [
+      -1880.991,
+      1495.91,
+      -6787.464
+     ]
+    },
+    "contentHash": "7bcb19880cf744ff",
+    "localFrame": {
+     "origin": [
+      -1887.379,
+      1490.57,
+      -6790.117
+     ],
+     "ux": -0.1452,
+     "uz": -0.9894,
+     "vx": 0.9894,
+     "vz": -0.1452,
+     "yawRad": 1.717
+    },
+    "roomLocal": {
+     "aMin": -1.86,
+     "aMax": 1.86,
+     "bMin": 0.34,
+     "bMax": 5.26,
+     "floorY": 1490.57
+    },
+    "portalId": "w37:portal:w37-tangmoya-study",
+    "anchors": {
+     "door": {
+      "id": "anchor:w37-tangmoya-study:door",
+      "cellId": "w37-tangmoya-study",
+      "role": "door",
+      "position": [
+       -1887.399,
+       1490.57,
+       -6790.115
+      ],
+      "yawRad": 1.717
+     },
+     "entry": {
+      "id": "anchor:w37-tangmoya-study:entry",
+      "cellId": "w37-tangmoya-study",
+      "role": "entry",
+      "position": [
+       -1886.044,
+       1490.57,
+       -6790.313
+      ],
+      "yawRad": 1.717
+     },
+     "exit": {
+      "id": "anchor:w37-tangmoya-study:exit",
+      "cellId": "w37-tangmoya-study",
+      "role": "exit",
+      "position": [
+       -1887.923,
+       1490.57,
+       -6790.038
+      ],
+      "yawRad": 4.858
+     },
+     "center": {
+      "id": "anchor:w37-tangmoya-study:center",
+      "cellId": "w37-tangmoya-study",
+      "role": "center",
+      "position": [
+       -1884.609,
+       1492.17,
+       -6790.524
+      ],
+      "yawRad": 1.717
+     },
+     "lookAt": [
+      -1884.609,
+      1492.07,
+      -6790.524
+     ],
+     "list": [
+      {
+       "id": "anchor:w37-tangmoya-study:door",
+       "cellId": "w37-tangmoya-study",
+       "role": "door",
+       "position": [
+        -1887.399,
+        1490.57,
+        -6790.115
+       ],
+       "yawRad": 1.717
+      },
+      {
+       "id": "anchor:w37-tangmoya-study:entry",
+       "cellId": "w37-tangmoya-study",
+       "role": "entry",
+       "position": [
+        -1886.044,
+        1490.57,
+        -6790.313
+       ],
+       "yawRad": 1.717
+      },
+      {
+       "id": "anchor:w37-tangmoya-study:exit",
+       "cellId": "w37-tangmoya-study",
+       "role": "exit",
+       "position": [
+        -1887.923,
+        1490.57,
+        -6790.038
+       ],
+       "yawRad": 4.858
+      },
+      {
+       "id": "anchor:w37-tangmoya-study:center",
+       "cellId": "w37-tangmoya-study",
+       "role": "center",
+       "position": [
+        -1884.609,
+        1492.17,
+        -6790.524
+       ],
+       "yawRad": 1.717
+      }
+     ]
+    },
+    "portal": {
+     "id": "w37:portal:w37-tangmoya-study",
+     "portalId": "w37-portal-tangmoya",
+     "kind": "interior-door",
+     "cellId": "w37-tangmoya-study",
+     "name": "拓经书坊",
+     "center": [
+      -1884.609,
+      1492.17,
+      -6790.524
+     ],
+     "yawRad": 1.717,
+     "clearWidthM": 1.4,
+     "clearHeightM": 2.3,
+     "passable": true,
+     "anchors": {
+      "door": {
+       "id": "anchor:w37-tangmoya-study:door",
+       "cellId": "w37-tangmoya-study",
+       "role": "door",
+       "position": [
+        -1887.399,
+        1490.57,
+        -6790.115
+       ],
+       "yawRad": 1.717
+      },
+      "entry": {
+       "id": "anchor:w37-tangmoya-study:entry",
+       "cellId": "w37-tangmoya-study",
+       "role": "entry",
+       "position": [
+        -1886.044,
+        1490.57,
+        -6790.313
+       ],
+       "yawRad": 1.717
+      },
+      "exit": {
+       "id": "anchor:w37-tangmoya-study:exit",
+       "cellId": "w37-tangmoya-study",
+       "role": "exit",
+       "position": [
+        -1887.923,
+        1490.57,
+        -6790.038
+       ],
+       "yawRad": 4.858
+      },
+      "center": {
+       "id": "anchor:w37-tangmoya-study:center",
+       "cellId": "w37-tangmoya-study",
+       "role": "center",
+       "position": [
+        -1884.609,
+        1492.17,
+        -6790.524
+       ],
+       "yawRad": 1.717
+      },
+      "lookAt": [
+       -1884.609,
+       1492.07,
+       -6790.524
+      ],
+      "list": [
+       {
+        "id": "anchor:w37-tangmoya-study:door",
+        "cellId": "w37-tangmoya-study",
+        "role": "door",
+        "position": [
+         -1887.399,
+         1490.57,
+         -6790.115
+        ],
+        "yawRad": 1.717
+       },
+       {
+        "id": "anchor:w37-tangmoya-study:entry",
+        "cellId": "w37-tangmoya-study",
+        "role": "entry",
+        "position": [
+         -1886.044,
+         1490.57,
+         -6790.313
+        ],
+        "yawRad": 1.717
+       },
+       {
+        "id": "anchor:w37-tangmoya-study:exit",
+        "cellId": "w37-tangmoya-study",
+        "role": "exit",
+        "position": [
+         -1887.923,
+         1490.57,
+         -6790.038
+        ],
+        "yawRad": 4.858
+       },
+       {
+        "id": "anchor:w37-tangmoya-study:center",
+        "cellId": "w37-tangmoya-study",
+        "role": "center",
+        "position": [
+         -1884.609,
+         1492.17,
+         -6790.524
+        ],
+        "yawRad": 1.717
+       }
+      ]
+     },
+     "host": {
+      "routeId": "full",
+      "s": 9342.978,
+      "chunkId": "full-062",
+      "stationId": "tangmoya"
+     },
+     "sourceRef": {
+      "sourceId": "w37-interior-design",
+      "confidence": "designed",
+      "license": "project-original",
+      "pointer": "world-src/interiors/w37-interiors.design.json#/interiors/w37-tangmoya-study"
+     }
+    },
+    "streaming": {
+     "mode": "portal-lease",
+     "anchorKind": "cells",
+     "loadRadiusM": 16,
+     "unloadRadiusM": 24,
+     "layers": [
+      "gameplay",
+      "collision",
+      "navigation",
+      "visual",
+      "audio",
+      "hlod"
+     ],
+     "owner": "w37-interior"
+    },
+    "approach": {
+     "hostS": 9342.978,
+     "side": 1,
+     "lateralM": 2.2,
+     "floorY": 1490.57,
+     "doorGround": 1490.552,
+     "steps": [],
+     "stepEdgeB": -0.9,
+     "finalGap": 0,
+     "apronHits": 0
+    },
+    "content": {
+     "codex": {
+      "name": "拓经书坊 · 唐摩崖拓片",
+      "category": "w37-interior",
+      "description": "唐摩崖下的书坊。松烟墨、宣纸、棕刷；一张《纪泰山铭》的拓片正晾在长案上。"
+     },
+     "interact": [
+      {
+       "key": "sign",
+       "kind": "inspect",
+       "label": "拓经书坊 · 木匾",
+       "prompt": "看匾",
+       "codex": "codex.w37.tangmoya"
+      },
+      {
+       "key": "rub",
+       "kind": "use",
+       "label": "拓印案 · 棕刷与宣纸",
+       "prompt": "试拓一张",
+       "item": "item.w37.rubbing",
+       "codex": "codex.w37.tangmoya_rub"
+      },
+      {
+       "key": "stack",
+       "kind": "inspect",
+       "label": "碑帖架 · 《纪泰山铭》",
+       "prompt": "翻碑帖",
+       "codex": "codex.w37.tangmoya_stack"
+      }
+     ],
+     "hear": {
+      "label": "纸墨案声 · 山风入窗",
+      "text": "棕刷在宣纸上沙沙地走，檐外的山风翻了一页碑帖。"
+     },
+     "quest": null
+    },
+    "description": "唐摩崖下的一间拓经书坊。墨香、纸香、碑帖堆满木架，案上摊着半张未干的拓片。",
+    "interiorMood": "素墙纸窗，松烟墨香；木架上立着唐摩崖的碑帖。",
+    "theme": "study",
+    "designLevel": true,
+    "layers": {
+     "visual": {
+      "format": "glb",
+      "schemaVersion": "gltf2",
+      "bytes": 102652,
+      "records": [
+       {
+        "schemaVersion": "gltf2",
+        "url": "interiors/w37-tangmoya-study.visual.glb",
+        "bytes": 102652,
+        "sha256": "52985aa4256c6664",
+        "sha256Full": "52985aa4256c66647fdffa1e599b3b88eacd8138a8a598e349dea0888fc58ba0",
+        "triangles": 762
+       }
+      ],
+      "triangles": 762,
+      "vertices": 2286,
+      "note": "W37 interior room GLB: walls with a real 1.4x2.3 m doorway, roof, furniture, lantern glow; vertex-coloured glTF primitives."
+     },
+     "collision": {
+      "format": "collider-proxy-v1",
+      "bytes": 11560,
+      "records": [
+       {
+        "schemaVersion": "collider-proxy-v1",
+        "url": "interiors/w37-tangmoya-study.collider-proxy.json",
+        "bytes": 11560,
+        "sha256": "146a22bdce2c6192",
+        "sha256Full": "146a22bdce2c6192bd5c5b3c106a30f9919e2866e754cbfc54ab25f6c4e6fcdf"
+       }
+      ],
+      "proxies": 12,
+      "semanticCounts": {
+       "ground": 1,
+       "solid": 11,
+       "rail": 0,
+       "door": 0,
+       "water": 0,
+       "trigger": 0
+      },
+      "portals": 1,
+      "overlapM": 1.2,
+      "note": "W37 interior combined collider: ground slab + steps + walls (door gap) + ceiling + furniture."
+     },
+     "navigation": {
+      "format": "nav-cell-v1",
+      "bytes": 1830,
+      "records": [
+       {
+        "schemaVersion": "nav-cell-v1",
+        "url": "generated/nav/interior/cells/w37-tangmoya-study.nav.json",
+        "bytes": 1830,
+        "sha256": "56b49f00f08886f8",
+        "sha256Full": "56b49f00f08886f8801d29bf1735520d199f4da12d53b59cce682d55a8b1cd0c"
+       }
+      ],
+      "nodes": 15,
+      "edges": 22,
+      "firstNodeId": 0,
+      "lastNodeId": 14,
+      "lanes": [
+       -1.2,
+       0,
+       1.2
+      ]
+     },
+     "gameplay": {
+      "format": "cell-gameplay-v1",
+      "schemaVersion": "cell-gameplay-v1",
+      "bytes": 3355,
+      "records": [
+       {
+        "schemaVersion": "cell-gameplay-v1",
+        "url": "interiors/w37-tangmoya-study.gameplay.json",
+        "bytes": 3355,
+        "sha256": "834f5c331f8959cd",
+        "sha256Full": "834f5c331f8959cdbf23b523f0fc9a5dd62c4066fa13daa5a70b48f05c4ee41f"
+       }
+      ],
+      "nodes": 7,
+      "byCategory": {
+       "see": 4,
+       "hear": 1,
+       "do": 1,
+       "keep": 1
+      },
+      "questStages": 0,
+      "contentRefNodes": 4,
+      "note": "W37 interior cell gameplay index (see/hear/do/keep)."
+     },
+     "audio": {
+      "format": "cell-audio-v1",
+      "schemaVersion": "cell-audio-v1",
+      "bytes": 3815,
+      "records": [
+       {
+        "schemaVersion": "cell-audio-v1",
+        "url": "audio/cells/w37-tangmoya-study.audio.json",
+        "bytes": 3815,
+        "sha256": "6877d91211d82e83",
+        "sha256Full": "6877d91211d82e83a192ee752177c7039f69a39c03336173c913d890d516da9e"
+       }
+      ],
+      "musicSection": "tiandao",
+      "musicTitle": "天街云阙",
+      "guideStations": 0,
+      "guidePois": 0,
+      "poems": 0,
+      "activeAmbience": [
+       "wind",
+       "birds",
+       "temple"
+      ],
+      "note": "W37 interior audio plan (cell-audio-v1): music movement + ambience mix + interiorAudio cue."
+     },
+     "hlod": {
+      "format": "hlod-glb-set-v1",
+      "schemaVersion": "cell-hlod-v1",
+      "strategy": "interior-shell-massing-v1",
+      "bytes": 3256,
+      "triangles": 16,
+      "records": [
+       {
+        "schemaVersion": "hlod-cell-massing-v1",
+        "role": "cell-massing",
+        "url": "hlod/cells/w37-tangmoya-study.hlod.glb",
+        "bytes": 3256,
+        "sha256": "50d72aa047c5219c",
+        "sha256Full": "50d72aa047c5219cf2f9dd0819470ab0bfb1d12368451a7f65184bebbf9c4d5c",
+        "triangles": 16,
+        "vertices": 48,
+        "samplingM": 0,
+        "halfWidthM": 2.2,
+        "skirtDepthM": 0.5,
+        "colors": true,
+        "textures": 0,
+        "source": "W37 interior shell+roof massing proxy"
+       }
+      ],
+      "attractionIds": [],
+      "budget": {
+       "hlodTrianglesMax": 12000,
+       "note": "W37 interior cell massing proxy; hidden by default (W39 hlod loader), never gates."
+      }
+     }
+    },
+    "stats": {
+     "visualBytes": 102652,
+     "triangles": 762,
+     "colliderBodies": 12,
+     "groundTriangles": 12,
+     "gameplayNodes": 7,
+     "audioGuideStations": 0,
+     "hlodTriangles": 16,
+     "hlodBytes": 3256,
+     "navNodes": 15
+    }
+   }
+  ],
+  "portals": [
+   {
+    "id": "w37:portal:w37-hongmen-tea",
+    "portalId": "w37-portal-hongmen",
+    "kind": "interior-door",
+    "cellId": "w37-hongmen-tea",
+    "name": "红门茶肆",
+    "center": [
+     -244.83,
+     242.05,
+     -1756.192
+    ],
+    "yawRad": -1.235,
+    "clearWidthM": 1.4,
+    "clearHeightM": 2.3,
+    "passable": true,
+    "anchors": {
+     "door": {
+      "id": "anchor:w37-hongmen-tea:door",
+      "cellId": "w37-hongmen-tea",
+      "role": "door",
+      "position": [
+       -242.168,
+       240.45,
+       -1757.121
+      ],
+      "yawRad": -1.235
+     },
+     "entry": {
+      "id": "anchor:w37-hongmen-tea:entry",
+      "cellId": "w37-hongmen-tea",
+      "role": "entry",
+      "position": [
+       -243.462,
+       240.45,
+       -1756.67
+      ],
+      "yawRad": -1.235
+     },
+     "exit": {
+      "id": "anchor:w37-hongmen-tea:exit",
+      "cellId": "w37-hongmen-tea",
+      "role": "exit",
+      "position": [
+       -241.668,
+       240.45,
+       -1757.296
+      ],
+      "yawRad": 1.907
+     },
+     "center": {
+      "id": "anchor:w37-hongmen-tea:center",
+      "cellId": "w37-hongmen-tea",
+      "role": "center",
+      "position": [
+       -244.83,
+       242.05,
+       -1756.192
+      ],
+      "yawRad": -1.235
+     },
+     "lookAt": [
+      -244.83,
+      241.95,
+      -1756.192
+     ],
+     "list": [
+      {
+       "id": "anchor:w37-hongmen-tea:door",
+       "cellId": "w37-hongmen-tea",
+       "role": "door",
+       "position": [
+        -242.168,
+        240.45,
+        -1757.121
+       ],
+       "yawRad": -1.235
+      },
+      {
+       "id": "anchor:w37-hongmen-tea:entry",
+       "cellId": "w37-hongmen-tea",
+       "role": "entry",
+       "position": [
+        -243.462,
+        240.45,
+        -1756.67
+       ],
+       "yawRad": -1.235
+      },
+      {
+       "id": "anchor:w37-hongmen-tea:exit",
+       "cellId": "w37-hongmen-tea",
+       "role": "exit",
+       "position": [
+        -241.668,
+        240.45,
+        -1757.296
+       ],
+       "yawRad": 1.907
+      },
+      {
+       "id": "anchor:w37-hongmen-tea:center",
+       "cellId": "w37-hongmen-tea",
+       "role": "center",
+       "position": [
+        -244.83,
+        242.05,
+        -1756.192
+       ],
+       "yawRad": -1.235
+      }
+     ]
+    },
+    "host": {
+     "routeId": "full",
+     "s": 1874.611,
+     "chunkId": "full-009",
+     "stationId": "yitianmen"
+    },
+    "sourceRef": {
+     "sourceId": "w37-interior-design",
+     "confidence": "designed",
+     "license": "project-original",
+     "pointer": "world-src/interiors/w37-interiors.design.json#/interiors/w37-hongmen-tea"
+    }
+   },
+   {
+    "id": "w37:portal:w37-hutian-tea",
+    "portalId": "w37-portal-hutian",
+    "kind": "interior-door",
+    "cellId": "w37-hutian-tea",
+    "name": "壶天茶寮",
+    "center": [
+     -1398.204,
+     667.37,
+     -4407.375
+    ],
+    "yawRad": -1.069,
+    "clearWidthM": 1.4,
+    "clearHeightM": 2.3,
+    "passable": true,
+    "anchors": {
+     "door": {
+      "id": "anchor:w37-hutian-tea:door",
+      "cellId": "w37-hutian-tea",
+      "role": "door",
+      "position": [
+       -1395.731,
+       665.77,
+       -4408.731
+      ],
+      "yawRad": -1.069
+     },
+     "entry": {
+      "id": "anchor:w37-hutian-tea:entry",
+      "cellId": "w37-hutian-tea",
+      "role": "entry",
+      "position": [
+       -1396.932,
+       665.77,
+       -4408.072
+      ],
+      "yawRad": -1.069
+     },
+     "exit": {
+      "id": "anchor:w37-hutian-tea:exit",
+      "cellId": "w37-hutian-tea",
+      "role": "exit",
+      "position": [
+       -1395.267,
+       665.77,
+       -4408.986
+      ],
+      "yawRad": 2.073
+     },
+     "center": {
+      "id": "anchor:w37-hutian-tea:center",
+      "cellId": "w37-hutian-tea",
+      "role": "center",
+      "position": [
+       -1398.204,
+       667.37,
+       -4407.375
+      ],
+      "yawRad": -1.069
+     },
+     "lookAt": [
+      -1398.204,
+      667.27,
+      -4407.375
+     ],
+     "list": [
+      {
+       "id": "anchor:w37-hutian-tea:door",
+       "cellId": "w37-hutian-tea",
+       "role": "door",
+       "position": [
+        -1395.731,
+        665.77,
+        -4408.731
+       ],
+       "yawRad": -1.069
+      },
+      {
+       "id": "anchor:w37-hutian-tea:entry",
+       "cellId": "w37-hutian-tea",
+       "role": "entry",
+       "position": [
+        -1396.932,
+        665.77,
+        -4408.072
+       ],
+       "yawRad": -1.069
+      },
+      {
+       "id": "anchor:w37-hutian-tea:exit",
+       "cellId": "w37-hutian-tea",
+       "role": "exit",
+       "position": [
+        -1395.267,
+        665.77,
+        -4408.986
+       ],
+       "yawRad": 2.073
+      },
+      {
+       "id": "anchor:w37-hutian-tea:center",
+       "cellId": "w37-hutian-tea",
+       "role": "center",
+       "position": [
+        -1398.204,
+        667.37,
+        -4407.375
+       ],
+       "yawRad": -1.069
+      }
+     ]
+    },
+    "host": {
+     "routeId": "full",
+     "s": 5457.435,
+     "chunkId": "full-027",
+     "stationId": "hutian"
+    },
+    "sourceRef": {
+     "sourceId": "w37-interior-design",
+     "confidence": "designed",
+     "license": "project-original",
+     "pointer": "world-src/interiors/w37-interiors.design.json#/interiors/w37-hutian-tea"
+    }
+   },
+   {
+    "id": "w37:portal:w37-yunbu-tea",
+    "portalId": "w37-portal-yunbu",
+    "kind": "interior-door",
+    "cellId": "w37-yunbu-tea",
+    "name": "云步茶亭",
+    "center": [
+     -1589.014,
+     899.05,
+     -5672.267
+    ],
+    "yawRad": 2.111,
+    "clearWidthM": 1.4,
+    "clearHeightM": 2.3,
+    "passable": true,
+    "anchors": {
+     "door": {
+      "id": "anchor:w37-yunbu-tea:door",
+      "cellId": "w37-yunbu-tea",
+      "role": "door",
+      "position": [
+       -1591.433,
+       897.45,
+       -5670.817
+      ],
+      "yawRad": 2.111
+     },
+     "entry": {
+      "id": "anchor:w37-yunbu-tea:entry",
+      "cellId": "w37-yunbu-tea",
+      "role": "entry",
+      "position": [
+       -1590.258,
+       897.45,
+       -5671.521
+      ],
+      "yawRad": 2.111
+     },
+     "exit": {
+      "id": "anchor:w37-yunbu-tea:exit",
+      "cellId": "w37-yunbu-tea",
+      "role": "exit",
+      "position": [
+       -1591.888,
+       897.45,
+       -5670.544
+      ],
+      "yawRad": 5.252
+     },
+     "center": {
+      "id": "anchor:w37-yunbu-tea:center",
+      "cellId": "w37-yunbu-tea",
+      "role": "center",
+      "position": [
+       -1589.014,
+       899.05,
+       -5672.267
+      ],
+      "yawRad": 2.111
+     },
+     "lookAt": [
+      -1589.014,
+      898.95,
+      -5672.267
+     ],
+     "list": [
+      {
+       "id": "anchor:w37-yunbu-tea:door",
+       "cellId": "w37-yunbu-tea",
+       "role": "door",
+       "position": [
+        -1591.433,
+        897.45,
+        -5670.817
+       ],
+       "yawRad": 2.111
+      },
+      {
+       "id": "anchor:w37-yunbu-tea:entry",
+       "cellId": "w37-yunbu-tea",
+       "role": "entry",
+       "position": [
+        -1590.258,
+        897.45,
+        -5671.521
+       ],
+       "yawRad": 2.111
+      },
+      {
+       "id": "anchor:w37-yunbu-tea:exit",
+       "cellId": "w37-yunbu-tea",
+       "role": "exit",
+       "position": [
+        -1591.888,
+        897.45,
+        -5670.544
+       ],
+       "yawRad": 5.252
+      },
+      {
+       "id": "anchor:w37-yunbu-tea:center",
+       "cellId": "w37-yunbu-tea",
+       "role": "center",
+       "position": [
+        -1589.014,
+        899.05,
+        -5672.267
+       ],
+       "yawRad": 2.111
+      }
+     ]
+    },
+    "host": {
+     "routeId": "full",
+     "s": 7026.337,
+     "chunkId": "full-036",
+     "stationId": "yunbuqiao"
+    },
+    "sourceRef": {
+     "sourceId": "w37-interior-design",
+     "confidence": "designed",
+     "license": "project-original",
+     "pointer": "world-src/interiors/w37-interiors.design.json#/interiors/w37-yunbu-tea"
+    }
+   },
+   {
+    "id": "w37:portal:w37-tianjie-inn",
+    "portalId": "w37-portal-tianjie",
+    "kind": "interior-door",
+    "cellId": "w37-tianjie-inn",
+    "name": "天街客舍",
+    "center": [
+     -2135.427,
+     1459.12,
+     -6764.211
+    ],
+    "yawRad": -2.506,
+    "clearWidthM": 1.4,
+    "clearHeightM": 2.3,
+    "passable": true,
+    "anchors": {
+     "door": {
+      "id": "anchor:w37-tianjie-inn:door",
+      "cellId": "w37-tianjie-inn",
+      "role": "door",
+      "position": [
+       -2133.754,
+       1457.52,
+       -6761.941
+      ],
+      "yawRad": -2.506
+     },
+     "entry": {
+      "id": "anchor:w37-tianjie-inn:entry",
+      "cellId": "w37-tianjie-inn",
+      "role": "entry",
+      "position": [
+       -2134.567,
+       1457.52,
+       -6763.044
+      ],
+      "yawRad": -2.506
+     },
+     "exit": {
+      "id": "anchor:w37-tianjie-inn:exit",
+      "cellId": "w37-tianjie-inn",
+      "role": "exit",
+      "position": [
+       -2133.44,
+       1457.52,
+       -6761.514
+      ],
+      "yawRad": 0.635
+     },
+     "center": {
+      "id": "anchor:w37-tianjie-inn:center",
+      "cellId": "w37-tianjie-inn",
+      "role": "center",
+      "position": [
+       -2135.427,
+       1459.12,
+       -6764.211
+      ],
+      "yawRad": -2.506
+     },
+     "lookAt": [
+      -2135.427,
+      1459.02,
+      -6764.211
+     ],
+     "list": [
+      {
+       "id": "anchor:w37-tianjie-inn:door",
+       "cellId": "w37-tianjie-inn",
+       "role": "door",
+       "position": [
+        -2133.754,
+        1457.52,
+        -6761.941
+       ],
+       "yawRad": -2.506
+      },
+      {
+       "id": "anchor:w37-tianjie-inn:entry",
+       "cellId": "w37-tianjie-inn",
+       "role": "entry",
+       "position": [
+        -2134.567,
+        1457.52,
+        -6763.044
+       ],
+       "yawRad": -2.506
+      },
+      {
+       "id": "anchor:w37-tianjie-inn:exit",
+       "cellId": "w37-tianjie-inn",
+       "role": "exit",
+       "position": [
+        -2133.44,
+        1457.52,
+        -6761.514
+       ],
+       "yawRad": 0.635
+      },
+      {
+       "id": "anchor:w37-tianjie-inn:center",
+       "cellId": "w37-tianjie-inn",
+       "role": "center",
+       "position": [
+        -2135.427,
+        1459.12,
+        -6764.211
+       ],
+       "yawRad": -2.506
+      }
+     ]
+    },
+    "host": {
+     "routeId": "full",
+     "s": 8849.662,
+     "chunkId": "full-059",
+     "stationId": "tianjie"
+    },
+    "sourceRef": {
+     "sourceId": "w37-interior-design",
+     "confidence": "designed",
+     "license": "project-original",
+     "pointer": "world-src/interiors/w37-interiors.design.json#/interiors/w37-tianjie-inn"
+    }
+   },
+   {
+    "id": "w37:portal:w37-yuhuang-hall",
+    "portalId": "w37-portal-yuhuang",
+    "kind": "interior-door",
+    "cellId": "w37-yuhuang-hall",
+    "name": "玉皇殿",
+    "center": [
+     -1902.986,
+     1534.37,
+     -6949.116
+    ],
+    "yawRad": 2.85,
+    "clearWidthM": 1.4,
+    "clearHeightM": 2.3,
+    "passable": true,
+    "anchors": {
+     "door": {
+      "id": "anchor:w37-yuhuang-hall:door",
+      "cellId": "w37-yuhuang-hall",
+      "role": "door",
+      "position": [
+       -1903.797,
+       1532.77,
+       -6946.415
+      ],
+      "yawRad": 2.85
+     },
+     "entry": {
+      "id": "anchor:w37-yuhuang-hall:entry",
+      "cellId": "w37-yuhuang-hall",
+      "role": "entry",
+      "position": [
+       -1903.403,
+       1532.77,
+       -6947.727
+      ],
+      "yawRad": 2.85
+     },
+     "exit": {
+      "id": "anchor:w37-yuhuang-hall:exit",
+      "cellId": "w37-yuhuang-hall",
+      "role": "exit",
+      "position": [
+       -1903.949,
+       1532.77,
+       -6945.907
+      ],
+      "yawRad": 5.992
+     },
+     "center": {
+      "id": "anchor:w37-yuhuang-hall:center",
+      "cellId": "w37-yuhuang-hall",
+      "role": "center",
+      "position": [
+       -1902.986,
+       1534.37,
+       -6949.116
+      ],
+      "yawRad": 2.85
+     },
+     "lookAt": [
+      -1902.986,
+      1534.27,
+      -6949.116
+     ],
+     "list": [
+      {
+       "id": "anchor:w37-yuhuang-hall:door",
+       "cellId": "w37-yuhuang-hall",
+       "role": "door",
+       "position": [
+        -1903.797,
+        1532.77,
+        -6946.415
+       ],
+       "yawRad": 2.85
+      },
+      {
+       "id": "anchor:w37-yuhuang-hall:entry",
+       "cellId": "w37-yuhuang-hall",
+       "role": "entry",
+       "position": [
+        -1903.403,
+        1532.77,
+        -6947.727
+       ],
+       "yawRad": 2.85
+      },
+      {
+       "id": "anchor:w37-yuhuang-hall:exit",
+       "cellId": "w37-yuhuang-hall",
+       "role": "exit",
+       "position": [
+        -1903.949,
+        1532.77,
+        -6945.907
+       ],
+       "yawRad": 5.992
+      },
+      {
+       "id": "anchor:w37-yuhuang-hall:center",
+       "cellId": "w37-yuhuang-hall",
+       "role": "center",
+       "position": [
+        -1902.986,
+        1534.37,
+        -6949.116
+       ],
+       "yawRad": 2.85
+      }
+     ]
+    },
+    "host": {
+     "routeId": "full",
+     "s": 9594.935,
+     "chunkId": "full-063",
+     "stationId": "yuhuangding"
+    },
+    "sourceRef": {
+     "sourceId": "w37-interior-design",
+     "confidence": "designed",
+     "license": "project-original",
+     "pointer": "world-src/interiors/w37-interiors.design.json#/interiors/w37-yuhuang-hall"
+    }
+   },
+   {
+    "id": "w37:portal:w37-tangmoya-study",
+    "portalId": "w37-portal-tangmoya",
+    "kind": "interior-door",
+    "cellId": "w37-tangmoya-study",
+    "name": "拓经书坊",
+    "center": [
+     -1884.609,
+     1492.17,
+     -6790.524
+    ],
+    "yawRad": 1.717,
+    "clearWidthM": 1.4,
+    "clearHeightM": 2.3,
+    "passable": true,
+    "anchors": {
+     "door": {
+      "id": "anchor:w37-tangmoya-study:door",
+      "cellId": "w37-tangmoya-study",
+      "role": "door",
+      "position": [
+       -1887.399,
+       1490.57,
+       -6790.115
+      ],
+      "yawRad": 1.717
+     },
+     "entry": {
+      "id": "anchor:w37-tangmoya-study:entry",
+      "cellId": "w37-tangmoya-study",
+      "role": "entry",
+      "position": [
+       -1886.044,
+       1490.57,
+       -6790.313
+      ],
+      "yawRad": 1.717
+     },
+     "exit": {
+      "id": "anchor:w37-tangmoya-study:exit",
+      "cellId": "w37-tangmoya-study",
+      "role": "exit",
+      "position": [
+       -1887.923,
+       1490.57,
+       -6790.038
+      ],
+      "yawRad": 4.858
+     },
+     "center": {
+      "id": "anchor:w37-tangmoya-study:center",
+      "cellId": "w37-tangmoya-study",
+      "role": "center",
+      "position": [
+       -1884.609,
+       1492.17,
+       -6790.524
+      ],
+      "yawRad": 1.717
+     },
+     "lookAt": [
+      -1884.609,
+      1492.07,
+      -6790.524
+     ],
+     "list": [
+      {
+       "id": "anchor:w37-tangmoya-study:door",
+       "cellId": "w37-tangmoya-study",
+       "role": "door",
+       "position": [
+        -1887.399,
+        1490.57,
+        -6790.115
+       ],
+       "yawRad": 1.717
+      },
+      {
+       "id": "anchor:w37-tangmoya-study:entry",
+       "cellId": "w37-tangmoya-study",
+       "role": "entry",
+       "position": [
+        -1886.044,
+        1490.57,
+        -6790.313
+       ],
+       "yawRad": 1.717
+      },
+      {
+       "id": "anchor:w37-tangmoya-study:exit",
+       "cellId": "w37-tangmoya-study",
+       "role": "exit",
+       "position": [
+        -1887.923,
+        1490.57,
+        -6790.038
+       ],
+       "yawRad": 4.858
+      },
+      {
+       "id": "anchor:w37-tangmoya-study:center",
+       "cellId": "w37-tangmoya-study",
+       "role": "center",
+       "position": [
+        -1884.609,
+        1492.17,
+        -6790.524
+       ],
+       "yawRad": 1.717
+      }
+     ]
+    },
+    "host": {
+     "routeId": "full",
+     "s": 9342.978,
+     "chunkId": "full-062",
+     "stationId": "tangmoya"
+    },
+    "sourceRef": {
+     "sourceId": "w37-interior-design",
+     "confidence": "designed",
+     "license": "project-original",
+     "pointer": "world-src/interiors/w37-interiors.design.json#/interiors/w37-tangmoya-study"
+    }
+   }
+  ],
+  "anchors": [
+   {
+    "id": "anchor:w37-hongmen-tea:door",
+    "cellId": "w37-hongmen-tea",
+    "role": "door",
+    "position": [
+     -242.168,
+     240.45,
+     -1757.121
+    ],
+    "yawRad": -1.235
+   },
+   {
+    "id": "anchor:w37-hongmen-tea:entry",
+    "cellId": "w37-hongmen-tea",
+    "role": "entry",
+    "position": [
+     -243.462,
+     240.45,
+     -1756.67
+    ],
+    "yawRad": -1.235
+   },
+   {
+    "id": "anchor:w37-hongmen-tea:exit",
+    "cellId": "w37-hongmen-tea",
+    "role": "exit",
+    "position": [
+     -241.668,
+     240.45,
+     -1757.296
+    ],
+    "yawRad": 1.907
+   },
+   {
+    "id": "anchor:w37-hongmen-tea:center",
+    "cellId": "w37-hongmen-tea",
+    "role": "center",
+    "position": [
+     -244.83,
+     242.05,
+     -1756.192
+    ],
+    "yawRad": -1.235
+   },
+   {
+    "id": "anchor:w37-hutian-tea:door",
+    "cellId": "w37-hutian-tea",
+    "role": "door",
+    "position": [
+     -1395.731,
+     665.77,
+     -4408.731
+    ],
+    "yawRad": -1.069
+   },
+   {
+    "id": "anchor:w37-hutian-tea:entry",
+    "cellId": "w37-hutian-tea",
+    "role": "entry",
+    "position": [
+     -1396.932,
+     665.77,
+     -4408.072
+    ],
+    "yawRad": -1.069
+   },
+   {
+    "id": "anchor:w37-hutian-tea:exit",
+    "cellId": "w37-hutian-tea",
+    "role": "exit",
+    "position": [
+     -1395.267,
+     665.77,
+     -4408.986
+    ],
+    "yawRad": 2.073
+   },
+   {
+    "id": "anchor:w37-hutian-tea:center",
+    "cellId": "w37-hutian-tea",
+    "role": "center",
+    "position": [
+     -1398.204,
+     667.37,
+     -4407.375
+    ],
+    "yawRad": -1.069
+   },
+   {
+    "id": "anchor:w37-yunbu-tea:door",
+    "cellId": "w37-yunbu-tea",
+    "role": "door",
+    "position": [
+     -1591.433,
+     897.45,
+     -5670.817
+    ],
+    "yawRad": 2.111
+   },
+   {
+    "id": "anchor:w37-yunbu-tea:entry",
+    "cellId": "w37-yunbu-tea",
+    "role": "entry",
+    "position": [
+     -1590.258,
+     897.45,
+     -5671.521
+    ],
+    "yawRad": 2.111
+   },
+   {
+    "id": "anchor:w37-yunbu-tea:exit",
+    "cellId": "w37-yunbu-tea",
+    "role": "exit",
+    "position": [
+     -1591.888,
+     897.45,
+     -5670.544
+    ],
+    "yawRad": 5.252
+   },
+   {
+    "id": "anchor:w37-yunbu-tea:center",
+    "cellId": "w37-yunbu-tea",
+    "role": "center",
+    "position": [
+     -1589.014,
+     899.05,
+     -5672.267
+    ],
+    "yawRad": 2.111
+   },
+   {
+    "id": "anchor:w37-tianjie-inn:door",
+    "cellId": "w37-tianjie-inn",
+    "role": "door",
+    "position": [
+     -2133.754,
+     1457.52,
+     -6761.941
+    ],
+    "yawRad": -2.506
+   },
+   {
+    "id": "anchor:w37-tianjie-inn:entry",
+    "cellId": "w37-tianjie-inn",
+    "role": "entry",
+    "position": [
+     -2134.567,
+     1457.52,
+     -6763.044
+    ],
+    "yawRad": -2.506
+   },
+   {
+    "id": "anchor:w37-tianjie-inn:exit",
+    "cellId": "w37-tianjie-inn",
+    "role": "exit",
+    "position": [
+     -2133.44,
+     1457.52,
+     -6761.514
+    ],
+    "yawRad": 0.635
+   },
+   {
+    "id": "anchor:w37-tianjie-inn:center",
+    "cellId": "w37-tianjie-inn",
+    "role": "center",
+    "position": [
+     -2135.427,
+     1459.12,
+     -6764.211
+    ],
+    "yawRad": -2.506
+   },
+   {
+    "id": "anchor:w37-yuhuang-hall:door",
+    "cellId": "w37-yuhuang-hall",
+    "role": "door",
+    "position": [
+     -1903.797,
+     1532.77,
+     -6946.415
+    ],
+    "yawRad": 2.85
+   },
+   {
+    "id": "anchor:w37-yuhuang-hall:entry",
+    "cellId": "w37-yuhuang-hall",
+    "role": "entry",
+    "position": [
+     -1903.403,
+     1532.77,
+     -6947.727
+    ],
+    "yawRad": 2.85
+   },
+   {
+    "id": "anchor:w37-yuhuang-hall:exit",
+    "cellId": "w37-yuhuang-hall",
+    "role": "exit",
+    "position": [
+     -1903.949,
+     1532.77,
+     -6945.907
+    ],
+    "yawRad": 5.992
+   },
+   {
+    "id": "anchor:w37-yuhuang-hall:center",
+    "cellId": "w37-yuhuang-hall",
+    "role": "center",
+    "position": [
+     -1902.986,
+     1534.37,
+     -6949.116
+    ],
+    "yawRad": 2.85
+   },
+   {
+    "id": "anchor:w37-tangmoya-study:door",
+    "cellId": "w37-tangmoya-study",
+    "role": "door",
+    "position": [
+     -1887.399,
+     1490.57,
+     -6790.115
+    ],
+    "yawRad": 1.717
+   },
+   {
+    "id": "anchor:w37-tangmoya-study:entry",
+    "cellId": "w37-tangmoya-study",
+    "role": "entry",
+    "position": [
+     -1886.044,
+     1490.57,
+     -6790.313
+    ],
+    "yawRad": 1.717
+   },
+   {
+    "id": "anchor:w37-tangmoya-study:exit",
+    "cellId": "w37-tangmoya-study",
+    "role": "exit",
+    "position": [
+     -1887.923,
+     1490.57,
+     -6790.038
+    ],
+    "yawRad": 4.858
+   },
+   {
+    "id": "anchor:w37-tangmoya-study:center",
+    "cellId": "w37-tangmoya-study",
+    "role": "center",
+    "position": [
+     -1884.609,
+     1492.17,
+     -6790.524
+    ],
+    "yawRad": 1.717
+   }
+  ],
+  "sources": [
+   {
+    "path": "world-src/interiors/w37-interiors.design.json",
+    "sha256": "3008acb104f4b6c92641d84dcd9adc8c198a2f1af99a48aa2d838933b1c9c931",
+    "bytes": 18603
+   },
+   {
+    "path": "world-src/gameplay/w37-interiors.content.json",
+    "sha256": "5cd3ab6ce3ed32a7652309c469ca7c87198e20536cf4ece0e43a6b2cbe6109ab",
+    "bytes": 25992
+   },
+   {
+    "path": "world-src/interiors/w37-interiors.by-cell.json",
+    "note": "layer pack written at build"
+   }
+  ]
+ }
+}

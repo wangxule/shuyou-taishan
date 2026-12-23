@@ -1,0 +1,274 @@
+{
+  "schemaVersion": "b2-stairs-guardrail-design-1",
+  "id": "stairs-guardrail-design",
+  "title": "B2 stairs guardrail candidate — legacy runtime guard-wall loop moved into collider-proxy-v1",
+  "appliesTo": "stairs",
+  "status": "candidate-pending-field-validation",
+  "confidence": "designed",
+  "license": "MIT-project-original",
+  "decisionId": "b2-stairs-guardrail-candidate",
+  "source": "verbatim port of the legacy runtime guard-wall loop in src/game/stairsWorld.ts (incl. B1 G2 clipped-span revision, 2026-12-19) into scripts/collision-proxy-bake.mjs",
+  "formula": {
+    "wallLenM": 3.6,
+    "startOffsetM": 1.6,
+    "lateralOffsetM": 2.48,
+    "centerLiftM": 0.62,
+    "halfExtentXM": 0.07,
+    "halfExtentYM": 0.7,
+    "spanPadM": 0.2,
+    "loop": "for (let s = cell.s[0] + 1.6, k = 0; s < cell.s[1]; s += 3.6, k++)",
+    "endpoints": "a = guideAtS(s); b = guideAtS(min(cell.s[1], s + 3.6))",
+    "guide": "raw corridor/profile.json arrays; corridorRowAtS = lower_bound (first rows.s >= s), NOT interpolation; clamped to route [sMin, sMax]",
+    "center": "cx=(a.x+b.x)/2; cy=(a.y+b.y)/2+0.62; cz=(a.z+b.z)/2",
+    "normal": "start-tangent normal (stairs route is not chord-normal): nx=-a.tz, nz=a.tx",
+    "yawRad": "atan2(b.x-a.x, b.z-a.z)",
+    "spanLen": "hypot(b.x-a.x, b.z-a.z)",
+    "halfExtents": "[0.07, 0.7, spanLen/2 + 0.2]  (clipped last guard per cell uses its real spanLen, not WALL_LEN)",
+    "sides": "side=-1 -> guardrail-L-<k>; side=+1 -> guardrail-R-<k>; center = [cx + nx*2.48*side, cy, cz + nz*2.48*side]; k is zero-padded 2 digits",
+    "id": "<cellId>:box:guardrail-{L|R}-<k>",
+    "groupId": "<cellId>:guardrail"
+  },
+  "cells": {
+    "stairs-00": {
+      "s": [
+        8251.5,
+        8311.9
+      ],
+      "pairs": 17,
+      "rails": 34,
+      "kMin": 0,
+      "kMax": 16,
+      "spanMinM": 1.119464158,
+      "spanMaxM": 3.932696276,
+      "bandClipped": 0
+    },
+    "stairs-01": {
+      "s": [
+        8311.9,
+        8372.3
+      ],
+      "pairs": 17,
+      "rails": 34,
+      "kMin": 0,
+      "kMax": 16,
+      "spanMinM": 1.120044642,
+      "spanMaxM": 3.92613041,
+      "bandClipped": 0
+    },
+    "stairs-02": {
+      "s": [
+        8372.3,
+        8432.7
+      ],
+      "pairs": 17,
+      "rails": 34,
+      "kMin": 0,
+      "kMax": 16,
+      "spanMinM": 1.124455424,
+      "spanMaxM": 3.92311101,
+      "bandClipped": 0
+    },
+    "stairs-03": {
+      "s": [
+        8432.7,
+        8493
+      ],
+      "pairs": 17,
+      "rails": 34,
+      "kMin": 0,
+      "kMax": 16,
+      "spanMinM": 1.043168251,
+      "spanMaxM": 3.918698764,
+      "bandClipped": 0
+    },
+    "stairs-04": {
+      "s": [
+        8493,
+        8553.3
+      ],
+      "pairs": 17,
+      "rails": 34,
+      "kMin": 0,
+      "kMax": 16,
+      "spanMinM": 1.037689742,
+      "spanMaxM": 3.79569493,
+      "bandClipped": 0
+    },
+    "stairs-05": {
+      "s": [
+        8553.3,
+        8613.6
+      ],
+      "pairs": 17,
+      "rails": 34,
+      "kMin": 0,
+      "kMax": 16,
+      "spanMinM": 1.03247276,
+      "spanMaxM": 3.798697145,
+      "bandClipped": 4
+    },
+    "stairs-06": {
+      "s": [
+        8613.6,
+        8673.9
+      ],
+      "pairs": 17,
+      "rails": 34,
+      "kMin": 0,
+      "kMax": 16,
+      "spanMinM": 1.040432602,
+      "spanMaxM": 3.808753077,
+      "bandClipped": 0
+    },
+    "stairs-07": {
+      "s": [
+        8673.9,
+        8734.2
+      ],
+      "pairs": 17,
+      "rails": 34,
+      "kMin": 0,
+      "kMax": 16,
+      "spanMinM": 1.029563014,
+      "spanMaxM": 3.810472412,
+      "bandClipped": 1
+    },
+    "stairs-08": {
+      "s": [
+        8734.2,
+        8794.4
+      ],
+      "pairs": 17,
+      "rails": 34,
+      "kMin": 0,
+      "kMax": 16,
+      "spanMinM": 1.30418557,
+      "spanMaxM": 3.606355501,
+      "bandClipped": 0
+    },
+    "stairs-09": {
+      "s": [
+        8794.4,
+        8854.5
+      ],
+      "pairs": 17,
+      "rails": 34,
+      "kMin": 0,
+      "kMax": 16,
+      "spanMinM": 0.656048779,
+      "spanMaxM": 3.909782603,
+      "bandClipped": 0
+    },
+    "stairs-10": {
+      "s": [
+        8854.5,
+        8890.1
+      ],
+      "pairs": 10,
+      "rails": 20,
+      "kMin": 0,
+      "kMax": 9,
+      "spanMinM": 1.300961183,
+      "spanMaxM": 3.598068927,
+      "bandClipped": 2
+    }
+  },
+  "totals": {
+    "cells": 11,
+    "pairs": 180,
+    "rails": 360
+  },
+  "notes": [
+    "Candidate only: derived from the legacy runtime guard-wall loop, not a field-surveyed guardrail design; replace with source-derived rail artwork/collision in C.",
+    "No guardrail is generated for full or street (D-01a).",
+    "The pointer /cells/<cellId> is informational; rail geometry is re-derived by scripts/collision-proxy-bake.mjs from corridor/profile.json with these formula constants.",
+    "Q05-R1 (2026-12-19): bandClip revision — 10 of 360 candidates trimmed along local z (stairs-01 L-12; stairs-05 L-10/L-11/R-10/R-11; stairs-10 L-01/R-01/R-03/R-04/L-08). Candidate ids, counts, centre/yaw, and the legacy formula constants are unchanged; only the local-z span is clipped. No QA threshold changed.",
+    "The bandClip criterion uses the contract 9.3 Q-05 sample grid; a 0.05 m clearance margin covers the 0.25 m between-sample spacing.",
+    "Q05-G1b (task-47) fold mitigation (centreline windows + tangent-field smoothing) changes the Q-05 walk-band cross-sections, so the same bandClip algorithm was re-applied (bake bandSamples rebuilt from the mitigated ramp): clipped 7, conflictSamples 34, 0 dropped."
+  ],
+  "bandClip": {
+    "revision": "Q05-R1",
+    "date": "2026-12-19",
+    "reason": "Q-05 measured 6 rail hits (4 guardrail proxies: stairs-10 guardrail-L-01 @8860.5, stairs-05 L-11 @8594.75, R-10 @8590.25, stairs-01 L-12 @8354) because the legacy start-tangent normal is not perpendicular to the chord at the switchbacks; the boxes intruded the 1.5 m clearance band and Q-09 stairs got stuck.",
+    "criterion": "contract B2-collision-contract section 9.3 Q-05 walk-band sample grid: s step 0.25 m x lambda in [-0.75, -0.5, -0.25, 0, 0.25, 0.5, 0.75], groundY at the same stair ramp; a candidate rail is a conflict when a vertical clearance ray (y0+0.02 -> y0+2.0, probe/RAY_MASK) would hit the box.",
+    "walkBandHalfM": 0.75,
+    "stepM": 0.25,
+    "lambdas": [
+      -0.75,
+      -0.5,
+      -0.25,
+      0,
+      0.25,
+      0.5,
+      0.75
+    ],
+    "clearanceM": 0.05,
+    "minSpanM": 0.25,
+    "algorithm": "For each legacy candidate box (unchanged centre/yaw/halfExtents), collect the local-z of every conflicting Q-05 sample, expand each by 0.05 m, and keep the longest sub-interval of [-halfExtents.z, +halfExtents.z] left free; move the box centre along local z to the sub-interval midpoint and set halfExtents.z to its half-length. If no sub-interval >= 0.25 m remains, the candidate is dropped. No lateral displacement; no candidate count change (360 rails).",
+    "result": {
+      "candidates": 360,
+      "rails": 360,
+      "clipped": 7,
+      "dropped": 0,
+      "conflictSamples": 34,
+      "sampleGrid": 17885,
+      "halfExtentZRangeM": [
+        0.488452443,
+        2.166348138
+      ]
+    },
+    "clipped": [
+      {
+        "id": "stairs-05:box:guardrail-L-10",
+        "fromHalfExtentZ": 1.618670152,
+        "toHalfExtentZ": 0.962353518,
+        "shiftM": 0.656316634,
+        "conflicts": 9
+      },
+      {
+        "id": "stairs-05:box:guardrail-R-10",
+        "fromHalfExtentZ": 1.618670152,
+        "toHalfExtentZ": 1.363591884,
+        "shiftM": -0.255078268,
+        "conflicts": 5
+      },
+      {
+        "id": "stairs-05:box:guardrail-L-11",
+        "fromHalfExtentZ": 1.667003749,
+        "toHalfExtentZ": 1.516821516,
+        "shiftM": -0.150182233,
+        "conflicts": 3
+      },
+      {
+        "id": "stairs-05:box:guardrail-R-11",
+        "fromHalfExtentZ": 1.667003749,
+        "toHalfExtentZ": 0.488452443,
+        "shiftM": 1.178551306,
+        "conflicts": 11
+      },
+      {
+        "id": "stairs-07:box:guardrail-L-01",
+        "fromHalfExtentZ": 1.829002762,
+        "toHalfExtentZ": 1.569130016,
+        "shiftM": -0.259872746,
+        "conflicts": 1
+      },
+      {
+        "id": "stairs-10:box:guardrail-R-01",
+        "fromHalfExtentZ": 1.342212765,
+        "toHalfExtentZ": 0.976988057,
+        "shiftM": 0.365224708,
+        "conflicts": 4
+      },
+      {
+        "id": "stairs-10:box:guardrail-L-08",
+        "fromHalfExtentZ": 1.467458086,
+        "toHalfExtentZ": 1.368861938,
+        "shiftM": -0.098596148,
+        "conflicts": 1
+      }
+    ],
+    "recomputedBy": "Q05-G1b",
+    "recomputeNote": "Q05-G1b (task-47) fold mitigation (centreline windows + tangent-field smoothing) changes the Q-05 walk-band cross-sections, so the same bandClip algorithm was re-applied (bake bandSamples rebuilt from the mitigated ramp): clipped 7, conflictSamples 34, 0 dropped."
+  }
+}

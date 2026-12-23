@@ -1,0 +1,424 @@
+{
+  "schemaVersion": "landmark-manifest-1",
+  "generatedAt": "2026-12-20T05:56:03.443Z",
+  "generatedBy": "scripts/landmark-import-batch2.mjs",
+  "id": "wanxianlou",
+  "stationId": "wanxianlou",
+  "order": 6,
+  "name": "万仙楼",
+  "nameEn": "Wanxian Tower",
+  "englishName": "Wanxian Tower",
+  "type": "楼阁",
+  "chapter": "红门幽境",
+  "area": "红门幽境",
+  "s": 2304.789054,
+  "status": "partial",
+  "audioZoneId": "audio.wanxianlou",
+  "refs": {
+    "visual": "wanxianlou",
+    "collision": "wanxianlou",
+    "navigation": "wanxianlou",
+    "gameplay": "wanxianlou",
+    "audio": "wanxianlou"
+  },
+  "anchor": {
+    "x": -399.77,
+    "y": 295,
+    "z": -2143.89,
+    "yawDeg": 0,
+    "elevationM": 295,
+    "source": "inventory:anchor(=legacy-manifest-anchor)"
+  },
+  "stationAnchor": {
+    "s": 2304.789054,
+    "x": -396.546,
+    "y": 294.994,
+    "z": -2144.924,
+    "elevationM": 295,
+    "yawDeg": 197.032,
+    "tx": -0.293,
+    "tz": -0.956,
+    "fullProfileRowIndex": 2305,
+    "fullProfileRowS": 2304.388,
+    "distanceToAnchorM": 3.386,
+    "insideWorldBounds": true,
+    "source": "world-src/route-stations.json station.s -> public/data/generated/full-profile.json (interpolated)",
+    "routeStationXZ": [
+      -396.55,
+      -2144.92
+    ],
+    "routeStationSnapDistM": 3.4,
+    "routeStationXZAgreementM": 0.006,
+    "routeStationNote": "无 candidate 改线，offsetCurrentM 0.00 m，offsetAtSM 0.01 m；snap 3.4 m。"
+  },
+  "navigation": {
+    "stationId": "wanxianlou",
+    "routeId": "full",
+    "s": 2304.789054,
+    "entry": [
+      -396.546,
+      294.994,
+      -2144.924
+    ],
+    "entryNodeId": 6916,
+    "entryNodeS": 2304.388,
+    "entryNodeDistanceM": 0.401
+  },
+  "bounds": {
+    "min": [
+      -417.844,
+      294.6,
+      -2167.89
+    ],
+    "max": [
+      -381.399,
+      306.95,
+      -2119.89
+    ],
+    "center": [
+      -399.621,
+      300.775,
+      -2143.89
+    ],
+    "radiusM": 30.76,
+    "basis": "world-baked LOD0 exact vertex bbox (world coords)"
+  },
+  "boundsLocal": {
+    "min": [
+      -18.074,
+      -0.4,
+      -24
+    ],
+    "max": [
+      18.371,
+      11.95,
+      24
+    ]
+  },
+  "dimensionsM": [
+    36.45,
+    12.35,
+    48
+  ],
+  "lods": {
+    "lod0": {
+      "state": "ready",
+      "url": "landmarks/wanxianlou/lod0.glb",
+      "bytes": 7854736,
+      "triangles": 31756,
+      "sha256": "a80d0d2e021347a4",
+      "sha256Full": "a80d0d2e021347a47f267ded4b2da948f90563e0db3401a4d2c810b0b3d6b78c",
+      "worldBaked": true,
+      "source": "legacy public/v2/world/wanxianlou.lod0.glb (byte-identical copy)"
+    },
+    "lod1": {
+      "state": "ready",
+      "url": "landmarks/wanxianlou/lod1.glb",
+      "bytes": 987624,
+      "triangles": 11784,
+      "sha256": "d094437b46e29810",
+      "sha256Full": "d094437b46e29810f56d877d0d8a855906db4e519b3053e0a816c1cabe264a81",
+      "worldBaked": true,
+      "source": "legacy public/v2/world/wanxianlou.lod1.glb (byte-identical copy)"
+    },
+    "hlod": {
+      "state": "missing",
+      "url": null,
+      "bytes": null,
+      "triangles": null,
+      "sha256": null,
+      "sha256Full": null
+    }
+  },
+  "collision": {
+    "state": "ready",
+    "url": "landmarks/wanxianlou/collision.json",
+    "bytes": 8175,
+    "sha256": "fdfc715c6ef2584d",
+    "sha256Full": "fdfc715c6ef2584db3c8e322db0afe6116f36fe65a715f0e0cfb87ead5d7b897",
+    "schemaVersion": "collider-proxy-v1",
+    "note": "P1 batch2 estimated structure obstacle collision: 2m raster boxes above anchor.elevationM+0.8 m, 3m route corridor carved; NO ground slab (sloped terraced terrain)."
+  },
+  "views": [
+    {
+      "id": "arrival",
+      "role": "arrival",
+      "name": "到站视角 · 万仙楼·西北俯瞰（精选旧站机位）",
+      "position": [
+        -376.77,
+        314,
+        -2118.89
+      ],
+      "lookAt": [
+        -399.77,
+        298.2,
+        -2143.89
+      ],
+      "fovDeg": 46,
+      "source": "curated legacy layout.cameras[aerial] via anchor+yaw (== legacy manifest camerasWorld)",
+      "derivation": {
+        "arrivalCameraId": "aerial",
+        "stationDerivedEye": {
+          "s": 2304.789054,
+          "x": -396.55,
+          "y": 296.64,
+          "z": -2144.92,
+          "lookAt": [
+            -399.77,
+            300.2,
+            -2143.89
+          ],
+          "fovDeg": 55,
+          "eyeHeightM": 1.65
+        },
+        "reason": "P1 batch2 curated-arrival policy (same as batch1): the arrival view is a curated legacy world camera from the legacy manifest camerasWorld; the station-derived eye point is recorded as derivation.stationDerivedEye only (not used as the arrival camera)."
+      }
+    },
+    {
+      "id": "hero",
+      "role": "hero",
+      "name": "万仙楼·西南仰望",
+      "position": [
+        -390.57,
+        300.4,
+        -2120.89
+      ],
+      "lookAt": [
+        -399.77,
+        300.2,
+        -2143.89
+      ],
+      "fovDeg": 46,
+      "source": "legacy layout.cameras[hero] via anchor+yaw (== legacy manifest camerasWorld)"
+    }
+  ],
+  "legacyViews": [
+    {
+      "id": "hero",
+      "name": "万仙楼·西南仰望",
+      "position": [
+        -390.57,
+        300.4,
+        -2120.89
+      ],
+      "lookAt": [
+        -399.77,
+        300.2,
+        -2143.89
+      ],
+      "fovDeg": 46,
+      "source": "legacy layout.cameras via anchor+yaw (== camerasWorld)"
+    },
+    {
+      "id": "detail",
+      "name": "万仙楼·拱门『萬仙樓』石额",
+      "position": [
+        -398.77,
+        297.2,
+        -2131.49
+      ],
+      "lookAt": [
+        -399.77,
+        297,
+        -2143.89
+      ],
+      "fovDeg": 52,
+      "source": "legacy layout.cameras via anchor+yaw (== camerasWorld)"
+    },
+    {
+      "id": "north",
+      "name": "万仙楼·北面『謝恩處』",
+      "position": [
+        -400.57,
+        297.1,
+        -2164.89
+      ],
+      "lookAt": [
+        -399.77,
+        297,
+        -2143.89
+      ],
+      "fovDeg": 52,
+      "source": "legacy layout.cameras via anchor+yaw (== camerasWorld)"
+    },
+    {
+      "id": "aerial",
+      "name": "万仙楼·西北俯瞰",
+      "position": [
+        -376.77,
+        314,
+        -2118.89
+      ],
+      "lookAt": [
+        -399.77,
+        298.2,
+        -2143.89
+      ],
+      "fovDeg": 46,
+      "source": "legacy layout.cameras via anchor+yaw (== camerasWorld)"
+    }
+  ],
+  "suggestedViewIds": [
+    "arrival",
+    "hero",
+    "detail",
+    "north"
+  ],
+  "tourExtraViewIds": [
+    "detail",
+    "north"
+  ],
+  "gameplay": {
+    "stampId": "stamp.d.wanxianlou",
+    "stopId": "int.d.wanxianlou.stop",
+    "storyId": "codex.d.station.wanxianlou",
+    "sealInteractionId": "int.d.wanxianlou.seal",
+    "stopDialogueId": "dlg.d.wanxianlou.stop",
+    "regionId": "region.d.wanxianlou",
+    "stageId": "stage.dmain.wanxianlou",
+    "questId": "dmain.ch2.hongmen",
+    "dialogueIds": [
+      "dlg.d.wanxianlou.stop"
+    ],
+    "designLevel": true
+  },
+  "source": {
+    "inventoryId": "wanxianlou",
+    "legacyHotspotId": "wanxianlou",
+    "origin": "legacy site read-only import: public/v2/models/landmarks/wanxianlou.glb (local coords) -> world-src/landmarks/wanxianlou/source.glb; world LOD0/LOD1 copied byte-identically from legacy public/v2/world; anchor = legacy manifest anchor {\"x\":-399.77,\"y\":295,\"z\":-2143.89,\"yawDeg\":0,\"elevationM\":295,\"source\":\"inventory:anchor(=legacy-manifest-anchor)\"}",
+    "inventoryPath": "world-src/panorama/landmark-inventory.json",
+    "inventoryState": "fix",
+    "inventoryStateReasons": [
+      "no-reference-photos"
+    ],
+    "legacyPlacement": "public/v2/data/world-placement.json#stops.wanxianlou",
+    "legacyLayout": "public/v2/layout/wanxianlou.json",
+    "legacyManifest": "public/v2/world/manifest.json#stops[id=wanxianlou]",
+    "legacyModelPath": "public/v2/models/landmarks/wanxianlou.glb",
+    "legacyModelBytes": 7850864,
+    "legacyModelSha256": "68b06a39d1e6443597b7381575b616a18ed80ec1766515ce34234f58fc146725",
+    "legacyLod0Path": "public/v2/world/wanxianlou.lod0.glb",
+    "legacyLod1Path": "public/v2/world/wanxianlou.lod1.glb",
+    "ownerZone": "wanxianlou",
+    "aliasOf": null,
+    "importedSource": "world-src/landmarks/wanxianlou/source.glb",
+    "importScript": "scripts/landmark-import-batch2.mjs",
+    "readOnlyLegacy": true,
+    "generatedAt": "2026-12-20T05:56:03.443Z"
+  },
+  "license": {
+    "declared": "MIT",
+    "scope": "project-original procedural model + embedded procedural textures",
+    "evidence": [
+      "../LICENSE (MIT, Copyright (c) 2026 wangxule)",
+      "../docs/CREDITS.md §1: models/** = 本项目自建/程序生成 → MIT",
+      "legacy layout notes: 模型为程序化 bpy 生成，无外部模型/贴图"
+    ],
+    "status": "claimed-not-legally-reviewed — legacy docs claim MIT; re-verify before public release",
+    "thirdParty": "legacy reference photos are NOT part of the imported GLB and were not copied"
+  },
+  "anchorDecision": {
+    "anchorSource": "legacy world manifest anchor (== inventory anchor)",
+    "anchor": {
+      "x": -399.77,
+      "y": 295,
+      "z": -2143.89,
+      "yawDeg": 0,
+      "elevationM": 295,
+      "source": "inventory:anchor(=legacy-manifest-anchor)"
+    },
+    "placementAnchor": {
+      "x": -399.77,
+      "z": -2143.89,
+      "baseElevationM": 295,
+      "yawDeg": 0
+    },
+    "anchorMatchesPlacement": true,
+    "stationS": 2304.789054,
+    "stationPoint": [
+      -396.546,
+      294.994,
+      -2144.924
+    ],
+    "stationAnchorDistanceM": 3.386,
+    "policy": "anchor = model placement anchor (NOT the station s point); stationAnchor is the current full-profile point at s and is used for the arrival eye.",
+    "note": "s is the post-P2 (task-98) arc-length value (+33.691069 for stations downstream of daimiao); no M9 warp applies to this station."
+  },
+  "anchorProvenance": {
+    "legacyManifestAnchor": null,
+    "placementAnchor": {
+      "x": -399.77,
+      "z": -2143.89,
+      "baseElevationM": 295,
+      "yawDeg": 0
+    },
+    "currentStationS": 2304.789054,
+    "currentStationPoint": [
+      -396.546,
+      294.994,
+      -2144.924
+    ],
+    "distanceAnchorToStationM": 3.386,
+    "stationInsideWorldBounds": true,
+    "note": "anchor unchanged from legacy placement; stationAnchor recomputed from post-P2 full-profile"
+  },
+  "budget": {
+    "targets": {
+      "lod0TrisMax": 200000,
+      "lod1TrisMax": 30000,
+      "hlodTrisMax": 2000,
+      "textureMaxDim": 2048
+    },
+    "actual": {
+      "lod0Triangles": 31756,
+      "lod1Triangles": 11784,
+      "hlodTriangles": null,
+      "textureMaxDimension": null,
+      "lod0Bytes": 7854736,
+      "lod1Bytes": 987624,
+      "collisionBytes": 8175,
+      "obstacleBoxes": 9
+    },
+    "violations": [
+      "hlod missing"
+    ]
+  },
+  "validation": {
+    "evidence": "evidence/panorama-p1-batch2-audit.json",
+    "ok": true,
+    "checks": null,
+    "failed": 0
+  },
+  "notes": [
+    "P1 batch2 import (task-102): legacy source copied byte-identically; legacy world-baked LOD0/LOD1 copied byte-identically; anchor transform validated against LOD0 bbox.",
+    "s = 2304.789054 is the post-P2 (task-98 arc-length reindex) station value; stationAnchor is sampled from the current full-profile at that s.",
+    "status=partial: lod0/lod1 ready; hlod missing; collision = estimated structure obstacle boxes (no ground slab).",
+    "views[] = arrival + hero (contract); legacyViews = all 4 legacy layout cameras transformed via anchor; tourExtraViewIds adds curated legacy views to the guided tour.",
+    "anchor.y === anchor.elevationM (world y is elevation); anchor is the model placement anchor, not stationAnchor."
+  ],
+  "collisionSummary": {
+    "X0": -422,
+    "Z0": -2172,
+    "X1": -378,
+    "Z1": -2116,
+    "nx": 22,
+    "nz": 28,
+    "blockAbove": 295.8,
+    "blockAboveOffset": 0.8,
+    "trianglesTotal": 18556,
+    "trianglesAboveThreshold": 16924,
+    "blockedRaw": 87,
+    "carved": 36,
+    "blockedAfter": 51,
+    "obstacles": 9,
+    "proxies": 9,
+    "minRouteY": 290.54,
+    "bottom": 288.54,
+    "sRange": [
+      2269.392432865062,
+      2336.369094717926
+    ]
+  },
+  "lod0DistanceM": null,
+  "lod0DistanceReason": null
+}

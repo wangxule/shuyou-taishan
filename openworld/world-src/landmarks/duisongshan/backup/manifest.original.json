@@ -1,0 +1,443 @@
+{
+  "schemaVersion": "landmark-manifest-1",
+  "generatedAt": "2026-12-20T05:56:03.443Z",
+  "generatedBy": "scripts/landmark-import-batch2.mjs",
+  "id": "duisongshan",
+  "stationId": "duisongshan",
+  "order": 17,
+  "name": "对松山",
+  "nameEn": "Duisong Mountain",
+  "englishName": "Duisong Mountain",
+  "type": "山岭",
+  "chapter": "中天云梯",
+  "area": "中天云梯",
+  "s": 7734.411149,
+  "status": "partial",
+  "audioZoneId": "audio.duisongshan",
+  "refs": {
+    "visual": "duisongshan",
+    "collision": "duisongshan",
+    "navigation": "duisongshan",
+    "gameplay": "duisongshan",
+    "audio": "duisongshan"
+  },
+  "anchor": {
+    "x": -1887.12,
+    "y": 1110.3,
+    "z": -6135.26,
+    "yawDeg": 0,
+    "elevationM": 1110.3,
+    "source": "inventory:anchor(=legacy-manifest-anchor)"
+  },
+  "stationAnchor": {
+    "s": 7734.411149,
+    "x": -1926.39,
+    "y": 1119.999,
+    "z": -6117.382,
+    "elevationM": 1120,
+    "yawDeg": 200.995,
+    "tx": -0.358,
+    "tz": -0.933,
+    "fullProfileRowIndex": 8059,
+    "fullProfileRowS": 7734.311,
+    "distanceToAnchorM": 43.148,
+    "insideWorldBounds": true,
+    "source": "world-src/route-stations.json station.s -> public/data/generated/full-profile.json (interpolated)",
+    "routeStationXZ": [
+      -1926.38,
+      -6117.39
+    ],
+    "routeStationSnapDistM": 43.1,
+    "routeStationXZAgreementM": 0.013,
+    "routeStationNote": "无 candidate 改线，offsetCurrentM 0.01 m；snap 43.1 m（seed 来自论文采样点，s 以中心线 snap 点为准）。"
+  },
+  "navigation": {
+    "stationId": "duisongshan",
+    "routeId": "full",
+    "s": 7734.411149,
+    "entry": [
+      -1926.39,
+      1119.999,
+      -6117.382
+    ],
+    "entryNodeId": 24178,
+    "entryNodeS": 7734.311,
+    "entryNodeDistanceM": 0.1
+  },
+  "bounds": {
+    "min": [
+      -1954.994,
+      1104.792,
+      -6193.238
+    ],
+    "max": [
+      -1820.614,
+      1190.709,
+      -6081.929
+    ],
+    "center": [
+      -1887.804,
+      1147.751,
+      -6137.584
+    ],
+    "radiusM": 97.249,
+    "basis": "world-baked LOD0 exact vertex bbox (world coords)"
+  },
+  "boundsLocal": {
+    "min": [
+      -68,
+      -1,
+      -58
+    ],
+    "max": [
+      66.9,
+      93.516,
+      57.9
+    ]
+  },
+  "dimensionsM": [
+    134.9,
+    94.52,
+    115.9
+  ],
+  "lods": {
+    "lod0": {
+      "state": "ready",
+      "url": "landmarks/duisongshan/lod0.glb",
+      "bytes": 9750420,
+      "triangles": 86834,
+      "sha256": "c88f1ad62bbd6dd5",
+      "sha256Full": "c88f1ad62bbd6dd514acfd86a63234a97a9abc58cc462a6624d65f046c34de76",
+      "worldBaked": true,
+      "source": "legacy public/v2/world/duisongshan.lod0.glb (byte-identical copy)"
+    },
+    "lod1": {
+      "state": "ready",
+      "url": "landmarks/duisongshan/lod1.glb",
+      "bytes": 61996,
+      "triangles": 644,
+      "sha256": "5e76eec7a292aa81",
+      "sha256Full": "5e76eec7a292aa81ea66c62fa5e6ccc5f84a7f86c0a133b6698cb9c434837b1d",
+      "worldBaked": true,
+      "source": "legacy public/v2/world/duisongshan.lod1.glb (byte-identical copy)"
+    },
+    "hlod": {
+      "state": "missing",
+      "url": null,
+      "bytes": null,
+      "triangles": null,
+      "sha256": null,
+      "sha256Full": null
+    }
+  },
+  "collision": {
+    "state": "ready",
+    "url": "landmarks/duisongshan/collision.json",
+    "bytes": 216689,
+    "sha256": "883c44f00a821859",
+    "sha256Full": "883c44f00a8218597e3276c85c8eb72aa288e075c6a72a7986983b396deaadd9",
+    "schemaVersion": "collider-proxy-v1",
+    "note": "P1 batch2 estimated structure obstacle collision: 2m raster boxes above anchor.elevationM+0.8 m, 3m route corridor carved; NO ground slab (sloped terraced terrain)."
+  },
+  "views": [
+    {
+      "id": "arrival",
+      "role": "arrival",
+      "name": "到站视角 · 对松山 · 松林与对松亭（精选旧站机位）",
+      "position": [
+        -1887.12,
+        1128.3,
+        -6109.26
+      ],
+      "lookAt": [
+        -1882.62,
+        1119.8,
+        -6127.26
+      ],
+      "fovDeg": 50,
+      "source": "curated legacy layout.cameras[pines] via anchor+yaw (== legacy manifest camerasWorld)",
+      "derivation": {
+        "arrivalCameraId": "pines",
+        "stationDerivedEye": {
+          "s": 7734.411149,
+          "x": -1926.39,
+          "y": 1121.65,
+          "z": -6117.38,
+          "lookAt": [
+            -1887.12,
+            1140.3,
+            -6145.26
+          ],
+          "fovDeg": 55,
+          "eyeHeightM": 1.65
+        },
+        "reason": "P1 batch2 curated-arrival policy (same as batch1): the arrival view is a curated legacy world camera from the legacy manifest camerasWorld; the station-derived eye point is recorded as derivation.stationDerivedEye only (not used as the arrival camera)."
+      }
+    },
+    {
+      "id": "hero",
+      "role": "hero",
+      "name": "对松山 · 谷口侧望",
+      "position": [
+        -1857.12,
+        1162.3,
+        -6095.26
+      ],
+      "lookAt": [
+        -1887.12,
+        1140.3,
+        -6145.26
+      ],
+      "fovDeg": 52,
+      "source": "legacy layout.cameras[hero_valley] via anchor+yaw (== legacy manifest camerasWorld)"
+    }
+  ],
+  "legacyViews": [
+    {
+      "id": "hero",
+      "name": "对松山 · 双峰松海",
+      "position": [
+        -1887.12,
+        1156.3,
+        -6053.26
+      ],
+      "lookAt": [
+        -1887.12,
+        1150.3,
+        -6143.26
+      ],
+      "fovDeg": 55,
+      "source": "legacy layout.cameras via anchor+yaw (== camerasWorld)"
+    },
+    {
+      "id": "hero_valley",
+      "name": "对松山 · 谷口侧望",
+      "position": [
+        -1857.12,
+        1162.3,
+        -6095.26
+      ],
+      "lookAt": [
+        -1887.12,
+        1140.3,
+        -6145.26
+      ],
+      "fovDeg": 52,
+      "source": "legacy layout.cameras via anchor+yaw (== camerasWorld)"
+    },
+    {
+      "id": "pines",
+      "name": "对松山 · 松林与对松亭",
+      "position": [
+        -1887.12,
+        1128.3,
+        -6109.26
+      ],
+      "lookAt": [
+        -1882.62,
+        1119.8,
+        -6127.26
+      ],
+      "fovDeg": 50,
+      "source": "legacy layout.cameras via anchor+yaw (== camerasWorld)"
+    },
+    {
+      "id": "inscriptions",
+      "name": "崖刻 · 松雲絕壁",
+      "position": [
+        -1887.12,
+        1124.1,
+        -6133.76
+      ],
+      "lookAt": [
+        -1890.87,
+        1123.2,
+        -6140.26
+      ],
+      "fovDeg": 47,
+      "source": "legacy layout.cameras via anchor+yaw (== camerasWorld)"
+    },
+    {
+      "id": "overlook",
+      "name": "对松山 · 西岭俯瞰",
+      "position": [
+        -1932.12,
+        1165.3,
+        -6110.26
+      ],
+      "lookAt": [
+        -1887.12,
+        1145.3,
+        -6135.26
+      ],
+      "fovDeg": 52,
+      "source": "legacy layout.cameras via anchor+yaw (== camerasWorld)"
+    }
+  ],
+  "suggestedViewIds": [
+    "arrival",
+    "hero",
+    "inscriptions",
+    "hero",
+    "overlook"
+  ],
+  "tourExtraViewIds": [
+    "inscriptions",
+    "hero",
+    "overlook"
+  ],
+  "gameplay": {
+    "stampId": "stamp.d.duisongshan",
+    "stopId": "int.d.duisongshan.stop",
+    "storyId": "codex.d.station.duisongshan",
+    "sealInteractionId": "int.d.duisongshan.seal",
+    "stopDialogueId": "dlg.d.duisongshan.stop",
+    "regionId": "region.d.duisongshan",
+    "stageId": "stage.dmain.duisongshan",
+    "questId": "dmain.ch3.yunti",
+    "dialogueIds": [
+      "dlg.d.duisongshan.stop"
+    ],
+    "designLevel": true
+  },
+  "source": {
+    "inventoryId": "duisongshan",
+    "legacyHotspotId": "duisongshan",
+    "origin": "legacy site read-only import: public/v2/models/landmarks/duisongshan.glb (local coords) -> world-src/landmarks/duisongshan/source.glb; world LOD0/LOD1 copied byte-identically from legacy public/v2/world; anchor = legacy manifest anchor {\"x\":-1887.12,\"y\":1110.3,\"z\":-6135.26,\"yawDeg\":0,\"elevationM\":1110.3,\"source\":\"inventory:anchor(=legacy-manifest-anchor)\"}",
+    "inventoryPath": "world-src/panorama/landmark-inventory.json",
+    "inventoryState": "fix",
+    "inventoryStateReasons": [
+      "no-reference-photos"
+    ],
+    "legacyPlacement": "public/v2/data/world-placement.json#stops.duisongshan",
+    "legacyLayout": "public/v2/layout/duisongshan.json",
+    "legacyManifest": "public/v2/world/manifest.json#stops[id=duisongshan]",
+    "legacyModelPath": "public/v2/models/landmarks/duisongshan.glb",
+    "legacyModelBytes": 10001144,
+    "legacyModelSha256": "d2eaa89115a662a8f854db0142c7948ca0c3d4019b4f8bb15c0a1f5cc4c420fb",
+    "legacyLod0Path": "public/v2/world/duisongshan.lod0.glb",
+    "legacyLod1Path": "public/v2/world/duisongshan.lod1.glb",
+    "ownerZone": "duisongshan",
+    "aliasOf": null,
+    "importedSource": "world-src/landmarks/duisongshan/source.glb",
+    "importScript": "scripts/landmark-import-batch2.mjs",
+    "readOnlyLegacy": true,
+    "generatedAt": "2026-12-20T05:56:03.443Z"
+  },
+  "license": {
+    "declared": "MIT",
+    "scope": "project-original procedural model + embedded procedural textures",
+    "evidence": [
+      "../LICENSE (MIT, Copyright (c) 2026 wangxule)",
+      "../docs/CREDITS.md §1: models/** = 本项目自建/程序生成 → MIT",
+      "legacy layout notes: 模型为程序化 bpy 生成，无外部模型/贴图"
+    ],
+    "status": "claimed-not-legally-reviewed — legacy docs claim MIT; re-verify before public release",
+    "thirdParty": "legacy reference photos are NOT part of the imported GLB and were not copied"
+  },
+  "anchorDecision": {
+    "anchorSource": "legacy world manifest anchor (== inventory anchor)",
+    "anchor": {
+      "x": -1887.12,
+      "y": 1110.3,
+      "z": -6135.26,
+      "yawDeg": 0,
+      "elevationM": 1110.3,
+      "source": "inventory:anchor(=legacy-manifest-anchor)"
+    },
+    "placementAnchor": {
+      "x": -1887.12,
+      "z": -6135.26,
+      "baseElevationM": 1110.3,
+      "yawDeg": 0
+    },
+    "anchorMatchesPlacement": true,
+    "stationS": 7734.411149,
+    "stationPoint": [
+      -1926.39,
+      1119.999,
+      -6117.382
+    ],
+    "stationAnchorDistanceM": 43.148,
+    "policy": "anchor = model placement anchor (NOT the station s point); stationAnchor is the current full-profile point at s and is used for the arrival eye.",
+    "note": "s is the post-P2 (task-98) arc-length value (+33.691069 for stations downstream of daimiao); no M9 warp applies to this station."
+  },
+  "anchorProvenance": {
+    "legacyManifestAnchor": null,
+    "placementAnchor": {
+      "x": -1887.12,
+      "z": -6135.26,
+      "baseElevationM": 1110.3,
+      "yawDeg": 0
+    },
+    "currentStationS": 7734.411149,
+    "currentStationPoint": [
+      -1926.39,
+      1119.999,
+      -6117.382
+    ],
+    "distanceAnchorToStationM": 43.148,
+    "stationInsideWorldBounds": true,
+    "note": "anchor unchanged from legacy placement; stationAnchor recomputed from post-P2 full-profile"
+  },
+  "budget": {
+    "targets": {
+      "lod0TrisMax": 200000,
+      "lod1TrisMax": 30000,
+      "hlodTrisMax": 2000,
+      "textureMaxDim": 2048
+    },
+    "actual": {
+      "lod0Triangles": 86834,
+      "lod1Triangles": 644,
+      "hlodTriangles": null,
+      "textureMaxDimension": null,
+      "lod0Bytes": 9750420,
+      "lod1Bytes": 61996,
+      "collisionBytes": 216689,
+      "obstacleBoxes": 261
+    },
+    "violations": [
+      "hlod missing"
+    ]
+  },
+  "validation": {
+    "evidence": "evidence/panorama-p1-batch2-audit.json",
+    "ok": true,
+    "checks": null,
+    "failed": 0
+  },
+  "notes": [
+    "P1 batch2 import (task-102): legacy source copied byte-identically; legacy world-baked LOD0/LOD1 copied byte-identically; anchor transform validated against LOD0 bbox.",
+    "s = 7734.411149 is the post-P2 (task-98 arc-length reindex) station value; stationAnchor is sampled from the current full-profile at that s.",
+    "status=partial: lod0/lod1 ready; hlod missing; collision = estimated structure obstacle boxes (no ground slab).",
+    "views[] = arrival + hero (contract); legacyViews = all 5 legacy layout cameras transformed via anchor; tourExtraViewIds adds curated legacy views to the guided tour.",
+    "anchor.y === anchor.elevationM (world y is elevation); anchor is the model placement anchor, not stationAnchor.",
+    "duisongshan legacy LOD0 includes the M10 pine reground (Duisongshan_Pines / Vegetation_Needles y compressed by the old world builder): the source->LOD0 bbox check is done on the non-pine subset (err 0.00e+0 m); full bbox differs by design (~13.1 m)."
+  ],
+  "collisionSummary": {
+    "X0": -1956,
+    "Z0": -6194,
+    "X1": -1820,
+    "Z1": -6080,
+    "nx": 68,
+    "nz": 57,
+    "blockAbove": 1111.1,
+    "blockAboveOffset": 0.8,
+    "trianglesTotal": 64034,
+    "trianglesAboveThreshold": 60343,
+    "blockedRaw": 725,
+    "carved": 45,
+    "blockedAfter": 680,
+    "obstacles": 261,
+    "proxies": 261,
+    "minRouteY": 1107.37,
+    "bottom": 1105.37,
+    "sRange": [
+      7688.3023067749455,
+      7784.26935331665
+    ]
+  },
+  "lod0DistanceM": null,
+  "lod0DistanceReason": null
+}

@@ -1,0 +1,1892 @@
+{
+  "schemaVersion": "world-decisions-1",
+  "generatedAt": "2026-12-19T11:32:37.108Z",
+  "repairs": [
+    {
+      "id": "hairpin-chord-candidate",
+      "appliesTo": "street",
+      "type": "route-lane-replacement",
+      "fromS": 1874.6,
+      "toS": 1896.6,
+      "status": "candidate-pending-field-validation",
+      "confidence": "designed",
+      "decision": "build-world replaces s 1874.6–1896.6 raw lane spur with a straight chord; source files untouched",
+      "basis": "raw lane s≈1878–1884 is an out-and-back spur (closest 0.16 m); chord clears all OBB AABBs by ≥3.7 m",
+      "fullExtensionToS": 1914,
+      "fullExtensionBasis": "B1 walk probe: original chord plus B1 extension to 1914 passes 1888.6 blocker; remains design-level candidate"
+    },
+    {
+      "id": "stairs-riser-omit",
+      "appliesTo": "stairs",
+      "type": "collision-heightfield-filter",
+      "status": "candidate-pending-field-validation",
+      "confidence": "designed",
+      "decision": "drop profile riser=1 rows; 3-column smooth ramp collision; visual GLBs unchanged",
+      "basis": "capsule cannot climb vertical riser triangles produced by riser rows; 164 non-riser rows / 326 rows in 8250–8342"
+    }
+  ],
+  "fullBypasses": [
+    {
+      "id": "b1-5660-zigzag-bypass",
+      "fromS": 5625,
+      "toS": 5710,
+      "status": "candidate-pending-field-validation",
+      "confidence": "designed",
+      "decision": "replace the horizontal zigzag/maze rows 5625–5710 with a straight candidate bypass (tangent mismatch ~18–23°, not a 180° reversal); raw profile untouched",
+      "basis": "walk stuck@5677 in flat y666.72 zigzag; no topmost flag because overlap is same-height; net chord ~40m with only ~0.6m rise"
+    },
+    {
+      "id": "b1-6264-loop-bypass",
+      "fromS": 6250,
+      "toS": 6295,
+      "status": "candidate-pending-field-validation",
+      "confidence": "designed",
+      "decision": "straight candidate bypass across the 6264 switchback/loop from 6250 to 6295; tangent alignment ~4.3°, length37.6m, slope0.17",
+      "basis": "walk stuck@6264 (topmost zone05); endpoint search found near-straight trajectory matching both tangents"
+    },
+    {
+      "id": "b1-6851-loop-bypass",
+      "fromS": 6848,
+      "toS": 6983,
+      "status": "candidate-pending-field-validation",
+      "confidence": "designed",
+      "decision": "straight candidate bypass 6848→6983 (aligned 2.3°, length106.2m, slope0.11) across the flat y840 zigzag",
+      "basis": "walk stuck@6851; candidate found by scanning endpoint tangent alignment; covers the next flat zigzag"
+    },
+    {
+      "id": "b1-7375-switchback-bypass",
+      "fromS": 7341,
+      "toS": 7417,
+      "status": "candidate-pending-field-validation",
+      "confidence": "designed",
+      "decision": "straight candidate bypass 7341→7417 (alignment 0°/2.1°, length57.9m, rise24.4m, slope0.42) across 7375 switchback",
+      "basis": "walk stuck@7375; endpoint search found aligned chord"
+    },
+    {
+      "id": "b1-7543-switchback-bypass",
+      "fromS": 7519,
+      "toS": 7560,
+      "status": "superseded-by-b1-7571-hermite",
+      "confidence": "designed",
+      "decision": "straight candidate bypass 7519→7560 (alignment9.1°, length30.5m, slope0.59) across the 7543 switchback / zone06",
+      "basis": "walk stuck@7543; topmost zone06 rows7536–7549 culprit up to8.76m; endpoint search"
+    },
+    {
+      "id": "b1-8588-stairs-bypass",
+      "fromS": 8573.6,
+      "toS": 8658.4,
+      "status": "superseded-by-b1-8588-stairs-redrape",
+      "confidence": "designed",
+      "decision": "straight candidate bypass 8573.6→8658.4 (alignment0.3°, length77.4m, slope0.41) through topmost zone08",
+      "basis": "walk stuck@8588.46; endpoint search on current full-profile found near-perfect alignment",
+      "supersededBy": "b1-8588-stairs-redrape"
+    },
+    {
+      "id": "b1-8860-stairs-bypass",
+      "fromS": 8807.46,
+      "toS": 8871.81,
+      "status": "superseded-by-b1-8871-bypass",
+      "confidence": "designed",
+      "decision": "straight candidate bypass 8807.8→8870.8 (alignment2.1°, length54.4m, slope0.55) through topmost zone09",
+      "basis": "walk stuck@8860.7; endpoint search on current full-profile"
+    },
+    {
+      "id": "b1-8871-stairs-bypass",
+      "fromS": 8816.5,
+      "toS": 8939.1,
+      "status": "superseded-by-b1-8871-stairs-requantize",
+      "confidence": "designed",
+      "decision": "straight candidate bypass 8816.5→8939.1 (alignment5.7°, length86.9m, slope0.45) across the 8871.81 turn and following stair bends; supersedes previous 8807.46→8871.81 bypass",
+      "basis": "walk stuck@8871.81; endpoint search on current full-profile",
+      "supersededBy": "b1-8871-stairs-requantize"
+    },
+    {
+      "id": "b1-9126-stairs-bypass",
+      "fromS": 9121.1,
+      "toS": 9206.1,
+      "status": "superseded-by-b1-9211-long-bypass",
+      "confidence": "designed",
+      "decision": "straight candidate bypass 9121.1→9206.1 (alignment2.7°, length66.5m, slope0.08) across zone10",
+      "basis": "walk stuck@9126.1; endpoint search on current full-profile"
+    },
+    {
+      "id": "b1-9211-long-bypass",
+      "fromS": 9104.1,
+      "toS": 9378.1,
+      "status": "superseded-by-b1-station-detour-tianjie-9093-9378",
+      "confidence": "designed",
+      "decision": "straight candidate bypass 9104.1→9378.1 (alignment4.1°, length165.0m, slope0.13) across 9211.1 and zones11-13; supersedes 9121.1→9206.1",
+      "basis": "walk stuck@9211.1; endpoint search on current full-profile",
+      "supersededBy": "b1-station-detour-tianjie-9093-9378"
+    },
+    {
+      "id": "b1-9453-zone14-bypass",
+      "fromS": 9407.1,
+      "toS": 9477.1,
+      "status": "candidate-pending-field-validation",
+      "confidence": "designed",
+      "decision": "straight candidate bypass 9407.1→9477.1 (alignment3.4°, length50.8m, slope0.08) across zone14",
+      "basis": "walk stuck@9453.1; endpoint search on current full-profile"
+    },
+    {
+      "id": "b1-9638-zone15-bypass",
+      "fromS": 9583.1,
+      "toS": 9721.1,
+      "status": "superseded-by-b1-station-detour-bixiaci-9577-9721",
+      "confidence": "designed",
+      "decision": "straight candidate bypass 9583.1→9721.1 (alignment0°, length24.6m, slope0.32) across zone15",
+      "basis": "walk stuck@9638.1; endpoint search on current full-profile",
+      "supersededBy": "b1-station-detour-bixiaci-9577-9721"
+    },
+    {
+      "id": "b1-9858-zone16-bypass",
+      "fromS": 9759.1,
+      "toS": 9860.1,
+      "status": "candidate-pending-field-validation",
+      "confidence": "designed",
+      "decision": "straight candidate bypass 9759.1→9860.1 (alignment1.4°, length89.6m, slope0.08) from 9858.1 to zone16",
+      "basis": "walk stuck@9858.1; endpoint search on current full-profile"
+    },
+    {
+      "id": "b1-9863-zone16-bypass",
+      "fromS": 9861.1,
+      "toS": 9887.1,
+      "status": "candidate-pending-field-validation",
+      "confidence": "designed",
+      "decision": "straight candidate bypass 9861.1→9887.1 (alignment3.8°, length20.3m, slope0.11) across the 9861 sharp corner",
+      "basis": "walk stuck@9863.1; endpoint search on current full-profile"
+    },
+    {
+      "id": "b1-9909-zone16b-bypass",
+      "fromS": 9907.1,
+      "toS": 9917.1,
+      "status": "superseded-by-b1-9909-hermite",
+      "confidence": "designed",
+      "decision": "straight candidate bypass 9907.1→9917.1 (alignment1.6°, length10.0m, slope0.14) through remaining zone16 at9909.1",
+      "basis": "walk stuck@9909.1; endpoint search"
+    },
+    {
+      "id": "b1-9974-zone17-18-bypass",
+      "fromS": 9931.1,
+      "toS": 10019.1,
+      "status": "superseded-by-b1-z18-v2-bezier-9931.1-10240.1-p24.1",
+      "confidence": "designed",
+      "decision": "straight candidate bypass 9931.1→10019.1 (alignment2.1°, length49.1m, slope0.22) across 9974.1 and zone17/18",
+      "basis": "walk stuck@9974.1; endpoint search on current full-profile",
+      "supersededBy": "b1-z18-v2-bezier-9931.1-10240.1-p24.1"
+    },
+    {
+      "id": "b1-10076-zone18-bypass",
+      "fromS": 10031.1,
+      "toS": 10097.1,
+      "status": "superseded-by-b1-z18-v2-bezier-9931.1-10240.1-p24.1",
+      "confidence": "designed",
+      "decision": "straight candidate bypass 10031.1→10097.1 (alignment0°, length48.1m, slope0.36) after the earlier short Hermite",
+      "basis": "walk stuck@10076.1; endpoint search",
+      "supersededBy": "b1-z18-v2-bezier-9931.1-10240.1-p24.1"
+    },
+    {
+      "id": "b1-10106-chord",
+      "fromS": 10101.1,
+      "toS": 10117.1,
+      "status": "superseded-by-b1-10117-arc",
+      "confidence": "designed",
+      "decision": "straight chord 10101.1→10117.1 (alignment27.9°, length10.6m, slope0.44) replacing failing short Hermite",
+      "basis": "walk stuck@10111.1 even after Hermite pull8; try under-30° chord candidate"
+    },
+    {
+      "id": "b1-3475-zone-bypass",
+      "fromS": 3386,
+      "toS": 3502,
+      "status": "superseded-by-b1-clear02-merge-3386-4190-chord",
+      "confidence": "designed",
+      "decision": "straight candidate bypass 3386→3502 (alignment0.4°, length109.7m, slope0.13) to clear largest remaining after-bypass zone3468–3483",
+      "basis": "after-bypass audit zone max69.13m; endpoint search on current full profile",
+      "supersededBy": "b1-clear02-merge-3386-4190-chord"
+    },
+    {
+      "id": "b1-8682-small-bypass",
+      "fromS": 8660.8,
+      "toS": 8774.8,
+      "status": "superseded-by-b1-8682-stairs-requantize",
+      "confidence": "designed",
+      "decision": "straight candidate bypass8660.8→8774.8 (alignment3.3°, length101.4m, slope0.46) to clear small 8681.8–8682.2 after-bypass zone and re-test 3386 bypass forward",
+      "basis": "after-bypass small zone; endpoint search",
+      "supersededBy": "b1-8682-stairs-requantize"
+    },
+    {
+      "id": "b1-clear02-merge-3386-4190-chord",
+      "fromS": 3386,
+      "toS": 4190,
+      "status": "superseded-by-b1-station-detour-jingshiyu-3386-4190",
+      "confidence": "designed",
+      "decision": "new topology: merge the 3386-4145 hairpin complex (b1-3475-zone-bypass chord + raw 3502-3656 + b1-3800-hairpin-redesign-long-hermite) plus the short 4145-4190 exit bend into one straight 3386->4190 climbing chord; clears clear-02 by removing the plan-view self-overlap",
+      "basis": "clear-02 after-bypass 25 pts / 62.98 m: long Hermite rows 4061-4070 overpass the b1-3475 chord rows 3472-3476. Parameter sweeps of pull/toS/fromS/lower-chord-bulge only move the crossing; the loop cannot return to 4145 without crossing the chord band. Merging 3386->4190 into one straight chord: replay after-bypass 0 flagged; 805 rows->805 rows; boundary heading 13.8deg/1.0deg; constant slope 32.4deg (< baseline max 36.49deg, < 50deg cap); horizontal chord 136.8 m.",
+      "supersedes": [
+        "b1-3475-zone-bypass",
+        "b1-3800-hairpin-redesign-long-hermite"
+      ],
+      "alternativeTried": "b1-clear02-merge-3386-4145-chord (minimal merge of exactly the two superseded spans): also 0 flagged, bidirectional walk passed (F 243213 / R 230976 ticks, reached, stuck=false, 0 fall), but chord slope 41.4deg > baseline max 36.49deg and boundary 7.3/12.1deg; extended to 4190 to lower the slope and land on a tangent-aligned endpoint (b3 1.0deg).",
+      "geometryNote": "805 rows (s 3386..4190 step 1); horizontal chord 136.8 m; y 404.7 -> 491.6; constant slope ~32.4deg; boundary heading 13.8deg @3386, 1.0deg @4190",
+      "supersededBy": "b1-station-detour-jingshiyu-3386-4190"
+    }
+  ],
+  "rejectedBypasses": [
+    {
+      "id": "b1-3800-hairpin-direct-chord",
+      "fromS": 3780,
+      "toS": 3820,
+      "reason": "direct chord 3790→3820 reverses travel direction abruptly at 3790; walker stuck at 3787 (no stuck before). Needs a smooth U-turn/curve or wider switchback, not a straight chord.",
+      "status": "rejected-geometry-review",
+      "confidence": "designed"
+    }
+  ],
+  "fullCurves": [
+    {
+      "id": "b1-3800-uturn-bezier",
+      "fromS": 3780,
+      "toS": 3840,
+      "type": "bezier",
+      "pull0": 30,
+      "pull1": 30,
+      "status": "candidate-rejected-geometry-review",
+      "confidence": "designed",
+      "decision": "replace the tight 3800 switchback with a C1 cubic Bezier U-turn (10 m control pulls) aligned to incoming/outgoing tangents for the full-route probe",
+      "basis": "straight chord 3790→3820 failed at3787 (180° heading flip); original 3800 turn caused stuck@3807 with 0.46 m low clearance",
+      "note": "pull30 lets full walker pass 3800 with guide window -0.5/+2m; still a design-level curve, not field validated",
+      "reviewNote": "b1-reviewer found 179.8° heading flip at s3802→3803, h0.010m, local grade85°: NOT a smooth U-turn; redo arc-length resampling + curvature gates"
+    },
+    {
+      "id": "b1-5860-uturn-bezier",
+      "fromS": 5802,
+      "toS": 5936,
+      "type": "bezier",
+      "pull0": 20,
+      "pull1": 20,
+      "status": "candidate-pending-field-validation",
+      "confidence": "designed",
+      "decision": "smooth cubic Bezier replacement of the 5860 switchback (instead of failed straight chord), pull=20 first try",
+      "basis": "straight chord 5802→5936 got to 5935 but stuck at endpoint due 36° tangent mismatch; a Bezier smooths the ends"
+    },
+    {
+      "id": "b1-5955-uturn-bezier",
+      "fromS": 5937,
+      "toS": 5976,
+      "type": "bezier",
+      "pull0": 20,
+      "pull1": 20,
+      "status": "candidate-pending-field-validation",
+      "confidence": "designed",
+      "decision": "smooth cubic Bezier for the 5955 sharp switchback (best straight chord alignment was37°; expected smooth)",
+      "basis": "walk stuck@5955 after 5860 bypass; sharp 90°ish switchback in y-smooth path, topmost not flagged"
+    },
+    {
+      "id": "b1-3800-hairpin-redesign-long-hermite",
+      "fromS": 3656,
+      "toS": 4145,
+      "type": "bezier",
+      "pull0": 48.9,
+      "pull1": 48.9,
+      "status": "superseded-by-b1-clear02-merge-3386-4190-chord",
+      "confidence": "designed",
+      "decision": "replace the whole 3800 switchback zone with a G2-validated cubic Hermite between3656 and4125 (chord146.6m, slope0.33, 1m-step max angle1.3deg, min radius45.4m); no forced original U-turn endpoints",
+      "basis": "G2 arc-length sampling validation (pull=chord/3)",
+      "supersededBy": "b1-clear02-merge-3386-4190-chord"
+    },
+    {
+      "id": "b1-7571-hermite",
+      "fromS": 7488,
+      "toS": 7734,
+      "type": "bezier",
+      "pull0": 54.1,
+      "pull1": 54.1,
+      "status": "superseded-by-b1-station-detour-wangrensong-chaoyangdong-7488-7734",
+      "confidence": "designed",
+      "decision": "replace 7488→7734 with cubic Hermite (chord162.4m, endpoints aligned 6.5°, slope0.70, pull=chord/3); supersedes 7519→7560 chord and bypasses 7571 steep/turn + zone07",
+      "basis": "endpoint search after G2 long Hermite; expected arc-length step heading small",
+      "supersededBy": "b1-station-detour-wangrensong-chaoyangdong-7488-7734"
+    },
+    {
+      "id": "b1-9909-hermite",
+      "fromS": 9896.1,
+      "toS": 9917.1,
+      "type": "bezier",
+      "pull0": 4.5,
+      "pull1": 4.5,
+      "status": "candidate-pending-field-validation",
+      "confidence": "designed",
+      "decision": "cubic Hermite (pull=4.5≈chord/3) across the 51° corner at9907→9917, because direct chord alignment51° is too sharp",
+      "basis": "start must precede9906.1; best start-angle51° so use smooth short curve"
+    },
+    {
+      "id": "b1-10022-hermite",
+      "fromS": 10019.1,
+      "toS": 10030.1,
+      "type": "bezier",
+      "pull0": 2.1,
+      "pull1": 2.1,
+      "status": "superseded-by-b1-z18-v2-bezier-9931.1-10240.1-p24.1",
+      "confidence": "designed",
+      "decision": "short cubic Hermite (pull2.1≈chord/3) 10019.1→10030.1 over the 47° sharp step-turn at10020→10023",
+      "basis": "walk stuck@10022.1; direct chord alignment47° too sharp, use smooth short curve",
+      "supersededBy": "b1-z18-v2-bezier-9931.1-10240.1-p24.1"
+    },
+    {
+      "id": "b1-10106-hermite",
+      "fromS": 10100.1,
+      "toS": 10117.1,
+      "type": "bezier",
+      "pull0": 8,
+      "pull1": 8,
+      "status": "superseded-by-b1-10106-chord",
+      "confidence": "designed",
+      "decision": "short cubic Hermite 10100.1→10117.1 pull3.9 over the 30° turn at10106",
+      "basis": "walk stuck@10106.1; candidate chord alignment30.2° too high -> smooth short curve"
+    },
+    {
+      "id": "b1-10117-arc",
+      "fromS": 10096.1,
+      "toS": 10131.1,
+      "type": "bezier",
+      "pull0": 2.53,
+      "pull1": 2.53,
+      "status": "superseded-by-b1-10117-arc3",
+      "confidence": "designed",
+      "decision": "cubic approximation (pull2.53) of a tangent-continuous circular arc: R8.3m, sweep51.4°, chord7.2m, end tangent error0°; bypasses 10117 hairpin",
+      "basis": "circular-arc search; handle h=(4/3)tan(θ/4)R"
+    },
+    {
+      "id": "b1-10117-arc2",
+      "fromS": 10099.1,
+      "toS": 10141.1,
+      "type": "bezier",
+      "pull0": 1.57,
+      "pull1": 1.57,
+      "status": "rejected-tangent-mismatch",
+      "confidence": "designed",
+      "decision": "circular-arc approximation after restoring raw: 10099.1→10141.1, R7.0m, sweep38.1°, h=1.57; start after previous bypass endpoint10097.1 so rawAt tangent matches current",
+      "basis": "arc search on pre-arc profile; first arc failed because fullCurves use rawAt while start10096.1 was inside previous bypass"
+    },
+    {
+      "id": "b1-10117-arc3",
+      "fromS": 10101.1,
+      "toS": 10147.1,
+      "type": "bezier",
+      "pull0": 3.96,
+      "pull1": 3.96,
+      "status": "superseded-by-b1-10117-arc5",
+      "confidence": "designed",
+      "decision": "second circular-arc candidate: 10101.1→10147.1, R11.0m, sweep60.5°, h=3.96, using raw baseline tangents",
+      "basis": "after-bypass audit showed arc1 cuts zone10016–10127 max excess25m; try larger radius arc candidate"
+    },
+    {
+      "id": "b1-10117-arc4",
+      "fromS": 10099.1,
+      "toS": 10141.1,
+      "type": "bezier",
+      "pull0": 1.57,
+      "pull1": 1.57,
+      "status": "rejected-forward-regression",
+      "confidence": "designed",
+      "decision": "circular arc candidate 10099.1→10141.1, R7.0m, sweep38.1°, pull1.57, starting one metre earlier to smooth 10100.1→10101.1 tangent jump (40°) that blocks reverse",
+      "basis": "reverse walk stuck at10100.1 due tangent jump into arc3; use earlier-start arc candidate"
+    },
+    {
+      "id": "b1-10117-arc5",
+      "fromS": 10100.1,
+      "toS": 10147.1,
+      "type": "bezier",
+      "pull0": 30,
+      "pull1": 40,
+      "status": "superseded-by-b1-z18-v2-bezier-9931.1-10240.1-p24.1",
+      "confidence": "designed",
+      "decision": "cubic Hermite from10100.1→10147.1 with asymmetric pulls30/40 chosen by 1m step-angle scan (max27.8°, arc54.4m); starts at true raw tangent before 40° corner so reverse may pass",
+      "basis": "replace arc3 whose start tangent jump blocks reverse at10100.1; scanned pulls to get <30° step angle",
+      "supersededBy": "b1-z18-v2-bezier-9931.1-10240.1-p24.1"
+    },
+    {
+      "id": "b1-1896-corner-fillet",
+      "fromS": 1885.6,
+      "toS": 1905.6,
+      "type": "hermite-fillet",
+      "tangentMode": "geometric",
+      "pull0": 2.83,
+      "pull1": 2.83,
+      "status": "candidate-pending-field-validation",
+      "confidence": "designed",
+      "decision": "local geometric-tangent Hermite fillet rounding the 1896.6 corner left by the hairpin chord extension (1885.6 to 1905.6, handle 0.45x chord)",
+      "basis": "clear-01 after-bypass culprit: 102.8deg corner at 1896.6, rows 1890-1902; geometric tangents from neighbouring candidate rows"
+    },
+    {
+      "id": "b1-6264-loop-entry-fillet",
+      "fromS": 6240,
+      "toS": 6262,
+      "type": "hermite-fillet",
+      "tangentMode": "geometric",
+      "pull0": 5.78,
+      "pull1": 5.78,
+      "status": "candidate-pending-field-validation",
+      "confidence": "designed",
+      "decision": "local geometric-tangent Hermite fillet rounding the 6250 entry corner of the b1-6264-loop-bypass (6240 to 6262, handle 0.4x chord); the remaining bypass 6262-6295 is unchanged",
+      "basis": "clear-04 after-bypass culprit: raw flags at 6248-6249 caused by the bypass first rows; raw heading 178.9deg jumps to bypass -93.3deg (88deg turn); fillet scan max step angle 4.5deg"
+    },
+    {
+      "id": "b1-5936-seam-fillet",
+      "fromS": 5930,
+      "toS": 5950,
+      "type": "hermite-fillet",
+      "tangentMode": "geometric",
+      "pull0": 6.37,
+      "pull1": 6.37,
+      "status": "candidate-pending-field-validation",
+      "confidence": "designed",
+      "decision": "local geometric-tangent Hermite fillet smoothing the 5936/5937 seam between b1-5860-uturn-bezier and b1-5955-uturn-bezier (5930 to 5950, handle 0.4x chord); endpoints of both upstream curves unchanged",
+      "basis": "clear-03 after-bypass culprit: 1 flag at s5935 lat -0.75 caused by 63.3deg seam tangent jump (26.7+37.1 per-step); fillet scan max step angle 9.1deg"
+    },
+    {
+      "id": "b1-8356-stairs-corner-fillet",
+      "fromS": 8352.17,
+      "toS": 8361.12,
+      "type": "hermite-fillet",
+      "tangentMode": "geometric",
+      "pull0": 2.67,
+      "pull1": 2.67,
+      "status": "superseded-by-stair-centerline-smooth",
+      "confidence": "designed",
+      "decision": "TRIED and superseded: local geometric-tangent Hermite fillet for clear-05; cleared the zone and bidirectional walk passed, but the 1m sampling deleted 34 stair rows (17 risers) so step rise/run structure was lost",
+      "basis": "clear-05 after-bypass culprit; replaced by b1-8356-stairs-centerline-smooth which keeps every s/y/riser/stepIdx row"
+    },
+    {
+      "id": "b1-z18-v2-bezier-9931.1-10240.1-p24.1",
+      "fromS": 9931.1,
+      "toS": 10240.1,
+      "type": "hermite-bezier",
+      "tangentMode": "geometric",
+      "pull0": 24.1,
+      "pull1": 24.1,
+      "status": "superseded-by-b1-station-detour-wuyueduzun-yuhuangding-9931-10240",
+      "confidence": "designed",
+      "decision": "single cubic Hermite/Bezier clearing clear-06: replace the four superseded spans b1-9974-zone17-18-bypass (9931.1-10019.1), b1-10022-hermite (10019.1-10030.1), b1-10076-zone18-bypass (10031.1-10097.1), b1-10117-arc5 (10100.1-10147.1) plus the raw 10147.1-10240.1 platform with one 9931.1->10240.1 curve, pull 24.1/24.1, tangentMode geometric (curAt endpoints + neighbour-row tangent in the post-supersede current profile)",
+      "basis": "B1-overpass-disposition 5.2 primary recommendation; clear-06 after-bypass 312 flags/25.48 m at s10016.1-10095.1 caused by candidate upper leg over raw platform 10144.1-10200.1. Rebuilt: after-bypass 337->25 flagged, 2->1 zones (clear-02 only); G2 candidate-window maxStep 0.3 deg, maxSlope 26.6 deg, boundary 0.15/0.02 deg; bidirectional walk reached both ends, stuck=false, 0 falls",
+      "supersedes": [
+        "b1-9974-zone17-18-bypass",
+        "b1-10022-hermite",
+        "b1-10076-zone18-bypass",
+        "b1-10117-arc5"
+      ],
+      "tangentNote": "After the four spans are superseded the endpoint rows 9931.1/10240.1 are raw rows; geometric neighbour tangents (0.65493,-0.75569)/(0.99980,-0.02000) give boundary angles 0.15/0.02 deg (current stored tangents 0.26/0.02; analyst baseline tangent 0.56/0.02).",
+      "supersededBy": "b1-station-detour-wuyueduzun-yuhuangding-9931-10240"
+    },
+    {
+      "id": "b1-g2-fillet-t1-f01-c06-1875",
+      "fromS": 1874,
+      "toS": 1878.6,
+      "type": "hermite-fillet",
+      "tangentMode": "geometric",
+      "pull0": 1,
+      "pull1": 1,
+      "status": "candidate-pending-field-validation",
+      "confidence": "designed",
+      "group": "b1-g2-fillet",
+      "stage": "T1",
+      "prescreenFix": "F01",
+      "cluster": "C06",
+      "coversCorners": "#13 (63.89deg @ arc1872.586/source1874.6)",
+      "decision": "B1 G2 T1 seam fillet F01 (C06): geometric-tangent cubic Hermite fillet 1874->1878.6 source-s, pull 1; rounds seam cluster; pre-screen post max 27.88deg, max slope 16.13deg, max deviation 0.2m",
+      "basis": "docs/plans/B1-g2-corners.md 5.2 T1 pre-screen F01; covers #13 (63.89deg @ arc1872.586/source1874.6); applied after all existing fullCurves so endpoints/tangents come from the current candidate profile"
+    },
+    {
+      "id": "b1-g2-fillet-t1-f02-c06-1915",
+      "fromS": 1913.6,
+      "toS": 1916,
+      "type": "hermite-fillet",
+      "tangentMode": "geometric",
+      "pull0": 0.5,
+      "pull1": 0.5,
+      "status": "candidate-pending-field-validation",
+      "confidence": "designed",
+      "group": "b1-g2-fillet",
+      "stage": "T1",
+      "prescreenFix": "F02",
+      "cluster": "C06",
+      "coversCorners": "#14 (38.50deg @ arc1889.678/source1914)",
+      "decision": "B1 G2 T1 seam fillet F02 (C06): geometric-tangent cubic Hermite fillet 1913.6->1916 source-s, pull 0.5; rounds seam cluster; pre-screen post max 28.65deg, max slope 8.39deg, max deviation 0.1m",
+      "basis": "docs/plans/B1-g2-corners.md 5.2 T1 pre-screen F02; covers #14 (38.50deg @ arc1889.678/source1914); applied after all existing fullCurves so endpoints/tangents come from the current candidate profile"
+    },
+    {
+      "id": "b1-g2-fillet-t1-f03-c09-5625",
+      "fromS": 5604,
+      "toS": 5626,
+      "type": "hermite-fillet",
+      "tangentMode": "geometric",
+      "pull0": 6,
+      "pull1": 6,
+      "status": "candidate-pending-field-validation",
+      "confidence": "designed",
+      "group": "b1-g2-fillet",
+      "stage": "T1",
+      "prescreenFix": "F03",
+      "cluster": "C09",
+      "coversCorners": "#21,#22,#23 (36.66/61.82/49.86deg @ source5606/5607/5624)",
+      "decision": "B1 G2 T1 seam fillet F03 (C09): geometric-tangent cubic Hermite fillet 5604->5626 source-s, pull 6; rounds seam cluster; pre-screen post max 21.75deg, max slope 0.87deg, max deviation 1.01m",
+      "basis": "docs/plans/B1-g2-corners.md 5.2 T1 pre-screen F03; covers #21,#22,#23 (36.66/61.82/49.86deg @ source5606/5607/5624); applied after all existing fullCurves so endpoints/tangents come from the current candidate profile"
+    },
+    {
+      "id": "b1-g2-fillet-t1-f04-c12-6297",
+      "fromS": 6294,
+      "toS": 6302,
+      "type": "hermite-fillet",
+      "tangentMode": "geometric",
+      "pull0": 3,
+      "pull1": 3,
+      "status": "candidate-pending-field-validation",
+      "confidence": "designed",
+      "group": "b1-g2-fillet",
+      "stage": "T1",
+      "prescreenFix": "F04",
+      "cluster": "C12",
+      "coversCorners": "#27,#28 (71.12/34.77deg @ source6296/6300)",
+      "decision": "B1 G2 T1 seam fillet F04 (C12): geometric-tangent cubic Hermite fillet 6294->6302 source-s, pull 3; rounds seam cluster; pre-screen post max 20.45deg, max slope 1.04deg, max deviation 0.48m",
+      "basis": "docs/plans/B1-g2-corners.md 5.2 T1 pre-screen F04; covers #27,#28 (71.12/34.77deg @ source6296/6300); applied after all existing fullCurves so endpoints/tangents come from the current candidate profile"
+    },
+    {
+      "id": "b1-g2-fillet-t1-f05-c28-9095",
+      "fromS": 9093.1,
+      "toS": 9104.1,
+      "type": "hermite-fillet",
+      "tangentMode": "geometric",
+      "pull0": 5,
+      "pull1": 5,
+      "status": "superseded-by-b1-station-detour-tianjie-9093-9378",
+      "confidence": "designed",
+      "group": "b1-g2-fillet",
+      "stage": "T1",
+      "prescreenFix": "F05",
+      "cluster": "C28",
+      "coversCorners": "#64,#65 (78.49/34.50deg @ source9095.1/9103.1)",
+      "decision": "B1 G2 T1 seam fillet F05 (C28): geometric-tangent cubic Hermite fillet 9093.1->9104.1 source-s, pull 5; rounds seam cluster; pre-screen post max 25.5deg, max slope 7.98deg, max deviation 0.64m",
+      "basis": "docs/plans/B1-g2-corners.md 5.2 T1 pre-screen F05; covers #64,#65 (78.49/34.50deg @ source9095.1/9103.1); applied after all existing fullCurves so endpoints/tangents come from the current candidate profile",
+      "supersededBy": "b1-station-detour-tianjie-9093-9378"
+    },
+    {
+      "id": "b1-g2-fillet-t1-f06-c30-9582",
+      "fromS": 9577.1,
+      "toS": 9583.1,
+      "type": "hermite-fillet",
+      "tangentMode": "geometric",
+      "pull0": 2,
+      "pull1": 2,
+      "status": "superseded-by-b1-station-detour-bixiaci-9577-9721",
+      "confidence": "designed",
+      "group": "b1-g2-fillet",
+      "stage": "T1",
+      "prescreenFix": "F06",
+      "cluster": "C30",
+      "coversCorners": "#67 (51.15deg @ source9582.1)",
+      "decision": "B1 G2 T1 seam fillet F06 (C30): geometric-tangent cubic Hermite fillet 9577.1->9583.1 source-s, pull 2; rounds seam cluster; pre-screen post max 27.78deg, max slope 17.5deg, max deviation 0.24m",
+      "basis": "docs/plans/B1-g2-corners.md 5.2 T1 pre-screen F06; covers #67 (51.15deg @ source9582.1); applied after all existing fullCurves so endpoints/tangents come from the current candidate profile",
+      "supersededBy": "b1-station-detour-bixiaci-9577-9721"
+    },
+    {
+      "id": "b1-g2-fillet-t1-f07-c31-9758",
+      "fromS": 9757.1,
+      "toS": 9760.1,
+      "type": "hermite-fillet",
+      "tangentMode": "geometric",
+      "pull0": 1,
+      "pull1": 1,
+      "status": "candidate-pending-field-validation",
+      "confidence": "designed",
+      "group": "b1-g2-fillet",
+      "stage": "T1",
+      "prescreenFix": "F07",
+      "cluster": "C31",
+      "coversCorners": "#68,#69 (32.30/32.51deg @ source9758.1/9759.1)",
+      "decision": "B1 G2 T1 seam fillet F07 (C31): geometric-tangent cubic Hermite fillet 9757.1->9760.1 source-s, pull 1; rounds seam cluster; pre-screen post max 24.65deg, max slope 5.81deg, max deviation 0.16m",
+      "basis": "docs/plans/B1-g2-corners.md 5.2 T1 pre-screen F07; covers #68,#69 (32.30/32.51deg @ source9758.1/9759.1); applied after all existing fullCurves so endpoints/tangents come from the current candidate profile"
+    },
+    {
+      "id": "b1-g2-fillet-t1-f08-c32-9861",
+      "fromS": 9856.1,
+      "toS": 9865.1,
+      "type": "hermite-fillet",
+      "tangentMode": "geometric",
+      "pull0": 4,
+      "pull1": 4,
+      "status": "candidate-pending-field-validation",
+      "confidence": "designed",
+      "group": "b1-g2-fillet",
+      "stage": "T1",
+      "prescreenFix": "F08",
+      "cluster": "C32",
+      "coversCorners": "#70 (75.20deg @ source9861.1)",
+      "decision": "B1 G2 T1 seam fillet F08 (C32): geometric-tangent cubic Hermite fillet 9856.1->9865.1 source-s, pull 4; rounds seam cluster; pre-screen post max 28.01deg, max slope 10.07deg, max deviation 0.48m",
+      "basis": "docs/plans/B1-g2-corners.md 5.2 T1 pre-screen F08; covers #70 (75.20deg @ source9861.1); applied after all existing fullCurves so endpoints/tangents come from the current candidate profile"
+    },
+    {
+      "id": "b1-g2-fillet-t1-f09-c32-9895",
+      "fromS": 9894.1,
+      "toS": 9899.1,
+      "type": "hermite-fillet",
+      "tangentMode": "geometric",
+      "pull0": 1.5,
+      "pull1": 1.5,
+      "status": "candidate-pending-field-validation",
+      "confidence": "designed",
+      "group": "b1-g2-fillet",
+      "stage": "T1",
+      "prescreenFix": "F09",
+      "cluster": "C32",
+      "coversCorners": "#71 (58.78deg @ source9895.1)",
+      "decision": "B1 G2 T1 seam fillet F09 (C32): geometric-tangent cubic Hermite fillet 9894.1->9899.1 source-s, pull 1.5; rounds seam cluster; pre-screen post max 29.2deg, max slope 9.74deg, max deviation 0.29m",
+      "basis": "docs/plans/B1-g2-corners.md 5.2 T1 pre-screen F09; covers #71 (58.78deg @ source9895.1); applied after all existing fullCurves so endpoints/tangents come from the current candidate profile"
+    },
+    {
+      "id": "b1-g2-fillet-t2-f10-c01",
+      "fromS": 28,
+      "toS": 43,
+      "type": "hermite-fillet",
+      "tangentMode": "geometric",
+      "pull0": 6,
+      "pull1": 6,
+      "status": "candidate-pending-field-validation",
+      "confidence": "designed",
+      "group": "b1-g2-fillet",
+      "stage": "T2",
+      "prescreenFix": "F10",
+      "cluster": "C01",
+      "coversCorners": "#1,#2 (67.88/84.42deg)",
+      "decision": "B1 G2 T2 fillet F10 (C01): geometric-tangent cubic Hermite fillet 28->43 source-s, pull 6; pre-screen post max 25.54deg, max slope 0.94deg, max deviation 0.6m",
+      "basis": "docs/plans/B1-g2-corners.md 5.2 T2 pre-screen F10; covers #1,#2 (67.88/84.42deg); applied after all existing fullCurves so endpoints/tangents come from the current candidate profile"
+    },
+    {
+      "id": "b1-g2-fillet-t2-f11-c02",
+      "fromS": 92,
+      "toS": 99,
+      "type": "hermite-fillet",
+      "tangentMode": "geometric",
+      "pull0": 3,
+      "pull1": 3,
+      "status": "candidate-pending-field-validation",
+      "confidence": "designed",
+      "group": "b1-g2-fillet",
+      "stage": "T2",
+      "prescreenFix": "F11",
+      "cluster": "C02",
+      "coversCorners": "#3 (65.97deg)",
+      "decision": "B1 G2 T2 fillet F11 (C02): geometric-tangent cubic Hermite fillet 92->99 source-s, pull 3; pre-screen post max 27.82deg, max slope 1.27deg, max deviation 0.46m",
+      "basis": "docs/plans/B1-g2-corners.md 5.2 T2 pre-screen F11; covers #3 (65.97deg); applied after all existing fullCurves so endpoints/tangents come from the current candidate profile"
+    },
+    {
+      "id": "b1-g2-fillet-t2-f12-c03",
+      "fromS": 126,
+      "toS": 134,
+      "type": "hermite-fillet",
+      "tangentMode": "geometric",
+      "pull0": 3,
+      "pull1": 3,
+      "status": "candidate-pending-field-validation",
+      "confidence": "designed",
+      "group": "b1-g2-fillet",
+      "stage": "T2",
+      "prescreenFix": "F12",
+      "cluster": "C03",
+      "coversCorners": "#4 (69.91deg)",
+      "decision": "B1 G2 T2 fillet F12 (C03): geometric-tangent cubic Hermite fillet 126->134 source-s, pull 3; pre-screen post max 24.85deg, max slope 0.96deg, max deviation 0.41m",
+      "basis": "docs/plans/B1-g2-corners.md 5.2 T2 pre-screen F12; covers #4 (69.91deg); applied after all existing fullCurves so endpoints/tangents come from the current candidate profile"
+    },
+    {
+      "id": "b1-g2-fillet-t2-f13-c04",
+      "fromS": 1428,
+      "toS": 1440,
+      "type": "hermite-fillet",
+      "tangentMode": "geometric",
+      "pull0": 5,
+      "pull1": 5,
+      "status": "candidate-pending-field-validation",
+      "confidence": "designed",
+      "group": "b1-g2-fillet",
+      "stage": "T2",
+      "prescreenFix": "F13",
+      "cluster": "C04",
+      "coversCorners": "#5,#6 (65.75/45.78deg)",
+      "decision": "B1 G2 T2 fillet F13 (C04): geometric-tangent cubic Hermite fillet 1428->1440 source-s, pull 5; pre-screen post max 22.76deg, max slope 4.51deg, max deviation 0.57m",
+      "basis": "docs/plans/B1-g2-corners.md 5.2 T2 pre-screen F13; covers #5,#6 (65.75/45.78deg); applied after all existing fullCurves so endpoints/tangents come from the current candidate profile"
+    },
+    {
+      "id": "b1-g2-fillet-t2-f14-c07",
+      "fromS": 4444,
+      "toS": 4472,
+      "type": "hermite-fillet",
+      "tangentMode": "geometric",
+      "pull0": 10,
+      "pull1": 10,
+      "status": "candidate-pending-field-validation",
+      "confidence": "designed",
+      "group": "b1-g2-fillet",
+      "stage": "T2",
+      "prescreenFix": "F14",
+      "cluster": "C07",
+      "coversCorners": "#15,#16 (76.52/65.12deg)",
+      "decision": "B1 G2 T2 fillet F14 (C07): geometric-tangent cubic Hermite fillet 4444->4472 source-s, pull 10; pre-screen post max 11.85deg, max slope 5.7deg, max deviation 1m",
+      "basis": "docs/plans/B1-g2-corners.md 5.2 T2 pre-screen F14; covers #15,#16 (76.52/65.12deg); applied after all existing fullCurves so endpoints/tangents come from the current candidate profile"
+    },
+    {
+      "id": "b1-g2-fillet-t2-f15-c10",
+      "fromS": 5771,
+      "toS": 5783,
+      "type": "hermite-fillet",
+      "tangentMode": "geometric",
+      "pull0": 3,
+      "pull1": 3,
+      "status": "candidate-pending-field-validation",
+      "confidence": "designed",
+      "group": "b1-g2-fillet",
+      "stage": "T2",
+      "prescreenFix": "F15",
+      "cluster": "C10",
+      "coversCorners": "#24,#25 (42.23/37.30deg)",
+      "decision": "B1 G2 T2 fillet F15 (C10): geometric-tangent cubic Hermite fillet 5771->5783 source-s, pull 3; pre-screen post max 20.41deg, max slope 23.25deg, max deviation 0.33m",
+      "basis": "docs/plans/B1-g2-corners.md 5.2 T2 pre-screen F15; covers #24,#25 (42.23/37.30deg); applied after all existing fullCurves so endpoints/tangents come from the current candidate profile"
+    },
+    {
+      "id": "b1-g2-fillet-t2-f16-c11",
+      "fromS": 6075,
+      "toS": 6078,
+      "type": "hermite-fillet",
+      "tangentMode": "geometric",
+      "pull0": 1.25,
+      "pull1": 1.25,
+      "status": "candidate-pending-field-validation",
+      "confidence": "designed",
+      "group": "b1-g2-fillet",
+      "stage": "T2",
+      "prescreenFix": "F16",
+      "cluster": "C11",
+      "coversCorners": "#26 (43.00deg)",
+      "decision": "B1 G2 T2 fillet F16 (C11): geometric-tangent cubic Hermite fillet 6075->6078 source-s, pull 1.25; pre-screen post max 24.58deg, max slope 23.96deg, max deviation 0.16m",
+      "basis": "docs/plans/B1-g2-corners.md 5.2 T2 pre-screen F16; covers #26 (43.00deg); applied after all existing fullCurves so endpoints/tangents come from the current candidate profile"
+    },
+    {
+      "id": "b1-g2-fillet-t2-f17-c13",
+      "fromS": 6338,
+      "toS": 6340,
+      "type": "hermite-fillet",
+      "tangentMode": "geometric",
+      "pull0": 1,
+      "pull1": 1,
+      "status": "candidate-pending-field-validation",
+      "confidence": "designed",
+      "group": "b1-g2-fillet",
+      "stage": "T2",
+      "prescreenFix": "F17",
+      "cluster": "C13",
+      "coversCorners": "#29 (32.35deg)",
+      "decision": "B1 G2 T2 fillet F17 (C13): geometric-tangent cubic Hermite fillet 6338->6340 source-s, pull 1; pre-screen post max 24.72deg, max slope 1.17deg, max deviation 0.07m",
+      "basis": "docs/plans/B1-g2-corners.md 5.2 T2 pre-screen F17; covers #29 (32.35deg); applied after all existing fullCurves so endpoints/tangents come from the current candidate profile"
+    },
+    {
+      "id": "b1-g2-fillet-t2-f18-c14",
+      "fromS": 6461,
+      "toS": 6474,
+      "type": "hermite-fillet",
+      "tangentMode": "geometric",
+      "pull0": 4,
+      "pull1": 4,
+      "status": "candidate-pending-field-validation",
+      "confidence": "designed",
+      "group": "b1-g2-fillet",
+      "stage": "T2",
+      "prescreenFix": "F18",
+      "cluster": "C14",
+      "coversCorners": "#30,#31 (72.77/84.56deg)",
+      "decision": "B1 G2 T2 fillet F18 (C14): geometric-tangent cubic Hermite fillet 6461->6474 source-s, pull 4; pre-screen post max 27.3deg, max slope 2.22deg, max deviation 0.89m",
+      "basis": "docs/plans/B1-g2-corners.md 5.2 T2 pre-screen F18; covers #30,#31 (72.77/84.56deg); applied after all existing fullCurves so endpoints/tangents come from the current candidate profile"
+    },
+    {
+      "id": "b1-g2-fillet-t2-f19-c16",
+      "fromS": 6619,
+      "toS": 6625,
+      "type": "hermite-fillet",
+      "tangentMode": "geometric",
+      "pull0": 2.5,
+      "pull1": 2.5,
+      "status": "candidate-pending-field-validation",
+      "confidence": "designed",
+      "group": "b1-g2-fillet",
+      "stage": "T2",
+      "prescreenFix": "F19",
+      "cluster": "C16",
+      "coversCorners": "#34 (56.39deg)",
+      "decision": "B1 G2 T2 fillet F19 (C16): geometric-tangent cubic Hermite fillet 6619->6625 source-s, pull 2.5; pre-screen post max 27.57deg, max slope 0.26deg, max deviation 0.27m",
+      "basis": "docs/plans/B1-g2-corners.md 5.2 T2 pre-screen F19; covers #34 (56.39deg); applied after all existing fullCurves so endpoints/tangents come from the current candidate profile"
+    },
+    {
+      "id": "b1-g2-fillet-t2-f20-c17",
+      "fromS": 6733,
+      "toS": 6741,
+      "type": "hermite-fillet",
+      "tangentMode": "geometric",
+      "pull0": 3,
+      "pull1": 3,
+      "status": "candidate-pending-field-validation",
+      "confidence": "designed",
+      "group": "b1-g2-fillet",
+      "stage": "T2",
+      "prescreenFix": "F20",
+      "cluster": "C17",
+      "coversCorners": "#35 (61.14deg)",
+      "decision": "B1 G2 T2 fillet F20 (C17): geometric-tangent cubic Hermite fillet 6733->6741 source-s, pull 3; pre-screen post max 25.25deg, max slope 0deg, max deviation 0.38m",
+      "basis": "docs/plans/B1-g2-corners.md 5.2 T2 pre-screen F20; covers #35 (61.14deg); applied after all existing fullCurves so endpoints/tangents come from the current candidate profile"
+    },
+    {
+      "id": "b1-g2-fillet-t2-f21-c18",
+      "fromS": 6801,
+      "toS": 6805,
+      "type": "hermite-fillet",
+      "tangentMode": "geometric",
+      "pull0": 2,
+      "pull1": 2,
+      "status": "candidate-pending-field-validation",
+      "confidence": "designed",
+      "group": "b1-g2-fillet",
+      "stage": "T2",
+      "prescreenFix": "F21",
+      "cluster": "C18",
+      "coversCorners": "#36 (49.20deg)",
+      "decision": "B1 G2 T2 fillet F21 (C18): geometric-tangent cubic Hermite fillet 6801->6805 source-s, pull 2; pre-screen post max 26deg, max slope 0deg, max deviation 0.19m",
+      "basis": "docs/plans/B1-g2-corners.md 5.2 T2 pre-screen F21; covers #36 (49.20deg); applied after all existing fullCurves so endpoints/tangents come from the current candidate profile"
+    },
+    {
+      "id": "b1-g2-fillet-t2-f22-c19",
+      "fromS": 6836,
+      "toS": 6847,
+      "type": "hermite-fillet",
+      "tangentMode": "geometric",
+      "pull0": 4,
+      "pull1": 4,
+      "status": "candidate-pending-field-validation",
+      "confidence": "designed",
+      "group": "b1-g2-fillet",
+      "stage": "T2",
+      "prescreenFix": "F22",
+      "cluster": "C19",
+      "coversCorners": "#37,#38 (60.63/49.15deg)",
+      "decision": "B1 G2 T2 fillet F22 (C19): geometric-tangent cubic Hermite fillet 6836->6847 source-s, pull 4; pre-screen post max 26.95deg, max slope 0deg, max deviation 0.41m",
+      "basis": "docs/plans/B1-g2-corners.md 5.2 T2 pre-screen F22; covers #37,#38 (60.63/49.15deg); applied after all existing fullCurves so endpoints/tangents come from the current candidate profile"
+    },
+    {
+      "id": "b1-g2-fillet-t2-f23-c22",
+      "fromS": 7272,
+      "toS": 7275,
+      "type": "hermite-fillet",
+      "tangentMode": "geometric",
+      "pull0": 1.25,
+      "pull1": 1.25,
+      "status": "candidate-pending-field-validation",
+      "confidence": "designed",
+      "group": "b1-g2-fillet",
+      "stage": "T2",
+      "prescreenFix": "F23",
+      "cluster": "C22",
+      "coversCorners": "#47 (45.33deg)",
+      "decision": "B1 G2 T2 fillet F23 (C22): geometric-tangent cubic Hermite fillet 7272->7275 source-s, pull 1.25; pre-screen post max 25.48deg, max slope 7.24deg, max deviation 0.17m",
+      "basis": "docs/plans/B1-g2-corners.md 5.2 T2 pre-screen F23; covers #47 (45.33deg); applied after all existing fullCurves so endpoints/tangents come from the current candidate profile"
+    },
+    {
+      "id": "b1-g2-fillet-t2-f24-c23",
+      "fromS": 7305,
+      "toS": 7311,
+      "type": "hermite-fillet",
+      "tangentMode": "geometric",
+      "pull0": 1,
+      "pull1": 1,
+      "status": "candidate-pending-field-validation",
+      "confidence": "designed",
+      "group": "b1-g2-fillet",
+      "stage": "T2",
+      "prescreenFix": "F24",
+      "cluster": "C23",
+      "coversCorners": "#48,#49,#50,#51 (44.45/45.00/35.86/58.83deg)",
+      "decision": "B1 G2 T2 fillet F24 (C23): geometric-tangent cubic Hermite fillet 7305->7311 source-s, pull 1; pre-screen post max 27.11deg, max slope 10.73deg, max deviation 0.6m",
+      "basis": "docs/plans/B1-g2-corners.md 5.2 T2 pre-screen F24; covers #48,#49,#50,#51 (44.45/45.00/35.86/58.83deg); applied after all existing fullCurves so endpoints/tangents come from the current candidate profile"
+    },
+    {
+      "id": "b1-g2-fillet-t2-f25-c25",
+      "fromS": 8121,
+      "toS": 8123,
+      "type": "hermite-fillet",
+      "tangentMode": "geometric",
+      "pull0": 1,
+      "pull1": 1,
+      "status": "candidate-pending-field-validation",
+      "confidence": "designed",
+      "group": "b1-g2-fillet",
+      "stage": "T2",
+      "prescreenFix": "F25",
+      "cluster": "C25",
+      "coversCorners": "#58 (30.29deg)",
+      "decision": "B1 G2 T2 fillet F25 (C25): geometric-tangent cubic Hermite fillet 8121->8123 source-s, pull 1; pre-screen post max 23.53deg, max slope 15.45deg, max deviation 0.07m",
+      "basis": "docs/plans/B1-g2-corners.md 5.2 T2 pre-screen F25; covers #58 (30.29deg); applied after all existing fullCurves so endpoints/tangents come from the current candidate profile"
+    },
+    {
+      "id": "b1-g2-fillet-t2-f26-c26",
+      "fromS": 8945.1,
+      "toS": 8957.1,
+      "type": "hermite-fillet",
+      "tangentMode": "geometric",
+      "pull0": 2.5,
+      "pull1": 2.5,
+      "status": "candidate-pending-field-validation",
+      "confidence": "designed",
+      "group": "b1-g2-fillet",
+      "stage": "T2",
+      "prescreenFix": "F26",
+      "cluster": "C26",
+      "coversCorners": "#59,#60,#61 (32.44/38.03/38.24deg)",
+      "decision": "B1 G2 T2 fillet F26 (C26): geometric-tangent cubic Hermite fillet 8945.1->8957.1 source-s, pull 2.5; pre-screen post max 23.39deg, max slope 9.42deg, max deviation 0.45m",
+      "basis": "docs/plans/B1-g2-corners.md 5.2 T2 pre-screen F26; covers #59,#60,#61 (32.44/38.03/38.24deg); applied after all existing fullCurves so endpoints/tangents come from the current candidate profile"
+    },
+    {
+      "id": "b1-g2-fillet-t2-f27-c27",
+      "fromS": 9015.1,
+      "toS": 9021.1,
+      "type": "hermite-fillet",
+      "tangentMode": "geometric",
+      "pull0": 1,
+      "pull1": 1,
+      "status": "candidate-pending-field-validation",
+      "confidence": "designed",
+      "group": "b1-g2-fillet",
+      "stage": "T2",
+      "prescreenFix": "F27",
+      "cluster": "C27",
+      "coversCorners": "#62,#63 (31.16/75.81deg)",
+      "decision": "B1 G2 T2 fillet F27 (C27): geometric-tangent cubic Hermite fillet 9015.1->9021.1 source-s, pull 1; pre-screen post max 27.63deg, max slope 10.9deg, max deviation 0.56m",
+      "basis": "docs/plans/B1-g2-corners.md 5.2 T2 pre-screen F27; covers #62,#63 (31.16/75.81deg); applied after all existing fullCurves so endpoints/tangents come from the current candidate profile"
+    },
+    {
+      "id": "b1-g2-fillet-t2-f28-c29",
+      "fromS": 9510.1,
+      "toS": 9515.1,
+      "type": "hermite-fillet",
+      "tangentMode": "geometric",
+      "pull0": 2,
+      "pull1": 2,
+      "status": "candidate-pending-field-validation",
+      "confidence": "designed",
+      "group": "b1-g2-fillet",
+      "stage": "T2",
+      "prescreenFix": "F28",
+      "cluster": "C29",
+      "coversCorners": "#66 (45.60deg)",
+      "decision": "B1 G2 T2 fillet F28 (C29): geometric-tangent cubic Hermite fillet 9510.1->9515.1 source-s, pull 2; pre-screen post max 26.78deg, max slope 4.97deg, max deviation 0.24m",
+      "basis": "docs/plans/B1-g2-corners.md 5.2 T2 pre-screen F28; covers #66 (45.60deg); applied after all existing fullCurves so endpoints/tangents come from the current candidate profile"
+    },
+    {
+      "id": "b1-g2-fillet-t2-f29-c33",
+      "fromS": 10271.1,
+      "toS": 10282.1,
+      "type": "hermite-fillet",
+      "tangentMode": "geometric",
+      "pull0": 5,
+      "pull1": 5,
+      "status": "candidate-pending-field-validation",
+      "confidence": "designed",
+      "group": "b1-g2-fillet",
+      "stage": "T2",
+      "prescreenFix": "F29",
+      "cluster": "C33",
+      "coversCorners": "#72,#73 (35.63/55.86deg)",
+      "decision": "B1 G2 T2 fillet F29 (C33): geometric-tangent cubic Hermite fillet 10271.1->10282.1 source-s, pull 5; pre-screen post max 22.42deg, max slope 0deg, max deviation 0.39m",
+      "basis": "docs/plans/B1-g2-corners.md 5.2 T2 pre-screen F29; covers #72,#73 (35.63/55.86deg); applied after all existing fullCurves so endpoints/tangents come from the current candidate profile"
+    },
+    {
+      "id": "b1-g2-fillet-t3-f30-c05",
+      "fromS": 1796,
+      "toS": 1814,
+      "type": "hermite-fillet",
+      "tangentMode": "geometric",
+      "pull0": 6,
+      "pull1": 6,
+      "status": "candidate-pending-field-validation",
+      "confidence": "designed",
+      "group": "b1-g2-fillet",
+      "stage": "T3",
+      "prescreenFix": "F30",
+      "cluster": "C05",
+      "coversCorners": "#7..#12 (35.94/58.06/66.46/82.87/32.86/56.60deg)",
+      "decision": "B1 G2 T3 fillet F30 (C05): geometric-tangent cubic Hermite fillet 1796->1814 source-s, pull 6; pre-screen post max 6.81deg, max slope 3.44deg, max deviation 1.04m",
+      "basis": "docs/plans/B1-g2-corners.md 5.2 T3 pre-screen F30; covers #7..#12 (35.94/58.06/66.46/82.87/32.86/56.60deg); applied after all existing fullCurves so endpoints/tangents come from the current candidate profile"
+    },
+    {
+      "id": "b1-g2-fillet-t3-f31-c15",
+      "fromS": 6534,
+      "toS": 6561,
+      "type": "hermite-fillet",
+      "tangentMode": "geometric",
+      "pull0": 1,
+      "pull1": 1,
+      "status": "candidate-pending-field-validation",
+      "confidence": "designed",
+      "group": "b1-g2-fillet",
+      "stage": "T3",
+      "prescreenFix": "F31",
+      "cluster": "C15",
+      "coversCorners": "#32,#33 (45.96/48.19deg)",
+      "decision": "B1 G2 T3 fillet F31 (C15): geometric-tangent cubic Hermite fillet 6534->6561 source-s, pull 1; pre-screen post max 25.17deg, max slope 0.58deg, max deviation 2.25m",
+      "basis": "docs/plans/B1-g2-corners.md 5.2 T3 pre-screen F31; covers #32,#33 (45.96/48.19deg); applied after all existing fullCurves so endpoints/tangents come from the current candidate profile"
+    },
+    {
+      "id": "b1-g2-fillet-t3-f32-c20",
+      "fromS": 6983,
+      "toS": 7016,
+      "type": "hermite-fillet",
+      "tangentMode": "geometric",
+      "pull0": 3,
+      "pull1": 3,
+      "status": "candidate-pending-field-validation",
+      "confidence": "designed",
+      "group": "b1-g2-fillet",
+      "stage": "T3",
+      "prescreenFix": "F32",
+      "cluster": "C20",
+      "coversCorners": "#39..#42 (66.32/56.53/50.19/31.10deg)",
+      "decision": "B1 G2 T3 fillet F32 (C20): geometric-tangent cubic Hermite fillet 6983->7016 source-s, pull 3; pre-screen post max 21deg, max slope 21.87deg, max deviation 1.79m",
+      "basis": "docs/plans/B1-g2-corners.md 5.2 T3 pre-screen F32; covers #39..#42 (66.32/56.53/50.19/31.10deg); applied after all existing fullCurves so endpoints/tangents come from the current candidate profile"
+    },
+    {
+      "id": "b1-g2-fillet-t3-f33-c08-rev2",
+      "fromS": 4649,
+      "toS": 4688,
+      "type": "hermite-fillet",
+      "tangentMode": "geometric",
+      "pull0": 20,
+      "pull1": 20,
+      "status": "candidate-pending-field-validation",
+      "confidence": "designed",
+      "group": "b1-g2-fillet",
+      "stage": "T3",
+      "prescreenFix": "F33",
+      "cluster": "C08",
+      "coversCorners": "#17..#20 (31.33/31.31/80.33/54.97deg)",
+      "decision": "B1 G2 T3 fillet F33 rev2 (C08): geometric-tangent cubic Hermite fillet 4649->4688 source-s, pull 20; pre-screen post max 9.64deg, max step 1.471m, max deviation 2.06m (rev1 toS=4687 had 1.506m last step which breaks reverse lookahead 1.5)",
+      "basis": "docs/plans/B1-g2-corners.md 5.2 F33; rev1 4649->4687 pull20 built (after-bypass 0, forward pass) but reverse walk stuck at 3987.51 because the last step 1.506m > lookAhead 1.5 returns the same guide row; rev2 extends toS to 4688 and keeps all C08 corners <=30 (search: .tmp/b1-g2-fillet/f33-eligible-withdev.json)",
+      "revisionNote": "T3 rev2: original F33 toS=4687 (pull20) passed after-bypass 0 but the reverse walk stuck at 3987.51. Cause: guide atS() returns the row at/after s (no interpolation) and lookAhead=1.5; F33 uniform-t sampling has a 1.506 m last step > 1.5 so atS(s-1.5) returns the same row (targetYaw undefined). Shift toS 4687->4688 (n 38->39, 40 rows, max step 1.471), postMax 9.64, dev 2.06."
+    },
+    {
+      "id": "b1-g2-fillet-t4-f34-c01",
+      "fromS": 7138,
+      "toS": 7165,
+      "type": "hermite-fillet",
+      "tangentMode": "geometric",
+      "pull0": 10,
+      "pull1": 10,
+      "status": "candidate-pending-field-validation",
+      "confidence": "designed",
+      "group": "b1-g2-fillet",
+      "stage": "T4",
+      "prescreenFix": "F34",
+      "cluster": "C01",
+      "coversCorners": "#43..#46 (57.88/68.69/43.12/43.28deg)",
+      "decision": "B1 G2 T4 wide fillet F34 (C01): geometric-tangent cubic Hermite fillet 7138->7165 source-s, pull 10; in-memory post max 16.2deg (audit-g2-corners S2 prev. wide candidate), max deviation 3.55m",
+      "basis": "docs/plans/B1-g2-corners.md 5.4 wide-window T4 candidate C21 (7138->7165 pull10, 3.55m dev); covers #43..#46; applied after all existing fullCurves so endpoints/tangents come from the current candidate profile"
+    },
+    {
+      "id": "b1-g2-fillet-t4-f35-c02",
+      "fromS": 7417,
+      "toS": 7475,
+      "type": "hermite-fillet",
+      "tangentMode": "geometric",
+      "pull0": 12,
+      "pull1": 12,
+      "status": "candidate-pending-field-validation",
+      "confidence": "designed",
+      "group": "b1-g2-fillet",
+      "stage": "T4",
+      "prescreenFix": "F35",
+      "cluster": "C02",
+      "coversCorners": "#52..#57 (83.68/63.39/44.72/42.05/41.08/88.86deg)",
+      "decision": "B1 G2 T4 wide fillet F35 (C02): geometric-tangent cubic Hermite fillet 7417->7475 source-s, pull 12; in-memory post max 7.6deg (audit-g2-corners S2 prev. wide candidate), max deviation 4.28m",
+      "basis": "docs/plans/B1-g2-corners.md 5.4 wide-window T4 candidate C24 (7417->7475 pull12, 4.28m dev); covers #52..#57; applied after all existing fullCurves so endpoints/tangents come from the current candidate profile"
+    },
+    {
+      "id": "b1-g2-fillet-t4-f36-c03",
+      "fromS": 10381.1,
+      "toS": 10404.1,
+      "type": "hermite-fillet",
+      "tangentMode": "geometric",
+      "pull0": 10,
+      "pull1": 10,
+      "status": "candidate-pending-field-validation",
+      "confidence": "designed",
+      "group": "b1-g2-fillet",
+      "stage": "T4",
+      "prescreenFix": "F36",
+      "cluster": "C03",
+      "coversCorners": "#74..#77 (83.53/78.97/70.46/40.25deg)",
+      "decision": "B1 G2 T4 wide fillet F36 (C03): geometric-tangent cubic Hermite fillet 10381.1->10404.1 source-s, pull 10; in-memory post max 25.1deg (audit-g2-corners S2 prev. wide candidate), max deviation 3.09m",
+      "basis": "docs/plans/B1-g2-corners.md 5.4 wide-window T4 candidate C34 (10381.1->10404.1 pull10, 3.09m dev); covers #74..#77; applied after all existing fullCurves so endpoints/tangents come from the current candidate profile"
+    },
+    {
+      "id": "b1-g2-radius-01",
+      "fromS": 9850.1,
+      "toS": 9873.1,
+      "type": "hermite-fillet",
+      "tangentMode": "geometric",
+      "pull0": 3,
+      "pull1": 3,
+      "status": "candidate-pending-field-validation",
+      "confidence": "designed",
+      "group": "b1-g2-radius",
+      "stage": "R1",
+      "prescreenFix": "R01",
+      "cluster": "AR1",
+      "coversCorners": "cluster at arc s 8560 (S3 baseline minR 1.31 m)",
+      "decision": "B1 G2 minTurnRadius radius-fillet R01: geometric-tangent cubic Hermite fillet 9850.1->9873.1 source-s, pull 3; in-memory 1 m-resample offenders 170->165, max deviation 3.41 m",
+      "basis": "docs/gates/B1-waiver-request.md; greedy in-memory radius prescreen (.tmp/b1-g2-radius/greedy.mjs); appended after all existing fullCurves so endpoints/tangents come from the current candidate profile"
+    },
+    {
+      "id": "b1-g2-radius-02",
+      "fromS": 1873,
+      "toS": 1914.8,
+      "type": "hermite-fillet",
+      "tangentMode": "geometric",
+      "pull0": 6,
+      "pull1": 6,
+      "status": "candidate-pending-field-validation",
+      "confidence": "designed",
+      "group": "b1-g2-radius",
+      "stage": "R1",
+      "prescreenFix": "R02",
+      "cluster": "AR2",
+      "coversCorners": "cluster at arc s 1867 (S3 baseline minR 1.32 m)",
+      "decision": "B1 G2 minTurnRadius radius-fillet R02: geometric-tangent cubic Hermite fillet 1873->1914.8 source-s, pull 6; in-memory 1 m-resample offenders 165->138, max deviation 4.29 m",
+      "basis": "docs/gates/B1-waiver-request.md; greedy in-memory radius prescreen (.tmp/b1-g2-radius/greedy.mjs); appended after all existing fullCurves so endpoints/tangents come from the current candidate profile"
+    },
+    {
+      "id": "b1-g2-radius-03",
+      "fromS": 9887.1,
+      "toS": 9901.1,
+      "type": "hermite-fillet",
+      "tangentMode": "geometric",
+      "pull0": 4,
+      "pull1": 4,
+      "status": "candidate-pending-field-validation",
+      "confidence": "designed",
+      "group": "b1-g2-radius",
+      "stage": "R1",
+      "prescreenFix": "R03",
+      "cluster": "AR3",
+      "coversCorners": "cluster at arc s 8578 (S3 baseline minR 1.21 m)",
+      "decision": "B1 G2 minTurnRadius radius-fillet R03: geometric-tangent cubic Hermite fillet 9887.1->9901.1 source-s, pull 4; in-memory 1 m-resample offenders 138->132, max deviation 0.61 m",
+      "basis": "docs/gates/B1-waiver-request.md; greedy in-memory radius prescreen (.tmp/b1-g2-radius/greedy.mjs); appended after all existing fullCurves so endpoints/tangents come from the current candidate profile"
+    },
+    {
+      "id": "b1-g2-radius-04",
+      "fromS": 7281,
+      "toS": 7325,
+      "type": "hermite-fillet",
+      "tangentMode": "geometric",
+      "pull0": 4,
+      "pull1": 4,
+      "status": "candidate-pending-field-validation",
+      "confidence": "designed",
+      "group": "b1-g2-radius",
+      "stage": "R1",
+      "prescreenFix": "R04",
+      "cluster": "AR4",
+      "coversCorners": "cluster at arc s 6430 (S3 baseline minR 1.44 m)",
+      "decision": "B1 G2 minTurnRadius radius-fillet R04: geometric-tangent cubic Hermite fillet 7281->7325 source-s, pull 4; in-memory 1 m-resample offenders 132->127, max deviation 1.62 m",
+      "basis": "docs/gates/B1-waiver-request.md; greedy in-memory radius prescreen (.tmp/b1-g2-radius/greedy.mjs); appended after all existing fullCurves so endpoints/tangents come from the current candidate profile"
+    },
+    {
+      "id": "b1-g2-radius-05",
+      "fromS": 6547,
+      "toS": 6570,
+      "type": "hermite-fillet",
+      "tangentMode": "geometric",
+      "pull0": 2,
+      "pull1": 2,
+      "status": "candidate-pending-field-validation",
+      "confidence": "designed",
+      "group": "b1-g2-radius",
+      "stage": "R1",
+      "prescreenFix": "R05",
+      "cluster": "AR5",
+      "coversCorners": "cluster at arc s 5727 (S3 baseline minR 1.45 m)",
+      "decision": "B1 G2 minTurnRadius radius-fillet R05: geometric-tangent cubic Hermite fillet 6547->6570 source-s, pull 2; in-memory 1 m-resample offenders 127->126, max deviation 3.44 m",
+      "basis": "docs/gates/B1-waiver-request.md; greedy in-memory radius prescreen (.tmp/b1-g2-radius/greedy.mjs); appended after all existing fullCurves so endpoints/tangents come from the current candidate profile"
+    },
+    {
+      "id": "b1-g2-radius-06",
+      "fromS": 7004,
+      "toS": 7019,
+      "type": "hermite-fillet",
+      "tangentMode": "geometric",
+      "pull0": 3,
+      "pull1": 3,
+      "status": "candidate-pending-field-validation",
+      "confidence": "designed",
+      "group": "b1-g2-radius",
+      "stage": "R1",
+      "prescreenFix": "R06",
+      "cluster": "AR6",
+      "coversCorners": "cluster at arc s 6146 (S3 baseline minR 1.51 m)",
+      "decision": "B1 G2 minTurnRadius radius-fillet R06: geometric-tangent cubic Hermite fillet 7004->7019 source-s, pull 3; in-memory 1 m-resample offenders 126->125, max deviation 1.23 m",
+      "basis": "docs/gates/B1-waiver-request.md; greedy in-memory radius prescreen (.tmp/b1-g2-radius/greedy.mjs); appended after all existing fullCurves so endpoints/tangents come from the current candidate profile"
+    },
+    {
+      "id": "b1-g2-radius-07",
+      "fromS": 9012.1,
+      "toS": 9025.1,
+      "type": "hermite-fillet",
+      "tangentMode": "geometric",
+      "pull0": 2,
+      "pull1": 2,
+      "status": "candidate-pending-field-validation",
+      "confidence": "designed",
+      "group": "b1-g2-radius",
+      "stage": "R1",
+      "prescreenFix": "R07",
+      "cluster": "AR7",
+      "coversCorners": "cluster at arc s 7960 (S3 baseline minR 1.52 m)",
+      "decision": "B1 G2 minTurnRadius radius-fillet R07: geometric-tangent cubic Hermite fillet 9012.1->9025.1 source-s, pull 2; in-memory 1 m-resample offenders 125->121, max deviation 1.49 m",
+      "basis": "docs/gates/B1-waiver-request.md; greedy in-memory radius prescreen (.tmp/b1-g2-radius/greedy.mjs); appended after all existing fullCurves so endpoints/tangents come from the current candidate profile"
+    },
+    {
+      "id": "b1-g2-radius-08",
+      "fromS": 5584,
+      "toS": 5630,
+      "type": "hermite-fillet",
+      "tangentMode": "geometric",
+      "pull0": 5,
+      "pull1": 5,
+      "status": "candidate-pending-field-validation",
+      "confidence": "designed",
+      "group": "b1-g2-radius",
+      "stage": "R1",
+      "prescreenFix": "R08",
+      "cluster": "AR8",
+      "coversCorners": "cluster at arc s 4900 (S3 baseline minR 1.53 m)",
+      "decision": "B1 G2 minTurnRadius radius-fillet R08: geometric-tangent cubic Hermite fillet 5584->5630 source-s, pull 5; in-memory 1 m-resample offenders 121->116, max deviation 8.49 m",
+      "basis": "docs/gates/B1-waiver-request.md; greedy in-memory radius prescreen (.tmp/b1-g2-radius/greedy.mjs); appended after all existing fullCurves so endpoints/tangents come from the current candidate profile"
+    },
+    {
+      "id": "b1-g2-radius-09",
+      "fromS": 6443,
+      "toS": 6487,
+      "type": "hermite-fillet",
+      "tangentMode": "geometric",
+      "pull0": 2,
+      "pull1": 2,
+      "status": "candidate-pending-field-validation",
+      "confidence": "designed",
+      "group": "b1-g2-radius",
+      "stage": "R1",
+      "prescreenFix": "R09",
+      "cluster": "AR9",
+      "coversCorners": "cluster at arc s 5621 (S3 baseline minR 1.53 m)",
+      "decision": "B1 G2 minTurnRadius radius-fillet R09: geometric-tangent cubic Hermite fillet 6443->6487 source-s, pull 2; in-memory 1 m-resample offenders 116->110, max deviation 3.53 m",
+      "basis": "docs/gates/B1-waiver-request.md; greedy in-memory radius prescreen (.tmp/b1-g2-radius/greedy.mjs); appended after all existing fullCurves so endpoints/tangents come from the current candidate profile"
+    }
+  ],
+  "fullStairSmooths": [
+    {
+      "id": "b1-8356-stairs-centerline-smooth",
+      "fromS": 8352.17,
+      "toS": 8361.12,
+      "type": "laplacian-centerline-smooth",
+      "lambda": 0.5,
+      "iterations": 10,
+      "status": "candidate-pending-field-validation",
+      "confidence": "designed",
+      "decision": "stair-preserving local centreline smoothing: 10 Laplacian relaxation passes (lambda 0.5) on x/z only for rows 8352.17–8361.12; all 34 stair rows (s,y,riser,stepIdx) kept; tx/tz recomputed geometrically",
+      "basis": "clear-05 after-bypass culprit is raw stairs corner (72.6deg at 8357.21); scan max step angle 19.6deg after smoothing vs 72.6 before; distinct s count and step y unchanged",
+      "alternativeTried": "b1-8356-stairs-corner-fillet (fullCurve geometric Hermite 8352.17->8361.12, pull 2.67): cleared clear-05 and passed bidirectional walk, but replaced 34 stair rows with 10 1m ramp rows -> step rise/run QA lost; superseded by this stair-preserving smoothing"
+    },
+    {
+      "id": "b1-8356-stairs-centerline-smooth-wide",
+      "fromS": 8335,
+      "toS": 8375,
+      "type": "laplacian-centerline-smooth",
+      "lambda": 0.5,
+      "iterations": 40,
+      "status": "candidate-pending-field-validation",
+      "confidence": "designed",
+      "group": "b1-g2-radius",
+      "decision": "B1 G2 minTurnRadius: widen the 8356 stair centreline Laplacian smooth to 8335-8375 (71 distinct-s groups), lambda 0.5, 40 iterations (was 8352.17-8361.12, 10 iterations); stair rows (s,y,stepIdx,riser) kept; x/z only",
+      "basis": "top minTurnRadius offender 7362 (1.259 m) is inside 慢十八盘 stair centreline; fullCurve fillet there breaks stairs QA (b1-8356-stairs-corner-fillet superseded); widened stair-preserving smooth lifts local min radius 1.26->3.58 m (in-memory); resample offenders 170->162; all stair rows retained",
+      "alternativeTried": "fullCurve b1-8356-stairs-corner-fillet lost stair step QA (34 stair rows -> 10 ramp rows)"
+    }
+  ],
+  "fullStairBypasses": [
+    {
+      "id": "b1-8588-stairs-redrape",
+      "fromS": 8573.6,
+      "toS": 8658.4,
+      "type": "stair-preserving-redrape",
+      "mode": "redrape",
+      "status": "candidate-pending-field-validation",
+      "confidence": "designed",
+      "supersedes": "b1-8588-stairs-bypass",
+      "decision": "R1a stair-preserving re-drape: keep all 492 raw rows of 8573.6-8658.4 (245 lost steps + 2 partial steps) and only re-project x/z linearly onto the same 77.42 m chord (t=(s-fromS)/(toS-fromS), tx/tz = chord direction); s/y/stepIdx/zoneIdx/riser are untouched.",
+      "basis": "B1-stairs-qa 5.1 R1a: chord/source scale 0.913 -> min run 0.310 m (0/245 below 0.30), rise unchanged <=0.18; same chord keeps the topmost/walk fix that motivated b1-8588-stairs-bypass (walk stuck@8588.46, 46 topmost rows/2.99 m).",
+      "expected": {
+        "rows": 492,
+        "lostStepsRecovered": 245,
+        "partialStepsFixed": 2,
+        "minRunM": 0.3104,
+        "maxRunM": 0.364,
+        "under030": 0
+      }
+    },
+    {
+      "id": "b1-8682-stairs-requantize",
+      "fromS": 8660.8,
+      "toS": 8774.8,
+      "type": "stair-preserving-requantize",
+      "mode": "requantize",
+      "status": "candidate-pending-field-validation",
+      "confidence": "designed",
+      "supersedes": "b1-8682-small-bypass",
+      "decision": "R1b stair-preserving re-quantize: keep all 676 raw rows of 8660.8-8774.8 (337 lost steps + 2 partial steps), re-space the 337 steps evenly along the same 101.42 m chord (run 0.30095 m, fill) so every tread run is >=0.30; only x/z move, y/stepIdx/zoneIdx/riser untouched; tx/tz = chord direction. Leading tread (1:549) at chord start; trailing riser (2:120) at chord end.",
+      "basis": "B1-stairs-qa 5.1 R1b: linear re-drape gives min run 0.285 and 120/337 below 0.30 (zone2). Full-window uniform re-space needs 337*0.30=101.1 m <= 101.42 m chord -> all 337 kept (no step dropped). Same chord endpoints as b1-8682-small-bypass (after-bypass 8681.8-8682.2 zone + 3386 forward re-test basis).",
+      "expected": {
+        "rows": 676,
+        "runs": 337,
+        "runM": 0.30095,
+        "under030": 0,
+        "lostStepsRecovered": 337,
+        "partialStepsFixed": 2
+      }
+    },
+    {
+      "id": "b1-8871-stairs-requantize",
+      "fromS": 8816.5,
+      "toS": 8939.1,
+      "type": "stair-preserving-requantize",
+      "mode": "requantize",
+      "runM": 0.301,
+      "status": "candidate-pending-field-validation",
+      "confidence": "designed",
+      "supersedes": "b1-8871-stairs-bypass",
+      "decision": "R1b stair-preserving re-quantize over the whole window chord: keep all 500 raw rows of 8816.5-8939.1 (226 steps 2:247-472 + 49 trailing non-stair rows), re-space steps 247-472 at uniform run 0.301 m along the 85.76 m chord (leading partial tread solved to 0.301 from its fixed riser), and spread the 49 kept tail rows over the remaining 17.95 m to the chord end; only x/z move, y/stepIdx/zoneIdx/riser untouched.",
+      "basis": "B1-stairs-qa 5.1 R1b: the stair-only chord is 51.48 m -> 225 steps*0.30=67.5 m cannot fit (max 171). The full b1-8871 window chord is 85.76 m; using it (renumbering-free) fits 0.301 m runs for all 226 steps plus the 49 tail rows in 17.95 m (y 1416.0->1420.42, 13.7deg). y stays raw (rise<=0.18) so the raw (zone,stepIdx,riser,y) signature matches; same chord endpoints as b1-8871-stairs-bypass.",
+      "expected": {
+        "rows": 500,
+        "stepRows": 451,
+        "tailRows": 49,
+        "runs": 226,
+        "runM": 0.301,
+        "tailLenM": 17.95,
+        "lostStepsRecovered": 225,
+        "partialStepsFixed": 1,
+        "under030": 0
+      }
+    }
+  ],
+  "fullDetours": [
+    {
+      "id": "b1-station-detour-jingshiyu-3386-4190",
+      "fromS": 3386,
+      "toS": 4190,
+      "type": "station-detour",
+      "status": "candidate-pending-field-validation",
+      "confidence": "designed",
+      "decision": "经石峪站接回 guide：以 fillet-polyline 站线环路取代 3386→4190 直弦——p0→经石峪站(-625.65,-3364.64)→U 形回转→北侧回环→p3；17 个 interior anchors + 圆弧转角（半径 8-12 m）。",
+      "basis": "owner 2026-12-19 W-R1 明确要求重新布线把 7 个 low 站接回 guide；jingshiyu 原 offsetCurrentM 200.26 m（全表最大）。新路径长 695.2 m（原直弦 136.8 m），站 offset 0.01 m；after-bypass 0/0，双向 walk 通过，stepAngle<=30，minTurnRadius 1.609>=1.5，maxSlope 42.31<=50。",
+      "supersedes": [
+        "b1-clear02-merge-3386-4190-chord"
+      ],
+      "anchors": [
+        [
+          -783.8,
+          -3127.8
+        ],
+        [
+          -731.1,
+          -3206.7
+        ],
+        [
+          -678.4,
+          -3285.7
+        ],
+        [
+          -625.65,
+          -3364.64
+        ],
+        [
+          -617.7,
+          -3377.4
+        ],
+        [
+          -615.4,
+          -3385.4
+        ],
+        [
+          -617.4,
+          -3392.9
+        ],
+        [
+          -622.9,
+          -3398.4
+        ],
+        [
+          -630.4,
+          -3400.4
+        ],
+        [
+          -637.9,
+          -3398.4
+        ],
+        [
+          -690,
+          -3330
+        ],
+        [
+          -720,
+          -3270
+        ],
+        [
+          -750,
+          -3220
+        ],
+        [
+          -770,
+          -3190
+        ],
+        [
+          -788,
+          -3180
+        ],
+        [
+          -800,
+          -3190
+        ],
+        [
+          -810,
+          -3200
+        ]
+      ],
+      "radii": [
+        10,
+        10,
+        10,
+        12,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        12,
+        12,
+        12,
+        12,
+        10,
+        8,
+        10
+      ]
+    },
+    {
+      "id": "b1-station-detour-wangrensong-chaoyangdong-7488-7734",
+      "fromS": 7488,
+      "toS": 7734,
+      "type": "station-detour",
+      "status": "candidate-pending-field-validation",
+      "confidence": "designed",
+      "decision": "望人松+朝阳洞接回 guide：取代 b1-7571-hermite，fillet-polyline 经 望人松(-1689.08,-5736.68,920)→朝阳洞(-1750.59,-5744.4,1000)→p3；anchors 带 y 节点按站高程。",
+      "basis": "owner W-R1 站重新布线；原 offset 41.70 / 61.46 → 2.5 / 3.2 m；W→C 段深绕弯（B=-1712,-5805，行 14）把 y 920→1000 的坡度降到 33.7°<=50；after-bypass 0/0，双向 walk 通过，stepAngle<=30，minR 1.609>=1.5。",
+      "supersedes": [
+        "b1-7571-hermite"
+      ],
+      "anchors": [
+        [
+          -1652.46,
+          -5760.31
+        ],
+        [
+          -1689.08,
+          -5736.68,
+          920
+        ],
+        [
+          -1712,
+          -5805
+        ],
+        [
+          -1750.59,
+          -5744.4,
+          1000
+        ],
+        [
+          -1779.5,
+          -5827.2
+        ]
+      ],
+      "radii": [
+        8,
+        6,
+        10,
+        6,
+        8
+      ]
+    },
+    {
+      "id": "b1-station-detour-tianjie-9093-9378",
+      "fromS": 9093.1,
+      "toS": 9378.1,
+      "type": "station-detour",
+      "status": "candidate-pending-field-validation",
+      "confidence": "designed",
+      "decision": "天街站接回 guide：取代 F05 fillet + b1-9211-long-bypass，fillet-polyline p0→天街(-2162.86,-6737.78)→p3；8 anchors，radius 5-8 m；终点前弯向 p3 出切线。",
+      "basis": "owner W-R1 站重新布线；原 offset 58.91 → 1.26 m；新路径 242.2 m（原 175.6 m）；after-bypass 0/0，双向 walk 通过，stepAngle<=30，minR 1.609>=1.5，maxSlope 42.31<=50。",
+      "supersedes": [
+        "b1-g2-fillet-t1-f05-c28-9095",
+        "b1-9211-long-bypass"
+      ],
+      "anchors": [
+        [
+          -2238.7,
+          -6813.7
+        ],
+        [
+          -2224.9,
+          -6785.4
+        ],
+        [
+          -2202.7,
+          -6768.4
+        ],
+        [
+          -2180.6,
+          -6751.4
+        ],
+        [
+          -2162.86,
+          -6737.78
+        ],
+        [
+          -2130,
+          -6762
+        ],
+        [
+          -2110,
+          -6778
+        ],
+        [
+          -2094,
+          -6789
+        ]
+      ],
+      "radii": [
+        8,
+        8,
+        8,
+        8,
+        5,
+        8,
+        8,
+        8
+      ]
+    },
+    {
+      "id": "b1-station-detour-bixiaci-9577-9721",
+      "fromS": 9577.1,
+      "toS": 9721.1,
+      "type": "station-detour",
+      "status": "candidate-pending-field-validation",
+      "confidence": "designed",
+      "decision": "碧霞祠站接回 guide：取代 F06 fillet + b1-9638-zone15-bypass，fillet-polyline 环路经 碧霞祠(-1936.16,-6756.78)→p3；16 anchors，radius 3.5-7 m。",
+      "basis": "owner W-R1 站重新布线；原 offset 25.09 → 0.36 m；环路 171.4 m（原 30.2 m）；after-bypass 0/0，双向 walk 通过，stepAngle<=30，minR 1.609>=1.5。",
+      "supersedes": [
+        "b1-g2-fillet-t1-f06-c30-9582",
+        "b1-9638-zone15-bypass"
+      ],
+      "anchors": [
+        [
+          -1940.3,
+          -6707.7
+        ],
+        [
+          -1935,
+          -6703
+        ],
+        [
+          -1929.5,
+          -6705
+        ],
+        [
+          -1927,
+          -6712
+        ],
+        [
+          -1929,
+          -6722
+        ],
+        [
+          -1930.5,
+          -6732
+        ],
+        [
+          -1932,
+          -6742
+        ],
+        [
+          -1935,
+          -6752
+        ],
+        [
+          -1937.2,
+          -6758
+        ],
+        [
+          -1933,
+          -6764
+        ],
+        [
+          -1925,
+          -6763.5
+        ],
+        [
+          -1919,
+          -6755
+        ],
+        [
+          -1917.5,
+          -6743
+        ],
+        [
+          -1918.5,
+          -6730
+        ],
+        [
+          -1920,
+          -6722
+        ],
+        [
+          -1921,
+          -6712.5
+        ]
+      ],
+      "radii": [
+        6,
+        6,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        3.5
+      ]
+    },
+    {
+      "id": "b1-station-detour-wuyueduzun-yuhuangding-9931-10240",
+      "fromS": 9931.1,
+      "toS": 10240.1,
+      "type": "station-detour",
+      "status": "candidate-pending-field-validation",
+      "confidence": "designed",
+      "decision": "五岳独尊+玉皇顶接回 guide：取代 b1-z18-v2-bezier，fillet-polyline 经 五岳独尊(-1900.08,-6882.42,1511)→玉皇顶(-1935.39,-6915.39,1532.7)→东侧大回环→p3；anchors 带 y 节点。",
+      "basis": "owner W-R1 站重新布线；原 offset 39.23 / 82.14 → 2.04 / 0.02 m；峰顶 U 形回环 R14；after-bypass 0/0，双向 walk 通过，stepAngle<=30，minR 1.609>=1.5，maxSlope 42.31<=50。",
+      "supersedes": [
+        "b1-z18-v2-bezier-9931.1-10240.1-p24.1"
+      ],
+      "anchors": [
+        [
+          -1914.2,
+          -6845.2
+        ],
+        [
+          -1907.1,
+          -6863.8
+        ],
+        [
+          -1900.08,
+          -6882.42,
+          1511
+        ],
+        [
+          -1917.74,
+          -6898.9
+        ],
+        [
+          -1935.39,
+          -6915.39,
+          1532.7
+        ],
+        [
+          -1943.6,
+          -6924.2
+        ],
+        [
+          -1946.6,
+          -6928.9
+        ],
+        [
+          -1947.2,
+          -6936.1
+        ],
+        [
+          -1944.1,
+          -6942.7
+        ],
+        [
+          -1939.3,
+          -6946.4
+        ],
+        [
+          -1933.4,
+          -6947.7
+        ],
+        [
+          -1915,
+          -6947.5
+        ],
+        [
+          -1900,
+          -6943
+        ],
+        [
+          -1888,
+          -6933
+        ],
+        [
+          -1880,
+          -6918
+        ],
+        [
+          -1878,
+          -6900
+        ],
+        [
+          -1878,
+          -6885
+        ],
+        [
+          -1880,
+          -6870
+        ],
+        [
+          -1880,
+          -6858
+        ],
+        [
+          -1874,
+          -6849
+        ]
+      ],
+      "radii": [
+        10,
+        10,
+        10,
+        10,
+        10,
+        12,
+        14,
+        14,
+        14,
+        14,
+        14,
+        12,
+        12,
+        12,
+        12,
+        12,
+        12,
+        12,
+        12,
+        9
+      ]
+    },
+    {
+      "id": "p2-daimiao-cloister-detour-30-263",
+      "fromS": 30,
+      "toS": 263,
+      "type": "route-detour",
+      "status": "candidate-pending-field-validation",
+      "confidence": "designed",
+      "decision": "P2 岱庙主路不再穿殿：s≈30–263 改走 东环廊(xl 29.5) 北上 → 北环廊(zl −114.5) 西行 → 后寝宫(floor 155.2) → 后花园 → 厚载门 → 北墙缺口(world x 22–44) → 在 P260 接回原路。取代原 s≈30–260 的穿天贶殿/东御座线。",
+      "basis": "PANORAMA-P2-DAIMIAO-ROUTE.md §3.2 实测：floor-relative 墙 probe 0 blocked，1m blocked field 0；弧长 267.2 vs 旧 230.8 → +36.5 m（下游 s 需 +Δ 重索引）。y 锚点=实测 floor（154.0→155.0/155.2→154.09→154.0），末端 10.6 m 抬升到 P260 的旧 y 157.05（约16°）。",
+      "anchors": [
+        [
+          25.13,
+          -36.44,
+          154
+        ],
+        [
+          15.48,
+          -112.83,
+          154
+        ],
+        [
+          14.92,
+          -117.29,
+          154
+        ],
+        [
+          -14.35,
+          -113.6,
+          154
+        ],
+        [
+          -14.79,
+          -117.07,
+          155
+        ],
+        [
+          -17.05,
+          -134.93,
+          155.2
+        ],
+        [
+          -18.8,
+          -148.82,
+          154.09
+        ],
+        [
+          -21.31,
+          -168.66,
+          154.09
+        ],
+        [
+          -23.56,
+          -186.52,
+          154.09
+        ],
+        [
+          -25.44,
+          -201.4,
+          154
+        ],
+        [
+          25.4,
+          -213.87,
+          154
+        ]
+      ],
+      "radii": [
+        4,
+        4,
+        3,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ]
+    }
+  ]
+}

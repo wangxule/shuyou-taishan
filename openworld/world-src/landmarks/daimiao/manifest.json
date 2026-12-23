@@ -1,0 +1,696 @@
+{
+  "schemaVersion": "landmark-manifest-1",
+  "generatedAt": "2026-12-20T03:54:18.107Z",
+  "generatedBy": "scripts/landmark-import.mjs",
+  "id": "daimiao",
+  "stationId": "daimiao",
+  "order": 1,
+  "name": "岱庙",
+  "nameEn": "Dai Temple",
+  "englishName": "Dai Temple",
+  "type": "博物馆",
+  "chapter": "山麓",
+  "area": "山麓",
+  "s": 0,
+  "status": "ready",
+  "audioZoneId": "audio.daimiao",
+  "refs": {
+    "visual": "daimiao",
+    "collision": "daimiao",
+    "navigation": "daimiao",
+    "gameplay": "daimiao",
+    "audio": "daimiao"
+  },
+  "anchor": {
+    "x": 0,
+    "y": 154,
+    "z": 0,
+    "yawDeg": 7.2,
+    "elevationM": 154,
+    "source": "legacy world manifest anchor (== inventory anchor; prior=world-placement anchor)"
+  },
+  "stationAnchor": {
+    "s": 0,
+    "x": 26.56,
+    "y": 154,
+    "z": -4.3,
+    "elevationM": 154,
+    "yawDeg": 189.178,
+    "tx": -0.16,
+    "tz": -0.987,
+    "fullProfileRowIndex": 0,
+    "fullProfileRowS": 0,
+    "distanceToAnchorM": 26.906,
+    "insideWorldBounds": true,
+    "source": "world-src/route-stations.json station.s -> public/data/generated/full-profile.json (interpolated)",
+    "routeStationXZ": [
+      26.56,
+      -4.3
+    ],
+    "routeStationSnapDistM": 26.9,
+    "routeStationXZAgreementM": 0,
+    "routeStationNote": "中心线起点：sourceS=0 → arc s=0，即 x=26.56,z=-4.30；无 candidate 改线，当前 full-profile offsetCurrentM 0.00 m，offsetAtSM 0.00 m。seed 坐标到中心线 snap 26.9 m（岱庙是面状院落，s 以 snap 后步道点为准）。旧 route_km=0 只在此点与 source-s 天然一致。"
+  },
+  "navigation": {
+    "stationId": "daimiao",
+    "routeId": "full",
+    "s": 0,
+    "entry": [
+      26.56,
+      154,
+      -4.3
+    ],
+    "entryNodeId": 1,
+    "entryNodeS": 0,
+    "entryNodeDistanceM": 0.035
+  },
+  "bounds": {
+    "min": [
+      -142.8406,
+      153.5614,
+      -216.0837
+    ],
+    "max": [
+      157.9495,
+      178.2025,
+      335.6831
+    ],
+    "basis": "world-baked legacy LOD0 exact vertex bbox (world coords; anchor transform validated)"
+  },
+  "boundsLocal": {
+    "min": [
+      -118.35,
+      -0.4386,
+      -203.9
+    ],
+    "max": [
+      118.35,
+      24.2025,
+      323.4
+    ]
+  },
+  "dimensionsM": {
+    "x": 236.7,
+    "y": 24.6411,
+    "z": 527.3
+  },
+  "lods": {
+    "lod0": {
+      "state": "ready",
+      "url": "landmarks/daimiao/lod0.glb",
+      "bytes": 17650296,
+      "triangles": 198135,
+      "sha256": "2f684815ac2da58c",
+      "sha256Full": "2f684815ac2da58c1fefbaa33b46db2e9f1a60622551e6cba42f2a80c7b603f1",
+      "worldBaked": true,
+      "source": "scripts/pano-lod-hlod.mjs — meshoptimizer per-primitive simplify of world-src/landmarks/daimiao/backup/lod0.original.glb",
+      "derivation": {
+        "task": "task-101",
+        "script": "scripts/pano-lod-hlod.mjs",
+        "method": "meshoptimizer simplify (weld-by-position for solid-colour quad soup; protected small + textured-quad-soup prims)",
+        "plan": {
+          "smallPrimMaxTris": 500,
+          "vegetationBark": 0.15,
+          "vegetationLeaf": 0.23,
+          "structureSolid": 0.35,
+          "connectedTextured": 0.55,
+          "roofYellow": 0.75,
+          "roofGrey": 0.7,
+          "hlodCellM": 7.3
+        }
+      },
+      "original": {
+        "path": "world-src/landmarks/daimiao/backup/lod0.original.glb",
+        "bytes": 31321916,
+        "triangles": 467081,
+        "sha256Full": "a8bd698a5d8846c7e7b6db31aaec0347dc87517982eb0e3d721630e3ce6671c7"
+      }
+    },
+    "lod1": {
+      "state": "ready",
+      "url": "landmarks/daimiao/lod1.glb",
+      "bytes": 310012,
+      "triangles": 5056,
+      "sha256": "7c432e2f5dc899d0",
+      "sha256Full": "7c432e2f5dc899d07f97e3c18958e8fc60ef04b51c3fefb8413a4d84cbfb0124",
+      "worldBaked": true,
+      "source": "legacy public/v2/world/daimiao.lod1.glb (byte-identical copy)"
+    },
+    "hlod": {
+      "state": "ready",
+      "url": "landmarks/daimiao/hlod.glb",
+      "bytes": 96840,
+      "triangles": 1837,
+      "sha256": "da0289486234b75a",
+      "sha256Full": "da0289486234b75ad5dbc8f1fd5e788d6b9ec38d73c95663ad282bdf74c2e029",
+      "worldBaked": true,
+      "kind": "hlod-vertex-cluster-massing",
+      "cellM": 7.3,
+      "clusters": 1375,
+      "vertexColors": true,
+      "textures": 0,
+      "source": "scripts/pano-lod-hlod.mjs — 3D vertex clustering of the rewritten LOD0, per-face average material colour",
+      "note": "Far-distance massing proxy only (7.3 m cells; blocky). Not loaded by the current landmarkRuntime (it loads lod0/lod1 only) — HLOD is contract/budget-complete, runtime wiring pending."
+    }
+  },
+  "collision": {
+    "state": "ready",
+    "url": "landmarks/daimiao/collision.json",
+    "bytes": 5014857,
+    "sha256": "ddf8febae5e264a9",
+    "sha256Full": "ddf8febae5e264a9a4249dfcd4b643b488e77c8c95bc3d723abca37db56f0560",
+    "schemaVersion": "collider-proxy-v1",
+    "note": "P2 follow-up walkable collision v3 (2026-12-20): ground slab + structure shell trimesh from daimiao lod0 (no gate carve: 正阳门 4.03 m / 厚载门 4.6 m real arch geometry walkable, jambs solid) + 84 tree-trunk cylinder colliders (Vegetation_古柏古槐) + exit connector ramp s 278.64–284.0 joining full-001 route ramp. ESTIMATED, not surveyed."
+  },
+  "views": [
+    {
+      "id": "arrival",
+      "role": "arrival",
+      "name": "到站视角 · 岱庙 s=0（站点点位，眼高 1.65 m，望天贶殿）",
+      "position": [
+        26.56,
+        155.65,
+        -4.3
+      ],
+      "lookAt": [
+        -10.13,
+        165,
+        -80.16
+      ],
+      "fovDeg": 55,
+      "source": "derived: full-profile station s=0 point + eyeHeightM 1.65; lookAt = legacy layout.cameras[tiankuang].target via anchor",
+      "derivation": {
+        "stationSample": {
+          "s": 0,
+          "x": 26.56,
+          "y": 154,
+          "z": -4.3
+        },
+        "eyeHeightM": 1.65,
+        "lookAtFromCameraId": "tiankuang"
+      }
+    },
+    {
+      "id": "hero",
+      "role": "hero",
+      "name": "中轴全景 · 自南向北（遥参亭→厚载门）",
+      "position": [
+        46.62,
+        216,
+        369.07
+      ],
+      "lookAt": [
+        8.15,
+        160,
+        64.49
+      ],
+      "fovDeg": 21.7,
+      "source": "legacy layout.cameras[hero] via anchor+yaw; equals legacy manifest camerasWorld[hero]"
+    }
+  ],
+  "legacyViews": [
+    {
+      "id": "hero",
+      "name": "中轴全景 · 自南向北（遥参亭→厚载门）",
+      "position": [
+        46.62,
+        216,
+        369.07
+      ],
+      "lookAt": [
+        8.15,
+        160,
+        64.49
+      ],
+      "fovDeg": 21.7,
+      "hFovDeg": 34.1,
+      "source": "legacy layout.cameras via anchor+yaw"
+    },
+    {
+      "id": "iso",
+      "name": "东南俯瞰 · 城垣与三路院落",
+      "position": [
+        190.17,
+        234,
+        300.54
+      ],
+      "lookAt": [
+        6.89,
+        159,
+        54.57
+      ],
+      "fovDeg": 24.3,
+      "hFovDeg": 38,
+      "source": "legacy layout.cameras via anchor+yaw"
+    },
+    {
+      "id": "zhengyangmen",
+      "name": "正阳门 · 城台与五凤楼",
+      "position": [
+        55.14,
+        165.5,
+        245.02
+      ],
+      "lookAt": [
+        24.31,
+        163.2,
+        192.47
+      ],
+      "fovDeg": 24.4,
+      "hFovDeg": 42.1,
+      "source": "legacy layout.cameras via anchor+yaw"
+    },
+    {
+      "id": "tiankuang",
+      "name": "天贶殿 · 重檐庑殿正面",
+      "position": [
+        7.3,
+        166.5,
+        -14.03
+      ],
+      "lookAt": [
+        -10.13,
+        165,
+        -80.16
+      ],
+      "fovDeg": 25.6,
+      "hFovDeg": 44,
+      "source": "legacy layout.cameras via anchor+yaw"
+    },
+    {
+      "id": "tiankuang_3q",
+      "name": "天贶殿 · 东南 3/4 视角",
+      "position": [
+        33.46,
+        170,
+        -22.37
+      ],
+      "lookAt": [
+        -10.15,
+        164.5,
+        -80.36
+      ],
+      "fovDeg": 23.1,
+      "hFovDeg": 39.9,
+      "source": "legacy layout.cameras via anchor+yaw"
+    },
+    {
+      "id": "tiankuang_close",
+      "name": "天贶殿 · 檐下斗拱/彩画/匾额近景",
+      "position": [
+        5.39,
+        166.6,
+        -53.09
+      ],
+      "lookAt": [
+        -10.13,
+        165.5,
+        -80.16
+      ],
+      "fovDeg": 26.8,
+      "hFovDeg": 45.9,
+      "source": "legacy layout.cameras via anchor+yaw"
+    },
+    {
+      "id": "interior",
+      "name": "天贶殿室内 · 泰山神像/藻井/壁画",
+      "position": [
+        -9.07,
+        160.65,
+        -71.83
+      ],
+      "lookAt": [
+        -10.59,
+        160.2,
+        -83.83
+      ],
+      "fovDeg": 41.6,
+      "hFovDeg": 68.1,
+      "source": "legacy layout.cameras via anchor+yaw"
+    },
+    {
+      "id": "hanbaiyuan",
+      "name": "汉柏院 · 汉柏亭与古柏",
+      "position": [
+        78.79,
+        159.8,
+        113.02
+      ],
+      "lookAt": [
+        82.47,
+        158.8,
+        86.34
+      ],
+      "fovDeg": 27.3,
+      "hFovDeg": 46,
+      "source": "legacy layout.cameras via anchor+yaw"
+    },
+    {
+      "id": "daimiaofang",
+      "name": "岱庙坊 · 四柱三间三楼石坊",
+      "position": [
+        30.71,
+        160.8,
+        243.07
+      ],
+      "lookAt": [
+        28.58,
+        160.2,
+        226.2
+      ],
+      "fovDeg": 24.8,
+      "hFovDeg": 42.1,
+      "source": "legacy layout.cameras via anchor+yaw"
+    },
+    {
+      "id": "yaocan",
+      "name": "遥参亭前庭 · 遥参坊与山门",
+      "position": [
+        44.62,
+        162,
+        353.19
+      ],
+      "lookAt": [
+        37.6,
+        159.5,
+        297.63
+      ],
+      "fovDeg": 26,
+      "hFovDeg": 44,
+      "source": "legacy layout.cameras via anchor+yaw"
+    },
+    {
+      "id": "peitianmen",
+      "name": "配天门 · 单檐歇山",
+      "position": [
+        16.29,
+        162.2,
+        128.97
+      ],
+      "lookAt": [
+        12.07,
+        161,
+        95.54
+      ],
+      "fovDeg": 23.6,
+      "hFovDeg": 40.2,
+      "source": "legacy layout.cameras via anchor+yaw"
+    },
+    {
+      "id": "corridor",
+      "name": "环廊 · 碑刻与廊庑",
+      "position": [
+        27.31,
+        157.2,
+        20.74
+      ],
+      "lookAt": [
+        29.4,
+        156,
+        -17.83
+      ],
+      "fovDeg": 31.1,
+      "hFovDeg": 51.9,
+      "source": "legacy layout.cameras via anchor+yaw"
+    },
+    {
+      "id": "houzai",
+      "name": "厚载门 · 望岳阁（重檐歇山）",
+      "position": [
+        -30.46,
+        164.7,
+        -241.08
+      ],
+      "lookAt": [
+        -24.31,
+        163,
+        -192.47
+      ],
+      "fovDeg": 22.2,
+      "hFovDeg": 37.9,
+      "source": "legacy layout.cameras via anchor+yaw"
+    },
+    {
+      "id": "east_overview",
+      "name": "东部俯瞰 · 汉柏院/东御座/后花园",
+      "position": [
+        181.29,
+        216,
+        150.47
+      ],
+      "lookAt": [
+        22.87,
+        159,
+        37.43
+      ],
+      "fovDeg": 23.1,
+      "hFovDeg": 39.9,
+      "source": "legacy layout.cameras via anchor+yaw"
+    },
+    {
+      "id": "bronze_pavilion",
+      "name": "后花园 · 铜亭（金阙）",
+      "position": [
+        39.49,
+        159,
+        -150.13
+      ],
+      "lookAt": [
+        27.57,
+        158.4,
+        -164.75
+      ],
+      "fovDeg": 23.6,
+      "hFovDeg": 40.2,
+      "source": "legacy layout.cameras via anchor+yaw"
+    },
+    {
+      "id": "tiankuang_deity",
+      "name": "天贶殿神像近景 · 泰山神/冕冠/背光/侍从",
+      "position": [
+        -9.69,
+        161.25,
+        -76.69
+      ],
+      "lookAt": [
+        -10.59,
+        160.75,
+        -83.83
+      ],
+      "fovDeg": 29,
+      "hFovDeg": 49.4,
+      "source": "legacy layout.cameras via anchor+yaw"
+    },
+    {
+      "id": "tiankuang_deity_3q",
+      "name": "天贶殿神像 3/4 近景",
+      "position": [
+        -7.12,
+        161.2,
+        -77.92
+      ],
+      "lookAt": [
+        -10.6,
+        160.8,
+        -83.93
+      ],
+      "fovDeg": 33,
+      "hFovDeg": 55.5,
+      "source": "legacy layout.cameras via anchor+yaw"
+    }
+  ],
+  "suggestedViewIds": [
+    "arrival",
+    "hero",
+    "iso",
+    "tiankuang",
+    "zhengyangmen"
+  ],
+  "gameplay": {
+    "stampId": "stamp.d.daimiao",
+    "stopId": "int.d.daimiao.stop",
+    "storyId": "codex.d.station.daimiao",
+    "sealInteractionId": "int.d.daimiao.seal",
+    "stopDialogueId": "dlg.d.daimiao.stop",
+    "talkInteractionId": "int.d.daimiao.talk",
+    "regionId": "region.d.daimiao",
+    "stageId": "stage.dmain.daimiao",
+    "questId": "dmain.ch1.shanlu",
+    "dialogueIds": [
+      "dlg.d.daimiao.stop",
+      "dlg.d.daimiao.keeper"
+    ],
+    "designLevel": true
+  },
+  "source": {
+    "inventoryId": "daimiao",
+    "legacyHotspotId": "daimiao",
+    "origin": "legacy site read-only import: public/v2/models/pilots/daimiao.glb (pilot source, local coords) -> world-src/landmarks/daimiao/source.glb; world LOD0/LOD1 copied byte-identically from legacy public/v2/world; placement anchor = legacy world-placement anchor {\"x\":0,\"y\":154,\"z\":0,\"yawDeg\":7.2,\"elevationM\":154,\"source\":\"legacy world manifest anchor (== inventory anchor; prior=world-placement anchor)\"}",
+    "inventoryPath": "world-src/panorama/landmark-inventory.json",
+    "inventoryState": "fix",
+    "inventoryStateReasons": [
+      "lod0-over-200k-budget",
+      "texture-over-2k-budget"
+    ],
+    "legacyPlacement": "public/v2/data/world-placement.json#stops.daimiao",
+    "legacyLayout": "public/v2/layout/daimiao.json",
+    "legacyManifest": "public/v2/world/manifest.json#stops[id=daimiao]",
+    "legacyModelPath": "public/v2/models/pilots/daimiao.glb",
+    "legacyModelBytes": 31171452,
+    "legacyModelSha256": "e9a866926053ba398bd15d0484df7f3e6dcb6aa8f34e11297f8f187195b95e51",
+    "legacyLod0Path": "public/v2/world/daimiao.lod0.glb",
+    "legacyLod1Path": "public/v2/world/daimiao.lod1.glb",
+    "ownerZone": "daimiao",
+    "aliasOf": null,
+    "importedSource": "world-src/landmarks/daimiao/source.glb",
+    "importScript": "scripts/landmark-import.mjs",
+    "readOnlyLegacy": true,
+    "generatedAt": "2026-12-20T03:54:18.107Z"
+  },
+  "license": {
+    "declared": "MIT",
+    "scope": "project-original procedural model + embedded procedural textures",
+    "evidence": [
+      "../LICENSE (MIT, Copyright (c) 2026 wangxule)",
+      "../docs/CREDITS.md §1: models/** = 本项目自建/程序生成 → MIT",
+      "legacy layout notes: 模型为程序化 bpy 生成，无外部模型/贴图"
+    ],
+    "status": "claimed-not-legally-reviewed — legacy docs claim MIT; re-verify before public release",
+    "thirdParty": "legacy reference photos (media/images/daimiao-*.jpg) are NOT part of the imported GLB and were not copied"
+  },
+  "anchorDecision": {
+    "mode": "keep-legacy-placement-anchor",
+    "prior": {
+      "placementAnchor": {
+        "x": 0,
+        "z": 0,
+        "baseElevationM": 154,
+        "yawDeg": 7.2
+      },
+      "legacyManifestAnchor": {
+        "x": 0,
+        "z": 0,
+        "baseElevationM": 154,
+        "yawDeg": 7.2
+      },
+      "anchorSource": "legacy world manifest anchor (== inventory anchor; prior=world-placement anchor)",
+      "placementEqualsManifestAnchor": true,
+      "confidence": {
+        "base": "medium",
+        "yaw": "high",
+        "anchorXZ": "high"
+      }
+    },
+    "currentConstraint": {
+      "stationId": "daimiao",
+      "s": 0,
+      "point": [
+        26.56,
+        154,
+        -4.3
+      ],
+      "tangent": [
+        -0.16,
+        -0.987
+      ]
+    },
+    "checks": {
+      "stationInsideWorldBounds": true,
+      "distanceToAnchorM": 26.906,
+      "routeStationSnapDistM": 26.9
+    },
+    "decision": "Keep legacy placement anchor {\"x\":0,\"y\":154,\"z\":0,\"yawDeg\":7.2} = model local origin (layout.originNote: 城垣矩形中心 / 院落地坪). Current station s=0 point (26.56,154,-4.3) lies inside the landmark world bounds at 26.906 m from the anchor; it is kept as stationAnchor (and as the arrival camera eye), not used to translate the model. No anchor change / no scale / no re-yaw.",
+    "yawConvention": "xw = ax + xl*cos(yaw) + zl*sin(yaw); zw = az - xl*sin(yaw) + zl*cos(yaw); yw = ay + yl; equivalent to three.js rotation.y = +yawDeg (positive yaw turns local -Z toward west)."
+  },
+  "anchorProvenance": {
+    "placementAnchor": {
+      "x": 0,
+      "z": 0,
+      "baseElevationM": 154,
+      "yawDeg": 7.2
+    },
+    "legacyManifestAnchor": {
+      "x": 0,
+      "z": 0,
+      "baseElevationM": 154,
+      "yawDeg": 7.2
+    },
+    "currentStationS": 0,
+    "currentStationPoint": [
+      26.56,
+      154,
+      -4.3
+    ],
+    "currentStationSource": "world-src/route-stations.json station.s -> public/data/generated/full-profile.json (interpolated)",
+    "distanceAnchorToStationM": 26.906,
+    "stationInsideWorldBounds": true,
+    "note": "anchor = model placement anchor (城垣矩形中心), NOT the station s point. stationAnchor is derived from current full-profile at s=0; it lies inside bounds and is used for the arrival eye."
+  },
+  "budget": {
+    "targets": {
+      "lod0TrisMax": 200000,
+      "lod1TrisMax": 30000,
+      "hlodTrisMax": 2000,
+      "textureMaxDim": 2048
+    },
+    "actual": {
+      "lod0Triangles": 198135,
+      "lod1Triangles": 5056,
+      "hlodTriangles": 1837,
+      "textureMaxDimension": 4096,
+      "lod0Bytes": 17650296,
+      "lod1Bytes": 310012,
+      "imageBytes": 6441656,
+      "collisionBytes": 4952885,
+      "hlodBytes": 96840
+    },
+    "violations": [
+      "textureMaxDimension 4096 > 2048"
+    ],
+    "note": "task-101 (2026-12-20): LOD0 467,081 -> 198,135 tris (<=200k), HLOD 0 -> 1,837 (<=2k) via scripts/pano-lod-hlod.mjs. Remaining budget violation: one 4096x256 mural texture (not changed by task-101). Original lod0 preserved byte-identically under world-src/landmarks/daimiao/backup/.",
+    "before": {
+      "lod0": {
+        "state": "ready",
+        "url": "landmarks/daimiao/lod0.glb",
+        "bytes": 31321916,
+        "triangles": 467081,
+        "sha256": "a8bd698a5d8846c7",
+        "sha256Full": "a8bd698a5d8846c7e7b6db31aaec0347dc87517982eb0e3d721630e3ce6671c7",
+        "worldBaked": true,
+        "source": "legacy public/v2/world/daimiao.lod0.glb (byte-identical copy)"
+      },
+      "hlod": {
+        "state": "missing",
+        "url": null,
+        "bytes": null,
+        "triangles": null,
+        "sha256": null,
+        "sha256Full": null
+      },
+      "status": "partial"
+    }
+  },
+  "validation": {
+    "evidence": "evidence/panorama-p1-daimiao-audit.json",
+    "ok": true,
+    "checks": 20,
+    "failed": []
+  },
+  "notes": [
+    "P1-A daimiao import prototype: legacy source + world-baked LOD0/LOD1 copied byte-identically; anchor transform validated against legacy LOD0 bbox (max abs error 5.722e-6 m, tolerance 0.01 m).",
+    "status=partial: lod0/lod1 ready; hlod + collision missing; LOD0 is 467,081 tris (>200k target), 1 texture is 4096x256 (>2k target); not release-ready.",
+    "views[] holds arrival + hero for the world.v3 attraction contract; legacyViews holds all 17 legacy layout cameras transformed to world.",
+    "anchor.y === anchor.elevationM === 154 (world y is altitude). No runtime/app changes were made in this task.",
+    "task-101 LOD/HLOD (2026-12-20): lod0.glb replaced by a meshoptimizer simplification (467,081 -> 198,135 tris, 31,321,916 -> 17,650,296 bytes); hlod.glb added (vertex-cluster massing, 1,837 tris); A/B screenshots + metrics in evidence/pano-lod/; report docs/plans/PANORAMA-LOD-HLOD.md. Collision unchanged (ready, collider-proxy-v1). Original backup: world-src/landmarks/daimiao/backup/lod0.original.glb (sha256 a8bd698a...)."
+  ],
+  "courtyard": {
+    "kind": "daimiao-courtyard-p1",
+    "collisionModel": "estimated",
+    "generator": "scripts/daimiao-walkable-collision.mjs",
+    "report": "evidence/p2-daimiao-route/daimiao-walkable-collision.json",
+    "groundTopM": 153.97,
+    "collisionBoxes": 71,
+    "note": "P2 follow-up 岱庙去主路化: free-roam floor+wall collision (structure shell trimesh); 正阳门/厚载门 are geometry openings."
+  },
+  "lod0DistanceM": 400
+}

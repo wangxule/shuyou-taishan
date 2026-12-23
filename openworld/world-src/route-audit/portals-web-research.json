@@ -1,0 +1,2163 @@
+{
+  "schemaVersion": "portal-web-research-1",
+  "title": "B1 G5 — 16 个未审结构化 portal 的公开来源研究：净宽 / 净高 / derived s",
+  "task": "task-35 (b1-portal-researcher)",
+  "generatedAt": "2026-12-19T20:39:08+08:00",
+  "generatedAtUtc": "2026-12-19T12:39:08.647Z",
+  "timezone": "Asia/Shanghai (+08:00)",
+  "status": "research-only; evidence + derived s; not a clearance audit; no build/world/gate changes",
+  "scope": "portals-coverage.json 的 16 个 coverage=source-defined-unaudited 结构化 portal 对象：hongmengong 3 + daimiao 12 + shibapan.nantianmen 1。已审 4 个 street portal 只作 s 投影 calibration 对照。",
+  "pathBase": "shuyou-taishan/ (repo root). 路径以 repo root 为准：openworld/... 为 B1 worktree；public/... data/... 为 repo root。",
+  "filesChanged": [
+    "openworld/world-src/route-audit/portals-web-research.json",
+    "openworld/docs/plans/B1-portals-web-research.md"
+  ],
+  "verdict": {
+    "explicitClearOpeningDims": "4/16（遥参亭南山门 2.3×2.9 high；南天门城台券门 3.7×3.25 high；正阳门 4.03×4.97 medium；厚载门 4.6×4.35 medium）",
+    "proxiesOnly": "5/16 只有「正间宽/面阔」proxy（不得当净宽）；3/16 只有建筑体量；4/16 无尺寸。",
+    "s": "0/16 direct；centerline 最近投影 derived：6 low / 4 very-low / 6 endpoint-collapsed invalid；M10 hike-route d 单独列，非 s。",
+    "notClaimed": [
+      "portal clearance PASS",
+      "portal 净空 QA",
+      "s 是实测",
+      "clearWidth/Height 是实测",
+      "validator/build 接入",
+      "已修 world/build/gate"
+    ]
+  },
+  "definitions": {
+    "clearWidthM": "门洞净宽候选：只有原文明确写「门洞宽 / 券石拱形门，宽 / 拱形门洞宽」才填入；「正间宽/面阔」只进 bayWidthProxyM，不填 clearWidthM。",
+    "clearHeightM": "门洞净高候选：只有原文明确写「门洞高 / 券石拱形门，高 / 拱形门洞宽…高」才填入；「通高 / 总高 / 楼高 / 门扇高 / 台基高」一律不填 clearHeightM。",
+    "bayWidthProxyM": "「正间宽 / 面阔」开间尺寸；是净宽的上界候选（净宽 ≤ 面阔），不是净宽。",
+    "s": "source-s = centerline cumulativeM。direct s：公开来源无（0/16）；sDerived：centerline 最近点投影的 derived 值（只在非端点的 10 个 portal 有值）；sDerivedConfidence 见 confidenceLegend.s。",
+    "hikeRouteD": "M10 站内 hike-route 的 d 参数（HikeWorld.sampleAtWorld 的 dIn..dOut 窗口）；不是 source-s，不能混用。",
+    "evidenceKind": [
+      "explicit-clear-opening",
+      "bay-width-proxy",
+      "building-dimensions-only",
+      "overall-dimensions",
+      "description-only",
+      "disambiguation",
+      "identity",
+      "corroboration"
+    ]
+  },
+  "confidenceLegend": {
+    "dimension": {
+      "high": "志书（《泰山志》/《泰安历史文化遗迹志》等）原文明确写「门洞/券石拱形门/拱形门洞」的宽与高（或直接匹配 layout 值）。documentary, not field measurement.",
+      "medium": "百度百科原文明确写「门洞宽…高…」，非志书、未独立复核；仅作 web evidence。",
+      "bay-proxy": "只有「正间宽 / 面阔」开间尺寸（或「面阔」等于 layout widthM）。是净宽的上界候选，不是净宽。",
+      "none": "公开来源没有可用净宽/净高数字。"
+    },
+    "s": {
+      "low": "centerline 最近点投影得到、投影距离 ≤30 m、非端点；仅为 derived 粗估（4 street 对照误差 ≤7.6 m）。不是审计 s。",
+      "very-low": "centerline 最近点投影、投影距离 >30 m；只算 context，不能用于 clearance s。",
+      "none": "最近点塌缩到 centerline s=0 起点端点（45.6–314.1 m）→ 无有效 source-s（sDerived=null，centerlineNearestS 仍列出作记录）。"
+    }
+  },
+  "summary": {
+    "unauditedPortals": 16,
+    "byStation": {
+      "hongmengong": 3,
+      "daimiao": 12,
+      "shibapan": 1
+    },
+    "dimensions": {
+      "explicitClearWidthAndHeight": 4,
+      "explicitClearWidthAndHeightIds": [
+        "Portal_遥参亭",
+        "Portal_正阳门",
+        "Portal_厚载门",
+        "shibapan.anchors.nantianmen.portal"
+      ],
+      "bayWidthProxyOnly": 5,
+      "bayWidthProxyOnlyIds": [
+        "Portal_EastCourtGate",
+        "Portal_配天门",
+        "Portal_仁安门",
+        "Portal_天贶殿",
+        "Portal_汉柏院"
+      ],
+      "buildingDimsOnly": 3,
+      "buildingDimsOnlyIds": [
+        "Portal_YuanjunHall",
+        "Portal_岱庙坊",
+        "Portal_后寝宫"
+      ],
+      "descriptionOnlyNoDims": 4,
+      "descriptionOnlyNoDimsIds": [
+        "Portal_WestCourtGate",
+        "Portal_东华门",
+        "Portal_西华门",
+        "Portal_东御座"
+      ],
+      "withClearWidth": 4,
+      "withClearHeight": 4,
+      "withoutClearOpeningDims": 12
+    },
+    "s": {
+      "directFromSource": 0,
+      "derivedFromCenterlineProjection": {
+        "low": 6,
+        "lowIds": [
+          "Portal_WestCourtGate",
+          "Portal_EastCourtGate",
+          "Portal_YuanjunHall",
+          "Portal_天贶殿",
+          "Portal_东御座",
+          "shibapan.anchors.nantianmen.portal"
+        ],
+        "veryLow": 4,
+        "veryLowIds": [
+          "Portal_后寝宫",
+          "Portal_厚载门",
+          "Portal_东华门",
+          "Portal_西华门"
+        ],
+        "endpointCollapsedInvalid": 6,
+        "endpointCollapsedIds": [
+          "Portal_遥参亭",
+          "Portal_岱庙坊",
+          "Portal_正阳门",
+          "Portal_配天门",
+          "Portal_仁安门",
+          "Portal_汉柏院"
+        ]
+      },
+      "hikeRouteD": {
+        "available": 15,
+        "onRouteWithin0p2m": 10,
+        "onRouteIds": [
+          "Portal_WestCourtGate",
+          "Portal_YuanjunHall",
+          "Portal_遥参亭",
+          "Portal_岱庙坊",
+          "Portal_正阳门",
+          "Portal_配天门",
+          "Portal_仁安门",
+          "Portal_天贶殿",
+          "Portal_后寝宫",
+          "Portal_厚载门"
+        ],
+        "offRoute": 5,
+        "offRouteIds": [
+          "Portal_EastCourtGate",
+          "Portal_东华门",
+          "Portal_西华门",
+          "Portal_汉柏院",
+          "Portal_东御座"
+        ],
+        "none": 1
+      },
+      "note": "s is a project coordinate; no public source gives s. centerline-nearest projection is the only s-like derivation; hike-route d is NOT s (see sCalibration)."
+    }
+  },
+  "inputBinding": {
+    "capturedAtLocal": "2026-12-19T20:39:08+08:00",
+    "capturedAtUtc": "2026-12-19T12:39:08.647Z",
+    "pathBase": "shuyou-taishan/ (repo root). 路径以 repo root 为准：openworld/... 为 B1 worktree；public/... data/... 为 repo root。",
+    "portalsCoverage": {
+      "path": "openworld/world-src/route-audit/portals-coverage.json",
+      "sha256": "752450a7e6ddbecce4506932f315b8f7c0fa6fecd8fdee60ee6626426b4ec1a1",
+      "bytes": 69119,
+      "note": "输入；本任务未修改。"
+    },
+    "centerline": {
+      "path": "data/v2/geo/hongmen-centerline.json",
+      "sha256": "17635edc1861f8192a73b91bee6ae9998223de009866b6d1e21f825cc3365962",
+      "bytes": 132325
+    },
+    "hikeRoute": {
+      "path": "public/v2/world/hike-route.json",
+      "sha256": "37f21e5ae9105652df4a6c65cd20254677e806749e43e69b860c87fd72997503",
+      "bytes": 8056
+    },
+    "worldPlacement": {
+      "path": "data/v2/world-placement.json",
+      "sha256": "f72df9f4cd4e9fcf85ea9a60dca33ed8474ce39a0cf6399e50d3bc35a08fbb8b",
+      "bytes": 122152
+    },
+    "daimiaoLayout": {
+      "path": "public/v2/layout/daimiao.json",
+      "sha256": "2aa1ebfb196284efa6b74952c26d53d83f694b8907bb621a35e654c81ef460c2",
+      "bytes": 13398
+    },
+    "hongmengongLayout": {
+      "path": "public/v2/layout/hongmengong.json",
+      "sha256": "f1e6e39da1770a98cd4913125fd666ed69148c9fbcbfbf4f225fed3c3e8f851b",
+      "bytes": 10293
+    },
+    "shibapanLayout": {
+      "path": "public/v2/layout/shibapan.json",
+      "sha256": "aef48c88f376e00807208f31a4f16ca64a5f01264f96b6ee47fd6608069b77be",
+      "bytes": 23830
+    },
+    "routeStations": {
+      "path": "openworld/world-src/route-stations.json",
+      "sha256": "9f73a3e4a140f28e4de069630c3861fedd76254d0a7f6c946292f4d86d29c895",
+      "note": "仅用于确认 s 域定义/当前快照；该文件可滚动，不绑定其数字。"
+    },
+    "fullProfile": {
+      "path": "openworld/public/data/generated/full-profile.json",
+      "sha256": "f3e1fc83b92845dafc95ae1890eba3ed6653f28f9a4a190a7c91e58f197349ee",
+      "note": "仅 context；未用于本文件计算。"
+    }
+  },
+  "sMethod": {
+    "domain": "source-s = data/v2/geo/hongmen-centerline.json cumulativeM（centerline 累计水平距离，0–10412.2 m），与 portals-street.json 的 s 同域。不是 B1 G2 的 full-route arc s（0–9869.63；sDomain 不同，禁止混用）。",
+    "centerline": "873 个 pointsXZ 点 + cumulativeM；对每个 portal 的 layoutWorldXZ 做折线最近点投影（段内 t∈[0,1]，s 线性插值，两点距离为投影距离）。",
+    "endpointRule": "若最近点是折线起点 (i=0,t=0) 或终点 → endpoint=true → 不产出 sDerived（置 null），因为这不是真正的「投影 s」，只是「s=0 最近」；必须照实写。",
+    "hikeRouteD": "M10 station-local hike-route 的 d 参数（HikeWorld.sampleAtWorld(d)，dIn/dOut 窗口 + 按折线弧长比例线性映射）另列为 hikeRouteD，仅作上下文字段；它不是 source-s。4 个已审街门户上与已审 s 差 −13.8…+18.8 m（见 sCalibration.hikeRouteControl）。",
+    "formulas": "s = cumulativeM[i] + t·(cumulativeM[i+1]−cumulativeM[i]); dSegment = hypot(x−px, z−pz); hikeD = dIn + (arc/dTotal)·(dOut−dIn).",
+    "notDone": "没有为 16 个 portal 计算 clearanceS；没有改 validator/build/world。"
+  },
+  "sCalibration": {
+    "centerlineNearestControl": {
+      "purpose": "用 4 个已审 street portal 的审计 s 校验 centerline 最近点投影的精度（same projection as the 16）",
+      "controls": [
+        {
+          "id": "Portal_HongmenArch",
+          "name": "红门拱洞",
+          "auditedS": 1898,
+          "projectedS": 1897.5,
+          "deltaM": -0.5,
+          "distanceM": 2,
+          "nearestIndex": 124
+        },
+        {
+          "id": "Portal_KongziPaifang",
+          "name": "孔子登临处坊",
+          "auditedS": 1844,
+          "projectedS": 1841.2,
+          "deltaM": -2.8,
+          "distanceM": 25.5,
+          "nearestIndex": 117
+        },
+        {
+          "id": "Portal_TianjiePaifang",
+          "name": "天阶坊",
+          "auditedS": 1861,
+          "projectedS": 1853.4,
+          "deltaM": -7.6,
+          "distanceM": 20.7,
+          "nearestIndex": 118
+        },
+        {
+          "id": "Portal_YitianmenPaifang",
+          "name": "一天门坊",
+          "auditedS": 1827,
+          "projectedS": 1830.2,
+          "deltaM": 3.2,
+          "distanceM": 29.9,
+          "nearestIndex": 117
+        }
+      ],
+      "meanAbsDeltaM": 3.52,
+      "maxAbsDeltaM": 7.6,
+      "interpretation": "4 个对照 |Δ| 0.5–7.6 m（mean 3.52），但横向投影距离 2.0–29.9 m。→ centerline 投影只可作 ±8 m 的 derived 粗估；不得称 audit-grade s；对 hongmengong 回弯段以外的 30 m 以上投影（very-low）更不可信。"
+    },
+    "hikeRouteControl": {
+      "purpose": "检验能否把 M10 hike-route d 当 s",
+      "controls": [
+        {
+          "id": "Portal_HongmenArch",
+          "auditedS": 1898,
+          "hikeRouteD": 1884.2,
+          "deltaM": -13.8
+        },
+        {
+          "id": "Portal_KongziPaifang",
+          "auditedS": 1844,
+          "hikeRouteD": 1853.9,
+          "deltaM": 9.9
+        },
+        {
+          "id": "Portal_TianjiePaifang",
+          "auditedS": 1861,
+          "hikeRouteD": 1863.6,
+          "deltaM": 2.6
+        },
+        {
+          "id": "Portal_YitianmenPaifang",
+          "auditedS": 1827,
+          "hikeRouteD": 1845.8,
+          "deltaM": 18.8
+        }
+      ],
+      "maxAbsDeltaM": 18.8,
+      "interpretation": "4 个已审 street portal 上 hikeRouteD 与已审 s 差 −13.8…+18.8 m → 不可当 s；只能作为 HikeWorld 的站内移动参数（dIn/dOut 窗口）单列。"
+    },
+    "note": "两组 calibration 都只用 4 个已审 street portal（audited-street），不引入新测量。"
+  },
+  "sources": [
+    {
+      "id": "TSZ_325_DAIMIAO",
+      "title": "1．岱庙",
+      "work": "《泰山志》",
+      "collection": "泰安市情资料库 · 山东地情档案",
+      "url": "https://shandong-chorography.org/database/b9/section/1/article/325/",
+      "textUrl": "https://shandong-chorography.org/database/b9/section/1/article/325/index.txt",
+      "kind": "local-gazetteer",
+      "quality": "high",
+      "retrieved": "2026-12-19",
+      "usedFor": "遥参亭南山门 clear 2.3×2.9；配天门/仁安门/天贶殿/后寝宫/汉柏院 正间宽与建筑尺寸；东御座垂花门/仪门/东西寝宫垂花门 辨别；东华门/西华门 名称。"
+    },
+    {
+      "id": "TSZ_328_HONGMENGONG",
+      "title": "4．红门宫",
+      "work": "《泰山志》",
+      "collection": "泰安市情资料库 · 山东地情档案",
+      "url": "https://shandong-chorography.org/database/b9/section/1/article/328/",
+      "textUrl": "https://shandong-chorography.org/database/b9/section/1/article/328/index.txt",
+      "kind": "local-gazetteer",
+      "quality": "high",
+      "retrieved": "2026-12-19",
+      "usedFor": "弥勒院山门 面阔1.8/进深2.1/通高3.7；元君殿 10.8×10.75×8.4；红门宫西院东向3门 形制。"
+    },
+    {
+      "id": "TSZ_351_NANTIANMEN",
+      "title": "3．南天门",
+      "work": "《泰山志》",
+      "collection": "泰安市情资料库 · 山东地情档案",
+      "url": "https://shandong-chorography.org/database/b9/section/1/article/351/",
+      "textUrl": "https://shandong-chorography.org/database/b9/section/1/article/351/index.txt",
+      "kind": "local-gazetteer",
+      "quality": "high",
+      "retrieved": "2026-12-19",
+      "usedFor": "南天门城台券门 拱形门洞宽3.7/高3.25；下层门洞体 9.65×6.26×4.7（非净空）。"
+    },
+    {
+      "id": "TSZ_364_DAIMIAOFANG",
+      "title": "16．岱庙坊",
+      "work": "《泰山志》",
+      "collection": "泰安市情资料库 · 山东地情档案",
+      "url": "https://shandong-chorography.org/database/b9/section/1/article/364/",
+      "textUrl": "https://shandong-chorography.org/database/b9/section/1/article/364/index.txt",
+      "kind": "local-gazetteer",
+      "quality": "high",
+      "retrieved": "2026-12-19",
+      "usedFor": "岱庙坊 四柱三门 宽9.8/进深3/通高11.3；石座 3.3×3.15×0.8。"
+    },
+    {
+      "id": "TSWH_351_DAIMIAO",
+      "title": "岱 庙",
+      "work": "《泰安历史文化遗迹志》",
+      "collection": "泰安市情资料库 · 山东地情档案",
+      "url": "https://shandong-chorography.org/database/b9/section/13/article/351/",
+      "textUrl": "https://shandong-chorography.org/database/b9/section/13/article/351/index.txt",
+      "kind": "local-gazetteer",
+      "quality": "high",
+      "retrieved": "2026-12-19",
+      "usedFor": "正阳门 宽6.2/进深17.8（与百科4.03冲突）；东御座垂花门/仪门 1.55/4.12；岱庙城垣8门；厚载门通高9.2；炳灵门11.72×8.58×8.3。"
+    },
+    {
+      "id": "TSWH_354_HONGMENGONG",
+      "title": "红门宫",
+      "work": "《泰安历史文化遗迹志》",
+      "collection": "泰安市情资料库 · 山东地情档案",
+      "url": "https://shandong-chorography.org/database/b9/section/13/article/354/",
+      "textUrl": "https://shandong-chorography.org/database/b9/section/13/article/354/index.txt",
+      "kind": "local-gazetteer",
+      "quality": "high",
+      "retrieved": "2026-12-19",
+      "usedFor": "红门宫西院东向三门；东院=弥勒院；元君殿三间 10.8×10.75×8.4；飞云阁门洞 2.6×2.95×11（已审对照）。"
+    },
+    {
+      "id": "TAZQD_1047_DAILU",
+      "title": "第一节 岱麓景区",
+      "work": "《泰安地区志》",
+      "collection": "泰安市情资料库 · 山东地情档案",
+      "url": "https://shandong-chorography.org/database/b9/section/2/article/1047/",
+      "textUrl": "https://shandong-chorography.org/database/b9/section/2/article/1047/index.txt",
+      "kind": "local-gazetteer",
+      "quality": "high",
+      "retrieved": "2026-12-19",
+      "usedFor": "岱庙坊 通高12/宽9.8/进深3（与泰山志 11.3 差 0.7）。"
+    },
+    {
+      "id": "TAZS_880_DAIMIAO",
+      "title": "第二节 岱庙",
+      "work": "《泰安市志》",
+      "collection": "泰安市情资料库 · 山东地情档案",
+      "url": "https://shandong-chorography.org/database/b9/section/3/article/880/",
+      "textUrl": "https://shandong-chorography.org/database/b9/section/3/article/880/index.txt",
+      "kind": "local-gazetteer",
+      "quality": "high",
+      "retrieved": "2026-12-19",
+      "usedFor": "配天门/仁安门/后寝宫 建筑尺寸互证；未给门洞净空。"
+    },
+    {
+      "id": "TSGW_DAIMIAO",
+      "title": "岱庙（景点介绍）",
+      "work": "泰山风景名胜区管理委员会",
+      "collection": "tsgw.taian.gov.cn 旅游线路",
+      "url": "https://tsgw.taian.gov.cn/art/2021/6/13/art_198322_10286362.html",
+      "kind": "official-tourism",
+      "quality": "high",
+      "retrieved": "2026-12-19",
+      "usedFor": "正阳门高8.6/五凤楼11（非净高，disambiguation）；遥参亭院落描述。"
+    },
+    {
+      "id": "BAIKE_ZHENGYANG",
+      "title": "正阳门（泰山岱庙的南向正门）",
+      "work": "百度百科",
+      "collection": "baike.baidu.com",
+      "url": "https://baike.baidu.com/item/%E6%AD%A3%E9%98%B3%E9%97%A8/4025163",
+      "fetchedVia": "https://wapbaike.baidu.com/item/%E6%AD%A3%E9%98%B3%E9%97%A8/4025163",
+      "kind": "encyclopedia",
+      "quality": "medium",
+      "retrieved": "2026-12-19",
+      "usedFor": "正阳门 门洞宽4.03/进深17.7/高4.97；大门高8.6；五凤楼11；总高19。"
+    },
+    {
+      "id": "BAIKE_HOUZAI",
+      "title": "厚载门（岱庙的北门，始建于宋代）",
+      "work": "百度百科",
+      "collection": "baike.baidu.com",
+      "url": "https://baike.baidu.com/item/%E5%8E%9A%E8%BD%BD%E9%97%A8/20419683",
+      "fetchedVia": "https://wapbaike.baidu.com/item/%E5%8E%9A%E8%BD%BD%E9%97%A8/20419683",
+      "kind": "encyclopedia",
+      "quality": "medium",
+      "retrieved": "2026-12-19",
+      "usedFor": "厚载门 门洞宽4.6/进深14/高4.35；门通高9.2。"
+    },
+    {
+      "id": "BAIKE_TIANKUANG",
+      "title": "天贶殿",
+      "work": "百度百科",
+      "collection": "baike.baidu.com",
+      "url": "https://baike.baidu.com/item/%E5%A4%A9%E8%B4%B6%E6%AE%BF/11032321",
+      "fetchedVia": "https://wapbaike.baidu.com/item/%E5%A4%A9%E8%B4%B6%E6%AE%BF/11032321",
+      "kind": "encyclopedia",
+      "quality": "medium",
+      "retrieved": "2026-12-19",
+      "usedFor": "后寝宫 通高11.7；东西寝宫正间宽4.62（disambiguation）；东西寝宫垂花门 2.98×1.95×4.5（disambiguation）。"
+    }
+  ],
+  "consultedNotCited": [
+    {
+      "url": "https://wapbaike.baidu.com/item/%E9%85%8D%E5%A4%A9%E9%97%A8/8104773",
+      "title": "配天门 · 百度百科",
+      "note": "只重述面阔五间/进深三间；无门洞净空数字。"
+    },
+    {
+      "url": "https://wapbaike.baidu.com/item/%E4%BB%81%E5%AE%89%E9%97%A8/22923366",
+      "title": "仁安门 · 百度百科",
+      "note": "只重述面阔五间/进深两间；无门洞净空数字。"
+    },
+    {
+      "url": "https://wapbaike.baidu.com/item/%E6%B1%89%E6%9F%8F%E9%99%A2/8163419",
+      "title": "汉柏院 · 百度百科",
+      "note": "无炳灵门宽高。"
+    },
+    {
+      "url": "https://wapbaike.baidu.com/item/%E5%B2%B1%E5%BA%99/595493",
+      "title": "岱庙 · 百度百科",
+      "note": "只给建筑总尺度与历史；未给 12 个门洞净宽/净高。"
+    },
+    {
+      "url": "https://zxyj.lcu.edu.cn/xgyd/dywhxmk/439416.htm",
+      "title": "泰山岱庙古建筑群的研究 · 聊城大学 2022",
+      "note": "调研报告；无门洞净空数据，只有建筑总尺度。"
+    },
+    {
+      "url": "https://shandong-chorography.org/database/b9/section/1/article/365/",
+      "title": "17．岱宗坊 · 泰山志",
+      "note": "岱宗坊中门宽3.2（textCandidate 范围，非本16对象）。"
+    }
+  ],
+  "negativeSearches": [
+    {
+      "topic": "东华门 / 西华门 门洞尺寸",
+      "queries": [
+        "岱庙 东华门 门洞 宽 高 青阳门",
+        "岱庙 西华门 素景门 门洞 宽 高",
+        "岱庙 东华门 门洞 几米 宽 高",
+        "岱庙 西华门 门洞 几米 宽 高",
+        "岱庙 东华门 门洞 尺寸",
+        "岱庙 西华门 门洞 尺寸",
+        "岱庙 东华门 青阳门 面阔 门洞",
+        "岱庙 东华门 门洞 宽 高 数据"
+      ],
+      "outcome": "只有门名/门楼/城垣记载；未找到宽或高。仅「各门的进深同正门，均为17.8米」可作进深类比。"
+    },
+    {
+      "topic": "后寝宫 明间/门 尺寸",
+      "queries": [
+        "岱庙 后寝宫 明间 面阔 宽",
+        "岱庙 后寝宫 门 宽 高 正间",
+        "岱庙 后寝宫 明间 门 几米"
+      ],
+      "outcome": "只有通面阔23.1/进深13.27/通高11.7；无正间宽，无净空。4.62 是东西寝宫正间宽（已排除）。"
+    },
+    {
+      "topic": "天贶殿 明间门洞 尺寸",
+      "queries": [
+        "天贶殿 明间 门洞 宽 高",
+        "天贶殿 明间 门洞 宽 高 5.3",
+        "岱庙 天贶殿 正间 5.3 隔扇门"
+      ],
+      "outcome": "只有正间宽5.3（明间面阔）与通高22.3/台基2.65；无门洞净宽/净高。"
+    },
+    {
+      "topic": "配天门 / 仁安门 门洞尺寸",
+      "queries": [
+        "岱庙 配天门 门洞 尺寸",
+        "岱庙 配天门 正间 4.45 门洞",
+        "岱庙 仁安门 门洞 尺寸",
+        "岱庙 仁安门 正间 4.6 门 宽"
+      ],
+      "outcome": "只有正间面阔 4.45 / 4.6 与建筑总尺度；无门洞净空。"
+    },
+    {
+      "topic": "东御座 垂花门 尺寸",
+      "queries": [
+        "东御座 垂花门 面阔 进深 通高",
+        "东御座 垂花门 面阔 进深 通高",
+        "岱庙 东御座 垂花门 平面 尺寸"
+      ],
+      "outcome": "摘要误把 1.55/4.12 归给垂花门；原文属仪门。未见东御座垂花门宽高。"
+    },
+    {
+      "topic": "红门宫 三山门 / 元君殿 / 弥勒院山门 尺寸",
+      "queries": [
+        "红门宫 三山门",
+        "红门宫 西院 庙门 三山门 宽",
+        "红门宫 西院 中门 几米 宽",
+        "红门宫 元君殿 门 宽 高",
+        "红门宫 元君殿 门 几米",
+        "红门宫 弥勒院 山门 宽 高"
+      ],
+      "outcome": "「三山门」非志书称谓；志书只给西院东向3门的形制。弥勒院山门只给面阔1.8/进深2.1/通高3.7；元君殿只给殿体尺度。"
+    },
+    {
+      "topic": "岱庙坊 中门 尺寸",
+      "queries": [
+        "岱庙坊 中门 宽 米",
+        "岱庙坊 中门 净宽 几米",
+        "岱庙 岱庙坊 中门 宽 高"
+      ],
+      "outcome": "只有四柱三门总宽9.8/进深3/通高11.3（另一志12）；无中门宽。"
+    },
+    {
+      "topic": "正阳门 / 厚载门 门洞数据出处",
+      "queries": [
+        "岱庙 正阳门 门洞 宽 高 券门",
+        "泰山志 岱庙 正阳门 门洞",
+        "厚载门 门洞宽4.6米 进深14米 高4.35米",
+        "岱庙 正阳门 门洞宽 4.03 进深 17.7 高 4.97"
+      ],
+      "outcome": "找到百度百科（明文门洞宽/高）+ 官方页（只给门高8.6/楼11/总19）；未找到志书级门洞数据。"
+    },
+    {
+      "topic": "通用「岱庙 门洞 净宽 净高」",
+      "queries": [
+        "岱庙 门洞 净宽 净高",
+        "泰山岱庙古建筑群的研究 聊城大学 2022 门洞"
+      ],
+      "outcome": "无；聊城大学调研报告也无净空数字。"
+    }
+  ],
+  "portals": [
+    {
+      "id": "Portal_WestCourtGate",
+      "name": "红门宫三山门（中门）",
+      "stationId": "hongmengong",
+      "sourcePointer": "public/v2/layout/hongmengong.json#/portals/1",
+      "positionLocal": [
+        -9.2,
+        1.8,
+        6
+      ],
+      "layoutWorldXZ": [
+        -268.65,
+        -1774.47
+      ],
+      "layoutWidthM": 1.9,
+      "layoutHeightM": 2.6,
+      "layoutOutward": "east",
+      "s": null,
+      "sDomain": "source-s",
+      "sDirect": null,
+      "sDerived": 1897.5,
+      "sDerivedConfidence": "low",
+      "sDerivedMethod": "centerline-nearest-projection",
+      "sDerivedDistanceM": 10.7,
+      "sDerivedNearestIndex": 124,
+      "sDerivedNearestPointXZ": [
+        -258.77,
+        -1778.61
+      ],
+      "sDerivedEndpointCollapsed": false,
+      "centerlineNearestS": 1897.5,
+      "sDerivedNote": "derived only (centerline nearest projection, distance 10.7 m); NOT an audited s; calibration on 4 street controls: |Δ| 0.5–7.6 m.",
+      "hikeRouteD": 1891.7,
+      "hikeRouteDAll": [
+        1891.7,
+        1910
+      ],
+      "hikeRouteDDistanceM": 0,
+      "hikeRouteDOnRoute": true,
+      "hikeRouteDNote": "M10 station-local hike-route movement parameter (dIn..dOut window); NOT source-s (see hikeRouteCalibration).",
+      "clearWidthM": null,
+      "clearHeightM": null,
+      "clearDimsConfidence": "none",
+      "bayWidthProxyM": null,
+      "overallWidthM": null,
+      "overallDepthM": null,
+      "totalHeightM": null,
+      "documentedDims": [],
+      "notes": [
+        "志书无「三山门」称谓；对应《泰山志·红门宫》「西院…东向有３门…中门」+ 泰安历史文化遗迹志「庙门为东向三门…中门」→ 本 portal = 西院庙门的中门（outward east）。",
+        "两本志书均只写形制与「中门和左右门均装有木板门」，无任何宽/高数字。",
+        "layout 自带 1.9×2.6 m 是模型定义值（public/v2/layout/hongmengong.json），不是公开来源证据。",
+        "M10 hike-route 去程/回程两次经过西院三山门：hike d=1891.7（去）/1910.0（回）；两者均不是 source-s。"
+      ],
+      "evidence": [
+        {
+          "sourceId": "TSZ_328_HONGMENGONG",
+          "kind": "description-only",
+          "supports": [
+            "identity"
+          ],
+          "quote": "西院是碧霞元君的中庙，由庙门、元君殿、且止亭、南茶亭等组成。　　东向有３门，中门前有二柱石坊，额刻“红门宫”。坊与门相连，门为单脊仰瓦顶筒瓦压梢。左（南面）门和右（北面）门相同，亦为卷棚瓦顶，额匾分别为“泰山圣母”、“显佑万方”。中门和左右门均装有木板门。",
+          "note": "确认是西院东向3门的中门；无尺寸。"
+        },
+        {
+          "sourceId": "TSWH_354_HONGMENGONG",
+          "kind": "description-only",
+          "supports": [
+            "identity"
+          ],
+          "quote": "庙门为东向三门：中门前有二柱石坊，额刻“红门宫”。坊与门相连，门为单脊仰瓦顶筒瓦压梢；其左右侧各有一门，分别题额“泰山圣母”、“显佑万方”；三门均为卷棚顶。",
+          "note": "再次确认东向三门形制；无尺寸。"
+        }
+      ]
+    },
+    {
+      "id": "Portal_EastCourtGate",
+      "name": "弥勒院山门",
+      "stationId": "hongmengong",
+      "sourcePointer": "public/v2/layout/hongmengong.json#/portals/2",
+      "positionLocal": [
+        9.2,
+        1.8,
+        4.6
+      ],
+      "layoutWorldXZ": [
+        -250.25,
+        -1775.87
+      ],
+      "layoutWidthM": 1.8,
+      "layoutHeightM": 2.4,
+      "layoutOutward": "west",
+      "s": null,
+      "sDomain": "source-s",
+      "sDirect": null,
+      "sDerived": 1887.9,
+      "sDerivedConfidence": "low",
+      "sDerivedMethod": "centerline-nearest-projection",
+      "sDerivedDistanceM": 2.9,
+      "sDerivedNearestIndex": 121,
+      "sDerivedNearestPointXZ": [
+        -251.71,
+        -1778.36
+      ],
+      "sDerivedEndpointCollapsed": false,
+      "centerlineNearestS": 1887.9,
+      "sDerivedNote": "derived only (centerline nearest projection, distance 2.9 m); NOT an audited s; calibration on 4 street controls: |Δ| 0.5–7.6 m.",
+      "hikeRouteD": 1881,
+      "hikeRouteDAll": [
+        1881
+      ],
+      "hikeRouteDDistanceM": 9.2,
+      "hikeRouteDOnRoute": false,
+      "hikeRouteDNote": "nearest point on M10 hike-route (off-route; distance shown); NOT source-s.",
+      "clearWidthM": null,
+      "clearHeightM": null,
+      "clearDimsConfidence": "none",
+      "bayWidthProxyM": 1.8,
+      "overallWidthM": null,
+      "overallDepthM": 2.1,
+      "totalHeightM": 3.7,
+      "documentedDims": [
+        {
+          "label": "面阔",
+          "valueM": 1.8,
+          "kind": "bay-width",
+          "isClearWidth": false
+        },
+        {
+          "label": "进深",
+          "valueM": 2.1,
+          "kind": "depth"
+        },
+        {
+          "label": "通高",
+          "valueM": 3.7,
+          "kind": "total-height",
+          "isClearHeight": false
+        }
+      ],
+      "notes": [
+        "「面阔１．８米」是开间宽（含柱/砖垛），不是门洞净宽；「通高３．７米」是山门建筑总高，不是净高。",
+        "layout widthM=1.8 与志书面阔 1.8 同值 → 可判定 layout 把面阔当 portal 宽；这是 proxy，不能写净宽。layout heightM=2.4 无公开来源。",
+        "东院即弥勒院（泰安历史文化遗迹志：「东院原为更衣亭…后改弥勒院」）。"
+      ],
+      "evidence": [
+        {
+          "sourceId": "TSZ_328_HONGMENGONG",
+          "kind": "bay-width-proxy",
+          "supports": [
+            "bayWidthProxyM",
+            "overallDepthM",
+            "totalHeightM"
+          ],
+          "quote": "东院由山门、弥勒殿、更衣亭、南穿堂等组成。　　山门西向，四柱四檩卷棚歇山顶，由两柱砖砌与院墙相连，东二柱木制。面阔１．８米，进深２．１米，通高３．７米，有木板大门。",
+          "note": "面阔1.8 / 进深2.1 / 通高3.7；无净空。"
+        },
+        {
+          "sourceId": "TSWH_354_HONGMENGONG",
+          "kind": "description-only",
+          "supports": [
+            "identity"
+          ],
+          "quote": "东院原为更衣亭（清聂剑光《泰山道里记》曰：“凡士大夫登岱者，至是易便服以行”），后改弥勒院。由山门、弥勒殿、更衣亭、南穿堂等建筑组成。山门向西，四柱四檩卷棚硬山顶。",
+          "note": "确认东院=弥勒院；该志不给面阔数字。"
+        }
+      ]
+    },
+    {
+      "id": "Portal_YuanjunHall",
+      "name": "元君殿正门（中扇敞开）",
+      "stationId": "hongmengong",
+      "sourcePointer": "public/v2/layout/hongmengong.json#/portals/3",
+      "positionLocal": [
+        -20,
+        2,
+        -1.83
+      ],
+      "layoutWorldXZ": [
+        -279.45,
+        -1782.3
+      ],
+      "layoutWidthM": 2.6,
+      "layoutHeightM": 2.62,
+      "layoutOutward": "south",
+      "s": null,
+      "sDomain": "source-s",
+      "sDirect": null,
+      "sDerived": 1897.5,
+      "sDerivedConfidence": "low",
+      "sDerivedMethod": "centerline-nearest-projection",
+      "sDerivedDistanceM": 21,
+      "sDerivedNearestIndex": 124,
+      "sDerivedNearestPointXZ": [
+        -258.77,
+        -1778.61
+      ],
+      "sDerivedEndpointCollapsed": false,
+      "centerlineNearestS": 1897.5,
+      "sDerivedNote": "derived only (centerline nearest projection, distance 21.0 m); NOT an audited s; calibration on 4 street controls: |Δ| 0.5–7.6 m.",
+      "hikeRouteD": 1900.9,
+      "hikeRouteDAll": [
+        1900.9
+      ],
+      "hikeRouteDDistanceM": 0,
+      "hikeRouteDOnRoute": true,
+      "hikeRouteDNote": "M10 station-local hike-route movement parameter (dIn..dOut window); NOT source-s (see hikeRouteCalibration).",
+      "clearWidthM": null,
+      "clearHeightM": null,
+      "clearDimsConfidence": "none",
+      "bayWidthProxyM": null,
+      "overallWidthM": 10.8,
+      "overallDepthM": 10.75,
+      "totalHeightM": 8.4,
+      "documentedDims": [
+        {
+          "label": "面阔",
+          "valueM": 10.8,
+          "kind": "overall-width"
+        },
+        {
+          "label": "进深",
+          "valueM": 10.75,
+          "kind": "depth"
+        },
+        {
+          "label": "通高",
+          "valueM": 8.4,
+          "kind": "total-height",
+          "isClearHeight": false
+        }
+      ],
+      "notes": [
+        "《泰山志》只说「正间施隔扇门，次间施隔扇窗」，未给正间面阔，也未给门洞净宽/净高。",
+        "「元君殿正门（中扇敞开）」是模型命名；志书称「元君正殿」/「元君殿」。",
+        "layout 的 2.6×2.62 m 是模型定义值，无公开来源。"
+      ],
+      "evidence": [
+        {
+          "sourceId": "TSZ_328_HONGMENGONG",
+          "kind": "building-dimensions-only",
+          "supports": [
+            "overallWidthM",
+            "overallDepthM",
+            "totalHeightM",
+            "identity"
+          ],
+          "quote": "元君正殿在飞云阁西，３间，面阔１０．８米，进深１０．７５米，通高８．４米，四柱七檩五脊筒瓦硬山顶。前带四檩悬山卷棚式走廊，正间施隔扇门，次间施隔扇窗。",
+          "note": "只有殿体尺度与「正间施隔扇门」的形制描述。"
+        },
+        {
+          "sourceId": "TSWH_354_HONGMENGONG",
+          "kind": "building-dimensions-only",
+          "supports": [
+            "overallWidthM",
+            "overallDepthM",
+            "totalHeightM"
+          ],
+          "quote": "元君殿三间，面阔10.8米，进深10.75米，通高8.4米，四柱七檩五脊筒瓦硬山顶，前带悬山卷棚走廊。正间施隔扇门，次间隔扇窗。",
+          "note": "第二来源一致；仍无净空数字。"
+        }
+      ]
+    },
+    {
+      "id": "Portal_遥参亭",
+      "name": "遥参亭南山门",
+      "stationId": "daimiao",
+      "sourcePointer": "public/v2/layout/daimiao.json#/portals/0",
+      "positionLocal": [
+        0,
+        0,
+        312
+      ],
+      "layoutWorldXZ": [
+        39.1,
+        309.54
+      ],
+      "layoutWidthM": null,
+      "layoutHeightM": null,
+      "layoutOutward": "south",
+      "s": null,
+      "sDomain": "source-s",
+      "sDirect": null,
+      "sDerived": null,
+      "sDerivedConfidence": "none",
+      "sDerivedMethod": null,
+      "sDerivedDistanceM": 314.1,
+      "sDerivedNearestIndex": 0,
+      "sDerivedNearestPointXZ": [
+        26.56,
+        -4.3
+      ],
+      "sDerivedEndpointCollapsed": true,
+      "centerlineNearestS": 0,
+      "sDerivedNote": "nearest centerline point is the s=0 start endpoint (26.56,-4.30) at 314.1 m → no valid source-s; centerline does not run through this part of the daimiao complex.",
+      "hikeRouteD": 6.8,
+      "hikeRouteDAll": [
+        6.8
+      ],
+      "hikeRouteDDistanceM": 0,
+      "hikeRouteDOnRoute": true,
+      "hikeRouteDNote": "M10 station-local hike-route movement parameter (dIn..dOut window); NOT source-s (see hikeRouteCalibration).",
+      "clearWidthM": 2.3,
+      "clearHeightM": 2.9,
+      "clearDimsConfidence": "high",
+      "bayWidthProxyM": null,
+      "overallWidthM": 12.95,
+      "overallDepthM": 5.8,
+      "totalHeightM": 7.6,
+      "documentedDims": [
+        {
+          "label": "面宽",
+          "valueM": 12.95,
+          "kind": "overall-width"
+        },
+        {
+          "label": "进深",
+          "valueM": 5.8,
+          "kind": "depth"
+        },
+        {
+          "label": "通高",
+          "valueM": 7.6,
+          "kind": "total-height",
+          "isClearHeight": false
+        },
+        {
+          "label": "券石拱形门·宽",
+          "valueM": 2.3,
+          "kind": "clear-width",
+          "isClearWidth": true
+        },
+        {
+          "label": "券石拱形门·高",
+          "valueM": 2.9,
+          "kind": "clear-height",
+          "isClearHeight": true
+        },
+        {
+          "label": "次间券石拱形窗·宽",
+          "valueM": 1.25,
+          "kind": "window-width"
+        },
+        {
+          "label": "次间券石拱形窗·高",
+          "valueM": 1.65,
+          "kind": "window-height"
+        }
+      ],
+      "notes": [
+        "「正间前后为券石拱形门，高２．９米，宽２．３米」是明示的门洞宽/高 → 转成 2.3×2.9（高×宽原序）。",
+        "「通高７．６米」是南山门建筑总高，不能当净高；「面宽１２．９５米」是3间总面宽。",
+        "次间是「券石拱形窗」（1.65×1.25），不是门洞。"
+      ],
+      "evidence": [
+        {
+          "sourceId": "TSZ_325_DAIMIAO",
+          "kind": "explicit-clear-opening",
+          "supports": [
+            "clearWidthM",
+            "clearHeightM"
+          ],
+          "quote": "南山门３间，面宽１２．９５米，进深５．８米，通高７．６米，三柱五檩五架梁中柱式，筒瓦九脊歇山顶，檐下施斗拱。正间前后为券石拱形门，高２．９米，宽２．３米。次间南北各开一券石拱形窗，高１．６５米，宽１．２５米。",
+          "note": "明示券石拱形门 宽2.3 高2.9（原文先高后宽）。"
+        }
+      ]
+    },
+    {
+      "id": "Portal_岱庙坊",
+      "name": "岱庙坊中门",
+      "stationId": "daimiao",
+      "sourcePointer": "public/v2/layout/daimiao.json#/portals/1",
+      "positionLocal": [
+        0,
+        0,
+        228
+      ],
+      "layoutWorldXZ": [
+        28.58,
+        226.2
+      ],
+      "layoutWidthM": null,
+      "layoutHeightM": null,
+      "layoutOutward": "south",
+      "s": null,
+      "sDomain": "source-s",
+      "sDirect": null,
+      "sDerived": null,
+      "sDerivedConfidence": "none",
+      "sDerivedMethod": null,
+      "sDerivedDistanceM": 230.5,
+      "sDerivedNearestIndex": 0,
+      "sDerivedNearestPointXZ": [
+        26.56,
+        -4.3
+      ],
+      "sDerivedEndpointCollapsed": true,
+      "centerlineNearestS": 0,
+      "sDerivedNote": "nearest centerline point is the s=0 start endpoint (26.56,-4.30) at 230.5 m → no valid source-s; centerline does not run through this part of the daimiao complex.",
+      "hikeRouteD": 46.3,
+      "hikeRouteDAll": [
+        46.3
+      ],
+      "hikeRouteDDistanceM": 0,
+      "hikeRouteDOnRoute": true,
+      "hikeRouteDNote": "M10 station-local hike-route movement parameter (dIn..dOut window); NOT source-s (see hikeRouteCalibration).",
+      "clearWidthM": null,
+      "clearHeightM": null,
+      "clearDimsConfidence": "none",
+      "bayWidthProxyM": null,
+      "overallWidthM": 9.8,
+      "overallDepthM": 3,
+      "totalHeightM": 11.3,
+      "documentedDims": [
+        {
+          "label": "通宽（四柱三门总宽）",
+          "valueM": 9.8,
+          "kind": "overall-width"
+        },
+        {
+          "label": "进深",
+          "valueM": 3,
+          "kind": "depth"
+        },
+        {
+          "label": "通高",
+          "valueM": 11.3,
+          "kind": "total-height",
+          "isClearHeight": false
+        },
+        {
+          "label": "石座长",
+          "valueM": 3.3,
+          "kind": "base"
+        },
+        {
+          "label": "石座宽",
+          "valueM": 3.15,
+          "kind": "base"
+        },
+        {
+          "label": "石座高",
+          "valueM": 0.8,
+          "kind": "base"
+        }
+      ],
+      "notes": [
+        "两本志书都只给四柱三门坊体总尺寸，没有「中门宽」。9.8 m 是整座石坊总宽，不是中门净宽；11.3/12 m 是坊体通高，不是净高。",
+        "泰山志：通高 11.3；泰安地区志：通高 12 → 两志相差 0.7 m（已并列，不裁断）。",
+        "没有找「中门宽」的任何公开数字（见 negativeSearches）。"
+      ],
+      "evidence": [
+        {
+          "sourceId": "TSZ_364_DAIMIAOFANG",
+          "kind": "building-dimensions-only",
+          "supports": [
+            "overallWidthM",
+            "overallDepthM",
+            "totalHeightM"
+          ],
+          "quote": "位于遥参亭与岱庙之间，清康熙年间建。四柱三门式，宽９．８米，进深３米，通高１１．３米。坊建在两个石座上，座长３．３米，宽３．１５米，高０．８米。",
+          "note": "四柱三门总宽9.8；无中门宽。"
+        },
+        {
+          "sourceId": "TAZQD_1047_DAILU",
+          "kind": "building-dimensions-only",
+          "supports": [
+            "totalHeightM"
+          ],
+          "quote": "岱庙坊位于岱庙与遥参亭之间，四柱三门九脊庑殿歇山式全石建筑。通高12米，宽9.8米，进深3米。",
+          "note": "通高记12 m（与泰山志11.3差0.7 m）；宽9.8一致。"
+        }
+      ]
+    },
+    {
+      "id": "Portal_正阳门",
+      "name": "正阳门中券门",
+      "stationId": "daimiao",
+      "sourcePointer": "public/v2/layout/daimiao.json#/portals/2",
+      "positionLocal": [
+        0,
+        0,
+        193.9
+      ],
+      "layoutWorldXZ": [
+        24.3,
+        192.37
+      ],
+      "layoutWidthM": null,
+      "layoutHeightM": null,
+      "layoutOutward": "south",
+      "s": null,
+      "sDomain": "source-s",
+      "sDirect": null,
+      "sDerived": null,
+      "sDerivedConfidence": "none",
+      "sDerivedMethod": null,
+      "sDerivedDistanceM": 196.7,
+      "sDerivedNearestIndex": 0,
+      "sDerivedNearestPointXZ": [
+        26.56,
+        -4.3
+      ],
+      "sDerivedEndpointCollapsed": true,
+      "centerlineNearestS": 0,
+      "sDerivedNote": "nearest centerline point is the s=0 start endpoint (26.56,-4.30) at 196.7 m → no valid source-s; centerline does not run through this part of the daimiao complex.",
+      "hikeRouteD": 62.4,
+      "hikeRouteDAll": [
+        62.4
+      ],
+      "hikeRouteDDistanceM": 0,
+      "hikeRouteDOnRoute": true,
+      "hikeRouteDNote": "M10 station-local hike-route movement parameter (dIn..dOut window); NOT source-s (see hikeRouteCalibration).",
+      "clearWidthM": 4.03,
+      "clearHeightM": 4.97,
+      "clearDimsConfidence": "medium",
+      "bayWidthProxyM": null,
+      "overallWidthM": 6.2,
+      "overallDepthM": 17.7,
+      "totalHeightM": 19,
+      "documentedDims": [
+        {
+          "label": "门洞宽",
+          "valueM": 4.03,
+          "kind": "clear-width",
+          "isClearWidth": true
+        },
+        {
+          "label": "门洞高",
+          "valueM": 4.97,
+          "kind": "clear-height",
+          "isClearHeight": true
+        },
+        {
+          "label": "进深",
+          "valueM": 17.7,
+          "kind": "depth"
+        },
+        {
+          "label": "两扇朱红大门高",
+          "valueM": 8.6,
+          "kind": "door-leaf-height"
+        },
+        {
+          "label": "五凤楼高",
+          "valueM": 11,
+          "kind": "tower-height"
+        },
+        {
+          "label": "总高",
+          "valueM": 19,
+          "kind": "total-height",
+          "isClearHeight": false
+        },
+        {
+          "label": "志书「宽」",
+          "valueM": 6.2,
+          "kind": "overall-width-disputed"
+        },
+        {
+          "label": "志书进深",
+          "valueM": 17.8,
+          "kind": "depth-alt"
+        }
+      ],
+      "notes": [
+        "百度百科原文「门洞宽4.03米，进深17.7米，高4.97米」→ 净宽4.03 / 净高4.97（medium；百科，不是志书）。",
+        "冲突：《泰安历史文化遗迹志》「正阳门…宽6.2米，进深17.8米」；6.2 与 4.03 相差2.17 m，6.2 更像门址/城台宽，不能当净宽。本表取 4.03（保守的「门洞宽」口径）并保留 6.2 并列，供 owner 裁定。",
+        "「正阳门高8.6米」「五凤楼高11米」「总高19米」都不是门洞净高；净高只取 4.97。"
+      ],
+      "evidence": [
+        {
+          "sourceId": "BAIKE_ZHENGYANG",
+          "kind": "explicit-clear-opening",
+          "supports": [
+            "clearWidthM",
+            "clearHeightM",
+            "overallDepthM"
+          ],
+          "quote": "门洞宽4.03米，进深17.7米，高4.97米，两扇朱红大门高8.6米，门上镶有81个铁制馒钉和铺首",
+          "note": "明确写「门洞宽…高…」；百度百科（medium）。"
+        },
+        {
+          "sourceId": "BAIKE_ZHENGYANG",
+          "kind": "overall-dimensions",
+          "supports": [
+            "totalHeightM",
+            "tower-height"
+          ],
+          "quote": "正阳门上的五凤楼高11米，共5间，为九脊单檐歇山顶，覆黄色琉璃瓦，总高19米。",
+          "note": "总高19、楼高11 不是净高。"
+        },
+        {
+          "sourceId": "TSWH_351_DAIMIAO",
+          "kind": "overall-dimensions",
+          "supports": [
+            "overallWidthM"
+          ],
+          "quote": "正阳门 是岱庙的正门，居岱庙南墙正中，宽6.2米，进深17.8米；正门左右两旁平列置有东、西掖门，皆宽5.9米；掖门两侧复有“仰高”、“见大”二门。各门的进深同正门，均为17.8米。正阳门上有楼五间，名“五凤楼”，通高19米，为单檐歇山顶，覆黄色琉璃瓦。",
+          "note": "志书的「宽6.2米」不是门洞净宽；与百科4.03冲突，未裁断。"
+        },
+        {
+          "sourceId": "TSGW_DAIMIAO",
+          "kind": "disambiguation",
+          "supports": [],
+          "quote": "正阳门高8.6米，上面的五凤楼高11米，共5间，为九脊单檐歇山顶，覆黄色琉璃瓦，24根四方明柱",
+          "note": "官方景区页把「8.6米」写作正阳门高，与百科「两扇朱红大门高8.6米」同数 → 不是净高。"
+        }
+      ]
+    },
+    {
+      "id": "Portal_配天门",
+      "name": "配天门明间",
+      "stationId": "daimiao",
+      "sourcePointer": "public/v2/layout/daimiao.json#/portals/3",
+      "positionLocal": [
+        0,
+        0,
+        96.3
+      ],
+      "layoutWorldXZ": [
+        12.07,
+        95.54
+      ],
+      "layoutWidthM": null,
+      "layoutHeightM": null,
+      "layoutOutward": "south",
+      "s": null,
+      "sDomain": "source-s",
+      "sDirect": null,
+      "sDerived": null,
+      "sDerivedConfidence": "none",
+      "sDerivedMethod": null,
+      "sDerivedDistanceM": 100.9,
+      "sDerivedNearestIndex": 0,
+      "sDerivedNearestPointXZ": [
+        26.56,
+        -4.3
+      ],
+      "sDerivedEndpointCollapsed": true,
+      "centerlineNearestS": 0,
+      "sDerivedNote": "nearest centerline point is the s=0 start endpoint (26.56,-4.30) at 100.9 m → no valid source-s; centerline does not run through this part of the daimiao complex.",
+      "hikeRouteD": 108.3,
+      "hikeRouteDAll": [
+        108.3
+      ],
+      "hikeRouteDDistanceM": 0,
+      "hikeRouteDOnRoute": true,
+      "hikeRouteDNote": "M10 station-local hike-route movement parameter (dIn..dOut window); NOT source-s (see hikeRouteCalibration).",
+      "clearWidthM": null,
+      "clearHeightM": null,
+      "clearDimsConfidence": "none",
+      "bayWidthProxyM": 4.45,
+      "overallWidthM": 25.35,
+      "overallDepthM": 10.5,
+      "totalHeightM": 11.1,
+      "documentedDims": [
+        {
+          "label": "正间宽（明间面阔）",
+          "valueM": 4.45,
+          "kind": "bay-width",
+          "isClearWidth": false
+        },
+        {
+          "label": "通面阔",
+          "valueM": 25.35,
+          "kind": "overall-width"
+        },
+        {
+          "label": "进深",
+          "valueM": 10.5,
+          "kind": "depth"
+        },
+        {
+          "label": "通高",
+          "valueM": 11.1,
+          "kind": "total-height",
+          "isClearHeight": false
+        }
+      ],
+      "notes": [
+        "「正间宽４．４５米」是明间面阔（开间尺寸），不是门洞净宽；原文说「前后开门，各装四扇四抹方格玻璃窗，配上下亮窗」，也没有给净高。",
+        "通高11.1是建筑总高。可使用 4.45 做宽的上界/候选，但只能标 proxy。"
+      ],
+      "evidence": [
+        {
+          "sourceId": "TSZ_325_DAIMIAO",
+          "kind": "bay-width-proxy",
+          "supports": [
+            "bayWidthProxyM"
+          ],
+          "quote": "正间宽４．４５米，前后开门，各装四扇四抹方格玻璃窗，配上下亮窗。",
+          "note": "正间宽=面阔；非净宽。"
+        },
+        {
+          "sourceId": "TSZ_325_DAIMIAO",
+          "kind": "overall-dimensions",
+          "supports": [
+            "overallWidthM",
+            "overallDepthM",
+            "totalHeightM"
+          ],
+          "quote": "配天门位于正阳门北，５间，面阔２５．３５米，进深１０．５米，通高１１．１米",
+          "note": "整体建筑尺度。"
+        },
+        {
+          "sourceId": "TAZS_880_DAIMIAO",
+          "kind": "corroboration",
+          "supports": [
+            "overallWidthM",
+            "overallDepthM",
+            "totalHeightM"
+          ],
+          "quote": "配天门5间，面阔25.35米、进深10.5米、通高11.1米，黄琉璃瓦九脊歇山顶。",
+          "note": "《泰安市志》同数；只给建筑总尺度。"
+        }
+      ]
+    },
+    {
+      "id": "Portal_仁安门",
+      "name": "仁安门明间",
+      "stationId": "daimiao",
+      "sourcePointer": "public/v2/layout/daimiao.json#/portals/4",
+      "positionLocal": [
+        0,
+        0,
+        35.9
+      ],
+      "layoutWorldXZ": [
+        4.5,
+        35.62
+      ],
+      "layoutWidthM": null,
+      "layoutHeightM": null,
+      "layoutOutward": "south",
+      "s": null,
+      "sDomain": "source-s",
+      "sDirect": null,
+      "sDerived": null,
+      "sDerivedConfidence": "none",
+      "sDerivedMethod": null,
+      "sDerivedDistanceM": 45.6,
+      "sDerivedNearestIndex": 0,
+      "sDerivedNearestPointXZ": [
+        26.56,
+        -4.3
+      ],
+      "sDerivedEndpointCollapsed": true,
+      "centerlineNearestS": 0,
+      "sDerivedNote": "nearest centerline point is the s=0 start endpoint (26.56,-4.30) at 45.6 m → no valid source-s; centerline does not run through this part of the daimiao complex.",
+      "hikeRouteD": 136.7,
+      "hikeRouteDAll": [
+        136.7
+      ],
+      "hikeRouteDDistanceM": 0,
+      "hikeRouteDOnRoute": true,
+      "hikeRouteDNote": "M10 station-local hike-route movement parameter (dIn..dOut window); NOT source-s (see hikeRouteCalibration).",
+      "clearWidthM": null,
+      "clearHeightM": null,
+      "clearDimsConfidence": "none",
+      "bayWidthProxyM": 4.6,
+      "overallWidthM": 25.25,
+      "overallDepthM": 11.15,
+      "totalHeightM": 11,
+      "documentedDims": [
+        {
+          "label": "正间宽（明间面阔）",
+          "valueM": 4.6,
+          "kind": "bay-width",
+          "isClearWidth": false
+        },
+        {
+          "label": "次间宽",
+          "valueM": 4.25,
+          "kind": "bay-width"
+        },
+        {
+          "label": "稍间宽",
+          "valueM": 4.37,
+          "kind": "bay-width"
+        },
+        {
+          "label": "通面阔",
+          "valueM": 25.25,
+          "kind": "overall-width"
+        },
+        {
+          "label": "进深",
+          "valueM": 11.15,
+          "kind": "depth"
+        },
+        {
+          "label": "通高",
+          "valueM": 11,
+          "kind": "total-height",
+          "isClearHeight": false
+        }
+      ],
+      "notes": [
+        "「正间宽４．６米」是明间面阔，非门洞净宽；原文「前后开门，装两扇玻璃门，加上亮窗」，无净高数字。",
+        "通高11是建筑总高。4.6 只作宽 proxy。"
+      ],
+      "evidence": [
+        {
+          "sourceId": "TSZ_325_DAIMIAO",
+          "kind": "bay-width-proxy",
+          "supports": [
+            "bayWidthProxyM"
+          ],
+          "quote": "正间宽４．６米，前后开门，装两扇玻璃门，加上亮窗。次间４．２５米，稍间４．３７米，前开窗，装上下两层玻璃窗。",
+          "note": "正间宽=面阔；非净宽。"
+        },
+        {
+          "sourceId": "TSZ_325_DAIMIAO",
+          "kind": "overall-dimensions",
+          "supports": [
+            "overallWidthM",
+            "overallDepthM",
+            "totalHeightM"
+          ],
+          "quote": "仁安门５间，面阔２５．２５米，进深１１．１５米，通高１１米",
+          "note": "整体建筑尺度。"
+        },
+        {
+          "sourceId": "TAZS_880_DAIMIAO",
+          "kind": "corroboration",
+          "supports": [
+            "overallWidthM",
+            "overallDepthM",
+            "totalHeightM"
+          ],
+          "quote": "仁安门5间，面阔25.25米、进深11.15米、通高11米，三柱七架梁黄琉璃瓦九脊歇山顶。",
+          "note": "《泰安市志》同数；只给建筑总尺度。"
+        }
+      ]
+    },
+    {
+      "id": "Portal_天贶殿",
+      "name": "天贶殿明间门洞",
+      "stationId": "daimiao",
+      "sourcePointer": "public/v2/layout/daimiao.json#/portals/5",
+      "positionLocal": [
+        0,
+        2.65,
+        -72
+      ],
+      "layoutWorldXZ": [
+        -9.02,
+        -71.43
+      ],
+      "layoutWidthM": null,
+      "layoutHeightM": null,
+      "layoutOutward": "south",
+      "s": null,
+      "sDomain": "source-s",
+      "sDirect": null,
+      "sDerived": 82.9,
+      "sDerivedConfidence": "low",
+      "sDerivedMethod": "centerline-nearest-projection",
+      "sDerivedDistanceM": 13.7,
+      "sDerivedNearestIndex": 5,
+      "sDerivedNearestPointXZ": [
+        4.53,
+        -73.58
+      ],
+      "sDerivedEndpointCollapsed": false,
+      "centerlineNearestS": 82.9,
+      "sDerivedNote": "derived only (centerline nearest projection, distance 13.7 m); NOT an audited s; calibration on 4 street controls: |Δ| 0.5–7.6 m.",
+      "hikeRouteD": 187.4,
+      "hikeRouteDAll": [
+        187.4
+      ],
+      "hikeRouteDDistanceM": 0,
+      "hikeRouteDOnRoute": true,
+      "hikeRouteDNote": "M10 station-local hike-route movement parameter (dIn..dOut window); NOT source-s (see hikeRouteCalibration).",
+      "clearWidthM": null,
+      "clearHeightM": null,
+      "clearDimsConfidence": "none",
+      "bayWidthProxyM": 5.3,
+      "overallWidthM": 43.67,
+      "overallDepthM": 17.18,
+      "totalHeightM": 22.3,
+      "documentedDims": [
+        {
+          "label": "正间宽（明间面阔）",
+          "valueM": 5.3,
+          "kind": "bay-width",
+          "isClearWidth": false
+        },
+        {
+          "label": "次间宽",
+          "valueM": 4.5,
+          "kind": "bay-width"
+        },
+        {
+          "label": "通面阔",
+          "valueM": 43.67,
+          "kind": "overall-width"
+        },
+        {
+          "label": "进深",
+          "valueM": 17.18,
+          "kind": "depth"
+        },
+        {
+          "label": "通高",
+          "valueM": 22.3,
+          "kind": "total-height",
+          "isClearHeight": false
+        },
+        {
+          "label": "台基高",
+          "valueM": 2.65,
+          "kind": "platform-height"
+        }
+      ],
+      "notes": [
+        "「正间宽５．３米」是明间面阔，不是门洞净宽；「通高２２．３米」是殿通高，不是净高；台基 2.65 也不是净高。",
+        "原文没有给出天贶殿明间门洞净宽或净高。",
+        "前廊宽1.48m（柱间距）也不是门洞。"
+      ],
+      "evidence": [
+        {
+          "sourceId": "TSZ_325_DAIMIAO",
+          "kind": "bay-width-proxy",
+          "supports": [
+            "bayWidthProxyM"
+          ],
+          "quote": "正间宽５．３米，次间４．５米，再次间４米，末次间３．７５米，稍间３．８米，前廊宽１．４８米（柱间距），木柱６０根，柱径０．７８米。",
+          "note": "正间宽=面阔；非净宽。"
+        },
+        {
+          "sourceId": "TSZ_325_DAIMIAO",
+          "kind": "overall-dimensions",
+          "supports": [
+            "overallWidthM",
+            "overallDepthM",
+            "totalHeightM"
+          ],
+          "quote": "正殿９间，面阔４３．６７米，进深４间１７．１８米，通高２２．３米。",
+          "note": "殿体尺度，不是门洞。"
+        }
+      ]
+    },
+    {
+      "id": "Portal_后寝宫",
+      "name": "后寝宫明间",
+      "stationId": "daimiao",
+      "sourcePointer": "public/v2/layout/daimiao.json#/portals/6",
+      "positionLocal": [
+        0,
+        0,
+        -126.5
+      ],
+      "layoutWorldXZ": [
+        -15.85,
+        -125.5
+      ],
+      "layoutWidthM": null,
+      "layoutHeightM": null,
+      "layoutOutward": "south",
+      "s": null,
+      "sDomain": "source-s",
+      "sDirect": null,
+      "sDerived": 94.3,
+      "sDerivedConfidence": "very-low",
+      "sDerivedMethod": "centerline-nearest-projection",
+      "sDerivedDistanceM": 44.7,
+      "sDerivedNearestIndex": 5,
+      "sDerivedNearestPointXZ": [
+        2.74,
+        -84.89
+      ],
+      "sDerivedEndpointCollapsed": false,
+      "centerlineNearestS": 94.3,
+      "sDerivedNote": "derived only (centerline nearest projection, distance 44.7 m); NOT an audited s; calibration on 4 street controls: |Δ| 0.5–7.6 m.",
+      "hikeRouteD": 213.1,
+      "hikeRouteDAll": [
+        213.1
+      ],
+      "hikeRouteDDistanceM": 0,
+      "hikeRouteDOnRoute": true,
+      "hikeRouteDNote": "M10 station-local hike-route movement parameter (dIn..dOut window); NOT source-s (see hikeRouteCalibration).",
+      "clearWidthM": null,
+      "clearHeightM": null,
+      "clearDimsConfidence": "none",
+      "bayWidthProxyM": null,
+      "overallWidthM": 23.1,
+      "overallDepthM": 13.27,
+      "totalHeightM": 11.7,
+      "documentedDims": [
+        {
+          "label": "通面阔",
+          "valueM": 23.1,
+          "kind": "overall-width"
+        },
+        {
+          "label": "进深",
+          "valueM": 13.27,
+          "kind": "depth"
+        },
+        {
+          "label": "通高",
+          "valueM": 11.7,
+          "kind": "total-height",
+          "isClearHeight": false
+        }
+      ],
+      "notes": [
+        "原文只说「正、次间开门，各装六抹方格隔扇窗４扇」，未给正间面阔，也未给门洞净宽/净高。",
+        "陷阱：同段的「正间宽４．６２米，次间３米」主语是「东西寝宫」不是后寝宫，不能挪用。",
+        "通高11.7是建筑总高。"
+      ],
+      "evidence": [
+        {
+          "sourceId": "TSZ_325_DAIMIAO",
+          "kind": "building-dimensions-only",
+          "supports": [
+            "overallWidthM",
+            "overallDepthM",
+            "totalHeightM"
+          ],
+          "quote": "后寝宫５间，面阔２３．１米，进深１３．２７米，通高１１．７米，四柱五架梁，重梁起架，九檩前后双步廊式，后廊括入殿中，黄琉璃瓦九脊歇山顶。正、次间开门，各装六抹方格隔扇窗４扇，稍间各装四抹隔扇窗４扇。",
+          "note": "无正间宽、无净高。"
+        },
+        {
+          "sourceId": "TSZ_325_DAIMIAO",
+          "kind": "disambiguation",
+          "supports": [],
+          "quote": "东西寝宫各３间，分居后寝宫两侧，均面阔１２．７米、进深９．４５米、通高９．６米",
+          "note": "「正间宽４．６２米，次间３米」属于东西寝宫（同段后文），非后寝宫。"
+        },
+        {
+          "sourceId": "BAIKE_TIANKUANG",
+          "kind": "disambiguation",
+          "supports": [],
+          "quote": "正间宽4.62米，次间3米；",
+          "note": "百度百科同段主语为东西寝宫；不能当后寝宫明间宽。"
+        },
+        {
+          "sourceId": "TAZS_880_DAIMIAO",
+          "kind": "corroboration",
+          "supports": [
+            "overallWidthM",
+            "overallDepthM",
+            "totalHeightM"
+          ],
+          "quote": "后寝宫有中、 东、西三殿。中殿5间，面阔23.10米、进深13.27米、通高11.70米， 黄琉璃瓦九脊歇山顶。",
+          "note": "《泰安市志》同数（中殿=后寝宫）。"
+        }
+      ]
+    },
+    {
+      "id": "Portal_厚载门",
+      "name": "厚载门券门",
+      "stationId": "daimiao",
+      "sourcePointer": "public/v2/layout/daimiao.json#/portals/7",
+      "positionLocal": [
+        0,
+        0,
+        -193.9
+      ],
+      "layoutWorldXZ": [
+        -24.3,
+        -192.37
+      ],
+      "layoutWidthM": null,
+      "layoutHeightM": null,
+      "layoutOutward": "north",
+      "s": null,
+      "sDomain": "source-s",
+      "sDirect": null,
+      "sDerived": 238.3,
+      "sDerivedConfidence": "very-low",
+      "sDerivedMethod": "centerline-nearest-projection",
+      "sDerivedDistanceM": 59.2,
+      "sDerivedNearestIndex": 15,
+      "sDerivedNearestPointXZ": [
+        34.72,
+        -196.74
+      ],
+      "sDerivedEndpointCollapsed": false,
+      "centerlineNearestS": 238.3,
+      "sDerivedNote": "derived only (centerline nearest projection, distance 59.2 m); NOT an audited s; calibration on 4 street controls: |Δ| 0.5–7.6 m.",
+      "hikeRouteD": 244.8,
+      "hikeRouteDAll": [
+        244.8
+      ],
+      "hikeRouteDDistanceM": 0,
+      "hikeRouteDOnRoute": true,
+      "hikeRouteDNote": "M10 station-local hike-route movement parameter (dIn..dOut window); NOT source-s (see hikeRouteCalibration).",
+      "clearWidthM": 4.6,
+      "clearHeightM": 4.35,
+      "clearDimsConfidence": "medium",
+      "bayWidthProxyM": null,
+      "overallWidthM": null,
+      "overallDepthM": 14,
+      "totalHeightM": 9.2,
+      "documentedDims": [
+        {
+          "label": "门洞宽",
+          "valueM": 4.6,
+          "kind": "clear-width",
+          "isClearWidth": true
+        },
+        {
+          "label": "门洞高",
+          "valueM": 4.35,
+          "kind": "clear-height",
+          "isClearHeight": true
+        },
+        {
+          "label": "进深",
+          "valueM": 14,
+          "kind": "depth"
+        },
+        {
+          "label": "通高",
+          "valueM": 9.2,
+          "kind": "total-height",
+          "isClearHeight": false
+        }
+      ],
+      "notes": [
+        "百度百科原文「门通高9.2米，门洞宽4.6米，进深14米，高4.35米」→ 净宽4.6 / 净高4.35（medium；百科）。",
+        "「门通高9.2米」是门楼总高，不是净高。",
+        "《泰安历史文化遗迹志》只记「门上有望云阁，通高9.2米」没有门洞数字。"
+      ],
+      "evidence": [
+        {
+          "sourceId": "BAIKE_HOUZAI",
+          "kind": "explicit-clear-opening",
+          "supports": [
+            "clearWidthM",
+            "clearHeightM",
+            "overallDepthM"
+          ],
+          "quote": "门通高9.2米，门洞宽4.6米，进深14米，高4.35米",
+          "note": "明确写「门洞宽…高…」；百度百科（medium）。"
+        },
+        {
+          "sourceId": "TSWH_351_DAIMIAO",
+          "kind": "overall-dimensions",
+          "supports": [
+            "totalHeightM",
+            "identity"
+          ],
+          "quote": "厚载门 明称后宰门，也称鲁瞻门，为岱庙后门。门上有望云阁，通高9.2米，单檐歇山顶，覆黄色琉璃瓦，此系1984年仿宋代形制重建。",
+          "note": "志书确认通高9.2（总高），无门洞宽高。"
+        }
+      ]
+    },
+    {
+      "id": "Portal_东华门",
+      "name": "东华门（青阳门）",
+      "stationId": "daimiao",
+      "sourcePointer": "public/v2/layout/daimiao.json#/portals/8",
+      "positionLocal": [
+        109.4,
+        0,
+        -70
+      ],
+      "layoutWorldXZ": [
+        99.76,
+        -83.16
+      ],
+      "layoutWidthM": null,
+      "layoutHeightM": null,
+      "layoutOutward": "east",
+      "s": null,
+      "sDomain": "source-s",
+      "sDirect": null,
+      "sDerived": 132.2,
+      "sDerivedConfidence": "very-low",
+      "sDerivedMethod": "centerline-nearest-projection",
+      "sDerivedDistanceM": 60.1,
+      "sDerivedNearestIndex": 8,
+      "sDerivedNearestPointXZ": [
+        40.19,
+        -90.79
+      ],
+      "sDerivedEndpointCollapsed": false,
+      "centerlineNearestS": 132.2,
+      "sDerivedNote": "derived only (centerline nearest projection, distance 60.1 m); NOT an audited s; calibration on 4 street controls: |Δ| 0.5–7.6 m.",
+      "hikeRouteD": 186.5,
+      "hikeRouteDAll": [
+        186.5
+      ],
+      "hikeRouteDDistanceM": 109.4,
+      "hikeRouteDOnRoute": false,
+      "hikeRouteDNote": "nearest point on M10 hike-route (off-route; distance shown); NOT source-s.",
+      "clearWidthM": null,
+      "clearHeightM": null,
+      "clearDimsConfidence": "none",
+      "bayWidthProxyM": null,
+      "overallWidthM": null,
+      "overallDepthM": null,
+      "totalHeightM": null,
+      "documentedDims": [],
+      "notes": [
+        "志书只有门名/门楼/城垣记载，无门洞宽高。",
+        "《泰安历史文化遗迹志》同段「各门的进深同正门，均为17.8米」→ 只给进深类比 17.8 m，没有宽/高。",
+        "东华门又名青阳门。"
+      ],
+      "evidence": [
+        {
+          "sourceId": "TSZ_325_DAIMIAO",
+          "kind": "description-only",
+          "supports": [
+            "identity"
+          ],
+          "quote": "南面５门：中为正阳，两侧有掖门，再东为仰高，再西为见大。东有东华门，又名青阳；西有西华门，又名素景；北有厚载门。各门有门楼，四角有角楼，后均毁。",
+          "note": "只有门名；无尺寸。"
+        },
+        {
+          "sourceId": "TSWH_351_DAIMIAO",
+          "kind": "description-only",
+          "supports": [
+            "identity"
+          ],
+          "quote": "岱庙城垣共辟八门：南向五门，中为正阳门，正阳门东为仰高门、西为见大门；东向为青阳门，也称东华门；西向为素景门，也称西华门；北为厚载门。",
+          "note": "无东华门尺寸。"
+        }
+      ]
+    },
+    {
+      "id": "Portal_西华门",
+      "name": "西华门（素景门）",
+      "stationId": "daimiao",
+      "sourcePointer": "public/v2/layout/daimiao.json#/portals/9",
+      "positionLocal": [
+        -109.4,
+        0,
+        -70
+      ],
+      "layoutWorldXZ": [
+        -117.31,
+        -55.74
+      ],
+      "layoutWidthM": null,
+      "layoutHeightM": null,
+      "layoutOutward": "west",
+      "s": null,
+      "sDomain": "source-s",
+      "sDirect": null,
+      "sDerived": 84.3,
+      "sDerivedConfidence": "very-low",
+      "sDerivedMethod": "centerline-nearest-projection",
+      "sDerivedDistanceM": 123.1,
+      "sDerivedNearestIndex": 5,
+      "sDerivedNearestPointXZ": [
+        4.3,
+        -75.03
+      ],
+      "sDerivedEndpointCollapsed": false,
+      "centerlineNearestS": 84.3,
+      "sDerivedNote": "derived only (centerline nearest projection, distance 123.1 m); NOT an audited s; calibration on 4 street controls: |Δ| 0.5–7.6 m.",
+      "hikeRouteD": 186.5,
+      "hikeRouteDAll": [
+        186.5
+      ],
+      "hikeRouteDDistanceM": 109.4,
+      "hikeRouteDOnRoute": false,
+      "hikeRouteDNote": "nearest point on M10 hike-route (off-route; distance shown); NOT source-s.",
+      "clearWidthM": null,
+      "clearHeightM": null,
+      "clearDimsConfidence": "none",
+      "bayWidthProxyM": null,
+      "overallWidthM": null,
+      "overallDepthM": null,
+      "totalHeightM": null,
+      "documentedDims": [],
+      "notes": [
+        "志书只有门名/门楼/城垣记载，无门洞宽高。",
+        "《泰安历史文化遗迹志》同段「各门的进深同正门，均为17.8米」→ 只给进深类比 17.8 m，没有宽/高。",
+        "西华门又名素景门。"
+      ],
+      "evidence": [
+        {
+          "sourceId": "TSZ_325_DAIMIAO",
+          "kind": "description-only",
+          "supports": [
+            "identity"
+          ],
+          "quote": "南面５门：中为正阳，两侧有掖门，再东为仰高，再西为见大。东有东华门，又名青阳；西有西华门，又名素景；北有厚载门。各门有门楼，四角有角楼，后均毁。",
+          "note": "只有门名；无尺寸。"
+        },
+        {
+          "sourceId": "TSWH_351_DAIMIAO",
+          "kind": "description-only",
+          "supports": [
+            "identity"
+          ],
+          "quote": "岱庙城垣共辟八门：南向五门，中为正阳门，正阳门东为仰高门、西为见大门；东向为青阳门，也称东华门；西向为素景门，也称西华门；北为厚载门。",
+          "note": "无西华门尺寸。"
+        }
+      ]
+    },
+    {
+      "id": "Portal_汉柏院",
+      "name": "汉柏院炳灵门",
+      "stationId": "daimiao",
+      "sourcePointer": "public/v2/layout/daimiao.json#/portals/10",
+      "positionLocal": [
+        71,
+        0,
+        128
+      ],
+      "layoutWorldXZ": [
+        86.48,
+        118.09
+      ],
+      "layoutWidthM": null,
+      "layoutHeightM": null,
+      "layoutOutward": "south",
+      "s": null,
+      "sDomain": "source-s",
+      "sDirect": null,
+      "sDerived": null,
+      "sDerivedConfidence": "none",
+      "sDerivedMethod": null,
+      "sDerivedDistanceM": 136.3,
+      "sDerivedNearestIndex": 0,
+      "sDerivedNearestPointXZ": [
+        26.56,
+        -4.3
+      ],
+      "sDerivedEndpointCollapsed": true,
+      "centerlineNearestS": 0,
+      "sDerivedNote": "nearest centerline point is the s=0 start endpoint (26.56,-4.30) at 136.3 m → no valid source-s; centerline does not run through this part of the daimiao complex.",
+      "hikeRouteD": 93.4,
+      "hikeRouteDAll": [
+        93.4
+      ],
+      "hikeRouteDDistanceM": 71,
+      "hikeRouteDOnRoute": false,
+      "hikeRouteDNote": "nearest point on M10 hike-route (off-route; distance shown); NOT source-s.",
+      "clearWidthM": null,
+      "clearHeightM": null,
+      "clearDimsConfidence": "none",
+      "bayWidthProxyM": 3.56,
+      "overallWidthM": 11.72,
+      "overallDepthM": 8.58,
+      "totalHeightM": 8.3,
+      "documentedDims": [
+        {
+          "label": "正间宽（明间面阔）",
+          "valueM": 3.56,
+          "kind": "bay-width",
+          "isClearWidth": false
+        },
+        {
+          "label": "次间宽",
+          "valueM": 2.59,
+          "kind": "bay-width"
+        },
+        {
+          "label": "通面阔",
+          "valueM": 11.72,
+          "kind": "overall-width"
+        },
+        {
+          "label": "进深",
+          "valueM": 8.58,
+          "kind": "depth"
+        },
+        {
+          "label": "通高",
+          "valueM": 8.3,
+          "kind": "total-height",
+          "isClearHeight": false
+        }
+      ],
+      "notes": [
+        "「正间宽３．５６米」是明间面阔，不是门洞净宽；原文「安装两扇棋盘式大门」但无门洞宽高。",
+        "通高8.3是建筑总高。",
+        "炳灵门原名东宫门，1956年重建（汉柏院内的门）。"
+      ],
+      "evidence": [
+        {
+          "sourceId": "TSZ_325_DAIMIAO",
+          "kind": "bay-width-proxy",
+          "supports": [
+            "bayWidthProxyM"
+          ],
+          "quote": "正间宽３．５６米，次间宽２．５９米，檐柱下施坐凳栏杆。",
+          "note": "面阔，不是净宽。"
+        },
+        {
+          "sourceId": "TSZ_325_DAIMIAO",
+          "kind": "building-dimensions-only",
+          "supports": [
+            "overallWidthM",
+            "overallDepthM",
+            "totalHeightM"
+          ],
+          "quote": "炳灵门原名东宫门，１９５６年重建。３间，面阔１１．７２米，进深８．５８米，通高８．３米，三柱五架梁（对接双步廊）五檩前廊式，五脊硬山顶，檐下施斗拱。柱头科一斗二升承托菊花头式梁头，平身科一斗二升交菊花头，其上饰墨线大点金彩绘。中柱间上部有二层走马板，下部装抱柱抱框余塞板，安装两扇棋盘式大门，次间直棂窗。",
+          "note": "含「两扇棋盘式大门」描述；无门洞宽高。"
+        }
+      ]
+    },
+    {
+      "id": "Portal_东御座",
+      "name": "东御座垂花门",
+      "stationId": "daimiao",
+      "sourcePointer": "public/v2/layout/daimiao.json#/portals/11",
+      "positionLocal": [
+        77,
+        0,
+        -95.4
+      ],
+      "layoutWorldXZ": [
+        64.44,
+        -104.3
+      ],
+      "layoutWidthM": null,
+      "layoutHeightM": null,
+      "layoutOutward": "south",
+      "s": null,
+      "sDomain": "source-s",
+      "sDirect": null,
+      "sDerived": 144.6,
+      "sDerivedConfidence": "low",
+      "sDerivedMethod": "centerline-nearest-projection",
+      "sDerivedDistanceM": 24.8,
+      "sDerivedNearestIndex": 9,
+      "sDerivedNearestPointXZ": [
+        39.63,
+        -103.17
+      ],
+      "sDerivedEndpointCollapsed": false,
+      "centerlineNearestS": 144.6,
+      "sDerivedNote": "derived only (centerline nearest projection, distance 24.8 m); NOT an audited s; calibration on 4 street controls: |Δ| 0.5–7.6 m.",
+      "hikeRouteD": 198.4,
+      "hikeRouteDAll": [
+        198.4
+      ],
+      "hikeRouteDDistanceM": 77,
+      "hikeRouteDOnRoute": false,
+      "hikeRouteDNote": "nearest point on M10 hike-route (off-route; distance shown); NOT source-s.",
+      "clearWidthM": null,
+      "clearHeightM": null,
+      "clearDimsConfidence": "none",
+      "bayWidthProxyM": null,
+      "overallWidthM": null,
+      "overallDepthM": null,
+      "totalHeightM": null,
+      "documentedDims": [],
+      "notes": [
+        "《泰山志》只描述垂花门形制与「装棋盘式大门」，无面阔/进深/高数字。",
+        "陷阱1：搜索摘要常把「面阔１．５５米，通高４．１２米」挂在垂花门名下；原文该句主语是「仪门又称塞门」→ 不是垂花门。",
+        "陷阱2：「东西寝宫两侧各有一个垂花门，１９７２年建，面阔２．９８米，进深１．９５米，通高４．５米」是东西寝宫的垂花门，不是东御座垂花门。",
+        "东御座垂花门：方形、五檩卷棚悬山顶、坐东朝西、中柱间走马板/抱柱/塞板、棋盘式大门。无任何尺寸。"
+      ],
+      "evidence": [
+        {
+          "sourceId": "TSZ_325_DAIMIAO",
+          "kind": "description-only",
+          "supports": [
+            "identity"
+          ],
+          "quote": "垂花门，方形，对接五架梁，五檩卷棚悬山顶。坐东朝西，内侧施方形檐柱，外侧为莲抱垂珠，中柱间施走马板、抱柱、塞板，装棋盘式大门。",
+          "note": "东御座垂花门只有描述，无尺寸。"
+        },
+        {
+          "sourceId": "TSZ_325_DAIMIAO",
+          "kind": "disambiguation",
+          "supports": [],
+          "quote": "仪门又称塞门，与在东华门内的仪门相对。双柱三檩三架担梁，卷棚歇山顶，柱石为方形施墩石。面阔１．５５米，通高４．１２米，柱间施走马板３方。",
+          "note": "1.55/4.12 是仪门尺寸，不是垂花门。"
+        },
+        {
+          "sourceId": "TSZ_325_DAIMIAO",
+          "kind": "disambiguation",
+          "supports": [],
+          "quote": "东西寝宫两侧各有一个垂花门，１９７２年建，面阔２．９８米，进深１．９５米，通高４．５米，两砖柱下施担梁（三架梁），三檩卷棚歇山顶。",
+          "note": "这是东西寝宫垂花门，不是东御座。"
+        },
+        {
+          "sourceId": "TSWH_351_DAIMIAO",
+          "kind": "disambiguation",
+          "supports": [],
+          "quote": "垂花门西向，方形，对接五架梁五檩，卷棚悬山顶，门东与岱庙东华门相对。中间有两仪门（又称塞门）与东华门相对应，仪门均为双柱，三檩三架担梁，卷棚歇山顶，柱石为方形墩石，均面阔1.55米，通高4.12米。",
+          "note": "原文明确：1.55/4.12 是仪门均尺寸。"
+        }
+      ]
+    },
+    {
+      "id": "shibapan.anchors.nantianmen.portal",
+      "name": "南天门城台券门",
+      "stationId": "shibapan",
+      "sourcePointer": "public/v2/layout/shibapan.json#/anchors/nantianmen/portal",
+      "positionLocal": [
+        0.77,
+        271.6,
+        -391.68
+      ],
+      "layoutWorldXZ": [
+        -2372.3,
+        -6819.12
+      ],
+      "layoutWidthM": 3.7,
+      "layoutHeightM": 3.25,
+      "layoutOutward": null,
+      "s": null,
+      "sDomain": "source-s",
+      "sDirect": null,
+      "sDerived": 8955.6,
+      "sDerivedConfidence": "low",
+      "sDerivedMethod": "centerline-nearest-projection",
+      "sDerivedDistanceM": 29.6,
+      "sDerivedNearestIndex": 710,
+      "sDerivedNearestPointXZ": [
+        -2357.32,
+        -6793.56
+      ],
+      "sDerivedEndpointCollapsed": false,
+      "centerlineNearestS": 8955.6,
+      "sDerivedNote": "derived only (centerline nearest projection, distance 29.6 m); NOT an audited s; calibration on 4 street controls: |Δ| 0.5–7.6 m.",
+      "hikeRouteD": null,
+      "hikeRouteDAll": [],
+      "hikeRouteDDistanceM": null,
+      "hikeRouteDOnRoute": null,
+      "hikeRouteDNote": "no M10 hike route for shibapan (nantianmen was withdrawn from hike-route.json).",
+      "clearWidthM": 3.7,
+      "clearHeightM": 3.25,
+      "clearDimsConfidence": "high",
+      "bayWidthProxyM": null,
+      "overallWidthM": null,
+      "overallDepthM": null,
+      "totalHeightM": null,
+      "documentedDims": [
+        {
+          "label": "拱形门洞宽",
+          "valueM": 3.7,
+          "kind": "clear-width",
+          "isClearWidth": true
+        },
+        {
+          "label": "拱形门洞高",
+          "valueM": 3.25,
+          "kind": "clear-height",
+          "isClearHeight": true
+        },
+        {
+          "label": "下层门洞东西总长",
+          "valueM": 9.65,
+          "kind": "gate-base-width"
+        },
+        {
+          "label": "下层门洞南北进深",
+          "valueM": 6.26,
+          "kind": "gate-base-depth"
+        },
+        {
+          "label": "下层门洞高（门洞体）",
+          "valueM": 4.7,
+          "kind": "gate-base-height",
+          "isClearHeight": false
+        }
+      ],
+      "notes": [
+        "《泰山志·南天门》「拱形门洞宽３．７米，高３．２５米」与 layout 的 widthM=3.7 / heightM=3.25 完全一致 → 高置信，且为 layout 值的公开来源。",
+        "「东西总长９．６５米，南北进深６．２６米，高４．７米」是下层门洞体尺度，不是净高；净高只取 3.25。",
+        "s：centerline 最近投影 8955.6 @29.6 m 只作 context；nantianmen anchor 8890.1 是 stop/台阶锚，不是 portal center；模型 local anchor 799.85 不是 source-s。"
+      ],
+      "evidence": [
+        {
+          "sourceId": "TSZ_351_NANTIANMEN",
+          "kind": "explicit-clear-opening",
+          "supports": [
+            "clearWidthM",
+            "clearHeightM"
+          ],
+          "quote": "南天门分上下两层。下层为拱形门洞，条石垒砌，券石起拱，顶铺条石，四周冰盘式出檐，东西总长９．６５米，南北进深６．２６米，高４．７米。拱形门洞宽３．７米，高３．２５米，上镶石匾额“南天门”贴金。",
+          "note": "明确写「拱形门洞宽3.7 高3.25」；与 layout 一致。"
+        }
+      ]
+    }
+  ],
+  "caveats": [
+    "没有任何 s 直接来自公开来源：s 是本项目坐标，公开文献不会给。16 个 s 全是 derived（或 invalid），不得写成实测/审计 s。",
+    "centerline 最近点投影仅作粗估：4 个已审 street portal 上 |Δ|=0.5–7.6 m（mean 3.52），横向距离可达 29.9 m；只在 hongmengong 回弯段做过校准。",
+    "daimiao 的 centerline 从 s=0 的 (26.56,−4.30) 开始且不走中轴：6 个 portal 的最近点是 s=0 起点端点（45.6–314.1 m）→ sDerived=null；不得把 0 当它们的 s。",
+    "M10 hike-route d 与已审 s 在 4 个街门户上差 −13.8…+18.8 m → 不是 s，只是 HikeWorld 站内参数（本文件单列为 hikeRouteD）。",
+    "dimension confidence 是文献可信度，不是实测精度。high=志书明示门洞；medium=百度百科明示门洞；bay-proxy=开间尺寸。",
+    "「通高/总高/楼高/门扇(朱红大门)高/台基高」全部单列 documentedDims 并 isClearHeight:false，没有当净高。",
+    "正阳门 4.03（百科）与《泰安历史文化遗迹志》6.2（志书）冲突未裁断；本表取 4.03 作门洞宽保守值，6.2 存 overallWidthM 并注明 disputed。",
+    "误配排除：后寝宫 4.62 属东西寝宫；东御座 1.55/4.12 属仪门；2.98×1.95×4.5 是东西寝宫垂花门，不是东御座垂花门。原话已放 disambiguation evidence。",
+    "岱庙坊通高 11.3（泰山志）vs 12（泰安地区志）差 0.7 m，两值并列，未裁断。",
+    "百度百科是众编，不是测绘报告；本次未找到 4.03/4.97、4.6/4.35 的志书级原始出处（官方 tourism 页只给 8.6 门高/11 楼高/19 总高）。",
+    "全部 quote 采用「去空白后的原文子串」程序校验：38/38 通过（source 快照下载于 2026-12-19）。URL 可能随后变化。",
+    "未计算 clearanceS；未做碰撞/净空 QA；未接 validator；未改 world/build/gate/portals-coverage.json。"
+  ],
+  "recommendations": [
+    "若要把 derived s 写进 register：只把非端点的 10 个 sDerived 作为「sSource: derived-centerline-projection，confidence low/very-low」登记；6 个 endpoint 保持 s=null。不要把 hikeRouteD 写成 s。",
+    "若下游要 clearance：优先用 4 个显式净空 (遥参亭 2.3×2.9、正阳门 4.03×4.97、厚载门 4.6×4.35、南天门 3.7×3.25) 做候选，但仍须现场/模型量测；5 个 bay proxy 仅可作宽的上界初筛。",
+    "正阳门 4.03 vs 6.2 的冲突建议找泰安市博物馆/现场量测定值（或查《岱庙》1992 山东科学技术出版社）。",
+    "另外 12 个没有净宽的 portal，公开来源无法补齐；要回模型几何量（GLB 门洞 mesh）或现场尺量，并按审计口径写 document。",
+    "下一轮如果做 clearanceS：用哪套 s 要先 owner 定口径（source-s 还是 full-arc s），本文件全是 source-s；full-arc s 需要另做 sourceS→arcS 映射。"
+  ]
+}

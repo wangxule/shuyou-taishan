@@ -65,6 +65,7 @@ export function SiteHeader({ view, overlay }: SiteHeaderProps) {
           ))}
         </nav>
         <div className="site-header__side">
+          <a className="header-ext" href="http://127.0.0.1:4180/" target="_blank" rel="noreferrer" data-entry="openworld">进入数游泰山游览 <ArrowUpRight size={13} /></a>
           <a className="header-ext" href={SOURCE_LINKS.officialSite} target="_blank" rel="noreferrer">泰山官网 <ArrowUpRight size={13} /></a>
           <button className="menu-toggle" onClick={() => setMenuOpen((value) => !value)} aria-label={menuOpen ? '关闭菜单' : '打开菜单'} aria-expanded={menuOpen}>{menuOpen ? <X size={22} /> : <Menu size={22} />}</button>
         </div>

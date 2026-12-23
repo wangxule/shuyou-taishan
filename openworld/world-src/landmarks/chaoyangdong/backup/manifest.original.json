@@ -1,0 +1,438 @@
+{
+  "schemaVersion": "landmark-manifest-1",
+  "generatedAt": "2026-12-20T05:56:03.443Z",
+  "generatedBy": "scripts/landmark-import-batch2.mjs",
+  "id": "chaoyangdong",
+  "stationId": "chaoyangdong",
+  "order": 16,
+  "name": "朝阳洞",
+  "nameEn": "Chaoyang Cave",
+  "englishName": "Chaoyang Cave",
+  "type": "洞穴",
+  "chapter": "中天云梯",
+  "area": "中天云梯",
+  "s": 7288.457942,
+  "status": "partial",
+  "audioZoneId": "audio.chaoyangdong",
+  "refs": {
+    "visual": "chaoyangdong",
+    "collision": "chaoyangdong",
+    "navigation": "chaoyangdong",
+    "gameplay": "chaoyangdong",
+    "audio": "chaoyangdong"
+  },
+  "anchor": {
+    "x": -1757.41,
+    "y": 1000,
+    "z": -5741.63,
+    "yawDeg": 0,
+    "elevationM": 1000,
+    "source": "inventory:anchor(=legacy-manifest-anchor)"
+  },
+  "stationAnchor": {
+    "s": 7288.457942,
+    "x": -1730.903,
+    "y": 978.749,
+    "z": -5775.315,
+    "elevationM": 1000,
+    "yawDeg": 327.509,
+    "tx": -0.537,
+    "tz": 0.843,
+    "fullProfileRowIndex": 7619,
+    "fullProfileRowS": 7288.458,
+    "distanceToAnchorM": 42.864,
+    "insideWorldBounds": false,
+    "source": "world-src/route-stations.json station.s -> public/data/generated/full-profile.json (interpolated)",
+    "routeStationXZ": [
+      -1750.59,
+      -5744.4
+    ],
+    "routeStationSnapDistM": 7.4,
+    "routeStationXZAgreementM": 36.651,
+    "routeStationNote": "落在 b1-7571-hermite（arc s 7150.69–7409.4；source-s 7488–7734）内；最近当前走廊 s=7319.4，offsetCurrentM 7.78 m（同 s 处 offsetAtSM 36.65 m）→ medium。原中心线在此有 source-s≈7616.5–7624.5 的 out-and-back 尖峰（build-corridor 曾设 shortcut），candidate 整段替换后站被切断。snap 7.4 m。"
+  },
+  "navigation": {
+    "stationId": "chaoyangdong",
+    "routeId": "full",
+    "s": 7288.457942,
+    "entry": [
+      -1730.903,
+      978.749,
+      -5775.315
+    ],
+    "entryNodeId": 22858,
+    "entryNodeS": 7288.458,
+    "entryNodeDistanceM": 0.035
+  },
+  "bounds": {
+    "min": [
+      -1784.41,
+      996.9,
+      -5771.63
+    ],
+    "max": [
+      -1728.189,
+      1034.197,
+      -5716.137
+    ],
+    "center": [
+      -1756.299,
+      1015.548,
+      -5743.883
+    ],
+    "radiusM": 43.679,
+    "basis": "world-baked LOD0 exact vertex bbox (world coords)"
+  },
+  "boundsLocal": {
+    "min": [
+      -27,
+      -3.1,
+      -30
+    ],
+    "max": [
+      29.221,
+      34.197,
+      25.493
+    ]
+  },
+  "dimensionsM": [
+    56.22,
+    37.3,
+    55.49
+  ],
+  "lods": {
+    "lod0": {
+      "state": "ready",
+      "url": "landmarks/chaoyangdong/lod0.glb",
+      "bytes": 11341624,
+      "triangles": 95994,
+      "sha256": "8b6779aeeb51ef1b",
+      "sha256Full": "8b6779aeeb51ef1b8d9c97fdab47dad874d5ad275481c02bafb0e63aa46adffc",
+      "worldBaked": true,
+      "source": "legacy public/v2/world/chaoyangdong.lod0.glb (byte-identical copy)"
+    },
+    "lod1": {
+      "state": "ready",
+      "url": "landmarks/chaoyangdong/lod1.glb",
+      "bytes": 778040,
+      "triangles": 9180,
+      "sha256": "0baaf3e834438c99",
+      "sha256Full": "0baaf3e834438c993d4e771f2c3c79b0b70d55b8b7c3dfa88a45ba1010957705",
+      "worldBaked": true,
+      "source": "legacy public/v2/world/chaoyangdong.lod1.glb (byte-identical copy)"
+    },
+    "hlod": {
+      "state": "missing",
+      "url": null,
+      "bytes": null,
+      "triangles": null,
+      "sha256": null,
+      "sha256Full": null
+    }
+  },
+  "collision": {
+    "state": "ready",
+    "url": "landmarks/chaoyangdong/collision.json",
+    "bytes": 33142,
+    "sha256": "7a773de014538cf9",
+    "sha256Full": "7a773de014538cf971ce6dd0b7027d7296eb0c7a09e30f39cc4d993abcac59f2",
+    "schemaVersion": "collider-proxy-v1",
+    "note": "P1 batch2 estimated structure obstacle collision: 2m raster boxes above anchor.elevationM+0.8 m, 3m route corridor carved; NO ground slab (sloped terraced terrain)."
+  },
+  "views": [
+    {
+      "id": "arrival",
+      "role": "arrival",
+      "name": "到站视角 · 朝阳洞洞口与洞前平台（精选旧站机位）",
+      "position": [
+        -1757.21,
+        1001.5,
+        -5732.63
+      ],
+      "lookAt": [
+        -1757.41,
+        1002,
+        -5741.13
+      ],
+      "fovDeg": 52,
+      "source": "curated legacy layout.cameras[cave_front] via anchor+yaw (== legacy manifest camerasWorld)",
+      "derivation": {
+        "arrivalCameraId": "cave_front",
+        "stationDerivedEye": {
+          "s": 7288.457942,
+          "x": -1730.9,
+          "y": 980.4,
+          "z": -5775.32,
+          "lookAt": [
+            -1754.41,
+            1006.2,
+            -5740.63
+          ],
+          "fovDeg": 55,
+          "eyeHeightM": 1.65
+        },
+        "reason": "P1 batch2 curated-arrival policy (same as batch1): the arrival view is a curated legacy world camera from the legacy manifest camerasWorld; the station-derived eye point is recorded as derivation.stationDerivedEye only (not used as the arrival camera)."
+      }
+    },
+    {
+      "id": "hero",
+      "role": "hero",
+      "name": "朝阳洞 · 御风崖与万丈碑（南望北）",
+      "position": [
+        -1755.91,
+        1003,
+        -5720.13
+      ],
+      "lookAt": [
+        -1754.41,
+        1006.2,
+        -5740.63
+      ],
+      "fovDeg": 62,
+      "source": "legacy layout.cameras[hero] via anchor+yaw (== legacy manifest camerasWorld)"
+    }
+  ],
+  "legacyViews": [
+    {
+      "id": "hero",
+      "name": "朝阳洞 · 御风崖与万丈碑（南望北）",
+      "position": [
+        -1755.91,
+        1003,
+        -5720.13
+      ],
+      "lookAt": [
+        -1754.41,
+        1006.2,
+        -5740.63
+      ],
+      "fovDeg": 62,
+      "source": "legacy layout.cameras via anchor+yaw (== camerasWorld)"
+    },
+    {
+      "id": "cave_front",
+      "name": "朝阳洞洞口与洞前平台",
+      "position": [
+        -1757.21,
+        1001.5,
+        -5732.63
+      ],
+      "lookAt": [
+        -1757.41,
+        1002,
+        -5741.13
+      ],
+      "fovDeg": 52,
+      "source": "legacy layout.cameras via anchor+yaw (== camerasWorld)"
+    },
+    {
+      "id": "interior",
+      "name": "朝阳洞内 · 碧霞元君神龛与线刻",
+      "position": [
+        -1757.41,
+        1001.45,
+        -5741.83
+      ],
+      "lookAt": [
+        -1757.41,
+        1001.8,
+        -5751.83
+      ],
+      "fovDeg": 62,
+      "source": "legacy layout.cameras via anchor+yaw (== camerasWorld)"
+    },
+    {
+      "id": "stele",
+      "name": "万丈碑 · 乾隆《咏朝阳洞》诗刻",
+      "position": [
+        -1743.41,
+        1013,
+        -5719.63
+      ],
+      "lookAt": [
+        -1743.11,
+        1011.6,
+        -5740.63
+      ],
+      "fovDeg": 50,
+      "source": "legacy layout.cameras via anchor+yaw (== camerasWorld)"
+    },
+    {
+      "id": "overview",
+      "name": "朝阳洞与御风崖 · 东南俯瞰",
+      "position": [
+        -1742.41,
+        1023,
+        -5718.63
+      ],
+      "lookAt": [
+        -1753.41,
+        1008,
+        -5741.63
+      ],
+      "fovDeg": 56,
+      "source": "legacy layout.cameras via anchor+yaw (== camerasWorld)"
+    }
+  ],
+  "suggestedViewIds": [
+    "arrival",
+    "hero",
+    "interior",
+    "stele"
+  ],
+  "tourExtraViewIds": [
+    "interior",
+    "stele"
+  ],
+  "gameplay": {
+    "stampId": "stamp.d.chaoyangdong",
+    "stopId": "int.d.chaoyangdong.stop",
+    "storyId": "codex.d.station.chaoyangdong",
+    "sealInteractionId": "int.d.chaoyangdong.seal",
+    "stopDialogueId": "dlg.d.chaoyangdong.stop",
+    "regionId": "region.d.chaoyangdong",
+    "stageId": "stage.dmain.chaoyangdong",
+    "questId": "dmain.ch3.yunti",
+    "dialogueIds": [
+      "dlg.d.chaoyangdong.stop"
+    ],
+    "designLevel": true
+  },
+  "source": {
+    "inventoryId": "chaoyangdong",
+    "legacyHotspotId": "chaoyangdong",
+    "origin": "legacy site read-only import: public/v2/models/landmarks/chaoyangdong.glb (local coords) -> world-src/landmarks/chaoyangdong/source.glb; world LOD0/LOD1 copied byte-identically from legacy public/v2/world; anchor = legacy manifest anchor {\"x\":-1757.41,\"y\":1000,\"z\":-5741.63,\"yawDeg\":0,\"elevationM\":1000,\"source\":\"inventory:anchor(=legacy-manifest-anchor)\"}",
+    "inventoryPath": "world-src/panorama/landmark-inventory.json",
+    "inventoryState": "ready",
+    "inventoryStateReasons": [],
+    "legacyPlacement": "public/v2/data/world-placement.json#stops.chaoyangdong",
+    "legacyLayout": "public/v2/layout/chaoyangdong.json",
+    "legacyManifest": "public/v2/world/manifest.json#stops[id=chaoyangdong]",
+    "legacyModelPath": "public/v2/models/landmarks/chaoyangdong.glb",
+    "legacyModelBytes": 11685312,
+    "legacyModelSha256": "e86112d7e1ddf4c4114943a4d081122952323bc6f4ff1694a909259b2096509b",
+    "legacyLod0Path": "public/v2/world/chaoyangdong.lod0.glb",
+    "legacyLod1Path": "public/v2/world/chaoyangdong.lod1.glb",
+    "ownerZone": "chaoyangdong",
+    "aliasOf": null,
+    "importedSource": "world-src/landmarks/chaoyangdong/source.glb",
+    "importScript": "scripts/landmark-import-batch2.mjs",
+    "readOnlyLegacy": true,
+    "generatedAt": "2026-12-20T05:56:03.443Z"
+  },
+  "license": {
+    "declared": "MIT",
+    "scope": "project-original procedural model + embedded procedural textures",
+    "evidence": [
+      "../LICENSE (MIT, Copyright (c) 2026 wangxule)",
+      "../docs/CREDITS.md §1: models/** = 本项目自建/程序生成 → MIT",
+      "legacy layout notes: 模型为程序化 bpy 生成，无外部模型/贴图"
+    ],
+    "status": "claimed-not-legally-reviewed — legacy docs claim MIT; re-verify before public release",
+    "thirdParty": "legacy reference photos are NOT part of the imported GLB and were not copied"
+  },
+  "anchorDecision": {
+    "anchorSource": "legacy world manifest anchor (== inventory anchor)",
+    "anchor": {
+      "x": -1757.41,
+      "y": 1000,
+      "z": -5741.63,
+      "yawDeg": 0,
+      "elevationM": 1000,
+      "source": "inventory:anchor(=legacy-manifest-anchor)"
+    },
+    "placementAnchor": {
+      "x": -1757.41,
+      "z": -5741.63,
+      "baseElevationM": 1000,
+      "yawDeg": 0
+    },
+    "anchorMatchesPlacement": true,
+    "stationS": 7288.457942,
+    "stationPoint": [
+      -1730.903,
+      978.749,
+      -5775.315
+    ],
+    "stationAnchorDistanceM": 42.864,
+    "policy": "anchor = model placement anchor (NOT the station s point); stationAnchor is the current full-profile point at s and is used for the arrival eye.",
+    "note": "s is the post-P2 (task-98) arc-length value (+33.691069 for stations downstream of daimiao); no M9 warp applies to this station."
+  },
+  "anchorProvenance": {
+    "legacyManifestAnchor": null,
+    "placementAnchor": {
+      "x": -1757.41,
+      "z": -5741.63,
+      "baseElevationM": 1000,
+      "yawDeg": 0
+    },
+    "currentStationS": 7288.457942,
+    "currentStationPoint": [
+      -1730.903,
+      978.749,
+      -5775.315
+    ],
+    "distanceAnchorToStationM": 42.864,
+    "stationInsideWorldBounds": false,
+    "note": "anchor unchanged from legacy placement; stationAnchor recomputed from post-P2 full-profile"
+  },
+  "budget": {
+    "targets": {
+      "lod0TrisMax": 200000,
+      "lod1TrisMax": 30000,
+      "hlodTrisMax": 2000,
+      "textureMaxDim": 2048
+    },
+    "actual": {
+      "lod0Triangles": 95994,
+      "lod1Triangles": 9180,
+      "hlodTriangles": null,
+      "textureMaxDimension": null,
+      "lod0Bytes": 11341624,
+      "lod1Bytes": 778040,
+      "collisionBytes": 33142,
+      "obstacleBoxes": 39
+    },
+    "violations": [
+      "hlod missing"
+    ]
+  },
+  "validation": {
+    "evidence": "evidence/panorama-p1-batch2-audit.json",
+    "ok": true,
+    "checks": null,
+    "failed": 0
+  },
+  "notes": [
+    "P1 batch2 import (task-102): legacy source copied byte-identically; legacy world-baked LOD0/LOD1 copied byte-identically; anchor transform validated against LOD0 bbox.",
+    "s = 7288.457942 is the post-P2 (task-98 arc-length reindex) station value; stationAnchor is sampled from the current full-profile at that s.",
+    "status=partial: lod0/lod1 ready; hlod missing; collision = estimated structure obstacle boxes (no ground slab).",
+    "views[] = arrival + hero (contract); legacyViews = all 5 legacy layout cameras transformed via anchor; tourExtraViewIds adds curated legacy views to the guided tour.",
+    "anchor.y === anchor.elevationM (world y is elevation); anchor is the model placement anchor, not stationAnchor."
+  ],
+  "collisionSummary": {
+    "X0": -1788,
+    "Z0": -5776,
+    "X1": -1724,
+    "Z1": -5712,
+    "nx": 32,
+    "nz": 32,
+    "blockAbove": 1000.8,
+    "blockAboveOffset": 0.8,
+    "trianglesTotal": 81062,
+    "trianglesAboveThreshold": 79106,
+    "blockedRaw": 603,
+    "carved": 107,
+    "blockedAfter": 496,
+    "obstacles": 39,
+    "proxies": 39,
+    "minRouteY": 974.4216848973532,
+    "bottom": 972.4216848973532,
+    "sRange": [
+      7282.1467800103865,
+      7351.551961945929
+    ]
+  },
+  "lod0DistanceM": null,
+  "lod0DistanceReason": null
+}

@@ -1,0 +1,941 @@
+{
+  "$comment": "W37 content-interiors — 6 interior cells, 15 free interactions + 5 visit + take/turnin + 1 quest + 18 codex + 7 items. DESIGN-LEVEL copy/anchors.",
+  "items": [
+    {
+      "id": "item.w37.tea_hongmen",
+      "name": "红门女儿茶",
+      "description": "红门茶肆的一瓮泰山女儿茶。",
+      "category": "w37-interior",
+      "designLevel": true
+    },
+    {
+      "id": "item.w37.tea_hutian",
+      "name": "壶天松萝",
+      "description": "壶天茶寮的松萝茶包。",
+      "category": "w37-interior",
+      "designLevel": true
+    },
+    {
+      "id": "item.w37.tea_yunbu",
+      "name": "云步山泉",
+      "description": "云步茶亭的一盏山泉茶。",
+      "category": "w37-interior",
+      "designLevel": true
+    },
+    {
+      "id": "item.w37.inn_note",
+      "name": "天街宿帖",
+      "description": "留了名的一纸天街宿帖。",
+      "category": "w37-interior",
+      "designLevel": true
+    },
+    {
+      "id": "item.w37.yuhuang_fu",
+      "name": "玉皇殿平安符",
+      "description": "玉皇殿香案前求的一枚平安符。",
+      "category": "w37-interior",
+      "designLevel": true
+    },
+    {
+      "id": "item.w37.rubbing",
+      "name": "唐摩崖拓片",
+      "description": "拓经书坊里亲手拓下的一张《纪泰山铭》残片。",
+      "category": "w37-interior",
+      "designLevel": true
+    },
+    {
+      "id": "item.w37.visit_rubbing",
+      "name": "五内景访帖拓本",
+      "description": "五内景行程记满，玉皇殿前盖了印。",
+      "category": "w37-interior",
+      "designLevel": true
+    }
+  ],
+  "codex": [
+    {
+      "id": "codex.w37.hongmen",
+      "name": "红门茶肆 · 泰山女儿茶",
+      "description": "一天门旁的茶肆，卖一壶泰山女儿茶。茶色清黄，入口先涩后回甘；炭炉上的水汽把「红门茶肆」四个字洇得温润。",
+      "category": "w37-interior",
+      "designLevel": true
+    },
+    {
+      "id": "codex.w37.tea",
+      "name": "泰山女儿茶",
+      "description": "泰山女儿茶，采自山麓茶园。茶汤清黄，入口微涩，回甘里带着一点松烟香；一壶下去，红门街市的喧闹便远了。",
+      "category": "w37-interior",
+      "designLevel": true
+    },
+    {
+      "id": "codex.w37.hutian",
+      "name": "壶天茶寮 · 松萝茶",
+      "description": "壶天阁前的林间茶寮，以山泉煮松萝。茶烟一起，松风便进了屋。",
+      "category": "w37-interior",
+      "designLevel": true
+    },
+    {
+      "id": "codex.w37.hutian_tea",
+      "name": "壶天松萝",
+      "description": "壶天阁的松萝茶，以山泉烹之。茶烟里有松针的清苦，也有泉水的甘冽。",
+      "category": "w37-interior",
+      "designLevel": true
+    },
+    {
+      "id": "codex.w37.hutian_spring",
+      "name": "壶天泉",
+      "description": "竹筒把崖壁上的泉水引进茶寮。泉声细而长，与松涛一起落在茶盏里。",
+      "category": "w37-interior",
+      "designLevel": true
+    },
+    {
+      "id": "codex.w37.yunbu",
+      "name": "云步茶亭 · 云步山泉",
+      "description": "云步桥头茶亭，取桥下泉水烹茶。水声从窗缝里进来，茶汤里晃着半座泰山的影子。",
+      "category": "w37-interior",
+      "designLevel": true
+    },
+    {
+      "id": "codex.w37.yunbu_spring",
+      "name": "云步山泉",
+      "description": "云步桥下的山泉，雨后最盛。取一瓢烹茶，水声就从窗缝里进了屋。",
+      "category": "w37-interior",
+      "designLevel": true
+    },
+    {
+      "id": "codex.w37.yunbu_view",
+      "name": "临瀑窗",
+      "description": "云步茶亭的临瀑窗，正对云步桥的飞瀑。水雾漫上来，窗纸都是潮的。",
+      "category": "w37-interior",
+      "designLevel": true
+    },
+    {
+      "id": "codex.w37.tianjie",
+      "name": "天街客舍 · 宿帖",
+      "description": "天街中段的一间客舍。木榻一张、炭盆一只、檐下一盏风灯。宿帖上写着：山高风大，且住为佳。",
+      "category": "w37-interior",
+      "designLevel": true
+    },
+    {
+      "id": "codex.w37.tianjie_rest",
+      "name": "天街宿帖",
+      "description": "天街客舍的宿帖：山高风大，且住为佳。留名的人里，有赶路的，也有看云的。",
+      "category": "w37-interior",
+      "designLevel": true
+    },
+    {
+      "id": "codex.w37.tianjie_lantern",
+      "name": "天街风灯",
+      "description": "天街风大，檐下的风灯却亮了一夜。灯罩上落着一层薄霜。",
+      "category": "w37-interior",
+      "designLevel": true
+    },
+    {
+      "id": "codex.w37.yuhuang",
+      "name": "玉皇殿 · 岱顶金身",
+      "description": "玉皇顶玉皇殿。金身端坐，香案上长明灯不灭；殿外就是泰山极顶的风。",
+      "category": "w37-interior",
+      "designLevel": true
+    },
+    {
+      "id": "codex.w37.yuhuang_altar",
+      "name": "玉皇殿香案",
+      "description": "玉皇殿香案，供三炷清香。殿外是泰山极顶的风，殿内是长明灯的火。",
+      "category": "w37-interior",
+      "designLevel": true
+    },
+    {
+      "id": "codex.w37.yuhuang_lamp",
+      "name": "长明灯",
+      "description": "玉皇殿的长明灯，灯花爆了一声，照亮金身的半张脸。",
+      "category": "w37-interior",
+      "designLevel": true
+    },
+    {
+      "id": "codex.w37.tangmoya",
+      "name": "拓经书坊 · 唐摩崖拓片",
+      "description": "唐摩崖下的书坊。松烟墨、宣纸、棕刷；一张《纪泰山铭》的拓片正晾在长案上。",
+      "category": "w37-interior",
+      "designLevel": true
+    },
+    {
+      "id": "codex.w37.tangmoya_rub",
+      "name": "《纪泰山铭》拓片",
+      "description": "唐摩崖《纪泰山铭》的拓片，字口清晰，墨色匀净；纸角还带着一点潮气。",
+      "category": "w37-interior",
+      "designLevel": true
+    },
+    {
+      "id": "codex.w37.tangmoya_stack",
+      "name": "碑帖架",
+      "description": "拓经书坊的碑帖架上，立着历代题刻的拓本。翻一页，便是千年的风。",
+      "category": "w37-interior",
+      "designLevel": true
+    },
+    {
+      "id": "codex.w37.quest",
+      "name": "五内景 · 山门访帖",
+      "description": "红门茶肆揭帖，壶天茶寮、云步茶亭、天街客舍逐一记行程，回玉皇殿交帖。五处内景走过，泰山的门便都推开了。",
+      "category": "w37-side-quest",
+      "designLevel": true
+    }
+  ],
+  "quests": [
+    {
+      "id": "w37.side.inners",
+      "title": "五内景 · 山门访帖",
+      "chapter": "支线 · 五内景（设计级）",
+      "description": "红门茶肆揭下访帖，过壶天茶寮、云步茶亭、天街客舍，逐处记下行程，再到玉皇殿交帖。五处内景都在门洞之后，走着进去，再走出来。",
+      "onStart": [
+        {
+          "type": "setFlag",
+          "id": "w37.side.inners.accepted"
+        }
+      ],
+      "stages": [
+        {
+          "id": "stage.w37.inners.take",
+          "title": "揭下「山门访帖」",
+          "objectives": [
+            {
+              "id": "o.w37.inners.take",
+              "kind": "interact",
+              "target": "int.w37.quest.take",
+              "description": "在红门茶肆案上揭下「山门访帖」"
+            }
+          ]
+        },
+        {
+          "id": "stage.w37.inners.visit",
+          "title": "五内景 · 逐处记行程",
+          "objectives": [
+            {
+              "id": "o.w37.inners.hongmen",
+              "kind": "interact",
+              "target": "int.w37.hongmen.visit",
+              "description": "走进「红门茶肆」，在访帖上记一笔行程"
+            },
+            {
+              "id": "o.w37.inners.hutian",
+              "kind": "interact",
+              "target": "int.w37.hutian.visit",
+              "description": "走进「壶天茶寮」，在访帖上记一笔行程"
+            },
+            {
+              "id": "o.w37.inners.yunbu",
+              "kind": "interact",
+              "target": "int.w37.yunbu.visit",
+              "description": "走进「云步茶亭」，在访帖上记一笔行程"
+            },
+            {
+              "id": "o.w37.inners.tianjie",
+              "kind": "interact",
+              "target": "int.w37.tianjie.visit",
+              "description": "走进「天街客舍」，在访帖上记一笔行程"
+            },
+            {
+              "id": "o.w37.inners.yuhuang",
+              "kind": "interact",
+              "target": "int.w37.yuhuang.visit",
+              "description": "走进「玉皇殿」，在访帖上记一笔行程"
+            }
+          ]
+        },
+        {
+          "id": "stage.w37.inners.turnin",
+          "title": "回玉皇殿交帖",
+          "objectives": [
+            {
+              "id": "o.w37.inners.turnin",
+              "kind": "interact",
+              "target": "int.w37.quest.turnin",
+              "description": "回到玉皇殿，交回山门访帖"
+            }
+          ]
+        }
+      ],
+      "onComplete": [
+        {
+          "type": "giveItem",
+          "id": "item.w37.visit_rubbing",
+          "count": 1
+        },
+        {
+          "type": "unlockCodex",
+          "id": "codex.w37.quest"
+        },
+        {
+          "type": "setFlag",
+          "id": "w37.side.inners.done"
+        },
+        {
+          "type": "addCounter",
+          "id": "w37.side.completions",
+          "count": 1
+        }
+      ],
+      "designLevel": true
+    }
+  ],
+  "interactions": [
+    {
+      "id": "int.w37.hongmen.sign",
+      "kind": "inspect",
+      "label": "红门茶肆 · 匾额",
+      "prompt": "看匾",
+      "s": 1874.6,
+      "radiusM": 4,
+      "once": true,
+      "conditions": [
+        {
+          "type": "flag",
+          "id": "w37.inside.w37-hongmen-tea"
+        }
+      ],
+      "effects": [
+        {
+          "type": "unlockCodex",
+          "id": "codex.w37.hongmen"
+        }
+      ],
+      "disabledHint": "先穿过门洞，走进「红门茶肆」内景。",
+      "percept": "do",
+      "perceptKind": "内景互动",
+      "designLevel": true
+    },
+    {
+      "id": "int.w37.hongmen.tea",
+      "kind": "use",
+      "label": "炭炉茶壶 · 泰山女儿茶",
+      "prompt": "斟一碗女儿茶",
+      "s": 1874.6,
+      "radiusM": 4,
+      "once": true,
+      "conditions": [
+        {
+          "type": "flag",
+          "id": "w37.inside.w37-hongmen-tea"
+        }
+      ],
+      "effects": [
+        {
+          "type": "unlockCodex",
+          "id": "codex.w37.tea"
+        },
+        {
+          "type": "giveItem",
+          "id": "item.w37.tea_hongmen",
+          "count": 1
+        }
+      ],
+      "disabledHint": "先穿过门洞，走进「红门茶肆」内景。",
+      "percept": "do",
+      "perceptKind": "内景互动",
+      "designLevel": true
+    },
+    {
+      "id": "int.w37.hongmen.menu",
+      "kind": "inspect",
+      "label": "茶柜上的茶牌",
+      "prompt": "看茶牌",
+      "s": 1874.6,
+      "radiusM": 4,
+      "once": true,
+      "conditions": [
+        {
+          "type": "flag",
+          "id": "w37.inside.w37-hongmen-tea"
+        }
+      ],
+      "effects": [
+        {
+          "type": "unlockCodex",
+          "id": "codex.w37.tea"
+        }
+      ],
+      "disabledHint": "先穿过门洞，走进「红门茶肆」内景。",
+      "percept": "do",
+      "perceptKind": "内景互动",
+      "designLevel": true
+    },
+    {
+      "id": "int.w37.hutian.sign",
+      "kind": "inspect",
+      "label": "壶天茶寮 · 竹匾",
+      "prompt": "看匾",
+      "s": 5457.4,
+      "radiusM": 4,
+      "once": true,
+      "conditions": [
+        {
+          "type": "flag",
+          "id": "w37.inside.w37-hutian-tea"
+        }
+      ],
+      "effects": [
+        {
+          "type": "unlockCodex",
+          "id": "codex.w37.hutian"
+        }
+      ],
+      "disabledHint": "先穿过门洞，走进「壶天茶寮」内景。",
+      "percept": "do",
+      "perceptKind": "内景互动",
+      "designLevel": true
+    },
+    {
+      "id": "int.w37.hutian.tea",
+      "kind": "use",
+      "label": "泥炉砂铫 · 松萝茶",
+      "prompt": "候一壶松萝",
+      "s": 5457.4,
+      "radiusM": 4,
+      "once": true,
+      "conditions": [
+        {
+          "type": "flag",
+          "id": "w37.inside.w37-hutian-tea"
+        }
+      ],
+      "effects": [
+        {
+          "type": "unlockCodex",
+          "id": "codex.w37.hutian_tea"
+        },
+        {
+          "type": "giveItem",
+          "id": "item.w37.tea_hutian",
+          "count": 1
+        }
+      ],
+      "disabledHint": "先穿过门洞，走进「壶天茶寮」内景。",
+      "percept": "do",
+      "perceptKind": "内景互动",
+      "designLevel": true
+    },
+    {
+      "id": "int.w37.hutian.spring",
+      "kind": "inspect",
+      "label": "竹筒引来的壶天泉",
+      "prompt": "听泉",
+      "s": 5457.4,
+      "radiusM": 4,
+      "once": true,
+      "conditions": [
+        {
+          "type": "flag",
+          "id": "w37.inside.w37-hutian-tea"
+        }
+      ],
+      "effects": [
+        {
+          "type": "unlockCodex",
+          "id": "codex.w37.hutian_spring"
+        }
+      ],
+      "disabledHint": "先穿过门洞，走进「壶天茶寮」内景。",
+      "percept": "do",
+      "perceptKind": "内景互动",
+      "designLevel": true
+    },
+    {
+      "id": "int.w37.yunbu.sign",
+      "kind": "inspect",
+      "label": "云步茶亭 · 木匾",
+      "prompt": "看匾",
+      "s": 7026,
+      "radiusM": 4,
+      "once": true,
+      "conditions": [
+        {
+          "type": "flag",
+          "id": "w37.inside.w37-yunbu-tea"
+        }
+      ],
+      "effects": [
+        {
+          "type": "unlockCodex",
+          "id": "codex.w37.yunbu"
+        }
+      ],
+      "disabledHint": "先穿过门洞，走进「云步茶亭」内景。",
+      "percept": "do",
+      "perceptKind": "内景互动",
+      "designLevel": true
+    },
+    {
+      "id": "int.w37.yunbu.tea",
+      "kind": "use",
+      "label": "石案 · 云步山泉",
+      "prompt": "饮一盏山泉",
+      "s": 7026,
+      "radiusM": 4,
+      "once": true,
+      "conditions": [
+        {
+          "type": "flag",
+          "id": "w37.inside.w37-yunbu-tea"
+        }
+      ],
+      "effects": [
+        {
+          "type": "unlockCodex",
+          "id": "codex.w37.yunbu_spring"
+        },
+        {
+          "type": "giveItem",
+          "id": "item.w37.tea_yunbu",
+          "count": 1
+        }
+      ],
+      "disabledHint": "先穿过门洞，走进「云步茶亭」内景。",
+      "percept": "do",
+      "perceptKind": "内景互动",
+      "designLevel": true
+    },
+    {
+      "id": "int.w37.yunbu.view",
+      "kind": "inspect",
+      "label": "临瀑窗 · 云步桥水声",
+      "prompt": "临窗听瀑",
+      "s": 7026,
+      "radiusM": 4,
+      "once": true,
+      "conditions": [
+        {
+          "type": "flag",
+          "id": "w37.inside.w37-yunbu-tea"
+        }
+      ],
+      "effects": [
+        {
+          "type": "unlockCodex",
+          "id": "codex.w37.yunbu_view"
+        }
+      ],
+      "disabledHint": "先穿过门洞，走进「云步茶亭」内景。",
+      "percept": "do",
+      "perceptKind": "内景互动",
+      "designLevel": true
+    },
+    {
+      "id": "int.w37.tianjie.sign",
+      "kind": "inspect",
+      "label": "天街客舍 · 门匾",
+      "prompt": "看匾",
+      "s": 8850,
+      "radiusM": 4,
+      "once": true,
+      "conditions": [
+        {
+          "type": "flag",
+          "id": "w37.inside.w37-tianjie-inn"
+        }
+      ],
+      "effects": [
+        {
+          "type": "unlockCodex",
+          "id": "codex.w37.tianjie"
+        }
+      ],
+      "disabledHint": "先穿过门洞，走进「天街客舍」内景。",
+      "percept": "do",
+      "perceptKind": "内景互动",
+      "designLevel": true
+    },
+    {
+      "id": "int.w37.tianjie.rest",
+      "kind": "use",
+      "label": "木榻 · 天街宿帖",
+      "prompt": "在宿帖上留名",
+      "s": 8850,
+      "radiusM": 4,
+      "once": true,
+      "conditions": [
+        {
+          "type": "flag",
+          "id": "w37.inside.w37-tianjie-inn"
+        }
+      ],
+      "effects": [
+        {
+          "type": "unlockCodex",
+          "id": "codex.w37.tianjie_rest"
+        },
+        {
+          "type": "giveItem",
+          "id": "item.w37.inn_note",
+          "count": 1
+        }
+      ],
+      "disabledHint": "先穿过门洞，走进「天街客舍」内景。",
+      "percept": "do",
+      "perceptKind": "内景互动",
+      "designLevel": true
+    },
+    {
+      "id": "int.w37.tianjie.lantern",
+      "kind": "inspect",
+      "label": "檐下风灯",
+      "prompt": "看灯",
+      "s": 8850,
+      "radiusM": 4,
+      "once": true,
+      "conditions": [
+        {
+          "type": "flag",
+          "id": "w37.inside.w37-tianjie-inn"
+        }
+      ],
+      "effects": [
+        {
+          "type": "unlockCodex",
+          "id": "codex.w37.tianjie_lantern"
+        }
+      ],
+      "disabledHint": "先穿过门洞，走进「天街客舍」内景。",
+      "percept": "do",
+      "perceptKind": "内景互动",
+      "designLevel": true
+    },
+    {
+      "id": "int.w37.yuhuang.sign",
+      "kind": "inspect",
+      "label": "玉皇殿 · 金匾",
+      "prompt": "瞻匾",
+      "s": 9595,
+      "radiusM": 4,
+      "once": true,
+      "conditions": [
+        {
+          "type": "flag",
+          "id": "w37.inside.w37-yuhuang-hall"
+        }
+      ],
+      "effects": [
+        {
+          "type": "unlockCodex",
+          "id": "codex.w37.yuhuang"
+        }
+      ],
+      "disabledHint": "先穿过门洞，走进「玉皇殿」内景。",
+      "percept": "do",
+      "perceptKind": "内景互动",
+      "designLevel": true
+    },
+    {
+      "id": "int.w37.yuhuang.incense",
+      "kind": "use",
+      "label": "香案 · 三炷清香",
+      "prompt": "敬一炷香",
+      "s": 9595,
+      "radiusM": 4,
+      "once": true,
+      "conditions": [
+        {
+          "type": "flag",
+          "id": "w37.inside.w37-yuhuang-hall"
+        }
+      ],
+      "effects": [
+        {
+          "type": "unlockCodex",
+          "id": "codex.w37.yuhuang_altar"
+        },
+        {
+          "type": "giveItem",
+          "id": "item.w37.yuhuang_fu",
+          "count": 1
+        }
+      ],
+      "disabledHint": "先穿过门洞，走进「玉皇殿」内景。",
+      "percept": "do",
+      "perceptKind": "内景互动",
+      "designLevel": true
+    },
+    {
+      "id": "int.w37.yuhuang.lamp",
+      "kind": "inspect",
+      "label": "长明灯",
+      "prompt": "看灯",
+      "s": 9595,
+      "radiusM": 4,
+      "once": true,
+      "conditions": [
+        {
+          "type": "flag",
+          "id": "w37.inside.w37-yuhuang-hall"
+        }
+      ],
+      "effects": [
+        {
+          "type": "unlockCodex",
+          "id": "codex.w37.yuhuang_lamp"
+        }
+      ],
+      "disabledHint": "先穿过门洞，走进「玉皇殿」内景。",
+      "percept": "do",
+      "perceptKind": "内景互动",
+      "designLevel": true
+    },
+    {
+      "id": "int.w37.tangmoya.sign",
+      "kind": "inspect",
+      "label": "拓经书坊 · 木匾",
+      "prompt": "看匾",
+      "s": 9343,
+      "radiusM": 4,
+      "once": true,
+      "conditions": [
+        {
+          "type": "flag",
+          "id": "w37.inside.w37-tangmoya-study"
+        }
+      ],
+      "effects": [
+        {
+          "type": "unlockCodex",
+          "id": "codex.w37.tangmoya"
+        }
+      ],
+      "disabledHint": "先穿过门洞，走进「拓经书坊」内景。",
+      "percept": "do",
+      "perceptKind": "内景互动",
+      "designLevel": true
+    },
+    {
+      "id": "int.w37.tangmoya.rub",
+      "kind": "use",
+      "label": "拓印案 · 棕刷与宣纸",
+      "prompt": "试拓一张",
+      "s": 9343,
+      "radiusM": 4,
+      "once": true,
+      "conditions": [
+        {
+          "type": "flag",
+          "id": "w37.inside.w37-tangmoya-study"
+        }
+      ],
+      "effects": [
+        {
+          "type": "unlockCodex",
+          "id": "codex.w37.tangmoya_rub"
+        },
+        {
+          "type": "giveItem",
+          "id": "item.w37.rubbing",
+          "count": 1
+        }
+      ],
+      "disabledHint": "先穿过门洞，走进「拓经书坊」内景。",
+      "percept": "do",
+      "perceptKind": "内景互动",
+      "designLevel": true
+    },
+    {
+      "id": "int.w37.tangmoya.stack",
+      "kind": "inspect",
+      "label": "碑帖架 · 《纪泰山铭》",
+      "prompt": "翻碑帖",
+      "s": 9343,
+      "radiusM": 4,
+      "once": true,
+      "conditions": [
+        {
+          "type": "flag",
+          "id": "w37.inside.w37-tangmoya-study"
+        }
+      ],
+      "effects": [
+        {
+          "type": "unlockCodex",
+          "id": "codex.w37.tangmoya_stack"
+        }
+      ],
+      "disabledHint": "先穿过门洞，走进「拓经书坊」内景。",
+      "percept": "do",
+      "perceptKind": "内景互动",
+      "designLevel": true
+    },
+    {
+      "id": "int.w37.hongmen.visit",
+      "kind": "inspect",
+      "label": "山门访帖 · 红门茶肆 行程",
+      "prompt": "在访帖上记一笔",
+      "s": 1874.6,
+      "radiusM": 4,
+      "once": true,
+      "conditions": [
+        {
+          "type": "flag",
+          "id": "w37.inside.w37-hongmen-tea"
+        },
+        {
+          "type": "quest",
+          "questId": "w37.side.inners",
+          "status": "active",
+          "stage": 1
+        }
+      ],
+      "disabledHint": "先在红门茶肆揭下「山门访帖」，再来逐处记行程。",
+      "percept": "do",
+      "perceptKind": "支线互动",
+      "designLevel": true
+    },
+    {
+      "id": "int.w37.hutian.visit",
+      "kind": "inspect",
+      "label": "山门访帖 · 壶天茶寮 行程",
+      "prompt": "在访帖上记一笔",
+      "s": 5457.4,
+      "radiusM": 4,
+      "once": true,
+      "conditions": [
+        {
+          "type": "flag",
+          "id": "w37.inside.w37-hutian-tea"
+        },
+        {
+          "type": "quest",
+          "questId": "w37.side.inners",
+          "status": "active",
+          "stage": 1
+        }
+      ],
+      "disabledHint": "先在红门茶肆揭下「山门访帖」，再来逐处记行程。",
+      "percept": "do",
+      "perceptKind": "支线互动",
+      "designLevel": true
+    },
+    {
+      "id": "int.w37.yunbu.visit",
+      "kind": "inspect",
+      "label": "山门访帖 · 云步茶亭 行程",
+      "prompt": "在访帖上记一笔",
+      "s": 7026,
+      "radiusM": 4,
+      "once": true,
+      "conditions": [
+        {
+          "type": "flag",
+          "id": "w37.inside.w37-yunbu-tea"
+        },
+        {
+          "type": "quest",
+          "questId": "w37.side.inners",
+          "status": "active",
+          "stage": 1
+        }
+      ],
+      "disabledHint": "先在红门茶肆揭下「山门访帖」，再来逐处记行程。",
+      "percept": "do",
+      "perceptKind": "支线互动",
+      "designLevel": true
+    },
+    {
+      "id": "int.w37.tianjie.visit",
+      "kind": "inspect",
+      "label": "山门访帖 · 天街客舍 行程",
+      "prompt": "在访帖上记一笔",
+      "s": 8850,
+      "radiusM": 4,
+      "once": true,
+      "conditions": [
+        {
+          "type": "flag",
+          "id": "w37.inside.w37-tianjie-inn"
+        },
+        {
+          "type": "quest",
+          "questId": "w37.side.inners",
+          "status": "active",
+          "stage": 1
+        }
+      ],
+      "disabledHint": "先在红门茶肆揭下「山门访帖」，再来逐处记行程。",
+      "percept": "do",
+      "perceptKind": "支线互动",
+      "designLevel": true
+    },
+    {
+      "id": "int.w37.yuhuang.visit",
+      "kind": "inspect",
+      "label": "山门访帖 · 玉皇殿 行程",
+      "prompt": "在访帖上记一笔",
+      "s": 9595,
+      "radiusM": 4,
+      "once": true,
+      "conditions": [
+        {
+          "type": "flag",
+          "id": "w37.inside.w37-yuhuang-hall"
+        },
+        {
+          "type": "quest",
+          "questId": "w37.side.inners",
+          "status": "active",
+          "stage": 1
+        }
+      ],
+      "disabledHint": "先在红门茶肆揭下「山门访帖」，再来逐处记行程。",
+      "percept": "do",
+      "perceptKind": "支线互动",
+      "designLevel": true
+    },
+    {
+      "id": "int.w37.quest.take",
+      "kind": "inspect",
+      "label": "红门茶肆 · 案上的山门访帖",
+      "prompt": "揭下「山门访帖」",
+      "s": 1874.6,
+      "radiusM": 4,
+      "once": true,
+      "conditions": [
+        {
+          "type": "flag",
+          "id": "w37.inside.w37-hongmen-tea"
+        },
+        {
+          "type": "quest",
+          "questId": "w37.side.inners",
+          "status": "notStarted"
+        }
+      ],
+      "disabledHint": "先走进红门茶肆，案上有一封访帖。",
+      "effects": [
+        {
+          "type": "startQuest",
+          "questId": "w37.side.inners"
+        }
+      ],
+      "percept": "do",
+      "perceptKind": "支线接取",
+      "designLevel": true
+    },
+    {
+      "id": "int.w37.quest.turnin",
+      "kind": "inspect",
+      "label": "玉皇殿 · 交回山门访帖",
+      "prompt": "交回访帖",
+      "s": 9595,
+      "radiusM": 4,
+      "once": true,
+      "conditions": [
+        {
+          "type": "flag",
+          "id": "w37.inside.w37-yuhuang-hall"
+        },
+        {
+          "type": "quest",
+          "questId": "w37.side.inners",
+          "status": "active",
+          "stage": 2
+        }
+      ],
+      "disabledHint": "先把五处内景的行程都记全，再回玉皇殿交帖。",
+      "percept": "do",
+      "perceptKind": "支线交付",
+      "designLevel": true
+    }
+  ]
+}

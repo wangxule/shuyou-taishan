@@ -1,0 +1,847 @@
+{
+ "schemaVersion": "w37-interiors-design-1",
+ "title": "W37 content-interiors — 5+1 可进 hero 内景 design (sites / rooms / content)",
+ "generator": "scripts/build-w37-interiors.mjs (W37 task-154 content-interiors)",
+ "designLevel": true,
+ "note": "DESIGN-LEVEL: site anchors (hostS/side/lateralM) are chosen from the full-profile arc axis and union collision clearance; room dimensions, furniture, copy and codex are project-original design content. Not surveyed. World geometry except the 5+1 interior cells is untouched.",
+ "defaults": {
+  "room": {
+   "widthM": 4.4,
+   "depthM": 5.6,
+   "wallM": 0.34,
+   "wallHeightM": 3.2,
+   "doorWidthM": 1.4,
+   "doorHeightM": 2.3,
+   "ceilingM": 0.18,
+   "roofRiseM": 1.45,
+   "overhangM": 0.38
+  },
+  "trigger": {
+   "loadRadiusM": 16,
+   "unloadRadiusM": 24,
+   "insideMarginM": 0.8
+  },
+  "hostRouteId": "full"
+ },
+ "interiors": [
+  {
+   "id": "w37-hongmen-tea",
+   "name": "红门茶肆",
+   "shortName": "红门茶肆",
+   "title": "红门茶肆 · 内景",
+   "heroArea": "红门街市",
+   "stationId": "yitianmen",
+   "stationName": "一天门·孔子登临处",
+   "hostS": 1874.6,
+   "side": -1,
+   "lateralM": 2.2,
+   "theme": "teahouse",
+   "palette": "hongmen",
+   "description": "一天门旁、红门街市尽头的一间茶肆。推门见案，炭炉上坐着一壶泰山女儿茶。",
+   "interiorMood": "木梁低垂，茶烟暖红；窗纸外是一天门的人声。",
+   "doorLabel": "红门茶肆",
+   "plaque": "红门茶肆",
+   "nearby": "一天门坊 / 红门宫",
+   "interiorNote": "内景 · 红门街市茶肆（W37 设计级）",
+   "audio": {
+    "ambienceSummary": "茶肆人声 · 炭火细响"
+   },
+   "furniture": [
+    {
+     "id": "counter",
+     "kind": "counter",
+     "a": [
+      -1.8,
+      -1.18
+     ],
+     "b": [
+      1.35,
+      3.45
+     ],
+     "h": 0.98,
+     "tone": "wood",
+     "label": "茶柜"
+    },
+    {
+     "id": "backshelf",
+     "kind": "shelf",
+     "a": [
+      -1.84,
+      1.84
+     ],
+     "b": [
+      4.9,
+      5.24
+     ],
+     "h": 2.2,
+     "tone": "wood",
+     "label": "茶罐架"
+    },
+    {
+     "id": "teatable",
+     "kind": "table",
+     "a": [
+      0.2,
+      1.15
+     ],
+     "b": [
+      2.1,
+      3.05
+     ],
+     "h": 0.62,
+     "tone": "wood",
+     "label": "茶案"
+    },
+    {
+     "id": "stoolL",
+     "kind": "stool",
+     "a": [
+      -0.15,
+      0.2
+     ],
+     "b": [
+      2.42,
+      2.77
+     ],
+     "h": 0.42,
+     "tone": "wood",
+     "label": "茶凳"
+    },
+    {
+     "id": "stoolR",
+     "kind": "stool",
+     "a": [
+      1.15,
+      1.5
+     ],
+     "b": [
+      2.42,
+      2.77
+     ],
+     "h": 0.42,
+     "tone": "wood",
+     "label": "茶凳"
+    },
+    {
+     "id": "sidebench",
+     "kind": "bench",
+     "a": [
+      1.35,
+      1.82
+     ],
+     "b": [
+      3.6,
+      4.7
+     ],
+     "h": 0.45,
+     "tone": "wood",
+     "label": "长凳"
+    }
+   ],
+   "content": {
+    "codex": {
+     "name": "红门茶肆 · 泰山女儿茶",
+     "category": "w37-interior",
+     "description": "一天门旁的茶肆，卖一壶泰山女儿茶。茶色清黄，入口先涩后回甘；炭炉上的水汽把「红门茶肆」四个字洇得温润。"
+    },
+    "interact": [
+     {
+      "key": "sign",
+      "kind": "inspect",
+      "label": "红门茶肆 · 匾额",
+      "prompt": "看匾",
+      "codex": "codex.w37.hongmen"
+     },
+     {
+      "key": "tea",
+      "kind": "use",
+      "label": "炭炉茶壶 · 泰山女儿茶",
+      "prompt": "斟一碗女儿茶",
+      "item": "item.w37.tea_hongmen",
+      "codex": "codex.w37.tea"
+     },
+     {
+      "key": "menu",
+      "kind": "inspect",
+      "label": "茶柜上的茶牌",
+      "prompt": "看茶牌",
+      "codex": "codex.w37.tea"
+     }
+    ],
+    "hear": {
+     "label": "茶肆人声 · 炭火与壶鸣",
+     "text": "帘外一天门人声往来，帘内炭火细细地响，壶嘴冒着白气。"
+    },
+    "quest": {
+     "takeKey": "visa",
+     "visitKey": "visit"
+    }
+   },
+   "note": "site re-selected by strict union-surface map (near 天阶坊, s=1874.6 side=-1 d=2.2; 1 step + stone plinth because the room ground varies 0.93 m). W49 P1b (2026-12-22): hongmen union room ground became 239.67 -> 15cm step-up lip became a hard block (step-up landing normal 0.56 < 0.6428). Collision: threshold step replaced by an ~18 deg ramp (step top 240.30 -> floorY 240.45 over b -1.5..-0.9); visual step unchanged.",
+   "rampStep": true
+  },
+  {
+   "id": "w37-hutian-tea",
+   "name": "壶天茶寮",
+   "shortName": "壶天茶寮",
+   "title": "壶天茶寮 · 内景",
+   "heroArea": "松石溪桥",
+   "stationId": "hutian",
+   "stationName": "壶天阁",
+   "hostS": 5457.4,
+   "side": -1,
+   "lateralM": 2.2,
+   "theme": "teahouse",
+   "palette": "hutian",
+   "description": "壶天阁前一间林间茶寮。松针落在檐角，山泉煮松萝。",
+   "interiorMood": "竹木本色，茶烟与松风；壶天石壁仿佛就在墙外。",
+   "doorLabel": "壶天茶寮",
+   "plaque": "壶天茶寮",
+   "nearby": "壶天阁 / 回马岭",
+   "interiorNote": "内景 · 松石溪桥茶寮（W37 设计级）",
+   "audio": {
+    "ambienceSummary": "松风 · 山泉 · 茶炉"
+   },
+   "furniture": [
+    {
+     "id": "counter",
+     "kind": "counter",
+     "a": [
+      1.28,
+      1.82
+     ],
+     "b": [
+      1.5,
+      3.9
+     ],
+     "h": 0.95,
+     "tone": "wood",
+     "label": "松萝茶柜"
+    },
+    {
+     "id": "backshelf",
+     "kind": "shelf",
+     "a": [
+      -1.84,
+      1.84
+     ],
+     "b": [
+      4.9,
+      5.24
+     ],
+     "h": 2,
+     "tone": "wood",
+     "label": "药草架"
+    },
+    {
+     "id": "teatable",
+     "kind": "table",
+     "a": [
+      -1.1,
+      -0.2
+     ],
+     "b": [
+      2.3,
+      3.2
+     ],
+     "h": 0.6,
+     "tone": "wood",
+     "label": "松木茶案"
+    },
+    {
+     "id": "stool1",
+     "kind": "stool",
+     "a": [
+      -1.55,
+      -1.2
+     ],
+     "b": [
+      2.55,
+      2.9
+     ],
+     "h": 0.42,
+     "tone": "wood",
+     "label": "茶凳"
+    },
+    {
+     "id": "stove",
+     "kind": "stove",
+     "a": [
+      -0.95,
+      -0.35
+     ],
+     "b": [
+      0.55,
+      1.15
+     ],
+     "h": 0.72,
+     "tone": "stone",
+     "label": "泥炉"
+    }
+   ],
+   "content": {
+    "codex": {
+     "name": "壶天茶寮 · 松萝茶",
+     "category": "w37-interior",
+     "description": "壶天阁前的林间茶寮，以山泉煮松萝。茶烟一起，松风便进了屋。"
+    },
+    "interact": [
+     {
+      "key": "sign",
+      "kind": "inspect",
+      "label": "壶天茶寮 · 竹匾",
+      "prompt": "看匾",
+      "codex": "codex.w37.hutian"
+     },
+     {
+      "key": "tea",
+      "kind": "use",
+      "label": "泥炉砂铫 · 松萝茶",
+      "prompt": "候一壶松萝",
+      "item": "item.w37.tea_hutian",
+      "codex": "codex.w37.hutian_tea"
+     },
+     {
+      "key": "spring",
+      "kind": "inspect",
+      "label": "竹筒引来的壶天泉",
+      "prompt": "听泉",
+      "codex": "codex.w37.hutian_spring"
+     }
+    ],
+    "hear": {
+     "label": "松风 · 壶天泉水声",
+     "text": "竹筒里的泉水滴进石缸，一声一声，配着窗外松涛。"
+    },
+    "quest": {
+     "takeKey": "visa",
+     "visitKey": "visit"
+    }
+   },
+   "note": "site re-selected by strict union-surface map with dense approach probes: s=5457.4 side=+1 d=2.2 (flat .88 -> stone plinth, no step). W49 P1: relocated to the west (side -1) side of the same host s (5457.4) after the 壶天阁 site-first shift overlapped the old east-side room; design-level site re-solve."
+  },
+  {
+   "id": "w37-yunbu-tea",
+   "name": "云步茶亭",
+   "shortName": "云步茶亭",
+   "title": "云步茶亭 · 内景",
+   "heroArea": "松石溪桥",
+   "stationId": "yunbuqiao",
+   "stationName": "云步桥",
+   "hostS": 7026,
+   "side": 1,
+   "lateralM": 2.2,
+   "theme": "teahouse",
+   "palette": "yunbu",
+   "description": "云步桥头一间小茶亭，窗外是云步桥的飞瀑。茶汤里映着山色。",
+   "interiorMood": "临崖小榭，半边朝山；石案上摆着一碗云步山泉。",
+   "doorLabel": "云步茶亭",
+   "plaque": "云步茶亭",
+   "nearby": "云步桥 / 五大夫松",
+   "interiorNote": "内景 · 云步桥头茶亭（W37 设计级）",
+   "audio": {
+    "ambienceSummary": "瀑布远响 · 松风 · 茶盏"
+   },
+   "furniture": [
+    {
+     "id": "counter",
+     "kind": "counter",
+     "a": [
+      -1.8,
+      -1.22
+     ],
+     "b": [
+      1,
+      2.8
+     ],
+     "h": 0.95,
+     "tone": "stone",
+     "label": "云步茶台"
+    },
+    {
+     "id": "benches",
+     "kind": "bench",
+     "a": [
+      0.75,
+      1.8
+     ],
+     "b": [
+      3.8,
+      4.6
+     ],
+     "h": 0.45,
+     "tone": "wood",
+     "label": "观瀑长凳"
+    },
+    {
+     "id": "teatable",
+     "kind": "table",
+     "a": [
+      -0.7,
+      0.15
+     ],
+     "b": [
+      2.6,
+      3.5
+     ],
+     "h": 0.62,
+     "tone": "stone",
+     "label": "石茶案"
+    },
+    {
+     "id": "stool",
+     "kind": "stool",
+     "a": [
+      -0.9,
+      -0.55
+     ],
+     "b": [
+      3.95,
+      4.3
+     ],
+     "h": 0.42,
+     "tone": "stone",
+     "label": "石鼓凳"
+    }
+   ],
+   "content": {
+    "codex": {
+     "name": "云步茶亭 · 云步山泉",
+     "category": "w37-interior",
+     "description": "云步桥头茶亭，取桥下泉水烹茶。水声从窗缝里进来，茶汤里晃着半座泰山的影子。"
+    },
+    "interact": [
+     {
+      "key": "sign",
+      "kind": "inspect",
+      "label": "云步茶亭 · 木匾",
+      "prompt": "看匾",
+      "codex": "codex.w37.yunbu"
+     },
+     {
+      "key": "tea",
+      "kind": "use",
+      "label": "石案 · 云步山泉",
+      "prompt": "饮一盏山泉",
+      "item": "item.w37.tea_yunbu",
+      "codex": "codex.w37.yunbu_spring"
+     },
+     {
+      "key": "view",
+      "kind": "inspect",
+      "label": "临瀑窗 · 云步桥水声",
+      "prompt": "临窗听瀑",
+      "codex": "codex.w37.yunbu_view"
+     }
+    ],
+    "hear": {
+     "label": "云步桥瀑布 · 茶盏轻响",
+     "text": "窗外云步桥的去水声一阵紧一阵松，茶盏在石案上跟着轻轻发颤。"
+    },
+    "quest": {
+     "takeKey": "visa",
+     "visitKey": "visit"
+    }
+   }
+  },
+  {
+   "id": "w37-tianjie-inn",
+   "name": "天街客舍",
+   "shortName": "天街客舍",
+   "title": "天街客舍 · 内景",
+   "heroArea": "天门天街",
+   "stationId": "tianjie",
+   "stationName": "天街",
+   "hostS": 8850,
+   "side": -1,
+   "lateralM": 2.2,
+   "theme": "inn",
+   "palette": "tianjie",
+   "description": "天街中段的一间客舍。风大，灯暖；赶路的人在这里歇脚，饮一碗热汤。",
+   "interiorMood": "红漆木榻、暖灯一盏；窗外天街风声与远处人语。",
+   "doorLabel": "天街客舍",
+   "plaque": "天街客舍",
+   "nearby": "天街 / 南天门",
+   "interiorNote": "内景 · 天门天街客舍（W37 设计级）",
+   "audio": {
+    "ambienceSummary": "天街风声 · 檐铃 · 炉火"
+   },
+   "furniture": [
+    {
+     "id": "bed",
+     "kind": "bed",
+     "a": [
+      -1.8,
+      -0.62
+     ],
+     "b": [
+      3.55,
+      5.2
+     ],
+     "h": 0.52,
+     "tone": "wood",
+     "label": "木榻"
+    },
+    {
+     "id": "table",
+     "kind": "table",
+     "a": [
+      0.45,
+      1.25
+     ],
+     "b": [
+      1.85,
+      2.65
+     ],
+     "h": 0.6,
+     "tone": "wood",
+     "label": "木案"
+    },
+    {
+     "id": "chest",
+     "kind": "chest",
+     "a": [
+      -1.8,
+      -1.1
+     ],
+     "b": [
+      0.95,
+      1.75
+     ],
+     "h": 0.68,
+     "tone": "wood",
+     "label": "行囊木箱"
+    },
+    {
+     "id": "shelf",
+     "kind": "shelf",
+     "a": [
+      1.3,
+      1.84
+     ],
+     "b": [
+      3.5,
+      5.1
+     ],
+     "h": 1.9,
+     "tone": "wood",
+     "label": "灯盏架"
+    },
+    {
+     "id": "stove",
+     "kind": "stove",
+     "a": [
+      0.55,
+      1.05
+     ],
+     "b": [
+      0.6,
+      1.1
+     ],
+     "h": 0.66,
+     "tone": "stone",
+     "label": "炭盆"
+    }
+   ],
+   "content": {
+    "codex": {
+     "name": "天街客舍 · 宿帖",
+     "category": "w37-interior",
+     "description": "天街中段的一间客舍。木榻一张、炭盆一只、檐下一盏风灯。宿帖上写着：山高风大，且住为佳。"
+    },
+    "interact": [
+     {
+      "key": "sign",
+      "kind": "inspect",
+      "label": "天街客舍 · 门匾",
+      "prompt": "看匾",
+      "codex": "codex.w37.tianjie"
+     },
+     {
+      "key": "rest",
+      "kind": "use",
+      "label": "木榻 · 天街宿帖",
+      "prompt": "在宿帖上留名",
+      "item": "item.w37.inn_note",
+      "codex": "codex.w37.tianjie_rest"
+     },
+     {
+      "key": "lantern",
+      "kind": "inspect",
+      "label": "檐下风灯",
+      "prompt": "看灯",
+      "codex": "codex.w37.tianjie_lantern"
+     }
+    ],
+    "hear": {
+     "label": "天街风声 · 檐铃",
+     "text": "风从天街口灌进来，檐铃响成一片；炭盆里噼啪轻响。"
+    },
+    "quest": {
+     "takeKey": "visa",
+     "visitKey": "visit"
+    }
+   }
+  },
+  {
+   "id": "w37-yuhuang-hall",
+   "name": "玉皇殿",
+   "shortName": "玉皇殿",
+   "title": "玉皇殿 · 内景",
+   "heroArea": "岱顶",
+   "stationId": "yuhuangding",
+   "stationName": "玉皇顶",
+   "hostS": 9595,
+   "side": -1,
+   "lateralM": 2.2,
+   "theme": "shrine",
+   "palette": "yuhuang",
+   "description": "玉皇顶上的玉皇殿。殿门一开，金身、香案、长明灯都在眼前。",
+   "interiorMood": "金瓦朱柱，香烟缭绕；长明灯把殿内照成一片暖金。",
+   "doorLabel": "玉皇殿",
+   "plaque": "玉皇殿",
+   "nearby": "玉皇顶 / 五岳独尊",
+   "interiorNote": "内景 · 岱顶玉皇殿（W37 设计级）",
+   "audio": {
+    "ambienceSummary": "殿内钟磬 · 香烟 · 山风"
+   },
+   "furniture": [
+    {
+     "id": "altar",
+     "kind": "altar",
+     "a": [
+      -1.25,
+      1.25
+     ],
+     "b": [
+      4,
+      5.2
+     ],
+     "h": 0.92,
+     "tone": "gold",
+     "label": "香案"
+    },
+    {
+     "id": "statue",
+     "kind": "statue",
+     "a": [
+      -0.55,
+      0.55
+     ],
+     "b": [
+      4.35,
+      5.15
+     ],
+     "h": 1.75,
+     "tone": "gold",
+     "label": "玉皇金身座"
+    },
+    {
+     "id": "censer",
+     "kind": "censer",
+     "a": [
+      -0.32,
+      0.32
+     ],
+     "b": [
+      2.9,
+      3.54
+     ],
+     "h": 0.72,
+     "tone": "bronze",
+     "label": "铜香炉"
+    },
+    {
+     "id": "pillarL",
+     "kind": "pillar",
+     "a": [
+      -1.62,
+      -1.28
+     ],
+     "b": [
+      2.3,
+      2.64
+     ],
+     "h": 3.05,
+     "tone": "red",
+     "label": "朱柱"
+    },
+    {
+     "id": "pillarR",
+     "kind": "pillar",
+     "a": [
+      1.28,
+      1.62
+     ],
+     "b": [
+      2.3,
+      2.64
+     ],
+     "h": 3.05,
+     "tone": "red",
+     "label": "朱柱"
+    }
+   ],
+   "content": {
+    "codex": {
+     "name": "玉皇殿 · 岱顶金身",
+     "category": "w37-interior",
+     "description": "玉皇顶玉皇殿。金身端坐，香案上长明灯不灭；殿外就是泰山极顶的风。"
+    },
+    "interact": [
+     {
+      "key": "sign",
+      "kind": "inspect",
+      "label": "玉皇殿 · 金匾",
+      "prompt": "瞻匾",
+      "codex": "codex.w37.yuhuang"
+     },
+     {
+      "key": "incense",
+      "kind": "use",
+      "label": "香案 · 三炷清香",
+      "prompt": "敬一炷香",
+      "item": "item.w37.yuhuang_fu",
+      "codex": "codex.w37.yuhuang_altar"
+     },
+     {
+      "key": "lamp",
+      "kind": "inspect",
+      "label": "长明灯",
+      "prompt": "看灯",
+      "codex": "codex.w37.yuhuang_lamp"
+     }
+    ],
+    "hear": {
+     "label": "殿内钟磬 · 长明灯花",
+     "text": "殿内极静，只有灯花轻爆，遥遥传来一声钟磬。"
+    },
+    "quest": {
+     "takeKey": "visa",
+     "visitKey": "visit"
+    }
+   }
+  },
+  {
+   "id": "w37-tangmoya-study",
+   "name": "拓经书坊",
+   "shortName": "拓经书坊",
+   "title": "唐摩崖 · 拓经书坊 · 内景",
+   "heroArea": "岱顶",
+   "stationId": "tangmoya",
+   "stationName": "唐摩崖",
+   "hostS": 9343,
+   "side": 1,
+   "lateralM": 2.2,
+   "theme": "study",
+   "palette": "tangmoya",
+   "description": "唐摩崖下的一间拓经书坊。墨香、纸香、碑帖堆满木架，案上摊着半张未干的拓片。",
+   "interiorMood": "素墙纸窗，松烟墨香；木架上立着唐摩崖的碑帖。",
+   "doorLabel": "拓经书坊",
+   "plaque": "拓经书坊",
+   "nearby": "唐摩崖 / 五岳独尊",
+   "interiorNote": "内景 · 唐摩崖拓经书坊（W37 设计级）",
+   "audio": {
+    "ambienceSummary": "纸墨案声 · 山风入窗"
+   },
+   "furniture": [
+    {
+     "id": "desk",
+     "kind": "desk",
+     "a": [
+      0.55,
+      1.82
+     ],
+     "b": [
+      2.2,
+      3.05
+     ],
+     "h": 0.8,
+     "tone": "wood",
+     "label": "拓印案"
+    },
+    {
+     "id": "rubbingtable",
+     "kind": "table",
+     "a": [
+      -1.8,
+      -0.72
+     ],
+     "b": [
+      3.7,
+      5.05
+     ],
+     "h": 0.8,
+     "tone": "wood",
+     "label": "晾拓长案"
+    },
+    {
+     "id": "rack",
+     "kind": "shelf",
+     "a": [
+      -1.84,
+      1.84
+     ],
+     "b": [
+      4.95,
+      5.24
+     ],
+     "h": 2.15,
+     "tone": "wood",
+     "label": "碑帖架"
+    },
+    {
+     "id": "inkstone",
+     "kind": "stool",
+     "a": [
+      -0.05,
+      0.3
+     ],
+     "b": [
+      2.45,
+      2.8
+     ],
+     "h": 0.42,
+     "tone": "stone",
+     "label": "墨凳"
+    }
+   ],
+   "content": {
+    "codex": {
+     "name": "拓经书坊 · 唐摩崖拓片",
+     "category": "w37-interior",
+     "description": "唐摩崖下的书坊。松烟墨、宣纸、棕刷；一张《纪泰山铭》的拓片正晾在长案上。"
+    },
+    "interact": [
+     {
+      "key": "sign",
+      "kind": "inspect",
+      "label": "拓经书坊 · 木匾",
+      "prompt": "看匾",
+      "codex": "codex.w37.tangmoya"
+     },
+     {
+      "key": "rub",
+      "kind": "use",
+      "label": "拓印案 · 棕刷与宣纸",
+      "prompt": "试拓一张",
+      "item": "item.w37.rubbing",
+      "codex": "codex.w37.tangmoya_rub"
+     },
+     {
+      "key": "stack",
+      "kind": "inspect",
+      "label": "碑帖架 · 《纪泰山铭》",
+      "prompt": "翻碑帖",
+      "codex": "codex.w37.tangmoya_stack"
+     }
+    ],
+    "hear": {
+     "label": "纸墨案声 · 山风入窗",
+     "text": "棕刷在宣纸上沙沙地走，檐外的山风翻了一页碑帖。"
+    },
+    "quest": null
+   }
+  }
+ ]
+}

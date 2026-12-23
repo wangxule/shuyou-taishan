@@ -1,0 +1,609 @@
+{
+  "schemaVersion": "b1-overpass-disposition-1",
+  "generatedAt": "2026-12-22T10:47:32.406Z",
+  "author": "pano-b1-refreeze (task-92)",
+  "task": "task-92",
+  "title": "B1 G3 - 19-zone disposition register for the original topmost scan: closed by candidate rework (no owner waiver)",
+  "readOnly": true,
+  "status": "closed-by-candidate-rework",
+  "scope": "S14 (task-92 pano-b1-refreeze): re-bound after the M22 stairs visual upgrade and panorama P0 contract (world contentHash deb17775e7544583 / sha fc28790c...; geometry/collision/nav unchanged; after-bypass re-scan re-run 0/0; G4 visual re-audit 10/10). Per-zone disposition for the 19 original topmost zones (738 flagged rows, pre-bypass source-s scan). Replaces an owner waiver: after candidate rework the current after-bypass re-scan reports 0 flagged points / 0 zones. This register is a disposition record only; candidate decisions remain candidate-pending-field-validation / designed. S11 (task-54 B4 canonical cutover): same 66-cell full visual / geometry re-bound to world contentHash 42aded411afd8f0d. S8 (task-52 B2 S4 canonical): the 66-cell full visual is re-lofted from generated/full-profile.json and afterbypass.visualTopmost is now computed: walkable-band topmost 0 flagged / 0 zones; whole-13-col scan discloses 6 high samples / 1 cross-leg shoulder-overlap zone (s 9096.6-9100.6; G2 min non-local approach rows 12230<->12340 d 6.734 m).",
+  "binding": {
+    "snapshotKey": "S14-pano-m22-4997064cd74b8e0d",
+    "fullProfileSha256": "2ad6f730da7c47acd60d9c71b2e78f45b7c91f717ffee3d4204a6ef395ac59cd",
+    "fullProfileBytes": 3712988,
+    "worldV2Sha256": "e3bb50e0d4cd00361419b9d9ebe7bcccb50e6115d10815655b8cf6140a5846a3",
+    "worldV2ContentHash": "4997064cd74b8e0d",
+    "dataRepairsSha256": "c221f9611e1f90aa5ce9727754a48cbb5906f179b202d15e5ff8c5b660bb6f67",
+    "afterBypassAuditSha256": "6bda941929377c3f67d425862902e3b2537637e8ee9374944f20ce81198724d4",
+    "topmostCulpritsSha256": "8db5adeb69d7ddcf3705ac968969ddd18b1f5e96f464236975019c0cb757868a",
+    "g2TopologyAuditSha256": "7105719a93be2a99454748ce4bfafbffdd96d824574439f7332c0d1409bc40fb"
+  },
+  "originalScan": {
+    "path": "world-src/route-audit/topmost-culprits.json",
+    "schemaVersion": "route-topmost-culprits-2",
+    "generatedAt": "2026-12-19T06:54:49.680Z",
+    "sha256": "8db5adeb69d7ddcf3705ac968969ddd18b1f5e96f464236975019c0cb757868a",
+    "flaggedRows": 738,
+    "zones": 19,
+    "maxExcessM": 69.22,
+    "sDomain": "source-s (pre-arc-reparam; decision fromS/toS share this domain)"
+  },
+  "currentAfterBypass": {
+    "path": "world-src/route-audit/after-bypass-audit.json",
+    "sha256": "6bda941929377c3f67d425862902e3b2537637e8ee9374944f20ce81198724d4",
+    "generatedAt": "2026-12-22T10:46:28.556Z",
+    "flaggedPoints": 0,
+    "flagged": 0,
+    "zones": 0,
+    "probes": [
+      -0.75,
+      -0.32,
+      0,
+      0.32,
+      0.75
+    ],
+    "geometry": {
+      "rows": 22246,
+      "sMax": 9887.018595794769
+    }
+  },
+  "dispositionSummary": {
+    "total": 19,
+    "closedByCandidateRework": 19,
+    "ownerWaivers": 0,
+    "bridgeOverpassAccepted": 0,
+    "allZonesOverlappedByActiveCandidateDecision": true,
+    "distinctCandidateDecisions": 15
+  },
+  "ownerWaiver": null,
+  "evidence": [
+    "world-src/route-audit/topmost-culprits.json",
+    "world-src/route-audit/topmost-rows.json",
+    "world-src/route-audit/after-bypass-audit.json",
+    "world-src/decisions/data-repairs.json",
+    "public/data/generated/full-profile.json",
+    "public/data/world.v2.json",
+    "world-src/route-audit/g2-topology-audit.json",
+    "docs/plans/B1-gate-closure.md"
+  ],
+  "limitations": [
+    "Candidate-only disposition: all cited candidate decisions are candidate-pending-field-validation / confidence designed; no decision was accepted and no owner signature is claimed.",
+    "Original topmost scan (738 flagged rows / 19 zones) is a pre-bypass scan over the 312,984-tri v4 visual geometry. S8 (task-52 B2 S4 canonical): the 66-cell full visual is now re-lofted from generated/full-profile.json; afterbypass.visualTopmost is computed from the new visual GLBs (walkable band, core cols 4..8 = lats -2.3..2.3, 65,210 probes): 0 flagged / 0 noSurface / 0 zones. Auxiliary whole-13-column scan: 6 high samples / 1 zone (s 9096.6-9100.6) from a cross-leg shoulder overlap at the G2 min non-local approach rows 12230<->12340 (d 6.734 m, dy 6.19 m) - disclosed, not counted as a walkable-band clearance failure.",
+    "Zone windows and candidate windows are in source-s (pre-arc-reparam); the current full-profile arrays.s is arc length. Window overlap is the documented source-s domain shared by topmost-culprits.json and data-repairs.json decisions.",
+    "Gate disposal basis: closed-by-candidate-rework requires current after-bypass 0 flagged / 0 zones, snapshot binding, 19/19 original zones matched to topmost-culprits.json, and at least one active candidate decision overlapping each zone window."
+  ],
+  "zones": [
+    {
+      "id": "topo-01",
+      "s0": 1872,
+      "s1": 1879,
+      "original": {
+        "flaggedRows": 8,
+        "maxExcessM": 0.95,
+        "farLegRows": 7,
+        "shoulderRows": 4,
+        "maxAbsDeltaS": 13.3,
+        "culpritChunks": [
+          "corridor-009"
+        ]
+      },
+      "disposition": "closed-by-candidate-rework",
+      "candidateDecisions": [
+        {
+          "id": "b1-g2-radius-02",
+          "kind": "fullCurves",
+          "fromS": 1873,
+          "toS": 1914.8,
+          "overlapS": 6
+        },
+        {
+          "id": "b1-g2-fillet-t1-f01-c06-1875",
+          "kind": "fullCurves",
+          "fromS": 1874,
+          "toS": 1878.6,
+          "overlapS": 4.6
+        },
+        {
+          "id": "hairpin-chord-candidate",
+          "kind": "repairs.fullExtension",
+          "fromS": 1874.6,
+          "toS": 1914,
+          "overlapS": 4.4
+        }
+      ],
+      "basis": "Original pre-bypass topmost window (source-s 1872-1879) overlaps active candidate rework: b1-g2-radius-02 (1873-1914.8), b1-g2-fillet-t1-f01-c06-1875 (1874-1878.6), hairpin-chord-candidate (1874.6-1914). Current after-bypass re-scan on the S5 candidate geometry reports 0 flagged points / 0 zones. No owner waiver claimed; decisions remain candidate-pending-field-validation (confidence designed)."
+    },
+    {
+      "id": "topo-02",
+      "s0": 1887,
+      "s1": 1899,
+      "original": {
+        "flaggedRows": 13,
+        "maxExcessM": 2.37,
+        "farLegRows": 12,
+        "shoulderRows": 9,
+        "maxAbsDeltaS": 21.7,
+        "culpritChunks": [
+          "corridor-009"
+        ]
+      },
+      "disposition": "closed-by-candidate-rework",
+      "candidateDecisions": [
+        {
+          "id": "b1-1896-corner-fillet",
+          "kind": "fullCurves",
+          "fromS": 1885.6,
+          "toS": 1905.6,
+          "overlapS": 12
+        },
+        {
+          "id": "b1-g2-radius-02",
+          "kind": "fullCurves",
+          "fromS": 1873,
+          "toS": 1914.8,
+          "overlapS": 12
+        },
+        {
+          "id": "hairpin-chord-candidate",
+          "kind": "repairs.fullExtension",
+          "fromS": 1874.6,
+          "toS": 1914,
+          "overlapS": 12
+        }
+      ],
+      "basis": "Original pre-bypass topmost window (source-s 1887-1899) overlaps active candidate rework: b1-1896-corner-fillet (1885.6-1905.6), b1-g2-radius-02 (1873-1914.8), hairpin-chord-candidate (1874.6-1914). Current after-bypass re-scan on the S5 candidate geometry reports 0 flagged points / 0 zones. No owner waiver claimed; decisions remain candidate-pending-field-validation (confidence designed)."
+    },
+    {
+      "id": "topo-03",
+      "s0": 3464,
+      "s1": 3800,
+      "original": {
+        "flaggedRows": 337,
+        "maxExcessM": 69.22,
+        "farLegRows": 336,
+        "shoulderRows": 4,
+        "maxAbsDeltaS": 669.3,
+        "culpritChunks": [
+          "corridor-020",
+          "corridor-019"
+        ]
+      },
+      "disposition": "closed-by-candidate-rework",
+      "candidateDecisions": [
+        {
+          "id": "b1-station-detour-jingshiyu-3386-4190",
+          "kind": "fullDetours",
+          "fromS": 3386,
+          "toS": 4190,
+          "overlapS": 336
+        }
+      ],
+      "basis": "Original pre-bypass topmost window (source-s 3464-3800) overlaps active candidate rework: b1-station-detour-jingshiyu-3386-4190 (3386-4190). Current after-bypass re-scan on the S5 candidate geometry reports 0 flagged points / 0 zones. No owner waiver claimed; decisions remain candidate-pending-field-validation (confidence designed)."
+    },
+    {
+      "id": "topo-04",
+      "s0": 5855,
+      "s1": 5865,
+      "original": {
+        "flaggedRows": 11,
+        "maxExcessM": 7.08,
+        "farLegRows": 11,
+        "shoulderRows": 11,
+        "maxAbsDeltaS": 24.3,
+        "culpritChunks": [
+          "corridor-029"
+        ]
+      },
+      "disposition": "closed-by-candidate-rework",
+      "candidateDecisions": [
+        {
+          "id": "b1-5860-uturn-bezier",
+          "kind": "fullCurves",
+          "fromS": 5802,
+          "toS": 5936,
+          "overlapS": 10
+        }
+      ],
+      "basis": "Original pre-bypass topmost window (source-s 5855-5865) overlaps active candidate rework: b1-5860-uturn-bezier (5802-5936). Current after-bypass re-scan on the S5 candidate geometry reports 0 flagged points / 0 zones. No owner waiver claimed; decisions remain candidate-pending-field-validation (confidence designed)."
+    },
+    {
+      "id": "topo-05",
+      "s0": 6260,
+      "s1": 6268,
+      "original": {
+        "flaggedRows": 9,
+        "maxExcessM": 2.54,
+        "farLegRows": 7,
+        "shoulderRows": 4,
+        "maxAbsDeltaS": 12.3,
+        "culpritChunks": [
+          "corridor-031"
+        ]
+      },
+      "disposition": "closed-by-candidate-rework",
+      "candidateDecisions": [
+        {
+          "id": "b1-6264-loop-bypass",
+          "kind": "fullBypasses",
+          "fromS": 6250,
+          "toS": 6295,
+          "overlapS": 8
+        },
+        {
+          "id": "b1-6264-loop-entry-fillet",
+          "kind": "fullCurves",
+          "fromS": 6240,
+          "toS": 6262,
+          "overlapS": 2
+        }
+      ],
+      "basis": "Original pre-bypass topmost window (source-s 6260-6268) overlaps active candidate rework: b1-6264-loop-bypass (6250-6295), b1-6264-loop-entry-fillet (6240-6262). Current after-bypass re-scan on the S5 candidate geometry reports 0 flagged points / 0 zones. No owner waiver claimed; decisions remain candidate-pending-field-validation (confidence designed)."
+    },
+    {
+      "id": "topo-06",
+      "s0": 7536,
+      "s1": 7549,
+      "original": {
+        "flaggedRows": 14,
+        "maxExcessM": 8.76,
+        "farLegRows": 12,
+        "shoulderRows": 11,
+        "maxAbsDeltaS": 14.3,
+        "culpritChunks": [
+          "corridor-037"
+        ]
+      },
+      "disposition": "closed-by-candidate-rework",
+      "candidateDecisions": [
+        {
+          "id": "b1-station-detour-wangrensong-chaoyangdong-7488-7734",
+          "kind": "fullDetours",
+          "fromS": 7488,
+          "toS": 7734,
+          "overlapS": 13
+        }
+      ],
+      "basis": "Original pre-bypass topmost window (source-s 7536-7549) overlaps active candidate rework: b1-station-detour-wangrensong-chaoyangdong-7488-7734 (7488-7734). Current after-bypass re-scan on the S5 candidate geometry reports 0 flagged points / 0 zones. No owner waiver claimed; decisions remain candidate-pending-field-validation (confidence designed)."
+    },
+    {
+      "id": "topo-07",
+      "s0": 7607,
+      "s1": 7623,
+      "original": {
+        "flaggedRows": 17,
+        "maxExcessM": 14.14,
+        "farLegRows": 17,
+        "shoulderRows": 14,
+        "maxAbsDeltaS": 20.7,
+        "culpritChunks": [
+          "corridor-038"
+        ]
+      },
+      "disposition": "closed-by-candidate-rework",
+      "candidateDecisions": [
+        {
+          "id": "b1-station-detour-wangrensong-chaoyangdong-7488-7734",
+          "kind": "fullDetours",
+          "fromS": 7488,
+          "toS": 7734,
+          "overlapS": 16
+        }
+      ],
+      "basis": "Original pre-bypass topmost window (source-s 7607-7623) overlaps active candidate rework: b1-station-detour-wangrensong-chaoyangdong-7488-7734 (7488-7734). Current after-bypass re-scan on the S5 candidate geometry reports 0 flagged points / 0 zones. No owner waiver claimed; decisions remain candidate-pending-field-validation (confidence designed)."
+    },
+    {
+      "id": "topo-08",
+      "s0": 8584.3,
+      "s1": 8592.3,
+      "original": {
+        "flaggedRows": 46,
+        "maxExcessM": 2.99,
+        "farLegRows": 26,
+        "shoulderRows": 32,
+        "maxAbsDeltaS": 9.8,
+        "culpritChunks": [
+          "corridor-048"
+        ]
+      },
+      "disposition": "closed-by-candidate-rework",
+      "candidateDecisions": [
+        {
+          "id": "b1-8588-stairs-redrape",
+          "kind": "fullStairBypasses",
+          "fromS": 8573.6,
+          "toS": 8658.4,
+          "overlapS": 8
+        }
+      ],
+      "basis": "Original pre-bypass topmost window (source-s 8584.3-8592.3) overlaps active candidate rework: b1-8588-stairs-redrape (8573.6-8658.4). Current after-bypass re-scan on the S5 candidate geometry reports 0 flagged points / 0 zones. No owner waiver claimed; decisions remain candidate-pending-field-validation (confidence designed)."
+    },
+    {
+      "id": "topo-09",
+      "s0": 8854.5,
+      "s1": 8867.2,
+      "original": {
+        "flaggedRows": 80,
+        "maxExcessM": 8.64,
+        "farLegRows": 74,
+        "shoulderRows": 80,
+        "maxAbsDeltaS": 19.5,
+        "culpritChunks": [
+          "corridor-056",
+          "corridor-057"
+        ]
+      },
+      "disposition": "closed-by-candidate-rework",
+      "candidateDecisions": [
+        {
+          "id": "b1-8871-stairs-requantize",
+          "kind": "fullStairBypasses",
+          "fromS": 8816.5,
+          "toS": 8939.1,
+          "overlapS": 12.7
+        }
+      ],
+      "basis": "Original pre-bypass topmost window (source-s 8854.5-8867.2) overlaps active candidate rework: b1-8871-stairs-requantize (8816.5-8939.1). Current after-bypass re-scan on the S5 candidate geometry reports 0 flagged points / 0 zones. No owner waiver claimed; decisions remain candidate-pending-field-validation (confidence designed)."
+    },
+    {
+      "id": "topo-10",
+      "s0": 9123.1,
+      "s1": 9126.1,
+      "original": {
+        "flaggedRows": 4,
+        "maxExcessM": 0.5,
+        "farLegRows": 4,
+        "shoulderRows": 4,
+        "maxAbsDeltaS": 7.7,
+        "culpritChunks": [
+          "corridor-058"
+        ]
+      },
+      "disposition": "closed-by-candidate-rework",
+      "candidateDecisions": [
+        {
+          "id": "b1-station-detour-tianjie-9093-9378",
+          "kind": "fullDetours",
+          "fromS": 9093.1,
+          "toS": 9378.1,
+          "overlapS": 3
+        }
+      ],
+      "basis": "Original pre-bypass topmost window (source-s 9123.1-9126.1) overlaps active candidate rework: b1-station-detour-tianjie-9093-9378 (9093.1-9378.1). Current after-bypass re-scan on the S5 candidate geometry reports 0 flagged points / 0 zones. No owner waiver claimed; decisions remain candidate-pending-field-validation (confidence designed)."
+    },
+    {
+      "id": "topo-11",
+      "s0": 9236.1,
+      "s1": 9246.1,
+      "original": {
+        "flaggedRows": 11,
+        "maxExcessM": 1.29,
+        "farLegRows": 11,
+        "shoulderRows": 5,
+        "maxAbsDeltaS": 23.3,
+        "culpritChunks": [
+          "corridor-059"
+        ]
+      },
+      "disposition": "closed-by-candidate-rework",
+      "candidateDecisions": [
+        {
+          "id": "b1-station-detour-tianjie-9093-9378",
+          "kind": "fullDetours",
+          "fromS": 9093.1,
+          "toS": 9378.1,
+          "overlapS": 10
+        }
+      ],
+      "basis": "Original pre-bypass topmost window (source-s 9236.1-9246.1) overlaps active candidate rework: b1-station-detour-tianjie-9093-9378 (9093.1-9378.1). Current after-bypass re-scan on the S5 candidate geometry reports 0 flagged points / 0 zones. No owner waiver claimed; decisions remain candidate-pending-field-validation (confidence designed)."
+    },
+    {
+      "id": "topo-12",
+      "s0": 9271.1,
+      "s1": 9273.1,
+      "original": {
+        "flaggedRows": 3,
+        "maxExcessM": 0.44,
+        "farLegRows": 2,
+        "shoulderRows": 3,
+        "maxAbsDeltaS": 7.7,
+        "culpritChunks": [
+          "corridor-059"
+        ]
+      },
+      "disposition": "closed-by-candidate-rework",
+      "candidateDecisions": [
+        {
+          "id": "b1-station-detour-tianjie-9093-9378",
+          "kind": "fullDetours",
+          "fromS": 9093.1,
+          "toS": 9378.1,
+          "overlapS": 2
+        }
+      ],
+      "basis": "Original pre-bypass topmost window (source-s 9271.1-9273.1) overlaps active candidate rework: b1-station-detour-tianjie-9093-9378 (9093.1-9378.1). Current after-bypass re-scan on the S5 candidate geometry reports 0 flagged points / 0 zones. No owner waiver claimed; decisions remain candidate-pending-field-validation (confidence designed)."
+    },
+    {
+      "id": "topo-13",
+      "s0": 9278.1,
+      "s1": 9284.1,
+      "original": {
+        "flaggedRows": 7,
+        "maxExcessM": 0.69,
+        "farLegRows": 7,
+        "shoulderRows": 6,
+        "maxAbsDeltaS": 15.7,
+        "culpritChunks": [
+          "corridor-059"
+        ]
+      },
+      "disposition": "closed-by-candidate-rework",
+      "candidateDecisions": [
+        {
+          "id": "b1-station-detour-tianjie-9093-9378",
+          "kind": "fullDetours",
+          "fromS": 9093.1,
+          "toS": 9378.1,
+          "overlapS": 6
+        }
+      ],
+      "basis": "Original pre-bypass topmost window (source-s 9278.1-9284.1) overlaps active candidate rework: b1-station-detour-tianjie-9093-9378 (9093.1-9378.1). Current after-bypass re-scan on the S5 candidate geometry reports 0 flagged points / 0 zones. No owner waiver claimed; decisions remain candidate-pending-field-validation (confidence designed)."
+    },
+    {
+      "id": "topo-14",
+      "s0": 9445.1,
+      "s1": 9455.1,
+      "original": {
+        "flaggedRows": 11,
+        "maxExcessM": 0.54,
+        "farLegRows": 11,
+        "shoulderRows": 8,
+        "maxAbsDeltaS": 15.7,
+        "culpritChunks": [
+          "corridor-060"
+        ]
+      },
+      "disposition": "closed-by-candidate-rework",
+      "candidateDecisions": [
+        {
+          "id": "b1-9453-zone14-bypass",
+          "kind": "fullBypasses",
+          "fromS": 9407.1,
+          "toS": 9477.1,
+          "overlapS": 10
+        }
+      ],
+      "basis": "Original pre-bypass topmost window (source-s 9445.1-9455.1) overlaps active candidate rework: b1-9453-zone14-bypass (9407.1-9477.1). Current after-bypass re-scan on the S5 candidate geometry reports 0 flagged points / 0 zones. No owner waiver claimed; decisions remain candidate-pending-field-validation (confidence designed)."
+    },
+    {
+      "id": "topo-15",
+      "s0": 9597.1,
+      "s1": 9651.1,
+      "original": {
+        "flaggedRows": 55,
+        "maxExcessM": 5.37,
+        "farLegRows": 55,
+        "shoulderRows": 26,
+        "maxAbsDeltaS": 118.3,
+        "culpritChunks": [
+          "corridor-061"
+        ]
+      },
+      "disposition": "closed-by-candidate-rework",
+      "candidateDecisions": [
+        {
+          "id": "b1-station-detour-bixiaci-9577-9721",
+          "kind": "fullDetours",
+          "fromS": 9577.1,
+          "toS": 9721.1,
+          "overlapS": 54
+        }
+      ],
+      "basis": "Original pre-bypass topmost window (source-s 9597.1-9651.1) overlaps active candidate rework: b1-station-detour-bixiaci-9577-9721 (9577.1-9721.1). Current after-bypass re-scan on the S5 candidate geometry reports 0 flagged points / 0 zones. No owner waiver claimed; decisions remain candidate-pending-field-validation (confidence designed)."
+    },
+    {
+      "id": "topo-16",
+      "s0": 9931.1,
+      "s1": 9941.1,
+      "original": {
+        "flaggedRows": 11,
+        "maxExcessM": 2.47,
+        "farLegRows": 11,
+        "shoulderRows": 11,
+        "maxAbsDeltaS": 25.3,
+        "culpritChunks": [
+          "corridor-062"
+        ]
+      },
+      "disposition": "closed-by-candidate-rework",
+      "candidateDecisions": [
+        {
+          "id": "b1-station-detour-wuyueduzun-yuhuangding-9931-10240",
+          "kind": "fullDetours",
+          "fromS": 9931.1,
+          "toS": 10240.1,
+          "overlapS": 10
+        }
+      ],
+      "basis": "Original pre-bypass topmost window (source-s 9931.1-9941.1) overlaps active candidate rework: b1-station-detour-wuyueduzun-yuhuangding-9931-10240 (9931.1-10240.1). Current after-bypass re-scan on the S5 candidate geometry reports 0 flagged points / 0 zones. No owner waiver claimed; decisions remain candidate-pending-field-validation (confidence designed)."
+    },
+    {
+      "id": "topo-17",
+      "s0": 9969.1,
+      "s1": 9973.1,
+      "original": {
+        "flaggedRows": 5,
+        "maxExcessM": 0.74,
+        "farLegRows": 4,
+        "shoulderRows": 5,
+        "maxAbsDeltaS": 10.3,
+        "culpritChunks": [
+          "corridor-063"
+        ]
+      },
+      "disposition": "closed-by-candidate-rework",
+      "candidateDecisions": [
+        {
+          "id": "b1-station-detour-wuyueduzun-yuhuangding-9931-10240",
+          "kind": "fullDetours",
+          "fromS": 9931.1,
+          "toS": 10240.1,
+          "overlapS": 4
+        }
+      ],
+      "basis": "Original pre-bypass topmost window (source-s 9969.1-9973.1) overlaps active candidate rework: b1-station-detour-wuyueduzun-yuhuangding-9931-10240 (9931.1-10240.1). Current after-bypass re-scan on the S5 candidate geometry reports 0 flagged points / 0 zones. No owner waiver claimed; decisions remain candidate-pending-field-validation (confidence designed)."
+    },
+    {
+      "id": "topo-18",
+      "s0": 10012.1,
+      "s1": 10073.1,
+      "original": {
+        "flaggedRows": 62,
+        "maxExcessM": 25.42,
+        "farLegRows": 62,
+        "shoulderRows": 29,
+        "maxAbsDeltaS": 185.3,
+        "culpritChunks": [
+          "corridor-064",
+          "corridor-063"
+        ]
+      },
+      "disposition": "closed-by-candidate-rework",
+      "candidateDecisions": [
+        {
+          "id": "b1-station-detour-wuyueduzun-yuhuangding-9931-10240",
+          "kind": "fullDetours",
+          "fromS": 9931.1,
+          "toS": 10240.1,
+          "overlapS": 61
+        }
+      ],
+      "basis": "Original pre-bypass topmost window (source-s 10012.1-10073.1) overlaps active candidate rework: b1-station-detour-wuyueduzun-yuhuangding-9931-10240 (9931.1-10240.1). Current after-bypass re-scan on the S5 candidate geometry reports 0 flagged points / 0 zones. No owner waiver claimed; decisions remain candidate-pending-field-validation (confidence designed)."
+    },
+    {
+      "id": "topo-19",
+      "s0": 10083.1,
+      "s1": 10116.1,
+      "original": {
+        "flaggedRows": 34,
+        "maxExcessM": 9.81,
+        "farLegRows": 33,
+        "shoulderRows": 5,
+        "maxAbsDeltaS": 68.3,
+        "culpritChunks": [
+          "corridor-063"
+        ]
+      },
+      "disposition": "closed-by-candidate-rework",
+      "candidateDecisions": [
+        {
+          "id": "b1-station-detour-wuyueduzun-yuhuangding-9931-10240",
+          "kind": "fullDetours",
+          "fromS": 9931.1,
+          "toS": 10240.1,
+          "overlapS": 33
+        }
+      ],
+      "basis": "Original pre-bypass topmost window (source-s 10083.1-10116.1) overlaps active candidate rework: b1-station-detour-wuyueduzun-yuhuangding-9931-10240 (9931.1-10240.1). Current after-bypass re-scan on the S5 candidate geometry reports 0 flagged points / 0 zones. No owner waiver claimed; decisions remain candidate-pending-field-validation (confidence designed)."
+    }
+  ]
+}

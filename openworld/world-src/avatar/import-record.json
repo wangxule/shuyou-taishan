@@ -1,0 +1,110 @@
+{
+  "task": "task-95",
+  "importedAt": "2026-12-20",
+  "title": "Panorama P1 — old-site avatar asset import record (泰山行者 · 云阶 v2.2)",
+  "source": {
+    "site": "D:\\project\\opensource\\shuyou-taishan (read-only)",
+    "glb": "public/v3/avatar/taishan-xingzhe.glb",
+    "manifest": "public/v3/avatar/avatar-manifest.json",
+    "provenance": "public/v3/avatar/source/PROVENANCE.md",
+    "license": "public/v3/avatar/source/rocketbox-avatar/LICENSES.md",
+    "doc": "docs/v2/M11_AVATAR.md",
+    "controller": "src/game/avatar/AvatarController.ts (Three.js; reference only, not imported)"
+  },
+  "destination": {
+    "glb": "openworld/public/data/avatar/taishan-xingzhe.glb",
+    "manifest": "openworld/public/data/avatar/avatar-manifest.json",
+    "provenance": "openworld/public/data/avatar/PROVENANCE.md",
+    "license": "openworld/public/data/avatar/LICENSES-rocketbox.md"
+  },
+  "byteIdenticalToSource": true,
+  "glb": {
+    "bytes": 10609640,
+    "sha256": "723255cb85166ac62a0a6732cb0add491cec7bcc02754402e1da2661c1870fe8",
+    "hashMatchesManifest": true
+  },
+  "manifest": {
+    "bytes": 11174,
+    "sha256": "dfaccd47673763aa6b01422ed5e4820e51cb8f410ad708c15dbbb29304f15a10",
+    "version": "2.2",
+    "id": "taishan-xingzhe",
+    "name": "泰山行者 · 云阶"
+  },
+  "provenanceFile": {
+    "bytes": 5059,
+    "sha256": "bc69afc4ae92723b52ca2fa4f4799e0cd510d60ba9cf95c9dc06ac76656779e9"
+  },
+  "licenseFile": {
+    "bytes": 394,
+    "sha256": "e6173e210931eac70d4ac7fc6edf1d2a3a1fd7267160d02126849e2b0af7707a"
+  },
+  "rawGlb": {
+    "generator": "glTF-Transform v4.5.1",
+    "gltfVersion": "2.0",
+    "nodes": 82,
+    "sceneRoots": 1,
+    "skins": 1,
+    "joints": 80,
+    "skeletonRoot": "Bip01",
+    "meshPrimitives": 3,
+    "triangles": 7836,
+    "vertices": 4982,
+    "morphTargets": 175,
+    "materials": 3,
+    "textures": 5,
+    "textureMime": "image/webp",
+    "extensionsUsed": [
+      "EXT_texture_webp",
+      "KHR_mesh_quantization"
+    ],
+    "extensionsRequired": [
+      "EXT_texture_webp",
+      "KHR_mesh_quantization"
+    ],
+    "meshopt": false,
+    "animations": [
+      {
+        "name": "Idle",
+        "durationSec": 11.666667
+      },
+      {
+        "name": "Walk",
+        "durationSec": 1.066667
+      },
+      {
+        "name": "Run",
+        "durationSec": 0.6
+      },
+      {
+        "name": "WalkSlow",
+        "durationSec": 1.2
+      },
+      {
+        "name": "RunJog",
+        "durationSec": 0.733333
+      },
+      {
+        "name": "TurnLeft",
+        "durationSec": 2.333333
+      },
+      {
+        "name": "TurnRight",
+        "durationSec": 2.166667
+      },
+      {
+        "name": "Jump",
+        "durationSec": 1.6
+      }
+    ]
+  },
+  "license": {
+    "body": "Microsoft Rocketbox Avatar Library (Male_Adult_05 + 7 motion capture clips) — MIT, Copyright (c) 2020 Microsoft",
+    "jump": "Quaternius UAL1 Jump_Start/Jump_Loop/Jump_Land — CC0 1.0",
+    "provenance": "public/data/avatar/PROVENANCE.md",
+    "licenseText": "public/data/avatar/LICENSES-rocketbox.md"
+  },
+  "importMethod": "Copy-Item (binary copy; sha256 verified equal to source + manifest). No re-encoding / no mesh edits.",
+  "runtimeConsumers": [
+    "src/game/avatarVisual.ts (loadAvatarVisual default URL ./data/avatar/taishan-xingzhe.glb)"
+  ]
+}

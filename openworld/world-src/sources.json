@@ -1,0 +1,144 @@
+{
+  "schemaVersion": "world-sources-1",
+  "generatedAt": "2026-12-19T06:41:48.588Z",
+  "policy": "A-stage ledger: every current source is recorded; license decisions are pending explicit review. Unreviewed assets must not be treated as cleared for commercial distribution.",
+  "sources": [
+    {
+      "id": "street-full-glb",
+      "path": "../public/v3/street/street-full.glb",
+      "role": "visual-source",
+      "license": "MIT-project-original",
+      "confidence": "designed",
+      "notes": "旧站整包街段 GLB；仅作 cell 切片输入",
+      "licenseEvidence": "docs/CREDITS.md §1 (project-original generated models/scripts, MIT); generators scripts/v3/build-street.mjs/build-corridor*.mjs; GLB generator M11-C1 street builder; reviewed 2026-12-19"
+    },
+    {
+      "id": "street-colliders",
+      "path": "../public/v3/street/street-colliders.json",
+      "role": "collision-source",
+      "license": "MIT-project-original",
+      "confidence": "designed",
+      "notes": "旧站 457 个 OBB + raw lane",
+      "licenseEvidence": "docs/CREDITS.md §1 (project-original generated models/scripts, MIT); generators scripts/v3/build-street.mjs/build-corridor*.mjs; GLB generator M11-C1 street builder; reviewed 2026-12-19"
+    },
+    {
+      "id": "street-layout",
+      "path": "../public/v3/street/street-layout.json",
+      "role": "layout-source",
+      "license": "MIT-project-original",
+      "confidence": "designed",
+      "notes": "开间/门户布局，用于 cell 边界对齐",
+      "licenseEvidence": "docs/CREDITS.md §1 (project-original generated models/scripts, MIT); generators scripts/v3/build-street.mjs/build-corridor*.mjs; GLB generator M11-C1 street builder; reviewed 2026-12-19"
+    },
+    {
+      "id": "corridor-profile",
+      "path": "../public/v3/corridor/profile.json",
+      "role": "route-profile-source",
+      "license": "MIT-project-original",
+      "confidence": "designed",
+      "notes": "十八盘 1 m 剖面 13,042 行，含 riser 行",
+      "licenseEvidence": "docs/CREDITS.md §1 (project-original generated models/scripts, MIT); generators scripts/v3/build-street.mjs/build-corridor*.mjs; GLB generator M11-C1 street builder; reviewed 2026-12-19"
+    },
+    {
+      "id": "corridor-manifest",
+      "path": "../public/v3/corridor/manifest.json",
+      "role": "chunk-manifest",
+      "license": "MIT-project-original",
+      "confidence": "designed",
+      "notes": "66 corridor chunks 索引",
+      "licenseEvidence": "docs/CREDITS.md §1 (project-original generated models/scripts, MIT); generators scripts/v3/build-street.mjs/build-corridor*.mjs; GLB generator M11-C1 street builder; reviewed 2026-12-19"
+    },
+    {
+      "id": "corridor-041",
+      "path": "../public/v3/corridor/corridor-041.glb",
+      "role": "visual-source",
+      "license": "MIT-project-original",
+      "confidence": "designed",
+      "notes": "十八盘 A chunk",
+      "licenseEvidence": "docs/CREDITS.md §1 (project-original generated models/scripts, MIT); generators scripts/v3/build-street.mjs/build-corridor*.mjs; GLB generator M11-C1 street builder; reviewed 2026-12-19"
+    },
+    {
+      "id": "corridor-042",
+      "path": "../public/v3/corridor/corridor-042.glb",
+      "role": "visual-source",
+      "license": "MIT-project-original",
+      "confidence": "designed",
+      "notes": "十八盘 B chunk",
+      "licenseEvidence": "docs/CREDITS.md §1 (project-original generated models/scripts, MIT); generators scripts/v3/build-street.mjs/build-corridor*.mjs; GLB generator M11-C1 street builder; reviewed 2026-12-19"
+    },
+    {
+      "id": "props-shibapan-glb",
+      "path": "../public/v3/corridor/props-shibapan.glb",
+      "role": "visual-source",
+      "license": "MIT-project-original",
+      "confidence": "designed",
+      "notes": "十八盘 638.6 m props 整包；按 s 切出当前两 cell",
+      "licenseEvidence": "docs/CREDITS.md §1 (project-original generated models/scripts, MIT); generators scripts/v3/build-street.mjs/build-corridor*.mjs; GLB generator M11-C1 street builder; reviewed 2026-12-19"
+    },
+    {
+      "id": "props-shibapan-json",
+      "path": "../public/v3/corridor/props-shibapan.json",
+      "role": "prop-placement-source",
+      "license": "MIT-project-original",
+      "confidence": "designed",
+      "notes": "831 件道具位置与 kit；尚未作为逐件碰撞输入",
+      "licenseEvidence": "docs/CREDITS.md §1 (project-original generated models/scripts, MIT); generators scripts/v3/build-street.mjs/build-corridor*.mjs; GLB generator M11-C1 street builder; reviewed 2026-12-19"
+    },
+    {
+      "id": "v4-allpaving-manifest",
+      "path": "../public/v4/corridor/allpaving/allpaving-manifest.json",
+      "role": "chunk-manifest",
+      "license": "MIT-project-original",
+      "confidence": "designed",
+      "notes": "M12 r1-B 全廊道 v4 铺装材质层：66 chunks，复用 v3 几何，只换 v4 材质+UV+顶点色",
+      "licenseEvidence": "docs/v2/M12_CORRIDOR_ART.md §8; docs/CREDITS.md §1 (project-original generated assets, MIT); reviewed 2026-12-19"
+    },
+    {
+      "id": "v4-man18-full-manifest",
+      "path": "../public/v4/corridor/man18-full-manifest.json",
+      "role": "chunk-manifest",
+      "license": "MIT-project-original",
+      "confidence": "designed",
+      "notes": "M12 r1 十八盘全段 v4 写实资产：11 chunks，s 8251.5–8890.1，1633 阶，408,420 tris",
+      "licenseEvidence": "docs/v2/M12_CORRIDOR_ART.md §7; docs/CREDITS.md §1 (project-original generated assets, MIT); reviewed 2026-12-19"
+    },
+    {
+      "id": "v4-textures-manifest",
+      "path": "../public/v4/textures/textures-manifest.json",
+      "role": "texture-ledger",
+      "license": "MIT-project-original",
+      "confidence": "designed",
+      "notes": "M12 照片依据 PBR 贴图包 v2：stair_tread / stone_balustrade / granite_paving（glTF 外部 URI 相对引用）",
+      "licenseEvidence": "docs/v2/M12_TEXTURES.md; docs/CREDITS.md §1; reviewed 2026-12-19"
+    },
+    {
+      "id": "b1-full-visual-manifest",
+      "path": "public/data/generated/full-visual-manifest.json",
+      "role": "visual-source-manifest",
+      "license": "MIT-project-original",
+      "confidence": "designed",
+      "notes": "B1 G4 full 66-cell same-source visual re-loft: 13-column sweep replayed from generated/full-profile.json (candidate x/y/z/tx/tz/s); manifest records per-chunk sha256 + rowRange/arcRange. Candidate-pending-field-validation.",
+      "licenseEvidence": "docs/plans/B1-visual-source-plan.md; docs/CREDITS.md §1 (project-original generated assets, MIT); generator scripts/full-visual-source.mjs"
+    },
+    {
+      "id": "stairs-guardrail-design",
+      "path": "world-src/collision-design/stairs-guardrail.json",
+      "role": "collision-design",
+      "license": "MIT-project-original",
+      "confidence": "designed",
+      "notes": "B2 stairs guardrail candidate design (O-6): legacy runtime guard-wall loop (stairsWorld.ts) moved into the collider-proxy-v1 bake; 360 rails = 180 pairs over 11 stairs cells (34 each for stairs-00..09, 20 for stairs-10). Candidate-pending-field-validation; replace with source-derived rail artwork/collision in C.",
+      "licenseEvidence": "docs/plans/B2-adoption-plan.md §4.3 / D-06; docs/plans/B2-collision-contract.md §8.5; generator scripts/collision-proxy-bake.mjs; project-original MIT (docs/CREDITS.md §1), reviewed 2026-12-19"
+    },
+    {
+      "id": "street-tail-extension-design",
+      "path": "world-src/collision-design/street-tail-extension.json",
+      "role": "collision-design",
+      "license": "MIT-project-original",
+      "confidence": "designed",
+      "notes": "B2 D-02 street tail candidate: linear continuation of the ADR 0002 hairpin-chord tangent from s=1896.6 to route sMax=1897.5 (0.9 m), closing the Q-04 tail gap. Candidate-pending-field-validation; not surveyed data. Decision b2-street-tail-extension-candidate.",
+      "licenseEvidence": "docs/plans/B2-adoption-plan.md §10 D-02; docs/plans/B2-collision-contract.md §7.5-4; generator scripts/build-world.mjs; project-original MIT (docs/CREDITS.md §1), reviewed 2026-12-19"
+    }
+  ],
+  "reviewedAt": "2026-12-19",
+  "reviewNote": "A-stage desk review only: these sources are generated in-repo by the project itself per docs/CREDITS.md §1. This is not a legal opinion; commercial use still needs owner confirmation and any third-party media used by those scripts must be rechecked."
+}

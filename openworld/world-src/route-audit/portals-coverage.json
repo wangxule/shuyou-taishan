@@ -1,0 +1,1686 @@
+{
+  "schemaVersion": "portal-coverage-1",
+  "title": "B1 G5 portal coverage — source inventory beyond the 4 audited street portals",
+  "generatedAt": "2026-12-19T19:34:18.842+08:00",
+  "generatedAtUtc": "2026-12-19T11:34:18.842Z",
+  "task": "task-29 (b1-portal-coverage)",
+  "status": "source-level inventory only; read-only analysis; no build/world/gate/runtime changes",
+  "pathBase": "shuyou-taishan/ (repo root). openworld/ = B1 worktree.",
+  "scope": "全部 26 站 layout（public/v2/layout/*.json）、street portal 审计与派生（street-layout / street-colliders / collider-proxy candidate）、centerline anchors、world-placement / manifest / hike-route 的 portal 世界坐标来源，以及旧站文本（data/stops.json 与 layout notes）。不含新量测。",
+  "verdict": {
+    "gate": "B1 G5 portals.coverage = NOT_DONE",
+    "statement": "只有 4 个 street portal 有同口径 s + width + height + clearanceS（4 street / 20 structured source portals = 20%）。源 layout 另有 16 个结构化 portal 对象（hongmengong 3 + daimiao 12 + shibapan 1）没有 s/净空审计；另有 2 个 anchor gate candidate 与 15 条 text candidate。本文件只是清点，不是 coverage PASS，不改 gate。",
+    "notClaimed": [
+      "portal coverage PASS",
+      "portal clearance QA",
+      "portal 已接入 validator / build / runtime",
+      "daimiao/hongmengong 源 layout portal 已审净空"
+    ]
+  },
+  "definitions": {
+    "sourcePortalObject": "An explicit portal object in source data: public/v2/layout/*.json#/portals[i] (hongmengong 7, daimiao 12) or public/v2/layout/shibapan.json#/anchors/nantianmen/portal (1). COUNTED in sourcePortalObjects = 20.",
+    "auditedStreetPortal": "A portal object also present in world-src/route-audit/portals-street.json with same-standard s + widthM/heightM + clearanceS (4; mirrored in street-layout.json portals and collider-proxy-v1 candidate portals).",
+    "anchorGateCandidate": "A named gate/arch anchor in centerline.anchors + shibapan.anchors (longmenfang, shengxianfang) that has no portal object or width/height. NOT counted in sourcePortalObjects (counted separately: 2).",
+    "textCandidate": "A gate/arch/cave/bridge passage explicitly described in layout notes/features or stops.json, with no portal object/anchor. NOT counted in sourcePortalObjects (15).",
+    "nameOnlyMention": "A cave/bridge/gate name mentioned in text without any geometry/anchor/portal object (9). Excluded from counts."
+  },
+  "sDomains": {
+    "portalS": {
+      "domain": "source-s",
+      "definition": "street route s = centerline cumulativeM (centerline distM); street portal s 1827 / 1844 / 1861 / 1898",
+      "examples": "s=1827 (yitianmen-fang), s=1898 (hongmen-arch)",
+      "warning": "do NOT compare or subtract portal s from station arc s."
+    },
+    "stationS": {
+      "domain": "arc s on the current full guide (B1 G2)",
+      "range": "0 … 9847.382177408714 at capture (post-task-27 reroute; was 0 … 8821.601574565528 before 19:32 +08)",
+      "definition": "full-profile arrays.s = cumulative horizontal (x,z) arc length"
+    },
+    "shibapanModelS": {
+      "domain": "shibapan layout.route s (model-local)",
+      "range": "0 … 799.85",
+      "warning": "not comparable to centerline source-s: layout walkPath 799.1 m vs centerline 十八盘 638.6 m; Procrustes RMS 79.19 m (world-placement)."
+    },
+    "centerlineAnchors": {
+      "domain": "source-s",
+      "values": {
+        "shibapan-start": 8251.5,
+        "longmenfang": 8471.3,
+        "shengxianfang": 8735.6,
+        "nantianmen": 8890.1
+      },
+      "source": "data/v2/geo/hongmen-centerline.json#/anchors[].distM"
+    },
+    "warning": "B1 G2 后 full arc s 与 source-s 数值区间重叠但不同域；一律用 (routeId, s) 作键。portal s 是 source-s 域。"
+  },
+  "snapshot": {
+    "capturedAtLocal": "2026-12-19T19:34:18.842+08:00",
+    "capturedAtUtc": "2026-12-19T11:34:18.842Z",
+    "note": "captured after task-27 (b1-station-reroute) rewrote the candidate guide (19:32–19:33 +08). During the capture window the snapshot rolled from 4e013c96/8821.602 (stale route-stations) to 6be8fc57/9847.382 (fresh, --check exit 0). Portal conclusions bind to portal source hashes (layout/street, unchanged) and do not depend on the candidate-guide snapshot.",
+    "fullProfile": {
+      "path": "openworld/public/data/generated/full-profile.json",
+      "sha256": "6be8fc572f71c036263bfeade2f16b8a3b923f7f9f5bf594e97447d06408497a",
+      "bytes": 1921688,
+      "rows": 13042,
+      "sMax": 9847.382177408714,
+      "sourceSMax": 10412.2,
+      "zeroLengthSteps": 1633
+    },
+    "worldV2": {
+      "path": "openworld/public/data/world.v2.json",
+      "sha256": "e2885e5fda08431e545147220dcfce32af50946dc1bd6fc6492f054ff5a48f4a",
+      "contentHash": "ce666f1c7cce7f49",
+      "generatedAt": "2026-12-19T11:32:57.544Z"
+    },
+    "routeStations": {
+      "path": "openworld/world-src/route-stations.json",
+      "sha256": "b44d19c82f43e3d6889d9acd410fe157d7ea51e70910197a02ce25c52422a1ca",
+      "generatedAt": "2026-12-19T11:33:35.721Z",
+      "storedSnapshotFullProfileSha256_16": "6be8fc572f71c036",
+      "storedSnapshotWorldV2Sha256": "e2885e5fda08431e545147220dcfce32af50946dc1bd6fc6492f054ff5a48f4a",
+      "storedSnapshotWorldV2GeneratedAt": "2026-12-19T11:32:57.544Z",
+      "freshnessAtCapture": "CURRENT",
+      "freshnessCheck": "node scripts/update-route-stations.mjs --check → exit 0: full-profile 6be8fc572f71c036, world contentHash ce666f1c7cce7f49, 26 stations, high 16/medium 10/low 0; md AUTO block ok",
+      "rerouteSummaryAtCapture": {
+        "confidence": {
+          "high": 16,
+          "medium": 10,
+          "low": 0
+        },
+        "maxOffsetCurrentM": 19.28,
+        "maxOffsetCurrentStationId": "nantianmen",
+        "meanOffsetCurrentM": 2.27,
+        "inActiveCandidateReplacementUnion": 17,
+        "candidateReplacementUnion": {
+          "intervals": 41,
+          "totalM": 2882.8,
+          "pctOfSSpan": 29.27,
+          "sourceTotalM": 3442.4,
+          "sourcePctOfSourceSSpan": 33.06
+        },
+        "note": "from route-stations.summary; not independently validated by this task"
+      }
+    },
+    "portalsStreet": {
+      "path": "openworld/world-src/route-audit/portals-street.json",
+      "sha256": "a23cbe4855408a7b8314e8e1220206e4fa1dcc52ef70529ee0b928d5245f258d",
+      "bytes": 996,
+      "schemaVersion": "route-portal-audit-1"
+    },
+    "b1StationsDoc": {
+      "path": "openworld/docs/plans/B1-stations.md",
+      "sha256": "5e5d79c75fd9836a628f7b1760329def992ed200628e298043c46f80d64f032e",
+      "bytes": 61186,
+      "note": "updated by task-27 at 19:33:35 +08; §3.6 portal wording at L174/L248 still says 22 stations have no portal record / 7 portals only 4 cleared — see G5-PC-11"
+    },
+    "volatile": true,
+    "why": "task-27 (b1-station-reroute) was still in_progress after the 19:34 capture and kept rewriting full-profile / world.v2 / route-stations / B1-stations.md / data-repairs.json. Hashes observed after capture: ~19:36:06 full-profile 2ca8e09f… (sMax 9877.706), world.v2 52db81c6… (contentHash be454ca0…), route-stations 63f12315…; ~19:37:08 full-profile f3e1fc83…, world.v2 2393c8ce…, route-stations 9d18bff9…; 19:37:24 route-stations 9d18bff9… / B1-stations 414a7ea0…. These are observations only, not a binding snapshot.",
+    "advice": "Do NOT cite snapshot numbers from this file as current. Only the static portal sources (layout / street / centerline / world-placement / hike-route / manifest / docs) are bound by sha256; re-read route-stations.json + run update-route-stations --check at read time for the candidate-guide state."
+  },
+  "summary": {
+    "sourcePortalObjects": 20,
+    "auditedStreetPortalObjects": 4,
+    "auditedStreetPortalIds": [
+      "hongmen-arch",
+      "kongzi-denglinchu-fang",
+      "tianjie-fang",
+      "yitianmen-fang"
+    ],
+    "auditedSourcePortalIds": [
+      "Portal_HongmenArch",
+      "Portal_KongziPaifang",
+      "Portal_TianjiePaifang",
+      "Portal_YitianmenPaifang"
+    ],
+    "unauditedSourcePortalObjects": 16,
+    "unauditedSourcePortalIds": [
+      "Portal_WestCourtGate",
+      "Portal_EastCourtGate",
+      "Portal_YuanjunHall",
+      "Portal_遥参亭",
+      "Portal_岱庙坊",
+      "Portal_正阳门",
+      "Portal_配天门",
+      "Portal_仁安门",
+      "Portal_天贶殿",
+      "Portal_后寝宫",
+      "Portal_厚载门",
+      "Portal_东华门",
+      "Portal_西华门",
+      "Portal_汉柏院",
+      "Portal_东御座",
+      "shibapan.anchors.nantianmen.portal"
+    ],
+    "sourcePortalObjectsWithS": 4,
+    "sourcePortalObjectsWithClearanceS": 4,
+    "sourcePortalObjectsWithWidthAndHeight": 8,
+    "sourcePortalObjectsWithoutWidthOrHeight": 12,
+    "layoutPortalObjects": {
+      "total": 19,
+      "hongmengong": 7,
+      "daimiao": 12
+    },
+    "anchorPortalObjects": 1,
+    "anchorGateCandidates": 2,
+    "textCandidates": 15,
+    "nameOnlyMentions": 9,
+    "m11SevenPortalSet": {
+      "count": 7,
+      "layout": "hongmengong.layout.portals",
+      "auditedStreetPortalIds": [
+        "hongmen-arch",
+        "kongzi-denglinchu-fang",
+        "tianjie-fang",
+        "yitianmen-fang"
+      ],
+      "unauditedSourcePortalIds": [
+        "Portal_WestCourtGate",
+        "Portal_EastCourtGate",
+        "Portal_YuanjunHall"
+      ]
+    },
+    "layoutOwnerStations": [
+      "daimiao",
+      "hongmengong",
+      "shibapan"
+    ],
+    "layoutsWithPortalObjects": 3,
+    "layoutsWithoutAnyStructuredPortalObject": 23,
+    "portalCoverageGateStatus": "NOT_DONE"
+  },
+  "portalSources": [
+    {
+      "id": "hongmengong.layout.portals",
+      "path": "public/v2/layout/hongmengong.json",
+      "pointer": "/portals",
+      "count": 7,
+      "countedAsSourcePortal": true,
+      "fields": [
+        "id",
+        "name",
+        "position",
+        "widthM",
+        "heightM",
+        "outward",
+        "depthM (Portal_HongmenArch only)",
+        "interior (Portal_YuanjunHall only)"
+      ],
+      "note": "The \"7 portal\" of M11_CORRIDOR_PLAN §5 = these 7 exactly. 4 are street-audited (auditId), 3 are not (Portal_WestCourtGate/EastCourtGate/YuanjunHall)."
+    },
+    {
+      "id": "daimiao.layout.portals",
+      "path": "public/v2/layout/daimiao.json",
+      "pointer": "/portals",
+      "count": 12,
+      "countedAsSourcePortal": true,
+      "fields": [
+        "id",
+        "name",
+        "position",
+        "outward"
+      ],
+      "note": "no widthM/heightM; no s."
+    },
+    {
+      "id": "shibapan.layout.anchors.nantianmen.portal",
+      "path": "public/v2/layout/shibapan.json",
+      "pointer": "/anchors/nantianmen/portal",
+      "count": 1,
+      "countedAsSourcePortal": true,
+      "fields": [
+        "center",
+        "widthM",
+        "heightM",
+        "note"
+      ],
+      "note": "the only portal object outside layout.portals; no id in source → inventory id shibapan.anchors.nantianmen.portal."
+    },
+    {
+      "id": "shibapan.anchors.longmen",
+      "path": "public/v2/layout/shibapan.json",
+      "pointer": "/anchors/longmen",
+      "count": 0,
+      "countedAsSourcePortal": false,
+      "note": "anchor gate candidate → anchorGateCandidates[0]"
+    },
+    {
+      "id": "shibapan.anchors.shengxianfang",
+      "path": "public/v2/layout/shibapan.json",
+      "pointer": "/anchors/shengxianfang",
+      "count": 0,
+      "countedAsSourcePortal": false,
+      "note": "anchor gate candidate → anchorGateCandidates[1]"
+    },
+    {
+      "id": "centerline.anchors.longmenfang/shengxianfang/nantianmen",
+      "path": "data/v2/geo/hongmen-centerline.json",
+      "pointer": "/anchors",
+      "count": 0,
+      "countedAsSourcePortal": false,
+      "note": "source-s anchors: longmenfang 8471.3, shengxianfang 8735.6, nantianmen 8890.1, shibapan-start 8251.5."
+    }
+  ],
+  "portals": [
+    {
+      "id": "Portal_HongmenArch",
+      "auditId": "hongmen-arch",
+      "name": "红门拱洞",
+      "stationId": "hongmengong",
+      "layoutOwner": "hongmengong",
+      "sourceKind": "layout.portals",
+      "sourceFile": "public/v2/layout/hongmengong.json",
+      "sourcePointer": "/portals/0",
+      "positionLocal": [
+        0,
+        1.3,
+        0
+      ],
+      "layoutWorldXZ": [
+        -259.45,
+        -1780.47
+      ],
+      "widthM": 2.95,
+      "heightM": 2.6,
+      "depthM": 11,
+      "outward": "south",
+      "interior": null,
+      "s": 1898,
+      "sDomain": "source-s",
+      "clearanceS": [
+        1892.5,
+        1897.5
+      ],
+      "centerlineWorld": [
+        -258.516,
+        243.063,
+        -1778.187
+      ],
+      "coverage": "audited-street",
+      "layoutWorldVsCenterlineGapM": 2.47
+    },
+    {
+      "id": "Portal_WestCourtGate",
+      "auditId": null,
+      "name": "红门宫三山门（中门）",
+      "stationId": "hongmengong",
+      "layoutOwner": "hongmengong",
+      "sourceKind": "layout.portals",
+      "sourceFile": "public/v2/layout/hongmengong.json",
+      "sourcePointer": "/portals/1",
+      "positionLocal": [
+        -9.2,
+        1.8,
+        6
+      ],
+      "layoutWorldXZ": [
+        -268.65,
+        -1774.47
+      ],
+      "widthM": 1.9,
+      "heightM": 2.6,
+      "depthM": null,
+      "outward": "east",
+      "interior": null,
+      "s": null,
+      "sDomain": null,
+      "clearanceS": null,
+      "centerlineWorld": null,
+      "coverage": "source-defined-unaudited",
+      "notes": "no s/clearance audit; M11_CORRIDOR_PLAN §5 only gives an approximate range s≈1878–1898 for the non-street hongmengong portals (not a per-portal s)."
+    },
+    {
+      "id": "Portal_EastCourtGate",
+      "auditId": null,
+      "name": "弥勒院山门",
+      "stationId": "hongmengong",
+      "layoutOwner": "hongmengong",
+      "sourceKind": "layout.portals",
+      "sourceFile": "public/v2/layout/hongmengong.json",
+      "sourcePointer": "/portals/2",
+      "positionLocal": [
+        9.2,
+        1.8,
+        4.6
+      ],
+      "layoutWorldXZ": [
+        -250.25,
+        -1775.87
+      ],
+      "widthM": 1.8,
+      "heightM": 2.4,
+      "depthM": null,
+      "outward": "west",
+      "interior": null,
+      "s": null,
+      "sDomain": null,
+      "clearanceS": null,
+      "centerlineWorld": null,
+      "coverage": "source-defined-unaudited",
+      "notes": "no s/clearance audit; M11_CORRIDOR_PLAN §5 only gives an approximate range s≈1878–1898 for the non-street hongmengong portals (not a per-portal s)."
+    },
+    {
+      "id": "Portal_YuanjunHall",
+      "auditId": null,
+      "name": "元君殿正门（中扇敞开）",
+      "stationId": "hongmengong",
+      "layoutOwner": "hongmengong",
+      "sourceKind": "layout.portals",
+      "sourceFile": "public/v2/layout/hongmengong.json",
+      "sourcePointer": "/portals/3",
+      "positionLocal": [
+        -20,
+        2,
+        -1.83
+      ],
+      "layoutWorldXZ": [
+        -279.45,
+        -1782.3
+      ],
+      "widthM": 2.6,
+      "heightM": 2.62,
+      "depthM": null,
+      "outward": "south",
+      "interior": "Interior_YuanjunHall",
+      "s": null,
+      "sDomain": null,
+      "clearanceS": null,
+      "centerlineWorld": null,
+      "coverage": "source-defined-unaudited",
+      "notes": "no s/clearance audit; M11_CORRIDOR_PLAN §5 only gives an approximate range s≈1878–1898 for the non-street hongmengong portals (not a per-portal s)."
+    },
+    {
+      "id": "Portal_KongziPaifang",
+      "auditId": "kongzi-denglinchu-fang",
+      "name": "孔子登临处坊",
+      "stationId": "yitianmen",
+      "layoutOwner": "hongmengong",
+      "sourceKind": "layout.portals",
+      "sourceFile": "public/v2/layout/hongmengong.json",
+      "sourcePointer": "/portals/4",
+      "positionLocal": [
+        0,
+        1.4,
+        44.2
+      ],
+      "layoutWorldXZ": [
+        -259.45,
+        -1736.27
+      ],
+      "widthM": 3.1,
+      "heightM": 3.1,
+      "depthM": null,
+      "outward": "south",
+      "interior": null,
+      "s": 1844,
+      "sDomain": "source-s",
+      "clearanceS": [
+        1841.85,
+        1846.15
+      ],
+      "centerlineWorld": [
+        -236.848,
+        238.195,
+        -1748.393
+      ],
+      "coverage": "audited-street",
+      "layoutWorldVsCenterlineGapM": 25.65
+    },
+    {
+      "id": "Portal_TianjiePaifang",
+      "auditId": "tianjie-fang",
+      "name": "天阶坊",
+      "stationId": "yitianmen",
+      "layoutOwner": "hongmengong",
+      "sourceKind": "layout.portals",
+      "sourceFile": "public/v2/layout/hongmengong.json",
+      "sourcePointer": "/portals/5",
+      "positionLocal": [
+        0,
+        1.4,
+        30
+      ],
+      "layoutWorldXZ": [
+        -259.45,
+        -1750.47
+      ],
+      "widthM": 2.5,
+      "heightM": 2.8,
+      "depthM": null,
+      "outward": "south",
+      "interior": null,
+      "s": 1861,
+      "sDomain": "source-s",
+      "clearanceS": [
+        1859.15,
+        1862.85
+      ],
+      "centerlineWorld": [
+        -242.405,
+        239.04,
+        -1764.445
+      ],
+      "coverage": "audited-street",
+      "layoutWorldVsCenterlineGapM": 22.04
+    },
+    {
+      "id": "Portal_YitianmenPaifang",
+      "auditId": "yitianmen-fang",
+      "name": "一天门坊",
+      "stationId": "yitianmen",
+      "layoutOwner": "hongmengong",
+      "sourceKind": "layout.portals",
+      "sourceFile": "public/v2/layout/hongmengong.json",
+      "sourcePointer": "/portals/6",
+      "positionLocal": [
+        0,
+        1.4,
+        56
+      ],
+      "layoutWorldXZ": [
+        -259.45,
+        -1724.47
+      ],
+      "widthM": 2.65,
+      "heightM": 2.8,
+      "depthM": null,
+      "outward": "south",
+      "interior": null,
+      "s": 1827,
+      "sDomain": "source-s",
+      "clearanceS": [
+        1825.075,
+        1828.925
+      ],
+      "centerlineWorld": [
+        -230.519,
+        237.321,
+        -1732.631
+      ],
+      "coverage": "audited-street",
+      "layoutWorldVsCenterlineGapM": 30.06
+    },
+    {
+      "id": "Portal_遥参亭",
+      "auditId": null,
+      "name": "遥参亭南山门",
+      "stationId": "daimiao",
+      "layoutOwner": "daimiao",
+      "sourceKind": "layout.portals",
+      "sourceFile": "public/v2/layout/daimiao.json",
+      "sourcePointer": "/portals/0",
+      "positionLocal": [
+        0,
+        0,
+        312
+      ],
+      "layoutWorldXZ": [
+        39.1,
+        309.54
+      ],
+      "widthM": null,
+      "heightM": null,
+      "depthM": null,
+      "outward": "south",
+      "interior": null,
+      "s": null,
+      "sDomain": null,
+      "clearanceS": null,
+      "centerlineWorld": null,
+      "coverage": "source-defined-unaudited",
+      "notes": "layout portal object has position + outward only: no widthM/heightM; no s/clearance audit."
+    },
+    {
+      "id": "Portal_岱庙坊",
+      "auditId": null,
+      "name": "岱庙坊中门",
+      "stationId": "daimiao",
+      "layoutOwner": "daimiao",
+      "sourceKind": "layout.portals",
+      "sourceFile": "public/v2/layout/daimiao.json",
+      "sourcePointer": "/portals/1",
+      "positionLocal": [
+        0,
+        0,
+        228
+      ],
+      "layoutWorldXZ": [
+        28.58,
+        226.2
+      ],
+      "widthM": null,
+      "heightM": null,
+      "depthM": null,
+      "outward": "south",
+      "interior": null,
+      "s": null,
+      "sDomain": null,
+      "clearanceS": null,
+      "centerlineWorld": null,
+      "coverage": "source-defined-unaudited",
+      "notes": "layout portal object has position + outward only: no widthM/heightM; no s/clearance audit."
+    },
+    {
+      "id": "Portal_正阳门",
+      "auditId": null,
+      "name": "正阳门中券门",
+      "stationId": "daimiao",
+      "layoutOwner": "daimiao",
+      "sourceKind": "layout.portals",
+      "sourceFile": "public/v2/layout/daimiao.json",
+      "sourcePointer": "/portals/2",
+      "positionLocal": [
+        0,
+        0,
+        193.9
+      ],
+      "layoutWorldXZ": [
+        24.3,
+        192.37
+      ],
+      "widthM": null,
+      "heightM": null,
+      "depthM": null,
+      "outward": "south",
+      "interior": null,
+      "s": null,
+      "sDomain": null,
+      "clearanceS": null,
+      "centerlineWorld": null,
+      "coverage": "source-defined-unaudited",
+      "notes": "layout portal object has position + outward only: no widthM/heightM; no s/clearance audit."
+    },
+    {
+      "id": "Portal_配天门",
+      "auditId": null,
+      "name": "配天门明间",
+      "stationId": "daimiao",
+      "layoutOwner": "daimiao",
+      "sourceKind": "layout.portals",
+      "sourceFile": "public/v2/layout/daimiao.json",
+      "sourcePointer": "/portals/3",
+      "positionLocal": [
+        0,
+        0,
+        96.3
+      ],
+      "layoutWorldXZ": [
+        12.07,
+        95.54
+      ],
+      "widthM": null,
+      "heightM": null,
+      "depthM": null,
+      "outward": "south",
+      "interior": null,
+      "s": null,
+      "sDomain": null,
+      "clearanceS": null,
+      "centerlineWorld": null,
+      "coverage": "source-defined-unaudited",
+      "notes": "layout portal object has position + outward only: no widthM/heightM; no s/clearance audit."
+    },
+    {
+      "id": "Portal_仁安门",
+      "auditId": null,
+      "name": "仁安门明间",
+      "stationId": "daimiao",
+      "layoutOwner": "daimiao",
+      "sourceKind": "layout.portals",
+      "sourceFile": "public/v2/layout/daimiao.json",
+      "sourcePointer": "/portals/4",
+      "positionLocal": [
+        0,
+        0,
+        35.9
+      ],
+      "layoutWorldXZ": [
+        4.5,
+        35.62
+      ],
+      "widthM": null,
+      "heightM": null,
+      "depthM": null,
+      "outward": "south",
+      "interior": null,
+      "s": null,
+      "sDomain": null,
+      "clearanceS": null,
+      "centerlineWorld": null,
+      "coverage": "source-defined-unaudited",
+      "notes": "layout portal object has position + outward only: no widthM/heightM; no s/clearance audit."
+    },
+    {
+      "id": "Portal_天贶殿",
+      "auditId": null,
+      "name": "天贶殿明间门洞",
+      "stationId": "daimiao",
+      "layoutOwner": "daimiao",
+      "sourceKind": "layout.portals",
+      "sourceFile": "public/v2/layout/daimiao.json",
+      "sourcePointer": "/portals/5",
+      "positionLocal": [
+        0,
+        2.65,
+        -72
+      ],
+      "layoutWorldXZ": [
+        -9.02,
+        -71.43
+      ],
+      "widthM": null,
+      "heightM": null,
+      "depthM": null,
+      "outward": "south",
+      "interior": null,
+      "s": null,
+      "sDomain": null,
+      "clearanceS": null,
+      "centerlineWorld": null,
+      "coverage": "source-defined-unaudited",
+      "notes": "layout portal object has position + outward only: no widthM/heightM; no s/clearance audit."
+    },
+    {
+      "id": "Portal_后寝宫",
+      "auditId": null,
+      "name": "后寝宫明间",
+      "stationId": "daimiao",
+      "layoutOwner": "daimiao",
+      "sourceKind": "layout.portals",
+      "sourceFile": "public/v2/layout/daimiao.json",
+      "sourcePointer": "/portals/6",
+      "positionLocal": [
+        0,
+        0,
+        -126.5
+      ],
+      "layoutWorldXZ": [
+        -15.85,
+        -125.5
+      ],
+      "widthM": null,
+      "heightM": null,
+      "depthM": null,
+      "outward": "south",
+      "interior": null,
+      "s": null,
+      "sDomain": null,
+      "clearanceS": null,
+      "centerlineWorld": null,
+      "coverage": "source-defined-unaudited",
+      "notes": "layout portal object has position + outward only: no widthM/heightM; no s/clearance audit."
+    },
+    {
+      "id": "Portal_厚载门",
+      "auditId": null,
+      "name": "厚载门券门",
+      "stationId": "daimiao",
+      "layoutOwner": "daimiao",
+      "sourceKind": "layout.portals",
+      "sourceFile": "public/v2/layout/daimiao.json",
+      "sourcePointer": "/portals/7",
+      "positionLocal": [
+        0,
+        0,
+        -193.9
+      ],
+      "layoutWorldXZ": [
+        -24.3,
+        -192.37
+      ],
+      "widthM": null,
+      "heightM": null,
+      "depthM": null,
+      "outward": "north",
+      "interior": null,
+      "s": null,
+      "sDomain": null,
+      "clearanceS": null,
+      "centerlineWorld": null,
+      "coverage": "source-defined-unaudited",
+      "notes": "layout portal object has position + outward only: no widthM/heightM; no s/clearance audit."
+    },
+    {
+      "id": "Portal_东华门",
+      "auditId": null,
+      "name": "东华门（青阳门）",
+      "stationId": "daimiao",
+      "layoutOwner": "daimiao",
+      "sourceKind": "layout.portals",
+      "sourceFile": "public/v2/layout/daimiao.json",
+      "sourcePointer": "/portals/8",
+      "positionLocal": [
+        109.4,
+        0,
+        -70
+      ],
+      "layoutWorldXZ": [
+        99.76,
+        -83.16
+      ],
+      "widthM": null,
+      "heightM": null,
+      "depthM": null,
+      "outward": "east",
+      "interior": null,
+      "s": null,
+      "sDomain": null,
+      "clearanceS": null,
+      "centerlineWorld": null,
+      "coverage": "source-defined-unaudited",
+      "notes": "layout portal object has position + outward only: no widthM/heightM; no s/clearance audit."
+    },
+    {
+      "id": "Portal_西华门",
+      "auditId": null,
+      "name": "西华门（素景门）",
+      "stationId": "daimiao",
+      "layoutOwner": "daimiao",
+      "sourceKind": "layout.portals",
+      "sourceFile": "public/v2/layout/daimiao.json",
+      "sourcePointer": "/portals/9",
+      "positionLocal": [
+        -109.4,
+        0,
+        -70
+      ],
+      "layoutWorldXZ": [
+        -117.31,
+        -55.74
+      ],
+      "widthM": null,
+      "heightM": null,
+      "depthM": null,
+      "outward": "west",
+      "interior": null,
+      "s": null,
+      "sDomain": null,
+      "clearanceS": null,
+      "centerlineWorld": null,
+      "coverage": "source-defined-unaudited",
+      "notes": "layout portal object has position + outward only: no widthM/heightM; no s/clearance audit."
+    },
+    {
+      "id": "Portal_汉柏院",
+      "auditId": null,
+      "name": "汉柏院炳灵门",
+      "stationId": "daimiao",
+      "layoutOwner": "daimiao",
+      "sourceKind": "layout.portals",
+      "sourceFile": "public/v2/layout/daimiao.json",
+      "sourcePointer": "/portals/10",
+      "positionLocal": [
+        71,
+        0,
+        128
+      ],
+      "layoutWorldXZ": [
+        86.48,
+        118.09
+      ],
+      "widthM": null,
+      "heightM": null,
+      "depthM": null,
+      "outward": "south",
+      "interior": null,
+      "s": null,
+      "sDomain": null,
+      "clearanceS": null,
+      "centerlineWorld": null,
+      "coverage": "source-defined-unaudited",
+      "notes": "layout portal object has position + outward only: no widthM/heightM; no s/clearance audit."
+    },
+    {
+      "id": "Portal_东御座",
+      "auditId": null,
+      "name": "东御座垂花门",
+      "stationId": "daimiao",
+      "layoutOwner": "daimiao",
+      "sourceKind": "layout.portals",
+      "sourceFile": "public/v2/layout/daimiao.json",
+      "sourcePointer": "/portals/11",
+      "positionLocal": [
+        77,
+        0,
+        -95.4
+      ],
+      "layoutWorldXZ": [
+        64.44,
+        -104.3
+      ],
+      "widthM": null,
+      "heightM": null,
+      "depthM": null,
+      "outward": "south",
+      "interior": null,
+      "s": null,
+      "sDomain": null,
+      "clearanceS": null,
+      "centerlineWorld": null,
+      "coverage": "source-defined-unaudited",
+      "notes": "layout portal object has position + outward only: no widthM/heightM; no s/clearance audit."
+    },
+    {
+      "id": "shibapan.anchors.nantianmen.portal",
+      "auditId": null,
+      "name": "南天门城台券门",
+      "stationId": "shibapan",
+      "relatedStopId": "nantianmen",
+      "layoutOwner": "shibapan",
+      "sourceKind": "layout.anchors.portal",
+      "sourceFile": "public/v2/layout/shibapan.json",
+      "sourcePointer": "/anchors/nantianmen/portal",
+      "positionLocal": [
+        0.77,
+        271.6,
+        -391.68
+      ],
+      "layoutWorldXZ": [
+        -2372.3,
+        -6819.12
+      ],
+      "layoutWorldElevationM": 1417.6,
+      "widthM": 3.7,
+      "heightM": 3.25,
+      "depthM": null,
+      "outward": null,
+      "interior": null,
+      "s": null,
+      "sDomain": null,
+      "clearanceS": null,
+      "centerlineWorld": null,
+      "coverage": "source-defined-unaudited",
+      "anchorSLocal": 799.85,
+      "centerlineAnchorDistM": 8890.1,
+      "notes": "南天门城台券门（门洞宽 3.7 m、高 3.25 m）；无全局 s/clearance 审计。model-local anchor s=799.85（shibapan walkPath 0–799.85）；与 centerline distM 不同域（walkPath 799.1 m vs centerline 十八盘 638.6 m，world-placement registration）。"
+    }
+  ],
+  "anchorGateCandidates": [
+    {
+      "id": "anchor.longmenfang",
+      "name": "龙门坊",
+      "stationId": "shibapan",
+      "kind": "archway-anchor",
+      "s": 8471.3,
+      "sDomain": "source-s",
+      "sSource": "data/v2/geo/hongmen-centerline.json#/anchors[1].distM (centerline anchor; not a portal-center s)",
+      "centerlineAnchor": {
+        "key": "longmenfang",
+        "name": "龍門牌坊（臺階5643）",
+        "distM": 8471.3,
+        "index": 663,
+        "x": -2166.53,
+        "z": -6425.74,
+        "snapDistM": 2.7
+      },
+      "layoutAnchor": {
+        "pointer": "public/v2/layout/shibapan.json#/anchors/longmen",
+        "s": 349.85,
+        "position": [
+          8.16,
+          70,
+          51.98
+        ]
+      },
+      "layoutWorldXZ": [
+        -2158.1,
+        -6430.5
+      ],
+      "centerlineAnchorXZ": [
+        -2166.53,
+        -6425.74
+      ],
+      "anchorErrorM": 9.7,
+      "widthM": null,
+      "heightM": null,
+      "geometryNode": null,
+      "coverage": "anchor-gate-candidate-unaudited",
+      "notes": "centerline anchor 名「龍門牌坊（臺階5643）」+ shibapan layout anchor「longmen」= 龙门坊平台；无尺寸、无 portal 对象、无独立 GLB 节点（shengxianfang notes[4] 把「龙门坊遗址」列为未做石碑）；world-placement Procrustes anchor 误差 9.7 m。"
+    },
+    {
+      "id": "anchor.shengxianfang",
+      "name": "升仙坊",
+      "stationId": "shibapan",
+      "kind": "archway-anchor",
+      "s": 8735.6,
+      "sDomain": "source-s",
+      "sSource": "data/v2/geo/hongmen-centerline.json#/anchors[2].distM (centerline anchor; stop sourceS=8732.5, anchor=8735.6, Δ3.1 m — B1-stations G8)",
+      "centerlineAnchor": {
+        "key": "shengxianfang",
+        "name": "昇仙坊（臺階6429）",
+        "distM": 8735.6,
+        "index": 689,
+        "x": -2264.64,
+        "z": -6646.97,
+        "snapDistM": 4.9
+      },
+      "layoutAnchor": {
+        "pointer": "public/v2/layout/shibapan.json#/anchors/shengxianfang",
+        "s": 649.85,
+        "position": [
+          -22.4,
+          195,
+          -240.82
+        ],
+        "archCenter": [
+          -22.53,
+          195,
+          -239.45
+        ]
+      },
+      "layoutWorldXZ": [
+        -2322.2,
+        -6675
+      ],
+      "centerlineAnchorXZ": [
+        -2264.64,
+        -6646.97
+      ],
+      "anchorErrorM": 64,
+      "widthM": null,
+      "heightM": null,
+      "sizeAsStated": "升仙坊 2.82×4.6 m（2.82 m 柱距、4.6 m 高，R2 审计后尺寸；非净宽/净高）",
+      "geometryNode": "Shengxianfang_Archway",
+      "coverage": "anchor-gate-candidate-unaudited",
+      "notes": "centerline anchor 名「昇仙坊（臺階6429）」；shibapan anchors.shengxianfang.archCenter；shibapan 说明「升仙坊为跨路石坊」；manifest lod0Nodes 有 Shengxianfang_Archway 节点；world-placement Procrustes anchor 误差 64 m。"
+    }
+  ],
+  "textCandidates": [
+    {
+      "id": "daizongfang-zhongmen",
+      "name": "岱宗坊中门",
+      "stationId": "daizongfang",
+      "kind": "stone-archway",
+      "sourceFile": "public/v2/layout/daizongfang.json",
+      "sourcePointer": "/notes/0",
+      "quote": "通高 7.5 m、宽 9.8 m、进深 4.41 m，中门宽 3.2 m、两次门各 1.77 m",
+      "clearWidthM": 3.2,
+      "clearHeightM": null,
+      "otherDimensionsAsStated": "通高 7.5 m、宽 9.8 m、进深 4.41 m；两次门各 1.77 m",
+      "note": "「中门宽 3.2 m」为志书尺寸；通高 7.5 m 是坊体总高，不是净高。两处次门 1.77 m。"
+    },
+    {
+      "id": "guandimiao-shanmen",
+      "name": "关帝庙山门",
+      "stationId": "guandimiao",
+      "kind": "temple-gate",
+      "sourceFile": "public/v2/layout/guandimiao.json",
+      "sourcePointer": "/notes/0",
+      "quote": "山门（二层阁楼+拱门）南向",
+      "clearWidthM": null,
+      "clearHeightM": null,
+      "otherDimensionsAsStated": null,
+      "note": "只有「山门（二层阁楼+拱门）南向」的描述，无尺寸、无 portal 对象。"
+    },
+    {
+      "id": "wanxianlou-arch",
+      "name": "万仙楼拱洞",
+      "stationId": "wanxianlou",
+      "kind": "gate-tower-arch",
+      "sourceFile": "public/v2/layout/wanxianlou.json",
+      "sourcePointer": "/notes/0",
+      "quote": "下层石砌门洞 17.4×13.65×4.4 m，拱高 3.4 m×宽 2.9 m",
+      "clearWidthM": 2.9,
+      "clearHeightM": 3.4,
+      "otherDimensionsAsStated": "下层石砌门洞 17.4×13.65×4.4 m（原文顺序未注明含义；不拿 4.4 当净高）",
+      "note": "拱高 3.4 m × 宽 2.9 m 是明示的净空口径；门洞 17.4×13.65×4.4 的字段语义原文未拆开。originNote：原点=万仙楼拱洞中心。"
+    },
+    {
+      "id": "doumugong-shanmen",
+      "name": "斗母宫山门（南山门/西山门）",
+      "stationId": "doumugong",
+      "kind": "temple-gate",
+      "sourceFile": "public/v2/layout/doumugong.json",
+      "sourcePointer": "/notes/2",
+      "quote": "南山门 6.59×5 m、3.15 m",
+      "clearWidthM": null,
+      "clearHeightM": null,
+      "otherDimensionsAsStated": "南山门 6.59×5 m、3.15 m（建筑尺寸）",
+      "note": "南山门尺寸是建筑尺度，不是净空；另 notes 说「西山门在 −X 朝西（盘道侧）」，无尺寸。"
+    },
+    {
+      "id": "hutian-arch",
+      "name": "壶天阁拱洞",
+      "stationId": "hutian",
+      "kind": "gate-tower-arch",
+      "sourceFile": "public/v2/layout/hutian.json",
+      "sourcePointer": "/notes/1",
+      "quote": "拱形门洞宽 3.5 m × 高 3.1 m",
+      "clearWidthM": 3.5,
+      "clearHeightM": 3.1,
+      "otherDimensionsAsStated": "下层 12 层条石，东西 14.5 m × 高 4.75 m × 进深 7.95 m（北 2.4 m 后拓）",
+      "note": "originNote：原点=壶天阁拱洞中心门洞内盘道地面；门洞宽 3.5 m × 高 3.1 m。"
+    },
+    {
+      "id": "huimaling-fang",
+      "name": "回马岭石坊",
+      "stationId": "huimaling",
+      "kind": "stone-archway",
+      "sourceFile": "public/v2/layout/huimaling.json",
+      "sourcePointer": "/notes/0",
+      "quote": "全石二柱单门式，宽 2.9 m、通高 5.0 m",
+      "clearWidthM": null,
+      "clearHeightM": null,
+      "otherDimensionsAsStated": "全石二柱单门式，宽 2.9 m、通高 5.0 m（坊体总尺寸）",
+      "note": "宽 2.9 m 是坊体总宽、5.0 m 是通高 → 不是净宽/净高。originNote：原点=回马岭石坊中心。"
+    },
+    {
+      "id": "zhongtianmen-fang",
+      "name": "中天门石坊",
+      "stationId": "zhongtianmen",
+      "kind": "stone-archway",
+      "sourceFile": "public/v2/layout/zhongtianmen.json",
+      "sourcePointer": "/notes/0",
+      "quote": "通高 5.20 m、满外阔 3.65 m、门净宽 2.45 m、进深 1.6 m",
+      "clearWidthM": 2.45,
+      "clearHeightM": null,
+      "otherDimensionsAsStated": "通高 5.20 m、满外阔 3.65 m、进深 1.6 m",
+      "note": "「门净宽 2.45 m」是明示净宽；通高 5.20 m 是坊体通高，无净高。originNote：原点=中天门石坊中心。"
+    },
+    {
+      "id": "yunbuqiao-bridge",
+      "name": "云步桥桥面",
+      "stationId": "yunbuqiao",
+      "kind": "bridge-deck",
+      "sourceFile": "public/v2/layout/yunbuqiao.json",
+      "sourcePointer": "/notes/0",
+      "quote": "桥长 12.2 m、宽 4.35 m、单孔跨度 11.8 m",
+      "clearWidthM": null,
+      "clearHeightM": null,
+      "otherDimensionsAsStated": "桥长 12.2 m、宽 4.35 m、单孔跨度 11.8 m",
+      "note": "桥面通行段（不是门洞）；originNote：原点在云步桥桥面中心，y=0 为桥面。"
+    },
+    {
+      "id": "wudafusong-fang",
+      "name": "五大夫松石坊",
+      "stationId": "wudafusong",
+      "kind": "stone-archway",
+      "sourceFile": "public/v2/layout/wudafusong.json",
+      "sourcePointer": "/notes/2",
+      "quote": "五大夫松坊高约 5.3 m、面宽约 4.6 m",
+      "clearWidthM": null,
+      "clearHeightM": null,
+      "otherDimensionsAsStated": "高约 5.3 m、面宽约 4.6 m（estimated，按照片/人物比例估算，无公开实测数据）",
+      "note": "estimated；面宽不是净宽。原点在五大夫松石坊中心、坊前地面。"
+    },
+    {
+      "id": "chaoyangdong-cave",
+      "name": "朝阳洞洞口",
+      "stationId": "chaoyangdong",
+      "kind": "cave-mouth",
+      "sourceFile": "public/v2/layout/chaoyangdong.json",
+      "sourcePointer": "/notes/0",
+      "quote": "模型洞口宽约 4.4 m、洞深约 11 m",
+      "clearWidthM": 4.4,
+      "clearHeightM": null,
+      "otherDimensionsAsStated": "模型洞口宽约 4.4 m、洞深约 11 m；方志/官方只作「深约十几米、宽约四五米」",
+      "note": "模型估值为 procedural 近似；没有净高。originNote：原点在朝阳洞洞口中心。"
+    },
+    {
+      "id": "bixiaci-gates",
+      "name": "碧霞祠山门群（大山门 / 南神门 / 东西神门）",
+      "stationId": "bixiaci",
+      "kind": "temple-gate",
+      "sourceFile": "public/v2/layout/bixiaci.json",
+      "sourcePointer": "/notes/0",
+      "quote": "东西神门 3.25×3.4×5.4 m 拱门",
+      "clearWidthM": null,
+      "clearHeightM": null,
+      "members": [
+        {
+          "name": "大山门",
+          "asStated": "5 间 19.8×11.2×12.15 m"
+        },
+        {
+          "name": "南神门（歌舞楼）",
+          "asStated": "9.79×4.95 m"
+        },
+        {
+          "name": "东西神门",
+          "asStated": "3.25×3.4×5.4 m 拱门"
+        }
+      ],
+      "note": "都是建筑/构筑物尺寸，不是净空；「东西神门 ... 拱门」是唯一明说拱门的。",
+      "quotes": [
+        "大山门 5 间 19.8×11.2×12.15 m",
+        "南神门（歌舞楼）9.79×4.95 m",
+        "东西神门 3.25×3.4×5.4 m 拱门"
+      ],
+      "otherDimensionsAsStated": "大山门 5 间 19.8×11.2×12.15 m；南神门（歌舞楼）9.79×4.95 m；东西神门 3.25×3.4×5.4 m 拱门"
+    },
+    {
+      "id": "tianjie-fang",
+      "name": "天街坊",
+      "stationId": "tianjie",
+      "kind": "stone-archway",
+      "sourceFile": "public/v2/layout/tianjie.json",
+      "sourcePointer": "/notes/1",
+      "quote": "天街坊：四柱三间三楼冲天式花岗岩石坊",
+      "clearWidthM": null,
+      "clearHeightM": null,
+      "otherDimensionsAsStated": null,
+      "note": "有四柱三间三楼形制描述，无尺寸；originNote：本地原点=天街坊（x=0）街心。"
+    },
+    {
+      "id": "yuhuangding-shanmen",
+      "name": "玉皇庙山门",
+      "stationId": "yuhuangding",
+      "kind": "temple-gate",
+      "sourceFile": "public/v2/layout/yuhuangding.json",
+      "sourcePointer": "/notes/0",
+      "quote": "山门 3.57×2.5×4.45 m",
+      "clearWidthM": null,
+      "clearHeightM": null,
+      "otherDimensionsAsStated": "山门 3.57×2.5×4.45 m（建筑尺寸）",
+      "note": "notes 另有「前墙中轴券门山门」；3.57×2.5×4.45 是山门建筑体量，不等于券门净宽/净高。"
+    },
+    {
+      "id": "hongmengong-fang",
+      "name": "红门宫坊",
+      "stationId": "hongmengong",
+      "kind": "stone-archway",
+      "sourceFile": "public/v2/layout/hongmengong.json",
+      "sourcePointer": "/features/3",
+      "quote": "宫前石坊群：一天门坊、孔子登临处坊（柱联/第一山/登高必自碑）、天阶坊、红门宫坊（红门宫/瞻岩初步）",
+      "clearWidthM": null,
+      "clearHeightM": null,
+      "otherDimensionsAsStated": null,
+      "note": "仅 features/inscriptions 提及，不在 layout.portals 7 条中，无 position/width/height → 不是源 portal 对象。"
+    },
+    {
+      "id": "jingshiyu-shuyu-bridge",
+      "name": "经石峪漱玉桥（示意）",
+      "stationId": "jingshiyu",
+      "kind": "bridge-deck",
+      "sourceFile": "public/v2/layout/jingshiyu.json",
+      "sourcePointer": "/notes/6",
+      "quote": "溪谷、漱玉桥（示意）、石栏、南坡步道、试剑石、石坊均为示意性复原；未考订精准桥位与坊位",
+      "clearWidthM": null,
+      "clearHeightM": null,
+      "otherDimensionsAsStated": null,
+      "note": "示意性复原，未考订精准桥位/坊位 → 不能当 portal 候选尺寸。"
+    }
+  ],
+  "nameOnlyMentions": [
+    {
+      "id": "daimiao-south-side-gates",
+      "name": "岱庙南 5 门（2 掖门、仰高、见大）",
+      "stationId": "daimiao",
+      "sourceFile": "public/v2/layout/daimiao.json",
+      "sourcePointer": "/notes/2",
+      "quote": "南 5 门（正阳门+2 掖门+仰高/见大）",
+      "reason": "只有正阳门在 portals[] 中有 Portal_正阳门；其余 4 门无 portal 对象/坐标。"
+    },
+    {
+      "id": "daimiao-yaocanfang",
+      "name": "遥参坊",
+      "stationId": "daimiao",
+      "sourceFile": "public/v2/layout/daimiao.json",
+      "sourcePointer": "/notes/2",
+      "quote": "遥参亭（山门/正殿/配殿/仪门/遥参坊）",
+      "reason": "只在 notes 提及；无 portal 对象/坐标；另有 yaocan 相机。"
+    },
+    {
+      "id": "tianjie-baiyundong",
+      "name": "白云洞",
+      "stationId": "tianjie",
+      "sourceFile": "data/stops.json",
+      "sourcePointer": "stops[tianjie].history",
+      "quote": "南侧崖下有白云洞、青云洞、象鼻峰等",
+      "reason": "stops.json 文本提及；layout 无几何/锚点。"
+    },
+    {
+      "id": "tianjie-qingyundong",
+      "name": "青云洞",
+      "stationId": "tianjie",
+      "sourceFile": "data/stops.json",
+      "sourcePointer": "stops[tianjie].history",
+      "quote": "南侧崖下有白云洞、青云洞、象鼻峰等",
+      "reason": "stops.json 文本提及；layout 无几何/锚点。"
+    },
+    {
+      "id": "wanxianlou-yinzhendong",
+      "name": "隐真洞",
+      "stationId": "wanxianlou",
+      "sourceFile": "public/v2/layout/wanxianlou.json",
+      "sourcePointer": "/notes/2",
+      "quote": "门东「隐真洞」：作小龛 + 洞名牌，洞名非确认刻字",
+      "reason": "模型里是「小龛 + 洞名牌」，不是可通行洞口；无尺寸。"
+    },
+    {
+      "id": "doumugong-gaolaoqiao",
+      "name": "高老桥",
+      "stationId": "doumugong",
+      "sourceFile": "data/stops.json",
+      "sourcePointer": "stops[doumugong].description",
+      "quote": "宫东临溪，溪上有高老桥",
+      "reason": "stops.json 文本提及；layout 无几何/锚点。"
+    },
+    {
+      "id": "zhongtianmen-butianqiao",
+      "name": "步天桥",
+      "stationId": "zhongtianmen",
+      "sourceFile": "data/stops.json",
+      "sourcePointer": "stops[zhongtianmen].description",
+      "quote": "坊附近有财神庙、慈恩亭、步天桥、金星亭等",
+      "reason": "stops.json 文本提及；layout 无几何/锚点。"
+    },
+    {
+      "id": "jingshiyu-shenlingqiao",
+      "name": "神聆桥",
+      "stationId": "jingshiyu",
+      "sourceFile": "data/stops.json",
+      "sourcePointer": "stops[jingshiyu].description",
+      "quote": "周围有漱玉桥、高山流水亭、神聆桥",
+      "reason": "stops.json 文本提及；layout 无几何/锚点。"
+    },
+    {
+      "id": "shengxianfang-longmenfang-vestige",
+      "name": "龙门坊遗址（碑）",
+      "stationId": "shengxianfang",
+      "sourceFile": "public/v2/layout/shengxianfang.json",
+      "sourcePointer": "/notes/4",
+      "quote": "4 通无据石碑（十八盘/龙门坊遗址/升仙坊明建/乾隆末年改建盘道）未做",
+      "reason": "这里的『龙门坊遗址』是未做石碑；龙门坊本体另见 centerline anchor longmenfang。"
+    }
+  ],
+  "crossChecks": [
+    {
+      "id": "street-audit-consistency",
+      "status": "PASS",
+      "detail": "portals-street.json 4/4 == street-layout.json portals == street-colliders.json openings: id, s/sCenter, clearanceS, widthM/portalWidthM, heightM/portalHeightM 全等；route-stations.json portals 4 条同 s。"
+    },
+    {
+      "id": "street-layout-vs-hongmengong-layout",
+      "status": "PASS",
+      "detail": "4 个 street portal 映射到 hongmengong.layout.portals[4..6,0]：widthM/heightM 逐项相等（2.65/2.8, 3.1/3.1, 2.5/2.8, 2.95/2.6）；hongmen-arch depthM=11 保留。"
+    },
+    {
+      "id": "street-collider-proxy-portals",
+      "status": "PASS",
+      "detail": "3 份 collider-proxy-v1 候选文档含 4 个 portal 对象（street-a 0 / street-b 2 / street-c 2），s/sRange/clearWidthM/clearHeightM 与 portals-street 4/4 相等。"
+    },
+    {
+      "id": "manifest-portal-nodes",
+      "status": "PASS",
+      "detail": "public/v2/world/manifest.json: stops[0]（daimiao）lod0Nodes 的 12 个 Portal_* 与 daimiao.layout.portals id 集合相等；stops[4]（hongmengong）7 个 Portal_* 与 hongmengong.layout.portals 相等；全 manifest 共 19 个 Portal_* 节点，仅这两站有。"
+    },
+    {
+      "id": "build-py-portal-defs",
+      "status": "PASS",
+      "detail": "models/v2/projects/daimiao/build.py add_portals = 12 个 Portal_*；hongmengong/build.py build_portals = 7 个 Portal_*；与 layout.portals id 集合相等（源码定义与导出数据一致）。"
+    },
+    {
+      "id": "hike-route-worldxz",
+      "status": "PASS",
+      "detail": "layout anchor+yaw 推出的 layoutWorldXZ 与 public/v2/world/hike-route.json 的 daimiao 折线 8/12 点（差≤0.06 m）、hongmengong 折线 6/7 点命中。未命中：daimiao 的 东华门/西华门/汉柏院/东御座（不在中轴 hike 路线），hongmengong 的 Portal_EastCourtGate。"
+    },
+    {
+      "id": "layout-world-vs-street-centerline",
+      "status": "CAVEAT",
+      "detail": "对 4 个 street portal，layout anchor 变换得到的 xz 与 street-layout.centerlineWorld 的水平差：yitianmen 30.06 m、kongzi 25.65 m、tianjie 22.04 m、hongmen 2.47 m。与 M11_STREET §5「hongmengong portal 世界坐标投影到中心线横向偏离 20–30 m（回弯）」一致 → 不得用 anchor 投影来定 portal s。"
+    },
+    {
+      "id": "centerline-anchor-gates",
+      "status": "PASS",
+      "detail": "hongmen-centerline.anchors: shibapan-start 8251.5、longmenfang 8471.3、shengxianfang 8735.6、nantianmen 8890.1（source-s 域）。longmenfang/shengxianfang 同时有 shibapan layout anchor（s 349.85 / 649.85）。"
+    },
+    {
+      "id": "shibapan-portal-center",
+      "status": "PASS",
+      "detail": "shibapan anchors.nantianmen.portal.center [0.77,271.6,-391.68] 经 placement（yaw 27.909, tx -2189.646, tz -6472.635）→ (-2372.30,-6819.12)，与 world-placement stops.nantianmen.zoneAnchor.portalCenter 的 x/z 一致；elevation 1146+271.6=1417.6 一致。"
+    },
+    {
+      "id": "street-clearance-precheck",
+      "status": "CAVEAT",
+      "detail": "B2-street-candidate §6 只有解析预检（非 Havok Q-06）：yitianmen/kongzi/tianjie 覆盖段 PASS；hongmen-arch 有 9 个 s 样本（s>1896.6）无地面 → 覆盖不完整、Q-06 未全过（B2 §6/§7）。不是 portal 净空正式通过。"
+    },
+    {
+      "id": "snapshot-freshness",
+      "status": "PASS",
+      "detail": "post-reroute capture: node scripts/update-route-stations.mjs --check → exit 0 (full-profile 6be8fc572f71c036, world contentHash ce666f1c7cce7f49, 26 stations, high 16/medium 10/low 0, md AUTO block ok). 窗口早段（19:31 +08）曾是 stale（4e013c96 / world sha 6c103241, --check exit 1 / AUTO stale）——task-27 在 19:32–19:33 +08 重写后已 fresh；本文件按 capture 末态记账。若之后再变（task-27 仍 in_progress），以实际 hash 为准。"
+    }
+  ],
+  "gaps": [
+    {
+      "id": "G5-PC-01-portal-universe-not-frozen",
+      "severity": "blocking",
+      "text": "没有权威的「全部 portal」清单/计数：B1 门写「4 street + the rest」，M11_CORRIDOR_PLAN §5 写「7 portal」且那 7 条 = hongmengong.layout.portals 的 7 条；源 layout 另外还有 daimiao 12 条 portal 对象、shibapan anchors.nantianmen.portal 1 条、2 个 anchor gate、15 条 text opening candidate。按「全部结构化 portal 对象」=20（4 audited + 16 unaudited）。G5 coverage 要覆到哪层需 owner/lead 定。",
+      "evidence": [
+        "docs/v2/M11_CORRIDOR_PLAN.md#L19",
+        "docs/v2/M11_CORRIDOR_PLAN.md#L88-L95",
+        "public/v2/layout/hongmengong.json#/portals",
+        "public/v2/layout/daimiao.json#/portals",
+        "public/v2/layout/shibapan.json#/anchors/nantianmen/portal",
+        "openworld/docs/gates/B1-status.md#L99"
+      ]
+    },
+    {
+      "id": "G5-PC-02-only-4-street-portals-audited",
+      "severity": "blocking",
+      "text": "4/20 个源 portal 对象有同口径 s + widthM/heightM + clearanceS：yitianmen-fang 1827、kongzi-denglinchu-fang 1844、tianjie-fang 1861、hongmen-arch 1898。其余 16/20 没有 s、没有 clearanceS（3 hongmengong 侧门 + 12 daimiao + 1 shibapan 南天门）。按源 portal 对象口径 coverage = 4/20 = 20%。",
+      "evidence": [
+        "openworld/world-src/route-audit/portals-street.json",
+        "openworld/public/data/street/street-layout.json#/portals"
+      ]
+    },
+    {
+      "id": "G5-PC-03-hongmengong-3-side-portals-no-s",
+      "severity": "blocking",
+      "text": "hongmengong.layout.portals 剩余 3 条：Portal_WestCourtGate（红门宫三山门（中门），1.9×2.6 m）、Portal_EastCourtGate（弥勒院山门，1.8×2.4 m）、Portal_YuanjunHall（元君殿正门（中扇敞开），2.6×2.62 m）——有 width/height + local position，但无 s。M11_CORRIDOR_PLAN §5 只给「s≈1878–1898」近似区间（不是逐 portal s）。M11_STREET §5 明确 v2 hongmengong portal 世界坐标投影到中心线横向偏离 20–30 m（回弯）；本清点实测 4 street 的 layout anchor xz ↔ centerlineWorld 差 30.06 / 25.65 / 22.04 / 2.47 m → 不能靠 anchor 投影补 s。",
+      "evidence": [
+        "public/v2/layout/hongmengong.json#/portals/1-3",
+        "docs/v2/M11_CORRIDOR_PLAN.md#L88-L90",
+        "docs/v2/M11_STREET.md#L101"
+      ]
+    },
+    {
+      "id": "G5-PC-04-daimiao-12-portals-no-width-height-or-s",
+      "severity": "blocking",
+      "text": "daimiao.layout.portals 12 条只有 id/name/position/outward：无 widthM/heightM、无 s、无 clearance。要审净空需回源量测，不能拿 layout notes 里建筑/城门体量（如正阳门总高 19 m、天贶殿 43.67×17.18 m）当净宽/净高。",
+      "evidence": [
+        "public/v2/layout/daimiao.json#/portals",
+        "public/v2/layout/daimiao.json#/notes/0-1"
+      ]
+    },
+    {
+      "id": "G5-PC-05-shibapan-nantianmen-portal-no-global-s",
+      "severity": "blocking",
+      "text": "shibapan.layout.anchors.nantianmen.portal 有 center [0.77,271.6,-391.68] + widthM 3.7 + heightM 3.25（world portalCenter -2372.3,-6819.12,1417.6），但没有全局 s。centerline anchor nantianmen distM=8890.1 是 stop/台阶锚，不是 portal 中心；portal center 投到中心线得 sourceS≈8955.6 @29.6 m（context only）。world-placement：shibapan walkPath 799.1 m vs centerline 十八盘 638.6 m，Procrustes RMS 79.19 m（anchor 误差 123.3 / 9.7 / 64.0 / 75.5 m）→ 投影 s 不能当正式 s。",
+      "evidence": [
+        "public/v2/layout/shibapan.json#/anchors/nantianmen/portal",
+        "data/v2/world-placement.json#/stops/shibapan/registration",
+        "data/v2/geo/hongmen-centerline.json#/anchors/3"
+      ]
+    },
+    {
+      "id": "G5-PC-06-anchor-gate-candidates-not-portal-objects",
+      "severity": "warning",
+      "text": "centerline.anchors 另有 2 个门户类锚：longmenfang distM 8471.3（龍門牌坊，台阶5643；shibapan anchors.longmen s=349.85；无 width/height；无 GLB 节点，notes 称「龙门坊遗址」石碑未做）、shengxianfang distM 8735.6（昇仙坊，台阶6429；anchors.shengxianfang s=649.85/archCenter；2.82×4.6 m 柱距×高；有 Shengxianfang_Archway 节点）。不是 portal 对象，是否计入 coverage 待定。shengxianfang stop sourceS=8732.5 与 anchor 8735.6 差 3.1 m（B1-stations G8）。",
+      "evidence": [
+        "data/v2/geo/hongmen-centerline.json#/anchors/1-2",
+        "public/v2/layout/shibapan.json#/anchors",
+        "public/v2/world/manifest.json#/stops/17/stats/lod0Nodes",
+        "openworld/docs/plans/B1-stations.md#L252"
+      ]
+    },
+    {
+      "id": "G5-PC-07-text-opening-candidates-not-portals",
+      "severity": "warning",
+      "text": "15 条 text-level opening candidate（见 textCandidates）只在 layout notes/features 或 stops.json 里描述并带部分尺寸（壶天阁拱洞 3.5×3.1、万仙楼拱洞 2.9×3.4、中天门石坊净宽 2.45、朝阳洞洞口~4.4×深11、云步桥桥面 12.2×4.35、岱宗坊中门 3.2 等），没有 portal 对象 / anchor / s；不能当 portal 定义或净空证据。另有 9 条 name-only mention 已单列并排除（白云洞、青云洞、隐真洞、高老桥、步天桥、神聆桥、遥参坊等）。",
+      "evidence": [
+        "textCandidates[].quote",
+        "nameOnlyMentions[].quote",
+        "public/v2/layout/hutian.json#/notes/1",
+        "public/v2/layout/chaoyangdong.json#/notes/0"
+      ]
+    },
+    {
+      "id": "G5-PC-08-no-portal-clearance-qa-beyond-street-precheck",
+      "severity": "blocking",
+      "text": "16 个未审 portal 没有任何净空测量。4 个 street portal 也只有 B2 street-candidate 的解析预检（不是 Havok Q-06）：yitianmen/kongzi/tianjie 覆盖段 PASS；hongmen-arch 有 9 个 s 样本（s>1896.6）无地面 → 覆盖不完整、Q-06 未全过。validate-world.mjs 0 处 portal；validate-b1-gate.mjs 的 portals.coverage 是硬编码 NOT_DONE。",
+      "evidence": [
+        "openworld/docs/plans/B2-street-candidate.md#L239-L253",
+        "openworld/scripts/validate-b1-gate.mjs#L937-L947",
+        "openworld/scripts/validate-world.mjs",
+        "openworld/docs/gates/B1-status.md#L99"
+      ]
+    },
+    {
+      "id": "G5-PC-09-no-validator-or-build-consumer",
+      "severity": "blocking",
+      "text": "validate-b1-gate.mjs 的 portals.coverage 只读 portals-street.json 计数并硬编码 NOT_DONE；validate-world.mjs 无 portal 字样；world.v2 无 portal 表；build-world 不读 portal 数据。portals-coverage.json 是本任务新文件，当前没有任何 validator 消费它（不是 gate 通过）。",
+      "evidence": [
+        "openworld/scripts/validate-b1-gate.mjs#L937-L947",
+        "openworld/scripts/validate-world.mjs",
+        "openworld/scripts/build-world.mjs"
+      ]
+    },
+    {
+      "id": "G5-PC-10-snapshot-rolled-during-capture",
+      "severity": "caveat",
+      "text": "capture 窗口内快照滚动：19:31 +08 还是 stale（full-profile 4e013c96…/13042 行/sMax 8821.601574565528；world.v2 6c103241…/contentHash a61a0495…/11:20:32.903Z；route-stations 10:41:37.139Z 记 worldV2 b1188e55…/10:39:50.588Z；--check exit 1，B1-stations AUTO block stale）。task-27 在 19:32–19:33 +08 重写：full-profile 6be8fc57…（13042 行，sMax 9847.382177408714）、world.v2 e2885e5f…/contentHash ce666f1c7cce7f49/11:32:57.544Z、route-stations 11:33:35.721Z、B1-stations.md 19:33:35 +08；--check exit 0；route-stations.summary confidence high 16/medium 10/low 0（前一快照 13/6/7），maxOffsetCurrentM 19.28（nantianmen）。本文件按 capture 末态（6be8fc57）记账；task-27 仍 in_progress，若再变按实际 hash 重绑。portal 源文件（layout/street）hash 未变；本文件结论不依赖该瞬态。 之后（19:36–19:37 +08）task-27 仍在继续改写：又观测到 full-profile 2ca8e09f…（sMax 9877.706）/ f3e1fc83…、world 52db81c6… / 2393c8ce…、route-stations 63f12315… / 9d18bff9… 等。→ snapshot 只是 19:34 capture 时值，不是 current；静态 portal 源 hash 未变。读时以 route-stations.json 当前值 + --check 为准。",
+      "evidence": [
+        "openworld/world-src/route-stations.json#/snapshot",
+        "openworld/public/data/generated/full-profile.json",
+        "openworld/public/data/world.v2.json",
+        "openworld/docs/plans/B1-stations.md"
+      ]
+    },
+    {
+      "id": "G5-PC-11-b1-stations-portal-wording-outdated",
+      "severity": "caveat",
+      "text": "B1-stations.md §3.6 写「其余 22 站没有 portal 记录」——仅对 world-src 的 portal 审计文件成立。源 layout 里 daimiao 12 条 + shibapan 1 条 portal 对象 + 2 个 anchor gate 未进 world-src 审计。同段「M11 的 7 portal 还有 3 个没有同口径 s/宽/高」：那 3 个侧门其实有 width/height（1.9×2.6 等），只是没有 s 和净空测量。建议在 B1-stations.md 后续修订措辞（本任务只读，不改）。",
+      "evidence": [
+        "openworld/docs/plans/B1-stations.md#L174",
+        "openworld/docs/plans/B1-stations.md#L248",
+        "public/v2/layout/daimiao.json#/portals",
+        "public/v2/layout/hongmengong.json#/portals"
+      ]
+    }
+  ],
+  "nextSteps": [
+    {
+      "id": "N1-freeze-portal-universe",
+      "text": "owner/lead 定 coverage 口径：A) 最小 = M11 7 portal（hongmengong.layout.portals 7，4 audited + 3 侧门）；B) 全部 20 个结构化 portal 对象（加 daimiao 12 + shibapan 南天门 1）；C) 再加 2 anchor gate 与 15 text candidate。建议先在 B1-stations §3.6/G5 里写明计数口径，再谈 coverage PASS。"
+    },
+    {
+      "id": "N2-hongmengong-three-side-portals",
+      "text": "3 个侧门：有 width/height / local pos → 可以先补「scene-local s / 净空」；若要中心线 s，需按 M11 口径（s≈1878–1898）逐门给证据或设计值，不能用 anchor 投影（20–30 m 偏）。Portal_YuanjunHall 还带 interior=Interior_YuanjunHall。"
+    },
+    {
+      "id": "N3-daimiao-portals",
+      "text": "daimiao 12 条：先补 width/height（从 GLB/建模源码量，或明确只做位置锚点、不做净空 gate）；当前 layout 只有 position/outward，不能定义净空。4 个侧门（东华门/西华门/汉柏院/东御座）+ 8 个中轴门洞一起纳入。"
+    },
+    {
+      "id": "N4-shibapan-nantianmen",
+      "text": "shibapan 南天门券门：有 center+3.7×3.25；s 用 shibapan walkPath 的 local s（anchor 799.85 附近，portal center z=-391.68 vs anchor z=-388.55）或保留 anchor+delta 的明确注释；若必须 centerline source-s，标注 low confidence 并给误差（投影 8955.6 @29.6 m）。"
+    },
+    {
+      "id": "N5-clearance-qa-and-validator",
+      "text": "把 4 street 之外所有被 owner 采纳的 portal 补进 net clearance QA；在 validate-world / validate-b1-gate 增加读 portals-coverage.json 的 blocking check（当前 portals.coverage 硬编码 NOT_DONE）。在补数据前 gate 仍 NOT_DONE。"
+    },
+    {
+      "id": "N6-text-candidates",
+      "text": "15 条 text candidate 与 9 条 name-only mention：非 portal 对象，仅在 owner 决定扩大口径后，按「layout note 尺寸 → 设计估算（标 estimated）」进入候选；不得写成实测净空。"
+    },
+    {
+      "id": "N7-rerun-after-reroute",
+      "text": "task-27 重布线已把 capture 快照改成 6be8fc57（sMax 9847.382，confidence 16/10/0，--check exit 0）。若再改：重跑 node scripts/update-route-stations.mjs 并确认 --check；B1-stations.md 正文/AUTO 一致性一起确认；本文件的 snapshot 只是 capture 时值。"
+    }
+  ],
+  "sources": [
+    {
+      "path": "public/v2/layout/hongmengong.json",
+      "sha256": "f1e6e39da1770a98cd4913125fd666ed69148c9fbcbfbf4f225fed3c3e8f851b",
+      "bytes": 10293,
+      "volatile": false
+    },
+    {
+      "path": "public/v2/layout/daimiao.json",
+      "sha256": "2aa1ebfb196284efa6b74952c26d53d83f694b8907bb621a35e654c81ef460c2",
+      "bytes": 13398,
+      "volatile": false
+    },
+    {
+      "path": "public/v2/layout/shibapan.json",
+      "sha256": "aef48c88f376e00807208f31a4f16ca64a5f01264f96b6ee47fd6608069b77be",
+      "bytes": 23830,
+      "volatile": false
+    },
+    {
+      "path": "openworld/public/data/street/street-layout.json",
+      "sha256": "eb07dd70116a54e1602f5bf14e8bf2c5beaf89aa99067b9f633642718a2c66f6",
+      "bytes": 75459,
+      "volatile": false
+    },
+    {
+      "path": "openworld/public/data/street/street-colliders.json",
+      "sha256": "285362d1d057f7a87fff8c44ff9e4e8780c48fa8151484c93c8b34406861cc4c",
+      "bytes": 210165,
+      "volatile": false
+    },
+    {
+      "path": "openworld/world-src/route-audit/portals-street.json",
+      "sha256": "a23cbe4855408a7b8314e8e1220206e4fa1dcc52ef70529ee0b928d5245f258d",
+      "bytes": 996,
+      "volatile": false
+    },
+    {
+      "path": "openworld/world-src/route-stations.json",
+      "sha256": "b44d19c82f43e3d6889d9acd410fe157d7ea51e70910197a02ce25c52422a1ca",
+      "bytes": 90022,
+      "volatile": true,
+      "note": "sha256 captured 19:34 +08; task-27 kept rewriting after capture → not current; context only. Re-hash before use."
+    },
+    {
+      "path": "openworld/public/data/generated/full-profile.json",
+      "sha256": "6be8fc572f71c036263bfeade2f16b8a3b923f7f9f5bf594e97447d06408497a",
+      "bytes": 1921688,
+      "volatile": true,
+      "note": "sha256 captured 19:34 +08; task-27 kept rewriting after capture → not current; context only. Re-hash before use."
+    },
+    {
+      "path": "openworld/public/data/world.v2.json",
+      "sha256": "e2885e5fda08431e545147220dcfce32af50946dc1bd6fc6492f054ff5a48f4a",
+      "bytes": 248234,
+      "volatile": true,
+      "note": "sha256 captured 19:34 +08; task-27 kept rewriting after capture → not current; context only. Re-hash before use."
+    },
+    {
+      "path": "openworld/world-src/decisions/data-repairs.json",
+      "sha256": "31ebb9e7d66e02db29c86d2a7b7ed2ead5506c0fc0339f0193bf2abd5a133643",
+      "bytes": 76686,
+      "volatile": true,
+      "note": "sha256 captured 19:34 +08; task-27 kept rewriting after capture → not current; context only. Re-hash before use."
+    },
+    {
+      "path": "openworld/docs/plans/B1-stations.md",
+      "sha256": "5e5d79c75fd9836a628f7b1760329def992ed200628e298043c46f80d64f032e",
+      "bytes": 61186,
+      "volatile": true,
+      "note": "sha256 captured 19:34 +08; task-27 kept rewriting after capture → not current; context only. Re-hash before use."
+    },
+    {
+      "path": "data/v2/geo/hongmen-centerline.json",
+      "sha256": "17635edc1861f8192a73b91bee6ae9998223de009866b6d1e21f825cc3365962",
+      "bytes": 132325,
+      "volatile": false
+    },
+    {
+      "path": "data/v2/world-placement.json",
+      "sha256": "f72df9f4cd4e9fcf85ea9a60dca33ed8474ce39a0cf6399e50d3bc35a08fbb8b",
+      "bytes": 122152,
+      "volatile": false
+    },
+    {
+      "path": "public/v2/world/hike-route.json",
+      "sha256": "37f21e5ae9105652df4a6c65cd20254677e806749e43e69b860c87fd72997503",
+      "bytes": 8056,
+      "volatile": false
+    },
+    {
+      "path": "public/v2/world/manifest.json",
+      "sha256": "24f736c363814ff75f732535b530043f57dd2e83b446aefc3dd0def1f88747f3",
+      "bytes": 145170,
+      "volatile": false
+    },
+    {
+      "path": "docs/v2/M11_CORRIDOR_PLAN.md",
+      "sha256": "baae105a7dc9388b17faa42da10010dd26ebf6aa9124f63874c99b0372d231d6",
+      "bytes": 11152,
+      "volatile": false
+    },
+    {
+      "path": "docs/v2/M11_STREET.md",
+      "sha256": "4cd0aac2696c6bb24e89f4b0b8179e3e6101e65b09c6432ae2616b414b0f588f",
+      "bytes": 20072,
+      "volatile": false
+    },
+    {
+      "path": "docs/v2/M10_HIKE_ROUTE.md",
+      "sha256": "55e0f3d92b92772ad2353c1fa5c69c22f9929629071ab6a4fe69923f0eceb1dd",
+      "bytes": 15763,
+      "volatile": false
+    },
+    {
+      "path": "openworld/docs/plans/B2-street-candidate.md",
+      "sha256": "75941b758071d7ddc382f60a82098564d8f0d3a4dc0734be5cd0ce6d5c33ba4f",
+      "bytes": 26355,
+      "volatile": false
+    },
+    {
+      "path": "openworld/docs/gates/B1-status.md",
+      "sha256": "f4a5bdddd1f90da7156f1382d0cb8536ea2f2e6efcc263944cf526dda30cd7ef",
+      "bytes": 24457,
+      "volatile": false
+    },
+    {
+      "path": "openworld/public/data/collision-candidate/street-a.collider-proxy.json",
+      "sha256": "6e7d97ed25a4882e0d479e75add1a6b85c57e2ee343897cd3bfd3bde1ca63831",
+      "bytes": 78625,
+      "volatile": false
+    },
+    {
+      "path": "openworld/public/data/collision-candidate/street-b.collider-proxy.json",
+      "sha256": "7d4de8777193c572f6b10518370265469a4bde8e86a0f343c045a6322564b5bf",
+      "bytes": 103961,
+      "volatile": false
+    },
+    {
+      "path": "openworld/public/data/collision-candidate/street-c.collider-proxy.json",
+      "sha256": "014999603f1b34b5eea76686d62b83bc6ed861cb0ee1256537b18246ee311d99",
+      "bytes": 30301,
+      "volatile": false
+    },
+    {
+      "path": "models/v2/projects/daimiao/build.py",
+      "sha256": "ada458e20fe7032ed23a934555b9a55ca702d2a5ab5582157e210691887dbf49",
+      "bytes": 85474,
+      "volatile": false
+    },
+    {
+      "path": "models/v2/projects/hongmengong/build.py",
+      "sha256": "b5aa043f50881149559ed7adfcf472bc1cf5c4d819ef6242ce09b6ed34c25593",
+      "bytes": 134737,
+      "volatile": false
+    }
+  ],
+  "method": [
+    "枚举 26 个 public/v2/layout/*.json 顶层 keys：仅 hongmengong.json、daimiao.json 有 portals[]；仅 shibapan.json 有 anchors（含 nantianmen.portal）。其余 23 个 layout 无 portal 结构化对象。",
+    "portals-street.json 4 条 ↔ street-layout.json portals ↔ street-colliders.json openings ↔ collider-proxy-v1 candidate portals：逐字段等值比较（id/s/sCenter/clearanceS/width/height）。",
+    "layoutWorldXZ 推导：hongmengong anchor (-259.45,-1780.47) yaw 0 → x+anchor.x, z+anchor.z；daimiao anchor (0,0) yaw 7.2° → xw=x·cosθ+z·sinθ, zw=−x·sinθ+z·cosθ（world-placement registration 同式）。与 hike-route.json 的 daimiao 8/12、hongmengong 6/7 折线点命中（≤0.06 m）作为 cross-check；未把 layoutWorldXZ 当作 centerline 点。",
+    "shibapan portal center：按 world-placement stops.shibapan.registration.calibration（yaw 27.909°, tx -2189.646, tz -6472.635）变换，等于 world-placement stops.nantianmen.zoneAnchor.portalCenter（-2372.3,-6819.12,1417.6）。",
+    "anchor gate candidates 的 source-s 用 centerline.anchors[].distM（longmenfang 8471.3, shengxianfang 8735.6, nantianmen 8890.1）；它们的 shibapan layout anchor s（349.85 / 649.85 / 799.85）是 model-local s，不是 source-s。",
+    "textCandidates quote 逐条用 JSON.stringify(file).includes(quote) 校验原文存在；数值仅来自 quote，未补任何未知宽度/高度/s；null 表示源未给。",
+    "portals-street/route-stations 的 s 都按 source-s 用，未换算 arc s（B1 G2 后 full arc s：0–9847.382177408714 @capture，post-task-27；capture 早段为 0–8821.601574565528）。"
+  ],
+  "enumerationScan": {
+    "scope": "26 public/v2/layout/*.json + every *.json under shuyou-taishan/ containing a \"portals\" key (node_modules/.tmp/.tmp-v4-backup/dist excluded)",
+    "jsonWithPortalsKey": 15,
+    "files": [
+      "openworld/public/data/collision-candidate/reports/street-candidate-build.json",
+      "openworld/public/data/collision-candidate/reports/street-candidate-checks.json",
+      "openworld/public/data/collision-candidate/reports/street-candidate-validator.json",
+      "openworld/public/data/collision-candidate/street-a.collider-proxy.json",
+      "openworld/public/data/collision-candidate/street-b.collider-proxy.json",
+      "openworld/public/data/collision-candidate/street-c.collider-proxy.json",
+      "openworld/public/data/street/street-layout.json",
+      "openworld/world-src/route-audit/portals-coverage.json",
+      "openworld/world-src/route-audit/portals-street.json",
+      "openworld/world-src/route-stations.json",
+      "openworld/world-src/schema/collider-proxy-v1.schema.json",
+      "public/v2/layout/daimiao.json",
+      "public/v2/layout/hongmengong.json",
+      "public/v3/street/street-layout.json",
+      "public/v3/street/street-manifest.json"
+    ],
+    "duplicates": "public/v3/street/street-layout.json portals[4] == openworld/public/data/street/street-layout.json portals[4] (same ids/s/width/height); not counted separately.",
+    "noPortalFields": [
+      "data/v2/tours/hongmen.json",
+      "data/v2/routes.json",
+      "data/stops.json",
+      "data/v2/content/pilot-landmarks.json"
+    ],
+    "note": "No other JSON portal definitions were found. public/v3/street/street-manifest.json only references the same street portal set. street-candidate reports are build summaries of the same 4."
+  }
+}

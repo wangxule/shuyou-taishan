@@ -1,0 +1,6 @@
+import fs from 'node:fs'; import { NodeIO } from '@gltf-transform/core'; import { ProfileIndex } from './lib/spatial-geom.mjs'
+const A=JSON.parse(fs.readFileSync('public/data/generated/full-profile.json','utf8')).arrays; const axis=new ProfileIndex(A)
+const IO=new NodeIO(); try{IO.setLogger({warn(){},info(){},debug(){},error(){}})}catch{}
+const doc=await IO.read('public/data/landmarks/hutian/lod0.glb');
+for(const node of doc.getRoot().listNodes()){ const m=node.getMesh(); if(!m) continue; const nm=node.getName()||''; const isRock=/Site_Rocks/i.test(nm), isGate=/Gate_Arch|Gate_Ashlar/i.test(nm); if(!isRock&&!isGate) continue; for(const pr of m.listPrimitives()){ const pos=pr.getAttribute('POSITION'); const ar=Float32Array.from(pos.getArray()); let ch=false; for(let k=0;k<ar.length;k+=3){ const x=ar[k],z=ar[k+2]; const nn=axis.nearest(x,z); const nx=-A.tz[nn.i], nz=A.tx[nn.i]; const lat=(x-A.x[nn.i])*nx+(z-A.z[nn.i])*nz; if(isRock){ if(Math.abs(lat)<3.2){ const tgt=lat>=0?3.4:-3.4; ar[k]=A.x[nn.i]+tgt*nx; ar[k+2]=A.z[nn.i]+tgt*nz; ch=true } } else if(isGate){ ar[k+1]+=0.5; ch=true } } if(ch) pr.setAttribute('POSITION', doc.createAccessor().setType('VEC3').setArray(ar).setBuffer(pos.getBuffer())) } }
+await IO.write('public/data/landmarks/hutian/lod0.glb',doc); console.log('pass3 done')

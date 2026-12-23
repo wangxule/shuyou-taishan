@@ -1,0 +1,3132 @@
+{
+  "schemaVersion": "b1-bypass-candidates-1",
+  "generatedAt": "2026-12-19T07:29:16.703Z",
+  "author": "b1-scout (read-only subagent)",
+  "status": "candidate-only; NOT validated by build-world or probe; no existing file changed",
+  "inputs": {
+    "fullProfile": {
+      "path": "public/data/generated/full-profile.json",
+      "sha256": "be0936575abf703f03b0aa265bb72918876294d0ab24411f3cedebbeb290385c",
+      "bytes": 1532222,
+      "rows": 13043
+    },
+    "rawProfile": {
+      "path": "public/data/corridor/profile.json",
+      "sha256": "e3e1d6fdafa69f9e41789a08d5f1921c507648aa45709f08eeeca517564d220f",
+      "bytes": 674343,
+      "rows": 13042
+    },
+    "topmostCulprits": {
+      "path": "world-src/route-audit/topmost-culprits.json",
+      "sha256": "8db5adeb69d7ddcf3705ac968969ddd18b1f5e96f464236975019c0cb757868a",
+      "bytes": 235075
+    },
+    "lowClearanceBlocks": {
+      "path": "world-src/route-audit/low-clearance-blocks.json",
+      "sha256": "7f827bfb8e57d1b78c4c36e0c3979d08d14861ed5a921b93eb544bb530969aef",
+      "bytes": 1884
+    },
+    "dataRepairs": {
+      "path": "world-src/decisions/data-repairs.json",
+      "sha256": "e20748811a2e08fc66fd0f8f5fd0a22bebabd601225e5604379e62dfa7a02cc0",
+      "bytes": 5404
+    },
+    "probeEvidence": {
+      "path": "evidence/b-full-route-probe.json",
+      "sha256": "3b6a8cc124f660bdc57ab9daaeb1a635d100f1766bf368aa502f07bba09ae620",
+      "bytes": 16162
+    },
+    "note": "evidence/b-full-route-probe.json and test-results/b-full-route-probe.json are byte-identical at analysis time."
+  },
+  "geometryBaseline": {
+    "diffsFromRawProfileRanges": [
+      [
+        1874.6,
+        1914
+      ],
+      [
+        3780,
+        3840
+      ],
+      [
+        5625,
+        5710
+      ],
+      [
+        5802,
+        5936
+      ],
+      [
+        5937,
+        5976
+      ],
+      [
+        6250,
+        6295
+      ],
+      [
+        6848,
+        6983
+      ],
+      [
+        7341,
+        7417
+      ],
+      [
+        7519,
+        7560
+      ]
+    ],
+    "rowsFromS7561MatchRawExactly": true,
+    "rowsFromS7561Count": 5481,
+    "statement": "current full-profile 与 raw profile 的差异只出现在上述既有 bypass/chord 区间（最后一次为 7519–7560 的 b1-7543-switchback-bypass，端点在 7560 仍有差）。s>=7561 的 5481 行逐值一致，因此 topo-07…topo-19 及其候选端点均未被任何既有 bypass 改动（not modifiedByExistingBypass）。",
+    "collisionRowsUnique": 11409
+  },
+  "method": {
+    "endpointAngle": "angle0Deg=acos(clamp(dot(unit(chordXZ), t(s0)),-1,1))*180/pi ; angle1Deg 同式用 t(s1)。t 为 current full-profile 对应碰撞行 (tx,tz)。Bezier 端点切向由构造保证，所以 angle0=angle1=0。",
+    "chordLength": "lengthM=hypot(x1-x0,z1-z0)（水平直弦长）; dyM=y1-y0; slope=dyM/lengthM。",
+    "bezier": "cubic Bezier P0=row(s0), P3=row(s1), P1=P0+t0*pull0, P2=P3-t1*pull1（与 build-world fullCurves 相同公式）；lengthM=按 1 m 参数步长的 2D 折线弧长；slope=dy/lengthM。pull0M/pull1M 即 build-world 的 pull0/pull1。",
+    "postApplyWindow": "把 current full-profile 的 [s0,s1] 行按候选替换（chord 用 n=round(s1-s0) 等距 s 点、切向=弦方向；Bezier 同上），过滤 riser=0 行，用与 buildStairsGround 相同 winding 构造 3 列 strip，三角形坡度=acos(|normal.y|)。affected* 只统计三角下沿 s∈[s0-1,s1]（含两端接缝）；nextSteep* 为替换后 s>s1 的第一个 >55° 三角。",
+    "clash": "clashMinM = 候选中心线采样点到未替换碰撞行中心的最小 XZ 距离（忽略 s∈[s0-5,s1+5] 的端部邻行）；>=4m 才视为可用（4.6m 为 strip 全宽，4m 是保守阈值，4–5m 的为 borderline）。",
+    "curvature": "Bezier 的 minRadiusM / maxStepTurnDeg 由 1 m 参数步长折线的相邻切向差分估计；不是解析曲率。",
+    "coverage": "covers.blocker7589 = s0<=7588 且 s1>=7591；covers.zones[z].flag/culprit 分别按 topmost-culprits 的 flagged s 范围和 culpritS 范围判定（见 zoneSummaries）。",
+    "thresholds": "筛选目标：maxEndpointAngle<=15°（或小）、slope<0.75、替换后 affected 内 >55° 三角形 0 个、clashMinM>=4；对局部直弦做不到时保留诊断行并注明。55° 是当前 QA 的 maxSlope 放宽值，不是产品 50° 上限。"
+  },
+  "blocker7589": {
+    "probe": {
+      "stuckAtS": 7589,
+      "endS": 7589,
+      "fallRespawns": 0,
+      "stuck": true,
+      "simulatedTicks": 196962,
+      "groundedTicks": 194636,
+      "ungroundedTicks": 2325
+    },
+    "traceTail": [
+      {
+        "t": 3277,
+        "s": 7588,
+        "lateral": 0.12,
+        "speed": 1.11,
+        "grounded": true
+      },
+      {
+        "t": 3278,
+        "s": 7589,
+        "lateral": 0.41,
+        "speed": 0.1,
+        "grounded": true
+      },
+      {
+        "t": 3279,
+        "s": 7589,
+        "lateral": 0.46,
+        "speed": 0.02,
+        "grounded": true
+      },
+      {
+        "t": 3280,
+        "s": 7589,
+        "lateral": 0.47,
+        "speed": 0,
+        "grounded": true
+      },
+      {
+        "t": 3281,
+        "s": 7589,
+        "lateral": 0.47,
+        "speed": 0,
+        "grounded": true
+      },
+      {
+        "t": 3282,
+        "s": 7589,
+        "lateral": 0.47,
+        "speed": 0,
+        "grounded": true
+      }
+    ],
+    "turn": {
+      "headingDeg": [
+        -77.23,
+        -87.31,
+        -111.41
+      ],
+      "rowsS": [
+        7588,
+        7589,
+        7590
+      ],
+      "deltaDeg": [
+        -10.08,
+        -24.1
+      ],
+      "totalTurnDeg": -34.19,
+      "centerStepM": [
+        1.004,
+        0.973
+      ],
+      "tightestRadiusM": 2.31,
+      "twoStepRadiusM": 3.31,
+      "stripHalfWidthM": 2.3,
+      "rightBoundaryStepM": [
+        0.603,
+        0.094
+      ]
+    },
+    "foldTriangles": [
+      {
+        "s": 7589,
+        "c": 1,
+        "t": 1,
+        "degFromVertical": 88.6,
+        "ny": 0.025,
+        "verts": [
+          [
+            -1725.14,
+            967.87,
+            -5733.62
+          ],
+          [
+            -1725.13,
+            968.95,
+            -5733.71
+          ],
+          [
+            -1725.97,
+            968.99,
+            -5731.57
+          ]
+        ]
+      },
+      {
+        "s": 7588,
+        "c": 1,
+        "t": 1,
+        "degFromVertical": 61.4,
+        "ny": 0.478,
+        "verts": [
+          [
+            -1724.56,
+            966.79,
+            -5733.78
+          ],
+          [
+            -1725.14,
+            967.87,
+            -5733.62
+          ],
+          [
+            -1725.03,
+            967.9,
+            -5731.32
+          ]
+        ]
+      },
+      {
+        "s": 7589,
+        "c": 1,
+        "t": 0,
+        "degFromVertical": 49.5,
+        "ny": 0.65,
+        "verts": [
+          [
+            -1725.03,
+            967.9,
+            -5731.32
+          ],
+          [
+            -1725.14,
+            967.87,
+            -5733.62
+          ],
+          [
+            -1725.97,
+            968.99,
+            -5731.57
+          ]
+        ]
+      },
+      {
+        "s": 7589,
+        "c": 0,
+        "t": 1,
+        "degFromVertical": 48.2,
+        "ny": 0.666,
+        "verts": [
+          [
+            -1725.03,
+            967.9,
+            -5731.32
+          ],
+          [
+            -1725.97,
+            968.99,
+            -5731.57
+          ],
+          [
+            -1726.81,
+            968.95,
+            -5729.43
+          ]
+        ]
+      }
+    ],
+    "walkerXZ": [
+      -1725.05,
+      -5731.79
+    ],
+    "walkerInsideProjectionOf": "7588 c1 t1 (61.4°) — XZ point-in-triangle true, distance 0",
+    "distanceTo88_6TriangleXZ": 0.77,
+    "baselineCenterSlopeDeg": [
+      47.08,
+      47.99
+    ],
+    "maxSlopeCosineAt55Deg": 0.5736,
+    "cos61_4": 0.4782,
+    "attribution": "不是 maxSlope：中心带只有 47.1–48.0°（<55°），而是 s=7588→7590 的 34.2° 急弯让 3 列 strip 的右边界(lateral +2.3)在 7589→7590 只前进 0.09 m（中心 0.97 m）→ 右半幅折叠出 61.4°(7588 c1 t1) 与 88.6°(7589 c1 t1) 两个近垂直三角。autopilot 在 7588 后向右漂（lateral 0.12→0.41→0.47），其 XZ 停点落在 61.4° 三角投影内（cos61.4=0.478<cos55=0.574），被 Havok 坡度门当作不可站立即停住；88.6° 的 sliver 距停点 XZ 0.77 m，是后排墙。",
+    "caveat": "三角 >55° 只是代理不是“必然被挡”的充分条件：7570 也有 55.8° 三角而 walker 已通过（未被接触）。但 7589 的停点在 61.4° 三角投影内、且横向漂移与折叠方向一致，归因是直接几何吻合。",
+    "nextFoldAfter7589": [
+      "7602 (max 74.4)",
+      "7616–7624 (max 70.2)",
+      "7644–7651 (max 73)",
+      "7696 (max 63.9)",
+      "7715–7716 (max 85.4)",
+      "7943 (max 66.1)",
+      "8200 (max 60)",
+      "8272.75–8278.35 (max 86.4)",
+      "8424.88 (max 75.3)",
+      "8436.62 (max 71.6)",
+      "8561.58–8561.93 (max 58.3)",
+      "8588.12–8590.87 (max 56.1)",
+      "8676.33–8676.68 (max 80.8)",
+      "8723.54–8723.88 (max 66.2)",
+      "8860.38–8871.48 (max 80.8)",
+      "8886.18 (max 71.2)",
+      "8917.1–8927.1 (max 84.1)",
+      "9061.1 (max 77.3)",
+      "9129.1 (max 59.3)",
+      "9287.1 (max 73.1)",
+      "9355.1–9361.1 (max 63.9)",
+      "9412.1 (max 75.5)",
+      "9647.1–9659.1 (max 90)",
+      "9853.1 (max 55.1)",
+      "9946.1 (max 81.3)",
+      "9976.1 (max 89.2)",
+      "10059.1–10073.1 (max 81.9)",
+      "10093.1 (max 57.7)"
+    ]
+  },
+  "zones": [
+    {
+      "id": "topo-07",
+      "flaggedS": [
+        7607,
+        7623
+      ],
+      "culpritS": [
+        7625.3,
+        7630.3
+      ],
+      "maxExcessM": 14.14,
+      "flaggedRows": 17,
+      "farLegRows": 17,
+      "shoulderRows": 14,
+      "maxAbsDeltaS": 20.7,
+      "sameAsRawProfile": true,
+      "modifiedByExistingBypass": false,
+      "recommendedId": "b1-z07-bezier-7606-7730-p20",
+      "recommendedNote": "也可由 7589 主候选 b1-7589-bezier-7580-7730-p25 覆盖（同一段）。",
+      "alternativeIds": [
+        "b1-z07-bezier-7606-7652-p15",
+        "b1-z07-bezier-7606-7652-p10"
+      ],
+      "rejectedIds": [
+        "b1-z07-chord-7603-7784"
+      ],
+      "candidateIds": [
+        "b1-z07-bezier-7606-7730-p20",
+        "b1-z07-bezier-7606-7652-p15",
+        "b1-z07-bezier-7606-7652-p10",
+        "b1-z07-chord-7603-7784"
+      ]
+    },
+    {
+      "id": "topo-08",
+      "flaggedS": [
+        8584.3,
+        8592.3
+      ],
+      "culpritS": [
+        8592.1,
+        8595.9
+      ],
+      "maxExcessM": 2.99,
+      "flaggedRows": 46,
+      "farLegRows": 26,
+      "shoulderRows": 32,
+      "maxAbsDeltaS": 9.8,
+      "sameAsRawProfile": true,
+      "modifiedByExistingBypass": false,
+      "recommendedId": "b1-z08-chord-8579.5-8595.35",
+      "recommendedNote": "",
+      "alternativeIds": [
+        "b1-z08-chord-8579.16-8596.04",
+        "b1-z08-chord-8581.57-8657.03",
+        "b1-z08-chord-8573.64-8658.41"
+      ],
+      "rejectedIds": [],
+      "candidateIds": [
+        "b1-z08-chord-8579.5-8595.35",
+        "b1-z08-chord-8579.16-8596.04",
+        "b1-z08-chord-8581.57-8657.03",
+        "b1-z08-chord-8573.64-8658.41"
+      ]
+    },
+    {
+      "id": "topo-09",
+      "flaggedS": [
+        8854.5,
+        8867.2
+      ],
+      "culpritS": [
+        8862.1,
+        8878.9
+      ],
+      "maxExcessM": 8.64,
+      "flaggedRows": 80,
+      "farLegRows": 74,
+      "shoulderRows": 80,
+      "maxAbsDeltaS": 19.5,
+      "sameAsRawProfile": true,
+      "modifiedByExistingBypass": false,
+      "recommendedId": "b1-z09-chord-8808.11-8929.1",
+      "recommendedNote": "",
+      "alternativeIds": [
+        "b1-z09-chord-8828.04-8871.81",
+        "b1-z09-chord-8841.1-8871.48",
+        "b1-z09-chord-8800.6-8929.1"
+      ],
+      "rejectedIds": [],
+      "candidateIds": [
+        "b1-z09-chord-8828.04-8871.81",
+        "b1-z09-chord-8841.1-8871.48",
+        "b1-z09-chord-8808.11-8929.1",
+        "b1-z09-chord-8800.6-8929.1"
+      ]
+    },
+    {
+      "id": "topo-10",
+      "flaggedS": [
+        9123.1,
+        9126.1
+      ],
+      "culpritS": [
+        9130.4,
+        9131.8
+      ],
+      "maxExcessM": 0.5,
+      "flaggedRows": 4,
+      "farLegRows": 4,
+      "shoulderRows": 4,
+      "maxAbsDeltaS": 7.7,
+      "sameAsRawProfile": true,
+      "modifiedByExistingBypass": false,
+      "recommendedId": "b1-z10-chord-9122.1-9137.1",
+      "recommendedNote": "",
+      "alternativeIds": [
+        "b1-z10-chord-9122.1-9145.1",
+        "b1-z10-chord-9123.1-9137.1",
+        "b1-z10-chord-9121.1-9196.1"
+      ],
+      "rejectedIds": [],
+      "candidateIds": [
+        "b1-z10-chord-9122.1-9137.1",
+        "b1-z10-chord-9122.1-9145.1",
+        "b1-z10-chord-9123.1-9137.1",
+        "b1-z10-chord-9121.1-9196.1"
+      ]
+    },
+    {
+      "id": "topo-11",
+      "flaggedS": [
+        9236.1,
+        9246.1
+      ],
+      "culpritS": [
+        9251.8,
+        9259.4
+      ],
+      "maxExcessM": 1.29,
+      "flaggedRows": 11,
+      "farLegRows": 11,
+      "shoulderRows": 5,
+      "maxAbsDeltaS": 23.3,
+      "sameAsRawProfile": true,
+      "modifiedByExistingBypass": false,
+      "recommendedId": "b1-z11-chord-9171.1-9288.1",
+      "recommendedNote": "",
+      "alternativeIds": [
+        "b1-z11-chord-9156.1-9271.1"
+      ],
+      "rejectedIds": [],
+      "candidateIds": [
+        "b1-z11-chord-9171.1-9288.1",
+        "b1-z11-chord-9156.1-9271.1"
+      ]
+    },
+    {
+      "id": "topo-12",
+      "flaggedS": [
+        9271.1,
+        9273.1
+      ],
+      "culpritS": [
+        9277.8,
+        9278.8
+      ],
+      "maxExcessM": 0.44,
+      "flaggedRows": 3,
+      "farLegRows": 2,
+      "shoulderRows": 3,
+      "maxAbsDeltaS": 7.7,
+      "sameAsRawProfile": true,
+      "modifiedByExistingBypass": false,
+      "recommendedId": "b1-z12-chord-9263.1-9287.1",
+      "recommendedNote": "",
+      "alternativeIds": [
+        "b1-z12-chord-9269.1-9287.1"
+      ],
+      "rejectedIds": [],
+      "candidateIds": [
+        "b1-z12-chord-9263.1-9287.1",
+        "b1-z12-chord-9269.1-9287.1"
+      ]
+    },
+    {
+      "id": "topo-13",
+      "flaggedS": [
+        9278.1,
+        9284.1
+      ],
+      "culpritS": [
+        9289.8,
+        9293.8
+      ],
+      "maxExcessM": 0.69,
+      "flaggedRows": 7,
+      "farLegRows": 7,
+      "shoulderRows": 6,
+      "maxAbsDeltaS": 15.7,
+      "sameAsRawProfile": true,
+      "modifiedByExistingBypass": false,
+      "recommendedId": "b1-z13-chord-9276.1-9330.1",
+      "recommendedNote": "",
+      "alternativeIds": [
+        "b1-z13-chord-9276.1-9370.1",
+        "b1-z13-chord-9276.1-9298.1"
+      ],
+      "rejectedIds": [],
+      "candidateIds": [
+        "b1-z13-chord-9276.1-9330.1",
+        "b1-z13-chord-9276.1-9370.1",
+        "b1-z13-chord-9276.1-9298.1"
+      ]
+    },
+    {
+      "id": "topo-14",
+      "flaggedS": [
+        9445.1,
+        9455.1
+      ],
+      "culpritS": [
+        9458.8,
+        9467.8
+      ],
+      "maxExcessM": 0.54,
+      "flaggedRows": 11,
+      "farLegRows": 11,
+      "shoulderRows": 8,
+      "maxAbsDeltaS": 15.7,
+      "sameAsRawProfile": true,
+      "modifiedByExistingBypass": false,
+      "recommendedId": "b1-z14-chord-9407.1-9477.1",
+      "recommendedNote": "",
+      "alternativeIds": [
+        "b1-z14-chord-9444.1-9478.1",
+        "b1-z14-chord-9412.1-9463.1"
+      ],
+      "rejectedIds": [],
+      "candidateIds": [
+        "b1-z14-chord-9407.1-9477.1",
+        "b1-z14-chord-9444.1-9478.1",
+        "b1-z14-chord-9412.1-9463.1"
+      ]
+    },
+    {
+      "id": "topo-15",
+      "flaggedS": [
+        9597.1,
+        9651.1
+      ],
+      "culpritS": [
+        9656.4,
+        9715.4
+      ],
+      "maxExcessM": 5.37,
+      "flaggedRows": 55,
+      "farLegRows": 55,
+      "shoulderRows": 26,
+      "maxAbsDeltaS": 118.3,
+      "sameAsRawProfile": true,
+      "modifiedByExistingBypass": false,
+      "recommendedId": "b1-z15-chord-9583.1-9721.1",
+      "recommendedNote": "",
+      "alternativeIds": [
+        "b1-z15-chord-9594.1-9717.1",
+        "b1-z15-chord-9595.1-9717.1"
+      ],
+      "rejectedIds": [],
+      "candidateIds": [
+        "b1-z15-chord-9583.1-9721.1",
+        "b1-z15-chord-9594.1-9717.1",
+        "b1-z15-chord-9595.1-9717.1"
+      ]
+    },
+    {
+      "id": "topo-16",
+      "flaggedS": [
+        9931.1,
+        9941.1
+      ],
+      "culpritS": [
+        9948.8,
+        9956.4
+      ],
+      "maxExcessM": 2.47,
+      "flaggedRows": 11,
+      "farLegRows": 11,
+      "shoulderRows": 11,
+      "maxAbsDeltaS": 25.3,
+      "sameAsRawProfile": true,
+      "modifiedByExistingBypass": false,
+      "recommendedId": "b1-z16-chord-9884.1-9957.1",
+      "recommendedNote": "",
+      "alternativeIds": [
+        "b1-z16-chord-9871.1-9947.1",
+        "b1-z16-chord-9884.1-9962.1"
+      ],
+      "rejectedIds": [],
+      "candidateIds": [
+        "b1-z16-chord-9884.1-9957.1",
+        "b1-z16-chord-9871.1-9947.1",
+        "b1-z16-chord-9884.1-9962.1"
+      ]
+    },
+    {
+      "id": "topo-17",
+      "flaggedS": [
+        9969.1,
+        9973.1
+      ],
+      "culpritS": [
+        9977.4,
+        9979.4
+      ],
+      "maxExcessM": 0.74,
+      "flaggedRows": 5,
+      "farLegRows": 4,
+      "shoulderRows": 5,
+      "maxAbsDeltaS": 10.3,
+      "sameAsRawProfile": true,
+      "modifiedByExistingBypass": false,
+      "recommendedId": "b1-z17-bezier-9966-9995.1-p8",
+      "recommendedNote": "",
+      "alternativeIds": [
+        "b1-z17-bezier-9964-9995.1-p8",
+        "b1-z17-bezier-9965-9990.1-p8"
+      ],
+      "rejectedIds": [
+        "b1-z17-chord-9931.1-10019.1"
+      ],
+      "candidateIds": [
+        "b1-z17-bezier-9966-9995.1-p8",
+        "b1-z17-bezier-9964-9995.1-p8",
+        "b1-z17-bezier-9965-9990.1-p8",
+        "b1-z17-chord-9931.1-10019.1"
+      ]
+    },
+    {
+      "id": "topo-18",
+      "flaggedS": [
+        10012.1,
+        10073.1
+      ],
+      "culpritS": [
+        10078.4,
+        10201.8
+      ],
+      "maxExcessM": 25.42,
+      "flaggedRows": 62,
+      "farLegRows": 62,
+      "shoulderRows": 29,
+      "maxAbsDeltaS": 185.3,
+      "sameAsRawProfile": true,
+      "modifiedByExistingBypass": false,
+      "recommendedId": "b1-z18-bezier-9999-10220.1-p15",
+      "recommendedNote": "",
+      "alternativeIds": [
+        "b1-z18-bezier-9990-10240.1-p40-25",
+        "b1-z18-chord-10001.1-10281.1",
+        "b1-z18-chord-9933.1-10234.1",
+        "b1-z18-chord-9996.1-10253.1"
+      ],
+      "rejectedIds": [],
+      "candidateIds": [
+        "b1-z18-bezier-9999-10220.1-p15",
+        "b1-z18-bezier-9990-10240.1-p40-25",
+        "b1-z18-chord-10001.1-10281.1",
+        "b1-z18-chord-9933.1-10234.1",
+        "b1-z18-chord-9996.1-10253.1"
+      ]
+    },
+    {
+      "id": "topo-19",
+      "flaggedS": [
+        10083.1,
+        10116.1
+      ],
+      "culpritS": [
+        10119.8,
+        10151.4
+      ],
+      "maxExcessM": 9.81,
+      "flaggedRows": 34,
+      "farLegRows": 33,
+      "shoulderRows": 5,
+      "maxAbsDeltaS": 68.3,
+      "sameAsRawProfile": true,
+      "modifiedByExistingBypass": false,
+      "recommendedId": "b1-z18-bezier-9999-10220.1-p15",
+      "recommendedNote": "由 z18 主候选覆盖（s0 9999 ≤10083.1，s1 10220.1 ≥10151.4）；单独的 z19 弦只有 borderline 候选。",
+      "alternativeIds": [
+        "b1-z19-chord-9980.1-10200.1"
+      ],
+      "rejectedIds": [
+        "b1-z19-chord-10078.1-10157.1"
+      ],
+      "candidateIds": [
+        "b1-z19-chord-9980.1-10200.1",
+        "b1-z19-chord-10078.1-10157.1"
+      ]
+    }
+  ],
+  "candidates": [
+    {
+      "id": "b1-7589-chord-7580-7598",
+      "group": "7589",
+      "kind": "chord",
+      "s0": 7580,
+      "s1": 7598,
+      "verdict": "local-diagnostic",
+      "note": "7589 局部最佳直弦（端角 16.8/17.5°）；替换后接缝 74.9°@7579、74.0°@7598 自造折面，且 7602 原折面仍在 → 单用不可行。",
+      "lengthM": 17.19,
+      "dyM": 19.41,
+      "slope": 1.129,
+      "angle0Deg": 16.8,
+      "angle1Deg": 17.5,
+      "maxEndpointAngleDeg": 17.5,
+      "postApply": {
+        "nextSteepDeg": 74.4,
+        "nextSteepS": 7602,
+        "clashMinM": 5.93,
+        "affectedMaxTriangleDeg": 74.9,
+        "affectedOver55Count": 2,
+        "affectedTop": [
+          "74.9@7579.0",
+          "74.0@7598.0",
+          "48.7@7579.0"
+        ]
+      },
+      "covers": {
+        "blocker7589": true,
+        "zones": {}
+      }
+    },
+    {
+      "id": "b1-7589-chord-7583-7595",
+      "group": "7589",
+      "kind": "chord",
+      "s0": 7583,
+      "s1": 7595,
+      "verdict": "local-diagnostic",
+      "note": "更短局部直弦（16.6/17.7°），接缝 74.6°@7595 / 74.0°@7582，不可行。",
+      "lengthM": 11.45,
+      "dyM": 12.93,
+      "slope": 1.129,
+      "angle0Deg": 16.6,
+      "angle1Deg": 17.7,
+      "maxEndpointAngleDeg": 17.7,
+      "postApply": {
+        "nextSteepDeg": 74.4,
+        "nextSteepS": 7602,
+        "clashMinM": 5.99,
+        "affectedMaxTriangleDeg": 74.6,
+        "affectedOver55Count": 2,
+        "affectedTop": [
+          "74.6@7595.0",
+          "74.0@7582.0",
+          "49.0@7595.0"
+        ]
+      },
+      "covers": {
+        "blocker7589": true,
+        "zones": {}
+      }
+    },
+    {
+      "id": "b1-7589-bezier-7580-7602-p8",
+      "group": "7589",
+      "kind": "bezier",
+      "s0": 7580,
+      "s1": 7602,
+      "pull0": 8,
+      "pull1": 8,
+      "verdict": "local-diagnostic",
+      "note": "局部 Bezier：解掉 7589 折面，但替换窗口端 7602 的 74.4°（7602→7603 的 17.3° 急弯）仍在 → 下一处是 7602。",
+      "lengthM": 21.46,
+      "dyM": 23.74,
+      "slope": 1.106,
+      "angle0Deg": 0,
+      "angle1Deg": 0,
+      "maxEndpointAngleDeg": 0,
+      "postApply": {
+        "nextSteepDeg": 70.2,
+        "nextSteepS": 7616,
+        "clashMinM": 5.97,
+        "minRadiusM": 26.2,
+        "maxStepTurnDeg": 2,
+        "affectedMaxTriangleDeg": 74.4,
+        "affectedOver55Count": 1,
+        "affectedTop": [
+          "74.4@7602.0",
+          "52.2@7589.0",
+          "52.2@7590.0"
+        ]
+      },
+      "covers": {
+        "blocker7589": true,
+        "zones": {}
+      }
+    },
+    {
+      "id": "b1-7589-bezier-7570-7640-p20",
+      "group": "7589",
+      "kind": "bezier",
+      "s0": 7570,
+      "s1": 7640,
+      "pull0": 20,
+      "pull1": 20,
+      "verdict": "alternative",
+      "note": "覆盖 7589 + zone07 的 switchback 到 7640；下一处 >55° 在 7644。坡 1.085（47.3°），贴近 50° 上限。affected max 51.4°。",
+      "lengthM": 53.66,
+      "dyM": 58.21,
+      "slope": 1.085,
+      "angle0Deg": 0,
+      "angle1Deg": 0,
+      "maxEndpointAngleDeg": 0,
+      "postApply": {
+        "nextSteepDeg": 71.6,
+        "nextSteepS": 7644,
+        "clashMinM": 5.83,
+        "minRadiusM": 28.8,
+        "maxStepTurnDeg": 1.4,
+        "affectedMaxTriangleDeg": 51.4,
+        "affectedOver55Count": 0,
+        "affectedTop": [
+          "51.4@7607.0",
+          "51.4@7606.0",
+          "51.4@7608.0"
+        ]
+      },
+      "covers": {
+        "blocker7589": true,
+        "zones": {}
+      }
+    },
+    {
+      "id": "b1-7589-bezier-7570-7660-p20",
+      "group": "7589",
+      "kind": "bezier",
+      "s0": 7570,
+      "s1": 7660,
+      "pull0": 20,
+      "pull1": 20,
+      "verdict": "alternative",
+      "note": "覆盖到 7660（含 7644/7651 折面）；下一处 7696。坡 0.968。affected max 52.3°。",
+      "lengthM": 65.55,
+      "dyM": 63.46,
+      "slope": 0.968,
+      "angle0Deg": 0,
+      "angle1Deg": 0,
+      "maxEndpointAngleDeg": 0,
+      "postApply": {
+        "nextSteepDeg": 63.9,
+        "nextSteepS": 7696,
+        "clashMinM": 6,
+        "minRadiusM": 17.1,
+        "maxStepTurnDeg": 2.1,
+        "affectedMaxTriangleDeg": 52.3,
+        "affectedOver55Count": 0,
+        "affectedTop": [
+          "52.3@7578.0",
+          "52.3@7579.0",
+          "52.3@7577.0"
+        ]
+      },
+      "covers": {
+        "blocker7589": true,
+        "zones": {}
+      }
+    },
+    {
+      "id": "b1-7589-bezier-7580-7730-p25",
+      "group": "7589",
+      "kind": "bezier",
+      "s0": 7580,
+      "s1": 7730,
+      "pull0": 25,
+      "pull1": 25,
+      "verdict": "recommended",
+      "note": "主推荐：一条 Bezier 解 7589→7730 全部 turn fold（含 zone07）；affected max 52.0°、无 >55°，下一个 7943；Rmin 9.8 m，单步最大转角 2.8°，与未替换路线最小净距 5.98 m。",
+      "lengthM": 121.26,
+      "dyM": 70.95,
+      "slope": 0.585,
+      "angle0Deg": 0,
+      "angle1Deg": 0,
+      "maxEndpointAngleDeg": 0,
+      "postApply": {
+        "nextSteepDeg": 66.1,
+        "nextSteepS": 7943,
+        "clashMinM": 5.98,
+        "minRadiusM": 9.8,
+        "maxStepTurnDeg": 2.8,
+        "affectedMaxTriangleDeg": 52,
+        "affectedOver55Count": 0,
+        "affectedTop": [
+          "52.0@7584.0",
+          "51.9@7585.0",
+          "51.9@7583.0"
+        ]
+      },
+      "covers": {
+        "blocker7589": true,
+        "zones": {}
+      }
+    },
+    {
+      "id": "b1-7589-bezier-7580-7730-p40",
+      "group": "7589",
+      "kind": "bezier",
+      "s0": 7580,
+      "s1": 7730,
+      "pull0": 40,
+      "pull1": 40,
+      "verdict": "alternative",
+      "note": "同端点更长拉量：len 125.49，坡 0.565，Rmin 17.9 m；更平顺但更长/更外扩。",
+      "lengthM": 125.49,
+      "dyM": 70.95,
+      "slope": 0.565,
+      "angle0Deg": 0,
+      "angle1Deg": 0,
+      "maxEndpointAngleDeg": 0,
+      "postApply": {
+        "nextSteepDeg": 66.1,
+        "nextSteepS": 7943,
+        "clashMinM": 5.98,
+        "minRadiusM": 17.9,
+        "maxStepTurnDeg": 2,
+        "affectedMaxTriangleDeg": 47.4,
+        "affectedOver55Count": 0,
+        "affectedTop": [
+          "47.4@7579.0",
+          "47.4@7579.0",
+          "47.4@7579.0"
+        ]
+      },
+      "covers": {
+        "blocker7589": true,
+        "zones": {}
+      }
+    },
+    {
+      "id": "b1-7589-bezier-7570-7730-p30",
+      "group": "7589",
+      "kind": "bezier",
+      "s0": 7570,
+      "s1": 7730,
+      "pull0": 30,
+      "pull1": 30,
+      "verdict": "alternative",
+      "note": "同样清到 7730，起点更早（7570），Rmin 12.3 m，坡 0.645。",
+      "lengthM": 126.77,
+      "dyM": 81.74,
+      "slope": 0.645,
+      "angle0Deg": 0,
+      "angle1Deg": 0,
+      "maxEndpointAngleDeg": 0,
+      "postApply": {
+        "nextSteepDeg": 66.1,
+        "nextSteepS": 7943,
+        "clashMinM": 6.01,
+        "minRadiusM": 12.3,
+        "maxStepTurnDeg": 2.4,
+        "affectedMaxTriangleDeg": 50.9,
+        "affectedOver55Count": 0,
+        "affectedTop": [
+          "50.9@7579.0",
+          "50.9@7580.0",
+          "50.9@7578.0"
+        ]
+      },
+      "covers": {
+        "blocker7589": true,
+        "zones": {}
+      }
+    },
+    {
+      "id": "b1-7589-chord-7488-7730",
+      "group": "7589",
+      "kind": "chord",
+      "s0": 7488,
+      "s1": 7730,
+      "verdict": "alternative",
+      "note": "长直弦：158.46 m，6.7°/6.5°，坡 0.713；替换后窗口最大 35.5°，无 >55°，下一处 7943；净距 5.87 m。会覆盖并替代既有 7519–7560 bypass。",
+      "lengthM": 158.46,
+      "dyM": 112.97,
+      "slope": 0.713,
+      "angle0Deg": 6.7,
+      "angle1Deg": 6.5,
+      "maxEndpointAngleDeg": 6.7,
+      "postApply": {
+        "nextSteepDeg": 66.1,
+        "nextSteepS": 7943,
+        "clashMinM": 5.87,
+        "affectedMaxTriangleDeg": 35.5,
+        "affectedOver55Count": 0,
+        "affectedTop": [
+          "35.5@7491.0",
+          "35.5@7491.0",
+          "35.5@7498.0"
+        ]
+      },
+      "covers": {
+        "blocker7589": true,
+        "zones": {}
+      }
+    },
+    {
+      "id": "b1-7589-chord-7418-7860",
+      "group": "7589",
+      "kind": "chord",
+      "s0": 7418,
+      "s1": 7860,
+      "verdict": "alternative",
+      "note": "超长直弦（315.11 m, 3.4°/9.2°, 坡 0.476）；清到 7860，下一处 7943；净距 4.8 m（偏低）。会覆盖既有 7519–7560 及 7341–7417/7519–7560 段。",
+      "lengthM": 315.11,
+      "dyM": 149.96,
+      "slope": 0.476,
+      "angle0Deg": 3.4,
+      "angle1Deg": 9.2,
+      "maxEndpointAngleDeg": 9.2,
+      "postApply": {
+        "nextSteepDeg": 66.1,
+        "nextSteepS": 7943,
+        "clashMinM": 4.8,
+        "affectedMaxTriangleDeg": 26.1,
+        "affectedOver55Count": 0,
+        "affectedTop": [
+          "26.1@7860.0",
+          "25.5@7673.0",
+          "25.5@7673.0"
+        ]
+      },
+      "covers": {
+        "blocker7589": true,
+        "zones": {}
+      }
+    },
+    {
+      "id": "b1-7589-chord-7488-7715",
+      "group": "7589",
+      "kind": "chord",
+      "s0": 7488,
+      "s1": 7715,
+      "verdict": "rejected",
+      "note": "不够：结束在 7715，替换后下一个 >55° 为 85.4°@7716（仍会挡住），不是合格候选。",
+      "lengthM": 144.22,
+      "dyM": 108.83,
+      "slope": 0.755,
+      "angle0Deg": 6.5,
+      "angle1Deg": 3.6,
+      "maxEndpointAngleDeg": 6.5,
+      "postApply": {
+        "nextSteepDeg": 85.4,
+        "nextSteepS": 7716,
+        "clashMinM": 5.45,
+        "affectedMaxTriangleDeg": 51.6,
+        "affectedOver55Count": 0,
+        "affectedTop": [
+          "51.6@7715.0",
+          "37.0@7690.0",
+          "37.0@7690.0"
+        ]
+      },
+      "covers": {
+        "blocker7589": true,
+        "zones": {}
+      }
+    },
+    {
+      "id": "b1-z07-bezier-7606-7730-p20",
+      "group": "topo-07",
+      "kind": "bezier",
+      "s0": 7606,
+      "s1": 7730,
+      "pull0": 20,
+      "pull1": 20,
+      "verdict": "recommended",
+      "note": "若 7589 用局部解单独处理，zone07 用此 Bezier：len 102.13，坡 0.421，Rmin 12.3 m，清到 7730，下一处 7943。",
+      "lengthM": 102.13,
+      "dyM": 42.96,
+      "slope": 0.421,
+      "angle0Deg": 0,
+      "angle1Deg": 0,
+      "maxEndpointAngleDeg": 0,
+      "postApply": {
+        "nextSteepDeg": 66.1,
+        "nextSteepS": 7943,
+        "clashMinM": 5.92,
+        "minRadiusM": 12.3,
+        "maxStepTurnDeg": 2.3,
+        "affectedMaxTriangleDeg": 46.7,
+        "affectedOver55Count": 0,
+        "affectedTop": [
+          "46.7@7605.0",
+          "46.7@7605.0",
+          "46.7@7605.0"
+        ]
+      },
+      "covers": {
+        "blocker7589": false,
+        "zones": {}
+      }
+    },
+    {
+      "id": "b1-z07-bezier-7606-7652-p15",
+      "group": "topo-07",
+      "kind": "bezier",
+      "s0": 7606,
+      "s1": 7652,
+      "pull0": 15,
+      "pull1": 15,
+      "verdict": "alternative",
+      "note": "zone07 短解（只到 7652）：len 30.97，坡 0.729，下一处 7696。",
+      "lengthM": 30.97,
+      "dyM": 22.58,
+      "slope": 0.729,
+      "angle0Deg": 0,
+      "angle1Deg": 0,
+      "maxEndpointAngleDeg": 0,
+      "postApply": {
+        "nextSteepDeg": 63.9,
+        "nextSteepS": 7696,
+        "clashMinM": 5.92,
+        "minRadiusM": 13.5,
+        "maxStepTurnDeg": 2.4,
+        "affectedMaxTriangleDeg": 48,
+        "affectedOver55Count": 0,
+        "affectedTop": [
+          "48.0@7623.0",
+          "47.9@7622.0",
+          "47.8@7624.0"
+        ]
+      },
+      "covers": {
+        "blocker7589": false,
+        "zones": {}
+      }
+    },
+    {
+      "id": "b1-z07-bezier-7606-7652-p10",
+      "group": "topo-07",
+      "kind": "bezier",
+      "s0": 7606,
+      "s1": 7652,
+      "pull0": 10,
+      "pull1": 10,
+      "verdict": "alternative",
+      "note": "更短拉量：len 30.43，坡 0.742，下一处 7696，Rmin 15.2 m。",
+      "lengthM": 30.43,
+      "dyM": 22.58,
+      "slope": 0.742,
+      "angle0Deg": 0,
+      "angle1Deg": 0,
+      "maxEndpointAngleDeg": 0,
+      "postApply": {
+        "nextSteepDeg": 63.9,
+        "nextSteepS": 7696,
+        "clashMinM": 5.92,
+        "minRadiusM": 15.2,
+        "maxStepTurnDeg": 2.4,
+        "affectedMaxTriangleDeg": 46.7,
+        "affectedOver55Count": 0,
+        "affectedTop": [
+          "46.7@7605.0",
+          "46.7@7605.0",
+          "46.7@7605.0"
+        ]
+      },
+      "covers": {
+        "blocker7589": false,
+        "zones": {}
+      }
+    },
+    {
+      "id": "b1-z07-chord-7603-7784",
+      "group": "topo-07",
+      "kind": "chord",
+      "s0": 7603,
+      "s1": 7784,
+      "verdict": "rejected",
+      "note": "zone07 直弦仅找到 19.6° 端角（155.98 m, 坡 0.385），并且替换后 64.9°@7602 接缝仍在；不推荐。",
+      "lengthM": 155.98,
+      "dyM": 60.11,
+      "slope": 0.385,
+      "angle0Deg": 19.6,
+      "angle1Deg": 0,
+      "maxEndpointAngleDeg": 19.6,
+      "postApply": {
+        "nextSteepDeg": 66.1,
+        "nextSteepS": 7943,
+        "clashMinM": 5.98,
+        "affectedMaxTriangleDeg": 64.9,
+        "affectedOver55Count": 1,
+        "affectedTop": [
+          "64.9@7602.0",
+          "50.7@7602.0",
+          "47.7@7602.0"
+        ]
+      },
+      "covers": {
+        "blocker7589": false,
+        "zones": {}
+      }
+    },
+    {
+      "id": "b1-z08-chord-8579.5-8595.35",
+      "group": "topo-08",
+      "kind": "chord",
+      "s0": 8579.5,
+      "s1": 8595.35,
+      "verdict": "recommended",
+      "note": "局部短候选：覆盖 flag 8584.3–8592.3 与 culprit 到 8595.35（差最后 2 行 8595.8–8595.9）；替换后窗口 max 50.0°，下一处 8676.3，净距 5.16。",
+      "lengthM": 11.44,
+      "dyM": 5.97,
+      "slope": 0.522,
+      "angle0Deg": 5.8,
+      "angle1Deg": 3.9,
+      "maxEndpointAngleDeg": 5.8,
+      "postApply": {
+        "nextSteepDeg": 80.8,
+        "nextSteepS": 8676.33,
+        "clashMinM": 5.16,
+        "affectedMaxTriangleDeg": 50,
+        "affectedOver55Count": 0,
+        "affectedTop": [
+          "50.0@8579.2",
+          "27.6@8581.5",
+          "27.6@8581.5"
+        ]
+      },
+      "covers": {
+        "blocker7589": false,
+        "zones": {
+          "topo-08": {
+            "flag": true,
+            "culprit": false
+          }
+        }
+      }
+    },
+    {
+      "id": "b1-z08-chord-8579.16-8596.04",
+      "group": "topo-08",
+      "kind": "chord",
+      "s0": 8579.16,
+      "s1": 8596.04,
+      "verdict": "alternative",
+      "note": "覆盖全部 culprit；端角较大（4.8/14.5°），len 12.45，坡 0.511，窗口 max 41.6°，净距 5.16。",
+      "lengthM": 12.45,
+      "dyM": 6.36,
+      "slope": 0.511,
+      "angle0Deg": 4.8,
+      "angle1Deg": 14.5,
+      "maxEndpointAngleDeg": 14.5,
+      "postApply": {
+        "nextSteepDeg": 80.8,
+        "nextSteepS": 8676.33,
+        "clashMinM": 5.16,
+        "affectedMaxTriangleDeg": 41.6,
+        "affectedOver55Count": 0,
+        "affectedTop": [
+          "41.6@8578.8",
+          "29.7@8596.0",
+          "27.1@8579.2"
+        ]
+      },
+      "covers": {
+        "blocker7589": false,
+        "zones": {
+          "topo-08": {
+            "flag": true,
+            "culprit": true
+          }
+        }
+      }
+    },
+    {
+      "id": "b1-z08-chord-8581.57-8657.03",
+      "group": "topo-08",
+      "kind": "chord",
+      "s0": 8581.57,
+      "s1": 8657.03,
+      "verdict": "alternative",
+      "note": "较长：len 68.07，0/0.6°，坡 0.418，窗口 max 30.2°，下一处 8676.3，净距 5.17。",
+      "lengthM": 68.07,
+      "dyM": 28.43,
+      "slope": 0.418,
+      "angle0Deg": 0,
+      "angle1Deg": 0.6,
+      "maxEndpointAngleDeg": 0.6,
+      "postApply": {
+        "nextSteepDeg": 80.8,
+        "nextSteepS": 8676.33,
+        "clashMinM": 5.17,
+        "affectedMaxTriangleDeg": 23.8,
+        "affectedOver55Count": 0,
+        "affectedTop": [
+          "23.8@8657.0",
+          "22.7@8590.6",
+          "22.7@8590.6"
+        ]
+      },
+      "covers": {
+        "blocker7589": false,
+        "zones": {
+          "topo-08": {
+            "flag": true,
+            "culprit": true
+          }
+        }
+      }
+    },
+    {
+      "id": "b1-z08-chord-8573.64-8658.41",
+      "group": "topo-08",
+      "kind": "chord",
+      "s0": 8573.64,
+      "s1": 8658.41,
+      "verdict": "alternative",
+      "note": "最佳对齐（0/0.3°），len 77.39，坡 0.413，窗口 max 43.7°，下一处 8676.3，净距 5.16。",
+      "lengthM": 77.39,
+      "dyM": 31.93,
+      "slope": 0.413,
+      "angle0Deg": 0,
+      "angle1Deg": 0.3,
+      "maxEndpointAngleDeg": 0.3,
+      "postApply": {
+        "nextSteepDeg": 80.8,
+        "nextSteepS": 8676.33,
+        "clashMinM": 5.16,
+        "affectedMaxTriangleDeg": 43.7,
+        "affectedOver55Count": 0,
+        "affectedTop": [
+          "43.7@8573.0",
+          "33.4@8573.3",
+          "23.5@8658.4"
+        ]
+      },
+      "covers": {
+        "blocker7589": false,
+        "zones": {
+          "topo-08": {
+            "flag": true,
+            "culprit": true
+          }
+        }
+      }
+    },
+    {
+      "id": "b1-z09-chord-8828.04-8871.81",
+      "group": "topo-09",
+      "kind": "chord",
+      "s0": 8828.04,
+      "s1": 8871.81,
+      "verdict": "alternative",
+      "note": "局部最佳：len 35.32，10.7/10.7°，坡 0.59，窗口 max 53.0°，下一处 8886.2，净距 4.92。覆盖 flag 与 culprit 到 8871.81（culprit 到 8878.9，未全覆盖）。",
+      "lengthM": 35.32,
+      "dyM": 20.83,
+      "slope": 0.59,
+      "angle0Deg": 10.7,
+      "angle1Deg": 10.7,
+      "maxEndpointAngleDeg": 10.7,
+      "postApply": {
+        "nextSteepDeg": 71.2,
+        "nextSteepS": 8886.18,
+        "clashMinM": 4.92,
+        "affectedMaxTriangleDeg": 53,
+        "affectedOver55Count": 0,
+        "affectedTop": [
+          "53.0@8827.7",
+          "30.5@8828.0",
+          "30.5@8828.0"
+        ]
+      },
+      "covers": {
+        "blocker7589": false,
+        "zones": {
+          "topo-09": {
+            "flag": true,
+            "culprit": false
+          }
+        }
+      }
+    },
+    {
+      "id": "b1-z09-chord-8841.1-8871.48",
+      "group": "topo-09",
+      "kind": "chord",
+      "s0": 8841.1,
+      "s1": 8871.48,
+      "verdict": "alternative",
+      "note": "更短：len 22.37，19.8/10.9°，坡 0.646，窗口 max 34.1°，净距 4.68。",
+      "lengthM": 22.37,
+      "dyM": 14.45,
+      "slope": 0.646,
+      "angle0Deg": 19.8,
+      "angle1Deg": 10.9,
+      "maxEndpointAngleDeg": 19.8,
+      "postApply": {
+        "nextSteepDeg": 71.2,
+        "nextSteepS": 8886.18,
+        "clashMinM": 4.68,
+        "affectedMaxTriangleDeg": 32.9,
+        "affectedOver55Count": 0,
+        "affectedTop": [
+          "32.9@8842.1",
+          "32.9@8842.1",
+          "32.9@8853.3"
+        ]
+      },
+      "covers": {
+        "blocker7589": false,
+        "zones": {
+          "topo-09": {
+            "flag": true,
+            "culprit": false
+          }
+        }
+      }
+    },
+    {
+      "id": "b1-z09-chord-8808.11-8929.1",
+      "group": "topo-09",
+      "kind": "chord",
+      "s0": 8808.11,
+      "s1": 8929.1,
+      "verdict": "recommended",
+      "note": "覆盖全部 culprit（到 8878.9）并清掉 8886/8917–8927 折面；len 84.1，5.3/6.9°，坡 0.507，窗口 max 46.2°，下一处 9061.1，净距 5.23。",
+      "lengthM": 84.1,
+      "dyM": 42.63,
+      "slope": 0.507,
+      "angle0Deg": 5.3,
+      "angle1Deg": 6.9,
+      "maxEndpointAngleDeg": 6.9,
+      "postApply": {
+        "nextSteepDeg": 77.3,
+        "nextSteepS": 9061.1,
+        "clashMinM": 5.23,
+        "affectedMaxTriangleDeg": 46.2,
+        "affectedOver55Count": 0,
+        "affectedTop": [
+          "46.2@8807.8",
+          "31.5@8807.5",
+          "28.4@8807.1"
+        ]
+      },
+      "covers": {
+        "blocker7589": false,
+        "zones": {
+          "topo-09": {
+            "flag": true,
+            "culprit": true
+          }
+        }
+      }
+    },
+    {
+      "id": "b1-z09-chord-8800.6-8929.1",
+      "group": "topo-09",
+      "kind": "chord",
+      "s0": 8800.6,
+      "s1": 8929.1,
+      "verdict": "alternative",
+      "note": "同上更平顺：len 91.61，0.9/7.0°，坡 0.504，窗口 max 29.0°，下一处 9061.1，净距 5.24。",
+      "lengthM": 91.61,
+      "dyM": 46.2,
+      "slope": 0.504,
+      "angle0Deg": 0.9,
+      "angle1Deg": 7,
+      "maxEndpointAngleDeg": 7,
+      "postApply": {
+        "nextSteepDeg": 77.3,
+        "nextSteepS": 9061.1,
+        "clashMinM": 5.24,
+        "affectedMaxTriangleDeg": 29,
+        "affectedOver55Count": 0,
+        "affectedTop": [
+          "29.0@8800.3",
+          "26.8@8812.6",
+          "26.8@8812.6"
+        ]
+      },
+      "covers": {
+        "blocker7589": false,
+        "zones": {
+          "topo-09": {
+            "flag": true,
+            "culprit": true
+          }
+        }
+      }
+    },
+    {
+      "id": "b1-z10-chord-9122.1-9137.1",
+      "group": "topo-10",
+      "kind": "chord",
+      "s0": 9122.1,
+      "s1": 9137.1,
+      "verdict": "recommended",
+      "note": "短候选：len 9.11，9.3/4.6°，坡 0.114，窗口 max 16.1°，下一处 9287.1，净距 5.62。",
+      "lengthM": 9.11,
+      "dyM": 1.04,
+      "slope": 0.114,
+      "angle0Deg": 9.3,
+      "angle1Deg": 4.6,
+      "maxEndpointAngleDeg": 9.3,
+      "postApply": {
+        "nextSteepDeg": 73.1,
+        "nextSteepS": 9287.1,
+        "clashMinM": 5.62,
+        "affectedMaxTriangleDeg": 7.2,
+        "affectedOver55Count": 0,
+        "affectedTop": [
+          "7.2@9121.1",
+          "6.6@9122.1",
+          "6.6@9122.1"
+        ]
+      },
+      "covers": {
+        "blocker7589": false,
+        "zones": {
+          "topo-10": {
+            "flag": true,
+            "culprit": true
+          }
+        }
+      }
+    },
+    {
+      "id": "b1-z10-chord-9122.1-9145.1",
+      "group": "topo-10",
+      "kind": "chord",
+      "s0": 9122.1,
+      "s1": 9145.1,
+      "verdict": "alternative",
+      "note": "稍长：len 17.12，7.1/2.5°，坡 0.091，窗口 max 16.1°，下一处 9287.1，净距 5.62。",
+      "lengthM": 17.12,
+      "dyM": 1.55,
+      "slope": 0.091,
+      "angle0Deg": 7.1,
+      "angle1Deg": 2.5,
+      "maxEndpointAngleDeg": 7.1,
+      "postApply": {
+        "nextSteepDeg": 73.1,
+        "nextSteepS": 9287.1,
+        "clashMinM": 5.62,
+        "affectedMaxTriangleDeg": 8.5,
+        "affectedOver55Count": 0,
+        "affectedTop": [
+          "8.5@9121.1",
+          "6.4@9145.1",
+          "5.2@9122.1"
+        ]
+      },
+      "covers": {
+        "blocker7589": false,
+        "zones": {
+          "topo-10": {
+            "flag": true,
+            "culprit": true
+          }
+        }
+      }
+    },
+    {
+      "id": "b1-z10-chord-9123.1-9137.1",
+      "group": "topo-10",
+      "kind": "chord",
+      "s0": 9123.1,
+      "s1": 9137.1,
+      "verdict": "alternative",
+      "note": "更短：len 8.13，10.4/5.7°，坡 0.119，窗口 max 21.5°，净距 5.41。",
+      "lengthM": 8.13,
+      "dyM": 0.97,
+      "slope": 0.119,
+      "angle0Deg": 10.4,
+      "angle1Deg": 5.7,
+      "maxEndpointAngleDeg": 10.4,
+      "postApply": {
+        "nextSteepDeg": 73.1,
+        "nextSteepS": 9287.1,
+        "clashMinM": 5.41,
+        "affectedMaxTriangleDeg": 6.9,
+        "affectedOver55Count": 0,
+        "affectedTop": [
+          "6.9@9122.1",
+          "6.9@9126.1",
+          "6.9@9126.1"
+        ]
+      },
+      "covers": {
+        "blocker7589": false,
+        "zones": {
+          "topo-10": {
+            "flag": true,
+            "culprit": true
+          }
+        }
+      }
+    },
+    {
+      "id": "b1-z10-chord-9121.1-9196.1",
+      "group": "topo-10",
+      "kind": "chord",
+      "s0": 9121.1,
+      "s1": 9196.1,
+      "verdict": "alternative",
+      "note": "长对齐：len 56.48，0.6/3.8°，坡 0.088，窗口 max 17.4°，下一处 9287.1，净距 5.98。",
+      "lengthM": 56.48,
+      "dyM": 4.95,
+      "slope": 0.088,
+      "angle0Deg": 0.6,
+      "angle1Deg": 3.8,
+      "maxEndpointAngleDeg": 3.8,
+      "postApply": {
+        "nextSteepDeg": 73.1,
+        "nextSteepS": 9287.1,
+        "clashMinM": 5.98,
+        "affectedMaxTriangleDeg": 17.4,
+        "affectedOver55Count": 0,
+        "affectedTop": [
+          "17.4@9120.1",
+          "8.5@9120.1",
+          "7.3@9120.1"
+        ]
+      },
+      "covers": {
+        "blocker7589": false,
+        "zones": {
+          "topo-10": {
+            "flag": true,
+            "culprit": true
+          }
+        }
+      }
+    },
+    {
+      "id": "b1-z11-chord-9171.1-9288.1",
+      "group": "topo-11",
+      "kind": "chord",
+      "s0": 9171.1,
+      "s1": 9288.1,
+      "verdict": "recommended",
+      "note": "覆盖 flag+culprit 并清掉 9287.1 折面：len 45.79，9.8/2.5°，坡 0.173，窗口 max 14.3°，下一处 9355.1，净距 5.89。",
+      "lengthM": 45.79,
+      "dyM": 7.92,
+      "slope": 0.173,
+      "angle0Deg": 9.8,
+      "angle1Deg": 2.5,
+      "maxEndpointAngleDeg": 9.8,
+      "postApply": {
+        "nextSteepDeg": 60.1,
+        "nextSteepS": 9355.1,
+        "clashMinM": 5.89,
+        "affectedMaxTriangleDeg": 14.3,
+        "affectedOver55Count": 0,
+        "affectedTop": [
+          "14.3@9170.1",
+          "9.9@9171.1",
+          "9.9@9171.1"
+        ]
+      },
+      "covers": {
+        "blocker7589": false,
+        "zones": {
+          "topo-11": {
+            "flag": true,
+            "culprit": true
+          },
+          "topo-12": {
+            "flag": true,
+            "culprit": true
+          },
+          "topo-13": {
+            "flag": true,
+            "culprit": false
+          }
+        }
+      }
+    },
+    {
+      "id": "b1-z11-chord-9156.1-9271.1",
+      "group": "topo-11",
+      "kind": "chord",
+      "s0": 9156.1,
+      "s1": 9271.1,
+      "verdict": "alternative",
+      "note": "更早开始：len 52.87，2.7/6.7°，坡 0.147，窗口 max 23.7°，下一处 9287.1，净距 4.26（偏低）。",
+      "lengthM": 52.87,
+      "dyM": 7.77,
+      "slope": 0.147,
+      "angle0Deg": 2.7,
+      "angle1Deg": 6.7,
+      "maxEndpointAngleDeg": 6.7,
+      "postApply": {
+        "nextSteepDeg": 73.1,
+        "nextSteepS": 9287.1,
+        "clashMinM": 4.26,
+        "affectedMaxTriangleDeg": 8.4,
+        "affectedOver55Count": 0,
+        "affectedTop": [
+          "8.4@9156.1",
+          "8.4@9156.1",
+          "8.4@9159.1"
+        ]
+      },
+      "covers": {
+        "blocker7589": false,
+        "zones": {
+          "topo-11": {
+            "flag": true,
+            "culprit": true
+          }
+        }
+      }
+    },
+    {
+      "id": "b1-z12-chord-9263.1-9287.1",
+      "group": "topo-12",
+      "kind": "chord",
+      "s0": 9263.1,
+      "s1": 9287.1,
+      "verdict": "recommended",
+      "note": "len 16.45，6.6/4.9°，坡 0.132，窗口 max 42.9°，下一处 9355.1，净距 5.72；覆盖 flag 与 culprit。",
+      "lengthM": 16.45,
+      "dyM": 2.17,
+      "slope": 0.132,
+      "angle0Deg": 6.6,
+      "angle1Deg": 4.9,
+      "maxEndpointAngleDeg": 6.6,
+      "postApply": {
+        "nextSteepDeg": 60.1,
+        "nextSteepS": 9355.1,
+        "clashMinM": 5.72,
+        "affectedMaxTriangleDeg": 42.9,
+        "affectedOver55Count": 0,
+        "affectedTop": [
+          "42.9@9287.1",
+          "12.4@9262.1",
+          "7.6@9264.1"
+        ]
+      },
+      "covers": {
+        "blocker7589": false,
+        "zones": {
+          "topo-12": {
+            "flag": true,
+            "culprit": true
+          },
+          "topo-13": {
+            "flag": true,
+            "culprit": false
+          }
+        }
+      }
+    },
+    {
+      "id": "b1-z12-chord-9269.1-9287.1",
+      "group": "topo-12",
+      "kind": "chord",
+      "s0": 9269.1,
+      "s1": 9287.1,
+      "verdict": "alternative",
+      "note": "更短：len 10.51，10.4/8.5°，坡 0.153，窗口 max 29.9°，净距 5.63。",
+      "lengthM": 10.51,
+      "dyM": 1.61,
+      "slope": 0.153,
+      "angle0Deg": 10.4,
+      "angle1Deg": 8.5,
+      "maxEndpointAngleDeg": 10.4,
+      "postApply": {
+        "nextSteepDeg": 60.1,
+        "nextSteepS": 9355.1,
+        "clashMinM": 5.63,
+        "affectedMaxTriangleDeg": 29.9,
+        "affectedOver55Count": 0,
+        "affectedTop": [
+          "29.9@9287.1",
+          "8.7@9282.1",
+          "8.7@9282.1"
+        ]
+      },
+      "covers": {
+        "blocker7589": false,
+        "zones": {
+          "topo-12": {
+            "flag": true,
+            "culprit": true
+          },
+          "topo-13": {
+            "flag": true,
+            "culprit": false
+          }
+        }
+      }
+    },
+    {
+      "id": "b1-z13-chord-9276.1-9330.1",
+      "group": "topo-13",
+      "kind": "chord",
+      "s0": 9276.1,
+      "s1": 9330.1,
+      "verdict": "recommended",
+      "note": "len 37.86，8.6/8.6°，坡 0.127，窗口 max 9.1°，下一处 9355.1，净距 5.68；覆盖 flag 与 culprit。",
+      "lengthM": 37.86,
+      "dyM": 4.8,
+      "slope": 0.127,
+      "angle0Deg": 8.6,
+      "angle1Deg": 8.6,
+      "maxEndpointAngleDeg": 8.6,
+      "postApply": {
+        "nextSteepDeg": 60.1,
+        "nextSteepS": 9355.1,
+        "clashMinM": 5.68,
+        "affectedMaxTriangleDeg": 9.1,
+        "affectedOver55Count": 0,
+        "affectedTop": [
+          "9.1@9330.1",
+          "7.3@9279.1",
+          "7.3@9279.1"
+        ]
+      },
+      "covers": {
+        "blocker7589": false,
+        "zones": {
+          "topo-12": {
+            "flag": false,
+            "culprit": true
+          },
+          "topo-13": {
+            "flag": true,
+            "culprit": true
+          }
+        }
+      }
+    },
+    {
+      "id": "b1-z13-chord-9276.1-9370.1",
+      "group": "topo-13",
+      "kind": "chord",
+      "s0": 9276.1,
+      "s1": 9370.1,
+      "verdict": "alternative",
+      "note": "更长：len 75.58，6.4/3.4°，坡 0.116，窗口 max 10.5°，下一处 9412.1，净距 5.68。",
+      "lengthM": 75.58,
+      "dyM": 8.76,
+      "slope": 0.116,
+      "angle0Deg": 6.4,
+      "angle1Deg": 3.4,
+      "maxEndpointAngleDeg": 6.4,
+      "postApply": {
+        "nextSteepDeg": 75.5,
+        "nextSteepS": 9412.1,
+        "clashMinM": 5.68,
+        "affectedMaxTriangleDeg": 6.7,
+        "affectedOver55Count": 0,
+        "affectedTop": [
+          "6.7@9276.1",
+          "6.7@9276.1",
+          "6.7@9277.1"
+        ]
+      },
+      "covers": {
+        "blocker7589": false,
+        "zones": {
+          "topo-12": {
+            "flag": false,
+            "culprit": true
+          },
+          "topo-13": {
+            "flag": true,
+            "culprit": true
+          }
+        }
+      }
+    },
+    {
+      "id": "b1-z13-chord-9276.1-9298.1",
+      "group": "topo-13",
+      "kind": "chord",
+      "s0": 9276.1,
+      "s1": 9298.1,
+      "verdict": "alternative",
+      "note": "更短：len 8.23，17.0/5.9°，坡 0.225，窗口 max 13.6°，净距 5.68。",
+      "lengthM": 8.23,
+      "dyM": 1.85,
+      "slope": 0.225,
+      "angle0Deg": 17,
+      "angle1Deg": 5.9,
+      "maxEndpointAngleDeg": 17,
+      "postApply": {
+        "nextSteepDeg": 60.1,
+        "nextSteepS": 9355.1,
+        "clashMinM": 5.68,
+        "affectedMaxTriangleDeg": 12.7,
+        "affectedOver55Count": 0,
+        "affectedTop": [
+          "12.7@9279.1",
+          "12.7@9279.1",
+          "12.7@9287.1"
+        ]
+      },
+      "covers": {
+        "blocker7589": false,
+        "zones": {
+          "topo-12": {
+            "flag": false,
+            "culprit": true
+          },
+          "topo-13": {
+            "flag": true,
+            "culprit": true
+          }
+        }
+      }
+    },
+    {
+      "id": "b1-z14-chord-9407.1-9477.1",
+      "group": "topo-14",
+      "kind": "chord",
+      "s0": 9407.1,
+      "s1": 9477.1,
+      "verdict": "recommended",
+      "note": "覆盖 flag+culprit 并清掉 9412.1 折面：len 50.8，0.0/3.4°，坡 0.085，窗口 max 5.6°，下一处 9647.1，净距 5.90。",
+      "lengthM": 50.8,
+      "dyM": 4.31,
+      "slope": 0.085,
+      "angle0Deg": 0,
+      "angle1Deg": 3.4,
+      "maxEndpointAngleDeg": 3.4,
+      "postApply": {
+        "nextSteepDeg": 65.4,
+        "nextSteepS": 9647.1,
+        "clashMinM": 5.9,
+        "affectedMaxTriangleDeg": 5.6,
+        "affectedOver55Count": 0,
+        "affectedTop": [
+          "5.6@9477.1",
+          "4.9@9424.1",
+          "4.9@9424.1"
+        ]
+      },
+      "covers": {
+        "blocker7589": false,
+        "zones": {
+          "topo-14": {
+            "flag": true,
+            "culprit": true
+          }
+        }
+      }
+    },
+    {
+      "id": "b1-z14-chord-9444.1-9478.1",
+      "group": "topo-14",
+      "kind": "chord",
+      "s0": 9444.1,
+      "s1": 9478.1,
+      "verdict": "alternative",
+      "note": "更短：len 17.03，16.3/13.1°，坡 0.094，窗口 max 12.9°，下一处 9647.1，净距 5.86。",
+      "lengthM": 17.03,
+      "dyM": 1.6,
+      "slope": 0.094,
+      "angle0Deg": 16.3,
+      "angle1Deg": 13.1,
+      "maxEndpointAngleDeg": 16.3,
+      "postApply": {
+        "nextSteepDeg": 65.4,
+        "nextSteepS": 9647.1,
+        "clashMinM": 5.86,
+        "affectedMaxTriangleDeg": 12.9,
+        "affectedOver55Count": 0,
+        "affectedTop": [
+          "12.9@9443.1",
+          "5.4@9446.1",
+          "5.4@9446.1"
+        ]
+      },
+      "covers": {
+        "blocker7589": false,
+        "zones": {
+          "topo-14": {
+            "flag": true,
+            "culprit": true
+          }
+        }
+      }
+    },
+    {
+      "id": "b1-z14-chord-9412.1-9463.1",
+      "group": "topo-14",
+      "kind": "chord",
+      "s0": 9412.1,
+      "s1": 9463.1,
+      "verdict": "alternative",
+      "note": "len 33.8，3.8/7.2°，坡 0.091，窗口 max 7.6°，下一处 9647.1，净距 5.98；不覆盖最后 culprit 到 9467.8。",
+      "lengthM": 33.8,
+      "dyM": 3.07,
+      "slope": 0.091,
+      "angle0Deg": 3.8,
+      "angle1Deg": 7.2,
+      "maxEndpointAngleDeg": 7.2,
+      "postApply": {
+        "nextSteepDeg": 65.4,
+        "nextSteepS": 9647.1,
+        "clashMinM": 5.98,
+        "affectedMaxTriangleDeg": 7.6,
+        "affectedOver55Count": 0,
+        "affectedTop": [
+          "7.6@9463.1",
+          "5.3@9413.1",
+          "5.3@9413.1"
+        ]
+      },
+      "covers": {
+        "blocker7589": false,
+        "zones": {
+          "topo-14": {
+            "flag": true,
+            "culprit": false
+          }
+        }
+      }
+    },
+    {
+      "id": "b1-z15-chord-9583.1-9721.1",
+      "group": "topo-15",
+      "kind": "chord",
+      "s0": 9583.1,
+      "s1": 9721.1,
+      "verdict": "recommended",
+      "note": "len 24.59，0/0°，坡 0.315，窗口 max 17.5°，下一处 9853.1，净距 5.26。s 跨 138 m 的水平弦仅 24.59 m（跨大回环），会进一步破坏 s≈距离假设。",
+      "lengthM": 24.59,
+      "dyM": 7.75,
+      "slope": 0.315,
+      "angle0Deg": 0,
+      "angle1Deg": 0,
+      "maxEndpointAngleDeg": 0,
+      "postApply": {
+        "nextSteepDeg": 55.1,
+        "nextSteepS": 9853.1,
+        "clashMinM": 5.26,
+        "affectedMaxTriangleDeg": 17.5,
+        "affectedOver55Count": 0,
+        "affectedTop": [
+          "17.5@9584.1",
+          "17.5@9584.1",
+          "17.5@9586.1"
+        ]
+      },
+      "covers": {
+        "blocker7589": false,
+        "zones": {
+          "topo-15": {
+            "flag": true,
+            "culprit": true
+          }
+        }
+      }
+    },
+    {
+      "id": "b1-z15-chord-9594.1-9717.1",
+      "group": "topo-15",
+      "kind": "chord",
+      "s0": 9594.1,
+      "s1": 9717.1,
+      "verdict": "alternative",
+      "note": "短弦：len 9.65，0/0°，坡 0.665，窗口 max 33.6°，下一处 9853.1，净距 5.98。",
+      "lengthM": 9.65,
+      "dyM": 6.42,
+      "slope": 0.665,
+      "angle0Deg": 0,
+      "angle1Deg": 0,
+      "maxEndpointAngleDeg": 0,
+      "postApply": {
+        "nextSteepDeg": 55.1,
+        "nextSteepS": 9853.1,
+        "clashMinM": 5.98,
+        "affectedMaxTriangleDeg": 33.6,
+        "affectedOver55Count": 0,
+        "affectedTop": [
+          "33.6@9596.1",
+          "33.6@9596.1",
+          "33.6@9601.1"
+        ]
+      },
+      "covers": {
+        "blocker7589": false,
+        "zones": {
+          "topo-15": {
+            "flag": true,
+            "culprit": true
+          }
+        }
+      }
+    },
+    {
+      "id": "b1-z15-chord-9595.1-9717.1",
+      "group": "topo-15",
+      "kind": "chord",
+      "s0": 9595.1,
+      "s1": 9717.1,
+      "verdict": "alternative",
+      "note": "更短：len 8.66，0.5/0°，坡 0.73，窗口 max 36.1°，下一处 9853.1，净距 5.97。",
+      "lengthM": 8.66,
+      "dyM": 6.32,
+      "slope": 0.73,
+      "angle0Deg": 0.5,
+      "angle1Deg": 0,
+      "maxEndpointAngleDeg": 0.5,
+      "postApply": {
+        "nextSteepDeg": 55.1,
+        "nextSteepS": 9853.1,
+        "clashMinM": 5.97,
+        "affectedMaxTriangleDeg": 36.1,
+        "affectedOver55Count": 0,
+        "affectedTop": [
+          "36.1@9598.1",
+          "36.1@9601.1",
+          "36.1@9603.1"
+        ]
+      },
+      "covers": {
+        "blocker7589": false,
+        "zones": {
+          "topo-15": {
+            "flag": true,
+            "culprit": true
+          }
+        }
+      }
+    },
+    {
+      "id": "b1-z16-chord-9884.1-9957.1",
+      "group": "topo-16",
+      "kind": "chord",
+      "s0": 9884.1,
+      "s1": 9957.1,
+      "verdict": "recommended",
+      "note": "len 28.76，9.9/3.9°，坡 0.303，窗口 max 21.7°，下一处 9976.1，净距 5.09；覆盖 flag+culprit 并清掉 9946.1 折面。",
+      "lengthM": 28.76,
+      "dyM": 8.72,
+      "slope": 0.303,
+      "angle0Deg": 9.9,
+      "angle1Deg": 3.9,
+      "maxEndpointAngleDeg": 9.9,
+      "postApply": {
+        "nextSteepDeg": 89.2,
+        "nextSteepS": 9976.1,
+        "clashMinM": 5.09,
+        "affectedMaxTriangleDeg": 21.7,
+        "affectedOver55Count": 0,
+        "affectedTop": [
+          "21.7@9957.1",
+          "16.9@9886.1",
+          "16.9@9886.1"
+        ]
+      },
+      "covers": {
+        "blocker7589": false,
+        "zones": {
+          "topo-16": {
+            "flag": true,
+            "culprit": true
+          }
+        }
+      }
+    },
+    {
+      "id": "b1-z16-chord-9871.1-9947.1",
+      "group": "topo-16",
+      "kind": "chord",
+      "s0": 9871.1,
+      "s1": 9947.1,
+      "verdict": "alternative",
+      "note": "更短：len 23.24，2.4/1.8°，坡 0.379，窗口 max 28.9°，下一处 9976.1，净距 4.80。",
+      "lengthM": 23.24,
+      "dyM": 8.81,
+      "slope": 0.379,
+      "angle0Deg": 2.4,
+      "angle1Deg": 1.8,
+      "maxEndpointAngleDeg": 2.4,
+      "postApply": {
+        "nextSteepDeg": 89.2,
+        "nextSteepS": 9976.1,
+        "clashMinM": 4.8,
+        "affectedMaxTriangleDeg": 28.9,
+        "affectedOver55Count": 0,
+        "affectedTop": [
+          "28.9@9870.1",
+          "20.8@9871.1",
+          "20.8@9871.1"
+        ]
+      },
+      "covers": {
+        "blocker7589": false,
+        "zones": {
+          "topo-16": {
+            "flag": true,
+            "culprit": false
+          }
+        }
+      }
+    },
+    {
+      "id": "b1-z16-chord-9884.1-9962.1",
+      "group": "topo-16",
+      "kind": "chord",
+      "s0": 9884.1,
+      "s1": 9962.1,
+      "verdict": "alternative",
+      "note": "稍长：len 33.65，11.9/11.7°，坡 0.285，窗口 max 17.8°，下一处 9976.1，净距 5.09。",
+      "lengthM": 33.65,
+      "dyM": 9.6,
+      "slope": 0.285,
+      "angle0Deg": 11.9,
+      "angle1Deg": 11.7,
+      "maxEndpointAngleDeg": 11.9,
+      "postApply": {
+        "nextSteepDeg": 89.2,
+        "nextSteepS": 9976.1,
+        "clashMinM": 5.09,
+        "affectedMaxTriangleDeg": 17.8,
+        "affectedOver55Count": 0,
+        "affectedTop": [
+          "17.8@9962.1",
+          "15.9@9891.1",
+          "15.9@9891.1"
+        ]
+      },
+      "covers": {
+        "blocker7589": false,
+        "zones": {
+          "topo-16": {
+            "flag": true,
+            "culprit": true
+          }
+        }
+      }
+    },
+    {
+      "id": "b1-z17-bezier-9966-9995.1-p8",
+      "group": "topo-17",
+      "kind": "bezier",
+      "s0": 9966,
+      "s1": 9995.1,
+      "pull0": 8,
+      "pull1": 8,
+      "verdict": "recommended",
+      "note": "zone17 直弦全部与剩余腿相撞（见 rejected）；Bezier：len 18.68，坡 0.195，窗口 max 17.4°，下一处 10059.1；Rmin 8.8 m，单步最大转角 3.5°，净距 5.97。",
+      "lengthM": 18.68,
+      "dyM": 3.65,
+      "slope": 0.195,
+      "angle0Deg": 0,
+      "angle1Deg": 0,
+      "maxEndpointAngleDeg": 0,
+      "postApply": {
+        "nextSteepDeg": 67.1,
+        "nextSteepS": 10059.1,
+        "clashMinM": 5.97,
+        "minRadiusM": 8.8,
+        "maxStepTurnDeg": 3.5,
+        "affectedMaxTriangleDeg": 17.4,
+        "affectedOver55Count": 0,
+        "affectedTop": [
+          "17.4@9979.0",
+          "17.4@9978.0",
+          "17.2@9980.0"
+        ]
+      },
+      "covers": {
+        "blocker7589": false,
+        "zones": {
+          "topo-17": {
+            "flag": true,
+            "culprit": true
+          }
+        }
+      }
+    },
+    {
+      "id": "b1-z17-bezier-9964-9995.1-p8",
+      "group": "topo-17",
+      "kind": "bezier",
+      "s0": 9964,
+      "s1": 9995.1,
+      "pull0": 8,
+      "pull1": 8,
+      "verdict": "alternative",
+      "note": "更平顺：len 20.21，坡 0.198，窗口 max 15.2°，Rmin 12.0，maxTurn 2.8°，净距 5.97。",
+      "lengthM": 20.21,
+      "dyM": 4,
+      "slope": 0.198,
+      "angle0Deg": 0,
+      "angle1Deg": 0,
+      "maxEndpointAngleDeg": 0,
+      "postApply": {
+        "nextSteepDeg": 67.1,
+        "nextSteepS": 10059.1,
+        "clashMinM": 5.97,
+        "minRadiusM": 12,
+        "maxStepTurnDeg": 2.8,
+        "affectedMaxTriangleDeg": 15.2,
+        "affectedOver55Count": 0,
+        "affectedTop": [
+          "15.2@9979.0",
+          "15.2@9980.1",
+          "15.2@9978.0"
+        ]
+      },
+      "covers": {
+        "blocker7589": false,
+        "zones": {
+          "topo-17": {
+            "flag": true,
+            "culprit": true
+          }
+        }
+      }
+    },
+    {
+      "id": "b1-z17-bezier-9965-9990.1-p8",
+      "group": "topo-17",
+      "kind": "bezier",
+      "s0": 9965,
+      "s1": 9990.1,
+      "pull0": 8,
+      "pull1": 8,
+      "verdict": "alternative",
+      "note": "最短：len 15.79，坡 0.209，窗口 max 34.7°，Rmin 4.0，maxTurn 6.3°，净距 6.02。",
+      "lengthM": 15.79,
+      "dyM": 3.3,
+      "slope": 0.209,
+      "angle0Deg": 0,
+      "angle1Deg": 0,
+      "maxEndpointAngleDeg": 0,
+      "postApply": {
+        "nextSteepDeg": 67.1,
+        "nextSteepS": 10059.1,
+        "clashMinM": 6.02,
+        "minRadiusM": 4,
+        "maxStepTurnDeg": 6.3,
+        "affectedMaxTriangleDeg": 34.7,
+        "affectedOver55Count": 0,
+        "affectedTop": [
+          "34.7@9979.1",
+          "33.9@9980.1",
+          "32.5@9978.1"
+        ]
+      },
+      "covers": {
+        "blocker7589": false,
+        "zones": {
+          "topo-17": {
+            "flag": true,
+            "culprit": true
+          }
+        }
+      }
+    },
+    {
+      "id": "b1-z17-chord-9931.1-10019.1",
+      "group": "topo-17",
+      "kind": "chord",
+      "s0": 9931.1,
+      "s1": 10019.1,
+      "verdict": "rejected",
+      "note": "对齐极好（2.1/2.1°，49.13 m，坡 0.219）但候选弦在 10197.1 距剩余路腿仅 0.29 m（clash）→ 不可用。全窗口 560 个 chord 预选全部 clash<4（最好 3.02）。",
+      "lengthM": 49.13,
+      "dyM": 10.76,
+      "slope": 0.219,
+      "angle0Deg": 2.1,
+      "angle1Deg": 2.1,
+      "maxEndpointAngleDeg": 2.1,
+      "postApply": {
+        "nextSteepDeg": 67.1,
+        "nextSteepS": 10059.1,
+        "clashMinM": 0.29,
+        "affectedMaxTriangleDeg": 19.3,
+        "affectedOver55Count": 0,
+        "affectedTop": [
+          "19.3@10019.1",
+          "12.4@9944.1",
+          "12.4@9944.1"
+        ]
+      },
+      "covers": {
+        "blocker7589": false,
+        "zones": {
+          "topo-16": {
+            "flag": true,
+            "culprit": true
+          },
+          "topo-17": {
+            "flag": true,
+            "culprit": true
+          }
+        }
+      }
+    },
+    {
+      "id": "b1-z18-bezier-9999-10220.1-p15",
+      "group": "topo-18",
+      "kind": "bezier",
+      "s0": 9999,
+      "s1": 10220.1,
+      "pull0": 15,
+      "pull1": 15,
+      "verdict": "recommended",
+      "note": "主推荐（覆盖 zone18+19）：len 36.68，坡 0.743，affected max 43.1°、无 >55°，nextSteep=none；Rmin 22.7 m，maxTurn 0.4°，净距 5.99。",
+      "lengthM": 36.68,
+      "dyM": 27.24,
+      "slope": 0.743,
+      "angle0Deg": 0,
+      "angle1Deg": 0,
+      "maxEndpointAngleDeg": 0,
+      "postApply": {
+        "nextSteepDeg": null,
+        "nextSteepS": null,
+        "clashMinM": 5.99,
+        "minRadiusM": 22.7,
+        "maxStepTurnDeg": 0.4,
+        "affectedMaxTriangleDeg": 43.1,
+        "affectedOver55Count": 0,
+        "affectedTop": [
+          "43.1@10135.1",
+          "43.1@10136.1",
+          "43.1@10134.1"
+        ]
+      },
+      "covers": {
+        "blocker7589": false,
+        "zones": {
+          "topo-18": {
+            "flag": true,
+            "culprit": true
+          },
+          "topo-19": {
+            "flag": true,
+            "culprit": true
+          }
+        }
+      }
+    },
+    {
+      "id": "b1-z18-bezier-9990-10240.1-p40-25",
+      "group": "topo-18",
+      "kind": "bezier",
+      "s0": 9990,
+      "s1": 10240.1,
+      "pull0": 40,
+      "pull1": 25,
+      "verdict": "alternative",
+      "note": "更平缓更低坡：len 64.33，坡 0.438，窗口 max 30.9°，下一处 none；Rmin 29.9，净距 6.0。",
+      "lengthM": 64.33,
+      "dyM": 28.17,
+      "slope": 0.438,
+      "angle0Deg": 0,
+      "angle1Deg": 0,
+      "maxEndpointAngleDeg": 0,
+      "postApply": {
+        "nextSteepDeg": null,
+        "nextSteepS": null,
+        "clashMinM": 6,
+        "minRadiusM": 29.9,
+        "maxStepTurnDeg": 0.4,
+        "affectedMaxTriangleDeg": 30.9,
+        "affectedOver55Count": 0,
+        "affectedTop": [
+          "30.9@10114.0",
+          "30.9@10113.0",
+          "30.9@10115.0"
+        ]
+      },
+      "covers": {
+        "blocker7589": false,
+        "zones": {
+          "topo-18": {
+            "flag": true,
+            "culprit": true
+          },
+          "topo-19": {
+            "flag": true,
+            "culprit": true
+          }
+        }
+      }
+    },
+    {
+      "id": "b1-z18-chord-10001.1-10281.1",
+      "group": "topo-18",
+      "kind": "chord",
+      "s0": 10001.1,
+      "s1": 10281.1,
+      "verdict": "alternative",
+      "note": "直弦：len 89.69，17.1/17.1°，坡 0.302，窗口 max 17.5°，下一处 none，净距 5.97；覆盖 zone18+19。",
+      "lengthM": 89.69,
+      "dyM": 27.05,
+      "slope": 0.302,
+      "angle0Deg": 17.1,
+      "angle1Deg": 17.1,
+      "maxEndpointAngleDeg": 17.1,
+      "postApply": {
+        "nextSteepDeg": null,
+        "nextSteepS": null,
+        "clashMinM": 5.97,
+        "affectedMaxTriangleDeg": 17.5,
+        "affectedOver55Count": 0,
+        "affectedTop": [
+          "17.5@10000.1",
+          "16.8@10032.1",
+          "16.8@10032.1"
+        ]
+      },
+      "covers": {
+        "blocker7589": false,
+        "zones": {
+          "topo-18": {
+            "flag": true,
+            "culprit": true
+          },
+          "topo-19": {
+            "flag": true,
+            "culprit": true
+          }
+        }
+      }
+    },
+    {
+      "id": "b1-z18-chord-9933.1-10234.1",
+      "group": "topo-18",
+      "kind": "chord",
+      "s0": 9933.1,
+      "s1": 10234.1,
+      "verdict": "alternative",
+      "note": "直弦：len 65.0，17.3/17.5°，坡 0.547，窗口 max 28.7°，下一处 none，净距 5.96；同时从 9933 开始，覆盖 zone17。",
+      "lengthM": 65,
+      "dyM": 35.58,
+      "slope": 0.547,
+      "angle0Deg": 17.3,
+      "angle1Deg": 17.5,
+      "maxEndpointAngleDeg": 17.5,
+      "postApply": {
+        "nextSteepDeg": null,
+        "nextSteepS": null,
+        "clashMinM": 5.96,
+        "affectedMaxTriangleDeg": 28.7,
+        "affectedOver55Count": 0,
+        "affectedTop": [
+          "28.7@9937.1",
+          "28.7@9945.1",
+          "28.7@9954.1"
+        ]
+      },
+      "covers": {
+        "blocker7589": false,
+        "zones": {
+          "topo-16": {
+            "flag": false,
+            "culprit": true
+          },
+          "topo-17": {
+            "flag": true,
+            "culprit": true
+          },
+          "topo-18": {
+            "flag": true,
+            "culprit": true
+          },
+          "topo-19": {
+            "flag": true,
+            "culprit": true
+          }
+        }
+      }
+    },
+    {
+      "id": "b1-z18-chord-9996.1-10253.1",
+      "group": "topo-18",
+      "kind": "chord",
+      "s0": 9996.1,
+      "s1": 10253.1,
+      "verdict": "alternative",
+      "note": "直弦：len 69.47，18.5/2.6°，坡 0.396，窗口 max 33.3°，下一处 none，净距 6.01；覆盖 zone18+19。",
+      "lengthM": 69.47,
+      "dyM": 27.54,
+      "slope": 0.396,
+      "angle0Deg": 18.5,
+      "angle1Deg": 2.6,
+      "maxEndpointAngleDeg": 18.5,
+      "postApply": {
+        "nextSteepDeg": null,
+        "nextSteepS": null,
+        "clashMinM": 6.01,
+        "affectedMaxTriangleDeg": 33.3,
+        "affectedOver55Count": 0,
+        "affectedTop": [
+          "33.3@9995.1",
+          "21.6@10000.1",
+          "21.6@10000.1"
+        ]
+      },
+      "covers": {
+        "blocker7589": false,
+        "zones": {
+          "topo-18": {
+            "flag": true,
+            "culprit": true
+          },
+          "topo-19": {
+            "flag": true,
+            "culprit": true
+          }
+        }
+      }
+    },
+    {
+      "id": "b1-z19-chord-9980.1-10200.1",
+      "group": "topo-19",
+      "kind": "chord",
+      "s0": 9980.1,
+      "s1": 10200.1,
+      "verdict": "alternative",
+      "note": "zone19 独立短弦：len 39.85，2.7/9.5°，坡 0.736，窗口 max 0 个 >55°，下一处 none，但净距仅 3.66 m（低于 4 m 阈值，borderline）。",
+      "lengthM": 39.85,
+      "dyM": 29.33,
+      "slope": 0.736,
+      "angle0Deg": 2.7,
+      "angle1Deg": 9.5,
+      "maxEndpointAngleDeg": 9.5,
+      "postApply": {
+        "nextSteepDeg": null,
+        "nextSteepS": null,
+        "clashMinM": 3.66,
+        "affectedMaxTriangleDeg": 36.4,
+        "affectedOver55Count": 0,
+        "affectedTop": [
+          "36.4@9988.1",
+          "36.4@9988.1",
+          "36.4@10026.1"
+        ]
+      },
+      "covers": {
+        "blocker7589": false,
+        "zones": {
+          "topo-18": {
+            "flag": true,
+            "culprit": false
+          },
+          "topo-19": {
+            "flag": true,
+            "culprit": true
+          }
+        }
+      }
+    },
+    {
+      "id": "b1-z19-chord-10078.1-10157.1",
+      "group": "topo-19",
+      "kind": "chord",
+      "s0": 10078.1,
+      "s1": 10157.1,
+      "verdict": "rejected",
+      "note": "短弦失败：45.4/43.2°，坡 0.94，净距 0.19 m → 不可用。",
+      "lengthM": 13.05,
+      "dyM": 12.27,
+      "slope": 0.94,
+      "angle0Deg": 45.4,
+      "angle1Deg": 43.2,
+      "maxEndpointAngleDeg": 45.4,
+      "postApply": {
+        "nextSteepDeg": null,
+        "nextSteepS": null,
+        "clashMinM": 0.19,
+        "affectedMaxTriangleDeg": 43.2,
+        "affectedOver55Count": 0,
+        "affectedTop": [
+          "43.2@10088.1",
+          "43.2@10088.1",
+          "43.2@10117.1"
+        ]
+      },
+      "covers": {
+        "blocker7589": false,
+        "zones": {
+          "topo-19": {
+            "flag": true,
+            "culprit": true
+          }
+        }
+      }
+    }
+  ],
+  "foldRiskCandidates": [
+    {
+      "id": "b1-fold-7943-chord-7913-7988",
+      "siteS": 7943,
+      "s0": 7913,
+      "s1": 7988,
+      "note": "7943（66.1°）折点；下一处 8200。",
+      "kind": "chord",
+      "lengthM": 72.87,
+      "dyM": 20.55,
+      "slope": 0.282,
+      "angle0Deg": 0,
+      "angle1Deg": 2.2,
+      "maxEndpointAngleDeg": 2.2,
+      "postApply": {
+        "affectedMaxTriangleDeg": 17.8,
+        "affectedOver55Count": 0,
+        "nextSteepDeg": 60,
+        "nextSteepS": 8200,
+        "clashMinM": 5.96
+      },
+      "verdict": "fold-risk"
+    },
+    {
+      "id": "b1-fold-8200-chord-8182-8200",
+      "siteS": 8200,
+      "s0": 8182,
+      "s1": 8200,
+      "note": "8200（60.0°）折点；窗口 max 54.5°，接近 55 阈值；下一处 8272.8。",
+      "kind": "chord",
+      "lengthM": 17.97,
+      "dyM": 5.05,
+      "slope": 0.281,
+      "angle0Deg": 5.4,
+      "angle1Deg": 9.2,
+      "maxEndpointAngleDeg": 9.2,
+      "postApply": {
+        "affectedMaxTriangleDeg": 54.5,
+        "affectedOver55Count": 0,
+        "nextSteepDeg": 60.7,
+        "nextSteepS": 8272.75,
+        "clashMinM": 5.98
+      },
+      "verdict": "fold-risk"
+    },
+    {
+      "id": "b1-fold-8273-chord-8247-8279.46",
+      "siteS": 8273,
+      "s0": 8247,
+      "s1": 8279.46,
+      "note": "8272.75–8278.35 簇（max 86.4°）；下一处 8424.9。",
+      "kind": "chord",
+      "lengthM": 31.65,
+      "dyM": 10.07,
+      "slope": 0.318,
+      "angle0Deg": 2.6,
+      "angle1Deg": 0.6,
+      "maxEndpointAngleDeg": 2.6,
+      "postApply": {
+        "affectedMaxTriangleDeg": 52.4,
+        "affectedOver55Count": 0,
+        "nextSteepDeg": 75.3,
+        "nextSteepS": 8424.88,
+        "clashMinM": 5.03
+      },
+      "verdict": "fold-risk"
+    },
+    {
+      "id": "b1-fold-8425-chord-8424.88-8459.55",
+      "siteS": 8431,
+      "s0": 8424.88,
+      "s1": 8459.55,
+      "note": "8424.88（75.3°）+8436.62（71.6°）两簇一起清；下一处 8561.6。",
+      "kind": "chord",
+      "lengthM": 33.61,
+      "dyM": 10.83,
+      "slope": 0.322,
+      "angle0Deg": 1.9,
+      "angle1Deg": 1.2,
+      "maxEndpointAngleDeg": 1.9,
+      "postApply": {
+        "affectedMaxTriangleDeg": 41.7,
+        "affectedOver55Count": 0,
+        "nextSteepDeg": 58.3,
+        "nextSteepS": 8561.58,
+        "clashMinM": 5.02
+      },
+      "verdict": "fold-risk"
+    },
+    {
+      "id": "b1-fold-8561-chord-8531.6-8577.09",
+      "siteS": 8562,
+      "s0": 8531.6,
+      "s1": 8577.09,
+      "note": "8561.58–8561.93 簇（58.3/55.8°）；下一处 8588.1（zone08）。",
+      "kind": "chord",
+      "lengthM": 45.02,
+      "dyM": 17.14,
+      "slope": 0.381,
+      "angle0Deg": 5.8,
+      "angle1Deg": 0,
+      "maxEndpointAngleDeg": 5.8,
+      "postApply": {
+        "affectedMaxTriangleDeg": 50.3,
+        "affectedOver55Count": 0,
+        "nextSteepDeg": 56.1,
+        "nextSteepS": 8588.12,
+        "clashMinM": 5.16
+      },
+      "verdict": "fold-risk"
+    },
+    {
+      "id": "b1-fold-8676-chord-8632.22-8683.22",
+      "siteS": 8676,
+      "s0": 8632.22,
+      "s1": 8683.22,
+      "note": "8676.33–8676.68 簇（80.8/78.3°）；窗口 max 52.1°，下一处 8723.5。",
+      "kind": "chord",
+      "lengthM": 44.25,
+      "dyM": 19.21,
+      "slope": 0.434,
+      "angle0Deg": 10.9,
+      "angle1Deg": 1.6,
+      "maxEndpointAngleDeg": 10.9,
+      "postApply": {
+        "affectedMaxTriangleDeg": 52.1,
+        "affectedOver55Count": 0,
+        "nextSteepDeg": 64.1,
+        "nextSteepS": 8723.54,
+        "clashMinM": 5.14
+      },
+      "verdict": "fold-risk"
+    },
+    {
+      "id": "b1-fold-8723-chord-8708.72-8723.88",
+      "siteS": 8724,
+      "s0": 8708.72,
+      "s1": 8723.88,
+      "note": "8723.54–8723.88 簇（66.2/64.1°）；下一处 8860.4（zone09）。",
+      "kind": "chord",
+      "lengthM": 15.22,
+      "dyM": 5.71,
+      "slope": 0.375,
+      "angle0Deg": 1.3,
+      "angle1Deg": 7.8,
+      "maxEndpointAngleDeg": 7.8,
+      "postApply": {
+        "affectedMaxTriangleDeg": 46.6,
+        "affectedOver55Count": 0,
+        "nextSteepDeg": 65.9,
+        "nextSteepS": 8860.38,
+        "clashMinM": 5.13
+      },
+      "verdict": "fold-risk"
+    },
+    {
+      "id": "b1-fold-8886-chord-8868.87-8928.1",
+      "siteS": 8900,
+      "s0": 8868.87,
+      "s1": 8928.1,
+      "note": "清 8886.18（71.2°）与 8917.1–8927.1（84.1/65°）；下一处 9061.1。",
+      "kind": "chord",
+      "lengthM": 31.33,
+      "dyM": 13.64,
+      "slope": 0.435,
+      "angle0Deg": 4.9,
+      "angle1Deg": 0,
+      "maxEndpointAngleDeg": 4.9,
+      "postApply": {
+        "affectedMaxTriangleDeg": 36.9,
+        "affectedOver55Count": 0,
+        "nextSteepDeg": 77.3,
+        "nextSteepS": 9061.1,
+        "clashMinM": 4.82
+      },
+      "verdict": "fold-risk"
+    },
+    {
+      "id": "b1-fold-8917-chord-8914.1-8946.1",
+      "siteS": 8920,
+      "s0": 8914.1,
+      "s1": 8946.1,
+      "note": "只清 8917.1–8927.1（84.1/65°）；如需也清 8886.18 用 b1-fold-8886-chord-8868.87-8928.1。",
+      "kind": "chord",
+      "lengthM": 27.72,
+      "dyM": 2.76,
+      "slope": 0.1,
+      "angle0Deg": 12,
+      "angle1Deg": 9.9,
+      "maxEndpointAngleDeg": 12,
+      "postApply": {
+        "affectedMaxTriangleDeg": 27.1,
+        "affectedOver55Count": 0,
+        "nextSteepDeg": 77.3,
+        "nextSteepS": 9061.1,
+        "clashMinM": 5.78
+      },
+      "verdict": "fold-risk"
+    },
+    {
+      "id": "b1-fold-9061-chord-9031.1-9094.1",
+      "siteS": 9061,
+      "s0": 9031.1,
+      "s1": 9094.1,
+      "note": "9061.1（77.3°）；下一处 9129.1（zone10）。",
+      "kind": "chord",
+      "lengthM": 60.44,
+      "dyM": 8.64,
+      "slope": 0.143,
+      "angle0Deg": 0,
+      "angle1Deg": 9.4,
+      "maxEndpointAngleDeg": 9.4,
+      "postApply": {
+        "affectedMaxTriangleDeg": 11,
+        "affectedOver55Count": 0,
+        "nextSteepDeg": 59.3,
+        "nextSteepS": 9129.1,
+        "clashMinM": 5.29
+      },
+      "verdict": "fold-risk"
+    },
+    {
+      "id": "b1-fold-9355-chord-9339.1-9365.1",
+      "siteS": 9358,
+      "s0": 9339.1,
+      "s1": 9365.1,
+      "note": "9355.1–9361.1 簇（60.1/63.9°）；下一处 9412.1。",
+      "kind": "chord",
+      "lengthM": 24,
+      "dyM": 2.49,
+      "slope": 0.104,
+      "angle0Deg": 2.2,
+      "angle1Deg": 2.2,
+      "maxEndpointAngleDeg": 2.2,
+      "postApply": {
+        "affectedMaxTriangleDeg": 9.9,
+        "affectedOver55Count": 0,
+        "nextSteepDeg": 75.5,
+        "nextSteepS": 9412.1,
+        "clashMinM": 5.96
+      },
+      "verdict": "fold-risk"
+    },
+    {
+      "id": "b1-fold-9412-chord-9396.1-9417.1",
+      "siteS": 9412,
+      "s0": 9396.1,
+      "s1": 9417.1,
+      "note": "9412.1（75.5°）；下一处 9647.1（zone15）。",
+      "kind": "chord",
+      "lengthM": 20.5,
+      "dyM": 1.47,
+      "slope": 0.072,
+      "angle0Deg": 6,
+      "angle1Deg": 5.3,
+      "maxEndpointAngleDeg": 6,
+      "postApply": {
+        "affectedMaxTriangleDeg": 36.4,
+        "affectedOver55Count": 0,
+        "nextSteepDeg": 65.4,
+        "nextSteepS": 9647.1,
+        "clashMinM": 5.85
+      },
+      "verdict": "fold-risk"
+    },
+    {
+      "id": "b1-fold-9853-chord-9823.1-9860.1",
+      "siteS": 9853,
+      "s0": 9823.1,
+      "s1": 9860.1,
+      "note": "9853.1（55.1°）；下一处 9946.1（zone16）。",
+      "kind": "chord",
+      "lengthM": 31.35,
+      "dyM": 2.26,
+      "slope": 0.072,
+      "angle0Deg": 12.6,
+      "angle1Deg": 7.5,
+      "maxEndpointAngleDeg": 12.6,
+      "postApply": {
+        "affectedMaxTriangleDeg": 40.1,
+        "affectedOver55Count": 0,
+        "nextSteepDeg": 81.3,
+        "nextSteepS": 9946.1,
+        "clashMinM": 5
+      },
+      "verdict": "fold-risk"
+    }
+  ],
+  "chainAfter7589": [
+    {
+      "order": 1,
+      "atS": 7943,
+      "candidateId": "b1-fold-7943-chord-7913-7988",
+      "nextSteepS": 8200
+    },
+    {
+      "order": 2,
+      "atS": 8200,
+      "candidateId": "b1-fold-8200-chord-8182-8200",
+      "nextSteepS": 8272.75
+    },
+    {
+      "order": 3,
+      "atS": 8272.75,
+      "candidateId": "b1-fold-8273-chord-8247-8279.46",
+      "nextSteepS": 8424.88
+    },
+    {
+      "order": 4,
+      "atS": 8424.88,
+      "candidateId": "b1-fold-8425-chord-8424.88-8459.55",
+      "nextSteepS": 8561.58
+    },
+    {
+      "order": 5,
+      "atS": 8561.58,
+      "candidateId": "b1-fold-8561-chord-8531.6-8577.09",
+      "nextSteepS": 8588.12
+    },
+    {
+      "order": 6,
+      "atS": 8588.12,
+      "candidateId": "b1-z08-chord-8579.5-8595.35",
+      "nextSteepS": 8676.33
+    },
+    {
+      "order": 7,
+      "atS": 8676.33,
+      "candidateId": "b1-fold-8676-chord-8632.22-8683.22",
+      "nextSteepS": 8723.54
+    },
+    {
+      "order": 8,
+      "atS": 8723.54,
+      "candidateId": "b1-fold-8723-chord-8708.72-8723.88",
+      "nextSteepS": 8860.38
+    },
+    {
+      "order": 9,
+      "atS": 8860.38,
+      "candidateId": "b1-z09-chord-8808.11-8929.1",
+      "nextSteepS": 9061.1
+    },
+    {
+      "order": 10,
+      "atS": 9061.1,
+      "candidateId": "b1-fold-9061-chord-9031.1-9094.1",
+      "nextSteepS": 9129.1
+    },
+    {
+      "order": 11,
+      "atS": 9129.1,
+      "candidateId": "b1-z10-chord-9122.1-9137.1",
+      "nextSteepS": 9287.1
+    },
+    {
+      "order": 12,
+      "atS": 9287.1,
+      "candidateId": "b1-z11-chord-9171.1-9288.1",
+      "nextSteepS": 9355.1
+    },
+    {
+      "order": 13,
+      "atS": 9355.1,
+      "candidateId": "b1-fold-9355-chord-9339.1-9365.1",
+      "nextSteepS": 9412.1
+    },
+    {
+      "order": 14,
+      "atS": 9412.1,
+      "candidateId": "b1-z14-chord-9407.1-9477.1",
+      "nextSteepS": 9647.1
+    },
+    {
+      "order": 15,
+      "atS": 9647.1,
+      "candidateId": "b1-z15-chord-9583.1-9721.1",
+      "nextSteepS": 9853.1
+    },
+    {
+      "order": 16,
+      "atS": 9853.1,
+      "candidateId": "b1-fold-9853-chord-9823.1-9860.1",
+      "nextSteepS": 9946.1
+    },
+    {
+      "order": 17,
+      "atS": 9946.1,
+      "candidateId": "b1-z16-chord-9884.1-9957.1",
+      "nextSteepS": 9976.1
+    },
+    {
+      "order": 18,
+      "atS": 9976.1,
+      "candidateId": "b1-z17-bezier-9966-9995.1-p8",
+      "nextSteepS": 10059.1
+    },
+    {
+      "order": 19,
+      "atS": 10059.1,
+      "candidateId": "b1-z18-bezier-9999-10220.1-p15",
+      "nextSteepS": null
+    }
+  ],
+  "chainNote": "这是“若每步重建后都按代理判据通过”的示意链，第 0 步是 b1-7589-bezier-7580-7730-p25。它没有经过 probe。被跨越的 topo-12/13 已由 z11 候选覆盖（12 flag+culprit、13 flag）；topo-19 由 z18 候选覆盖；不要同时应用重叠的候选。",
+  "uncertainties": [
+    "没有运行 build-world / probe；所有“通过”只是离线几何代理（切线对齐、3 列 strip 三角法向、中心线 clash）。",
+    "三角 >55° 不是 Havok 实际卡住的充分条件（7570 的 55.8° 就未被接触）；反过来，候选替换后无 >55° 也可能因 capsule、接触法向、step 高度等失败。需要真实走测。",
+    "clashMinM 用 8 m 网格桶近似；只采样中心线、不含 capsule 半径(0.32m)/strip 宽度；4 m 阈值是启发式。clash 4–5 m 的候选为 borderline。",
+    "topmost-culprits 是对 raw 几何的旧扫描；existing bypass 只改 guide+collision，不改 66 个 visual GLB。这里“覆盖 topo 区”只是候选 s 区间与旧 flagged/culprit s 区间重叠，不等于 after-bypass topmost 复扫为 0。",
+    "s 在长 bypass 后不再是距离（例如 z15 候选 s 跨 138m 弦长仅 24.59m；z18 候选 s 跨 221m 弧长仅 36.68m）。这与评审 F4 一致：若采用必须同时处理弧长重参数化 / s 派生合同。",
+    "build-world fullBypasses 用 rawAt(fromS/toS) 与 raw 的 tx/tz 取端点；本报告的端角用 current full-profile。s>=7561 两者逐值相同；s0=7488/7418 的 long chord 也在未改区间（但会吞掉既有的 7519–7560 bypass，并与其“b1-7543”条目交叠）。",
+    "Bezier 的 pull 采用 build-world fullCurves 同式；修改后是否通过需重跑。Bezier 的 minRadius/maxTurn 为 1m 折线估计，取整误差 ±。",
+    "当前 maxSlopeCosine=55° 是全局产品参数（playerController.ts:58），不是 QA-only 开关；候选里仍有 47–54° 的三角，是否满足 50° 产品上限要 owner 另判。",
+    "没有复算 topmost 的 after-bypass 扫描（本任务只读要求，且无新几何）。",
+    "数值快照绑定 full-profile sha256=be0936…；若 full-profile 再变，全部重算。"
+  ]
+}

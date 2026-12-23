@@ -1,0 +1,440 @@
+{
+  "schemaVersion": "landmark-manifest-1",
+  "generatedAt": "2026-12-20T05:56:03.443Z",
+  "generatedBy": "scripts/landmark-import-batch2.mjs",
+  "id": "yuhuangding",
+  "stationId": "yuhuangding",
+  "order": 25,
+  "name": "玉皇顶",
+  "nameEn": "Jade Emperor Peak",
+  "englishName": "Jade Emperor Peak",
+  "type": "山巅",
+  "chapter": "岱顶天街",
+  "area": "岱顶天街",
+  "s": 9616.760171,
+  "status": "partial",
+  "audioZoneId": "audio.yuhuangding",
+  "refs": {
+    "visual": "yuhuangding",
+    "collision": "yuhuangding",
+    "navigation": "yuhuangding",
+    "gameplay": "yuhuangding",
+    "audio": "yuhuangding"
+  },
+  "anchor": {
+    "x": -1935.38,
+    "y": 1532.7,
+    "z": -6914.75,
+    "yawDeg": 0,
+    "elevationM": 1532.7,
+    "source": "inventory:anchor(=legacy-manifest-anchor)"
+  },
+  "stationAnchor": {
+    "s": 9616.760171,
+    "x": -1898.449,
+    "y": 1532.755,
+    "z": -6941.685,
+    "elevationM": 1532.7,
+    "yawDeg": 52.575,
+    "tx": 0.794,
+    "tz": 0.607,
+    "fullProfileRowIndex": 12745,
+    "fullProfileRowS": 9616.162,
+    "distanceToAnchorM": 45.71,
+    "insideWorldBounds": true,
+    "source": "world-src/route-stations.json station.s -> public/data/generated/full-profile.json (interpolated)",
+    "routeStationXZ": [
+      -1935.39,
+      -6915.39
+    ],
+    "routeStationSnapDistM": 0.6,
+    "routeStationXZAgreementM": 45.344,
+    "routeStationNote": "落在 b1-z18-v2-bezier-9931.1-10240.1-p24.1（arc s 9430.61–9738.87；source-s 9931.1–10240.1）内；最近当前走廊 s=9537.0，offsetCurrentM 0.02 m（同 s 处 offsetAtSM 45.34 m）→ high。snap 0.6 m。"
+  },
+  "navigation": {
+    "stationId": "yuhuangding",
+    "routeId": "full",
+    "s": 9616.760171,
+    "entry": [
+      -1898.449,
+      1532.755,
+      -6941.685
+    ],
+    "entryNodeId": 38239,
+    "entryNodeS": 9617.159,
+    "entryNodeDistanceM": 0.401
+  },
+  "bounds": {
+    "min": [
+      -1979.772,
+      1503.344,
+      -6962.824
+    ],
+    "max": [
+      -1877.171,
+      1541.375,
+      -6846.355
+    ],
+    "center": [
+      -1928.471,
+      1522.36,
+      -6904.589
+    ],
+    "radiusM": 79.904,
+    "basis": "world-baked LOD0 exact vertex bbox (world coords)"
+  },
+  "boundsLocal": {
+    "min": [
+      -344.227,
+      -29.356,
+      -389.227
+    ],
+    "max": [
+      384.227,
+      18.297,
+      339.227
+    ]
+  },
+  "dimensionsM": [
+    728.45,
+    47.65,
+    728.45
+  ],
+  "lods": {
+    "lod0": {
+      "state": "ready",
+      "url": "landmarks/yuhuangding/lod0.glb",
+      "bytes": 9339820,
+      "triangles": 42266,
+      "sha256": "980b786af53085c3",
+      "sha256Full": "980b786af53085c319a83e2be75a235470f81a5df21069455ae67971ab8c7c73",
+      "worldBaked": true,
+      "source": "legacy public/v2/world/yuhuangding.lod0.glb (byte-identical copy)"
+    },
+    "lod1": {
+      "state": "ready",
+      "url": "landmarks/yuhuangding/lod1.glb",
+      "bytes": 190332,
+      "triangles": 2206,
+      "sha256": "8edfbb2ed0ea9342",
+      "sha256Full": "8edfbb2ed0ea9342e4f1c36643d44508332551380919d66b8db635f5d17766a7",
+      "worldBaked": true,
+      "source": "legacy public/v2/world/yuhuangding.lod1.glb (byte-identical copy)"
+    },
+    "hlod": {
+      "state": "missing",
+      "url": null,
+      "bytes": null,
+      "triangles": null,
+      "sha256": null,
+      "sha256Full": null
+    }
+  },
+  "collision": {
+    "state": "ready",
+    "url": "landmarks/yuhuangding/collision.json",
+    "bytes": 52945,
+    "sha256": "d93b5a95b067813a",
+    "sha256Full": "d93b5a95b067813a48ffac3fb2b87fd1de5770db12c6ce3e05cf897bb43d3ff4",
+    "schemaVersion": "collider-proxy-v1",
+    "note": "P1 batch2 estimated structure obstacle collision: 2m raster boxes above anchor.elevationM+0.8 m, 3m route corridor carved; NO ground slab (sloped terraced terrain)."
+  },
+  "views": [
+    {
+      "id": "arrival",
+      "role": "arrival",
+      "name": "到站视角 · 御道 · 登山门（精选旧站机位）",
+      "position": [
+        -1934.18,
+        1535.9,
+        -6887.95
+      ],
+      "lookAt": [
+        -1935.38,
+        1535.6,
+        -6903.55
+      ],
+      "fovDeg": 52,
+      "source": "curated legacy layout.cameras[approach] via anchor+yaw (== legacy manifest camerasWorld)",
+      "derivation": {
+        "arrivalCameraId": "approach",
+        "stationDerivedEye": {
+          "s": 9616.760171,
+          "x": -1898.45,
+          "y": 1534.41,
+          "z": -6941.68,
+          "lookAt": [
+            -1935.38,
+            1535.3,
+            -6914.75
+          ],
+          "fovDeg": 55,
+          "eyeHeightM": 1.65
+        },
+        "reason": "P1 batch2 curated-arrival policy (same as batch1): the arrival view is a curated legacy world camera from the legacy manifest camerasWorld; the station-derived eye point is recorded as derivation.stationDerivedEye only (not used as the arrival camera)."
+      }
+    },
+    {
+      "id": "hero",
+      "role": "hero",
+      "name": "玉皇顶 · 玉皇庙全景",
+      "position": [
+        -1911.88,
+        1547.2,
+        -6882.75
+      ],
+      "lookAt": [
+        -1935.38,
+        1535.3,
+        -6914.75
+      ],
+      "fovDeg": 45,
+      "source": "legacy layout.cameras[hero] via anchor+yaw (== legacy manifest camerasWorld)"
+    }
+  ],
+  "legacyViews": [
+    {
+      "id": "hero",
+      "name": "玉皇顶 · 玉皇庙全景",
+      "position": [
+        -1911.88,
+        1547.2,
+        -6882.75
+      ],
+      "lookAt": [
+        -1935.38,
+        1535.3,
+        -6914.75
+      ],
+      "fovDeg": 45,
+      "source": "legacy layout.cameras via anchor+yaw (== camerasWorld)"
+    },
+    {
+      "id": "approach",
+      "name": "御道 · 登山门",
+      "position": [
+        -1934.18,
+        1535.9,
+        -6887.95
+      ],
+      "lookAt": [
+        -1935.38,
+        1535.6,
+        -6903.55
+      ],
+      "fovDeg": 52,
+      "source": "legacy layout.cameras via anchor+yaw (== camerasWorld)"
+    },
+    {
+      "id": "gate",
+      "name": "山门石匾 · 敕修玉皇頂",
+      "position": [
+        -1932.78,
+        1535.7,
+        -6897.35
+      ],
+      "lookAt": [
+        -1935.38,
+        1535.5,
+        -6902.75
+      ],
+      "fovDeg": 42,
+      "source": "legacy layout.cameras via anchor+yaw (== camerasWorld)"
+    },
+    {
+      "id": "courtyard",
+      "name": "院中 · 极顶石与玉皇殿",
+      "position": [
+        -1930.58,
+        1535.6,
+        -6905.75
+      ],
+      "lookAt": [
+        -1935.98,
+        1534.9,
+        -6917.75
+      ],
+      "fovDeg": 60,
+      "source": "legacy layout.cameras via anchor+yaw (== camerasWorld)"
+    },
+    {
+      "id": "panorama",
+      "name": "岱顶 · 天柱峰远景",
+      "position": [
+        -1965.38,
+        1551.7,
+        -6876.75
+      ],
+      "lookAt": [
+        -1935.38,
+        1535.7,
+        -6912.75
+      ],
+      "fovDeg": 42,
+      "source": "legacy layout.cameras via anchor+yaw (== camerasWorld)"
+    }
+  ],
+  "suggestedViewIds": [
+    "arrival",
+    "hero",
+    "gate",
+    "courtyard",
+    "panorama"
+  ],
+  "tourExtraViewIds": [
+    "gate",
+    "courtyard",
+    "panorama"
+  ],
+  "gameplay": {
+    "stampId": "stamp.d.yuhuangding",
+    "stopId": "int.d.yuhuangding.stop",
+    "storyId": "codex.d.station.yuhuangding",
+    "sealInteractionId": "int.d.yuhuangding.seal",
+    "stopDialogueId": "dlg.d.yuhuangding.stop",
+    "regionId": "region.d.yuhuangding",
+    "stageId": "stage.dmain.yuhuangding",
+    "questId": "dmain.ch4.daiding",
+    "dialogueIds": [
+      "dlg.d.yuhuangding.stop"
+    ],
+    "designLevel": true
+  },
+  "source": {
+    "inventoryId": "yuhuangding",
+    "legacyHotspotId": "yuhuangding",
+    "origin": "legacy site read-only import: public/v2/models/landmarks/yuhuangding.glb (local coords) -> world-src/landmarks/yuhuangding/source.glb; world LOD0/LOD1 copied byte-identically from legacy public/v2/world; anchor = legacy manifest anchor {\"x\":-1935.38,\"y\":1532.7,\"z\":-6914.75,\"yawDeg\":0,\"elevationM\":1532.7,\"source\":\"inventory:anchor(=legacy-manifest-anchor)\"}",
+    "inventoryPath": "world-src/panorama/landmark-inventory.json",
+    "inventoryState": "ready",
+    "inventoryStateReasons": [],
+    "legacyPlacement": "public/v2/data/world-placement.json#stops.yuhuangding",
+    "legacyLayout": "public/v2/layout/yuhuangding.json",
+    "legacyManifest": "public/v2/world/manifest.json#stops[id=yuhuangding]",
+    "legacyModelPath": "public/v2/models/landmarks/yuhuangding.glb",
+    "legacyModelBytes": 10834488,
+    "legacyModelSha256": "ee2b1ee889920ddcdadc1d3dc8c1a050b78cf48804d8ae4fe953504f647527d6",
+    "legacyLod0Path": "public/v2/world/yuhuangding.lod0.glb",
+    "legacyLod1Path": "public/v2/world/yuhuangding.lod1.glb",
+    "ownerZone": "yuhuangding",
+    "aliasOf": null,
+    "importedSource": "world-src/landmarks/yuhuangding/source.glb",
+    "importScript": "scripts/landmark-import-batch2.mjs",
+    "readOnlyLegacy": true,
+    "generatedAt": "2026-12-20T05:56:03.443Z"
+  },
+  "license": {
+    "declared": "MIT",
+    "scope": "project-original procedural model + embedded procedural textures",
+    "evidence": [
+      "../LICENSE (MIT, Copyright (c) 2026 wangxule)",
+      "../docs/CREDITS.md §1: models/** = 本项目自建/程序生成 → MIT",
+      "legacy layout notes: 模型为程序化 bpy 生成，无外部模型/贴图"
+    ],
+    "status": "claimed-not-legally-reviewed — legacy docs claim MIT; re-verify before public release",
+    "thirdParty": "legacy reference photos are NOT part of the imported GLB and were not copied"
+  },
+  "anchorDecision": {
+    "anchorSource": "legacy world manifest anchor (== inventory anchor)",
+    "anchor": {
+      "x": -1935.38,
+      "y": 1532.7,
+      "z": -6914.75,
+      "yawDeg": 0,
+      "elevationM": 1532.7,
+      "source": "inventory:anchor(=legacy-manifest-anchor)"
+    },
+    "placementAnchor": {
+      "x": -1935.38,
+      "z": -6914.75,
+      "baseElevationM": 1532.7,
+      "yawDeg": 0
+    },
+    "anchorMatchesPlacement": true,
+    "stationS": 9616.760171,
+    "stationPoint": [
+      -1898.449,
+      1532.755,
+      -6941.685
+    ],
+    "stationAnchorDistanceM": 45.71,
+    "policy": "anchor = model placement anchor (NOT the station s point); stationAnchor is the current full-profile point at s and is used for the arrival eye.",
+    "note": "s is the post-P2 (task-98) arc-length value (+33.691069 for stations downstream of daimiao); no M9 warp applies to this station."
+  },
+  "anchorProvenance": {
+    "legacyManifestAnchor": null,
+    "placementAnchor": {
+      "x": -1935.38,
+      "z": -6914.75,
+      "baseElevationM": 1532.7,
+      "yawDeg": 0
+    },
+    "currentStationS": 9616.760171,
+    "currentStationPoint": [
+      -1898.449,
+      1532.755,
+      -6941.685
+    ],
+    "distanceAnchorToStationM": 45.71,
+    "stationInsideWorldBounds": true,
+    "note": "anchor unchanged from legacy placement; stationAnchor recomputed from post-P2 full-profile"
+  },
+  "budget": {
+    "targets": {
+      "lod0TrisMax": 200000,
+      "lod1TrisMax": 30000,
+      "hlodTrisMax": 2000,
+      "textureMaxDim": 2048
+    },
+    "actual": {
+      "lod0Triangles": 42266,
+      "lod1Triangles": 2206,
+      "hlodTriangles": null,
+      "textureMaxDimension": null,
+      "lod0Bytes": 9339820,
+      "lod1Bytes": 190332,
+      "collisionBytes": 52945,
+      "obstacleBoxes": 63
+    },
+    "violations": [
+      "hlod missing"
+    ]
+  },
+  "validation": {
+    "evidence": "evidence/panorama-p1-batch2-audit.json",
+    "ok": true,
+    "checks": null,
+    "failed": 0
+  },
+  "notes": [
+    "P1 batch2 import (task-102): legacy source copied byte-identically; legacy world-baked LOD0/LOD1 copied byte-identically; anchor transform validated against LOD0 bbox.",
+    "s = 9616.760171 is the post-P2 (task-98 arc-length reindex) station value; stationAnchor is sampled from the current full-profile at that s.",
+    "status=partial: lod0/lod1 ready; hlod missing; collision = estimated structure obstacle boxes (no ground slab).",
+    "views[] = arrival + hero (contract); legacyViews = all 5 legacy layout cameras transformed via anchor; tourExtraViewIds adds curated legacy views to the guided tour.",
+    "anchor.y === anchor.elevationM (world y is elevation); anchor is the model placement anchor, not stationAnchor."
+  ],
+  "collisionSummary": {
+    "X0": -1984,
+    "Z0": -6966,
+    "X1": -1874,
+    "Z1": -6842,
+    "nx": 55,
+    "nz": 62,
+    "blockAbove": 1533.5,
+    "blockAboveOffset": 0.8,
+    "trianglesTotal": 42266,
+    "trianglesAboveThreshold": 35800,
+    "blockedRaw": 301,
+    "carved": 75,
+    "blockedAfter": 226,
+    "obstacles": 63,
+    "proxies": 63,
+    "minRouteY": 1499.8109569509359,
+    "bottom": 1497.8109569509359,
+    "sRange": [
+      9442.581433968628,
+      9721.905055872123
+    ]
+  },
+  "lod0DistanceM": null,
+  "lod0DistanceReason": null
+}

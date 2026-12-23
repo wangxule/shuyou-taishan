@@ -1,0 +1,460 @@
+{
+  "schemaVersion": "landmark-manifest-1",
+  "generatedAt": "2026-12-20T05:32:58.009Z",
+  "generatedBy": "scripts/landmark-import-batch1.mjs",
+  "id": "yitianmen",
+  "stationId": "yitianmen",
+  "order": 4,
+  "name": "一天门·孔子登临处",
+  "nameEn": "First Gate · Confucius Landing Place",
+  "englishName": "First Gate · Confucius Landing Place",
+  "type": "坊门",
+  "chapter": "山麓",
+  "area": "山麓",
+  "s": 1902.472889,
+  "status": "partial",
+  "audioZoneId": "audio.yitianmen",
+  "refs": {
+    "visual": "yitianmen",
+    "collision": "yitianmen",
+    "navigation": "yitianmen",
+    "gameplay": "yitianmen",
+    "audio": "yitianmen"
+  },
+  "anchor": {
+    "x": -246.96,
+    "y": 240,
+    "z": -1783.59,
+    "yawDeg": 0,
+    "elevationM": 240,
+    "source": "inventory:anchor(=legacy-manifest-anchor)"
+  },
+  "stationAnchor": {
+    "s": 1902.472889,
+    "x": -248.54,
+    "y": 240.708,
+    "z": -1778.318,
+    "elevationM": 240,
+    "yawDeg": 220.081,
+    "tx": -0.644,
+    "tz": -0.765,
+    "fullProfileRowIndex": 1881,
+    "fullProfileRowS": 1902.386,
+    "distanceToAnchorM": 5.504,
+    "insideWorldBounds": true,
+    "source": "world-src/route-stations.json station.s -> public/data/generated/full-profile.json (interpolated)",
+    "routeStationXZ": [
+      -245.9,
+      -1781.77
+    ],
+    "routeStationSnapDistM": 2.1,
+    "routeStationXZAgreementM": 4.346,
+    "routeStationNote": "落在 hairpin-chord-candidate union（arc s 1899.26–1915.44；source-s 1873–1916，含 b1-1896-corner-fillet）内；最近当前走廊 s=1903.1（offsetCurrentM 4.27 m），同 s 处 offsetAtSM 4.35 m → medium。名称对应的 3 个坊 portal（一天门坊 1827 / 孔子登临处坊 1844 / 天阶坊 1861，source-s 域）都早于本站 sourceS=1881.2；站点 anchor 在 天阶坊 之后、红门拱洞 1898 之前（M11 计划亦记 yitianmen anchor s=1881.2，source-s 域）。"
+  },
+  "navigation": {
+    "stationId": "yitianmen",
+    "routeId": "full",
+    "s": 1902.472889,
+    "entry": [
+      -248.54,
+      240.708,
+      -1778.318
+    ],
+    "entryNodeId": 5644,
+    "entryNodeS": 1902.386,
+    "entryNodeDistanceM": 0.087
+  },
+  "bounds": {
+    "min": [
+      -264.359,
+      238.23,
+      -1815.906
+    ],
+    "max": [
+      -229.545,
+      251.839,
+      -1763.577
+    ],
+    "center": [
+      -246.952,
+      245.034,
+      -1789.741
+    ],
+    "radiusM": 32.154,
+    "basis": "world-baked LOD0 exact vertex bbox (world coords)"
+  },
+  "boundsLocal": {
+    "min": [
+      -17.399,
+      -2.1,
+      -32.317
+    ],
+    "max": [
+      17.415,
+      11.839,
+      24
+    ]
+  },
+  "dimensionsM": [
+    34.81,
+    13.94,
+    56.32
+  ],
+  "lods": {
+    "lod0": {
+      "state": "ready",
+      "url": "landmarks/yitianmen/lod0.glb",
+      "bytes": 5618384,
+      "triangles": 30100,
+      "sha256": "8097286aebd331b7",
+      "sha256Full": "8097286aebd331b7047b3bfa76ed6013409bca943100a6cca97a3dd46ecd0fcf",
+      "worldBaked": true,
+      "source": "baked from legacy source via legacy world-builder buildWorldSubset + buildLod1; world-baked; terrain shell dropped"
+    },
+    "lod1": {
+      "state": "ready",
+      "url": "landmarks/yitianmen/lod1.glb",
+      "bytes": 62240,
+      "triangles": 730,
+      "sha256": "1229b404f480adec",
+      "sha256Full": "1229b404f480adec77be2eb4abd3e630732887f67485e92585cb6380b5ddfcbe",
+      "worldBaked": true,
+      "source": "baked from legacy source via legacy world-builder buildWorldSubset + buildLod1 (LOD1 vertex-colour proxy)"
+    },
+    "hlod": {
+      "state": "missing",
+      "url": null,
+      "bytes": null,
+      "triangles": null,
+      "sha256": null,
+      "sha256Full": null
+    }
+  },
+  "collision": {
+    "state": "ready",
+    "url": "landmarks/yitianmen/collision.json",
+    "bytes": 3238,
+    "sha256": "ebac8207f8519f75",
+    "sha256Full": "ebac8207f8519f75280f8a47666e7535aba349d4049cbbc622a0b8d72d3e673a",
+    "schemaVersion": "collider-proxy-v1",
+    "note": "P1 batch1 estimated structure obstacle collision: 2m raster boxes above anchor.elevationM+0.8 m, 3m route corridor carved; NO ground slab (sloped terraced terrain)."
+  },
+  "views": [
+    {
+      "id": "arrival",
+      "role": "arrival",
+      "name": "到站视角 · 孔子登临处坊·『孔子登臨處』额板与柱联（精选旧站机位；站点点位眼高被挡）",
+      "position": [
+        -245.76,
+        241.6,
+        -1777.79
+      ],
+      "lookAt": [
+        -246.96,
+        241.6,
+        -1783.59
+      ],
+      "fovDeg": 52,
+      "source": "curated legacy layout.cameras[detail] via anchor+yaw (P1 batch1 arrival; station-derived eye rejected)",
+      "derivation": {
+        "arrivalCameraId": "detail",
+        "stationDerivedEye": {
+          "s": 1902.472889,
+          "x": -248.54,
+          "y": 242.36,
+          "z": -1778.32,
+          "lookAt": [
+            -246.96,
+            240,
+            -1782.09
+          ],
+          "fovDeg": 55,
+          "eyeHeightM": 1.65
+        },
+        "reason": "stationAnchor eye (s=1902.47) is above the arch top on the slope -> looks down onto the wall cap, arch out of frame"
+      }
+    },
+    {
+      "id": "hero",
+      "role": "hero",
+      "name": "一天门—孔子登临处石坊群（南望北）",
+      "position": [
+        -246.16,
+        241.6,
+        -1766.39
+      ],
+      "lookAt": [
+        -246.96,
+        240,
+        -1782.09
+      ],
+      "fovDeg": 60,
+      "source": "legacy layout.cameras[hero] via anchor+yaw"
+    }
+  ],
+  "legacyViews": [
+    {
+      "id": "hero",
+      "name": "一天门—孔子登临处石坊群（南望北）",
+      "position": [
+        -246.16,
+        241.6,
+        -1766.39
+      ],
+      "lookAt": [
+        -246.96,
+        240,
+        -1782.09
+      ],
+      "fovDeg": 60,
+      "source": "legacy layout.cameras via anchor+yaw"
+    },
+    {
+      "id": "detail",
+      "name": "孔子登临处坊·『孔子登臨處』额板与柱联",
+      "position": [
+        -245.76,
+        241.6,
+        -1777.79
+      ],
+      "lookAt": [
+        -246.96,
+        241.6,
+        -1783.59
+      ],
+      "fovDeg": 52,
+      "source": "legacy layout.cameras via anchor+yaw"
+    },
+    {
+      "id": "tianjie",
+      "name": "天阶坊与北段石阶",
+      "position": [
+        -245.96,
+        243.9,
+        -1790.39
+      ],
+      "lookAt": [
+        -246.96,
+        243.4,
+        -1797.79
+      ],
+      "fovDeg": 55,
+      "source": "legacy layout.cameras via anchor+yaw"
+    },
+    {
+      "id": "aerial",
+      "name": "一天门石坊群·西南俯瞰",
+      "position": [
+        -224.96,
+        258,
+        -1762.59
+      ],
+      "lookAt": [
+        -246.96,
+        240.5,
+        -1785.59
+      ],
+      "fovDeg": 45,
+      "source": "legacy layout.cameras via anchor+yaw"
+    }
+  ],
+  "suggestedViewIds": [
+    "arrival",
+    "hero",
+    "tianjie",
+    "aerial"
+  ],
+  "tourExtraViewIds": [
+    "tianjie",
+    "aerial"
+  ],
+  "gameplay": {
+    "stampId": "stamp.d.yitianmen",
+    "stopId": "int.d.yitianmen.stop",
+    "storyId": "codex.d.station.yitianmen",
+    "sealInteractionId": "int.d.yitianmen.seal",
+    "stopDialogueId": "dlg.d.yitianmen.stop",
+    "regionId": "region.d.yitianmen",
+    "stageId": "stage.dmain.yitianmen",
+    "questId": "dmain.ch1.shanlu",
+    "dialogueIds": [
+      "dlg.d.yitianmen.stop"
+    ],
+    "designLevel": true
+  },
+  "source": {
+    "inventoryId": "yitianmen",
+    "legacyHotspotId": "yitianmen",
+    "origin": "legacy site read-only import: public/v2/models/landmarks/yitianmen.glb (local coords) -> world-src/landmarks/yitianmen/source.glb; own world-baked LOD0/LOD1 baked from the source (legacy world layer aliased yitianmen -> hongmengong, no own LOD); anchor = legacy manifest anchor {\"x\":-246.96,\"y\":240,\"z\":-1783.59,\"yawDeg\":0,\"elevationM\":240,\"source\":\"inventory:anchor(=legacy-manifest-anchor)\"}",
+    "inventoryPath": "world-src/panorama/landmark-inventory.json",
+    "inventoryState": "fix",
+    "inventoryStateReasons": [
+      "alias-no-own-lod"
+    ],
+    "legacyPlacement": "public/v2/data/world-placement.json#stops.yitianmen",
+    "legacyLayout": "public/v2/layout/yitianmen.json",
+    "legacyManifest": "public/v2/world/manifest.json#stops[id=yitianmen]",
+    "legacyModelPath": "public/v2/models/landmarks/yitianmen.glb",
+    "legacyModelBytes": 7116572,
+    "legacyModelSha256": "72600a92306f26d62aa4c73408bedc0d050dcd5ea733118325f78abe5d89a15e",
+    "legacyLod0Path": null,
+    "legacyLod1Path": null,
+    "ownerZone": "hongmengong",
+    "aliasOf": "hongmengong",
+    "importedSource": "world-src/landmarks/yitianmen/source.glb",
+    "importScript": "scripts/landmark-import-batch1.mjs",
+    "readOnlyLegacy": true,
+    "generatedAt": "2026-12-20T05:32:58.009Z",
+    "lodBake": {
+      "method": "legacy world-builder buildWorldSubset + buildLod1",
+      "keepNodes": 21,
+      "lod1KeepNodes": 17,
+      "excludedLod1": 4,
+      "lod0Tris": 30100,
+      "lod1Tris": 730,
+      "lod1TargetTris": 700,
+      "lod1SourceTris": 6136,
+      "lod1Error": 0.0383,
+      "lod0Bbox": {
+        "min": [
+          -264.359,
+          238.23,
+          -1815.907
+        ],
+        "max": [
+          -229.545,
+          251.839,
+          -1763.577
+        ]
+      },
+      "lod1Bbox": {
+        "min": [
+          -253.7,
+          238.23,
+          -1798.39
+        ],
+        "max": [
+          -240.22,
+          248.24,
+          -1771.17
+        ]
+      },
+      "droppedTerrainShell": "Site_Yitianmen_Terrain",
+      "note": "legacy world manifest aliased yitianmen->hongmengong (no own LOD); own world-baked LODs baked from its own source GLB + placement keep list (terrain shell dropped as declared)."
+    }
+  },
+  "license": {
+    "declared": "MIT",
+    "scope": "project-original procedural model + embedded procedural textures",
+    "evidence": [
+      "../LICENSE (MIT, Copyright (c) 2026 wangxule)",
+      "../docs/CREDITS.md §1: models/** = 本项目自建/程序生成 → MIT",
+      "legacy layout notes: 模型为程序化 bpy 生成，无外部模型/贴图"
+    ],
+    "status": "claimed-not-legally-reviewed — legacy docs claim MIT; re-verify before public release",
+    "thirdParty": "legacy reference photos are NOT part of the imported GLB and were not copied"
+  },
+  "anchorDecision": {
+    "anchorSource": "legacy world manifest anchor (== inventory anchor)",
+    "anchor": {
+      "x": -246.96,
+      "y": 240,
+      "z": -1783.59,
+      "yawDeg": 0,
+      "elevationM": 240,
+      "source": "inventory:anchor(=legacy-manifest-anchor)"
+    },
+    "placementAnchor": {
+      "x": -246.96,
+      "z": -1783.59,
+      "baseElevationM": 240,
+      "yawDeg": 0
+    },
+    "anchorMatchesPlacement": true,
+    "stationS": 1902.472889,
+    "stationPoint": [
+      -248.54,
+      240.708,
+      -1778.318
+    ],
+    "stationAnchorDistanceM": 5.504,
+    "policy": "anchor = model placement anchor (NOT the station s point); stationAnchor is the current full-profile point at s and is used for the arrival eye.",
+    "note": "s is the post-P2 (task-98) arc-length value (+33.691069 for stations downstream of daimiao); no M9 warp applies to this station."
+  },
+  "anchorProvenance": {
+    "legacyManifestAnchor": null,
+    "placementAnchor": {
+      "x": -246.96,
+      "z": -1783.59,
+      "baseElevationM": 240,
+      "yawDeg": 0
+    },
+    "currentStationS": 1902.472889,
+    "currentStationPoint": [
+      -248.54,
+      240.708,
+      -1778.318
+    ],
+    "distanceAnchorToStationM": 5.504,
+    "stationInsideWorldBounds": true,
+    "note": "anchor unchanged from legacy placement; stationAnchor recomputed from post-P2 full-profile"
+  },
+  "budget": {
+    "targets": {
+      "lod0TrisMax": 200000,
+      "lod1TrisMax": 30000,
+      "hlodTrisMax": 2000,
+      "textureMaxDim": 2048
+    },
+    "actual": {
+      "lod0Triangles": 30100,
+      "lod1Triangles": 730,
+      "hlodTriangles": null,
+      "textureMaxDimension": null,
+      "lod0Bytes": 5618384,
+      "lod1Bytes": 62240,
+      "collisionBytes": 3238,
+      "obstacleBoxes": 3
+    },
+    "violations": [
+      "hlod missing"
+    ]
+  },
+  "validation": {
+    "evidence": "evidence/panorama-p1-batch1-audit.json",
+    "ok": true,
+    "checks": null,
+    "failed": 0
+  },
+  "notes": [
+    "P1 batch1 import (task-100): legacy source copied byte-identically; own world-baked LOD0/LOD1 baked from source via the legacy world-builder (terrain shell dropped); legacy world layer aliasOf=hongmengong had no own LOD.",
+    "s = 1902.472889 is the post-P2 (task-98 arc-length reindex) station value; stationAnchor is sampled from the current full-profile at that s.",
+    "status=partial: lod0/lod1 ready; hlod missing; collision = estimated structure obstacle boxes (no ground slab).",
+    "views[] = arrival + hero (contract); legacyViews = all 4 legacy layout cameras transformed via anchor; tourExtraViewIds adds curated legacy views to the guided tour.",
+    "anchor.y === anchor.elevationM (world y is elevation); anchor is the model placement anchor, not stationAnchor.",
+    "Legacy world manifest marked yitianmen aliasOf=hongmengong (no own LOD). P1 batch1 resolves this by baking yitianmen own LOD0/LOD1 from its own source GLB; inventory P0 state remains fix (alias-no-own-lod) as a pre-import snapshot."
+  ],
+  "collisionSummary": {
+    "X0": -258,
+    "Z0": -1802,
+    "X1": -236,
+    "Z1": -1764,
+    "nx": 11,
+    "nz": 19,
+    "blockAbove": 240.8,
+    "blockAboveOffset": 0.8,
+    "trianglesTotal": 6136,
+    "trianglesAboveThreshold": 4944,
+    "blockedRaw": 10,
+    "carved": 4,
+    "blockedAfter": 6,
+    "obstacles": 3,
+    "proxies": 3,
+    "minRouteY": 238.09,
+    "bottom": 236.09,
+    "sRange": [
+      1867.472889,
+      1937.472889
+    ]
+  }
+}

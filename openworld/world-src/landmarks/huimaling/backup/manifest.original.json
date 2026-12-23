@@ -1,0 +1,442 @@
+{
+  "schemaVersion": "landmark-manifest-1",
+  "generatedAt": "2026-12-20T05:56:03.443Z",
+  "generatedBy": "scripts/landmark-import-batch2.mjs",
+  "id": "huimaling",
+  "stationId": "huimaling",
+  "order": 10,
+  "name": "回马岭",
+  "nameEn": "Huima Ridge",
+  "englishName": "Huima Ridge",
+  "type": "关隘",
+  "chapter": "红门幽境",
+  "area": "红门幽境",
+  "s": 5600.580259,
+  "status": "partial",
+  "audioZoneId": "audio.huimaling",
+  "refs": {
+    "visual": "huimaling",
+    "collision": "huimaling",
+    "navigation": "huimaling",
+    "gameplay": "huimaling",
+    "audio": "huimaling"
+  },
+  "anchor": {
+    "x": -1515.97,
+    "y": 669,
+    "z": -4511.92,
+    "yawDeg": 0,
+    "elevationM": 669,
+    "source": "inventory:anchor(=legacy-manifest-anchor)"
+  },
+  "stationAnchor": {
+    "s": 5600.580259,
+    "x": -1481.831,
+    "y": 669.371,
+    "z": -4509.591,
+    "elevationM": 669,
+    "yawDeg": 182.584,
+    "tx": -0.045,
+    "tz": -0.99,
+    "fullProfileRowIndex": 5772,
+    "fullProfileRowS": 5600.344,
+    "distanceToAnchorM": 34.219,
+    "insideWorldBounds": true,
+    "source": "world-src/route-stations.json station.s -> public/data/generated/full-profile.json (interpolated)",
+    "routeStationXZ": [
+      -1482.26,
+      -4509.78
+    ],
+    "routeStationSnapDistM": 33.8,
+    "routeStationXZAgreementM": 0.469,
+    "routeStationNote": "无 candidate 改线，offsetCurrentM 0.43 m；snap 33.8 m（seed 坐标离中心线较远，s 以中心线 snap 点为准）。"
+  },
+  "navigation": {
+    "stationId": "huimaling",
+    "routeId": "full",
+    "s": 5600.580259,
+    "entry": [
+      -1481.831,
+      669.371,
+      -4509.591
+    ],
+    "entryNodeId": 17317,
+    "entryNodeS": 5600.344,
+    "entryNodeDistanceM": 0.243
+  },
+  "bounds": {
+    "min": [
+      -1558.168,
+      630.442,
+      -4569.576
+    ],
+    "max": [
+      -1474.913,
+      692.506,
+      -4466.074
+    ],
+    "center": [
+      -1516.54,
+      661.474,
+      -4517.825
+    ],
+    "radiusM": 73.308,
+    "basis": "world-baked LOD0 exact vertex bbox (world coords)"
+  },
+  "boundsLocal": {
+    "min": [
+      -200,
+      -38.558,
+      -230
+    ],
+    "max": [
+      196,
+      84.675,
+      184
+    ]
+  },
+  "dimensionsM": [
+    396,
+    123.23,
+    414
+  ],
+  "lods": {
+    "lod0": {
+      "state": "ready",
+      "url": "landmarks/huimaling/lod0.glb",
+      "bytes": 8504228,
+      "triangles": 60090,
+      "sha256": "822ec64d3eca7d3c",
+      "sha256Full": "822ec64d3eca7d3c30582d2cfc17a63ee5090f78402d502a955d243502d2fbc3",
+      "worldBaked": true,
+      "source": "legacy public/v2/world/huimaling.lod0.glb (byte-identical copy)"
+    },
+    "lod1": {
+      "state": "ready",
+      "url": "landmarks/huimaling/lod1.glb",
+      "bytes": 525756,
+      "triangles": 5798,
+      "sha256": "9b605f8f015e397e",
+      "sha256Full": "9b605f8f015e397ed59068d2c3bde6240c9eadb47e12b8b50cd967d536c93711",
+      "worldBaked": true,
+      "source": "legacy public/v2/world/huimaling.lod1.glb (byte-identical copy)"
+    },
+    "hlod": {
+      "state": "missing",
+      "url": null,
+      "bytes": null,
+      "triangles": null,
+      "sha256": null,
+      "sha256Full": null
+    }
+  },
+  "collision": {
+    "state": "ready",
+    "url": "landmarks/huimaling/collision.json",
+    "bytes": 42651,
+    "sha256": "0f264574e2807b8d",
+    "sha256Full": "0f264574e2807b8d0e8efd778b8592a4d0585df81e92a01a50e5c1013442fff3",
+    "schemaVersion": "collider-proxy-v1",
+    "note": "P1 batch2 estimated structure obstacle collision: 2m raster boxes above anchor.elevationM+0.8 m, 3m route corridor carved; NO ground slab (sloped terraced terrain)."
+  },
+  "views": [
+    {
+      "id": "arrival",
+      "role": "arrival",
+      "name": "到站视角 · 回马岭石坊 · 正立面与「回馬嶺」额（精选旧站机位）",
+      "position": [
+        -1515.27,
+        672.5,
+        -4502.42
+      ],
+      "lookAt": [
+        -1515.97,
+        671.5,
+        -4511.92
+      ],
+      "fovDeg": 56,
+      "source": "curated legacy layout.cameras[arch_front] via anchor+yaw (== legacy manifest camerasWorld)",
+      "derivation": {
+        "arrivalCameraId": "arch_front",
+        "stationDerivedEye": {
+          "s": 5600.580259,
+          "x": -1481.83,
+          "y": 671.02,
+          "z": -4509.59,
+          "lookAt": [
+            -1515.97,
+            671,
+            -4511.92
+          ],
+          "fovDeg": 55,
+          "eyeHeightM": 1.65
+        },
+        "reason": "P1 batch2 curated-arrival policy (same as batch1): the arrival view is a curated legacy world camera from the legacy manifest camerasWorld; the station-derived eye point is recorded as derivation.stationDerivedEye only (not used as the arrival camera)."
+      }
+    },
+    {
+      "id": "hero",
+      "role": "hero",
+      "name": "回马岭石坊 · 自南来盘道仰看",
+      "position": [
+        -1515.27,
+        671.9,
+        -4499.72
+      ],
+      "lookAt": [
+        -1515.97,
+        671,
+        -4511.92
+      ],
+      "fovDeg": 50,
+      "source": "legacy layout.cameras[hero] via anchor+yaw (== legacy manifest camerasWorld)"
+    }
+  ],
+  "legacyViews": [
+    {
+      "id": "hero",
+      "name": "回马岭石坊 · 自南来盘道仰看",
+      "position": [
+        -1515.27,
+        671.9,
+        -4499.72
+      ],
+      "lookAt": [
+        -1515.97,
+        671,
+        -4511.92
+      ],
+      "fovDeg": 50,
+      "source": "legacy layout.cameras via anchor+yaw (== camerasWorld)"
+    },
+    {
+      "id": "arch_front",
+      "name": "回马岭石坊 · 正立面与「回馬嶺」额",
+      "position": [
+        -1515.27,
+        672.5,
+        -4502.42
+      ],
+      "lookAt": [
+        -1515.97,
+        671.5,
+        -4511.92
+      ],
+      "fovDeg": 56,
+      "source": "legacy layout.cameras via anchor+yaw (== camerasWorld)"
+    },
+    {
+      "id": "plaque",
+      "name": "额板细部 · 回馬嶺（右起）",
+      "position": [
+        -1515.62,
+        673,
+        -4508.62
+      ],
+      "lookAt": [
+        -1515.97,
+        672.8,
+        -4511.87
+      ],
+      "fovDeg": 30,
+      "source": "legacy layout.cameras via anchor+yaw (== camerasWorld)"
+    },
+    {
+      "id": "lookback",
+      "name": "坊北回望 · 石阶与山色",
+      "position": [
+        -1513.97,
+        676.75,
+        -4529.92
+      ],
+      "lookAt": [
+        -1515.97,
+        670.2,
+        -4512.42
+      ],
+      "fovDeg": 52,
+      "source": "legacy layout.cameras via anchor+yaw (== camerasWorld)"
+    },
+    {
+      "id": "poem",
+      "name": "乾隆《回马岭》诗刻 · 坊西岩石",
+      "position": [
+        -1513.72,
+        670.9,
+        -4513.82
+      ],
+      "lookAt": [
+        -1519.52,
+        670.55,
+        -4513.92
+      ],
+      "fovDeg": 48,
+      "source": "legacy layout.cameras via anchor+yaw (== camerasWorld)"
+    }
+  ],
+  "suggestedViewIds": [
+    "arrival",
+    "hero",
+    "plaque",
+    "lookback",
+    "poem"
+  ],
+  "tourExtraViewIds": [
+    "plaque",
+    "lookback",
+    "poem"
+  ],
+  "gameplay": {
+    "stampId": "stamp.d.huimaling",
+    "stopId": "int.d.huimaling.stop",
+    "storyId": "codex.d.station.huimaling",
+    "sealInteractionId": "int.d.huimaling.seal",
+    "stopDialogueId": "dlg.d.huimaling.stop",
+    "regionId": "region.d.huimaling",
+    "stageId": "stage.dmain.huimaling",
+    "questId": "dmain.ch2.hongmen",
+    "dialogueIds": [
+      "dlg.d.huimaling.stop"
+    ],
+    "designLevel": true
+  },
+  "source": {
+    "inventoryId": "huimaling",
+    "legacyHotspotId": "huimaling",
+    "origin": "legacy site read-only import: public/v2/models/landmarks/huimaling.glb (local coords) -> world-src/landmarks/huimaling/source.glb; world LOD0/LOD1 copied byte-identically from legacy public/v2/world; anchor = legacy manifest anchor {\"x\":-1515.97,\"y\":669,\"z\":-4511.92,\"yawDeg\":0,\"elevationM\":669,\"source\":\"inventory:anchor(=legacy-manifest-anchor)\"}",
+    "inventoryPath": "world-src/panorama/landmark-inventory.json",
+    "inventoryState": "fix",
+    "inventoryStateReasons": [
+      "no-reference-photos"
+    ],
+    "legacyPlacement": "public/v2/data/world-placement.json#stops.huimaling",
+    "legacyLayout": "public/v2/layout/huimaling.json",
+    "legacyManifest": "public/v2/world/manifest.json#stops[id=huimaling]",
+    "legacyModelPath": "public/v2/models/landmarks/huimaling.glb",
+    "legacyModelBytes": 9390096,
+    "legacyModelSha256": "c49245afdad6198792705ce2bf9d4835e7fed564e2a55ce6ab089cb3062f1fa4",
+    "legacyLod0Path": "public/v2/world/huimaling.lod0.glb",
+    "legacyLod1Path": "public/v2/world/huimaling.lod1.glb",
+    "ownerZone": "huimaling",
+    "aliasOf": null,
+    "importedSource": "world-src/landmarks/huimaling/source.glb",
+    "importScript": "scripts/landmark-import-batch2.mjs",
+    "readOnlyLegacy": true,
+    "generatedAt": "2026-12-20T05:56:03.443Z"
+  },
+  "license": {
+    "declared": "MIT",
+    "scope": "project-original procedural model + embedded procedural textures",
+    "evidence": [
+      "../LICENSE (MIT, Copyright (c) 2026 wangxule)",
+      "../docs/CREDITS.md §1: models/** = 本项目自建/程序生成 → MIT",
+      "legacy layout notes: 模型为程序化 bpy 生成，无外部模型/贴图"
+    ],
+    "status": "claimed-not-legally-reviewed — legacy docs claim MIT; re-verify before public release",
+    "thirdParty": "legacy reference photos are NOT part of the imported GLB and were not copied"
+  },
+  "anchorDecision": {
+    "anchorSource": "legacy world manifest anchor (== inventory anchor)",
+    "anchor": {
+      "x": -1515.97,
+      "y": 669,
+      "z": -4511.92,
+      "yawDeg": 0,
+      "elevationM": 669,
+      "source": "inventory:anchor(=legacy-manifest-anchor)"
+    },
+    "placementAnchor": {
+      "x": -1515.97,
+      "z": -4511.92,
+      "baseElevationM": 669,
+      "yawDeg": 0
+    },
+    "anchorMatchesPlacement": true,
+    "stationS": 5600.580259,
+    "stationPoint": [
+      -1481.831,
+      669.371,
+      -4509.591
+    ],
+    "stationAnchorDistanceM": 34.219,
+    "policy": "anchor = model placement anchor (NOT the station s point); stationAnchor is the current full-profile point at s and is used for the arrival eye.",
+    "note": "s is the post-P2 (task-98) arc-length value (+33.691069 for stations downstream of daimiao); no M9 warp applies to this station."
+  },
+  "anchorProvenance": {
+    "legacyManifestAnchor": null,
+    "placementAnchor": {
+      "x": -1515.97,
+      "z": -4511.92,
+      "baseElevationM": 669,
+      "yawDeg": 0
+    },
+    "currentStationS": 5600.580259,
+    "currentStationPoint": [
+      -1481.831,
+      669.371,
+      -4509.591
+    ],
+    "distanceAnchorToStationM": 34.219,
+    "stationInsideWorldBounds": true,
+    "note": "anchor unchanged from legacy placement; stationAnchor recomputed from post-P2 full-profile"
+  },
+  "budget": {
+    "targets": {
+      "lod0TrisMax": 200000,
+      "lod1TrisMax": 30000,
+      "hlodTrisMax": 2000,
+      "textureMaxDim": 2048
+    },
+    "actual": {
+      "lod0Triangles": 60090,
+      "lod1Triangles": 5798,
+      "hlodTriangles": null,
+      "textureMaxDimension": null,
+      "lod0Bytes": 8504228,
+      "lod1Bytes": 525756,
+      "collisionBytes": 42651,
+      "obstacleBoxes": 51
+    },
+    "violations": [
+      "hlod missing"
+    ]
+  },
+  "validation": {
+    "evidence": "evidence/panorama-p1-batch2-audit.json",
+    "ok": true,
+    "checks": null,
+    "failed": 0
+  },
+  "notes": [
+    "P1 batch2 import (task-102): legacy source copied byte-identically; legacy world-baked LOD0/LOD1 copied byte-identically; anchor transform validated against LOD0 bbox.",
+    "s = 5600.580259 is the post-P2 (task-98 arc-length reindex) station value; stationAnchor is sampled from the current full-profile at that s.",
+    "status=partial: lod0/lod1 ready; hlod missing; collision = estimated structure obstacle boxes (no ground slab).",
+    "views[] = arrival + hero (contract); legacyViews = all 5 legacy layout cameras transformed via anchor; tourExtraViewIds adds curated legacy views to the guided tour.",
+    "anchor.y === anchor.elevationM (world y is elevation); anchor is the model placement anchor, not stationAnchor."
+  ],
+  "collisionSummary": {
+    "X0": -1562,
+    "Z0": -4574,
+    "X1": -1470,
+    "Z1": -4462,
+    "nx": 46,
+    "nz": 56,
+    "blockAbove": 669.8,
+    "blockAboveOffset": 0.8,
+    "trianglesTotal": 60090,
+    "trianglesAboveThreshold": 24704,
+    "blockedRaw": 177,
+    "carved": 0,
+    "blockedAfter": 177,
+    "obstacles": 51,
+    "proxies": 51,
+    "minRouteY": 667.75,
+    "bottom": 665.75,
+    "sRange": [
+      5567.580654696847,
+      5638.2702386043575
+    ]
+  },
+  "lod0DistanceM": null,
+  "lod0DistanceReason": null
+}

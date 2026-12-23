@@ -1,0 +1,1941 @@
+{
+  "$comment": "E 阶段 NPC 人口名单（设计级）— 24 造型 / 6 职业 / 5 命名 NPC / 街市同时 ≥12 可见。只读设计数据；不是测绘实测锚点，未接 app / world / 3D 资产；不修改既有 NPC / 对话表。s 为 street 域名义弧长（1652.6–1897.5）上的设计级点位。",
+  "schemaVersion": "e-npc-roster-1",
+  "id": "e-npc-roster",
+  "title": "红门街市 · E 阶段 NPC 人口名单（设计级）",
+  "status": "design-level",
+  "updatedAt": "2026-12-20",
+  "owner": "e-npc-roster",
+  "references": [
+    "docs/development-plan.md §阶段 E · 生活世界与内容：≥18–24 套造型、6 类职业、≥5 个命名 NPC、街市同时 ≥12 个可见；日程/避让/LOD 池化",
+    "world-src/gameplay/c-street-slice.content.json：既有街市命名 NPC npc.cslice.gatekeeper / npc.cslice.tea / npc.cslice.porter 及对话引用",
+    "world-src/routes.json：street 域 sMin 1652.6 / sMax 1897.5",
+    "world-src/route-stations.json：关帝庙 s=1649.247 / 一天门·孔子登临处 s=1868.782 / 红门宫 s=1874.419（区域语义参考，非 slot 锚）"
+  ],
+  "targets": {
+    "lookCount": 24,
+    "professionCount": 6,
+    "namedCount": 5,
+    "streetMarketMinConcurrentVisible": 12,
+    "streetMarketSustainedWindow": [
+      "09:00",
+      "17:00"
+    ]
+  },
+  "area": {
+    "routeId": "street",
+    "sMin": 1652.6,
+    "sMax": 1897.5,
+    "note": "street 域名义弧长；slot 的 s 是设计级摆放点（约 6–11 m 一岗），不是实测坐标，也未按 world v2 的 x/z 或 offsetAtSM 校正。"
+  },
+  "market": {
+    "id": "street.market.all",
+    "label": "红门街市（关帝庙前—红门宫前）",
+    "zoneIds": [
+      "street.guandimiao",
+      "street.market",
+      "street.yitianmen",
+      "street.hongmengong"
+    ],
+    "visibleActivities": [
+      "stall",
+      "meal",
+      "closeStall"
+    ],
+    "note": "可见 = 当前 activity ∈ visibleActivities（在街市营业 / 用膳 / 收摊）；mountain（上山）与 rest（休息）不计。默认 15 分钟采样，09:00–17:00 每分钟 ≥12。"
+  },
+  "zones": [
+    {
+      "id": "street.guandimiao",
+      "label": "关帝庙前",
+      "order": 1,
+      "sRange": [
+        1652.6,
+        1678
+      ],
+      "slots": [
+        {
+          "id": "slot.street.guandimiao.01",
+          "s": 1656,
+          "lateralM": 1.2
+        },
+        {
+          "id": "slot.street.guandimiao.02",
+          "s": 1662.5,
+          "lateralM": -1.3
+        },
+        {
+          "id": "slot.street.guandimiao.03",
+          "s": 1669,
+          "lateralM": 1.4
+        },
+        {
+          "id": "slot.street.guandimiao.04",
+          "s": 1675.5,
+          "lateralM": -1.2
+        }
+      ]
+    },
+    {
+      "id": "street.market",
+      "label": "红门街市主街",
+      "order": 2,
+      "sRange": [
+        1678,
+        1848
+      ],
+      "slots": [
+        {
+          "id": "slot.street.market.01",
+          "s": 1684,
+          "lateralM": -1.5
+        },
+        {
+          "id": "slot.street.market.02",
+          "s": 1694.5,
+          "lateralM": 1.4
+        },
+        {
+          "id": "slot.street.market.03",
+          "s": 1705,
+          "lateralM": -1.2
+        },
+        {
+          "id": "slot.street.market.04",
+          "s": 1715.5,
+          "lateralM": 1.5
+        },
+        {
+          "id": "slot.street.market.05",
+          "s": 1726,
+          "lateralM": -1.4
+        },
+        {
+          "id": "slot.street.market.06",
+          "s": 1736.5,
+          "lateralM": 1.2
+        },
+        {
+          "id": "slot.street.market.07",
+          "s": 1747,
+          "lateralM": -1.5
+        },
+        {
+          "id": "slot.street.market.08",
+          "s": 1757.5,
+          "lateralM": 1.4
+        },
+        {
+          "id": "slot.street.market.09",
+          "s": 1768,
+          "lateralM": -1.3
+        },
+        {
+          "id": "slot.street.market.10",
+          "s": 1778.5,
+          "lateralM": 1.5
+        },
+        {
+          "id": "slot.street.market.11",
+          "s": 1789,
+          "lateralM": -1.4
+        },
+        {
+          "id": "slot.street.market.12",
+          "s": 1799.5,
+          "lateralM": 1.3
+        },
+        {
+          "id": "slot.street.market.13",
+          "s": 1810,
+          "lateralM": -1.5
+        },
+        {
+          "id": "slot.street.market.14",
+          "s": 1820.5,
+          "lateralM": 1.4
+        },
+        {
+          "id": "slot.street.market.15",
+          "s": 1831,
+          "lateralM": -1.3
+        },
+        {
+          "id": "slot.street.market.16",
+          "s": 1841.5,
+          "lateralM": 1.2
+        }
+      ]
+    },
+    {
+      "id": "street.yitianmen",
+      "label": "一天门坊",
+      "order": 3,
+      "sRange": [
+        1848,
+        1876
+      ],
+      "slots": [
+        {
+          "id": "slot.street.yitianmen.01",
+          "s": 1852,
+          "lateralM": -1.1
+        },
+        {
+          "id": "slot.street.yitianmen.02",
+          "s": 1857,
+          "lateralM": 1.3
+        },
+        {
+          "id": "slot.street.yitianmen.03",
+          "s": 1862,
+          "lateralM": -1.2
+        },
+        {
+          "id": "slot.street.yitianmen.04",
+          "s": 1867,
+          "lateralM": 1.2
+        },
+        {
+          "id": "slot.street.yitianmen.05",
+          "s": 1872,
+          "lateralM": -1.1
+        }
+      ]
+    },
+    {
+      "id": "street.hongmengong",
+      "label": "红门宫前",
+      "order": 4,
+      "sRange": [
+        1876,
+        1897.5
+      ],
+      "slots": [
+        {
+          "id": "slot.street.hongmengong.01",
+          "s": 1880,
+          "lateralM": 1.3
+        },
+        {
+          "id": "slot.street.hongmengong.02",
+          "s": 1884,
+          "lateralM": -1.2
+        },
+        {
+          "id": "slot.street.hongmengong.03",
+          "s": 1888,
+          "lateralM": 1.2
+        },
+        {
+          "id": "slot.street.hongmengong.04",
+          "s": 1892,
+          "lateralM": -1.1
+        },
+        {
+          "id": "slot.street.hongmengong.05",
+          "s": 1896,
+          "lateralM": 1.3
+        }
+      ]
+    }
+  ],
+  "looks": [
+    {
+      "id": "look.tea.owner",
+      "label": "红门茶肆老板",
+      "professionId": "tea",
+      "build": "female",
+      "ageBand": "adult",
+      "heightM": 1.58,
+      "silhouette": "盘发银簪 · 月白斜襟袄 · 靛蓝长围裙",
+      "palette": {
+        "primary": "#EDE6D6",
+        "secondary": "#2E4A62",
+        "accent": "#B24A32"
+      },
+      "garments": {
+        "head": "盘发＋银簪",
+        "top": "月白斜襟短袄",
+        "bottom": "靛蓝长围裙＋墨灰裤",
+        "shoes": "黑布鞋"
+      },
+      "props": [
+        "紫砂茶壶",
+        "木算盘"
+      ],
+      "tags": [
+        "named",
+        "shopkeeper",
+        "tea"
+      ]
+    },
+    {
+      "id": "look.tea.master",
+      "label": "长嘴壶茶博士",
+      "professionId": "tea",
+      "build": "male",
+      "ageBand": "adult",
+      "heightM": 1.72,
+      "silhouette": "青布包头 · 靛青短褂 · 长嘴铜壶",
+      "palette": {
+        "primary": "#2F5D62",
+        "secondary": "#E4DFD3",
+        "accent": "#C8872E"
+      },
+      "garments": {
+        "head": "青布包头",
+        "top": "靛青对襟短褂",
+        "bottom": "墨灰束脚裤",
+        "shoes": "千层底布鞋"
+      },
+      "props": [
+        "长嘴铜壶",
+        "白毛巾"
+      ],
+      "tags": [
+        "artisan",
+        "tea"
+      ]
+    },
+    {
+      "id": "look.tea.granny",
+      "label": "烧水阿婆",
+      "professionId": "tea",
+      "build": "female",
+      "ageBand": "elder",
+      "heightM": 1.5,
+      "silhouette": "蓝布包头 · 藏青大襟袄 · 蒲扇",
+      "palette": {
+        "primary": "#34495E",
+        "secondary": "#8A6F4D",
+        "accent": "#D8B36A"
+      },
+      "garments": {
+        "head": "蓝布包头",
+        "top": "藏青大襟夹袄",
+        "bottom": "灰褐宽腿裤",
+        "shoes": "黑布棉鞋"
+      },
+      "props": [
+        "蒲扇",
+        "铜水壶"
+      ],
+      "tags": [
+        "elder",
+        "tea"
+      ]
+    },
+    {
+      "id": "look.tea.boy",
+      "label": "茶肆小童",
+      "professionId": "tea",
+      "build": "youth",
+      "ageBand": "teen",
+      "heightM": 1.33,
+      "silhouette": "总角红绳 · 月白小褂 · 提梁壶",
+      "palette": {
+        "primary": "#E9E3D0",
+        "secondary": "#C0453A",
+        "accent": "#4B6B5A"
+      },
+      "garments": {
+        "head": "总角＋红绳",
+        "top": "月白对襟小褂",
+        "bottom": "藏青短裤",
+        "shoes": "草鞋"
+      },
+      "props": [
+        "提梁壶",
+        "抹布"
+      ],
+      "tags": [
+        "teen",
+        "tea"
+      ]
+    },
+    {
+      "id": "look.food.pancake",
+      "label": "红门煎饼摊主",
+      "professionId": "food",
+      "build": "female",
+      "ageBand": "adult",
+      "heightM": 1.57,
+      "silhouette": "蓝花头巾 · 姜黄围裙 · 鏊子",
+      "palette": {
+        "primary": "#D9A441",
+        "secondary": "#3F5B78",
+        "accent": "#F1E7D0"
+      },
+      "garments": {
+        "head": "蓝花布头巾",
+        "top": "灰蓝斜襟衫",
+        "bottom": "姜黄围裙＋黑裤",
+        "shoes": "黑布鞋"
+      },
+      "props": [
+        "鏊子",
+        "竹刮板"
+      ],
+      "tags": [
+        "named",
+        "food",
+        "stall"
+      ]
+    },
+    {
+      "id": "look.food.douhua",
+      "label": "豆腐脑大叔",
+      "professionId": "food",
+      "build": "male",
+      "ageBand": "adult",
+      "heightM": 1.68,
+      "silhouette": "黑毡帽 · 灰蓝棉袄 · 木桶",
+      "palette": {
+        "primary": "#6C8294",
+        "secondary": "#3A3A3A",
+        "accent": "#E8D9B5"
+      },
+      "garments": {
+        "head": "黑毡帽",
+        "top": "灰蓝对襟棉袄",
+        "bottom": "深灰棉裤",
+        "shoes": "黑棉鞋"
+      },
+      "props": [
+        "木桶",
+        "铜勺"
+      ],
+      "tags": [
+        "elder",
+        "food"
+      ]
+    },
+    {
+      "id": "look.food.noodle",
+      "label": "面馆娘子",
+      "professionId": "food",
+      "build": "female",
+      "ageBand": "adult",
+      "heightM": 1.62,
+      "silhouette": "低髻木梳 · 藕荷罩衫 · 白围裙",
+      "palette": {
+        "primary": "#C9A7B4",
+        "secondary": "#F2EEE4",
+        "accent": "#8A5A44"
+      },
+      "garments": {
+        "head": "低髻＋木梳",
+        "top": "藕荷色立领罩衫",
+        "bottom": "白围裙＋深蓝裤",
+        "shoes": "绣花布鞋"
+      },
+      "props": [
+        "大汤勺",
+        "青花碗"
+      ],
+      "tags": [
+        "food",
+        "shopkeeper"
+      ]
+    },
+    {
+      "id": "look.food.tanghulu",
+      "label": "糖葫芦小贩",
+      "professionId": "food",
+      "build": "youth",
+      "ageBand": "teen",
+      "heightM": 1.55,
+      "silhouette": "褐色毡帽 · 朱红短袄 · 糖葫芦草靶",
+      "palette": {
+        "primary": "#B93B33",
+        "secondary": "#E8C35A",
+        "accent": "#3F5040"
+      },
+      "garments": {
+        "head": "褐色毡帽",
+        "top": "朱红短袄",
+        "bottom": "黑布长裤",
+        "shoes": "布鞋"
+      },
+      "props": [
+        "糖葫芦草靶"
+      ],
+      "tags": [
+        "food",
+        "teen"
+      ]
+    },
+    {
+      "id": "look.vendor.incense",
+      "label": "香烛摊主",
+      "professionId": "vendor",
+      "build": "male",
+      "ageBand": "adult",
+      "heightM": 1.7,
+      "silhouette": "黑缎瓜皮帽 · 赭石长衫 · 线香",
+      "palette": {
+        "primary": "#8A4B32",
+        "secondary": "#2F2F2F",
+        "accent": "#D8B45A"
+      },
+      "garments": {
+        "head": "黑缎瓜皮帽",
+        "top": "赭石长衫",
+        "bottom": "藏青长裤",
+        "shoes": "黑布鞋"
+      },
+      "props": [
+        "线香",
+        "香炉"
+      ],
+      "tags": [
+        "vendor",
+        "incense"
+      ]
+    },
+    {
+      "id": "look.vendor.hawker",
+      "label": "一天门货郎",
+      "professionId": "vendor",
+      "build": "male",
+      "ageBand": "adult",
+      "heightM": 1.66,
+      "silhouette": "竹编斗笠 · 竹青短打 · 货担",
+      "palette": {
+        "primary": "#5B7A54",
+        "secondary": "#C6A15B",
+        "accent": "#3E3A34"
+      },
+      "garments": {
+        "head": "竹编斗笠",
+        "top": "竹青短打",
+        "bottom": "灰褐卷腿裤",
+        "shoes": "草鞋"
+      },
+      "props": [
+        "货担",
+        "拨浪鼓"
+      ],
+      "tags": [
+        "named",
+        "vendor",
+        "hawker"
+      ]
+    },
+    {
+      "id": "look.vendor.mountain",
+      "label": "山货阿婆",
+      "professionId": "vendor",
+      "build": "female",
+      "ageBand": "elder",
+      "heightM": 1.52,
+      "silhouette": "土黄头巾 · 灰褐大襟袄 · 竹篮",
+      "palette": {
+        "primary": "#A68A56",
+        "secondary": "#6B5A46",
+        "accent": "#D7C9A5"
+      },
+      "garments": {
+        "head": "土黄头巾",
+        "top": "灰褐大襟袄",
+        "bottom": "深灰宽腿裤",
+        "shoes": "布鞋"
+      },
+      "props": [
+        "竹篮",
+        "核桃"
+      ],
+      "tags": [
+        "elder",
+        "vendor"
+      ]
+    },
+    {
+      "id": "look.vendor.tiger",
+      "label": "布老虎匠人",
+      "professionId": "vendor",
+      "build": "female",
+      "ageBand": "adult",
+      "heightM": 1.6,
+      "silhouette": "素色发带 · 黛绿碎花衫 · 布老虎",
+      "palette": {
+        "primary": "#4F6B5C",
+        "secondary": "#E7D7B8",
+        "accent": "#D9622B"
+      },
+      "garments": {
+        "head": "素色发带",
+        "top": "黛绿碎花衫",
+        "bottom": "墨色围裙＋长裤",
+        "shoes": "黑布鞋"
+      },
+      "props": [
+        "布老虎",
+        "针线笸箩"
+      ],
+      "tags": [
+        "vendor",
+        "craft"
+      ]
+    },
+    {
+      "id": "look.porter.tea",
+      "label": "担茶挑夫",
+      "professionId": "porter",
+      "build": "male",
+      "ageBand": "adult",
+      "heightM": 1.74,
+      "silhouette": "白布包头 · 粗布短褂 · 茶篓",
+      "palette": {
+        "primary": "#E8E4D8",
+        "secondary": "#7B5B3A",
+        "accent": "#4F6B5A"
+      },
+      "garments": {
+        "head": "白布包头",
+        "top": "粗布对襟短褂",
+        "bottom": "灰蓝卷腿裤",
+        "shoes": "草鞋"
+      },
+      "props": [
+        "扁担",
+        "茶篓"
+      ],
+      "tags": [
+        "porter",
+        "tea"
+      ]
+    },
+    {
+      "id": "look.porter.goods",
+      "label": "担货挑夫",
+      "professionId": "porter",
+      "build": "male",
+      "ageBand": "adult",
+      "heightM": 1.78,
+      "silhouette": "竹斗笠 · 褐布短打 · 货箱",
+      "palette": {
+        "primary": "#8B6B45",
+        "secondary": "#5A4636",
+        "accent": "#D3B98A"
+      },
+      "garments": {
+        "head": "竹斗笠",
+        "top": "褐布短打",
+        "bottom": "墨灰长裤",
+        "shoes": "布鞋"
+      },
+      "props": [
+        "扁担",
+        "货箱"
+      ],
+      "tags": [
+        "porter",
+        "goods"
+      ]
+    },
+    {
+      "id": "look.porter.water",
+      "label": "送水挑夫",
+      "professionId": "porter",
+      "build": "male",
+      "ageBand": "adult",
+      "heightM": 1.7,
+      "silhouette": "短巾束发 · 青灰坎肩 · 木水桶",
+      "palette": {
+        "primary": "#5C6B6F",
+        "secondary": "#8C5B3A",
+        "accent": "#DCE4E0"
+      },
+      "garments": {
+        "head": "短巾束发",
+        "top": "青灰无袖坎肩",
+        "bottom": "黑布长裤",
+        "shoes": "布鞋"
+      },
+      "props": [
+        "木水桶",
+        "扁担"
+      ],
+      "tags": [
+        "porter",
+        "water"
+      ]
+    },
+    {
+      "id": "look.porter.elder",
+      "label": "歇脚老挑夫",
+      "professionId": "porter",
+      "build": "male",
+      "ageBand": "elder",
+      "heightM": 1.64,
+      "silhouette": "旧毡帽 · 旧棉背心 · 磨旧扁担",
+      "palette": {
+        "primary": "#776B5B",
+        "secondary": "#4A4038",
+        "accent": "#B08E5A"
+      },
+      "garments": {
+        "head": "旧毡帽",
+        "top": "旧棉背心",
+        "bottom": "褐灰长裤",
+        "shoes": "旧布鞋"
+      },
+      "props": [
+        "扁担",
+        "烟袋"
+      ],
+      "tags": [
+        "porter",
+        "elder"
+      ]
+    },
+    {
+      "id": "look.temple.gatekeeper",
+      "label": "关帝庙守门人",
+      "professionId": "temple",
+      "build": "male",
+      "ageBand": "elder",
+      "heightM": 1.76,
+      "silhouette": "黑色道冠 · 靛青道袍 · 扫帚",
+      "palette": {
+        "primary": "#2C4358",
+        "secondary": "#A7322B",
+        "accent": "#D8C7A0"
+      },
+      "garments": {
+        "head": "黑色道冠",
+        "top": "靛青对襟道袍",
+        "bottom": "白袜云鞋",
+        "shoes": "云头布鞋"
+      },
+      "props": [
+        "扫帚",
+        "布牌"
+      ],
+      "tags": [
+        "named",
+        "temple",
+        "gatekeeper"
+      ]
+    },
+    {
+      "id": "look.temple.incense",
+      "label": "红门宫香火道人",
+      "professionId": "temple",
+      "build": "male",
+      "ageBand": "adult",
+      "heightM": 1.7,
+      "silhouette": "道髻木簪 · 青灰道袍 · 铜铃",
+      "palette": {
+        "primary": "#5C6B62",
+        "secondary": "#D9C89B",
+        "accent": "#B58B3C"
+      },
+      "garments": {
+        "head": "道髻＋木簪",
+        "top": "青灰道袍",
+        "bottom": "黑布裤",
+        "shoes": "云鞋"
+      },
+      "props": [
+        "铜铃",
+        "香束"
+      ],
+      "tags": [
+        "temple",
+        "incense"
+      ]
+    },
+    {
+      "id": "look.temple.sweeper",
+      "label": "扫院庙役",
+      "professionId": "temple",
+      "build": "male",
+      "ageBand": "adult",
+      "heightM": 1.63,
+      "silhouette": "布巾 · 土黄短褂 · 大竹帚",
+      "palette": {
+        "primary": "#B19A6B",
+        "secondary": "#6E5D44",
+        "accent": "#DCE0D2"
+      },
+      "garments": {
+        "head": "布巾",
+        "top": "土黄对襟短褂",
+        "bottom": "灰褐长裤",
+        "shoes": "草鞋"
+      },
+      "props": [
+        "竹帚"
+      ],
+      "tags": [
+        "temple",
+        "sweeper"
+      ]
+    },
+    {
+      "id": "look.temple.bell",
+      "label": "钟楼值钟人",
+      "professionId": "temple",
+      "build": "male",
+      "ageBand": "elder",
+      "heightM": 1.72,
+      "silhouette": "布帽 · 深褐长袍 · 钟槌",
+      "palette": {
+        "primary": "#6B4E36",
+        "secondary": "#2F2A22",
+        "accent": "#C9A34E"
+      },
+      "garments": {
+        "head": "布帽",
+        "top": "深褐长袍",
+        "bottom": "黑裤",
+        "shoes": "布鞋"
+      },
+      "props": [
+        "钟槌"
+      ],
+      "tags": [
+        "temple",
+        "bell"
+      ]
+    },
+    {
+      "id": "look.guide.guide",
+      "label": "红门向导",
+      "professionId": "guide",
+      "build": "male",
+      "ageBand": "adult",
+      "heightM": 1.75,
+      "silhouette": "竹斗笠 · 藏青短打 · 指路旗",
+      "palette": {
+        "primary": "#28455A",
+        "secondary": "#C25E33",
+        "accent": "#E3D6B8"
+      },
+      "garments": {
+        "head": "竹斗笠",
+        "top": "藏青对襟短打",
+        "bottom": "灰褐束脚裤＋绑腿",
+        "shoes": "远足布鞋"
+      },
+      "props": [
+        "指路旗",
+        "水葫芦"
+      ],
+      "tags": [
+        "named",
+        "guide"
+      ]
+    },
+    {
+      "id": "look.guide.ranger",
+      "label": "护林巡山人",
+      "professionId": "guide",
+      "build": "male",
+      "ageBand": "adult",
+      "heightM": 1.78,
+      "silhouette": "带檐布帽 · 松绿巡山服 · 柴刀",
+      "palette": {
+        "primary": "#3E5C43",
+        "secondary": "#9C3D32",
+        "accent": "#D9CDB2"
+      },
+      "garments": {
+        "head": "带檐布帽",
+        "top": "松绿巡山服",
+        "bottom": "深灰长裤",
+        "shoes": "布鞋"
+      },
+      "props": [
+        "柴刀",
+        "哨子"
+      ],
+      "tags": [
+        "guide",
+        "ranger"
+      ]
+    },
+    {
+      "id": "look.guide.sweeper",
+      "label": "扫阶人",
+      "professionId": "guide",
+      "build": "female",
+      "ageBand": "adult",
+      "heightM": 1.56,
+      "silhouette": "草帽 · 灰蓝布衫 · 竹帚",
+      "palette": {
+        "primary": "#7C8A8C",
+        "secondary": "#B09A6A",
+        "accent": "#E8E1D0"
+      },
+      "garments": {
+        "head": "草帽",
+        "top": "灰蓝布衫",
+        "bottom": "深灰裤",
+        "shoes": "草鞋"
+      },
+      "props": [
+        "竹帚",
+        "簸箕"
+      ],
+      "tags": [
+        "guide",
+        "sweeper"
+      ]
+    },
+    {
+      "id": "look.guide.herbalist",
+      "label": "采药山民",
+      "professionId": "guide",
+      "build": "male",
+      "ageBand": "elder",
+      "heightM": 1.66,
+      "silhouette": "布巾 · 墨绿短袄 · 药篓",
+      "palette": {
+        "primary": "#4A5C45",
+        "secondary": "#8C6C3F",
+        "accent": "#D5C08A"
+      },
+      "garments": {
+        "head": "布巾",
+        "top": "墨绿短袄",
+        "bottom": "灰褐裤",
+        "shoes": "草鞋"
+      },
+      "props": [
+        "药篓",
+        "药锄"
+      ],
+      "tags": [
+        "guide",
+        "herbalist"
+      ]
+    }
+  ],
+  "professions": [
+    {
+      "id": "tea",
+      "label": "茶肆茶摊",
+      "blurb": "红门街市的茶肆与一天门茶摊：沏女儿茶、添热水、给上山的人指个座。",
+      "workActivity": "stall",
+      "walkSpeedMps": 0.8,
+      "lookIds": [
+        "look.tea.owner",
+        "look.tea.master",
+        "look.tea.granny",
+        "look.tea.boy"
+      ],
+      "areaIds": [
+        "street.guandimiao",
+        "street.market"
+      ],
+      "shiftTemplateIds": [
+        "tpl.tea.mid",
+        "tpl.tea.late",
+        "tpl.tea.split",
+        "tpl.tea.early"
+      ],
+      "dialogueTopic": "女儿茶、歇脚、上山路况"
+    },
+    {
+      "id": "food",
+      "label": "食肆小吃",
+      "blurb": "煎饼、豆腐脑、面食与糖葫芦：红门街市最早开火、最晚收摊的烟火气。",
+      "workActivity": "stall",
+      "walkSpeedMps": 0.75,
+      "lookIds": [
+        "look.food.pancake",
+        "look.food.douhua",
+        "look.food.noodle",
+        "look.food.tanghulu"
+      ],
+      "areaIds": [
+        "street.market"
+      ],
+      "shiftTemplateIds": [
+        "tpl.food.noon",
+        "tpl.food.full",
+        "tpl.food.late"
+      ],
+      "dialogueTopic": "晨间素饼、热汤面、泰山煎饼做法"
+    },
+    {
+      "id": "vendor",
+      "label": "香烛杂货",
+      "blurb": "香烛、红绳、山货与布老虎：香客上山前的最后一站，也是山外消息的落脚处。",
+      "workActivity": "stall",
+      "walkSpeedMps": 0.9,
+      "lookIds": [
+        "look.vendor.incense",
+        "look.vendor.hawker",
+        "look.vendor.mountain",
+        "look.vendor.tiger"
+      ],
+      "areaIds": [
+        "street.market"
+      ],
+      "shiftTemplateIds": [
+        "tpl.vendor.full",
+        "tpl.vendor.day",
+        "tpl.vendor.mid",
+        "tpl.vendor.mountain"
+      ],
+      "dialogueTopic": "红门香火、平安红绳、山货与手作"
+    },
+    {
+      "id": "porter",
+      "label": "挑山挑夫",
+      "blurb": "扁担、茶篓、水桶与货箱：把街市的货送上山，也把山上的晨露带下来。",
+      "workActivity": "stall",
+      "walkSpeedMps": 1.15,
+      "lookIds": [
+        "look.porter.tea",
+        "look.porter.goods",
+        "look.porter.water",
+        "look.porter.elder"
+      ],
+      "areaIds": [
+        "street.market",
+        "street.yitianmen"
+      ],
+      "shiftTemplateIds": [
+        "tpl.porter.street",
+        "tpl.porter.mountain",
+        "tpl.porter.morning",
+        "tpl.porter.evening"
+      ],
+      "dialogueTopic": "挑山路线、扁担门道、山上天气"
+    },
+    {
+      "id": "temple",
+      "label": "庙祝香火",
+      "blurb": "关帝庙与红门宫的守门、香火、扫院与值钟人：山门口的第一声问候。",
+      "workActivity": "stall",
+      "walkSpeedMps": 0.85,
+      "lookIds": [
+        "look.temple.gatekeeper",
+        "look.temple.incense",
+        "look.temple.sweeper",
+        "look.temple.bell"
+      ],
+      "areaIds": [
+        "street.yitianmen",
+        "street.hongmengong"
+      ],
+      "shiftTemplateIds": [
+        "tpl.temple.day",
+        "tpl.temple.morning",
+        "tpl.temple.dusk"
+      ],
+      "dialogueTopic": "关帝庙印台、红门宫香火、晨钟暮鼓"
+    },
+    {
+      "id": "guide",
+      "label": "向导巡山",
+      "blurb": "向导、护林、扫阶与采药：认得每一块石阶、每一场雨和每一条岔路。",
+      "workActivity": "stall",
+      "walkSpeedMps": 1.05,
+      "lookIds": [
+        "look.guide.guide",
+        "look.guide.ranger",
+        "look.guide.sweeper",
+        "look.guide.herbalist"
+      ],
+      "areaIds": [
+        "street.hongmengong"
+      ],
+      "shiftTemplateIds": [
+        "tpl.guide.mountain",
+        "tpl.guide.early",
+        "tpl.guide.roam"
+      ],
+      "dialogueTopic": "上山岔路、日出时辰、石阶与草药"
+    }
+  ],
+  "named": [
+    {
+      "npcId": "npc.cslice.gatekeeper",
+      "name": "周守义",
+      "title": "关帝庙守门人",
+      "professionId": "temple",
+      "lookId": "look.temple.gatekeeper",
+      "zoneId": "street.guandimiao",
+      "slotId": "slot.street.guandimiao.01",
+      "shiftTemplateId": "tpl.temple.early",
+      "dialogueRef": "dlg.cslice.gatekeeper",
+      "contentOrigin": "c-street-slice",
+      "hook": "守了三十年山门，先记得的是谁家孩子上山许过愿。",
+      "tags": [
+        "existing-c-content",
+        "gatekeeper"
+      ]
+    },
+    {
+      "npcId": "npc.e.street.pancake",
+      "name": "王桂香",
+      "title": "红门煎饼摊主",
+      "professionId": "food",
+      "lookId": "look.food.pancake",
+      "zoneId": "street.market",
+      "slotId": "slot.street.market.03",
+      "shiftTemplateId": "tpl.food.breakfast",
+      "dialogueRef": null,
+      "contentOrigin": "e-new",
+      "hook": "鏊子一热，红门街的早晨才算开张。",
+      "tags": [
+        "e-new",
+        "food",
+        "stall"
+      ]
+    },
+    {
+      "npcId": "npc.cslice.tea",
+      "name": "陈三娘",
+      "title": "茶肆老板",
+      "professionId": "tea",
+      "lookId": "look.tea.owner",
+      "zoneId": "street.market",
+      "slotId": "slot.street.market.07",
+      "shiftTemplateId": "tpl.tea.early",
+      "dialogueRef": "dlg.cslice.tea",
+      "contentOrigin": "c-street-slice",
+      "hook": "女儿茶一芽一叶，她能从水声里听出今天的山泉够不够甜。",
+      "tags": [
+        "existing-c-content",
+        "tea",
+        "shopkeeper"
+      ]
+    },
+    {
+      "npcId": "npc.cslice.porter",
+      "name": "李有福",
+      "title": "一天门货郎",
+      "professionId": "vendor",
+      "lookId": "look.vendor.hawker",
+      "zoneId": "street.yitianmen",
+      "slotId": "slot.street.yitianmen.02",
+      "shiftTemplateId": "tpl.vendor.day",
+      "dialogueRef": "dlg.cslice.porter",
+      "contentOrigin": "c-street-slice",
+      "hook": "货担一头是红绳，一头是山外的消息。",
+      "tags": [
+        "existing-c-content",
+        "vendor",
+        "hawker"
+      ]
+    },
+    {
+      "npcId": "npc.e.street.guide",
+      "name": "张山",
+      "title": "红门向导",
+      "professionId": "guide",
+      "lookId": "look.guide.guide",
+      "zoneId": "street.yitianmen",
+      "slotId": "slot.street.yitianmen.04",
+      "shiftTemplateId": "tpl.guide.street",
+      "dialogueRef": null,
+      "contentOrigin": "e-new",
+      "hook": "哪块石阶被雨泡松了、哪条岔路能看见日出，他心里都有一本账。",
+      "tags": [
+        "e-new",
+        "guide"
+      ]
+    }
+  ],
+  "shiftTemplates": [
+    {
+      "id": "tpl.tea.early",
+      "label": "茶肆早班",
+      "professionIds": [
+        "tea"
+      ],
+      "windows": [
+        {
+          "from": "05:30",
+          "to": "11:30",
+          "activity": "stall"
+        },
+        {
+          "from": "11:30",
+          "to": "12:30",
+          "activity": "meal"
+        },
+        {
+          "from": "12:30",
+          "to": "17:30",
+          "activity": "stall"
+        },
+        {
+          "from": "17:30",
+          "to": "18:30",
+          "activity": "closeStall"
+        }
+      ]
+    },
+    {
+      "id": "tpl.tea.mid",
+      "label": "茶肆日班",
+      "professionIds": [
+        "tea"
+      ],
+      "windows": [
+        {
+          "from": "08:00",
+          "to": "11:30",
+          "activity": "stall"
+        },
+        {
+          "from": "11:30",
+          "to": "12:30",
+          "activity": "meal"
+        },
+        {
+          "from": "12:30",
+          "to": "18:30",
+          "activity": "stall"
+        },
+        {
+          "from": "18:30",
+          "to": "19:30",
+          "activity": "closeStall"
+        }
+      ]
+    },
+    {
+      "id": "tpl.tea.late",
+      "label": "茶肆晚班",
+      "professionIds": [
+        "tea"
+      ],
+      "windows": [
+        {
+          "from": "09:00",
+          "to": "14:00",
+          "activity": "stall"
+        },
+        {
+          "from": "14:00",
+          "to": "15:00",
+          "activity": "meal"
+        },
+        {
+          "from": "15:00",
+          "to": "19:30",
+          "activity": "stall"
+        },
+        {
+          "from": "19:30",
+          "to": "20:30",
+          "activity": "closeStall"
+        }
+      ]
+    },
+    {
+      "id": "tpl.tea.split",
+      "label": "茶肆上山歇脚班",
+      "professionIds": [
+        "tea"
+      ],
+      "windows": [
+        {
+          "from": "06:30",
+          "to": "10:30",
+          "activity": "stall"
+        },
+        {
+          "from": "10:30",
+          "to": "11:30",
+          "activity": "mountain"
+        },
+        {
+          "from": "11:30",
+          "to": "12:30",
+          "activity": "meal"
+        },
+        {
+          "from": "12:30",
+          "to": "17:00",
+          "activity": "stall"
+        },
+        {
+          "from": "17:00",
+          "to": "18:00",
+          "activity": "closeStall"
+        }
+      ]
+    },
+    {
+      "id": "tpl.food.breakfast",
+      "label": "早市煎饼班",
+      "professionIds": [
+        "food"
+      ],
+      "windows": [
+        {
+          "from": "05:30",
+          "to": "10:30",
+          "activity": "stall"
+        },
+        {
+          "from": "10:30",
+          "to": "11:30",
+          "activity": "meal"
+        },
+        {
+          "from": "11:30",
+          "to": "16:30",
+          "activity": "stall"
+        },
+        {
+          "from": "16:30",
+          "to": "17:30",
+          "activity": "closeStall"
+        }
+      ]
+    },
+    {
+      "id": "tpl.food.noon",
+      "label": "午市食肆班",
+      "professionIds": [
+        "food"
+      ],
+      "windows": [
+        {
+          "from": "08:30",
+          "to": "14:00",
+          "activity": "stall"
+        },
+        {
+          "from": "14:00",
+          "to": "15:00",
+          "activity": "meal"
+        },
+        {
+          "from": "15:00",
+          "to": "18:30",
+          "activity": "stall"
+        },
+        {
+          "from": "18:30",
+          "to": "19:30",
+          "activity": "closeStall"
+        }
+      ]
+    },
+    {
+      "id": "tpl.food.full",
+      "label": "食肆全日班",
+      "professionIds": [
+        "food"
+      ],
+      "windows": [
+        {
+          "from": "07:00",
+          "to": "11:30",
+          "activity": "stall"
+        },
+        {
+          "from": "11:30",
+          "to": "12:30",
+          "activity": "meal"
+        },
+        {
+          "from": "12:30",
+          "to": "19:00",
+          "activity": "stall"
+        },
+        {
+          "from": "19:00",
+          "to": "20:00",
+          "activity": "closeStall"
+        }
+      ]
+    },
+    {
+      "id": "tpl.food.late",
+      "label": "食肆晚市班",
+      "professionIds": [
+        "food"
+      ],
+      "windows": [
+        {
+          "from": "09:30",
+          "to": "14:30",
+          "activity": "stall"
+        },
+        {
+          "from": "14:30",
+          "to": "15:30",
+          "activity": "meal"
+        },
+        {
+          "from": "15:30",
+          "to": "20:00",
+          "activity": "stall"
+        },
+        {
+          "from": "20:00",
+          "to": "21:00",
+          "activity": "closeStall"
+        }
+      ]
+    },
+    {
+      "id": "tpl.vendor.full",
+      "label": "香烛杂货全日班",
+      "professionIds": [
+        "vendor"
+      ],
+      "windows": [
+        {
+          "from": "06:30",
+          "to": "11:30",
+          "activity": "stall"
+        },
+        {
+          "from": "11:30",
+          "to": "12:30",
+          "activity": "meal"
+        },
+        {
+          "from": "12:30",
+          "to": "18:00",
+          "activity": "stall"
+        },
+        {
+          "from": "18:00",
+          "to": "19:00",
+          "activity": "closeStall"
+        }
+      ]
+    },
+    {
+      "id": "tpl.vendor.day",
+      "label": "香烛杂货日班",
+      "professionIds": [
+        "vendor"
+      ],
+      "windows": [
+        {
+          "from": "08:00",
+          "to": "12:00",
+          "activity": "stall"
+        },
+        {
+          "from": "12:00",
+          "to": "13:00",
+          "activity": "meal"
+        },
+        {
+          "from": "13:00",
+          "to": "18:30",
+          "activity": "stall"
+        },
+        {
+          "from": "18:30",
+          "to": "19:30",
+          "activity": "closeStall"
+        }
+      ]
+    },
+    {
+      "id": "tpl.vendor.mid",
+      "label": "香烛杂货午班",
+      "professionIds": [
+        "vendor"
+      ],
+      "windows": [
+        {
+          "from": "08:30",
+          "to": "14:30",
+          "activity": "stall"
+        },
+        {
+          "from": "14:30",
+          "to": "15:30",
+          "activity": "meal"
+        },
+        {
+          "from": "15:30",
+          "to": "20:00",
+          "activity": "stall"
+        },
+        {
+          "from": "20:00",
+          "to": "21:00",
+          "activity": "closeStall"
+        }
+      ]
+    },
+    {
+      "id": "tpl.vendor.mountain",
+      "label": "香烛杂货上山补货班",
+      "professionIds": [
+        "vendor"
+      ],
+      "windows": [
+        {
+          "from": "07:00",
+          "to": "09:00",
+          "activity": "stall"
+        },
+        {
+          "from": "09:00",
+          "to": "11:30",
+          "activity": "mountain"
+        },
+        {
+          "from": "11:30",
+          "to": "12:30",
+          "activity": "meal"
+        },
+        {
+          "from": "12:30",
+          "to": "18:00",
+          "activity": "stall"
+        },
+        {
+          "from": "18:00",
+          "to": "19:00",
+          "activity": "closeStall"
+        }
+      ]
+    },
+    {
+      "id": "tpl.porter.street",
+      "label": "街市挑夫班",
+      "professionIds": [
+        "porter"
+      ],
+      "windows": [
+        {
+          "from": "06:30",
+          "to": "11:30",
+          "activity": "stall"
+        },
+        {
+          "from": "11:30",
+          "to": "12:30",
+          "activity": "meal"
+        },
+        {
+          "from": "12:30",
+          "to": "17:30",
+          "activity": "stall"
+        },
+        {
+          "from": "17:30",
+          "to": "18:30",
+          "activity": "closeStall"
+        }
+      ]
+    },
+    {
+      "id": "tpl.porter.mountain",
+      "label": "挑山往返班",
+      "professionIds": [
+        "porter"
+      ],
+      "windows": [
+        {
+          "from": "06:00",
+          "to": "07:00",
+          "activity": "stall"
+        },
+        {
+          "from": "07:00",
+          "to": "11:30",
+          "activity": "mountain"
+        },
+        {
+          "from": "11:30",
+          "to": "12:30",
+          "activity": "meal"
+        },
+        {
+          "from": "12:30",
+          "to": "14:30",
+          "activity": "mountain"
+        },
+        {
+          "from": "14:30",
+          "to": "17:30",
+          "activity": "stall"
+        },
+        {
+          "from": "17:30",
+          "to": "18:30",
+          "activity": "closeStall"
+        }
+      ]
+    },
+    {
+      "id": "tpl.porter.morning",
+      "label": "挑夫早班",
+      "professionIds": [
+        "porter"
+      ],
+      "windows": [
+        {
+          "from": "07:30",
+          "to": "11:30",
+          "activity": "stall"
+        },
+        {
+          "from": "11:30",
+          "to": "12:30",
+          "activity": "meal"
+        },
+        {
+          "from": "12:30",
+          "to": "16:30",
+          "activity": "stall"
+        },
+        {
+          "from": "16:30",
+          "to": "17:30",
+          "activity": "closeStall"
+        }
+      ]
+    },
+    {
+      "id": "tpl.porter.evening",
+      "label": "挑夫晚班",
+      "professionIds": [
+        "porter"
+      ],
+      "windows": [
+        {
+          "from": "09:00",
+          "to": "13:00",
+          "activity": "stall"
+        },
+        {
+          "from": "13:00",
+          "to": "14:00",
+          "activity": "meal"
+        },
+        {
+          "from": "14:00",
+          "to": "19:00",
+          "activity": "stall"
+        },
+        {
+          "from": "19:00",
+          "to": "20:00",
+          "activity": "closeStall"
+        }
+      ]
+    },
+    {
+      "id": "tpl.temple.early",
+      "label": "庙祝早课班",
+      "professionIds": [
+        "temple"
+      ],
+      "windows": [
+        {
+          "from": "05:30",
+          "to": "11:30",
+          "activity": "stall"
+        },
+        {
+          "from": "11:30",
+          "to": "12:30",
+          "activity": "meal"
+        },
+        {
+          "from": "12:30",
+          "to": "16:30",
+          "activity": "stall"
+        },
+        {
+          "from": "16:30",
+          "to": "17:30",
+          "activity": "closeStall"
+        }
+      ]
+    },
+    {
+      "id": "tpl.temple.day",
+      "label": "庙祝日班",
+      "professionIds": [
+        "temple"
+      ],
+      "windows": [
+        {
+          "from": "06:30",
+          "to": "11:30",
+          "activity": "stall"
+        },
+        {
+          "from": "11:30",
+          "to": "12:30",
+          "activity": "meal"
+        },
+        {
+          "from": "12:30",
+          "to": "17:30",
+          "activity": "stall"
+        },
+        {
+          "from": "17:30",
+          "to": "18:30",
+          "activity": "closeStall"
+        }
+      ]
+    },
+    {
+      "id": "tpl.temple.morning",
+      "label": "庙祝上午班",
+      "professionIds": [
+        "temple"
+      ],
+      "windows": [
+        {
+          "from": "07:00",
+          "to": "11:00",
+          "activity": "stall"
+        },
+        {
+          "from": "11:00",
+          "to": "12:00",
+          "activity": "meal"
+        },
+        {
+          "from": "12:00",
+          "to": "16:00",
+          "activity": "stall"
+        },
+        {
+          "from": "16:00",
+          "to": "17:00",
+          "activity": "closeStall"
+        }
+      ]
+    },
+    {
+      "id": "tpl.temple.dusk",
+      "label": "庙祝晚课班",
+      "professionIds": [
+        "temple"
+      ],
+      "windows": [
+        {
+          "from": "09:00",
+          "to": "12:00",
+          "activity": "stall"
+        },
+        {
+          "from": "12:00",
+          "to": "13:00",
+          "activity": "meal"
+        },
+        {
+          "from": "13:00",
+          "to": "18:00",
+          "activity": "stall"
+        },
+        {
+          "from": "18:00",
+          "to": "19:00",
+          "activity": "closeStall"
+        }
+      ]
+    },
+    {
+      "id": "tpl.guide.street",
+      "label": "向导街口班",
+      "professionIds": [
+        "guide"
+      ],
+      "windows": [
+        {
+          "from": "07:30",
+          "to": "11:30",
+          "activity": "stall"
+        },
+        {
+          "from": "11:30",
+          "to": "12:30",
+          "activity": "meal"
+        },
+        {
+          "from": "12:30",
+          "to": "17:00",
+          "activity": "stall"
+        },
+        {
+          "from": "17:00",
+          "to": "18:00",
+          "activity": "closeStall"
+        }
+      ]
+    },
+    {
+      "id": "tpl.guide.mountain",
+      "label": "向导带路班",
+      "professionIds": [
+        "guide"
+      ],
+      "windows": [
+        {
+          "from": "06:00",
+          "to": "07:00",
+          "activity": "stall"
+        },
+        {
+          "from": "07:00",
+          "to": "11:30",
+          "activity": "mountain"
+        },
+        {
+          "from": "11:30",
+          "to": "12:30",
+          "activity": "meal"
+        },
+        {
+          "from": "12:30",
+          "to": "17:30",
+          "activity": "stall"
+        },
+        {
+          "from": "17:30",
+          "to": "18:30",
+          "activity": "closeStall"
+        }
+      ]
+    },
+    {
+      "id": "tpl.guide.early",
+      "label": "向导早班",
+      "professionIds": [
+        "guide"
+      ],
+      "windows": [
+        {
+          "from": "06:00",
+          "to": "11:30",
+          "activity": "stall"
+        },
+        {
+          "from": "11:30",
+          "to": "12:30",
+          "activity": "meal"
+        },
+        {
+          "from": "12:30",
+          "to": "16:30",
+          "activity": "stall"
+        },
+        {
+          "from": "16:30",
+          "to": "17:30",
+          "activity": "closeStall"
+        }
+      ]
+    },
+    {
+      "id": "tpl.guide.roam",
+      "label": "向导巡山班",
+      "professionIds": [
+        "guide"
+      ],
+      "windows": [
+        {
+          "from": "09:00",
+          "to": "12:00",
+          "activity": "stall"
+        },
+        {
+          "from": "12:00",
+          "to": "13:00",
+          "activity": "meal"
+        },
+        {
+          "from": "13:00",
+          "to": "18:30",
+          "activity": "stall"
+        },
+        {
+          "from": "18:30",
+          "to": "19:30",
+          "activity": "closeStall"
+        }
+      ]
+    }
+  ],
+  "population": {
+    "seed": 20261220,
+    "size": 30,
+    "distribution": {
+      "tea": 5,
+      "food": 6,
+      "vendor": 7,
+      "porter": 4,
+      "temple": 4,
+      "guide": 4
+    },
+    "namedCount": 5,
+    "ambientCount": 25,
+    "policies": {
+      "lookAssignment": "均衡最少使用：named 的 look 先计 1 次，其余实例按 profession.lookIds 取当前使用次数最少者（并列用 seed 洗牌顺序打破）→ 24 个 look 必被覆盖。",
+      "shiftAssignment": "named 用 named.shiftTemplateId；ambient 按 profession.shiftTemplateIds 顺序循环（第 i 个 ambient 取 [i % n]）。",
+      "slotAssignment": "named 用 named.slotId；ambient 按 profession 在 profession.areaIds 的 zone 内、按 zone/slot 数据顺序取尚未占用的 slot（组内先到先得，跨职业接续）。",
+      "seedScope": "seed 只影响 look 并列打破与每实例 seed；slot 与班次固定，故覆盖不随 seed 漂移。"
+    },
+    "instanceId": {
+      "named": "= named.npcId（既有 C 内容 3 个 + E 新增 2 个）",
+      "ambient": "npc.e.amb.<professionId>.<nn>（两位序号，按生成顺序）"
+    }
+  },
+  "lod": {
+    "viewDistanceM": 120,
+    "maxVisible": 24,
+    "minStreetVisible": 12,
+    "hysteresisM": 2.5,
+    "tiers": [
+      {
+        "tier": "full",
+        "maxDistanceM": 14,
+        "budget": 6,
+        "description": "全模型：头身 + 主道具 + 骨骼动画（idle/walk/work）；近景。"
+      },
+      {
+        "tier": "reduced",
+        "maxDistanceM": 34,
+        "budget": 10,
+        "description": "减面：合并配件、去次要道具，半频骨骼更新；中景。"
+      },
+      {
+        "tier": "billboard",
+        "maxDistanceM": 120,
+        "budget": 20,
+        "description": "轮廓卡：主色 + 头饰剪影，无骨骼，朝向相机；远景。"
+      }
+    ],
+    "culledTier": "culled",
+    "note": "距离按 street 弧长 s 与横向位移的欧氏距离（与相机 s 的 |Δs| 近似）。超 viewDistanceM 或超预算 → culled（不渲染）。tier 间带 hysteresisM 滞回，防边界抖动。"
+  },
+  "avoidance": {
+    "agentRadiusM": 0.28,
+    "personalSpaceM": 0.8,
+    "playerBubbleM": 1.5,
+    "lookAheadM": 3.2,
+    "sidestepM": 1,
+    "maxLateralM": 1.8,
+    "slowSpeedScale": 0.35,
+    "holdSpeedScale": 0,
+    "minSpawnGapM": 1.5,
+    "note": "设计级局部避让：只看前方 lookAheadM 内、横向净距小于 personalSpaceM / playerBubbleM 的来者；候选左右各一步 sidestepM，选能清空且远离来者的一侧；两侧都堵则 slow/hold。仅横向让位，不改路线与 s。"
+  },
+  "notes": [
+    "24 造型 = 6 职业 × 4 look；每 profession.lookIds 恰为 4 个，且 look.professionId 与之互证。",
+    "5 命名 NPC 中 3 个沿用 C-slice 既有 npcId 与 dialogueRef（零 id 冲突、可回接既有对话）；2 个为 E 新增（npc.e.street.pancake / npc.e.street.guide，dialogue 待写手在 E 阶段补）。",
+    "命名 NPC 的 name 是设计级人名（新增考据向人名），既有 3 个的 title 与 C-slice 既有对话 speaker 一致（关帝庙守门人 / 茶肆老板 / 一天门货郎）；不改 C-slice 既有对白里的 speaker。新增 2 个的 title 为设计级角色名（红门煎饼摊主 / 红门向导）。",
+    "本名单不含 3D 生成资产、不含 app / world 接线、不含正式交付级文案；只做 population / LOD / 避让 的规则与测试。"
+  ]
+}

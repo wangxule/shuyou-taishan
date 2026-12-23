@@ -1,0 +1,529 @@
+{
+  "schemaVersion": "landmark-manifest-1",
+  "generatedAt": "2026-12-20T05:56:03.443Z",
+  "generatedBy": "scripts/landmark-import-batch2.mjs",
+  "id": "riguanfeng",
+  "stationId": "riguanfeng",
+  "order": 26,
+  "name": "日观峰·拱北石",
+  "nameEn": "Sunrise Viewing Peak · Gongbei Rock",
+  "englishName": "Sunrise Viewing Peak · Gongbei Rock",
+  "type": "山岭",
+  "chapter": "岱顶天街",
+  "area": "岱顶天街",
+  "s": 9887.018596,
+  "status": "ready",
+  "audioZoneId": "audio.riguanfeng",
+  "refs": {
+    "visual": "riguanfeng",
+    "collision": "riguanfeng",
+    "navigation": "riguanfeng",
+    "gameplay": "riguanfeng",
+    "audio": "riguanfeng"
+  },
+  "anchor": {
+    "x": -1697.49,
+    "y": 1534,
+    "z": -6827.6,
+    "yawDeg": 0,
+    "elevationM": 1534,
+    "source": "inventory:anchor(=legacy-manifest-anchor)"
+  },
+  "stationAnchor": {
+    "s": 9887.018596,
+    "x": -1697.66,
+    "y": 1534,
+    "z": -6826.87,
+    "elevationM": 1534,
+    "yawDeg": 84.289,
+    "tx": 0.992,
+    "tz": 0.127,
+    "fullProfileRowIndex": 13040,
+    "fullProfileRowS": 9903.223,
+    "distanceToAnchorM": 0.75,
+    "insideWorldBounds": true,
+    "source": "world-src/route-stations.json station.s -> public/data/generated/full-profile.json (interpolated)",
+    "routeStationXZ": [
+      -1697.66,
+      -6826.87
+    ],
+    "routeStationSnapDistM": 0.8,
+    "routeStationXZAgreementM": 0,
+    "routeStationNote": "终点站：arc s=8902.465=sMax，offsetCurrentM 0.00 m；无 candidate 改线；snap 0.8 m。"
+  },
+  "navigation": {
+    "stationId": "riguanfeng",
+    "routeId": "full",
+    "s": 9887.018596,
+    "entry": [
+      -1697.66,
+      1534,
+      -6826.87
+    ],
+    "entryNodeId": 39124,
+    "entryNodeS": 9887.019,
+    "entryNodeDistanceM": 0.035
+  },
+  "bounds": {
+    "min": [
+      -1765.438,
+      1503.646,
+      -6878.473
+    ],
+    "max": [
+      -1650.081,
+      1557.2,
+      -6760.019
+    ],
+    "center": [
+      -1707.759,
+      1530.423,
+      -6819.246
+    ],
+    "radiusM": 86.9,
+    "basis": "world-baked LOD0 exact vertex bbox (world coords)"
+  },
+  "boundsLocal": {
+    "min": [
+      -352.558,
+      -48,
+      -432.558
+    ],
+    "max": [
+      472.558,
+      72,
+      392.558
+    ]
+  },
+  "dimensionsM": [
+    825.12,
+    120,
+    825.12
+  ],
+  "lods": {
+    "lod0": {
+      "state": "ready",
+      "url": "landmarks/riguanfeng/lod0.glb",
+      "bytes": 8209800,
+      "triangles": 35670,
+      "sha256": "63dcfff3be886fcb",
+      "sha256Full": "63dcfff3be886fcba6f24c8b0c9877b1c4d44d2d60b873b7ed2e1605e48aceb3",
+      "worldBaked": true,
+      "source": "legacy public/v2/world/riguanfeng.lod0.glb (byte-identical copy)"
+    },
+    "lod1": {
+      "state": "ready",
+      "url": "landmarks/riguanfeng/lod1.glb",
+      "bytes": 383084,
+      "triangles": 2812,
+      "sha256": "ba64e5742563fe9f",
+      "sha256Full": "ba64e5742563fe9fc6aa31901b0aae5b9e65bc379b00c869810387ca888fa7ae",
+      "worldBaked": true,
+      "source": "legacy public/v2/world/riguanfeng.lod1.glb (byte-identical copy)"
+    },
+    "hlod": {
+      "state": "ready",
+      "url": "landmarks/riguanfeng/hlod.glb",
+      "bytes": 375468,
+      "triangles": 1834,
+      "sha256": "52cf80b8bfbfb549",
+      "sha256Full": "52cf80b8bfbfb549f978abb829b905bad48a4fd3e2a463d8fd6e26152f28ece8",
+      "worldBaked": true,
+      "kind": "hlod-vertex-cluster-massing",
+      "sourceLod": "lod1",
+      "cellM": 0.4,
+      "clusters": 1023,
+      "vertexColors": true,
+      "textures": 0,
+      "source": "scripts/pano-hlod-batch.mjs — 3D vertex clustering of the LOD1 vertex-colour proxy, per-face average vertex colour",
+      "note": "Far-distance massing proxy only (0.4 m cells; blocky). Built from the LOD1 proxy (single material + COLOR_0) rather than the full LOD0, because LOD0-level clustering leaves sparse floating triangles. Not loaded by the current landmarkRuntime (it loads lod0/lod1 only) — HLOD is contract/budget-complete, runtime wiring pending."
+    }
+  },
+  "collision": {
+    "state": "ready",
+    "url": "landmarks/riguanfeng/collision.json",
+    "bytes": 390491,
+    "sha256": "4fe5de213f789b93",
+    "sha256Full": "4fe5de213f789b933c37b14c63e2ee1920d27ac1eb27ce84fd8a43504cfb5199",
+    "schemaVersion": "collider-proxy-v1",
+    "note": "W8 walkable collision (Daimiao-style, 2026-12-20): structure shell trimesh from world-baked lod0 (non-vegetation, area >= 0.02 m2, ground rect, vertical band -1.0..+4.5 m) + ground terrace trimesh + boundary walls + tree trunk cylinders (vegetation clusters). P1 2m any-top obstacle boxes removed. ESTIMATED, not surveyed.",
+    "ground": {
+      "kind": "route-following-heightfield-terrace",
+      "method": "h(x,z) = y of nearest full-profile centreline point (window-limited); 2 m grid trimesh",
+      "rect": [
+        -1740.67,
+        -1677.66,
+        -6849.52,
+        -6805.44
+      ],
+      "sRange": [
+        9862.019,
+        9887.019
+      ],
+      "cluster": "riguanfeng",
+      "grid": [
+        33,
+        24
+      ],
+      "gridStepM": 2,
+      "triangles": 1472,
+      "groundProxies": 1,
+      "boundaryWalls": 35,
+      "gapHalfM": 4.5,
+      "wallUpM": 3,
+      "wallThicknessM": 0.3,
+      "corridorClampD": 5,
+      "corridorClampMarginM": 0.2,
+      "clampedVerts": 133,
+      "note": "estimated walkable terrace following route elevation, corridor-clamped below the route ramp; boundary walls stop walking off the edge; not surveyed"
+    },
+    "shell": {
+      "kind": "landmark-structure-shell-trimesh",
+      "source": "lod0",
+      "triangles": 8425,
+      "proxies": 5,
+      "areaMinM2": 0.02,
+      "bandDownM": 1,
+      "bandUpM": 4.5,
+      "vegetationExcluded": true,
+      "treeTrunkColliders": 16,
+      "excludedNodesByRegex": "/(vegetation|foliage|leafcard|needle|pine|shrub|trunk|cypress|tree|bamboo|flower|grass|herb)/i"
+    }
+  },
+  "views": [
+    {
+      "id": "arrival",
+      "role": "arrival",
+      "name": "到站视角 · 日观峰 · 岱顶全景（精选旧站机位）",
+      "position": [
+        -1669.49,
+        1556,
+        -6797.6
+      ],
+      "lookAt": [
+        -1695.49,
+        1535.5,
+        -6827.6
+      ],
+      "fovDeg": 44,
+      "source": "curated legacy layout.cameras[overview] via anchor+yaw (== legacy manifest camerasWorld)",
+      "derivation": {
+        "arrivalCameraId": "overview",
+        "stationDerivedEye": {
+          "s": 9903.323788,
+          "x": -1697.66,
+          "y": 1535.65,
+          "z": -6826.87,
+          "lookAt": [
+            -1697.69,
+            1536.3,
+            -6830.4
+          ],
+          "fovDeg": 55,
+          "eyeHeightM": 1.65
+        },
+        "reason": "P1 batch2 curated-arrival policy (same as batch1): the arrival view is a curated legacy world camera from the legacy manifest camerasWorld; the station-derived eye point is recorded as derivation.stationDerivedEye only (not used as the arrival camera)."
+      }
+    },
+    {
+      "id": "hero",
+      "role": "hero",
+      "name": "日观峰 · 拱北石",
+      "position": [
+        -1688.69,
+        1536.9,
+        -6825.9
+      ],
+      "lookAt": [
+        -1697.69,
+        1536.3,
+        -6830.4
+      ],
+      "fovDeg": 46,
+      "source": "legacy layout.cameras[hero] via anchor+yaw (== legacy manifest camerasWorld)"
+    }
+  ],
+  "legacyViews": [
+    {
+      "id": "hero",
+      "name": "日观峰 · 拱北石",
+      "position": [
+        -1688.69,
+        1536.9,
+        -6825.9
+      ],
+      "lookAt": [
+        -1697.69,
+        1536.3,
+        -6830.4
+      ],
+      "fovDeg": 46,
+      "source": "legacy layout.cameras via anchor+yaw (== camerasWorld)"
+    },
+    {
+      "id": "detail",
+      "name": "拱北石 · 探海近观",
+      "position": [
+        -1691.09,
+        1536.8,
+        -6827.4
+      ],
+      "lookAt": [
+        -1697.49,
+        1536.6,
+        -6830.6
+      ],
+      "fovDeg": 42,
+      "source": "legacy layout.cameras via anchor+yaw (== camerasWorld)"
+    },
+    {
+      "id": "sunrise",
+      "name": "观日长廊 · 日出云海",
+      "position": [
+        -1676.59,
+        1536.5,
+        -6822.6
+      ],
+      "lookAt": [
+        -1652.49,
+        1535.7,
+        -6825.1
+      ],
+      "fovDeg": 54,
+      "source": "legacy layout.cameras via anchor+yaw (== camerasWorld)"
+    },
+    {
+      "id": "corridor",
+      "name": "观日长廊与六角亭",
+      "position": [
+        -1687.29,
+        1536.8,
+        -6814.8
+      ],
+      "lookAt": [
+        -1679.89,
+        1536.4,
+        -6823.6
+      ],
+      "fovDeg": 50,
+      "source": "legacy layout.cameras via anchor+yaw (== camerasWorld)"
+    },
+    {
+      "id": "overview",
+      "name": "日观峰 · 岱顶全景",
+      "position": [
+        -1669.49,
+        1556,
+        -6797.6
+      ],
+      "lookAt": [
+        -1695.49,
+        1535.5,
+        -6827.6
+      ],
+      "fovDeg": 44,
+      "source": "legacy layout.cameras via anchor+yaw (== camerasWorld)"
+    }
+  ],
+  "suggestedViewIds": [
+    "arrival",
+    "hero",
+    "detail",
+    "sunrise",
+    "corridor"
+  ],
+  "tourExtraViewIds": [
+    "detail",
+    "sunrise",
+    "corridor"
+  ],
+  "gameplay": {
+    "stampId": "stamp.d.riguanfeng",
+    "stopId": "int.d.riguanfeng.stop",
+    "storyId": "codex.d.station.riguanfeng",
+    "sealInteractionId": "int.d.riguanfeng.seal",
+    "stopDialogueId": "dlg.d.riguanfeng.stop",
+    "talkInteractionId": "int.d.riguanfeng.talk",
+    "regionId": "region.d.riguanfeng",
+    "stageId": "stage.dmain.riguanfeng",
+    "questId": "dmain.ch4.daiding",
+    "dialogueIds": [
+      "dlg.d.riguanfeng.stop",
+      "dlg.d.riguanfeng.watcher"
+    ],
+    "designLevel": true
+  },
+  "source": {
+    "inventoryId": "riguanfeng",
+    "legacyHotspotId": "riguanfeng",
+    "origin": "legacy site read-only import: public/v2/models/landmarks/riguanfeng.glb (local coords) -> world-src/landmarks/riguanfeng/source.glb; world LOD0/LOD1 copied byte-identically from legacy public/v2/world; anchor = legacy manifest anchor {\"x\":-1697.49,\"y\":1534,\"z\":-6827.6,\"yawDeg\":0,\"elevationM\":1534,\"source\":\"inventory:anchor(=legacy-manifest-anchor)\"}",
+    "inventoryPath": "world-src/panorama/landmark-inventory.json",
+    "inventoryState": "ready",
+    "inventoryStateReasons": [],
+    "legacyPlacement": "public/v2/data/world-placement.json#stops.riguanfeng",
+    "legacyLayout": "public/v2/layout/riguanfeng.json",
+    "legacyManifest": "public/v2/world/manifest.json#stops[id=riguanfeng]",
+    "legacyModelPath": "public/v2/models/landmarks/riguanfeng.glb",
+    "legacyModelBytes": 9113732,
+    "legacyModelSha256": "4a96941b081301388a31bc65f7705232ddf0674644653fc926cd47742f7387cf",
+    "legacyLod0Path": "public/v2/world/riguanfeng.lod0.glb",
+    "legacyLod1Path": "public/v2/world/riguanfeng.lod1.glb",
+    "ownerZone": "riguanfeng",
+    "aliasOf": null,
+    "importedSource": "world-src/landmarks/riguanfeng/source.glb",
+    "importScript": "scripts/landmark-import-batch2.mjs",
+    "readOnlyLegacy": true,
+    "generatedAt": "2026-12-20T05:56:03.443Z"
+  },
+  "license": {
+    "declared": "MIT",
+    "scope": "project-original procedural model + embedded procedural textures",
+    "evidence": [
+      "../LICENSE (MIT, Copyright (c) 2026 wangxule)",
+      "../docs/CREDITS.md §1: models/** = 本项目自建/程序生成 → MIT",
+      "legacy layout notes: 模型为程序化 bpy 生成，无外部模型/贴图"
+    ],
+    "status": "claimed-not-legally-reviewed — legacy docs claim MIT; re-verify before public release",
+    "thirdParty": "legacy reference photos are NOT part of the imported GLB and were not copied"
+  },
+  "anchorDecision": {
+    "anchorSource": "legacy world manifest anchor (== inventory anchor)",
+    "anchor": {
+      "x": -1697.49,
+      "y": 1534,
+      "z": -6827.6,
+      "yawDeg": 0,
+      "elevationM": 1534,
+      "source": "inventory:anchor(=legacy-manifest-anchor)"
+    },
+    "placementAnchor": {
+      "x": -1697.49,
+      "z": -6827.6,
+      "baseElevationM": 1534,
+      "yawDeg": 0
+    },
+    "anchorMatchesPlacement": true,
+    "stationS": 9903.323788,
+    "stationPoint": [
+      -1697.66,
+      1534,
+      -6826.87
+    ],
+    "stationAnchorDistanceM": 0.75,
+    "policy": "anchor = model placement anchor (NOT the station s point); stationAnchor is the current full-profile point at s and is used for the arrival eye.",
+    "note": "s is the post-P2 (task-98) arc-length value (+33.691069 for stations downstream of daimiao); no M9 warp applies to this station."
+  },
+  "anchorProvenance": {
+    "legacyManifestAnchor": null,
+    "placementAnchor": {
+      "x": -1697.49,
+      "z": -6827.6,
+      "baseElevationM": 1534,
+      "yawDeg": 0
+    },
+    "currentStationS": 9903.323788,
+    "currentStationPoint": [
+      -1697.66,
+      1534,
+      -6826.87
+    ],
+    "distanceAnchorToStationM": 0.75,
+    "stationInsideWorldBounds": true,
+    "note": "anchor unchanged from legacy placement; stationAnchor recomputed from post-P2 full-profile"
+  },
+  "budget": {
+    "targets": {
+      "lod0TrisMax": 200000,
+      "lod1TrisMax": 30000,
+      "hlodTrisMax": 2000,
+      "textureMaxDim": 2048
+    },
+    "actual": {
+      "lod0Triangles": 35670,
+      "lod1Triangles": 2812,
+      "hlodTriangles": 1834,
+      "textureMaxDimension": 1024,
+      "lod0Bytes": 7562484,
+      "lod1Bytes": 243888,
+      "collisionBytes": 1494775,
+      "obstacleBoxes": 0,
+      "imageBytes": 4912851,
+      "hlodBytes": 243204,
+      "groundProxies": 1,
+      "boundaryWalls": 35,
+      "structureShellProxies": 5,
+      "structureShellTriangles": 8425,
+      "treeTrunkColliders": 16
+    },
+    "violations": [],
+    "before": {
+      "status": "partial",
+      "lod0": {
+        "state": "ready",
+        "url": "landmarks/riguanfeng/lod0.glb",
+        "bytes": 7562484,
+        "triangles": 35670,
+        "sha256": "313c371c2a3f17aa",
+        "sha256Full": "313c371c2a3f17aa341879fd0bcd1809b8ad7d815171a935cf49153367ab3ef4",
+        "worldBaked": true,
+        "source": "legacy public/v2/world/riguanfeng.lod0.glb (byte-identical copy)"
+      },
+      "hlod": {
+        "state": "missing",
+        "url": null,
+        "bytes": null,
+        "triangles": null,
+        "sha256": null,
+        "sha256Full": null
+      }
+    },
+    "note": "task-103 (2026-12-20): HLOD 0 -> 1834 tris (<=2k, cellM 0.4) via scripts/pano-hlod-batch.mjs; LOD0 unchanged (35670 tris). budget.actual textureMaxDimension now measured (1024). Remaining violations: none."
+  },
+  "validation": {
+    "evidence": "evidence/panorama-p1-batch2-audit.json",
+    "ok": true,
+    "checks": null,
+    "failed": 0
+  },
+  "notes": [
+    "P1 batch2 import (task-102): legacy source copied byte-identically; legacy world-baked LOD0/LOD1 copied byte-identically; anchor transform validated against LOD0 bbox.",
+    "s = 9903.323788 is the post-P2 (task-98 arc-length reindex) station value; stationAnchor is sampled from the current full-profile at that s.",
+    "status=partial: lod0/lod1 ready; hlod missing; collision = estimated structure obstacle boxes (no ground slab).",
+    "views[] = arrival + hero (contract); legacyViews = all 5 legacy layout cameras transformed via anchor; tourExtraViewIds adds curated legacy views to the guided tour.",
+    "anchor.y === anchor.elevationM (world y is elevation); anchor is the model placement anchor, not stationAnchor.",
+    "task-103 LOD/HLOD batch (2026-12-20): hlod.glb added (hlod-vertex-cluster-massing from LOD1 proxy, 1834 tris, cellM 0.4, 243204 B, sha256 44b5eaed7c7a5d35); status partial -> ready. Remaining budget: none. report docs/plans/PANORAMA-LOD-HLOD.md; evidence/pano-hlod-batch/.",
+    "task-105 P2 ground (2026-12-20): estimated nearest-centreline heightfield terrace (rect [-1740.67, -1677.66, -6849.52, -6805.44], grid 33x24 @ ~2 m, 1472 tris) + 35 convex boundary walls (4.5 m route gap zones); cluster riguanfeng. Leaving the route lands on this terrace at route elevation; perimeter walls stop walking off the edge. Not surveyed. See docs/plans/PANORAMA-P2-GROUND.md.",
+    "task-109 rim fix: corridor clamp — grid vertices within 5 m of the route centreline capped to min(centreline y within D) - 0.2 m (133 verts), so the terrace never sits above the route ramp; fixes capsule stalls at s≈8040/8326/8472."
+  ],
+  "collisionSummary": {
+    "X0": -1770,
+    "Z0": -6882,
+    "X1": -1646,
+    "Z1": -6756,
+    "nx": 62,
+    "nz": 63,
+    "blockAbove": 1534.8,
+    "blockAboveOffset": 0.8,
+    "trianglesTotal": 35670,
+    "trianglesAboveThreshold": 27908,
+    "blockedRaw": 246,
+    "carved": 28,
+    "blockedAfter": 218,
+    "obstacles": 48,
+    "proxies": 48,
+    "minRouteY": 1532.9,
+    "bottom": 1530.9,
+    "sRange": [
+      9822.486645116032,
+      9903.323787918433
+    ],
+    "w8Shell": {
+      "triangles": 8425,
+      "proxies": 5,
+      "treeTrunks": 16,
+      "droppedObstacleBoxes": 0
+    }
+  },
+  "lod0DistanceM": null,
+  "lod0DistanceReason": null
+}

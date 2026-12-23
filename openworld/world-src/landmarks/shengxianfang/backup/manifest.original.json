@@ -1,0 +1,486 @@
+{
+  "schemaVersion": "landmark-manifest-1",
+  "generatedAt": "2026-12-20T05:56:03.443Z",
+  "generatedBy": "scripts/landmark-import-batch2.mjs",
+  "id": "shengxianfang",
+  "stationId": "shengxianfang",
+  "order": 19,
+  "name": "升仙坊",
+  "nameEn": "Shengxian Archway",
+  "englishName": "Shengxian Archway",
+  "type": "坊门",
+  "chapter": "中天云梯",
+  "area": "中天云梯",
+  "s": 8387.910491,
+  "status": "partial",
+  "audioZoneId": "audio.shengxianfang",
+  "refs": {
+    "visual": "shengxianfang",
+    "collision": "shengxianfang",
+    "navigation": "shengxianfang",
+    "gameplay": "shengxianfang",
+    "audio": "shengxianfang"
+  },
+  "anchor": {
+    "x": -2262.2,
+    "y": 1342.5,
+    "z": -6651.3,
+    "yawDeg": 0,
+    "elevationM": 1342.5,
+    "source": "inventory:anchor(=legacy-manifest-anchor)"
+  },
+  "stationAnchor": {
+    "s": 8387.910491,
+    "x": -2268.497,
+    "y": 1341.32,
+    "z": -6646.146,
+    "elevationM": 1341,
+    "yawDeg": 212.331,
+    "tx": -0.535,
+    "tz": -0.845,
+    "fullProfileRowIndex": 10553,
+    "fullProfileRowS": 8387.61,
+    "distanceToAnchorM": 8.137,
+    "insideWorldBounds": true,
+    "source": "world-src/route-stations.json station.s -> public/data/generated/full-profile.json (interpolated)",
+    "routeStationXZ": [
+      -2259.51,
+      -6649.74
+    ],
+    "routeStationSnapDistM": 0,
+    "routeStationXZAgreementM": 9.679,
+    "routeStationNote": "落在 b1-8682-stairs-requantize（arc s 8325.29–8426.73；source-s 8660.8–8774.8）内；最近当前走廊 s=8386.1，offsetCurrentM 9.52 m，同 s 处 offsetAtSM 9.68 m → medium（S1 8682 requantize 后重算）。snap 0 m。注意十八盘边界 anchor 昇仙坊=8735.6（source-s 域），比站 sourceS=8732.5 大 3.1 m（anchor 是台阶号锚点，不是站 s）。"
+  },
+  "navigation": {
+    "stationId": "shengxianfang",
+    "routeId": "full",
+    "s": 8387.910491,
+    "entry": [
+      -2268.497,
+      1341.32,
+      -6646.146
+    ],
+    "entryNodeId": 31663,
+    "entryNodeS": 8387.91,
+    "entryNodeDistanceM": 0.035
+  },
+  "bounds": {
+    "min": [
+      -2288.406,
+      1335.18,
+      -6702.8
+    ],
+    "max": [
+      -2237.257,
+      1409.012,
+      -6627.917
+    ],
+    "center": [
+      -2262.831,
+      1372.096,
+      -6665.358
+    ],
+    "radiusM": 58.47,
+    "basis": "world-baked LOD0 exact vertex bbox (world coords)"
+  },
+  "boundsLocal": {
+    "min": [
+      -30,
+      -7.39,
+      -52
+    ],
+    "max": [
+      29.4,
+      68.914,
+      23.383
+    ]
+  },
+  "dimensionsM": [
+    59.4,
+    76.3,
+    75.38
+  ],
+  "lods": {
+    "lod0": {
+      "state": "ready",
+      "url": "landmarks/shengxianfang/lod0.glb",
+      "bytes": 5936200,
+      "triangles": 34816,
+      "sha256": "b11c1591fe0bcba5",
+      "sha256Full": "b11c1591fe0bcba5f40759001a6f6cbd55bdb75bb935f2ba670aad01de549303",
+      "worldBaked": true,
+      "source": "baked from legacy source via legacy world-builder buildWorldSubset + buildLod1; world-baked; terrain shell dropped"
+    },
+    "lod1": {
+      "state": "ready",
+      "url": "landmarks/shengxianfang/lod1.glb",
+      "bytes": 184180,
+      "triangles": 2208,
+      "sha256": "24ca3045f468220f",
+      "sha256Full": "24ca3045f468220fb70b9f841813e331bfe015993e6d89233f83d13311a575ca",
+      "worldBaked": true,
+      "source": "baked from legacy source via legacy world-builder buildWorldSubset + buildLod1 (LOD1 vertex-colour proxy)"
+    },
+    "hlod": {
+      "state": "missing",
+      "url": null,
+      "bytes": null,
+      "triangles": null,
+      "sha256": null,
+      "sha256Full": null
+    }
+  },
+  "collision": {
+    "state": "ready",
+    "url": "landmarks/shengxianfang/collision.json",
+    "bytes": 36562,
+    "sha256": "4d9a23b208ff6570",
+    "sha256Full": "4d9a23b208ff657051dff778ae56a1c3897add98fa86a78522883001dd056f3b",
+    "schemaVersion": "collider-proxy-v1",
+    "note": "P1 batch2 estimated structure obstacle collision: 2m raster boxes above anchor.elevationM+0.8 m, 3m route corridor carved; NO ground slab (sloped terraced terrain)."
+  },
+  "views": [
+    {
+      "id": "arrival",
+      "role": "arrival",
+      "name": "到站视角 · 紧十八回望升仙坊（精选旧站机位）",
+      "position": [
+        -2262.2,
+        1360.12,
+        -6678.8
+      ],
+      "lookAt": [
+        -2262.2,
+        1344.3,
+        -6651.3
+      ],
+      "fovDeg": 50,
+      "source": "curated own layout.cameras[lookback] via anchor+yaw (own-baked LOD is anchor-transformed)",
+      "derivation": {
+        "arrivalCameraId": "lookback",
+        "stationDerivedEye": {
+          "s": 8387.910491,
+          "x": -2268.5,
+          "y": 1342.97,
+          "z": -6646.15,
+          "lookAt": [
+            -2262.2,
+            1344.9,
+            -6651.3
+          ],
+          "fovDeg": 55,
+          "eyeHeightM": 1.65
+        },
+        "reason": "P1 batch2 curated-arrival policy (same as batch1): the arrival view is a curated legacy world camera from the legacy manifest camerasWorld; the station-derived eye point is recorded as derivation.stationDerivedEye only (not used as the arrival camera)."
+      }
+    },
+    {
+      "id": "hero",
+      "role": "hero",
+      "name": "升仙坊 · 盘道仰望",
+      "position": [
+        -2262.2,
+        1338.26,
+        -6634.8
+      ],
+      "lookAt": [
+        -2262.2,
+        1344.9,
+        -6651.3
+      ],
+      "fovDeg": 48,
+      "source": "own layout.cameras[hero] via anchor+yaw (own-baked LOD is anchor-transformed)"
+    }
+  ],
+  "legacyViews": [
+    {
+      "id": "hero",
+      "name": "升仙坊 · 盘道仰望",
+      "position": [
+        -2262.2,
+        1338.26,
+        -6634.8
+      ],
+      "lookAt": [
+        -2262.2,
+        1344.9,
+        -6651.3
+      ],
+      "fovDeg": 48,
+      "source": "own layout.cameras via anchor+yaw (own-baked LOD anchor-transformed)"
+    },
+    {
+      "id": "detail_plaque",
+      "name": "升仙坊 · 额板「坊仙升」",
+      "position": [
+        -2262.2,
+        1344.05,
+        -6648.3
+      ],
+      "lookAt": [
+        -2262.2,
+        1345.32,
+        -6651.3
+      ],
+      "fovDeg": 36,
+      "source": "own layout.cameras via anchor+yaw (own-baked LOD anchor-transformed)"
+    },
+    {
+      "id": "detail_roof",
+      "name": "升仙坊 · 五斗与石雕庑殿顶",
+      "position": [
+        -2262.2,
+        1344.1,
+        -6648.8
+      ],
+      "lookAt": [
+        -2262.2,
+        1346.5,
+        -6651.3
+      ],
+      "fovDeg": 42,
+      "source": "own layout.cameras via anchor+yaw (own-baked LOD anchor-transformed)"
+    },
+    {
+      "id": "tianmen_yunti",
+      "name": "崖刻 · 天門雲梯",
+      "position": [
+        -2262.8,
+        1340,
+        -6639.8
+      ],
+      "lookAt": [
+        -2259.55,
+        1345.4,
+        -6644.8
+      ],
+      "fovDeg": 40,
+      "source": "own layout.cameras via anchor+yaw (own-baked LOD anchor-transformed)"
+    },
+    {
+      "id": "lookback",
+      "name": "紧十八回望升仙坊",
+      "position": [
+        -2262.2,
+        1360.12,
+        -6678.8
+      ],
+      "lookAt": [
+        -2262.2,
+        1344.3,
+        -6651.3
+      ],
+      "fovDeg": 50,
+      "source": "own layout.cameras via anchor+yaw (own-baked LOD anchor-transformed)"
+    }
+  ],
+  "suggestedViewIds": [
+    "arrival",
+    "hero",
+    "detail_plaque",
+    "detail_roof",
+    "tianmen_yunti"
+  ],
+  "tourExtraViewIds": [
+    "detail_plaque",
+    "detail_roof",
+    "tianmen_yunti"
+  ],
+  "gameplay": {
+    "stampId": "stamp.d.shengxianfang",
+    "stopId": "int.d.shengxianfang.stop",
+    "storyId": "codex.d.station.shengxianfang",
+    "sealInteractionId": "int.d.shengxianfang.seal",
+    "stopDialogueId": "dlg.d.shengxianfang.stop",
+    "regionId": "region.d.shengxianfang",
+    "stageId": "stage.dmain.shengxianfang",
+    "questId": "dmain.ch3.yunti",
+    "dialogueIds": [
+      "dlg.d.shengxianfang.stop"
+    ],
+    "designLevel": true
+  },
+  "source": {
+    "inventoryId": "shengxianfang",
+    "legacyHotspotId": "shengxianfang",
+    "origin": "legacy site read-only import: public/v2/models/landmarks/shengxianfang.glb (local coords) -> world-src/landmarks/shengxianfang/source.glb; own world-baked LOD0/LOD1 baked from the source (legacy world layer aliased shengxianfang -> shibapan, no own LOD); anchor = legacy manifest anchor {\"x\":-2262.2,\"y\":1342.5,\"z\":-6651.3,\"yawDeg\":0,\"elevationM\":1342.5,\"source\":\"inventory:anchor(=legacy-manifest-anchor)\"}",
+    "inventoryPath": "world-src/panorama/landmark-inventory.json",
+    "inventoryState": "fix",
+    "inventoryStateReasons": [
+      "alias-no-own-lod"
+    ],
+    "legacyPlacement": "public/v2/data/world-placement.json#stops.shengxianfang",
+    "legacyLayout": "public/v2/layout/shengxianfang.json",
+    "legacyManifest": "public/v2/world/manifest.json#stops[id=shengxianfang]",
+    "legacyModelPath": "public/v2/models/landmarks/shengxianfang.glb",
+    "legacyModelBytes": 6075812,
+    "legacyModelSha256": "0e3a3df1ed61c26da5eb59c2a289f4fbd67ea864e084ab067ee743e45d705daa",
+    "legacyLod0Path": null,
+    "legacyLod1Path": null,
+    "ownerZone": "shibapan",
+    "aliasOf": "shibapan",
+    "importedSource": "world-src/landmarks/shengxianfang/source.glb",
+    "importScript": "scripts/landmark-import-batch2.mjs",
+    "readOnlyLegacy": true,
+    "generatedAt": "2026-12-20T05:56:03.443Z",
+    "lodBake": {
+      "method": "legacy world-builder buildWorldSubset + buildLod1",
+      "keepNodes": 8,
+      "lod1KeepNodes": 6,
+      "excludedLod1": 2,
+      "lod0Tris": 34816,
+      "lod1Tris": 2208,
+      "lod1TargetTris": 700,
+      "lod1SourceTris": 25536,
+      "lod1Error": 0.0384,
+      "lod0Bbox": {
+        "min": [
+          -2288.406,
+          1335.18,
+          -6702.8
+        ],
+        "max": [
+          -2237.257,
+          1409.012,
+          -6627.917
+        ]
+      },
+      "lod1Bbox": {
+        "min": [
+          -2264.77,
+          1335.18,
+          -6702.8
+        ],
+        "max": [
+          -2259.63,
+          1367.806,
+          -6629.3
+        ]
+      },
+      "dropped": [
+        "Cube"
+      ],
+      "clip": [
+        "Shengxianfang_Terrain"
+      ],
+      "note": "legacy world manifest aliased shengxianfang -> shibapan (no own LOD); own world-baked LODs baked from its own source GLB + placement keep list (terrain shell dropped as declared)."
+    }
+  },
+  "license": {
+    "declared": "MIT",
+    "scope": "project-original procedural model + embedded procedural textures",
+    "evidence": [
+      "../LICENSE (MIT, Copyright (c) 2026 wangxule)",
+      "../docs/CREDITS.md §1: models/** = 本项目自建/程序生成 → MIT",
+      "legacy layout notes: 模型为程序化 bpy 生成，无外部模型/贴图"
+    ],
+    "status": "claimed-not-legally-reviewed — legacy docs claim MIT; re-verify before public release",
+    "thirdParty": "legacy reference photos are NOT part of the imported GLB and were not copied"
+  },
+  "anchorDecision": {
+    "anchorSource": "legacy world manifest anchor (== inventory anchor)",
+    "anchor": {
+      "x": -2262.2,
+      "y": 1342.5,
+      "z": -6651.3,
+      "yawDeg": 0,
+      "elevationM": 1342.5,
+      "source": "inventory:anchor(=legacy-manifest-anchor)"
+    },
+    "placementAnchor": {
+      "x": -2259.5,
+      "z": -6649.76,
+      "baseElevationM": 1341,
+      "yawDeg": 0
+    },
+    "anchorMatchesPlacement": false,
+    "stationS": 8387.910491,
+    "stationPoint": [
+      -2268.497,
+      1341.32,
+      -6646.146
+    ],
+    "stationAnchorDistanceM": 8.137,
+    "policy": "anchor = model placement anchor (NOT the station s point); stationAnchor is the current full-profile point at s and is used for the arrival eye.",
+    "note": "M9 shibapan path-level warp applies: legacy world-baked LOD0/LOD1 + camerasWorld are warped; anchor = post-warp manifest anchor."
+  },
+  "anchorProvenance": {
+    "legacyManifestAnchor": null,
+    "placementAnchor": {
+      "x": -2259.5,
+      "z": -6649.76,
+      "baseElevationM": 1341,
+      "yawDeg": 0
+    },
+    "currentStationS": 8387.910491,
+    "currentStationPoint": [
+      -2268.497,
+      1341.32,
+      -6646.146
+    ],
+    "distanceAnchorToStationM": 8.137,
+    "stationInsideWorldBounds": true,
+    "note": "anchor = post-warp legacy manifest anchor (M9 warp); stationAnchor recomputed from post-P2 full-profile"
+  },
+  "budget": {
+    "targets": {
+      "lod0TrisMax": 200000,
+      "lod1TrisMax": 30000,
+      "hlodTrisMax": 2000,
+      "textureMaxDim": 2048
+    },
+    "actual": {
+      "lod0Triangles": 34816,
+      "lod1Triangles": 2208,
+      "hlodTriangles": null,
+      "textureMaxDimension": null,
+      "lod0Bytes": 5936200,
+      "lod1Bytes": 184180,
+      "collisionBytes": 36562,
+      "obstacleBoxes": 43
+    },
+    "violations": [
+      "hlod missing"
+    ]
+  },
+  "validation": {
+    "evidence": "evidence/panorama-p1-batch2-audit.json",
+    "ok": true,
+    "checks": null,
+    "failed": 0
+  },
+  "notes": [
+    "P1 batch2 import (task-102): legacy source copied byte-identically; own world-baked LOD0/LOD1 baked from source via the legacy world-builder (terrain shell dropped); legacy world layer aliasOf=hongmengong had no own LOD.",
+    "s = 8387.910491 is the post-P2 (task-98 arc-length reindex) station value; stationAnchor is sampled from the current full-profile at that s.",
+    "status=partial: lod0/lod1 ready; hlod missing; collision = estimated structure obstacle boxes (no ground slab).",
+    "views[] = arrival + hero (contract); legacyViews = all 5 legacy layout cameras transformed via anchor; tourExtraViewIds adds curated legacy views to the guided tour.",
+    "anchor.y === anchor.elevationM (world y is elevation); anchor is the model placement anchor, not stationAnchor.",
+    "Legacy world manifest marked shengxianfang aliasOf=shibapan (no own LOD). P1 batch2 resolves this by baking its own LOD0/LOD1 from its own source GLB; inventory P0 state remains fix (alias-no-own-lod) as a pre-import snapshot.",
+    "M9 shibapan path-level non-rigid warp applies: the legacy world-baked LOD0/LOD1 (and legacy manifest camerasWorld) are already warped; we copy them as-is and use camerasWorld directly (no anchor transform check)."
+  ],
+  "collisionSummary": {
+    "X0": -2290,
+    "Z0": -6706,
+    "X1": -2238,
+    "Z1": -6624,
+    "nx": 26,
+    "nz": 41,
+    "blockAbove": 1343.3,
+    "blockAboveOffset": 0.8,
+    "trianglesTotal": 31832,
+    "trianglesAboveThreshold": 25980,
+    "blockedRaw": 163,
+    "carved": 8,
+    "blockedAfter": 155,
+    "obstacles": 43,
+    "proxies": 43,
+    "minRouteY": 1327.56,
+    "bottom": 1325.56,
+    "sRange": [
+      8356.00982174684,
+      8436.220586757043
+    ]
+  },
+  "lod0DistanceM": null,
+  "lod0DistanceReason": null
+}

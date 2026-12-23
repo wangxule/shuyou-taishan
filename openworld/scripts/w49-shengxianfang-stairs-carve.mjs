@@ -1,0 +1,5 @@
+import fs from 'node:fs'; import { ProfileIndex } from './lib/spatial-geom.mjs'
+const P=JSON.parse(fs.readFileSync('public/data/corridor/profile.json','utf8')).arrays; const axis=new ProfileIndex(P)
+const p='public/data/landmarks/shengxianfang/collision.json'; const c=JSON.parse(fs.readFileSync(p,'utf8')); let removed=0; const by={};
+for(const pr of c.proxies){ if(pr.kind!=='landmark-structure-trimesh' && pr.kind!=='landmark-ground-terrace') continue; const vs=pr.shape.vertices, ix=pr.shape.indices; const keep=[]; for(const t of ix){ const tr=t.map(k=>vs[k]); const cx=(tr[0][0]+tr[1][0]+tr[2][0])/3, cy=(tr[0][1]+tr[1][1]+tr[2][1])/3, cz=(tr[0][2]+tr[1][2]+tr[2][2])/3; const nn=axis.nearest(cx,cz); const lat=(cx-P.x[nn.i])*(-P.tz[nn.i])+(cz-P.z[nn.i])*P.tx[nn.i]; const dy=cy-P.y[nn.i]; const inStairs = nn.s>=8734.2 && nn.s<=8794.4; if(inStairs && Math.abs(lat)<=2.4 && dy>=-0.05 && dy<=2.2){ removed++; by[pr.id]=(by[pr.id]||0)+1 } else keep.push(t) } pr.shape.indices=keep }
+console.log('removed',removed, JSON.stringify(by).slice(0,400)); fs.writeFileSync(p, JSON.stringify(c));

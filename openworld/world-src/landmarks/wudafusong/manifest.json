@@ -1,0 +1,527 @@
+{
+  "schemaVersion": "landmark-manifest-1",
+  "generatedAt": "2026-12-20T05:56:03.443Z",
+  "generatedBy": "scripts/landmark-import-batch2.mjs",
+  "id": "wudafusong",
+  "stationId": "wudafusong",
+  "order": 14,
+  "name": "五大夫松",
+  "nameEn": "Pines of the Five Grandees",
+  "englishName": "Pines of the Five Grandees",
+  "type": "古树",
+  "chapter": "中天云梯",
+  "area": "中天云梯",
+  "s": 7077.475871,
+  "status": "ready",
+  "audioZoneId": "audio.wudafusong",
+  "refs": {
+    "visual": "wudafusong",
+    "collision": "wudafusong",
+    "navigation": "wudafusong",
+    "gameplay": "wudafusong",
+    "audio": "wudafusong"
+  },
+  "anchor": {
+    "x": -1624.58,
+    "y": 914,
+    "z": -5710.39,
+    "yawDeg": 0,
+    "elevationM": 914,
+    "source": "inventory:anchor(=legacy-manifest-anchor)"
+  },
+  "stationAnchor": {
+    "s": 7077.475871,
+    "x": -1619.5952,
+    "y": 915.55,
+    "z": -5713.5583,
+    "elevationM": 914,
+    "yawDeg": 210.938,
+    "tx": -0.514,
+    "tz": -0.858,
+    "fullProfileRowIndex": 7415,
+    "fullProfileRowS": 7089.78,
+    "distanceToAnchorM": 5.906,
+    "insideWorldBounds": true,
+    "source": "world-src/route-stations.json station.s -> public/data/generated/full-profile.json (interpolated)",
+    "routeStationXZ": [
+      -1619.44,
+      -5713.08
+    ],
+    "routeStationSnapDistM": 5.8,
+    "routeStationXZAgreementM": 0.503,
+    "routeStationNote": "落在 b1-7375-switchback-bypass（arc s 7033.38–7137.77；source-s 7341–7475）末尾；最近当前走廊 s=7089.4，offsetCurrentM 0.11 m，同 s 处 offsetAtSM 0.50 m → high。snap 5.8 m。"
+  },
+  "navigation": {
+    "stationId": "wudafusong",
+    "routeId": "full",
+    "s": 7077.475871,
+    "entry": [
+      -1619.5952,
+      915.55,
+      -5713.5583
+    ],
+    "entryNodeId": 22246,
+    "entryNodeS": 7077.4,
+    "entryNodeDistanceM": 0.084
+  },
+  "bounds": {
+    "min": [
+      -1667.32,
+      912.21,
+      -5739.46
+    ],
+    "max": [
+      -1610.4,
+      934.75,
+      -5678.09
+    ],
+    "center": [
+      -1638.86,
+      923.48,
+      -5708.77
+    ],
+    "radiusM": 43.34,
+    "basis": "W49 site-first shifted LOD0 bbox (world coords)"
+  },
+  "boundsLocal": {
+    "min": [
+      -28.88,
+      -1.998,
+      -30.42
+    ],
+    "max": [
+      29.192,
+      20.755,
+      23.302
+    ]
+  },
+  "dimensionsM": [
+    58.07,
+    22.75,
+    53.72
+  ],
+  "lods": {
+    "lod0": {
+      "state": "ready",
+      "url": "landmarks/wudafusong/lod0.glb",
+      "bytes": 14002496,
+      "triangles": 75322,
+      "sha256": "d755bb785e21bb95",
+      "sha256Full": "d755bb785e21bb95d2bf3a974ee6678d5aaa409dd209b1f9189f9229887ae647",
+      "worldBaked": true,
+      "source": "legacy public/v2/world/wudafusong.lod0.glb (byte-identical copy)"
+    },
+    "lod1": {
+      "state": "ready",
+      "url": "landmarks/wudafusong/lod1.glb",
+      "bytes": 501532,
+      "triangles": 3402,
+      "sha256": "17d0a12e0ec72239",
+      "sha256Full": "17d0a12e0ec7223987f1d11d1b61228f8d74223ad4f0a08c72aa0dbb4654099b",
+      "worldBaked": true,
+      "source": "legacy public/v2/world/wudafusong.lod1.glb (byte-identical copy)"
+    },
+    "hlod": {
+      "state": "ready",
+      "url": "landmarks/wudafusong/hlod.glb",
+      "bytes": 387508,
+      "triangles": 1893,
+      "sha256": "ff7ef789e2648416",
+      "sha256Full": "ff7ef789e26484163c07e46926173df027358ce2fb4a9a426081d5489bbff0ac",
+      "worldBaked": true,
+      "kind": "hlod-vertex-cluster-massing",
+      "sourceLod": "lod1",
+      "cellM": 0.5,
+      "clusters": 1036,
+      "vertexColors": true,
+      "textures": 0,
+      "source": "scripts/pano-hlod-batch.mjs — 3D vertex clustering of the LOD1 vertex-colour proxy, per-face average vertex colour",
+      "note": "Far-distance massing proxy only (0.5 m cells; blocky). Built from the LOD1 proxy (single material + COLOR_0) rather than the full LOD0, because LOD0-level clustering leaves sparse floating triangles. Not loaded by the current landmarkRuntime (it loads lod0/lod1 only) — HLOD is contract/budget-complete, runtime wiring pending."
+    }
+  },
+  "collision": {
+    "state": "ready",
+    "url": "landmarks/wudafusong/collision.json",
+    "bytes": 1063193,
+    "sha256": "a45bccf715a4550f",
+    "sha256Full": "a45bccf715a4550f99e33d44a6e9146954a1589d2a3041f47f0b460bd0c0afdf",
+    "schemaVersion": "collider-proxy-v1",
+    "note": "W8 walkable collision (Daimiao-style, 2026-12-20): structure shell trimesh from world-baked lod0 (non-vegetation, area >= 0.02 m2, ground rect, vertical band -1.0..+4.5 m) + ground terrace trimesh + boundary walls + tree trunk cylinders (vegetation clusters). P1 2m any-top obstacle boxes removed. ESTIMATED, not surveyed.",
+    "ground": {
+      "kind": "route-following-heightfield-terrace",
+      "method": "h(x,z) = y of nearest full-profile centreline point (window-limited); 2 m grid trimesh",
+      "rect": [
+        -1669.32,
+        -1567.12,
+        -5757.374,
+        -5639.05
+      ],
+      "sRange": [
+        7013.379,
+        7102.476
+      ],
+      "cluster": "yunbuqiao+wudafusong",
+      "grid": [
+        42,
+        49
+      ],
+      "gridStepM": 2.5,
+      "triangles": 3936,
+      "groundProxies": 3,
+      "boundaryWalls": 64,
+      "gapHalfM": 4.5,
+      "wallUpM": 3,
+      "wallThicknessM": 0.3,
+      "corridorClampD": 5,
+      "corridorClampMarginM": 0.2,
+      "clampedVerts": 267,
+      "note": "estimated walkable terrace following route elevation, corridor-clamped below the route ramp; boundary walls stop walking off the edge; not surveyed"
+    },
+    "shell": {
+      "kind": "landmark-structure-shell-trimesh",
+      "source": "lod0",
+      "triangles": 2838,
+      "proxies": 2,
+      "areaMinM2": 0.02,
+      "bandDownM": 1,
+      "bandUpM": 4.5,
+      "vegetationExcluded": true,
+      "treeTrunkColliders": 84,
+      "excludedNodesByRegex": "/(vegetation|foliage|leafcard|needle|pine|shrub|trunk|cypress|tree|bamboo|flower|grass|herb)/i"
+    }
+  },
+  "views": [
+    {
+      "id": "arrival",
+      "role": "arrival",
+      "name": "到站视角 · 五松亭台地与松林 · 东南俯瞰（精选旧站机位）",
+      "position": [
+        -1605.58,
+        929.5,
+        -5687.89
+      ],
+      "lookAt": [
+        -1624.58,
+        916.2,
+        -5713.39
+      ],
+      "fovDeg": 50,
+      "source": "curated legacy layout.cameras[overview] via anchor+yaw (== legacy manifest camerasWorld)",
+      "derivation": {
+        "arrivalCameraId": "overview",
+        "stationDerivedEye": {
+          "s": 7089.855965,
+          "x": -1619.6,
+          "y": 915.14,
+          "z": -5713.56,
+          "lookAt": [
+            -1624.28,
+            917,
+            -5710.39
+          ],
+          "fovDeg": 55,
+          "eyeHeightM": 1.65
+        },
+        "reason": "P1 batch2 curated-arrival policy (same as batch1): the arrival view is a curated legacy world camera from the legacy manifest camerasWorld; the station-derived eye point is recorded as derivation.stationDerivedEye only (not used as the arrival camera)."
+      }
+    },
+    {
+      "id": "hero",
+      "role": "hero",
+      "name": "五大夫松 · 石坊与五松亭（东南望西北）",
+      "position": [
+        -1609.58,
+        922.8,
+        -5690.89
+      ],
+      "lookAt": [
+        -1624.28,
+        917,
+        -5710.39
+      ],
+      "fovDeg": 48,
+      "source": "legacy layout.cameras[hero] via anchor+yaw (== legacy manifest camerasWorld)"
+    }
+  ],
+  "legacyViews": [
+    {
+      "id": "hero",
+      "name": "五大夫松 · 石坊与五松亭（东南望西北）",
+      "position": [
+        -1609.58,
+        922.8,
+        -5690.89
+      ],
+      "lookAt": [
+        -1624.28,
+        917,
+        -5710.39
+      ],
+      "fovDeg": 48,
+      "source": "legacy layout.cameras via anchor+yaw (== camerasWorld)"
+    },
+    {
+      "id": "gate_detail",
+      "name": "五大夫松石坊与「五大夫松」额",
+      "position": [
+        -1621.98,
+        916,
+        -5697.59
+      ],
+      "lookAt": [
+        -1624.58,
+        916.7,
+        -5703.39
+      ],
+      "fovDeg": 42,
+      "source": "legacy layout.cameras via anchor+yaw (== camerasWorld)"
+    },
+    {
+      "id": "pines",
+      "name": "两株古松与五松亭",
+      "position": [
+        -1612.78,
+        918.6,
+        -5702.79
+      ],
+      "lookAt": [
+        -1619.38,
+        919,
+        -5710.99
+      ],
+      "fovDeg": 47,
+      "source": "legacy layout.cameras via anchor+yaw (== camerasWorld)"
+    },
+    {
+      "id": "hall",
+      "name": "五松亭正面",
+      "position": [
+        -1624.58,
+        918.3,
+        -5705.79
+      ],
+      "lookAt": [
+        -1624.58,
+        918.1,
+        -5716.89
+      ],
+      "fovDeg": 48,
+      "source": "legacy layout.cameras via anchor+yaw (== camerasWorld)"
+    },
+    {
+      "id": "overview",
+      "name": "五松亭台地与松林 · 东南俯瞰",
+      "position": [
+        -1605.58,
+        929.5,
+        -5687.89
+      ],
+      "lookAt": [
+        -1624.58,
+        916.2,
+        -5713.39
+      ],
+      "fovDeg": 50,
+      "source": "legacy layout.cameras via anchor+yaw (== camerasWorld)"
+    }
+  ],
+  "suggestedViewIds": [
+    "arrival",
+    "hero",
+    "gate_detail",
+    "pines",
+    "hall"
+  ],
+  "tourExtraViewIds": [
+    "gate_detail",
+    "pines",
+    "hall"
+  ],
+  "gameplay": {
+    "stampId": "stamp.d.wudafusong",
+    "stopId": "int.d.wudafusong.stop",
+    "storyId": "codex.d.station.wudafusong",
+    "sealInteractionId": "int.d.wudafusong.seal",
+    "stopDialogueId": "dlg.d.wudafusong.stop",
+    "regionId": "region.d.wudafusong",
+    "stageId": "stage.dmain.wudafusong",
+    "questId": "dmain.ch3.yunti",
+    "dialogueIds": [
+      "dlg.d.wudafusong.stop"
+    ],
+    "designLevel": true
+  },
+  "source": {
+    "inventoryId": "wudafusong",
+    "legacyHotspotId": "wudafusong",
+    "origin": "legacy site read-only import: public/v2/models/landmarks/wudafusong.glb (local coords) -> world-src/landmarks/wudafusong/source.glb; world LOD0/LOD1 copied byte-identically from legacy public/v2/world; anchor = legacy manifest anchor {\"x\":-1624.58,\"y\":914,\"z\":-5710.39,\"yawDeg\":0,\"elevationM\":914,\"source\":\"inventory:anchor(=legacy-manifest-anchor)\"}",
+    "inventoryPath": "world-src/panorama/landmark-inventory.json",
+    "inventoryState": "ready",
+    "inventoryStateReasons": [],
+    "legacyPlacement": "public/v2/data/world-placement.json#stops.wudafusong",
+    "legacyLayout": "public/v2/layout/wudafusong.json",
+    "legacyManifest": "public/v2/world/manifest.json#stops[id=wudafusong]",
+    "legacyModelPath": "public/v2/models/landmarks/wudafusong.glb",
+    "legacyModelBytes": 11393860,
+    "legacyModelSha256": "6a8dbcafc6257b1a92a2c1db53c2ca5c363dae2456f3bb09f252015ad869a7bc",
+    "legacyLod0Path": "public/v2/world/wudafusong.lod0.glb",
+    "legacyLod1Path": "public/v2/world/wudafusong.lod1.glb",
+    "ownerZone": "wudafusong",
+    "aliasOf": null,
+    "importedSource": "world-src/landmarks/wudafusong/source.glb",
+    "importScript": "scripts/landmark-import-batch2.mjs",
+    "readOnlyLegacy": true,
+    "generatedAt": "2026-12-20T05:56:03.443Z"
+  },
+  "license": {
+    "declared": "MIT",
+    "scope": "project-original procedural model + embedded procedural textures",
+    "evidence": [
+      "../LICENSE (MIT, Copyright (c) 2026 wangxule)",
+      "../docs/CREDITS.md §1: models/** = 本项目自建/程序生成 → MIT",
+      "legacy layout notes: 模型为程序化 bpy 生成，无外部模型/贴图"
+    ],
+    "status": "claimed-not-legally-reviewed — legacy docs claim MIT; re-verify before public release",
+    "thirdParty": "legacy reference photos are NOT part of the imported GLB and were not copied"
+  },
+  "anchorDecision": {
+    "anchorSource": "legacy world manifest anchor (== inventory anchor)",
+    "anchor": {
+      "x": -1624.58,
+      "y": 914,
+      "z": -5710.39,
+      "yawDeg": 0,
+      "elevationM": 914,
+      "source": "inventory:anchor(=legacy-manifest-anchor)"
+    },
+    "placementAnchor": {
+      "x": -1624.58,
+      "z": -5710.39,
+      "baseElevationM": 914,
+      "yawDeg": 0
+    },
+    "anchorMatchesPlacement": true,
+    "stationS": 7089.855965,
+    "stationPoint": [
+      -1619.595,
+      915.55,
+      -5713.558
+    ],
+    "stationAnchorDistanceM": 5.906,
+    "policy": "anchor = model placement anchor (NOT the station s point); stationAnchor is the current full-profile point at s and is used for the arrival eye.",
+    "note": "s is the post-P2 (task-98) arc-length value (+33.691069 for stations downstream of daimiao); no M9 warp applies to this station."
+  },
+  "anchorProvenance": {
+    "legacyManifestAnchor": null,
+    "placementAnchor": {
+      "x": -1624.58,
+      "z": -5710.39,
+      "baseElevationM": 914,
+      "yawDeg": 0
+    },
+    "currentStationS": 7089.855965,
+    "currentStationPoint": [
+      -1619.595,
+      915.55,
+      -5713.558
+    ],
+    "distanceAnchorToStationM": 5.906,
+    "stationInsideWorldBounds": true,
+    "note": "anchor unchanged from legacy placement; stationAnchor recomputed from post-P2 full-profile"
+  },
+  "budget": {
+    "targets": {
+      "lod0TrisMax": 200000,
+      "lod1TrisMax": 30000,
+      "hlodTrisMax": 2000,
+      "textureMaxDim": 2048
+    },
+    "actual": {
+      "lod0Triangles": 75322,
+      "lod1Triangles": 3402,
+      "hlodTriangles": 1893,
+      "textureMaxDimension": 1024,
+      "lod0Bytes": 10384128,
+      "lod1Bytes": 317796,
+      "collisionBytes": 1063193,
+      "obstacleBoxes": 0,
+      "imageBytes": 5071450,
+      "hlodBytes": 251004,
+      "groundProxies": 3,
+      "boundaryWalls": 64,
+      "structureShellProxies": 2,
+      "structureShellTriangles": 2838,
+      "treeTrunkColliders": 84
+    },
+    "violations": [],
+    "before": {
+      "status": "partial",
+      "lod0": {
+        "state": "ready",
+        "url": "landmarks/wudafusong/lod0.glb",
+        "bytes": 10384128,
+        "triangles": 75322,
+        "sha256": "fd648a215fca5979",
+        "sha256Full": "fd648a215fca597962fff365a941c9deec7755d55c8de870ece5dab37009caa4",
+        "worldBaked": true,
+        "source": "legacy public/v2/world/wudafusong.lod0.glb (byte-identical copy)"
+      },
+      "hlod": {
+        "state": "missing",
+        "url": null,
+        "bytes": null,
+        "triangles": null,
+        "sha256": null,
+        "sha256Full": null
+      }
+    },
+    "note": "task-103 (2026-12-20): HLOD 0 -> 1893 tris (<=2k, cellM 0.5) via scripts/pano-hlod-batch.mjs; LOD0 unchanged (75322 tris). budget.actual textureMaxDimension now measured (1024). Remaining violations: none."
+  },
+  "validation": {
+    "evidence": "evidence/panorama-p1-batch2-audit.json",
+    "ok": true,
+    "checks": null,
+    "failed": 0
+  },
+  "notes": [
+    "P1 batch2 import (task-102): legacy source copied byte-identically; legacy world-baked LOD0/LOD1 copied byte-identically; anchor transform validated against LOD0 bbox.",
+    "s = 7089.855965 is the post-P2 (task-98 arc-length reindex) station value; stationAnchor is sampled from the current full-profile at that s.",
+    "status=partial: lod0/lod1 ready; hlod missing; collision = estimated structure obstacle boxes (no ground slab).",
+    "views[] = arrival + hero (contract); legacyViews = all 5 legacy layout cameras transformed via anchor; tourExtraViewIds adds curated legacy views to the guided tour.",
+    "anchor.y === anchor.elevationM (world y is elevation); anchor is the model placement anchor, not stationAnchor.",
+    "task-103 LOD/HLOD batch (2026-12-20): hlod.glb added (hlod-vertex-cluster-massing from LOD1 proxy, 1893 tris, cellM 0.5, 251004 B, sha256 d0e20b6312b54410); status partial -> ready. Remaining budget: none. report docs/plans/PANORAMA-LOD-HLOD.md; evidence/pano-hlod-batch/.",
+    "task-105 P2 ground (2026-12-20): estimated nearest-centreline heightfield terrace (rect [-1669.32, -1567.12, -5757.374, -5639.05], grid 42x49 @ ~2 m, 3936 tris) + 64 convex boundary walls (4.5 m route gap zones); cluster yunbuqiao+wudafusong. Leaving the route lands on this terrace at route elevation; perimeter walls stop walking off the edge. Not surveyed. See docs/plans/PANORAMA-P2-GROUND.md.",
+    "task-109 rim fix: corridor clamp — grid vertices within 5 m of the route centreline capped to min(centreline y within D) - 0.2 m (267 verts), so the terrace never sits above the route ramp; fixes capsule stalls at s≈8040/8326/8472."
+  ],
+  "collisionSummary": {
+    "X0": -1658,
+    "Z0": -5744,
+    "X1": -1592,
+    "Z1": -5684,
+    "nx": 33,
+    "nz": 30,
+    "blockAbove": 914.8,
+    "blockAboveOffset": 0.8,
+    "trianglesTotal": 55670,
+    "trianglesAboveThreshold": 54858,
+    "blockedRaw": 536,
+    "carved": 76,
+    "blockedAfter": 460,
+    "obstacles": 42,
+    "proxies": 42,
+    "minRouteY": 896.7915789473684,
+    "bottom": 894.7915789473684,
+    "sRange": [
+      7050.148953265076,
+      7125.547957219438
+    ],
+    "w8Shell": {
+      "triangles": 2838,
+      "proxies": 2,
+      "treeTrunks": 84,
+      "droppedObstacleBoxes": 0
+    }
+  },
+  "lod0DistanceM": null,
+  "lod0DistanceReason": null
+}

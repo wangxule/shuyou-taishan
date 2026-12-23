@@ -1,0 +1,525 @@
+{
+  "schemaVersion": "landmark-manifest-1",
+  "generatedAt": "2026-12-20T05:32:58.009Z",
+  "generatedBy": "scripts/landmark-import-batch1.mjs",
+  "id": "guandimiao",
+  "stationId": "guandimiao",
+  "order": 3,
+  "name": "关帝庙",
+  "nameEn": "Guandi Temple",
+  "englishName": "Guandi Temple",
+  "type": "宫观",
+  "chapter": "山麓",
+  "area": "山麓",
+  "s": 1677.312876,
+  "status": "ready",
+  "audioZoneId": "audio.guandimiao",
+  "refs": {
+    "visual": "guandimiao",
+    "collision": "guandimiao",
+    "navigation": "guandimiao",
+    "gameplay": "guandimiao",
+    "audio": "guandimiao"
+  },
+  "anchor": {
+    "x": -222.1729,
+    "y": 229,
+    "z": -1572.7513,
+    "yawDeg": 0,
+    "elevationM": 229,
+    "source": "inventory:anchor(=legacy-manifest-anchor)"
+  },
+  "stationAnchor": {
+    "s": 1677.312876,
+    "x": -200.708,
+    "y": 229.44344,
+    "z": -1569.144,
+    "elevationM": 229,
+    "yawDeg": 170.398,
+    "tx": 0.165,
+    "tz": -0.986,
+    "fullProfileRowIndex": 1652,
+    "fullProfileRowS": 1682.335,
+    "distanceToAnchorM": 11.266,
+    "insideWorldBounds": true,
+    "source": "world-src/route-stations.json station.s -> public/data/generated/full-profile.json (interpolated)",
+    "routeStationXZ": [
+      -200.71,
+      -1569.14
+    ],
+    "routeStationSnapDistM": 11.3,
+    "routeStationXZAgreementM": 0.004,
+    "routeStationNote": "无 candidate 改线，offsetCurrentM 0.00 m。sourceS=1652.6 与 street route sMin=1652.6 重合（street 段起点；street 的 s 仍是 source-s 域，arc s=1682.937845 与它不同域）；snap 11.3 m。"
+  },
+  "navigation": {
+    "stationId": "guandimiao",
+    "routeId": "full",
+    "s": 1677.312876,
+    "entry": [
+      -200.708,
+      229.44344,
+      -1569.144
+    ],
+    "entryNodeId": 4960,
+    "entryNodeS": 1677.715,
+    "entryNodeDistanceM": 0.411
+  },
+  "bounds": {
+    "min": [
+      -251.1979,
+      228.6,
+      -1603.6413
+    ],
+    "max": [
+      -204.1729,
+      241.923,
+      -1545.7513
+    ],
+    "center": [
+      -227.6849,
+      235.262,
+      -1574.6963
+    ],
+    "radiusM": 37.882,
+    "basis": "world-baked LOD0 exact vertex bbox (world coords)"
+  },
+  "boundsLocal": {
+    "min": [
+      -29.025,
+      -0.4,
+      -30.89
+    ],
+    "max": [
+      18,
+      12.923,
+      27
+    ]
+  },
+  "dimensionsM": [
+    47.03,
+    13.32,
+    57.89
+  ],
+  "lods": {
+    "lod0": {
+      "state": "ready",
+      "url": "landmarks/guandimiao/lod0.glb",
+      "bytes": 13906072,
+      "triangles": 117954,
+      "sha256": "f52d97510cf910f4",
+      "sha256Full": "f52d97510cf910f42af229e35540683a9fc2057b2654c9313f58de56d821b62a",
+      "worldBaked": true,
+      "source": "legacy public/v2/world/guandimiao.lod0.glb (byte-identical copy) | W43 left-shift dx=-10.3529 dz=-1.7513"
+    },
+    "lod1": {
+      "state": "ready",
+      "url": "landmarks/guandimiao/lod1.glb",
+      "bytes": 2261368,
+      "triangles": 27136,
+      "sha256": "f171da2c7fb5861a",
+      "sha256Full": "f171da2c7fb5861a3d8284395c974dbbfe054b373f910ab7979b073a55f2fd7e",
+      "worldBaked": true,
+      "source": "legacy public/v2/world/guandimiao.lod1.glb (byte-identical copy) | W43 left-shift dx=-10.3529 dz=-1.7513"
+    },
+    "hlod": {
+      "state": "ready",
+      "url": "landmarks/guandimiao/hlod.glb",
+      "bytes": 239916,
+      "triangles": 1809,
+      "sha256": "025510786a90d39e",
+      "sha256Full": "025510786a90d39e41ea471d944f54291d1a1c8a34e8fabdd32b931a8ff3ff05",
+      "worldBaked": true,
+      "kind": "hlod-vertex-cluster-massing",
+      "sourceLod": "lod1",
+      "cellM": 1.5,
+      "clusters": 914,
+      "vertexColors": true,
+      "textures": 0,
+      "source": "scripts/pano-hlod-batch.mjs — 3D vertex clustering of the LOD1 vertex-colour proxy, per-face average vertex colour | W43 left-shift dx=-10.3529 dz=-1.7513",
+      "note": "Far-distance massing proxy only (1.5 m cells; blocky). Built from the LOD1 proxy (single material + COLOR_0) rather than the full LOD0, because LOD0-level clustering leaves sparse floating triangles. Not loaded by the current landmarkRuntime (it loads lod0/lod1 only) — HLOD is contract/budget-complete, runtime wiring pending."
+    }
+  },
+  "collision": {
+    "state": "ready",
+    "url": "landmarks/guandimiao/collision.json",
+    "bytes": 1672225,
+    "sha256": "2d0c0f8cdcf7ca62",
+    "sha256Full": "2d0c0f8cdcf7ca62c6dffe7bd7e4dc6cc9f9cb1a0e41e8f2ab25a314528b9757",
+    "schemaVersion": "collider-proxy-v1",
+    "note": "W8 walkable collision (Daimiao-style, 2026-12-20): structure shell trimesh from world-baked lod0 (non-vegetation, area >= 0.02 m2, ground rect, vertical band -1.0..+4.5 m) + ground terrace trimesh + boundary walls + tree trunk cylinders (vegetation clusters). P1 2m any-top obstacle boxes removed. ESTIMATED, not surveyed.",
+    "ground": {
+      "kind": "route-following-heightfield-terrace",
+      "method": "h(x,z) = y of nearest full-profile centreline point (window-limited); 2 m grid trimesh",
+      "rect": [
+        -221.29,
+        -178.72,
+        -1613.37,
+        -1524.6
+      ],
+      "sRange": [
+        1652.313,
+        1702.313
+      ],
+      "cluster": "guandimiao",
+      "grid": [
+        23,
+        46
+      ],
+      "gridStepM": 2,
+      "triangles": 1980,
+      "groundProxies": 2,
+      "boundaryWalls": 42,
+      "gapHalfM": 4.5,
+      "wallUpM": 3,
+      "wallThicknessM": 0.3,
+      "corridorClampD": 5,
+      "corridorClampMarginM": 0.2,
+      "clampedVerts": 244,
+      "note": "estimated walkable terrace following route elevation, corridor-clamped below the route ramp; boundary walls stop walking off the edge; not surveyed"
+    },
+    "shell": {
+      "kind": "landmark-structure-shell-trimesh",
+      "source": "lod0",
+      "triangles": 8235,
+      "proxies": 5,
+      "areaMinM2": 0.02,
+      "bandDownM": 1,
+      "bandUpM": 4.5,
+      "vegetationExcluded": true,
+      "treeTrunkColliders": 3,
+      "excludedNodesByRegex": "/(vegetation|foliage|leafcard|needle|pine|shrub|trunk|cypress|tree|bamboo|flower|grass|herb)/i"
+    }
+  },
+  "views": [
+    {
+      "id": "arrival",
+      "role": "arrival",
+      "name": "到站视角 · 关帝庙·西南俯瞰（精选旧站机位；站点点位眼高被挡）",
+      "position": [
+        -200.1729,
+        247,
+        -1547.7513
+      ],
+      "lookAt": [
+        -222.1729,
+        232,
+        -1577.7513
+      ],
+      "fovDeg": 50,
+      "source": "curated legacy layout.cameras[aerial] via anchor+yaw (P1 batch1 arrival; station-derived eye rejected)",
+      "derivation": {
+        "arrivalCameraId": "aerial",
+        "stationDerivedEye": {
+          "s": 1682.937845,
+          "x": -200.71,
+          "y": 230.65,
+          "z": -1569.14,
+          "lookAt": [
+            -211.82,
+            233.6,
+            -1558.2
+          ],
+          "fovDeg": 55,
+          "eyeHeightM": 1.65
+        },
+        "reason": "stationAnchor eye (s=1682.94) is beside the east red wall -> view blocked by wall in e2e screenshot"
+      }
+    },
+    {
+      "id": "hero",
+      "role": "hero",
+      "name": "关帝庙·山门与露台（南望北）",
+      "position": [
+        -220.5729,
+        234,
+        -1553.1513
+      ],
+      "lookAt": [
+        -222.1729,
+        233.6,
+        -1559.9513
+      ],
+      "fovDeg": 66,
+      "source": "legacy layout.cameras[hero] via anchor+yaw"
+    }
+  ],
+  "legacyViews": [
+    {
+      "id": "hero",
+      "name": "关帝庙·山门与露台（南望北）",
+      "position": [
+        -220.5729,
+        234,
+        -1553.1513
+      ],
+      "lookAt": [
+        -222.1729,
+        233.6,
+        -1559.9513
+      ],
+      "fovDeg": 66,
+      "source": "legacy layout.cameras via anchor+yaw"
+    },
+    {
+      "id": "gate",
+      "name": "山门·『關帝廟』匾与戏台",
+      "position": [
+        -226.7729,
+        234,
+        -1554.5513
+      ],
+      "lookAt": [
+        -222.1729,
+        233.4,
+        -1559.9513
+      ],
+      "fovDeg": 58,
+      "source": "legacy layout.cameras via anchor+yaw"
+    },
+    {
+      "id": "detail",
+      "name": "影壁·『神威巨鎮』",
+      "position": [
+        -221.3729,
+        232.2,
+        -1546.1513
+      ],
+      "lookAt": [
+        -222.1729,
+        231.8,
+        -1552.5513
+      ],
+      "fovDeg": 42,
+      "source": "legacy layout.cameras via anchor+yaw"
+    },
+    {
+      "id": "courtyard",
+      "name": "正殿·五脊硬山（越拜棚俯瞰）",
+      "position": [
+        -219.1729,
+        237.6,
+        -1577.2513
+      ],
+      "lookAt": [
+        -222.1729,
+        233.8,
+        -1588.3513
+      ],
+      "fovDeg": 52,
+      "source": "legacy layout.cameras via anchor+yaw"
+    },
+    {
+      "id": "aerial",
+      "name": "关帝庙·西南俯瞰",
+      "position": [
+        -200.1729,
+        247,
+        -1547.7513
+      ],
+      "lookAt": [
+        -222.1729,
+        232,
+        -1577.7513
+      ],
+      "fovDeg": 50,
+      "source": "legacy layout.cameras via anchor+yaw"
+    }
+  ],
+  "suggestedViewIds": [
+    "arrival",
+    "hero",
+    "gate",
+    "detail",
+    "courtyard"
+  ],
+  "tourExtraViewIds": [
+    "gate",
+    "detail",
+    "courtyard"
+  ],
+  "gameplay": {
+    "stampId": "stamp.d.guandimiao",
+    "stopId": "int.d.guandimiao.stop",
+    "storyId": "codex.d.station.guandimiao",
+    "sealInteractionId": "int.d.guandimiao.seal",
+    "stopDialogueId": "dlg.d.guandimiao.stop",
+    "regionId": "region.d.guandimiao",
+    "stageId": "stage.dmain.guandimiao",
+    "questId": "dmain.ch1.shanlu",
+    "dialogueIds": [
+      "dlg.d.guandimiao.stop"
+    ],
+    "designLevel": true
+  },
+  "source": {
+    "inventoryId": "guandimiao",
+    "legacyHotspotId": "guandimiao",
+    "origin": "legacy site read-only import: public/v2/models/landmarks/guandimiao.glb (local coords) -> world-src/landmarks/guandimiao/source.glb; world LOD0/LOD1 copied byte-identically from legacy public/v2/world; anchor = legacy manifest anchor {\"x\":-211.82,\"y\":229,\"z\":-1571,\"yawDeg\":0,\"elevationM\":229,\"source\":\"inventory:anchor(=legacy-manifest-anchor)\"}",
+    "inventoryPath": "world-src/panorama/landmark-inventory.json",
+    "inventoryState": "ready",
+    "inventoryStateReasons": [],
+    "legacyPlacement": "public/v2/data/world-placement.json#stops.guandimiao",
+    "legacyLayout": "public/v2/layout/guandimiao.json",
+    "legacyManifest": "public/v2/world/manifest.json#stops[id=guandimiao]",
+    "legacyModelPath": "public/v2/models/landmarks/guandimiao.glb",
+    "legacyModelBytes": 13809196,
+    "legacyModelSha256": "f2ce6b29e3553688f5ab1816b683138d74d4acf5295690013f3dd7ce778a9302",
+    "legacyLod0Path": "public/v2/world/guandimiao.lod0.glb",
+    "legacyLod1Path": "public/v2/world/guandimiao.lod1.glb",
+    "ownerZone": "guandimiao",
+    "aliasOf": null,
+    "importedSource": "world-src/landmarks/guandimiao/source.glb",
+    "importScript": "scripts/landmark-import-batch1.mjs",
+    "readOnlyLegacy": true,
+    "generatedAt": "2026-12-20T05:32:58.009Z"
+  },
+  "license": {
+    "declared": "MIT",
+    "scope": "project-original procedural model + embedded procedural textures",
+    "evidence": [
+      "../LICENSE (MIT, Copyright (c) 2026 wangxule)",
+      "../docs/CREDITS.md §1: models/** = 本项目自建/程序生成 → MIT",
+      "legacy layout notes: 模型为程序化 bpy 生成，无外部模型/贴图"
+    ],
+    "status": "claimed-not-legally-reviewed — legacy docs claim MIT; re-verify before public release",
+    "thirdParty": "legacy reference photos are NOT part of the imported GLB and were not copied"
+  },
+  "anchorDecision": {
+    "anchorSource": "legacy world manifest anchor (== inventory anchor)",
+    "anchor": {
+      "x": -222.1729,
+      "y": 229,
+      "z": -1572.7513,
+      "yawDeg": 0,
+      "elevationM": 229,
+      "source": "inventory:anchor(=legacy-manifest-anchor)"
+    },
+    "placementAnchor": {
+      "x": -222.1729,
+      "z": -1572.7513,
+      "baseElevationM": 229,
+      "yawDeg": 0
+    },
+    "anchorMatchesPlacement": true,
+    "stationS": 1682.937845,
+    "stationPoint": [
+      -200.708,
+      229.44344,
+      -1569.144
+    ],
+    "stationAnchorDistanceM": 11.266,
+    "policy": "anchor = model placement anchor (NOT the station s point); stationAnchor is the current full-profile point at s and is used for the arrival eye.",
+    "note": "s is the post-P2 (task-98) arc-length value (+33.691069 for stations downstream of daimiao); no M9 warp applies to this station."
+  },
+  "anchorProvenance": {
+    "legacyManifestAnchor": null,
+    "placementAnchor": {
+      "x": -222.1729,
+      "z": -1572.7513,
+      "baseElevationM": 229,
+      "yawDeg": 0
+    },
+    "currentStationS": 1682.937845,
+    "currentStationPoint": [
+      -200.708,
+      229.44344,
+      -1569.144
+    ],
+    "distanceAnchorToStationM": 11.266,
+    "stationInsideWorldBounds": true,
+    "note": "anchor unchanged from legacy placement; stationAnchor recomputed from post-P2 full-profile"
+  },
+  "budget": {
+    "targets": {
+      "lod0TrisMax": 200000,
+      "lod1TrisMax": 30000,
+      "hlodTrisMax": 2000,
+      "textureMaxDim": 2048
+    },
+    "actual": {
+      "lod0Triangles": 117954,
+      "lod1Triangles": 27136,
+      "hlodTriangles": 1809,
+      "textureMaxDimension": 1024,
+      "lod0Bytes": 13923464,
+      "lod1Bytes": 2261496,
+      "collisionBytes": 1672225,
+      "obstacleBoxes": 0,
+      "imageBytes": 5945203,
+      "hlodBytes": 239920,
+      "groundProxies": 2,
+      "boundaryWalls": 42,
+      "structureShellProxies": 5,
+      "structureShellTriangles": 8235,
+      "treeTrunkColliders": 3
+    },
+    "violations": [],
+    "before": {
+      "status": "partial",
+      "lod0": {
+        "state": "ready",
+        "url": "landmarks/guandimiao/lod0.glb",
+        "bytes": 13923464,
+        "triangles": 117954,
+        "sha256": "5aa34a23db4c61fe",
+        "sha256Full": "5aa34a23db4c61feb78bb70ee3f6ca1ce74774b101b0df47c4f7205153c9a970",
+        "worldBaked": true,
+        "source": "legacy public/v2/world/guandimiao.lod0.glb (byte-identical copy)"
+      },
+      "hlod": {
+        "state": "missing",
+        "url": null,
+        "bytes": null,
+        "triangles": null,
+        "sha256": null,
+        "sha256Full": null
+      }
+    },
+    "note": "task-103 (2026-12-20): HLOD 0 -> 1809 tris (<=2k, cellM 1.5) via scripts/pano-hlod-batch.mjs; LOD0 unchanged (117954 tris). budget.actual textureMaxDimension now measured (1024). Remaining violations: none."
+  },
+  "validation": {
+    "evidence": "evidence/panorama-p1-batch1-audit.json",
+    "ok": true,
+    "checks": null,
+    "failed": 0
+  },
+  "notes": [
+    "P1 batch1 import (task-100): legacy source copied byte-identically; legacy world-baked LOD0/LOD1 copied byte-identically; anchor transform validated against LOD0 bbox.",
+    "s = 1682.937845 is the post-P2 (task-98 arc-length reindex) station value; stationAnchor is sampled from the current full-profile at that s.",
+    "status=partial: lod0/lod1 ready; hlod missing; collision = estimated structure obstacle boxes (no ground slab).",
+    "views[] = arrival + hero (contract); legacyViews = all 5 legacy layout cameras transformed via anchor; tourExtraViewIds adds curated legacy views to the guided tour.",
+    "anchor.y === anchor.elevationM (world y is elevation); anchor is the model placement anchor, not stationAnchor.",
+    "task-103 LOD/HLOD batch (2026-12-20): hlod.glb added (hlod-vertex-cluster-massing from LOD1 proxy, 1809 tris, cellM 1.5, 239920 B, sha256 a14d048070ff6500); status partial -> ready. Remaining budget: none. report docs/plans/PANORAMA-LOD-HLOD.md; evidence/pano-hlod-batch/.",
+    "task-105 P2 ground (2026-12-20): estimated nearest-centreline heightfield terrace (rect [-221.29, -178.72, -1613.37, -1524.6], grid 23x46 @ ~2 m, 1980 tris) + 42 convex boundary walls (4.5 m route gap zones); cluster guandimiao. Leaving the route lands on this terrace at route elevation; perimeter walls stop walking off the edge. Not surveyed. See docs/plans/PANORAMA-P2-GROUND.md.",
+    "task-109 rim fix: corridor clamp — grid vertices within 5 m of the route centreline capped to min(centreline y within D) - 0.2 m (244 verts), so the terrace never sits above the route ramp; fixes capsule stalls at s≈8040/8326/8472."
+  ],
+  "collisionSummary": {
+    "X0": -244,
+    "Z0": -1606,
+    "X1": -190,
+    "Z1": -1540,
+    "nx": 27,
+    "nz": 33,
+    "blockAbove": 229.8,
+    "blockAboveOffset": 0.8,
+    "trianglesTotal": 100038,
+    "trianglesAboveThreshold": 94686,
+    "blockedRaw": 304,
+    "carved": 46,
+    "blockedAfter": 258,
+    "obstacles": 23,
+    "proxies": 23,
+    "minRouteY": 226.69,
+    "bottom": 224.69,
+    "sRange": [
+      1647.937845,
+      1717.937845
+    ],
+    "w8Shell": {
+      "triangles": 8235,
+      "proxies": 5,
+      "treeTrunks": 3,
+      "droppedObstacleBoxes": 0
+    }
+  }
+}

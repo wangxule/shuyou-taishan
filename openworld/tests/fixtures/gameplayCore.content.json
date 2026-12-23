@@ -1,0 +1,771 @@
+{
+  "$comment": "Test fixture for tests/unit/gameplayCore.test.mjs (design-level sample content, NOT production copy).",
+  "items": [
+    {
+      "id": "item.stampbook",
+      "name": "通关文牒",
+      "description": "红门街市各站盖印用的折页。",
+      "category": "quest"
+    },
+    {
+      "id": "item.tea",
+      "name": "女儿茶",
+      "description": "泰山向阳坡的一芽一叶，回甘最久。",
+      "category": "consumable",
+      "price": 8
+    },
+    {
+      "id": "item.postcard",
+      "name": "红门明信片",
+      "description": "印着红门宫山门的明信片。",
+      "category": "souvenir",
+      "price": 3
+    }
+  ],
+  "codex": [
+    {
+      "id": "codex.guanmiao",
+      "name": "关帝庙",
+      "description": "关帝庙位于泰山南麓，是登山御道的起点之一。",
+      "category": "place"
+    },
+    {
+      "id": "codex.hongmen",
+      "name": "红门宫",
+      "description": "红门宫在一天门之上，是红门街市的标志。",
+      "category": "place"
+    },
+    {
+      "id": "codex.yitianmen",
+      "name": "一天门",
+      "description": "一天门坊为登山御道上的第一道坊。",
+      "category": "place"
+    },
+    {
+      "id": "codex.tea",
+      "name": "泰山女儿茶",
+      "description": "泰山向阳坡出产的女儿茶，一芽一叶，回甘最久。",
+      "category": "culture"
+    },
+    {
+      "id": "codex.dawn",
+      "name": "日观峰日出",
+      "description": "日观峰为岱顶观日出的去处。",
+      "category": "nature"
+    }
+  ],
+  "stamps": [
+    {
+      "id": "stamp.guanmiao",
+      "name": "关帝庙印",
+      "stationId": "station.guanmiao",
+      "s": 12,
+      "codexId": "codex.guanmiao"
+    },
+    {
+      "id": "stamp.hongmen",
+      "name": "红门宫印",
+      "stationId": "station.hongmen",
+      "s": 244.9,
+      "codexId": "codex.hongmen"
+    },
+    {
+      "id": "stamp.yitianmen",
+      "name": "一天门印",
+      "stationId": "station.yitianmen",
+      "s": 120,
+      "codexId": "codex.yitianmen"
+    }
+  ],
+  "quests": [
+    {
+      "id": "main.dayclimb",
+      "title": "一日登顶",
+      "chapter": "第一章 · 山门",
+      "description": "从关帝庙晨钟走到红门街市，再等一场日出。",
+      "autoStart": true,
+      "onStart": [
+        {
+          "type": "setFlag",
+          "id": "main.started"
+        },
+        {
+          "type": "giveItem",
+          "id": "item.stampbook",
+          "count": 1
+        }
+      ],
+      "stages": [
+        {
+          "id": "stage.gate",
+          "title": "入山",
+          "objectives": [
+            {
+              "id": "o.talk.guanmiao",
+              "kind": "talk",
+              "target": "npc.guanmiao",
+              "description": "向关帝庙守门人问路"
+            },
+            {
+              "id": "o.stamp.guanmiao",
+              "kind": "interact",
+              "target": "int.guanmiao.stamp",
+              "description": "在关帝庙盖上第一枚印章"
+            },
+            {
+              "id": "o.photo.guanmiao",
+              "kind": "photo",
+              "target": "photo.guanmiao",
+              "optional": true,
+              "description": "在关帝庙山门前留影"
+            }
+          ],
+          "onEnter": [
+            {
+              "type": "addCounter",
+              "id": "main.stage.entered",
+              "count": 1
+            }
+          ],
+          "onComplete": [
+            {
+              "type": "setFlag",
+              "id": "main.gate.done"
+            }
+          ]
+        },
+        {
+          "id": "stage.market",
+          "title": "红门街市",
+          "objectives": [
+            {
+              "id": "o.reach.hongmen",
+              "kind": "reach",
+              "target": "station.hongmen",
+              "description": "走到红门街市"
+            },
+            {
+              "id": "o.collect.tea",
+              "kind": "collect",
+              "target": "item.tea",
+              "count": 2,
+              "description": "讨两碗女儿茶"
+            },
+            {
+              "id": "o.talk.tea",
+              "kind": "talk",
+              "target": "npc.tea",
+              "optional": true,
+              "description": "和茶肆老板聊聊"
+            }
+          ],
+          "onEnter": [
+            {
+              "type": "setFlag",
+              "id": "main.market.entered"
+            },
+            {
+              "type": "setFlag",
+              "id": "side.tea.available"
+            }
+          ],
+          "onComplete": [
+            {
+              "type": "giveItem",
+              "id": "item.postcard",
+              "count": 1
+            },
+            {
+              "type": "setFlag",
+              "id": "main.market.done"
+            }
+          ]
+        },
+        {
+          "id": "stage.dawn",
+          "title": "等一场日出",
+          "objectives": [
+            {
+              "id": "o.time.dawn",
+              "kind": "time",
+              "target": "05:30",
+              "description": "在日观峰等到 05:30 的日出"
+            }
+          ],
+          "onEnter": [
+            {
+              "type": "setFlag",
+              "id": "main.dawn.waiting"
+            }
+          ],
+          "onComplete": [
+            {
+              "type": "unlockCodex",
+              "id": "codex.dawn"
+            }
+          ]
+        }
+      ],
+      "onComplete": [
+        {
+          "type": "setFlag",
+          "id": "main.completed"
+        },
+        {
+          "type": "addCounter",
+          "id": "main.completions",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "side.tea",
+      "title": "一壶女儿的茶",
+      "chapter": "支线",
+      "description": "替茶肆老板把一壶女儿茶送到一天门坊的货郎手里。",
+      "onStart": [
+        {
+          "type": "setFlag",
+          "id": "side.tea.started"
+        }
+      ],
+      "stages": [
+        {
+          "id": "stage.deliver",
+          "title": "送茶",
+          "objectives": [
+            {
+              "id": "o.side.collect.tea",
+              "kind": "collect",
+              "target": "item.tea",
+              "description": "带上一壶女儿茶"
+            },
+            {
+              "id": "o.side.reach.yitianmen",
+              "kind": "reach",
+              "target": "station.yitianmen",
+              "description": "走到一天门坊"
+            },
+            {
+              "id": "o.side.talk.porter",
+              "kind": "talk",
+              "target": "npc.porter",
+              "description": "把茶交给一天门货郎"
+            }
+          ],
+          "onEnter": [
+            {
+              "type": "setFlag",
+              "id": "side.tea.deliver.entered"
+            }
+          ],
+          "onComplete": [
+            {
+              "type": "setFlag",
+              "id": "side.tea.delivered"
+            },
+            {
+              "type": "giveItem",
+              "id": "item.postcard",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "id": "stage.report",
+          "title": "回话",
+          "objectives": [
+            {
+              "id": "o.side.talk.tea",
+              "kind": "talk",
+              "target": "npc.tea",
+              "description": "回茶肆告诉老板"
+            }
+          ],
+          "onComplete": [
+            {
+              "type": "unlockCodex",
+              "id": "codex.tea"
+            },
+            {
+              "type": "setFlag",
+              "id": "side.tea.done"
+            }
+          ]
+        }
+      ],
+      "onComplete": [
+        {
+          "type": "setFlag",
+          "id": "side.tea.completed"
+        },
+        {
+          "type": "addCounter",
+          "id": "side.tea.completions",
+          "count": 1
+        }
+      ]
+    }
+  ],
+  "dialogues": [
+    {
+      "id": "dlg.guanmiao",
+      "start": "greet",
+      "npc": "npc.guanmiao",
+      "onEnd": [
+        {
+          "type": "setFlag",
+          "id": "dlg.guanmiao.done"
+        },
+        {
+          "type": "addCounter",
+          "id": "talks.guanmiao",
+          "count": 1
+        }
+      ],
+      "nodes": [
+        {
+          "id": "greet",
+          "speaker": "关帝庙守门人",
+          "text": "客官请了。上山之前，可先在殿前盖一枚关帝庙的印。",
+          "textKey": "dlg.guanmiao.greet",
+          "choices": [
+            {
+              "id": "ask_way",
+              "text": "上山怎么走？",
+              "next": "way"
+            },
+            {
+              "id": "ask_stamp",
+              "text": "请指点盖印处。",
+              "conditions": [
+                {
+                  "type": "item",
+                  "id": "item.stampbook",
+                  "min": 1
+                }
+              ],
+              "next": "stamp_info",
+              "hint": "需要先拿到通关文牒"
+            },
+            {
+              "id": "leave",
+              "text": "告辞。"
+            }
+          ]
+        },
+        {
+          "id": "way",
+          "speaker": "关帝庙守门人",
+          "text": "出庙门沿御道东行，过了红门宫，便是登山正道。",
+          "next": "way_more"
+        },
+        {
+          "id": "way_more",
+          "speaker": "关帝庙守门人",
+          "text": "街市上茶肆、煎饼摊、印章铺一应俱全，莫要错过。",
+          "next": "greet"
+        },
+        {
+          "id": "stamp_info",
+          "speaker": "关帝庙守门人",
+          "text": "文牒给我看看……好。殿前石台上就是关帝庙印。",
+          "next": "greet"
+        }
+      ]
+    },
+    {
+      "id": "dlg.tea",
+      "start": "root",
+      "npc": "npc.tea",
+      "nodes": [
+        {
+          "id": "root",
+          "speaker": "茶肆老板",
+          "text": "上山之前，喝碗热茶再走？",
+          "choices": [
+            {
+              "id": "buy_tea",
+              "text": "来一碗女儿茶。",
+              "effects": [
+                {
+                  "type": "giveItem",
+                  "id": "item.tea",
+                  "count": 1
+                }
+              ],
+              "next": "served"
+            },
+            {
+              "id": "accept_side",
+              "text": "老板，可有要帮忙的？",
+              "conditions": [
+                {
+                  "type": "flag",
+                  "id": "side.tea.available"
+                },
+                {
+                  "type": "quest",
+                  "questId": "side.tea",
+                  "status": "notStarted"
+                }
+              ],
+              "effects": [
+                {
+                  "type": "startQuest",
+                  "questId": "side.tea"
+                }
+              ],
+              "next": "side_offer"
+            },
+            {
+              "id": "ask_lore",
+              "text": "这茶有什么讲究？",
+              "next": "lore"
+            },
+            {
+              "id": "leave",
+              "text": "改日再来。"
+            }
+          ]
+        },
+        {
+          "id": "served",
+          "speaker": "茶肆老板",
+          "text": "茶给您续在竹筒里，路上慢慢喝。",
+          "next": "root"
+        },
+        {
+          "id": "lore",
+          "speaker": "茶肆老板",
+          "text": "女儿茶采自泰山向阳坡，一芽一叶，回甘最久。",
+          "next": "root"
+        },
+        {
+          "id": "side_offer",
+          "speaker": "茶肆老板",
+          "text": "帮我把这壶茶送到一天门坊的货郎手里，可好？",
+          "next": "root"
+        }
+      ]
+    },
+    {
+      "id": "dlg.tea.thanks",
+      "start": "thanks",
+      "npc": "npc.tea",
+      "nodes": [
+        {
+          "id": "thanks",
+          "speaker": "茶肆老板",
+          "text": "茶送到了？多谢你。这枚明信片送你。",
+          "conditions": [
+            {
+              "type": "quest",
+              "questId": "side.tea",
+              "status": "completed"
+            }
+          ],
+          "fallback": "default",
+          "effects": [
+            {
+              "type": "giveItem",
+              "id": "item.postcard",
+              "count": 1
+            }
+          ],
+          "choices": [
+            {
+              "id": "close",
+              "text": "不客气。"
+            }
+          ]
+        },
+        {
+          "id": "default",
+          "speaker": "茶肆老板",
+          "text": "客官先忙，改日再聊。",
+          "choices": [
+            {
+              "id": "close",
+              "text": "再会。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dlg.porter",
+      "start": "greet",
+      "npc": "npc.porter",
+      "nodes": [
+        {
+          "id": "greet",
+          "speaker": "一天门货郎",
+          "text": "这位客官，是茶肆老板托你来的？",
+          "choices": [
+            {
+              "id": "deliver",
+              "text": "正是，茶给您送到了。",
+              "conditions": [
+                {
+                  "type": "item",
+                  "id": "item.tea",
+                  "min": 1
+                }
+              ],
+              "effects": [
+                {
+                  "type": "takeItem",
+                  "id": "item.tea",
+                  "count": 1
+                },
+                {
+                  "type": "setFlag",
+                  "id": "porter.received"
+                }
+              ],
+              "next": "received"
+            },
+            {
+              "id": "later",
+              "text": "还没准备好。"
+            }
+          ]
+        },
+        {
+          "id": "received",
+          "speaker": "一天门货郎",
+          "text": "好茶！替我谢过老板。",
+          "next": "thanks"
+        },
+        {
+          "id": "thanks",
+          "speaker": "一天门货郎",
+          "text": "一天门这枚印，也请收好。",
+          "next": "farewell"
+        },
+        {
+          "id": "farewell",
+          "speaker": "一天门货郎",
+          "text": "上山路滑，慢些走。"
+        }
+      ]
+    }
+  ],
+  "interactions": [
+    {
+      "id": "int.guanmiao.talk",
+      "kind": "talk",
+      "label": "关帝庙守门人",
+      "prompt": "询问",
+      "s": 12,
+      "radiusM": 3,
+      "dialogue": "dlg.guanmiao"
+    },
+    {
+      "id": "int.guanmiao.stamp",
+      "kind": "stamp",
+      "label": "关帝庙印章",
+      "prompt": "盖章",
+      "s": 14,
+      "radiusM": 2,
+      "conditions": [
+        {
+          "type": "item",
+          "id": "item.stampbook",
+          "min": 1
+        }
+      ],
+      "disabledHint": "还没有通关文牒",
+      "effects": [
+        {
+          "type": "addStamp",
+          "id": "stamp.guanmiao"
+        },
+        {
+          "type": "unlockCodex",
+          "id": "codex.guanmiao"
+        }
+      ],
+      "once": true
+    },
+    {
+      "id": "int.guanmiao.photo",
+      "kind": "photo",
+      "label": "关帝庙山门",
+      "prompt": "拍照",
+      "s": 11,
+      "radiusM": 4,
+      "effects": [
+        {
+          "type": "setFlag",
+          "id": "photo.guanmiao.taken"
+        }
+      ]
+    },
+    {
+      "id": "int.tea.talk",
+      "kind": "talk",
+      "label": "茶肆老板",
+      "s": 180,
+      "radiusM": 3,
+      "conditions": [
+        {
+          "type": "flag",
+          "id": "dlg.guanmiao.done"
+        }
+      ],
+      "disabledHint": "先去和关帝庙守门人说句话",
+      "dialogue": "dlg.tea"
+    },
+    {
+      "id": "int.tea.thanks",
+      "kind": "talk",
+      "label": "茶肆老板 · 道谢",
+      "s": 180,
+      "radiusM": 3,
+      "conditions": [
+        {
+          "type": "quest",
+          "questId": "side.tea",
+          "status": "completed"
+        }
+      ],
+      "dialogue": "dlg.tea.thanks"
+    },
+    {
+      "id": "int.porter.talk",
+      "kind": "talk",
+      "label": "一天门货郎",
+      "s": 120,
+      "radiusM": 3,
+      "conditions": [
+        {
+          "type": "quest",
+          "questId": "side.tea",
+          "status": "active"
+        }
+      ],
+      "disabledHint": "先接下茶肆老板的托付",
+      "dialogue": "dlg.porter"
+    },
+    {
+      "id": "int.hongmen.stamp",
+      "kind": "stamp",
+      "label": "红门宫印章",
+      "s": 244.9,
+      "radiusM": 2,
+      "conditions": [
+        {
+          "type": "stamp",
+          "id": "stamp.guanmiao"
+        }
+      ],
+      "disabledHint": "先盖关帝庙印",
+      "effects": [
+        {
+          "type": "addStamp",
+          "id": "stamp.hongmen"
+        },
+        {
+          "type": "unlockCodex",
+          "id": "codex.hongmen"
+        }
+      ],
+      "once": true
+    },
+    {
+      "id": "int.yitianmen.stamp",
+      "kind": "stamp",
+      "label": "一天门印章",
+      "s": 120,
+      "radiusM": 2,
+      "conditions": [
+        {
+          "type": "stamp",
+          "id": "stamp.hongmen"
+        }
+      ],
+      "disabledHint": "先盖红门宫印",
+      "effects": [
+        {
+          "type": "addStamp",
+          "id": "stamp.yitianmen"
+        },
+        {
+          "type": "unlockCodex",
+          "id": "codex.yitianmen"
+        }
+      ],
+      "once": true
+    },
+    {
+      "id": "int.guanmiao.incense",
+      "kind": "inspect",
+      "label": "殿前香炉",
+      "prompt": "上香",
+      "s": 13,
+      "radiusM": 2,
+      "cooldownSec": 30,
+      "effects": [
+        {
+          "type": "addCounter",
+          "id": "incense.burned",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "int.guanmiao.donate",
+      "kind": "use",
+      "label": "功德箱",
+      "s": 13.5,
+      "radiusM": 1.5,
+      "once": true,
+      "effects": [
+        {
+          "type": "addCounter",
+          "id": "donations",
+          "count": 1
+        },
+        {
+          "type": "setFlag",
+          "id": "donated"
+        }
+      ]
+    },
+    {
+      "id": "int.locked",
+      "kind": "use",
+      "label": "上锁的偏殿",
+      "conditions": [
+        {
+          "type": "flag",
+          "id": "never.opened"
+        }
+      ],
+      "disabledHint": "殿门锁着"
+    },
+    {
+      "id": "int.dawn.wait",
+      "kind": "use",
+      "label": "日观峰观景台",
+      "s": 9000,
+      "radiusM": 3,
+      "conditions": [
+        {
+          "type": "time",
+          "from": "04:30",
+          "to": "06:00"
+        }
+      ],
+      "disabledHint": "天还没亮",
+      "effects": [
+        {
+          "type": "setFlag",
+          "id": "dawn.watched"
+        }
+      ]
+    }
+  ]
+}

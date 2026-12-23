@@ -1,0 +1,94 @@
+/* F PWA (task-85) — offline chapter panel, banner, update toast. Prefix pwa- to avoid collisions. */
+
+#pwa-root { font-family: ui-sans-serif, system-ui, "PingFang SC", "Microsoft YaHei", sans-serif; }
+
+.pwa-layer {
+  position: fixed; inset: 0; z-index: 70; display: grid; place-items: center; padding: 24px;
+  background: rgba(3, 8, 12, .76); backdrop-filter: blur(6px);
+}
+.pwa-panel {
+  width: min(780px, 100%); max-height: min(88vh, 760px); overflow: auto;
+  background: #0c1a21; color: #f3ead6; border: 1px solid rgba(231, 189, 112, .45);
+  border-top: 2px solid var(--gold, #e7bd70); box-shadow: 0 28px 90px rgba(0, 0, 0, .62);
+  padding: 22px 26px 16px; outline: none;
+}
+.pwa-panel-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+.pwa-eyebrow { font-size: 9px; letter-spacing: .2em; color: var(--gold, #e7bd70); font-weight: 650; }
+.pwa-panel h2 { font: 500 28px/1.25 "Noto Serif SC", "Songti SC", serif; margin: 5px 0 8px; letter-spacing: .08em; }
+.pwa-panel h3 { font: 500 15px/1.4 "Noto Serif SC", "Songti SC", serif; margin: 0; letter-spacing: .06em; color: #f7ebd2; }
+.pwa-meta { margin: 8px 0; color: rgba(240, 231, 212, .66); font-size: 11px; line-height: 1.75; }
+.pwa-note { margin: 6px 0; color: rgba(240, 231, 212, .56); font-size: 11px; line-height: 1.7; }
+.pwa-section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-top: 14px; }
+.pwa-badge {
+  border: 1px solid rgba(231, 189, 112, .42); color: #f2d897; background: rgba(231, 189, 112, .08);
+  font-size: 10px; padding: 3px 8px; letter-spacing: .05em; white-space: nowrap;
+}
+.pwa-chapters { list-style: none; margin: 10px 0 8px; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.pwa-chapter {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  border: 1px solid rgba(238, 222, 190, .16); background: rgba(255, 255, 255, .025);
+  padding: 10px 13px;
+}
+.pwa-chapter[data-pwa-state="cached"] { border-color: rgba(132, 207, 167, .42); background: rgba(80, 158, 120, .07); }
+.pwa-chapter[data-pwa-state="downloading"] { border-color: rgba(231, 189, 112, .55); }
+.pwa-chapter[data-pwa-state="error"] { border-color: rgba(238, 142, 110, .5); }
+.pwa-chapter-info { display: flex; flex-direction: column; gap: 3px; min-width: 190px; flex: 1; }
+.pwa-chapter-title { font: 500 18px/1.35 "Noto Serif SC", "Songti SC", serif; letter-spacing: .04em; }
+.pwa-chapter-sub { color: rgba(240, 231, 212, .58); font-size: 11px; }
+.pwa-chapter-side { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; justify-content: flex-end; }
+.pwa-chapter-status { font-size: 11px; min-width: 62px; text-align: right; color: rgba(240, 231, 212, .58); }
+.pwa-chapter-status[data-state="cached"] { color: #a6e3c1; }
+.pwa-chapter-status[data-state="downloading"] { color: #f2d897; }
+.pwa-chapter-status[data-state="error"] { color: #f0a68e; }
+
+.pwa-btn {
+  border: 1px solid rgba(238, 222, 190, .34); background: rgba(8, 16, 22, .62); color: #f2e5ce;
+  padding: 6px 12px; font-size: 11px; line-height: 1.5; cursor: pointer; border-radius: 2px;
+}
+.pwa-btn:hover:not(:disabled) { border-color: var(--gold, #e7bd70); color: #fff1cf; }
+.pwa-btn:disabled { opacity: .42; cursor: not-allowed; }
+.pwa-btn-primary { background: linear-gradient(180deg, #f1d594, #d4ac61); color: #20180e; border-color: transparent; font-weight: 700; }
+.pwa-btn-primary:hover:not(:disabled) { color: #20180e; filter: brightness(1.08); }
+.pwa-btn-ghost { background: transparent; }
+.pwa-btn[hidden] { display: none !important; }
+
+.pwa-panel-foot {
+  display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+  border-top: 1px solid rgba(238, 222, 190, .16); margin-top: 12px; padding-top: 12px;
+}
+.pwa-panel-foot .pwa-note { flex: 1; min-width: 210px; margin: 0; }
+
+.pwa-offline-banner {
+  position: fixed; left: 50%; top: 12px; transform: translateX(-50%); z-index: 65;
+  display: flex; align-items: center; gap: 8px; max-width: 94vw;
+  padding: 8px 15px; border-radius: 999px; border: 1px solid rgba(231, 189, 112, .58);
+  background: rgba(22, 26, 20, .94); color: #ffe7b4; font-size: 12px; line-height: 1.5;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, .5); pointer-events: none; white-space: nowrap;
+  overflow: hidden; text-overflow: ellipsis;
+}
+/* in-game only (title screen has .is-playing off; paused hides the HUD via body.is-paused) */
+body.is-playing:not(.is-paused) .pwa-offline-banner { top: 94px; }
+.pwa-banner-dot { width: 7px; height: 7px; border-radius: 50%; background: #e7bd70; box-shadow: 0 0 0 3px rgba(231, 189, 112, .2); flex: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .pwa-banner-dot { animation: pwa-pulse 1.8s ease-in-out infinite; }
+}
+@keyframes pwa-pulse { 0%, 100% { box-shadow: 0 0 0 2px rgba(231, 189, 112, .28); } 50% { box-shadow: 0 0 0 5px rgba(231, 189, 112, .05); } }
+
+.pwa-update-toast {
+  position: fixed; left: 50%; bottom: 86px; transform: translateX(-50%); z-index: 68;
+  display: flex; align-items: center; gap: 8px; max-width: 94vw;
+  padding: 9px 11px 9px 16px; background: #12222a; color: #ffe6ae;
+  border: 1px solid rgba(231, 189, 112, .65); box-shadow: 0 16px 46px rgba(0, 0, 0, .55);
+  font-size: 12px; line-height: 1.5;
+}
+.pwa-update-text { margin-right: 4px; }
+
+.pwa-start-btn { margin-left: 14px; cursor: pointer; background: transparent; border-top: 0; border-left: 0; border-right: 0; padding: 0 0 2px; }
+.pwa-hud-btn { border-color: rgba(231, 189, 112, .45); }
+.pwa-hud-btn[data-cached="true"] { color: #a6e3c1; border-color: rgba(132, 207, 167, .42); }
+
+@media (max-width: 640px) {
+  .pwa-chapter { align-items: flex-start; }
+  .pwa-chapter-side { justify-content: flex-start; }
+  .pwa-update-toast { flex-wrap: wrap; justify-content: center; }
+}

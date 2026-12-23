@@ -1,0 +1,696 @@
+{
+  "schemaVersion": "site-arrival-landing-1",
+  "generatedAt": "2026-12-22T01:40:43.945Z",
+  "generator": "scripts/build-site-arrival-landings.mjs",
+  "method": "route candidate BEFORE station.s, step 3 m, s-station.s in [-130, -5]; capsule clearance vs solid collision trimesh (>= 0.55 m at 4 heights); LOS (>= 0.18 m) to arrival/hero lookAt, bounds centre, centre top or anchor top; nearest good viewpoint to ~26 m from anchor. daimiao keeps ENTRY_VISTA.spawn (48 m outside 正阳门).",
+  "daimiao": {
+    "use": "entryVista.spawn",
+    "note": "W1/entry-vista 正阳门外 48 m spawn (not duplicated here)"
+  },
+  "thresholds": {
+    "CLEAR_MIN": 0.55,
+    "LOS_MIN": 0.18,
+    "D_MIN": 14,
+    "D_MAX": 70,
+    "D_MAX_LONG": 260,
+    "TARGET_BAND": 26,
+    "STEP_S": 3
+  },
+  "landings": {
+    "daizongfang": {
+      "stationId": "daizongfang",
+      "name": "岱宗坊",
+      "s": 654.7371574071101,
+      "x": 2.48,
+      "y": 163.55,
+      "z": -584.91,
+      "yawRad": -3.04668,
+      "pitchRad": 0.04547,
+      "lookAt": [
+        -0.79,
+        166.8,
+        -619.26
+      ],
+      "viewTarget": "al",
+      "dAnchorM": 34.5,
+      "clearanceM": 5.25,
+      "los": {
+        "al": true,
+        "hl": true,
+        "bc": true,
+        "bt": true,
+        "at": true
+      },
+      "approachKind": "route-viewpoint-outside-gate",
+      "basis": "route s<station.s; capsule clear >= 0.55 m; LOS to al; dAnchor 34.5 m (band 26)"
+    },
+    "guandimiao": {
+      "stationId": "guandimiao",
+      "name": "关帝庙",
+      "s": 1643.7192764207352,
+      "x": -200.14,
+      "y": 226.92,
+      "z": -1535.62,
+      "yawRad": -2.65979,
+      "pitchRad": 0.07139,
+      "lookAt": [
+        -222.17,
+        232,
+        -1577.75
+      ],
+      "viewTarget": "al",
+      "dAnchorM": 43.2,
+      "clearanceM": null,
+      "los": {
+        "al": true,
+        "hl": true,
+        "bc": true,
+        "bt": true,
+        "at": true
+      },
+      "approachKind": "route-viewpoint-outside-gate",
+      "basis": "route s<station.s; capsule clear >= 0.55 m; LOS to al; dAnchor 43.2 m (band 26)"
+    },
+    "yitianmen": {
+      "stationId": "yitianmen",
+      "name": "一天门·孔子登临处",
+      "s": 1875.607333688337,
+      "x": -240.44,
+      "y": 240.33,
+      "z": -1758.78,
+      "yawRad": -2.88461,
+      "pitchRad": -0.01598,
+      "lookAt": [
+        -246.96,
+        241.6,
+        -1783.59
+      ],
+      "viewTarget": "al",
+      "dAnchorM": 25.7,
+      "clearanceM": null,
+      "los": {
+        "al": true,
+        "hl": true,
+        "bc": true,
+        "bt": true,
+        "at": true
+      },
+      "approachKind": "route-viewpoint-outside-gate",
+      "basis": "route s<station.s; capsule clear >= 0.55 m; LOS to al; dAnchor 25.7 m (band 26)"
+    },
+    "hongmengong": {
+      "stationId": "hongmengong",
+      "name": "红门宫",
+      "s": 1877.6060236366764,
+      "x": -241.09,
+      "y": 240.51,
+      "z": -1760.67,
+      "yawRad": -2.31185,
+      "pitchRad": 0.15976,
+      "lookAt": [
+        -259.45,
+        246.2,
+        -1777.47
+      ],
+      "viewTarget": "al",
+      "dAnchorM": 27.1,
+      "clearanceM": null,
+      "los": {
+        "al": true,
+        "hl": true,
+        "bc": false,
+        "bt": true,
+        "at": true
+      },
+      "approachKind": "route-viewpoint-outside-gate",
+      "basis": "route s<station.s; capsule clear >= 0.55 m; LOS to al; dAnchor 27.1 m (band 26)"
+    },
+    "wanxianlou": {
+      "stationId": "wanxianlou",
+      "name": "万仙楼",
+      "s": 2268.738129107588,
+      "x": -386.78,
+      "y": 292.87,
+      "z": -2116.14,
+      "yawRad": -2.81708,
+      "pitchRad": 0.3056,
+      "lookAt": [
+        -396.28,
+        303.95,
+        -2144.38
+      ],
+      "viewTarget": "bt",
+      "dAnchorM": 30.7,
+      "clearanceM": null,
+      "los": {
+        "al": false,
+        "hl": false,
+        "bc": true,
+        "bt": true,
+        "at": true
+      },
+      "approachKind": "route-viewpoint-outside-gate",
+      "basis": "route s<station.s; capsule clear >= 0.55 m; LOS to bt; dAnchor 30.7 m (band 26)"
+    },
+    "doumugong": {
+      "stationId": "doumugong",
+      "name": "斗母宫",
+      "s": 3159.440085400434,
+      "x": -740.45,
+      "y": 380.51,
+      "z": -2904.12,
+      "yawRad": 2.82825,
+      "pitchRad": 0.00053,
+      "lookAt": [
+        -734.65,
+        382.2,
+        -2922.02
+      ],
+      "viewTarget": "al",
+      "dAnchorM": 19.6,
+      "clearanceM": 7.45,
+      "los": {
+        "al": true,
+        "hl": true,
+        "bc": true,
+        "bt": true,
+        "at": true
+      },
+      "approachKind": "route-viewpoint-outside-gate",
+      "basis": "route s<station.s; capsule clear >= 0.55 m; LOS to al; dAnchor 19.6 m (band 26)"
+    },
+    "jingshiyu": {
+      "stationId": "jingshiyu",
+      "name": "经石峪",
+      "s": 3656.7393622611617,
+      "x": -637.96,
+      "y": 440.8,
+      "z": -3346.22,
+      "yawRad": 2.65208,
+      "pitchRad": 0.41464,
+      "lookAt": [
+        -625.44,
+        454.2,
+        -3369.72
+      ],
+      "viewTarget": "al",
+      "dAnchorM": 25.4,
+      "clearanceM": null,
+      "los": {
+        "al": true,
+        "hl": true,
+        "bc": true,
+        "bt": true,
+        "at": true
+      },
+      "approachKind": "route-viewpoint-outside-gate",
+      "basis": "route s<station.s; capsule clear >= 0.55 m; LOS to al; dAnchor 25.4 m (band 26)"
+    },
+    "hutian": {
+      "stationId": "hutian",
+      "name": "壶天阁",
+      "s": 5417.421571823401,
+      "x": -1374.61,
+      "y": 662.93,
+      "z": -4374.68,
+      "yawRad": -2.32535,
+      "pitchRad": 0.12292,
+      "lookAt": [
+        -1400.5,
+        669,
+        -4399.02
+      ],
+      "viewTarget": "al",
+      "dAnchorM": 33.4,
+      "clearanceM": 5.45,
+      "los": {
+        "al": true,
+        "hl": true,
+        "bc": true,
+        "bt": true,
+        "at": true
+      },
+      "approachKind": "route-viewpoint-outside-gate",
+      "basis": "route s<station.s; capsule clear >= 0.55 m; LOS to al; dAnchor 33.4 m (band 26)"
+    },
+    "huimaling": {
+      "stationId": "huimaling",
+      "name": "回马岭",
+      "s": 5587.558950300311,
+      "x": -1478.56,
+      "y": 668.79,
+      "z": -4503.5,
+      "yawRad": -1.79218,
+      "pitchRad": 0.02685,
+      "lookAt": [
+        -1515.97,
+        671.5,
+        -4511.92
+      ],
+      "viewTarget": "al",
+      "dAnchorM": 38.3,
+      "clearanceM": null,
+      "los": {
+        "al": true,
+        "hl": true,
+        "bc": true,
+        "bt": true,
+        "at": true
+      },
+      "approachKind": "route-viewpoint-outside-gate",
+      "basis": "route s<station.s; capsule clear >= 0.55 m; LOS to al; dAnchor 38.3 m (band 26)"
+    },
+    "zhongtianmen": {
+      "stationId": "zhongtianmen",
+      "name": "中天门",
+      "s": 5993.837337032115,
+      "x": -1427.39,
+      "y": 829.77,
+      "z": -4875.28,
+      "yawRad": -2.4229,
+      "pitchRad": 0.59188,
+      "lookAt": [
+        -1441.15,
+        845.5,
+        -4891.01
+      ],
+      "viewTarget": "al",
+      "dAnchorM": 24.9,
+      "clearanceM": null,
+      "los": {
+        "al": true,
+        "hl": true,
+        "bc": true,
+        "bt": true,
+        "at": true
+      },
+      "approachKind": "route-viewpoint-outside-gate",
+      "basis": "route s<station.s; capsule clear >= 0.55 m; LOS to al; dAnchor 24.9 m (band 26)"
+    },
+    "kuaihuosanli": {
+      "stationId": "kuaihuosanli",
+      "name": "快活三里",
+      "s": 6565.520042868592,
+      "x": -1464.82,
+      "y": 840,
+      "z": -5268.14,
+      "yawRad": -1.93274,
+      "pitchRad": -0.01971,
+      "lookAt": [
+        -1525.54,
+        840.4,
+        -5291.13
+      ],
+      "viewTarget": "al",
+      "dAnchorM": 61.7,
+      "clearanceM": null,
+      "los": {
+        "al": true,
+        "hl": true,
+        "bc": true,
+        "bt": true,
+        "at": true
+      },
+      "approachKind": "route-viewpoint-outside-gate",
+      "basis": "route s<station.s; capsule clear >= 0.55 m; LOS to al; dAnchor 61.7 m (band 26)"
+    },
+    "yunbuqiao": {
+      "stationId": "yunbuqiao",
+      "name": "云步桥",
+      "s": 7011.0330066697725,
+      "x": -1585.64,
+      "y": 897.43,
+      "z": -5656.45,
+      "yawRad": -2.15368,
+      "pitchRad": -0.27519,
+      "lookAt": [
+        -1609.62,
+        891,
+        -5672.26
+      ],
+      "viewTarget": "al",
+      "dAnchorM": 26.9,
+      "clearanceM": null,
+      "los": {
+        "al": true,
+        "hl": true,
+        "bc": true,
+        "bt": true,
+        "at": true
+      },
+      "approachKind": "route-viewpoint-outside-gate",
+      "basis": "route s<station.s; capsule clear >= 0.55 m; LOS to al; dAnchor 26.9 m (band 26)"
+    },
+    "wudafusong": {
+      "stationId": "wudafusong",
+      "name": "五大夫松",
+      "s": 7017.011586531428,
+      "x": -1588.59,
+      "y": 897.43,
+      "z": -5661.65,
+      "yawRad": -2.53383,
+      "pitchRad": 0.26479,
+      "lookAt": [
+        -1624.58,
+        916.2,
+        -5713.39
+      ],
+      "viewTarget": "al",
+      "dAnchorM": 62.8,
+      "clearanceM": null,
+      "los": {
+        "al": true,
+        "hl": true,
+        "bc": true,
+        "bt": true,
+        "at": true
+      },
+      "approachKind": "route-viewpoint-outside-gate",
+      "basis": "route s<station.s; capsule clear >= 0.55 m; LOS to al; dAnchor 62.8 m (band 26)"
+    },
+    "wangrensong": {
+      "stationId": "wangrensong",
+      "name": "望人松",
+      "s": 7169.756455305473,
+      "x": -1669.78,
+      "y": 955.61,
+      "z": -5749.13,
+      "yawRad": -0.98337,
+      "pitchRad": 0.56295,
+      "lookAt": [
+        -1689.71,
+        972.4,
+        -5735.86
+      ],
+      "viewTarget": "al",
+      "dAnchorM": 27.1,
+      "clearanceM": null,
+      "los": {
+        "al": true,
+        "hl": true,
+        "bc": true,
+        "bt": true,
+        "at": true
+      },
+      "approachKind": "route-viewpoint-outside-gate",
+      "basis": "route s<station.s; capsule clear >= 0.55 m; LOS to al; dAnchor 27.1 m (band 26)"
+    },
+    "chaoyangdong": {
+      "stationId": "chaoyangdong",
+      "name": "朝阳洞",
+      "s": 7269.285626642226,
+      "x": -1727.27,
+      "y": 999.99,
+      "z": -5781.02,
+      "yawRad": -0.64706,
+      "pitchRad": 0.0066,
+      "lookAt": [
+        -1757.41,
+        1002,
+        -5741.13
+      ],
+      "viewTarget": "al",
+      "dAnchorM": 49.6,
+      "clearanceM": null,
+      "los": {
+        "al": true,
+        "hl": true,
+        "bc": true,
+        "bt": true,
+        "at": true
+      },
+      "approachKind": "route-viewpoint-outside-gate",
+      "basis": "route s<station.s; capsule clear >= 0.55 m; LOS to al; dAnchor 49.6 m (band 26)"
+    },
+    "duisongshan": {
+      "stationId": "duisongshan",
+      "name": "对松山",
+      "s": 7715.81770851835,
+      "x": -1924.48,
+      "y": 1120.26,
+      "z": -6111.57,
+      "yawRad": 1.92941,
+      "pitchRad": -0.04783,
+      "lookAt": [
+        -1882.62,
+        1119.8,
+        -6127.26
+      ],
+      "viewTarget": "al",
+      "dAnchorM": 45.3,
+      "clearanceM": null,
+      "los": {
+        "al": true,
+        "hl": true,
+        "bc": true,
+        "bt": true,
+        "at": true
+      },
+      "approachKind": "route-viewpoint-outside-gate",
+      "basis": "route s<station.s; capsule clear >= 0.55 m; LOS to al; dAnchor 45.3 m (band 26)"
+    },
+    "shibapan": {
+      "stationId": "shibapan",
+      "name": "十八盘",
+      "s": 8056.613945351792,
+      "x": -2127.95,
+      "y": 1219.88,
+      "z": -6364.52,
+      "yawRad": 0.48946,
+      "pitchRad": -0.3056,
+      "lookAt": [
+        -2075.97,
+        1186.68,
+        -6266.94
+      ],
+      "viewTarget": "al",
+      "dAnchorM": 131.2,
+      "clearanceM": 1.38,
+      "los": {
+        "al": true,
+        "hl": true,
+        "bc": true,
+        "bt": true,
+        "at": true
+      },
+      "approachKind": "route-viewpoint-outside-gate",
+      "basis": "route s<station.s; capsule clear >= 0.55 m; LOS to al; dAnchor 131.2 m (band 45)"
+    },
+    "shengxianfang": {
+      "stationId": "shengxianfang",
+      "name": "升仙坊",
+      "s": 8353.07200182877,
+      "x": -2256.75,
+      "y": 1331.85,
+      "z": -6627.58,
+      "yawRad": -2.91575,
+      "pitchRad": 0.41661,
+      "lookAt": [
+        -2262.2,
+        1344.3,
+        -6651.3
+      ],
+      "viewTarget": "al",
+      "dAnchorM": 26.6,
+      "clearanceM": null,
+      "los": {
+        "al": true,
+        "hl": true,
+        "bc": true,
+        "bt": true,
+        "at": true
+      },
+      "approachKind": "route-viewpoint-outside-gate",
+      "basis": "route s<station.s; capsule clear >= 0.55 m; LOS to al; dAnchor 26.6 m (band 26)"
+    },
+    "nantianmen": {
+      "stationId": "nantianmen",
+      "name": "南天门",
+      "s": 8495.394934334108,
+      "x": -2338.37,
+      "y": 1401.55,
+      "z": -6743.96,
+      "yawRad": -1.51207,
+      "pitchRad": 0.6,
+      "lookAt": [
+        -2359.8,
+        1421,
+        -6742.7
+      ],
+      "viewTarget": "al",
+      "dAnchorM": 26.1,
+      "clearanceM": null,
+      "los": {
+        "al": true,
+        "hl": true,
+        "bc": true,
+        "bt": true,
+        "at": true
+      },
+      "approachKind": "route-viewpoint-outside-gate",
+      "basis": "route s<station.s; capsule clear >= 0.55 m; LOS to al; dAnchor 26.1 m (band 26)"
+    },
+    "tianjie": {
+      "stationId": "tianjie",
+      "name": "天街",
+      "s": 8749.258756024963,
+      "x": -2213.4,
+      "y": 1455.15,
+      "z": -6776.59,
+      "yawRad": 1.08049,
+      "pitchRad": -0.08205,
+      "lookAt": [
+        -2140.13,
+        1450,
+        -6737.48
+      ],
+      "viewTarget": "al",
+      "dAnchorM": 62,
+      "clearanceM": null,
+      "los": {
+        "al": true,
+        "hl": true,
+        "bc": true,
+        "bt": true,
+        "at": true
+      },
+      "approachKind": "route-viewpoint-outside-gate",
+      "basis": "route s<station.s; capsule clear >= 0.55 m; LOS to al; dAnchor 62 m (band 26)"
+    },
+    "bixiaci": {
+      "stationId": "bixiaci",
+      "name": "碧霞祠",
+      "s": 9044.563181495661,
+      "x": -1962.81,
+      "y": 1469.17,
+      "z": -6754.2,
+      "yawRad": 2.02438,
+      "pitchRad": 0.31583,
+      "lookAt": [
+        -1937.64,
+        1480,
+        -6766.47
+      ],
+      "viewTarget": "al",
+      "dAnchorM": 26.4,
+      "clearanceM": null,
+      "los": {
+        "al": true,
+        "hl": true,
+        "bc": true,
+        "bt": true,
+        "at": true
+      },
+      "approachKind": "route-viewpoint-outside-gate",
+      "basis": "route s<station.s; capsule clear >= 0.55 m; LOS to al; dAnchor 26.4 m (band 26)"
+    },
+    "tangmoya": {
+      "stationId": "tangmoya",
+      "name": "唐摩崖",
+      "s": 9331.443812557869,
+      "x": -1887.88,
+      "y": 1490.55,
+      "z": -6778.39,
+      "yawRad": -2.76634,
+      "pitchRad": 0.08143,
+      "lookAt": [
+        -1900.32,
+        1495,
+        -6809.97
+      ],
+      "viewTarget": "al",
+      "dAnchorM": 33.9,
+      "clearanceM": 4.73,
+      "los": {
+        "al": true,
+        "hl": true,
+        "bc": true,
+        "bt": true,
+        "at": true
+      },
+      "approachKind": "route-viewpoint-outside-gate",
+      "basis": "route s<station.s; capsule clear >= 0.55 m; LOS to al; dAnchor 33.9 m (band 26)"
+    },
+    "wuyueduzun": {
+      "stationId": "wuyueduzun",
+      "name": "五岳独尊",
+      "s": 9453.658351083863,
+      "x": -1907.63,
+      "y": 1522.78,
+      "z": -6862.42,
+      "yawRad": 2.75609,
+      "pitchRad": 0.36991,
+      "lookAt": [
+        -1897.7,
+        1534.7,
+        -6886.89
+      ],
+      "viewTarget": "hl",
+      "dAnchorM": 25.9,
+      "clearanceM": null,
+      "los": {
+        "al": false,
+        "hl": true,
+        "bc": true,
+        "bt": true,
+        "at": true
+      },
+      "approachKind": "route-viewpoint-outside-gate",
+      "basis": "route s<station.s; capsule clear >= 0.55 m; LOS to hl; dAnchor 25.9 m (band 26)"
+    },
+    "yuhuangding": {
+      "stationId": "yuhuangding",
+      "name": "玉皇顶",
+      "s": 9496.174136357702,
+      "x": -1916.71,
+      "y": 1532.69,
+      "z": -6897.93,
+      "yawRad": -1.86319,
+      "pitchRad": 0.063,
+      "lookAt": [
+        -1935.38,
+        1535.6,
+        -6903.55
+      ],
+      "viewTarget": "al",
+      "dAnchorM": 25.1,
+      "clearanceM": null,
+      "los": {
+        "al": true,
+        "hl": true,
+        "bc": true,
+        "bt": true,
+        "at": true
+      },
+      "approachKind": "route-viewpoint-outside-gate",
+      "basis": "route s<station.s; capsule clear >= 0.55 m; LOS to al; dAnchor 25.1 m (band 26)"
+    },
+    "riguanfeng": {
+      "stationId": "riguanfeng",
+      "name": "日观峰·拱北石",
+      "s": 9868.55476465476,
+      "x": -1714.92,
+      "y": 1533.85,
+      "z": -6826.83,
+      "yawRad": 1.61041,
+      "pitchRad": -0.00154,
+      "lookAt": [
+        -1695.49,
+        1535.5,
+        -6827.6
+      ],
+      "viewTarget": "al",
+      "dAnchorM": 17.5,
+      "clearanceM": 3.81,
+      "los": {
+        "al": true,
+        "hl": true,
+        "bc": true,
+        "bt": true,
+        "at": true
+      },
+      "approachKind": "route-viewpoint-outside-gate",
+      "basis": "route s<station.s; capsule clear >= 0.55 m; LOS to al; dAnchor 17.5 m (band 26)"
+    }
+  }
+}

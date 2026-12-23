@@ -1,0 +1,89 @@
+{
+  "schemaVersion": "b2-collision-decisions-1",
+  "decisions": [
+    {
+      "id": "b2-stairs-guardrail-candidate",
+      "appliesTo": "stairs",
+      "type": "guardrail-collider",
+      "status": "candidate-pending-field-validation",
+      "confidence": "designed",
+      "decision": "Bake the stairs guard wall the legacy runtime generated (src/game/stairsWorld.ts guard-wall loop: WALL_LEN 3.6, s=cell.s0+1.6 step 3.6, lateral ±2.48 m, halfExtents [0.07,0.7,spanLen/2+0.2], cy+0.62) into collider-proxy-v1 as 360 static rail boxes, with its own source ledger entry stairs-guardrail-design; no rail for full or street (D-01a). Q05-R1 (2026-12-19): the candidate box of every guardrail is tested against the contract 9.3 Q-05 1.5 m walk-band sample grid (0.25 m x 7 lambda, 17,885 samples) and clipped along its local z to the longest clear sub-span (0.05 m margin, min span 0.25 m): 10 of 360 boxes trimmed, 0 dropped; ids, counts, centre/yaw/halfExtentX/Y, s/k, and formula constants unchanged. No lateral displacement and no threshold change.",
+      "basis": "B2-collision-contract §8.5 requires the stairs guard wall to move from runtime code into the collider-proxy-v1 bake; B2-adoption-plan §4.3 / D-06: register a new source + new candidate decision instead of borrowing corridor-profile. The guard wall is a designer placeholder, not a field-surveyed railing design. Q05-R1: the legacy start-tangent normal is not perpendicular to the chord at the stairs switchbacks, so 4 boxes intruded the 1.5 m band (Q-05 rail hits 6; Q-09 stairs stuck at 8589 / 8860.25 / 8595.25). Clipping only the local-z span keeps the candidate id/count ledger intact.",
+      "sourceId": "stairs-guardrail-design",
+      "sourcePath": "world-src/collision-design/stairs-guardrail.json",
+      "supersedes": null,
+      "notes": [
+        "Candidate only — pending field validation; replace with source-derived rail artwork/collision in C.",
+        "Rails: 360 boxes = 180 pairs over 11 stairs cells (stairs-00..09 34 each, stairs-10 20).",
+        "Rail sourceRef: sourceId stairs-guardrail-design, confidence designed, license MIT-project-original, pointer /cells/<cellId>, decisionIds ['b2-stairs-guardrail-candidate'], notes 'B2 QA guardrail candidate; replace with source-derived rail artwork/collision in C.'",
+        "D-01a: full gets no rails (legacy 5,836 runtime guard walls removed); full guardrails deferred to C/B6.",
+        "Q05-R1 (2026-12-19): bandClip revision in scripts/collision-proxy-bake.mjs + world-src/collision-design/stairs-guardrail.json bandClip block; criterion = contract 9.3 Q-05 walk-band samples; clearance margin 0.05 m; min span 0.25 m.",
+        "Q05-R1 clipped (10): stairs-01 L-12; stairs-05 L-10, L-11, R-10, R-11; stairs-10 L-01, R-01, R-03, R-04, L-08. All other 350 rails keep the legacy candidate geometry unchanged.",
+        "Q05-R1 result: rail count still 360 (180 pairs: stairs-00..09 34 each, stairs-10 20). Q-05 rail hits 6 -> 0 (only the 762 ground-fold hits remain, Q05-G1); Q-09 stairs no longer stuck at 8589 / 8860.25 / 8595.25.",
+        "Q05-R1 explicitly does NOT filter ground hits or change any QA threshold/contract; Q05-G1 is still open (owner disposition)."
+      ]
+    },
+    {
+      "id": "b2-street-tail-extension-candidate",
+      "appliesTo": "street",
+      "type": "route-lane-tail-extension",
+      "status": "candidate-pending-field-validation",
+      "confidence": "designed",
+      "fromS": 1896.6,
+      "toS": 1897.5,
+      "decision": "Extend generated/street.normalized.json lane.points from the last grid row s=1896.6 to route sMax=1897.5 by linear continuation of the final tangent (the hairpin-chord direction) for 0.9 m: append [1897.5, -259.190799712, 242.952127273, -1777.878894168, -0.9975552360077301, -0.06988240918544443]. sMax / cell.s / portals unchanged.",
+      "basis": "street route.sMax=1897.5 and lane.toS=1897.5, but lane.points (1 m grid from 1652.6) ends at 1896.6 -> Q-04 tail gap 21/6860 + endpoint 7 + street-c overlap 35 (contract §7.5-4). D-02 owner decision: source-level lane endpoint instead of lowering sMax (which would require cell.s/portal/contentHash rework). The missing 0.9 m has no surveyed centerline: the appended row is a design-level (designed) continuation of the ADR 0002 hairpin chord, not measured data. Rejected alternative: upstream hongmen-centerline.json s=1897.5 point [-258.77,243,-1778.61] is a switchback apex (55 deg kink).",
+      "sourceId": "street-tail-extension-design",
+      "sourcePath": "world-src/collision-design/street-tail-extension.json",
+      "supersedes": null,
+      "notes": [
+        "Candidate only — pending field validation; replace with source-derived lane geometry in C.",
+        "One appended lane row: from [1896.6,-258.293,242.824,-1777.816,-0.9975552360077301,-0.06988240918544443] plus 0.9 m * (tx,tz), y + 0.1423636363636263*0.9 = 242.952127273; slope 8.102 deg.",
+        "Street-c ground ramp decisionIds become [b2-street-tail-extension-candidate, hairpin-chord-candidate]; the other street cells keep [].",
+        "D-02 fix; contract §7.5-4 tail gap closed. sMax 1897.5, cell.s, portal sRange and data-repairs.json are unchanged."
+      ]
+    },
+    {
+      "id": "b2-stairs-fold-mitigation-candidate",
+      "appliesTo": "stairs",
+      "type": "ramp-fold-mitigation",
+      "status": "candidate-pending-field-validation",
+      "confidence": "designed",
+      "fromS": 8351.61,
+      "toS": 8889.77,
+      "decision": "Q05-G1b (2026-12-19, task-47): repair the stairs ramp ground fold by local centreline Laplacian smoothing (x,z only; s,y untouched) on 6 windows over 4 cells (stairs-01 8351.61–8361.68; stairs-05 8586.39–8598.8 & 8602.24–8612.93; stairs-07 8678.05–8687.7; stairs-10 8855.15–8874.75 & 8882.59–8889.77), then recompute tangents by central difference inside window+1. No lats change, no ramp split, no threshold change. Affected ramp cells stairs-01/05/06/07/09/10 get decisionIds [b2-stairs-fold-mitigation-candidate, stairs-riser-omit]. Design: world-src/collision-design/stairs-fold-mitigation.json.",
+      "basis": "Q05-G1b from B2-residual-disposition §2.4: stairs ramp ribbon folds back over its own walk band at switchbacks (quadDist>=2 fold hits; 8588.5–8595 and 8858.75–8872 directly block Q-09 stairs up at 8589 / 8860.5; 8884.75–8886.5 is the next blocker). Root cause: per-row tangents rotate ~130° in 0.7 m while the ribbon is 4.6 m wide. Local centreline smoothing spreads each turn so the 1.5 m walk band is no longer overlapped. QA Q-05 fold → 0; Q-04/Q-07 unaffected because s,y are preserved exactly (x,z,tx,tz only).",
+      "sourceId": "stairs-fold-mitigation-design",
+      "sourcePath": "world-src/collision-design/stairs-fold-mitigation.json",
+      "supersedes": null,
+      "notes": [
+        "Candidate only — collision-candidate geometry repair, not surveyed; corridor/profile.json is NOT edited.",
+        "Algorithm: Jacobi Laplacian on x,z (x_i ← x_i + 0.5·(mean_{i−k..i+k} x − x_i)) for `iterations`; x,z rounded 6 dp; tangents central-difference normalised 6 dp over [i0−1, i1+1]; neighbourhood clamped to stairs route span [8251.5, 8890.1].",
+        "Windows (allRows indices): stairs-01 8431–8449 k=5 it=4; stairs-05 8979–9015 k=9 it=4; stairs-05 9025–9056 k=7 it=4; stairs-07 9245–9273 k=9 it=4; stairs-10 9778–9838 k=7 it=5; stairs-10 9862–9884 k=9 it=2.",
+        "Max centreline shift 1.621 m at s=8591.56; 213 of 1634 stairs rows change. s and y identical to corridor-profile rows (asserted in bake). affectedCells = stairs-01,05,06,07,09,10 (06/09 change only via shared overlap rows).",
+        "Lats stay [-2.3,0,2.3], dys [0,0.018,0]; no ramp split. QA thresholds unchanged. Canonical world.v2.json untouched."
+      ]
+    },
+    {
+      "id": "b2-street-fold-mitigation-candidate",
+      "appliesTo": "street",
+      "type": "ramp-fold-mitigation",
+      "status": "candidate-pending-field-validation",
+      "confidence": "designed",
+      "fromS": 1790.6,
+      "toS": 1884.6,
+      "decision": "Q05-G1b (2026-12-19, task-49): repair the remaining 59 street ramp ground fold hits (street-b zigzag 1797.85–1808.6, street-c hairpin entry 1873.35–1873.6) by local tangent-field smoothing ONLY (tx,tz: chord direction over +/-10 lane points) on two lane windows (street-b 1790.6–1820.6, 31 points; street-c 1864.6–1884.6, 21 points); s,x,y,z,lats,dys,row count and cell spans untouched. Affected street ramp cells street-b/street-c get decisionIds [b2-street-fold-mitigation-candidate]. Design: world-src/collision-design/street-fold-mitigation.json.",
+      "basis": "B2-residual-disposition §2.4 Q05-G1b: street fold must be fixed at source (not waived). After task-47 the 59 street fold hits remained (street docs byte-identical 9459→3671; only 11 stairs docs changed); independent analytic quadDist reclassify on 3671 gave street 109 = local 50 + fold 59. Root cause: street-b 1 m zigzag with four ~90° heading turns (94.5°@1800.6 etc.) and street-c 64° turn at 1875.6 under a 5.4 m ribbon. Rotating cross-sections to the chord direction removes the sweep: analytic Q-05 street 109→0 (fold 59→0). No centreline (x,z) shift, so Q-04/Q-07/Q-09 centreline steering and portal s ranges are geometrically untouched.",
+      "sourceId": "street-fold-mitigation-design",
+      "sourcePath": "world-src/collision-design/street-fold-mitigation.json",
+      "supersedes": null,
+      "notes": [
+        "Candidate only — collision-candidate geometry repair, not surveyed; street.normalized.json is NOT edited.",
+        "Algorithm: tx_i,tz_i = normalize(x[i+k]-x[i-k], z[i+k]-z[i-k]) for lane points inside each window; k=10; 6 dp. x,y,z,s untouched (asserted in bake).",
+        "Windows: street-b s 1790.6–1820.6 (31 points), street-c s 1864.6–1884.6 (21 points); 52/246 lane points changed; max tangent change 72.28° at s=1800.6; max adjacent turn after 5.24°.",
+        "Result: analytic street Q-05 hits 109 → 0 (local 50, fold 59 → 0); Havok QA street hits re-measured in test-results/b2-collider-qa.json. street-b/street-c ramp decisionIds include b2-street-fold-mitigation-candidate (plus existing hairpin/tail ids).",
+        "Lats stay [-2.7,0,2.7], dys [0,0.035,0]; no ramp split. QA thresholds unchanged. Canonical world.v2.json untouched."
+      ]
+    }
+  ]
+}

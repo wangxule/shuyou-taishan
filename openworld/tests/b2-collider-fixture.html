@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>B2 Collider QA Fixture</title>
+    <link rel="icon" href="data:," />
+    <style>
+      body { background: #111; color: #ddd; font: 13px/1.5 ui-monospace, Consolas, monospace; padding: 16px; }
+      #b2qa-status { white-space: pre-wrap; }
+    </style>
+  </head>
+  <body>
+    <pre id="b2qa-status">b2qa fixture: loading…</pre>
+    <script type="module">
+      import '/src/qa/b2ColliderFixture.ts'
+      document.getElementById('b2qa-status').textContent = 'b2qa fixture loaded: ' + (window.__b2qa ? window.__b2qa.fixtureVersion : 'missing window.__b2qa');
+    </script>
+  </body>
+</html>

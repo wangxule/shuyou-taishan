@@ -1,0 +1,6 @@
+import fs from 'node:fs'; import { NodeIO } from '@gltf-transform/core'; import { ProfileIndex } from './lib/spatial-geom.mjs'
+const A=JSON.parse(fs.readFileSync('public/data/generated/full-profile.json','utf8')).arrays; const axis=new ProfileIndex(A)
+const IO=new NodeIO(); try{IO.setLogger({warn(){},info(){},debug(){},error(){}})}catch{}
+const p='public/data/landmarks/zhongtianmen/lod0.glb'; const doc=await IO.read(p)
+for(const node of doc.getRoot().listNodes()){ if(!/ZT_Cableway_Station/.test(node.getName()||'')) continue; const m=node.getMesh(); for(const pr of m.listPrimitives()){ const pos=pr.getAttribute('POSITION'); const ar=Float32Array.from(pos.getArray()); let mn=1e9,mx=-1e9; for(let k=0;k<ar.length;k+=3){ const nn=axis.nearest(ar[k],ar[k+2]); const lat=(ar[k]-A.x[nn.i])*(-A.tz[nn.i])+(ar[k+2]-A.z[nn.i])*A.tx[nn.i]; mn=Math.min(mn,lat); mx=Math.max(mx,lat) } console.log('range before',mn.toFixed(2),mx.toFixed(2)); const D=-2.6-mx-0.15; console.log('shift',D.toFixed(2)); for(let k=0;k<ar.length;k+=3){ const nn=axis.nearest(ar[k],ar[k+2]); ar[k]+=D*(-A.tz[nn.i]); ar[k+2]+=D*A.tx[nn.i] } pr.setAttribute('POSITION', doc.createAccessor().setType('VEC3').setArray(ar).setBuffer(pos.getBuffer())) } }
+await IO.write(p,doc); console.log('shifted cableway')

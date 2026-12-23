@@ -1,0 +1,529 @@
+{
+  "schemaVersion": "landmark-manifest-1",
+  "generatedAt": "2026-12-20T05:56:03.443Z",
+  "generatedBy": "scripts/landmark-import-batch2.mjs",
+  "id": "zhongtianmen",
+  "stationId": "zhongtianmen",
+  "order": 11,
+  "name": "中天门",
+  "nameEn": "Zhongtianmen (Middle Heaven Gate)",
+  "englishName": "Zhongtianmen (Middle Heaven Gate)",
+  "type": "坊门",
+  "chapter": "中天云梯",
+  "area": "中天云梯",
+  "s": 6018.695241,
+  "status": "ready",
+  "audioZoneId": "audio.zhongtianmen",
+  "refs": {
+    "visual": "zhongtianmen",
+    "collision": "zhongtianmen",
+    "navigation": "zhongtianmen",
+    "gameplay": "zhongtianmen",
+    "audio": "zhongtianmen"
+  },
+  "anchor": {
+    "x": -1441.45,
+    "y": 843,
+    "z": -4891.01,
+    "yawDeg": 0,
+    "elevationM": 843,
+    "source": "inventory:anchor(=legacy-manifest-anchor)"
+  },
+  "stationAnchor": {
+    "s": 6018.695241,
+    "x": -1443.811,
+    "y": 839.1524,
+    "z": -4888.3896,
+    "elevationM": 843,
+    "yawDeg": 266.681,
+    "tx": -0.998,
+    "tz": -0.058,
+    "fullProfileRowIndex": 6269,
+    "fullProfileRowS": 6025.222,
+    "distanceToAnchorM": 3.527,
+    "insideWorldBounds": true,
+    "source": "world-src/route-stations.json station.s -> public/data/generated/full-profile.json (interpolated)",
+    "routeStationXZ": [
+      -1441.57,
+      -4891.94
+    ],
+    "routeStationSnapDistM": 0.9,
+    "routeStationXZAgreementM": 4.198,
+    "routeStationNote": "落在 b1-6264-loop-bypass union（arc s 6003.32–6053.61；source-s 6240–6302，含 b1-6264-loop-entry-fillet）内；最近当前走廊 s=6023.5，offsetCurrentM 3.67 m，同 s 处 offsetAtSM 4.20 m → medium。snap 0.9 m。"
+  },
+  "navigation": {
+    "stationId": "zhongtianmen",
+    "routeId": "full",
+    "s": 6018.695241,
+    "entry": [
+      -1443.811,
+      839.1524,
+      -4888.3896
+    ],
+    "entryNodeId": 18808,
+    "entryNodeS": 6018.361,
+    "entryNodeDistanceM": 0.335
+  },
+  "bounds": {
+    "min": [
+      -1500.72,
+      827.49,
+      -4979.45
+    ],
+    "max": [
+      -1387.85,
+      925.01,
+      -4830.13
+    ],
+    "center": [
+      -1444.28,
+      876.25,
+      -4904.79
+    ],
+    "radiusM": 105.53,
+    "basis": "W49 site-first shifted LOD0 bbox (world coords)"
+  },
+  "boundsLocal": {
+    "min": [
+      -240,
+      -30,
+      -260
+    ],
+    "max": [
+      240,
+      82.015,
+      220
+    ]
+  },
+  "dimensionsM": [
+    480,
+    112.02,
+    480
+  ],
+  "lods": {
+    "lod0": {
+      "state": "ready",
+      "url": "landmarks/zhongtianmen/lod0.glb",
+      "bytes": 14128908,
+      "triangles": 87838,
+      "sha256": "5888cd17fe4dd98d",
+      "sha256Full": "5888cd17fe4dd98dd38a54a6b7484518c76454694409b096d604816b1c4b4de9",
+      "worldBaked": true,
+      "source": "legacy public/v2/world/zhongtianmen.lod0.glb (byte-identical copy)"
+    },
+    "lod1": {
+      "state": "ready",
+      "url": "landmarks/zhongtianmen/lod1.glb",
+      "bytes": 2724324,
+      "triangles": 5424,
+      "sha256": "4be14717077df665",
+      "sha256Full": "4be14717077df665d7420afd6536d9cd732c1dfd6c56be3644b32dd6424c3263",
+      "worldBaked": true,
+      "source": "legacy public/v2/world/zhongtianmen.lod1.glb (byte-identical copy)"
+    },
+    "hlod": {
+      "state": "ready",
+      "url": "landmarks/zhongtianmen/hlod.glb",
+      "bytes": 462472,
+      "triangles": 1921,
+      "sha256": "3e2eb29b9cadb3ec",
+      "sha256Full": "3e2eb29b9cadb3ec5f1f2dea44e160b26e9889018880e42cd2693ac091370f04",
+      "worldBaked": true,
+      "kind": "hlod-vertex-cluster-massing",
+      "sourceLod": "lod1",
+      "cellM": 0.5,
+      "clusters": 1476,
+      "vertexColors": true,
+      "textures": 0,
+      "source": "scripts/pano-hlod-batch.mjs — 3D vertex clustering of the LOD1 vertex-colour proxy, per-face average vertex colour",
+      "note": "Far-distance massing proxy only (0.5 m cells; blocky). Built from the LOD1 proxy (single material + COLOR_0) rather than the full LOD0, because LOD0-level clustering leaves sparse floating triangles. Not loaded by the current landmarkRuntime (it loads lod0/lod1 only) — HLOD is contract/budget-complete, runtime wiring pending."
+    }
+  },
+  "collision": {
+    "state": "ready",
+    "url": "landmarks/zhongtianmen/collision.json",
+    "bytes": 1000068,
+    "sha256": "9fcb176c49f9b226",
+    "sha256Full": "9fcb176c49f9b226bcc900b5a36cfbd5719bdceea80d5a42d0078f0a694df346",
+    "schemaVersion": "collider-proxy-v1",
+    "note": "W8 walkable collision (Daimiao-style, 2026-12-20): structure shell trimesh from world-baked lod0 (non-vegetation, area >= 0.02 m2, ground rect, vertical band -1.0..+4.5 m) + ground terrace trimesh + boundary walls + tree trunk cylinders (vegetation clusters). P1 2m any-top obstacle boxes removed. ESTIMATED, not surveyed.",
+    "ground": {
+      "kind": "route-following-heightfield-terrace",
+      "method": "h(x,z) = y of nearest full-profile centreline point (window-limited); 2 m grid trimesh",
+      "rect": [
+        -1502.72,
+        -1385.85,
+        -4981.45,
+        -4828.13
+      ],
+      "sRange": [
+        5993.695,
+        6043.695
+      ],
+      "cluster": "zhongtianmen",
+      "grid": [
+        37,
+        49
+      ],
+      "gridStepM": 3.25,
+      "triangles": 3456,
+      "groundProxies": 2,
+      "boundaryWalls": 88,
+      "gapHalfM": 4.5,
+      "wallUpM": 3,
+      "wallThicknessM": 0.3,
+      "corridorClampD": 5,
+      "corridorClampMarginM": 0.2,
+      "clampedVerts": 193,
+      "note": "estimated walkable terrace following route elevation, corridor-clamped below the route ramp; boundary walls stop walking off the edge; not surveyed"
+    },
+    "shell": {
+      "kind": "landmark-structure-shell-trimesh",
+      "source": "lod0",
+      "triangles": 2392,
+      "proxies": 2,
+      "areaMinM2": 0.02,
+      "bandDownM": 1,
+      "bandUpM": 4.5,
+      "vegetationExcluded": true,
+      "treeTrunkColliders": 106,
+      "excludedNodesByRegex": "/(vegetation|foliage|leafcard|needle|pine|shrub|trunk|cypress|tree|bamboo|flower|grass|herb)/i"
+    }
+  },
+  "views": [
+    {
+      "id": "arrival",
+      "role": "arrival",
+      "name": "到站视角 · 中天门石坊 · 正立面（門天中 右起）（精选旧站机位）",
+      "position": [
+        -1439.45,
+        846.1,
+        -4880.81
+      ],
+      "lookAt": [
+        -1441.15,
+        845.5,
+        -4891.01
+      ],
+      "fovDeg": 54,
+      "source": "curated legacy layout.cameras[arch_front] via anchor+yaw (== legacy manifest camerasWorld)",
+      "derivation": {
+        "arrivalCameraId": "arch_front",
+        "stationDerivedEye": {
+          "s": 6025.557054,
+          "x": -1443.81,
+          "y": 840.81,
+          "z": -4888.39,
+          "lookAt": [
+            -1439.95,
+            845.5,
+            -4897.01
+          ],
+          "fovDeg": 55,
+          "eyeHeightM": 1.65
+        },
+        "reason": "P1 batch2 curated-arrival policy (same as batch1): the arrival view is a curated legacy world camera from the legacy manifest camerasWorld; the station-derived eye point is recorded as derivation.stationDerivedEye only (not used as the arrival camera)."
+      }
+    },
+    {
+      "id": "hero",
+      "role": "hero",
+      "name": "中天门广场全景 · 石坊、财神庙、茶楼、红墙蓝窗楼与慈恩亭",
+      "position": [
+        -1455.45,
+        855.5,
+        -4857.01
+      ],
+      "lookAt": [
+        -1439.95,
+        845.5,
+        -4897.01
+      ],
+      "fovDeg": 55,
+      "source": "legacy layout.cameras[hero] via anchor+yaw (== legacy manifest camerasWorld)"
+    }
+  ],
+  "legacyViews": [
+    {
+      "id": "hero",
+      "name": "中天门广场全景 · 石坊、财神庙、茶楼、红墙蓝窗楼与慈恩亭",
+      "position": [
+        -1455.45,
+        855.5,
+        -4857.01
+      ],
+      "lookAt": [
+        -1439.95,
+        845.5,
+        -4897.01
+      ],
+      "fovDeg": 55,
+      "source": "legacy layout.cameras via anchor+yaw (== camerasWorld)"
+    },
+    {
+      "id": "arch_front",
+      "name": "中天门石坊 · 正立面（門天中 右起）",
+      "position": [
+        -1439.45,
+        846.1,
+        -4880.81
+      ],
+      "lookAt": [
+        -1441.15,
+        845.5,
+        -4891.01
+      ],
+      "fovDeg": 54,
+      "source": "legacy layout.cameras via anchor+yaw (== camerasWorld)"
+    },
+    {
+      "id": "plaque",
+      "name": "石坊额板细部 · 中天門（集经石峪大字）",
+      "position": [
+        -1440.2,
+        847.15,
+        -4885.96
+      ],
+      "lookAt": [
+        -1441.4,
+        846.68,
+        -4890.91
+      ],
+      "fovDeg": 33,
+      "source": "legacy layout.cameras via anchor+yaw (== camerasWorld)"
+    },
+    {
+      "id": "cien",
+      "name": "中溪山 · 慈恩亭（六角重檐攒尖亭）",
+      "position": [
+        -1426.95,
+        855.5,
+        -4883.01
+      ],
+      "lookAt": [
+        -1415.45,
+        854.6,
+        -4917.01
+      ],
+      "fovDeg": 44,
+      "source": "legacy layout.cameras via anchor+yaw (== camerasWorld)"
+    },
+    {
+      "id": "cableway",
+      "name": "中天门索道站 · 塔架、钢缆与吊厢（方位示意）",
+      "position": [
+        -1437.45,
+        855.5,
+        -4878.01
+      ],
+      "lookAt": [
+        -1467.45,
+        852.5,
+        -4921.01
+      ],
+      "fovDeg": 52,
+      "source": "legacy layout.cameras via anchor+yaw (== camerasWorld)"
+    }
+  ],
+  "suggestedViewIds": [
+    "arrival",
+    "hero",
+    "plaque",
+    "cien",
+    "cableway"
+  ],
+  "tourExtraViewIds": [
+    "plaque",
+    "cien",
+    "cableway"
+  ],
+  "gameplay": {
+    "stampId": "stamp.d.zhongtianmen",
+    "stopId": "int.d.zhongtianmen.stop",
+    "storyId": "codex.d.station.zhongtianmen",
+    "sealInteractionId": "int.d.zhongtianmen.seal",
+    "stopDialogueId": "dlg.d.zhongtianmen.stop",
+    "talkInteractionId": "int.d.zhongtianmen.talk",
+    "regionId": "region.d.zhongtianmen",
+    "stageId": "stage.dmain.zhongtianmen",
+    "questId": "dmain.ch3.yunti",
+    "dialogueIds": [
+      "dlg.d.zhongtianmen.stop",
+      "dlg.d.zhongtianmen.porter"
+    ],
+    "designLevel": true
+  },
+  "source": {
+    "inventoryId": "zhongtianmen",
+    "legacyHotspotId": "zhongtianmen",
+    "origin": "legacy site read-only import: public/v2/models/landmarks/zhongtianmen.glb (local coords) -> world-src/landmarks/zhongtianmen/source.glb; world LOD0/LOD1 copied byte-identically from legacy public/v2/world; anchor = legacy manifest anchor {\"x\":-1441.45,\"y\":843,\"z\":-4891.01,\"yawDeg\":0,\"elevationM\":843,\"source\":\"inventory:anchor(=legacy-manifest-anchor)\"}",
+    "inventoryPath": "world-src/panorama/landmark-inventory.json",
+    "inventoryState": "ready",
+    "inventoryStateReasons": [],
+    "legacyPlacement": "public/v2/data/world-placement.json#stops.zhongtianmen",
+    "legacyLayout": "public/v2/layout/zhongtianmen.json",
+    "legacyManifest": "public/v2/world/manifest.json#stops[id=zhongtianmen]",
+    "legacyModelPath": "public/v2/models/landmarks/zhongtianmen.glb",
+    "legacyModelBytes": 12710672,
+    "legacyModelSha256": "9debdd4bee48dbcd8178e30f51634b7cf8e243acca2920ec9690206e234a34ea",
+    "legacyLod0Path": "public/v2/world/zhongtianmen.lod0.glb",
+    "legacyLod1Path": "public/v2/world/zhongtianmen.lod1.glb",
+    "ownerZone": "zhongtianmen",
+    "aliasOf": null,
+    "importedSource": "world-src/landmarks/zhongtianmen/source.glb",
+    "importScript": "scripts/landmark-import-batch2.mjs",
+    "readOnlyLegacy": true,
+    "generatedAt": "2026-12-20T05:56:03.443Z"
+  },
+  "license": {
+    "declared": "MIT",
+    "scope": "project-original procedural model + embedded procedural textures",
+    "evidence": [
+      "../LICENSE (MIT, Copyright (c) 2026 wangxule)",
+      "../docs/CREDITS.md §1: models/** = 本项目自建/程序生成 → MIT",
+      "legacy layout notes: 模型为程序化 bpy 生成，无外部模型/贴图"
+    ],
+    "status": "claimed-not-legally-reviewed — legacy docs claim MIT; re-verify before public release",
+    "thirdParty": "legacy reference photos are NOT part of the imported GLB and were not copied"
+  },
+  "anchorDecision": {
+    "anchorSource": "legacy world manifest anchor (== inventory anchor)",
+    "anchor": {
+      "x": -1441.45,
+      "y": 843,
+      "z": -4891.01,
+      "yawDeg": 0,
+      "elevationM": 843,
+      "source": "inventory:anchor(=legacy-manifest-anchor)"
+    },
+    "placementAnchor": {
+      "x": -1441.45,
+      "z": -4891.01,
+      "baseElevationM": 843,
+      "yawDeg": 0
+    },
+    "anchorMatchesPlacement": true,
+    "stationS": 6025.557054,
+    "stationPoint": [
+      -1443.811,
+      839.1524,
+      -4888.39
+    ],
+    "stationAnchorDistanceM": 3.527,
+    "policy": "anchor = model placement anchor (NOT the station s point); stationAnchor is the current full-profile point at s and is used for the arrival eye.",
+    "note": "s is the post-P2 (task-98) arc-length value (+33.691069 for stations downstream of daimiao); no M9 warp applies to this station."
+  },
+  "anchorProvenance": {
+    "legacyManifestAnchor": null,
+    "placementAnchor": {
+      "x": -1441.45,
+      "z": -4891.01,
+      "baseElevationM": 843,
+      "yawDeg": 0
+    },
+    "currentStationS": 6025.557054,
+    "currentStationPoint": [
+      -1443.811,
+      839.1524,
+      -4888.39
+    ],
+    "distanceAnchorToStationM": 3.527,
+    "stationInsideWorldBounds": true,
+    "note": "anchor unchanged from legacy placement; stationAnchor recomputed from post-P2 full-profile"
+  },
+  "budget": {
+    "targets": {
+      "lod0TrisMax": 200000,
+      "lod1TrisMax": 30000,
+      "hlodTrisMax": 2000,
+      "textureMaxDim": 2048
+    },
+    "actual": {
+      "lod0Triangles": 87838,
+      "lod1Triangles": 5424,
+      "hlodTriangles": 1921,
+      "textureMaxDimension": 1024,
+      "lod0Bytes": 11448840,
+      "lod1Bytes": 465052,
+      "collisionBytes": 1000068,
+      "obstacleBoxes": 0,
+      "imageBytes": 4816703,
+      "hlodBytes": 254704,
+      "groundProxies": 2,
+      "boundaryWalls": 88,
+      "structureShellProxies": 2,
+      "structureShellTriangles": 2392,
+      "treeTrunkColliders": 106
+    },
+    "violations": [],
+    "before": {
+      "status": "partial",
+      "lod0": {
+        "state": "ready",
+        "url": "landmarks/zhongtianmen/lod0.glb",
+        "bytes": 11448840,
+        "triangles": 87838,
+        "sha256": "d4f737cd05a89d2e",
+        "sha256Full": "d4f737cd05a89d2eb97e493ae3ff681911f3645ad5efd04d50633a3edf29e309",
+        "worldBaked": true,
+        "source": "legacy public/v2/world/zhongtianmen.lod0.glb (byte-identical copy)"
+      },
+      "hlod": {
+        "state": "missing",
+        "url": null,
+        "bytes": null,
+        "triangles": null,
+        "sha256": null,
+        "sha256Full": null
+      }
+    },
+    "note": "task-103 (2026-12-20): HLOD 0 -> 1921 tris (<=2k, cellM 0.5) via scripts/pano-hlod-batch.mjs; LOD0 unchanged (87838 tris). budget.actual textureMaxDimension now measured (1024). Remaining violations: none."
+  },
+  "validation": {
+    "evidence": "evidence/panorama-p1-batch2-audit.json",
+    "ok": true,
+    "checks": null,
+    "failed": 0
+  },
+  "notes": [
+    "P1 batch2 import (task-102): legacy source copied byte-identically; legacy world-baked LOD0/LOD1 copied byte-identically; anchor transform validated against LOD0 bbox.",
+    "s = 6025.557054 is the post-P2 (task-98 arc-length reindex) station value; stationAnchor is sampled from the current full-profile at that s.",
+    "status=partial: lod0/lod1 ready; hlod missing; collision = estimated structure obstacle boxes (no ground slab).",
+    "views[] = arrival + hero (contract); legacyViews = all 5 legacy layout cameras transformed via anchor; tourExtraViewIds adds curated legacy views to the guided tour.",
+    "anchor.y === anchor.elevationM (world y is elevation); anchor is the model placement anchor, not stationAnchor.",
+    "task-103 LOD/HLOD batch (2026-12-20): hlod.glb added (hlod-vertex-cluster-massing from LOD1 proxy, 1921 tris, cellM 0.5, 254704 B, sha256 7f5bb238f5d57638); status partial -> ready. Remaining budget: none. report docs/plans/PANORAMA-LOD-HLOD.md; evidence/pano-hlod-batch/.",
+    "task-105 P2 ground (2026-12-20): estimated nearest-centreline heightfield terrace (rect [-1502.72, -1385.85, -4981.45, -4828.13], grid 37x49 @ ~2 m, 3456 tris) + 88 convex boundary walls (4.5 m route gap zones); cluster zhongtianmen. Leaving the route lands on this terrace at route elevation; perimeter walls stop walking off the edge. Not surveyed. See docs/plans/PANORAMA-P2-GROUND.md.",
+    "task-109 rim fix: corridor clamp — grid vertices within 5 m of the route centreline capped to min(centreline y within D) - 0.2 m (193 verts), so the terrace never sits above the route ramp; fixes capsule stalls at s≈8040/8326/8472."
+  ],
+  "collisionSummary": {
+    "X0": -1492,
+    "Z0": -4982,
+    "X1": -1392,
+    "Z1": -4832,
+    "nx": 50,
+    "nz": 75,
+    "blockAbove": 843.8,
+    "blockAboveOffset": 0.8,
+    "trianglesTotal": 29210,
+    "trianglesAboveThreshold": 25356,
+    "blockedRaw": 353,
+    "carved": 64,
+    "blockedAfter": 289,
+    "obstacles": 77,
+    "proxies": 77,
+    "minRouteY": 815.43,
+    "bottom": 813.43,
+    "sRange": [
+      5953.326949517167,
+      6162.456068202726
+    ],
+    "w8Shell": {
+      "triangles": 2392,
+      "proxies": 2,
+      "treeTrunks": 106,
+      "droppedObstacleBoxes": 0
+    }
+  },
+  "lod0DistanceM": null,
+  "lod0DistanceReason": null
+}

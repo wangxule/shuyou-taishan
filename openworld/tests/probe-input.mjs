@@ -1,0 +1,32 @@
+import { resolve, dirname } from 'node:path'
+import { fileURLToPath } from 'node:url'
+const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..')
+const PW = process.env.PLAYWRIGHT_MODULE || 'file:///D:/project/ai/deepseek-harness/node_modules/.pnpm/playwright@1.61.1/node_modules/playwright/index.mjs'
+const EXE = process.env.PLAYWRIGHT_CHROMIUM || 'C:/Program Files/Google/Chrome/Application/chrome.exe'
+const { chromium } = await import(PW)
+const browser = await chromium.launch({ executablePath: EXE, headless: true, args: ['--ignore-gpu-blocklist', '--enable-gpu', '--enable-webgl', '--use-angle=d3d11'] })
+const page = await browser.newPage({ viewport: { width: 1280, height: 720 } })
+page.on('console', (m) => { if (m.type() === 'error') console.log('console', m.text().slice(0, 300)) })
+await page.goto('http://127.0.0.1:4180/?quality=standard&zone=street', { waitUntil: 'domcontentloaded' })
+for (let i = 0; i < 200; i++) { if (await page.evaluate(() => !!(window.__openworld && window.__openworld.state().ready)).catch(() => false)) break; await page.waitForTimeout(200) }
+const before = await page.evaluate(() => window.__openworld.state())
+await page.click('#start-btn')
+await page.waitForTimeout(600)
+const lock = await page.evaluate(() => ({ lock: document.pointerLockElement?.id || null, state: window.__openworld.state(), body: document.body.className }))
+console.log('after click', JSON.stringify(lock))
+await page.keyboard.down('KeyW')
+await page.waitForTimeout(1600)
+await page.keyboard.up('KeyW')
+await page.waitForTimeout(300)
+console.log('after W', JSON.stringify(await page.evaluate(() => window.__openworld.state())))
+await page.keyboard.down('ShiftLeft')
+await page.keyboard.down('KeyW')
+await page.waitForTimeout(1200)
+await page.keyboard.up('KeyW')
+await page.keyboard.up('ShiftLeft')
+await page.waitForTimeout(300)
+console.log('after shift W', JSON.stringify(await page.evaluate(() => ({ st: window.__openworld.state(), perf: window.__openworld.perf() }))))
+await page.keyboard.press('Tab')
+await page.waitForTimeout(200)
+console.log('hud hidden class', await page.evaluate(() => document.body.classList.contains('hud-hidden')))
+await browser.close()

@@ -1,0 +1,4060 @@
+{
+  "schemaVersion": "w36-portal-clearance-1",
+  "generatedAt": "2026-12-21T05:29:10.864Z",
+  "generatedBy": "scripts/audit-portal-clearance.mjs (task-153 W36 content-route-life)",
+  "title": "W36 portal clearance — 20/20 source portal objects (dataset + union static probe)",
+  "note": "DESIGN-LEVEL / derived: s is the nearest full-profile row to the source layout XZ (full-arc-s normalization); dims come from prior street audit or web research; the new clearance probe is a static union-collision sample (no physical walked traversal). auditLevel is stated per row. Not a survey.",
+  "definitions": {
+    "s": "full arc-s = nearest full-profile row s to layoutWorldXZ (derived, W36)",
+    "clearanceProbe": "lateral x height blocked-sample grid via union SolidSampler at portal centre (step 0.1 m); clearWidthM = contiguous body-height-free span around centre (0.4-1.7 m); clearHeightM = contiguous free height at centre from 0.15 m; depthClear = 0.9 m/0.35 m centre samples along outward axis -1.5..+1.5 m; pass = centreFree && clearWidthM>=0.8 && clearHeightM>=2.0 && depthClear",
+    "auditLevel": "street-audited+union-static-probe = previously audited street portal; union-static-probe = new probe only (no walked e2e, reachability only if sNearestOnRoute)"
+  },
+  "counts": {
+    "total": 20,
+    "pass": 20,
+    "fail": 0,
+    "probeIncomplete": 0,
+    "streetAudited": 4,
+    "unionStaticProbe": 16,
+    "nearestOnRoute": 3,
+    "byLevel": {
+      "street-audited+union-static-probe": 4,
+      "union-static-probe": 16
+    },
+    "coverageComplete": true
+  },
+  "portals": [
+    {
+      "id": "Portal_HongmenArch",
+      "name": "红门拱洞",
+      "stationId": "hongmengong",
+      "stationName": "红门宫",
+      "source": {
+        "coverageFile": "world-src/route-audit/portals-coverage.json",
+        "sourceFile": "public/v2/layout/hongmengong.json",
+        "sourcePointer": "/portals/0",
+        "sourceKind": "layout.portals"
+      },
+      "coverageBefore": "audited-street",
+      "legacyS": 1898,
+      "legacySDomain": "source-s",
+      "s": 1905.158,
+      "sNearestDistanceM": 6.008,
+      "sMethod": "nearest full-profile row to layoutWorldXZ (derived; W36 full-arc-s normalization)",
+      "sNearestOnRoute": false,
+      "dims": {
+        "widthM": 2.95,
+        "heightM": 2.6,
+        "source": "portals-street.json (previously audited street portal)",
+        "confidence": "audited-street",
+        "basis": "audited-street",
+        "webResearch": null
+      },
+      "clearanceS": [
+        1892.5,
+        1897.5
+      ],
+      "auditLevel": "street-audited+union-static-probe",
+      "priorStreetAudit": {
+        "clearanceS": [
+          1892.5,
+          1897.5
+        ],
+        "widthM": 2.95,
+        "heightM": 2.6,
+        "s": 1898,
+        "note": "street-domain s; previously audited street portal (portals-street.json)"
+      },
+      "crossingEvidence": "prior street-portal audit (clearanceS) + W27 gate-cross walks the nearby station corridor (street-domain)",
+      "probe": {
+        "ok": true,
+        "method": "union-collision-grid-v1",
+        "chunkId": "full-009",
+        "probeXZ": [
+          -258.516,
+          -1778.187
+        ],
+        "probeXZSource": "centerlineWorld",
+        "groundY": 244.011,
+        "groundFrom": "full-009",
+        "groundFallback": false,
+        "grid": {
+          "lateralHalfM": 1.925,
+          "vMin": 0.15,
+          "vMax": 2.6,
+          "vStep": 0.1,
+          "uStep": 0.1,
+          "samples": 975,
+          "blockedSamples": 10,
+          "blockedRatio": 0.01
+        },
+        "clearWidthM": 1.9,
+        "clearHeightM": 2.5,
+        "centreFree": true,
+        "depthClear": true,
+        "depthSamples": [
+          {
+            "d": -1.5,
+            "blocked": false
+          },
+          {
+            "d": -1,
+            "blocked": false
+          },
+          {
+            "d": -0.5,
+            "blocked": false
+          },
+          {
+            "d": 0,
+            "blocked": false
+          },
+          {
+            "d": 0.5,
+            "blocked": false
+          },
+          {
+            "d": 1,
+            "blocked": false
+          },
+          {
+            "d": 1.5,
+            "blocked": false
+          }
+        ],
+        "meetsDeclaredWidth": false,
+        "meetsDeclaredHeight": false,
+        "pass": true
+      }
+    },
+    {
+      "id": "Portal_WestCourtGate",
+      "name": "红门宫三山门（中门）",
+      "stationId": "hongmengong",
+      "stationName": "红门宫",
+      "source": {
+        "coverageFile": "world-src/route-audit/portals-coverage.json",
+        "sourceFile": "public/v2/layout/hongmengong.json",
+        "sourcePointer": "/portals/1",
+        "sourceKind": "layout.portals"
+      },
+      "coverageBefore": "source-defined-unaudited",
+      "legacyS": null,
+      "legacySDomain": null,
+      "s": 1905.271,
+      "sNearestDistanceM": 16.982,
+      "sMethod": "nearest full-profile row to layoutWorldXZ (derived; W36 full-arc-s normalization)",
+      "sNearestOnRoute": false,
+      "dims": {
+        "widthM": 1.9,
+        "heightM": 2.6,
+        "source": "portals-web-research.json (source-defined portal; explicit clear opening or layout dims)",
+        "confidence": "layout-or-proxy",
+        "basis": "layout-dimension",
+        "webResearch": {
+          "clearWidthM": null,
+          "clearHeightM": null,
+          "clearDimsConfidence": "none",
+          "bayWidthProxyM": null,
+          "layoutWidthM": 1.9,
+          "layoutHeightM": 2.6,
+          "sDerived": 1897.5,
+          "sDerivedConfidence": "low"
+        }
+      },
+      "clearanceS": null,
+      "auditLevel": "union-static-probe",
+      "priorStreetAudit": null,
+      "crossingEvidence": "no walked traversal; static union-collision probe only",
+      "probe": {
+        "ok": true,
+        "method": "union-collision-grid-v1",
+        "chunkId": "full-009",
+        "probeXZ": [
+          -268.65,
+          -1774.47
+        ],
+        "probeXZSource": "layoutWorldXZ",
+        "groundY": 244.775,
+        "groundFrom": "full-009",
+        "groundFallback": false,
+        "grid": {
+          "lateralHalfM": 1.5,
+          "vMin": 0.15,
+          "vMax": 2.6,
+          "vStep": 0.1,
+          "uStep": 0.1,
+          "samples": 775,
+          "blockedSamples": 0,
+          "blockedRatio": 0
+        },
+        "clearWidthM": 3.1,
+        "clearHeightM": 2.5,
+        "centreFree": true,
+        "depthClear": true,
+        "depthSamples": [
+          {
+            "d": -1.5,
+            "blocked": false
+          },
+          {
+            "d": -1,
+            "blocked": false
+          },
+          {
+            "d": -0.5,
+            "blocked": false
+          },
+          {
+            "d": 0,
+            "blocked": false
+          },
+          {
+            "d": 0.5,
+            "blocked": false
+          },
+          {
+            "d": 1,
+            "blocked": false
+          },
+          {
+            "d": 1.5,
+            "blocked": false
+          }
+        ],
+        "meetsDeclaredWidth": true,
+        "meetsDeclaredHeight": false,
+        "pass": true
+      }
+    },
+    {
+      "id": "Portal_EastCourtGate",
+      "name": "弥勒院山门",
+      "stationId": "hongmengong",
+      "stationName": "红门宫",
+      "source": {
+        "coverageFile": "world-src/route-audit/portals-coverage.json",
+        "sourceFile": "public/v2/layout/hongmengong.json",
+        "sourcePointer": "/portals/2",
+        "sourceKind": "layout.portals"
+      },
+      "coverageBefore": "source-defined-unaudited",
+      "legacyS": null,
+      "legacySDomain": null,
+      "s": 1895.618,
+      "sNearestDistanceM": 2.849,
+      "sMethod": "nearest full-profile row to layoutWorldXZ (derived; W36 full-arc-s normalization)",
+      "sNearestOnRoute": true,
+      "dims": {
+        "widthM": 1.8,
+        "heightM": 2.4,
+        "source": "portals-web-research.json (source-defined portal; explicit clear opening or layout dims)",
+        "confidence": "layout-or-proxy",
+        "basis": "layout-dimension",
+        "webResearch": {
+          "clearWidthM": null,
+          "clearHeightM": null,
+          "clearDimsConfidence": "none",
+          "bayWidthProxyM": 1.8,
+          "layoutWidthM": 1.8,
+          "layoutHeightM": 2.4,
+          "sDerived": 1887.9,
+          "sDerivedConfidence": "low"
+        }
+      },
+      "clearanceS": null,
+      "auditLevel": "union-static-probe",
+      "priorStreetAudit": null,
+      "crossingEvidence": "no walked traversal; static union-collision probe only",
+      "probe": {
+        "ok": true,
+        "method": "union-collision-grid-v1",
+        "chunkId": "full-009",
+        "probeXZ": [
+          -250.25,
+          -1775.87
+        ],
+        "probeXZSource": "layoutWorldXZ",
+        "groundY": 241.453,
+        "groundFrom": "full-009",
+        "groundFallback": false,
+        "grid": {
+          "lateralHalfM": 1.5,
+          "vMin": 0.15,
+          "vMax": 2.6,
+          "vStep": 0.1,
+          "uStep": 0.1,
+          "samples": 775,
+          "blockedSamples": 0,
+          "blockedRatio": 0
+        },
+        "clearWidthM": 3.1,
+        "clearHeightM": 2.5,
+        "centreFree": true,
+        "depthClear": true,
+        "depthSamples": [
+          {
+            "d": -1.5,
+            "blocked": false
+          },
+          {
+            "d": -1,
+            "blocked": false
+          },
+          {
+            "d": -0.5,
+            "blocked": false
+          },
+          {
+            "d": 0,
+            "blocked": false
+          },
+          {
+            "d": 0.5,
+            "blocked": false
+          },
+          {
+            "d": 1,
+            "blocked": false
+          },
+          {
+            "d": 1.5,
+            "blocked": false
+          }
+        ],
+        "meetsDeclaredWidth": true,
+        "meetsDeclaredHeight": true,
+        "pass": true
+      }
+    },
+    {
+      "id": "Portal_YuanjunHall",
+      "name": "元君殿正门（中扇敞开）",
+      "stationId": "hongmengong",
+      "stationName": "红门宫",
+      "source": {
+        "coverageFile": "world-src/route-audit/portals-coverage.json",
+        "sourceFile": "public/v2/layout/hongmengong.json",
+        "sourcePointer": "/portals/3",
+        "sourceKind": "layout.portals"
+      },
+      "coverageBefore": "source-defined-unaudited",
+      "legacyS": null,
+      "legacySDomain": null,
+      "s": 1912.795,
+      "sNearestDistanceM": 23.554,
+      "sMethod": "nearest full-profile row to layoutWorldXZ (derived; W36 full-arc-s normalization)",
+      "sNearestOnRoute": false,
+      "dims": {
+        "widthM": 2.6,
+        "heightM": 2.62,
+        "source": "portals-web-research.json (source-defined portal; explicit clear opening or layout dims)",
+        "confidence": "layout-or-proxy",
+        "basis": "layout-dimension",
+        "webResearch": {
+          "clearWidthM": null,
+          "clearHeightM": null,
+          "clearDimsConfidence": "none",
+          "bayWidthProxyM": null,
+          "layoutWidthM": 2.6,
+          "layoutHeightM": 2.62,
+          "sDerived": 1897.5,
+          "sDerivedConfidence": "low"
+        }
+      },
+      "clearanceS": null,
+      "auditLevel": "union-static-probe",
+      "priorStreetAudit": null,
+      "crossingEvidence": "no walked traversal; static union-collision probe only",
+      "probe": {
+        "ok": true,
+        "method": "union-collision-grid-v1",
+        "chunkId": "full-009",
+        "probeXZ": [
+          -279.45,
+          -1782.3
+        ],
+        "probeXZSource": "layoutWorldXZ",
+        "groundY": 247.776,
+        "groundFrom": "full-009",
+        "groundFallback": false,
+        "grid": {
+          "lateralHalfM": 1.75,
+          "vMin": 0.15,
+          "vMax": 2.6,
+          "vStep": 0.1,
+          "uStep": 0.1,
+          "samples": 925,
+          "blockedSamples": 0,
+          "blockedRatio": 0
+        },
+        "clearWidthM": 3.7,
+        "clearHeightM": 2.5,
+        "centreFree": true,
+        "depthClear": true,
+        "depthSamples": [
+          {
+            "d": -1.5,
+            "blocked": false
+          },
+          {
+            "d": -1,
+            "blocked": false
+          },
+          {
+            "d": -0.5,
+            "blocked": false
+          },
+          {
+            "d": 0,
+            "blocked": false
+          },
+          {
+            "d": 0.5,
+            "blocked": false
+          },
+          {
+            "d": 1,
+            "blocked": false
+          },
+          {
+            "d": 1.5,
+            "blocked": false
+          }
+        ],
+        "meetsDeclaredWidth": true,
+        "meetsDeclaredHeight": false,
+        "pass": true
+      }
+    },
+    {
+      "id": "Portal_KongziPaifang",
+      "name": "孔子登临处坊",
+      "stationId": "yitianmen",
+      "stationName": "一天门·孔子登临处",
+      "source": {
+        "coverageFile": "world-src/route-audit/portals-coverage.json",
+        "sourceFile": "public/v2/layout/hongmengong.json",
+        "sourcePointer": "/portals/4",
+        "sourceKind": "layout.portals"
+      },
+      "coverageBefore": "audited-street",
+      "legacyS": 1844,
+      "legacySDomain": "source-s",
+      "s": 1861.621,
+      "sNearestDistanceM": 25.483,
+      "sMethod": "nearest full-profile row to layoutWorldXZ (derived; W36 full-arc-s normalization)",
+      "sNearestOnRoute": false,
+      "dims": {
+        "widthM": 3.1,
+        "heightM": 3.1,
+        "source": "portals-street.json (previously audited street portal)",
+        "confidence": "audited-street",
+        "basis": "audited-street",
+        "webResearch": null
+      },
+      "clearanceS": [
+        1841.85,
+        1846.15
+      ],
+      "auditLevel": "street-audited+union-static-probe",
+      "priorStreetAudit": {
+        "clearanceS": [
+          1841.85,
+          1846.15
+        ],
+        "widthM": 3.1,
+        "heightM": 3.1,
+        "s": 1844,
+        "note": "street-domain s; previously audited street portal (portals-street.json)"
+      },
+      "crossingEvidence": "prior street-portal audit (clearanceS) + W27 gate-cross walks the nearby station corridor (street-domain)",
+      "probe": {
+        "ok": true,
+        "method": "union-collision-grid-v1",
+        "chunkId": "full-009",
+        "probeXZ": [
+          -236.848,
+          -1748.393
+        ],
+        "probeXZSource": "centerlineWorld",
+        "groundY": 239.339,
+        "groundFrom": "full-009",
+        "groundFallback": false,
+        "grid": {
+          "lateralHalfM": 2,
+          "vMin": 0.15,
+          "vMax": 2.6,
+          "vStep": 0.1,
+          "uStep": 0.1,
+          "samples": 1025,
+          "blockedSamples": 0,
+          "blockedRatio": 0
+        },
+        "clearWidthM": 4.1,
+        "clearHeightM": 2.5,
+        "centreFree": true,
+        "depthClear": true,
+        "depthSamples": [
+          {
+            "d": -1.5,
+            "blocked": false
+          },
+          {
+            "d": -1,
+            "blocked": false
+          },
+          {
+            "d": -0.5,
+            "blocked": false
+          },
+          {
+            "d": 0,
+            "blocked": false
+          },
+          {
+            "d": 0.5,
+            "blocked": false
+          },
+          {
+            "d": 1,
+            "blocked": false
+          },
+          {
+            "d": 1.5,
+            "blocked": false
+          }
+        ],
+        "meetsDeclaredWidth": true,
+        "meetsDeclaredHeight": false,
+        "pass": true
+      }
+    },
+    {
+      "id": "Portal_TianjiePaifang",
+      "name": "天阶坊",
+      "stationId": "yitianmen",
+      "stationName": "一天门·孔子登临处",
+      "source": {
+        "coverageFile": "world-src/route-audit/portals-coverage.json",
+        "sourceFile": "public/v2/layout/hongmengong.json",
+        "sourcePointer": "/portals/5",
+        "sourceKind": "layout.portals"
+      },
+      "coverageBefore": "audited-street",
+      "legacyS": 1861,
+      "legacySDomain": "source-s",
+      "s": 1873.605,
+      "sNearestDistanceM": 20.691,
+      "sMethod": "nearest full-profile row to layoutWorldXZ (derived; W36 full-arc-s normalization)",
+      "sNearestOnRoute": false,
+      "dims": {
+        "widthM": 2.5,
+        "heightM": 2.8,
+        "source": "portals-street.json (previously audited street portal)",
+        "confidence": "audited-street",
+        "basis": "audited-street",
+        "webResearch": null
+      },
+      "clearanceS": [
+        1859.15,
+        1862.85
+      ],
+      "auditLevel": "street-audited+union-static-probe",
+      "priorStreetAudit": {
+        "clearanceS": [
+          1859.15,
+          1862.85
+        ],
+        "widthM": 2.5,
+        "heightM": 2.8,
+        "s": 1861,
+        "note": "street-domain s; previously audited street portal (portals-street.json)"
+      },
+      "crossingEvidence": "prior street-portal audit (clearanceS) + W27 gate-cross walks the nearby station corridor (street-domain)",
+      "probe": {
+        "ok": true,
+        "method": "union-collision-grid-v1",
+        "chunkId": "full-009",
+        "probeXZ": [
+          -242.405,
+          -1764.445
+        ],
+        "probeXZSource": "centerlineWorld",
+        "groundY": 240.92,
+        "groundFrom": "full-009",
+        "groundFallback": false,
+        "grid": {
+          "lateralHalfM": 1.7,
+          "vMin": 0.15,
+          "vMax": 2.6,
+          "vStep": 0.1,
+          "uStep": 0.1,
+          "samples": 875,
+          "blockedSamples": 0,
+          "blockedRatio": 0
+        },
+        "clearWidthM": 3.5,
+        "clearHeightM": 2.5,
+        "centreFree": true,
+        "depthClear": true,
+        "depthSamples": [
+          {
+            "d": -1.5,
+            "blocked": false
+          },
+          {
+            "d": -1,
+            "blocked": false
+          },
+          {
+            "d": -0.5,
+            "blocked": false
+          },
+          {
+            "d": 0,
+            "blocked": false
+          },
+          {
+            "d": 0.5,
+            "blocked": false
+          },
+          {
+            "d": 1,
+            "blocked": false
+          },
+          {
+            "d": 1.5,
+            "blocked": false
+          }
+        ],
+        "meetsDeclaredWidth": true,
+        "meetsDeclaredHeight": false,
+        "pass": true
+      }
+    },
+    {
+      "id": "Portal_YitianmenPaifang",
+      "name": "一天门坊",
+      "stationId": "yitianmen",
+      "stationName": "一天门·孔子登临处",
+      "source": {
+        "coverageFile": "world-src/route-audit/portals-coverage.json",
+        "sourceFile": "public/v2/layout/hongmengong.json",
+        "sourcePointer": "/portals/6",
+        "sourceKind": "layout.portals"
+      },
+      "coverageBefore": "audited-street",
+      "legacyS": 1827,
+      "legacySDomain": "source-s",
+      "s": 1850.628,
+      "sNearestDistanceM": 29.884,
+      "sMethod": "nearest full-profile row to layoutWorldXZ (derived; W36 full-arc-s normalization)",
+      "sNearestOnRoute": false,
+      "dims": {
+        "widthM": 2.65,
+        "heightM": 2.8,
+        "source": "portals-street.json (previously audited street portal)",
+        "confidence": "audited-street",
+        "basis": "audited-street",
+        "webResearch": null
+      },
+      "clearanceS": [
+        1825.075,
+        1828.925
+      ],
+      "auditLevel": "street-audited+union-static-probe",
+      "priorStreetAudit": {
+        "clearanceS": [
+          1825.075,
+          1828.925
+        ],
+        "widthM": 2.65,
+        "heightM": 2.8,
+        "s": 1827,
+        "note": "street-domain s; previously audited street portal (portals-street.json)"
+      },
+      "crossingEvidence": "prior street-portal audit (clearanceS) + W27 gate-cross walks the nearby station corridor (street-domain)",
+      "probe": {
+        "ok": true,
+        "method": "union-collision-grid-v1",
+        "chunkId": "full-009",
+        "probeXZ": [
+          -230.519,
+          -1732.631
+        ],
+        "probeXZSource": "centerlineWorld",
+        "groundY": 237.758,
+        "groundFrom": "full-009",
+        "groundFallback": false,
+        "grid": {
+          "lateralHalfM": 1.775,
+          "vMin": 0.15,
+          "vMax": 2.6,
+          "vStep": 0.1,
+          "uStep": 0.1,
+          "samples": 925,
+          "blockedSamples": 0,
+          "blockedRatio": 0
+        },
+        "clearWidthM": 3.7,
+        "clearHeightM": 2.5,
+        "centreFree": true,
+        "depthClear": true,
+        "depthSamples": [
+          {
+            "d": -1.5,
+            "blocked": false
+          },
+          {
+            "d": -1,
+            "blocked": false
+          },
+          {
+            "d": -0.5,
+            "blocked": false
+          },
+          {
+            "d": 0,
+            "blocked": false
+          },
+          {
+            "d": 0.5,
+            "blocked": false
+          },
+          {
+            "d": 1,
+            "blocked": false
+          },
+          {
+            "d": 1.5,
+            "blocked": false
+          }
+        ],
+        "meetsDeclaredWidth": true,
+        "meetsDeclaredHeight": false,
+        "pass": true
+      }
+    },
+    {
+      "id": "Portal_遥参亭",
+      "name": "遥参亭南山门",
+      "stationId": "daimiao",
+      "stationName": "岱庙",
+      "source": {
+        "coverageFile": "world-src/route-audit/portals-coverage.json",
+        "sourceFile": "public/v2/layout/daimiao.json",
+        "sourcePointer": "/portals/0",
+        "sourceKind": "layout.portals"
+      },
+      "coverageBefore": "source-defined-unaudited",
+      "legacyS": null,
+      "legacySDomain": null,
+      "s": 0,
+      "sNearestDistanceM": 314.09,
+      "sMethod": "nearest full-profile row to layoutWorldXZ (derived; W36 full-arc-s normalization)",
+      "sNearestOnRoute": false,
+      "dims": {
+        "widthM": 2.3,
+        "heightM": 2.9,
+        "source": "portals-web-research.json (source-defined portal; explicit clear opening or layout dims)",
+        "confidence": "web-high",
+        "basis": "explicit-clear-opening",
+        "webResearch": {
+          "clearWidthM": 2.3,
+          "clearHeightM": 2.9,
+          "clearDimsConfidence": "high",
+          "bayWidthProxyM": null,
+          "layoutWidthM": null,
+          "layoutHeightM": null,
+          "sDerived": null,
+          "sDerivedConfidence": "none"
+        }
+      },
+      "clearanceS": null,
+      "auditLevel": "union-static-probe",
+      "priorStreetAudit": null,
+      "crossingEvidence": "no walked traversal; static union-collision probe only",
+      "probe": {
+        "ok": true,
+        "method": "union-collision-grid-v1",
+        "chunkId": "full-000",
+        "probeXZ": [
+          39.1,
+          309.54
+        ],
+        "probeXZSource": "layoutWorldXZ",
+        "groundY": 153.97,
+        "groundFrom": "full-000",
+        "groundFallback": false,
+        "grid": {
+          "lateralHalfM": 1.6,
+          "vMin": 0.15,
+          "vMax": 2.6,
+          "vStep": 0.1,
+          "uStep": 0.1,
+          "samples": 825,
+          "blockedSamples": 0,
+          "blockedRatio": 0
+        },
+        "clearWidthM": 3.3,
+        "clearHeightM": 2.5,
+        "centreFree": true,
+        "depthClear": true,
+        "depthSamples": [
+          {
+            "d": -1.5,
+            "blocked": false
+          },
+          {
+            "d": -1,
+            "blocked": false
+          },
+          {
+            "d": -0.5,
+            "blocked": false
+          },
+          {
+            "d": 0,
+            "blocked": false
+          },
+          {
+            "d": 0.5,
+            "blocked": false
+          },
+          {
+            "d": 1,
+            "blocked": false
+          },
+          {
+            "d": 1.5,
+            "blocked": false
+          }
+        ],
+        "meetsDeclaredWidth": true,
+        "meetsDeclaredHeight": false,
+        "pass": true
+      }
+    },
+    {
+      "id": "Portal_岱庙坊",
+      "name": "岱庙坊中门",
+      "stationId": "daimiao",
+      "stationName": "岱庙",
+      "source": {
+        "coverageFile": "world-src/route-audit/portals-coverage.json",
+        "sourceFile": "public/v2/layout/daimiao.json",
+        "sourcePointer": "/portals/1",
+        "sourceKind": "layout.portals"
+      },
+      "coverageBefore": "source-defined-unaudited",
+      "legacyS": null,
+      "legacySDomain": null,
+      "s": 0,
+      "sNearestDistanceM": 230.509,
+      "sMethod": "nearest full-profile row to layoutWorldXZ (derived; W36 full-arc-s normalization)",
+      "sNearestOnRoute": false,
+      "dims": {
+        "widthM": null,
+        "heightM": null,
+        "source": "portals-web-research.json (source-defined portal; explicit clear opening or layout dims)",
+        "confidence": "layout-or-proxy",
+        "basis": "none",
+        "webResearch": {
+          "clearWidthM": null,
+          "clearHeightM": null,
+          "clearDimsConfidence": "none",
+          "bayWidthProxyM": null,
+          "layoutWidthM": null,
+          "layoutHeightM": null,
+          "sDerived": null,
+          "sDerivedConfidence": "none"
+        }
+      },
+      "clearanceS": null,
+      "auditLevel": "union-static-probe",
+      "priorStreetAudit": null,
+      "crossingEvidence": "no walked traversal; static union-collision probe only",
+      "probe": {
+        "ok": true,
+        "method": "union-collision-grid-v1",
+        "chunkId": "full-000",
+        "probeXZ": [
+          28.58,
+          226.2
+        ],
+        "probeXZSource": "layoutWorldXZ",
+        "groundY": 153.97,
+        "groundFrom": "full-000",
+        "groundFallback": false,
+        "grid": {
+          "lateralHalfM": 1.65,
+          "vMin": 0.15,
+          "vMax": 2.6,
+          "vStep": 0.1,
+          "uStep": 0.1,
+          "samples": 825,
+          "blockedSamples": 0,
+          "blockedRatio": 0
+        },
+        "clearWidthM": 3.3,
+        "clearHeightM": 2.5,
+        "centreFree": true,
+        "depthClear": true,
+        "depthSamples": [
+          {
+            "d": -1.5,
+            "blocked": false
+          },
+          {
+            "d": -1,
+            "blocked": false
+          },
+          {
+            "d": -0.5,
+            "blocked": false
+          },
+          {
+            "d": 0,
+            "blocked": false
+          },
+          {
+            "d": 0.5,
+            "blocked": false
+          },
+          {
+            "d": 1,
+            "blocked": false
+          },
+          {
+            "d": 1.5,
+            "blocked": false
+          }
+        ],
+        "meetsDeclaredWidth": null,
+        "meetsDeclaredHeight": null,
+        "pass": true
+      }
+    },
+    {
+      "id": "Portal_正阳门",
+      "name": "正阳门中券门",
+      "stationId": "daimiao",
+      "stationName": "岱庙",
+      "source": {
+        "coverageFile": "world-src/route-audit/portals-coverage.json",
+        "sourceFile": "public/v2/layout/daimiao.json",
+        "sourcePointer": "/portals/2",
+        "sourceKind": "layout.portals"
+      },
+      "coverageBefore": "source-defined-unaudited",
+      "legacyS": null,
+      "legacySDomain": null,
+      "s": 0,
+      "sNearestDistanceM": 196.683,
+      "sMethod": "nearest full-profile row to layoutWorldXZ (derived; W36 full-arc-s normalization)",
+      "sNearestOnRoute": false,
+      "dims": {
+        "widthM": 4.03,
+        "heightM": 4.97,
+        "source": "portals-web-research.json (source-defined portal; explicit clear opening or layout dims)",
+        "confidence": "web-medium",
+        "basis": "explicit-clear-opening",
+        "webResearch": {
+          "clearWidthM": 4.03,
+          "clearHeightM": 4.97,
+          "clearDimsConfidence": "medium",
+          "bayWidthProxyM": null,
+          "layoutWidthM": null,
+          "layoutHeightM": null,
+          "sDerived": null,
+          "sDerivedConfidence": "none"
+        }
+      },
+      "clearanceS": null,
+      "auditLevel": "union-static-probe",
+      "priorStreetAudit": null,
+      "crossingEvidence": "no walked traversal; static union-collision probe only",
+      "probe": {
+        "ok": true,
+        "method": "union-collision-grid-v1",
+        "chunkId": "full-000",
+        "probeXZ": [
+          24.3,
+          192.37
+        ],
+        "probeXZSource": "layoutWorldXZ",
+        "groundY": 153.97,
+        "groundFrom": "full-000",
+        "groundFallback": false,
+        "grid": {
+          "lateralHalfM": 2.465,
+          "vMin": 0.15,
+          "vMax": 2.6,
+          "vStep": 0.1,
+          "uStep": 0.1,
+          "samples": 1275,
+          "blockedSamples": 0,
+          "blockedRatio": 0
+        },
+        "clearWidthM": 5.1,
+        "clearHeightM": 2.5,
+        "centreFree": true,
+        "depthClear": true,
+        "depthSamples": [
+          {
+            "d": -1.5,
+            "blocked": false
+          },
+          {
+            "d": -1,
+            "blocked": false
+          },
+          {
+            "d": -0.5,
+            "blocked": false
+          },
+          {
+            "d": 0,
+            "blocked": false
+          },
+          {
+            "d": 0.5,
+            "blocked": false
+          },
+          {
+            "d": 1,
+            "blocked": false
+          },
+          {
+            "d": 1.5,
+            "blocked": false
+          }
+        ],
+        "meetsDeclaredWidth": true,
+        "meetsDeclaredHeight": false,
+        "pass": true
+      }
+    },
+    {
+      "id": "Portal_配天门",
+      "name": "配天门明间",
+      "stationId": "daimiao",
+      "stationName": "岱庙",
+      "source": {
+        "coverageFile": "world-src/route-audit/portals-coverage.json",
+        "sourceFile": "public/v2/layout/daimiao.json",
+        "sourcePointer": "/portals/3",
+        "sourceKind": "layout.portals"
+      },
+      "coverageBefore": "source-defined-unaudited",
+      "legacyS": null,
+      "legacySDomain": null,
+      "s": 0,
+      "sNearestDistanceM": 100.886,
+      "sMethod": "nearest full-profile row to layoutWorldXZ (derived; W36 full-arc-s normalization)",
+      "sNearestOnRoute": false,
+      "dims": {
+        "widthM": null,
+        "heightM": null,
+        "source": "portals-web-research.json (source-defined portal; explicit clear opening or layout dims)",
+        "confidence": "layout-or-proxy",
+        "basis": "bay-width-proxy",
+        "webResearch": {
+          "clearWidthM": null,
+          "clearHeightM": null,
+          "clearDimsConfidence": "none",
+          "bayWidthProxyM": 4.45,
+          "layoutWidthM": null,
+          "layoutHeightM": null,
+          "sDerived": null,
+          "sDerivedConfidence": "none"
+        }
+      },
+      "clearanceS": null,
+      "auditLevel": "union-static-probe",
+      "priorStreetAudit": null,
+      "crossingEvidence": "no walked traversal; static union-collision probe only",
+      "probe": {
+        "ok": true,
+        "method": "union-collision-grid-v1",
+        "chunkId": "full-000",
+        "probeXZ": [
+          12.07,
+          95.54
+        ],
+        "probeXZSource": "layoutWorldXZ",
+        "groundY": 153.97,
+        "groundFrom": "full-000",
+        "groundFallback": false,
+        "grid": {
+          "lateralHalfM": 1.65,
+          "vMin": 0.15,
+          "vMax": 2.6,
+          "vStep": 0.1,
+          "uStep": 0.1,
+          "samples": 825,
+          "blockedSamples": 0,
+          "blockedRatio": 0
+        },
+        "clearWidthM": 3.3,
+        "clearHeightM": 2.5,
+        "centreFree": true,
+        "depthClear": true,
+        "depthSamples": [
+          {
+            "d": -1.5,
+            "blocked": false
+          },
+          {
+            "d": -1,
+            "blocked": false
+          },
+          {
+            "d": -0.5,
+            "blocked": false
+          },
+          {
+            "d": 0,
+            "blocked": false
+          },
+          {
+            "d": 0.5,
+            "blocked": false
+          },
+          {
+            "d": 1,
+            "blocked": false
+          },
+          {
+            "d": 1.5,
+            "blocked": false
+          }
+        ],
+        "meetsDeclaredWidth": null,
+        "meetsDeclaredHeight": null,
+        "pass": true
+      }
+    },
+    {
+      "id": "Portal_仁安门",
+      "name": "仁安门明间",
+      "stationId": "daimiao",
+      "stationName": "岱庙",
+      "source": {
+        "coverageFile": "world-src/route-audit/portals-coverage.json",
+        "sourceFile": "public/v2/layout/daimiao.json",
+        "sourcePointer": "/portals/4",
+        "sourceKind": "layout.portals"
+      },
+      "coverageBefore": "source-defined-unaudited",
+      "legacyS": null,
+      "legacySDomain": null,
+      "s": 0,
+      "sNearestDistanceM": 45.61,
+      "sMethod": "nearest full-profile row to layoutWorldXZ (derived; W36 full-arc-s normalization)",
+      "sNearestOnRoute": false,
+      "dims": {
+        "widthM": null,
+        "heightM": null,
+        "source": "portals-web-research.json (source-defined portal; explicit clear opening or layout dims)",
+        "confidence": "layout-or-proxy",
+        "basis": "bay-width-proxy",
+        "webResearch": {
+          "clearWidthM": null,
+          "clearHeightM": null,
+          "clearDimsConfidence": "none",
+          "bayWidthProxyM": 4.6,
+          "layoutWidthM": null,
+          "layoutHeightM": null,
+          "sDerived": null,
+          "sDerivedConfidence": "none"
+        }
+      },
+      "clearanceS": null,
+      "auditLevel": "union-static-probe",
+      "priorStreetAudit": null,
+      "crossingEvidence": "no walked traversal; static union-collision probe only",
+      "probe": {
+        "ok": true,
+        "method": "union-collision-grid-v1",
+        "chunkId": "full-000",
+        "probeXZ": [
+          4.5,
+          35.62
+        ],
+        "probeXZSource": "layoutWorldXZ",
+        "groundY": 153.97,
+        "groundFrom": "full-000",
+        "groundFallback": false,
+        "grid": {
+          "lateralHalfM": 1.65,
+          "vMin": 0.15,
+          "vMax": 2.6,
+          "vStep": 0.1,
+          "uStep": 0.1,
+          "samples": 825,
+          "blockedSamples": 0,
+          "blockedRatio": 0
+        },
+        "clearWidthM": 3.3,
+        "clearHeightM": 2.5,
+        "centreFree": true,
+        "depthClear": true,
+        "depthSamples": [
+          {
+            "d": -1.5,
+            "blocked": false
+          },
+          {
+            "d": -1,
+            "blocked": false
+          },
+          {
+            "d": -0.5,
+            "blocked": false
+          },
+          {
+            "d": 0,
+            "blocked": false
+          },
+          {
+            "d": 0.5,
+            "blocked": false
+          },
+          {
+            "d": 1,
+            "blocked": false
+          },
+          {
+            "d": 1.5,
+            "blocked": false
+          }
+        ],
+        "meetsDeclaredWidth": null,
+        "meetsDeclaredHeight": null,
+        "pass": true
+      }
+    },
+    {
+      "id": "Portal_天贶殿",
+      "name": "天贶殿明间门洞",
+      "stationId": "daimiao",
+      "stationName": "岱庙",
+      "source": {
+        "coverageFile": "world-src/route-audit/portals-coverage.json",
+        "sourceFile": "public/v2/layout/daimiao.json",
+        "sourcePointer": "/portals/5",
+        "sourceKind": "layout.portals"
+      },
+      "coverageBefore": "source-defined-unaudited",
+      "legacyS": null,
+      "legacySDomain": null,
+      "s": 71.874,
+      "sNearestDistanceM": 29.497,
+      "sMethod": "nearest full-profile row to layoutWorldXZ (derived; W36 full-arc-s normalization)",
+      "sNearestOnRoute": false,
+      "dims": {
+        "widthM": null,
+        "heightM": null,
+        "source": "portals-web-research.json (source-defined portal; explicit clear opening or layout dims)",
+        "confidence": "layout-or-proxy",
+        "basis": "bay-width-proxy",
+        "webResearch": {
+          "clearWidthM": null,
+          "clearHeightM": null,
+          "clearDimsConfidence": "none",
+          "bayWidthProxyM": 5.3,
+          "layoutWidthM": null,
+          "layoutHeightM": null,
+          "sDerived": 82.9,
+          "sDerivedConfidence": "low"
+        }
+      },
+      "clearanceS": null,
+      "auditLevel": "union-static-probe",
+      "priorStreetAudit": null,
+      "crossingEvidence": "no walked traversal; static union-collision probe only",
+      "probe": {
+        "ok": true,
+        "method": "union-collision-grid-v1",
+        "chunkId": "full-000",
+        "probeXZ": [
+          -9.02,
+          -71.43
+        ],
+        "probeXZSource": "layoutWorldXZ",
+        "groundY": 153.97,
+        "groundFrom": "full-000",
+        "groundFallback": false,
+        "grid": {
+          "lateralHalfM": 1.65,
+          "vMin": 0.15,
+          "vMax": 2.6,
+          "vStep": 0.1,
+          "uStep": 0.1,
+          "samples": 825,
+          "blockedSamples": 0,
+          "blockedRatio": 0
+        },
+        "clearWidthM": 3.3,
+        "clearHeightM": 2.5,
+        "centreFree": true,
+        "depthClear": true,
+        "depthSamples": [
+          {
+            "d": -1.5,
+            "blocked": false
+          },
+          {
+            "d": -1,
+            "blocked": false
+          },
+          {
+            "d": -0.5,
+            "blocked": false
+          },
+          {
+            "d": 0,
+            "blocked": false
+          },
+          {
+            "d": 0.5,
+            "blocked": false
+          },
+          {
+            "d": 1,
+            "blocked": false
+          },
+          {
+            "d": 1.5,
+            "blocked": false
+          }
+        ],
+        "meetsDeclaredWidth": null,
+        "meetsDeclaredHeight": null,
+        "pass": true
+      }
+    },
+    {
+      "id": "Portal_后寝宫",
+      "name": "后寝宫明间",
+      "stationId": "daimiao",
+      "stationName": "岱庙",
+      "source": {
+        "coverageFile": "world-src/route-audit/portals-coverage.json",
+        "sourceFile": "public/v2/layout/daimiao.json",
+        "sourcePointer": "/portals/6",
+        "sourceKind": "layout.portals"
+      },
+      "coverageBefore": "source-defined-unaudited",
+      "legacyS": null,
+      "legacySDomain": null,
+      "s": 152.223,
+      "sNearestDistanceM": 0.204,
+      "sMethod": "nearest full-profile row to layoutWorldXZ (derived; W36 full-arc-s normalization)",
+      "sNearestOnRoute": true,
+      "dims": {
+        "widthM": null,
+        "heightM": null,
+        "source": "portals-web-research.json (source-defined portal; explicit clear opening or layout dims)",
+        "confidence": "layout-or-proxy",
+        "basis": "none",
+        "webResearch": {
+          "clearWidthM": null,
+          "clearHeightM": null,
+          "clearDimsConfidence": "none",
+          "bayWidthProxyM": null,
+          "layoutWidthM": null,
+          "layoutHeightM": null,
+          "sDerived": 94.3,
+          "sDerivedConfidence": "very-low"
+        }
+      },
+      "clearanceS": null,
+      "auditLevel": "union-static-probe",
+      "priorStreetAudit": null,
+      "crossingEvidence": "W31 full-route e2e walks the full-profile centreline through this s (chunk-level walk, 0 fall/stuck) — portal lies on the walked centreline",
+      "probe": {
+        "ok": true,
+        "method": "union-collision-grid-v1",
+        "chunkId": "full-000",
+        "probeXZ": [
+          -15.85,
+          -125.5
+        ],
+        "probeXZSource": "layoutWorldXZ",
+        "groundY": 153.97,
+        "groundFrom": "full-000",
+        "groundFallback": false,
+        "grid": {
+          "lateralHalfM": 1.65,
+          "vMin": 0.15,
+          "vMax": 2.6,
+          "vStep": 0.1,
+          "uStep": 0.1,
+          "samples": 825,
+          "blockedSamples": 0,
+          "blockedRatio": 0
+        },
+        "clearWidthM": 3.3,
+        "clearHeightM": 2.5,
+        "centreFree": true,
+        "depthClear": true,
+        "depthSamples": [
+          {
+            "d": -1.5,
+            "blocked": false
+          },
+          {
+            "d": -1,
+            "blocked": false
+          },
+          {
+            "d": -0.5,
+            "blocked": false
+          },
+          {
+            "d": 0,
+            "blocked": false
+          },
+          {
+            "d": 0.5,
+            "blocked": false
+          },
+          {
+            "d": 1,
+            "blocked": false
+          },
+          {
+            "d": 1.5,
+            "blocked": false
+          }
+        ],
+        "meetsDeclaredWidth": null,
+        "meetsDeclaredHeight": null,
+        "pass": true
+      }
+    },
+    {
+      "id": "Portal_厚载门",
+      "name": "厚载门券门",
+      "stationId": "daimiao",
+      "stationName": "岱庙",
+      "source": {
+        "coverageFile": "world-src/route-audit/portals-coverage.json",
+        "sourceFile": "public/v2/layout/daimiao.json",
+        "sourcePointer": "/portals/7",
+        "sourceKind": "layout.portals"
+      },
+      "coverageBefore": "source-defined-unaudited",
+      "legacyS": null,
+      "legacySDomain": null,
+      "s": 219.223,
+      "sNearestDistanceM": 0.198,
+      "sMethod": "nearest full-profile row to layoutWorldXZ (derived; W36 full-arc-s normalization)",
+      "sNearestOnRoute": true,
+      "dims": {
+        "widthM": 4.6,
+        "heightM": 4.35,
+        "source": "portals-web-research.json (source-defined portal; explicit clear opening or layout dims)",
+        "confidence": "web-medium",
+        "basis": "explicit-clear-opening",
+        "webResearch": {
+          "clearWidthM": 4.6,
+          "clearHeightM": 4.35,
+          "clearDimsConfidence": "medium",
+          "bayWidthProxyM": null,
+          "layoutWidthM": null,
+          "layoutHeightM": null,
+          "sDerived": 238.3,
+          "sDerivedConfidence": "very-low"
+        }
+      },
+      "clearanceS": null,
+      "auditLevel": "union-static-probe",
+      "priorStreetAudit": null,
+      "crossingEvidence": "W31 full-route e2e walks the full-profile centreline through this s (chunk-level walk, 0 fall/stuck) — portal lies on the walked centreline",
+      "probe": {
+        "ok": true,
+        "method": "union-collision-grid-v1",
+        "chunkId": "full-001",
+        "probeXZ": [
+          -24.3,
+          -192.37
+        ],
+        "probeXZSource": "layoutWorldXZ",
+        "groundY": 153.97,
+        "groundFrom": "full-001",
+        "groundFallback": false,
+        "grid": {
+          "lateralHalfM": 2.5,
+          "vMin": 0.15,
+          "vMax": 2.6,
+          "vStep": 0.1,
+          "uStep": 0.1,
+          "samples": 1275,
+          "blockedSamples": 4,
+          "blockedRatio": 0.003
+        },
+        "clearWidthM": 5.1,
+        "clearHeightM": 2.5,
+        "centreFree": true,
+        "depthClear": true,
+        "depthSamples": [
+          {
+            "d": -1.5,
+            "blocked": false
+          },
+          {
+            "d": -1,
+            "blocked": false
+          },
+          {
+            "d": -0.5,
+            "blocked": false
+          },
+          {
+            "d": 0,
+            "blocked": false
+          },
+          {
+            "d": 0.5,
+            "blocked": false
+          },
+          {
+            "d": 1,
+            "blocked": false
+          },
+          {
+            "d": 1.5,
+            "blocked": false
+          }
+        ],
+        "meetsDeclaredWidth": true,
+        "meetsDeclaredHeight": false,
+        "pass": true
+      }
+    },
+    {
+      "id": "Portal_东华门",
+      "name": "东华门（青阳门）",
+      "stationId": "daimiao",
+      "stationName": "岱庙",
+      "source": {
+        "coverageFile": "world-src/route-audit/portals-coverage.json",
+        "sourceFile": "public/v2/layout/daimiao.json",
+        "sourcePointer": "/portals/8",
+        "sourceKind": "layout.portals"
+      },
+      "coverageBefore": "source-defined-unaudited",
+      "legacyS": null,
+      "legacySDomain": null,
+      "s": 69.602,
+      "sNearestDistanceM": 79.898,
+      "sMethod": "nearest full-profile row to layoutWorldXZ (derived; W36 full-arc-s normalization)",
+      "sNearestOnRoute": false,
+      "dims": {
+        "widthM": null,
+        "heightM": null,
+        "source": "portals-web-research.json (source-defined portal; explicit clear opening or layout dims)",
+        "confidence": "layout-or-proxy",
+        "basis": "none",
+        "webResearch": {
+          "clearWidthM": null,
+          "clearHeightM": null,
+          "clearDimsConfidence": "none",
+          "bayWidthProxyM": null,
+          "layoutWidthM": null,
+          "layoutHeightM": null,
+          "sDerived": 132.2,
+          "sDerivedConfidence": "very-low"
+        }
+      },
+      "clearanceS": null,
+      "auditLevel": "union-static-probe",
+      "priorStreetAudit": null,
+      "crossingEvidence": "no walked traversal; static union-collision probe only",
+      "probe": {
+        "ok": true,
+        "method": "union-collision-grid-v1",
+        "chunkId": "full-000",
+        "probeXZ": [
+          99.76,
+          -83.16
+        ],
+        "probeXZSource": "layoutWorldXZ",
+        "groundY": 153.97,
+        "groundFrom": "full-000",
+        "groundFallback": false,
+        "grid": {
+          "lateralHalfM": 1.65,
+          "vMin": 0.15,
+          "vMax": 2.6,
+          "vStep": 0.1,
+          "uStep": 0.1,
+          "samples": 825,
+          "blockedSamples": 0,
+          "blockedRatio": 0
+        },
+        "clearWidthM": 3.3,
+        "clearHeightM": 2.5,
+        "centreFree": true,
+        "depthClear": true,
+        "depthSamples": [
+          {
+            "d": -1.5,
+            "blocked": false
+          },
+          {
+            "d": -1,
+            "blocked": false
+          },
+          {
+            "d": -0.5,
+            "blocked": false
+          },
+          {
+            "d": 0,
+            "blocked": false
+          },
+          {
+            "d": 0.5,
+            "blocked": false
+          },
+          {
+            "d": 1,
+            "blocked": false
+          },
+          {
+            "d": 1.5,
+            "blocked": false
+          }
+        ],
+        "meetsDeclaredWidth": null,
+        "meetsDeclaredHeight": null,
+        "pass": true
+      }
+    },
+    {
+      "id": "Portal_西华门",
+      "name": "西华门（素景门）",
+      "stationId": "daimiao",
+      "stationName": "岱庙",
+      "source": {
+        "coverageFile": "world-src/route-audit/portals-coverage.json",
+        "sourceFile": "public/v2/layout/daimiao.json",
+        "sourcePointer": "/portals/9",
+        "sourceKind": "layout.portals"
+      },
+      "coverageBefore": "source-defined-unaudited",
+      "legacyS": null,
+      "legacySDomain": null,
+      "s": 142.381,
+      "sNearestDistanceM": 119.608,
+      "sMethod": "nearest full-profile row to layoutWorldXZ (derived; W36 full-arc-s normalization)",
+      "sNearestOnRoute": false,
+      "dims": {
+        "widthM": null,
+        "heightM": null,
+        "source": "portals-web-research.json (source-defined portal; explicit clear opening or layout dims)",
+        "confidence": "layout-or-proxy",
+        "basis": "none",
+        "webResearch": {
+          "clearWidthM": null,
+          "clearHeightM": null,
+          "clearDimsConfidence": "none",
+          "bayWidthProxyM": null,
+          "layoutWidthM": null,
+          "layoutHeightM": null,
+          "sDerived": 84.3,
+          "sDerivedConfidence": "very-low"
+        }
+      },
+      "clearanceS": null,
+      "auditLevel": "union-static-probe",
+      "priorStreetAudit": null,
+      "crossingEvidence": "no walked traversal; static union-collision probe only",
+      "probe": {
+        "ok": true,
+        "method": "union-collision-grid-v1",
+        "chunkId": "full-000",
+        "probeXZ": [
+          -117.31,
+          -55.74
+        ],
+        "probeXZSource": "layoutWorldXZ",
+        "groundY": 153.97,
+        "groundFrom": "full-000",
+        "groundFallback": false,
+        "grid": {
+          "lateralHalfM": 1.65,
+          "vMin": 0.15,
+          "vMax": 2.6,
+          "vStep": 0.1,
+          "uStep": 0.1,
+          "samples": 825,
+          "blockedSamples": 0,
+          "blockedRatio": 0
+        },
+        "clearWidthM": 3.3,
+        "clearHeightM": 2.5,
+        "centreFree": true,
+        "depthClear": true,
+        "depthSamples": [
+          {
+            "d": -1.5,
+            "blocked": false
+          },
+          {
+            "d": -1,
+            "blocked": false
+          },
+          {
+            "d": -0.5,
+            "blocked": false
+          },
+          {
+            "d": 0,
+            "blocked": false
+          },
+          {
+            "d": 0.5,
+            "blocked": false
+          },
+          {
+            "d": 1,
+            "blocked": false
+          },
+          {
+            "d": 1.5,
+            "blocked": false
+          }
+        ],
+        "meetsDeclaredWidth": null,
+        "meetsDeclaredHeight": null,
+        "pass": true
+      }
+    },
+    {
+      "id": "Portal_汉柏院",
+      "name": "汉柏院炳灵门",
+      "stationId": "daimiao",
+      "stationName": "岱庙",
+      "source": {
+        "coverageFile": "world-src/route-audit/portals-coverage.json",
+        "sourceFile": "public/v2/layout/daimiao.json",
+        "sourcePointer": "/portals/10",
+        "sourceKind": "layout.portals"
+      },
+      "coverageBefore": "source-defined-unaudited",
+      "legacyS": null,
+      "legacySDomain": null,
+      "s": 0,
+      "sNearestDistanceM": 136.271,
+      "sMethod": "nearest full-profile row to layoutWorldXZ (derived; W36 full-arc-s normalization)",
+      "sNearestOnRoute": false,
+      "dims": {
+        "widthM": null,
+        "heightM": null,
+        "source": "portals-web-research.json (source-defined portal; explicit clear opening or layout dims)",
+        "confidence": "layout-or-proxy",
+        "basis": "bay-width-proxy",
+        "webResearch": {
+          "clearWidthM": null,
+          "clearHeightM": null,
+          "clearDimsConfidence": "none",
+          "bayWidthProxyM": 3.56,
+          "layoutWidthM": null,
+          "layoutHeightM": null,
+          "sDerived": null,
+          "sDerivedConfidence": "none"
+        }
+      },
+      "clearanceS": null,
+      "auditLevel": "union-static-probe",
+      "priorStreetAudit": null,
+      "crossingEvidence": "no walked traversal; static union-collision probe only",
+      "probe": {
+        "ok": true,
+        "method": "union-collision-grid-v1",
+        "chunkId": "full-000",
+        "probeXZ": [
+          86.48,
+          118.09
+        ],
+        "probeXZSource": "layoutWorldXZ",
+        "groundY": 153.97,
+        "groundFrom": "full-000",
+        "groundFallback": false,
+        "grid": {
+          "lateralHalfM": 1.65,
+          "vMin": 0.15,
+          "vMax": 2.6,
+          "vStep": 0.1,
+          "uStep": 0.1,
+          "samples": 825,
+          "blockedSamples": 0,
+          "blockedRatio": 0
+        },
+        "clearWidthM": 3.3,
+        "clearHeightM": 2.5,
+        "centreFree": true,
+        "depthClear": true,
+        "depthSamples": [
+          {
+            "d": -1.5,
+            "blocked": false
+          },
+          {
+            "d": -1,
+            "blocked": false
+          },
+          {
+            "d": -0.5,
+            "blocked": false
+          },
+          {
+            "d": 0,
+            "blocked": false
+          },
+          {
+            "d": 0.5,
+            "blocked": false
+          },
+          {
+            "d": 1,
+            "blocked": false
+          },
+          {
+            "d": 1.5,
+            "blocked": false
+          }
+        ],
+        "meetsDeclaredWidth": null,
+        "meetsDeclaredHeight": null,
+        "pass": true
+      }
+    },
+    {
+      "id": "Portal_东御座",
+      "name": "东御座垂花门",
+      "stationId": "daimiao",
+      "stationName": "岱庙",
+      "source": {
+        "coverageFile": "world-src/route-audit/portals-coverage.json",
+        "sourceFile": "public/v2/layout/daimiao.json",
+        "sourcePointer": "/portals/11",
+        "sourceKind": "layout.portals"
+      },
+      "coverageBefore": "source-defined-unaudited",
+      "legacyS": null,
+      "legacySDomain": null,
+      "s": 95.722,
+      "sNearestDistanceM": 47.505,
+      "sMethod": "nearest full-profile row to layoutWorldXZ (derived; W36 full-arc-s normalization)",
+      "sNearestOnRoute": false,
+      "dims": {
+        "widthM": null,
+        "heightM": null,
+        "source": "portals-web-research.json (source-defined portal; explicit clear opening or layout dims)",
+        "confidence": "layout-or-proxy",
+        "basis": "none",
+        "webResearch": {
+          "clearWidthM": null,
+          "clearHeightM": null,
+          "clearDimsConfidence": "none",
+          "bayWidthProxyM": null,
+          "layoutWidthM": null,
+          "layoutHeightM": null,
+          "sDerived": 144.6,
+          "sDerivedConfidence": "low"
+        }
+      },
+      "clearanceS": null,
+      "auditLevel": "union-static-probe",
+      "priorStreetAudit": null,
+      "crossingEvidence": "no walked traversal; static union-collision probe only",
+      "probe": {
+        "ok": true,
+        "method": "union-collision-grid-v1",
+        "chunkId": "full-000",
+        "probeXZ": [
+          64.44,
+          -104.3
+        ],
+        "probeXZSource": "layoutWorldXZ",
+        "groundY": 153.97,
+        "groundFrom": "full-000",
+        "groundFallback": false,
+        "grid": {
+          "lateralHalfM": 1.65,
+          "vMin": 0.15,
+          "vMax": 2.6,
+          "vStep": 0.1,
+          "uStep": 0.1,
+          "samples": 825,
+          "blockedSamples": 3,
+          "blockedRatio": 0.004
+        },
+        "clearWidthM": 2.1,
+        "clearHeightM": 2.5,
+        "centreFree": true,
+        "depthClear": true,
+        "depthSamples": [
+          {
+            "d": -1.5,
+            "blocked": false
+          },
+          {
+            "d": -1,
+            "blocked": false
+          },
+          {
+            "d": -0.5,
+            "blocked": false
+          },
+          {
+            "d": 0,
+            "blocked": false
+          },
+          {
+            "d": 0.5,
+            "blocked": false
+          },
+          {
+            "d": 1,
+            "blocked": false
+          },
+          {
+            "d": 1.5,
+            "blocked": false
+          }
+        ],
+        "meetsDeclaredWidth": null,
+        "meetsDeclaredHeight": null,
+        "pass": true
+      }
+    },
+    {
+      "id": "shibapan.anchors.nantianmen.portal",
+      "name": "南天门城台券门",
+      "stationId": "shibapan",
+      "stationName": "十八盘",
+      "source": {
+        "coverageFile": "world-src/route-audit/portals-coverage.json",
+        "sourceFile": "public/v2/layout/shibapan.json",
+        "sourcePointer": "/anchors/nantianmen/portal",
+        "sourceKind": "layout.anchors.portal"
+      },
+      "coverageBefore": "source-defined-unaudited",
+      "legacyS": null,
+      "legacySDomain": null,
+      "s": 8553.939,
+      "sNearestDistanceM": 29.85,
+      "sMethod": "nearest full-profile row to layoutWorldXZ (derived; W36 full-arc-s normalization)",
+      "sNearestOnRoute": false,
+      "dims": {
+        "widthM": 3.7,
+        "heightM": 3.25,
+        "source": "portals-web-research.json (source-defined portal; explicit clear opening or layout dims)",
+        "confidence": "web-high",
+        "basis": "explicit-clear-opening",
+        "webResearch": {
+          "clearWidthM": 3.7,
+          "clearHeightM": 3.25,
+          "clearDimsConfidence": "high",
+          "bayWidthProxyM": null,
+          "layoutWidthM": 3.7,
+          "layoutHeightM": 3.25,
+          "sDerived": 8955.6,
+          "sDerivedConfidence": "low"
+        }
+      },
+      "clearanceS": null,
+      "auditLevel": "union-static-probe",
+      "priorStreetAudit": null,
+      "crossingEvidence": "no walked traversal; static union-collision probe only",
+      "probe": {
+        "ok": true,
+        "method": "union-collision-grid-v1",
+        "chunkId": "full-057",
+        "probeXZ": [
+          -2372.3,
+          -6819.12
+        ],
+        "probeXZSource": "layoutWorldXZ",
+        "groundY": 1424.217,
+        "groundFrom": "full-profile-y@nearest-s",
+        "groundFallback": true,
+        "grid": {
+          "lateralHalfM": 2.3,
+          "vMin": 0.15,
+          "vMax": 2.6,
+          "vStep": 0.1,
+          "uStep": 0.1,
+          "samples": 1175,
+          "blockedSamples": 0,
+          "blockedRatio": 0
+        },
+        "clearWidthM": 4.7,
+        "clearHeightM": 2.5,
+        "centreFree": true,
+        "depthClear": true,
+        "depthSamples": [
+          {
+            "d": -1.5,
+            "blocked": false
+          },
+          {
+            "d": -1,
+            "blocked": false
+          },
+          {
+            "d": -0.5,
+            "blocked": false
+          },
+          {
+            "d": 0,
+            "blocked": false
+          },
+          {
+            "d": 0.5,
+            "blocked": false
+          },
+          {
+            "d": 1,
+            "blocked": false
+          },
+          {
+            "d": 1.5,
+            "blocked": false
+          }
+        ],
+        "meetsDeclaredWidth": true,
+        "meetsDeclaredHeight": false,
+        "pass": true
+      }
+    }
+  ],
+  "inputs": {
+    "portalsCoverage": "752450a7e6ddbecc",
+    "portalsStreet": "a23cbe4855408a7b",
+    "webResearch": "ddfaa24fefd097fb",
+    "fullProfile": "2ad6f730da7c47ac"
+  },
+  "rows": [
+    {
+      "id": "Portal_HongmenArch",
+      "name": "红门拱洞",
+      "stationId": "hongmengong",
+      "stationName": "红门宫",
+      "source": {
+        "coverageFile": "world-src/route-audit/portals-coverage.json",
+        "sourceFile": "public/v2/layout/hongmengong.json",
+        "sourcePointer": "/portals/0",
+        "sourceKind": "layout.portals"
+      },
+      "coverageBefore": "audited-street",
+      "legacyS": 1898,
+      "legacySDomain": "source-s",
+      "s": 1905.158,
+      "sNearestDistanceM": 6.008,
+      "sMethod": "nearest full-profile row to layoutWorldXZ (derived; W36 full-arc-s normalization)",
+      "sNearestOnRoute": false,
+      "dims": {
+        "widthM": 2.95,
+        "heightM": 2.6,
+        "source": "portals-street.json (previously audited street portal)",
+        "confidence": "audited-street",
+        "basis": "audited-street",
+        "webResearch": null
+      },
+      "clearanceS": [
+        1892.5,
+        1897.5
+      ],
+      "auditLevel": "street-audited+union-static-probe",
+      "priorStreetAudit": {
+        "clearanceS": [
+          1892.5,
+          1897.5
+        ],
+        "widthM": 2.95,
+        "heightM": 2.6,
+        "s": 1898,
+        "note": "street-domain s; previously audited street portal (portals-street.json)"
+      },
+      "crossingEvidence": "prior street-portal audit (clearanceS) + W27 gate-cross walks the nearby station corridor (street-domain)",
+      "probe": {
+        "ok": true,
+        "method": "union-collision-grid-v1",
+        "chunkId": "full-009",
+        "probeXZ": [
+          -258.516,
+          -1778.187
+        ],
+        "probeXZSource": "centerlineWorld",
+        "groundY": 244.011,
+        "groundFrom": "full-009",
+        "groundFallback": false,
+        "grid": {
+          "lateralHalfM": 1.925,
+          "vMin": 0.15,
+          "vMax": 2.6,
+          "vStep": 0.1,
+          "uStep": 0.1,
+          "samples": 975,
+          "blockedSamples": 10,
+          "blockedRatio": 0.01
+        },
+        "clearWidthM": 1.9,
+        "clearHeightM": 2.5,
+        "centreFree": true,
+        "depthClear": true,
+        "depthSamples": [
+          {
+            "d": -1.5,
+            "blocked": false
+          },
+          {
+            "d": -1,
+            "blocked": false
+          },
+          {
+            "d": -0.5,
+            "blocked": false
+          },
+          {
+            "d": 0,
+            "blocked": false
+          },
+          {
+            "d": 0.5,
+            "blocked": false
+          },
+          {
+            "d": 1,
+            "blocked": false
+          },
+          {
+            "d": 1.5,
+            "blocked": false
+          }
+        ],
+        "meetsDeclaredWidth": false,
+        "meetsDeclaredHeight": false,
+        "pass": true
+      }
+    },
+    {
+      "id": "Portal_WestCourtGate",
+      "name": "红门宫三山门（中门）",
+      "stationId": "hongmengong",
+      "stationName": "红门宫",
+      "source": {
+        "coverageFile": "world-src/route-audit/portals-coverage.json",
+        "sourceFile": "public/v2/layout/hongmengong.json",
+        "sourcePointer": "/portals/1",
+        "sourceKind": "layout.portals"
+      },
+      "coverageBefore": "source-defined-unaudited",
+      "legacyS": null,
+      "legacySDomain": null,
+      "s": 1905.271,
+      "sNearestDistanceM": 16.982,
+      "sMethod": "nearest full-profile row to layoutWorldXZ (derived; W36 full-arc-s normalization)",
+      "sNearestOnRoute": false,
+      "dims": {
+        "widthM": 1.9,
+        "heightM": 2.6,
+        "source": "portals-web-research.json (source-defined portal; explicit clear opening or layout dims)",
+        "confidence": "layout-or-proxy",
+        "basis": "layout-dimension",
+        "webResearch": {
+          "clearWidthM": null,
+          "clearHeightM": null,
+          "clearDimsConfidence": "none",
+          "bayWidthProxyM": null,
+          "layoutWidthM": 1.9,
+          "layoutHeightM": 2.6,
+          "sDerived": 1897.5,
+          "sDerivedConfidence": "low"
+        }
+      },
+      "clearanceS": null,
+      "auditLevel": "union-static-probe",
+      "priorStreetAudit": null,
+      "crossingEvidence": "no walked traversal; static union-collision probe only",
+      "probe": {
+        "ok": true,
+        "method": "union-collision-grid-v1",
+        "chunkId": "full-009",
+        "probeXZ": [
+          -268.65,
+          -1774.47
+        ],
+        "probeXZSource": "layoutWorldXZ",
+        "groundY": 244.775,
+        "groundFrom": "full-009",
+        "groundFallback": false,
+        "grid": {
+          "lateralHalfM": 1.5,
+          "vMin": 0.15,
+          "vMax": 2.6,
+          "vStep": 0.1,
+          "uStep": 0.1,
+          "samples": 775,
+          "blockedSamples": 0,
+          "blockedRatio": 0
+        },
+        "clearWidthM": 3.1,
+        "clearHeightM": 2.5,
+        "centreFree": true,
+        "depthClear": true,
+        "depthSamples": [
+          {
+            "d": -1.5,
+            "blocked": false
+          },
+          {
+            "d": -1,
+            "blocked": false
+          },
+          {
+            "d": -0.5,
+            "blocked": false
+          },
+          {
+            "d": 0,
+            "blocked": false
+          },
+          {
+            "d": 0.5,
+            "blocked": false
+          },
+          {
+            "d": 1,
+            "blocked": false
+          },
+          {
+            "d": 1.5,
+            "blocked": false
+          }
+        ],
+        "meetsDeclaredWidth": true,
+        "meetsDeclaredHeight": false,
+        "pass": true
+      }
+    },
+    {
+      "id": "Portal_EastCourtGate",
+      "name": "弥勒院山门",
+      "stationId": "hongmengong",
+      "stationName": "红门宫",
+      "source": {
+        "coverageFile": "world-src/route-audit/portals-coverage.json",
+        "sourceFile": "public/v2/layout/hongmengong.json",
+        "sourcePointer": "/portals/2",
+        "sourceKind": "layout.portals"
+      },
+      "coverageBefore": "source-defined-unaudited",
+      "legacyS": null,
+      "legacySDomain": null,
+      "s": 1895.618,
+      "sNearestDistanceM": 2.849,
+      "sMethod": "nearest full-profile row to layoutWorldXZ (derived; W36 full-arc-s normalization)",
+      "sNearestOnRoute": true,
+      "dims": {
+        "widthM": 1.8,
+        "heightM": 2.4,
+        "source": "portals-web-research.json (source-defined portal; explicit clear opening or layout dims)",
+        "confidence": "layout-or-proxy",
+        "basis": "layout-dimension",
+        "webResearch": {
+          "clearWidthM": null,
+          "clearHeightM": null,
+          "clearDimsConfidence": "none",
+          "bayWidthProxyM": 1.8,
+          "layoutWidthM": 1.8,
+          "layoutHeightM": 2.4,
+          "sDerived": 1887.9,
+          "sDerivedConfidence": "low"
+        }
+      },
+      "clearanceS": null,
+      "auditLevel": "union-static-probe",
+      "priorStreetAudit": null,
+      "crossingEvidence": "no walked traversal; static union-collision probe only",
+      "probe": {
+        "ok": true,
+        "method": "union-collision-grid-v1",
+        "chunkId": "full-009",
+        "probeXZ": [
+          -250.25,
+          -1775.87
+        ],
+        "probeXZSource": "layoutWorldXZ",
+        "groundY": 241.453,
+        "groundFrom": "full-009",
+        "groundFallback": false,
+        "grid": {
+          "lateralHalfM": 1.5,
+          "vMin": 0.15,
+          "vMax": 2.6,
+          "vStep": 0.1,
+          "uStep": 0.1,
+          "samples": 775,
+          "blockedSamples": 0,
+          "blockedRatio": 0
+        },
+        "clearWidthM": 3.1,
+        "clearHeightM": 2.5,
+        "centreFree": true,
+        "depthClear": true,
+        "depthSamples": [
+          {
+            "d": -1.5,
+            "blocked": false
+          },
+          {
+            "d": -1,
+            "blocked": false
+          },
+          {
+            "d": -0.5,
+            "blocked": false
+          },
+          {
+            "d": 0,
+            "blocked": false
+          },
+          {
+            "d": 0.5,
+            "blocked": false
+          },
+          {
+            "d": 1,
+            "blocked": false
+          },
+          {
+            "d": 1.5,
+            "blocked": false
+          }
+        ],
+        "meetsDeclaredWidth": true,
+        "meetsDeclaredHeight": true,
+        "pass": true
+      }
+    },
+    {
+      "id": "Portal_YuanjunHall",
+      "name": "元君殿正门（中扇敞开）",
+      "stationId": "hongmengong",
+      "stationName": "红门宫",
+      "source": {
+        "coverageFile": "world-src/route-audit/portals-coverage.json",
+        "sourceFile": "public/v2/layout/hongmengong.json",
+        "sourcePointer": "/portals/3",
+        "sourceKind": "layout.portals"
+      },
+      "coverageBefore": "source-defined-unaudited",
+      "legacyS": null,
+      "legacySDomain": null,
+      "s": 1912.795,
+      "sNearestDistanceM": 23.554,
+      "sMethod": "nearest full-profile row to layoutWorldXZ (derived; W36 full-arc-s normalization)",
+      "sNearestOnRoute": false,
+      "dims": {
+        "widthM": 2.6,
+        "heightM": 2.62,
+        "source": "portals-web-research.json (source-defined portal; explicit clear opening or layout dims)",
+        "confidence": "layout-or-proxy",
+        "basis": "layout-dimension",
+        "webResearch": {
+          "clearWidthM": null,
+          "clearHeightM": null,
+          "clearDimsConfidence": "none",
+          "bayWidthProxyM": null,
+          "layoutWidthM": 2.6,
+          "layoutHeightM": 2.62,
+          "sDerived": 1897.5,
+          "sDerivedConfidence": "low"
+        }
+      },
+      "clearanceS": null,
+      "auditLevel": "union-static-probe",
+      "priorStreetAudit": null,
+      "crossingEvidence": "no walked traversal; static union-collision probe only",
+      "probe": {
+        "ok": true,
+        "method": "union-collision-grid-v1",
+        "chunkId": "full-009",
+        "probeXZ": [
+          -279.45,
+          -1782.3
+        ],
+        "probeXZSource": "layoutWorldXZ",
+        "groundY": 247.776,
+        "groundFrom": "full-009",
+        "groundFallback": false,
+        "grid": {
+          "lateralHalfM": 1.75,
+          "vMin": 0.15,
+          "vMax": 2.6,
+          "vStep": 0.1,
+          "uStep": 0.1,
+          "samples": 925,
+          "blockedSamples": 0,
+          "blockedRatio": 0
+        },
+        "clearWidthM": 3.7,
+        "clearHeightM": 2.5,
+        "centreFree": true,
+        "depthClear": true,
+        "depthSamples": [
+          {
+            "d": -1.5,
+            "blocked": false
+          },
+          {
+            "d": -1,
+            "blocked": false
+          },
+          {
+            "d": -0.5,
+            "blocked": false
+          },
+          {
+            "d": 0,
+            "blocked": false
+          },
+          {
+            "d": 0.5,
+            "blocked": false
+          },
+          {
+            "d": 1,
+            "blocked": false
+          },
+          {
+            "d": 1.5,
+            "blocked": false
+          }
+        ],
+        "meetsDeclaredWidth": true,
+        "meetsDeclaredHeight": false,
+        "pass": true
+      }
+    },
+    {
+      "id": "Portal_KongziPaifang",
+      "name": "孔子登临处坊",
+      "stationId": "yitianmen",
+      "stationName": "一天门·孔子登临处",
+      "source": {
+        "coverageFile": "world-src/route-audit/portals-coverage.json",
+        "sourceFile": "public/v2/layout/hongmengong.json",
+        "sourcePointer": "/portals/4",
+        "sourceKind": "layout.portals"
+      },
+      "coverageBefore": "audited-street",
+      "legacyS": 1844,
+      "legacySDomain": "source-s",
+      "s": 1861.621,
+      "sNearestDistanceM": 25.483,
+      "sMethod": "nearest full-profile row to layoutWorldXZ (derived; W36 full-arc-s normalization)",
+      "sNearestOnRoute": false,
+      "dims": {
+        "widthM": 3.1,
+        "heightM": 3.1,
+        "source": "portals-street.json (previously audited street portal)",
+        "confidence": "audited-street",
+        "basis": "audited-street",
+        "webResearch": null
+      },
+      "clearanceS": [
+        1841.85,
+        1846.15
+      ],
+      "auditLevel": "street-audited+union-static-probe",
+      "priorStreetAudit": {
+        "clearanceS": [
+          1841.85,
+          1846.15
+        ],
+        "widthM": 3.1,
+        "heightM": 3.1,
+        "s": 1844,
+        "note": "street-domain s; previously audited street portal (portals-street.json)"
+      },
+      "crossingEvidence": "prior street-portal audit (clearanceS) + W27 gate-cross walks the nearby station corridor (street-domain)",
+      "probe": {
+        "ok": true,
+        "method": "union-collision-grid-v1",
+        "chunkId": "full-009",
+        "probeXZ": [
+          -236.848,
+          -1748.393
+        ],
+        "probeXZSource": "centerlineWorld",
+        "groundY": 239.339,
+        "groundFrom": "full-009",
+        "groundFallback": false,
+        "grid": {
+          "lateralHalfM": 2,
+          "vMin": 0.15,
+          "vMax": 2.6,
+          "vStep": 0.1,
+          "uStep": 0.1,
+          "samples": 1025,
+          "blockedSamples": 0,
+          "blockedRatio": 0
+        },
+        "clearWidthM": 4.1,
+        "clearHeightM": 2.5,
+        "centreFree": true,
+        "depthClear": true,
+        "depthSamples": [
+          {
+            "d": -1.5,
+            "blocked": false
+          },
+          {
+            "d": -1,
+            "blocked": false
+          },
+          {
+            "d": -0.5,
+            "blocked": false
+          },
+          {
+            "d": 0,
+            "blocked": false
+          },
+          {
+            "d": 0.5,
+            "blocked": false
+          },
+          {
+            "d": 1,
+            "blocked": false
+          },
+          {
+            "d": 1.5,
+            "blocked": false
+          }
+        ],
+        "meetsDeclaredWidth": true,
+        "meetsDeclaredHeight": false,
+        "pass": true
+      }
+    },
+    {
+      "id": "Portal_TianjiePaifang",
+      "name": "天阶坊",
+      "stationId": "yitianmen",
+      "stationName": "一天门·孔子登临处",
+      "source": {
+        "coverageFile": "world-src/route-audit/portals-coverage.json",
+        "sourceFile": "public/v2/layout/hongmengong.json",
+        "sourcePointer": "/portals/5",
+        "sourceKind": "layout.portals"
+      },
+      "coverageBefore": "audited-street",
+      "legacyS": 1861,
+      "legacySDomain": "source-s",
+      "s": 1873.605,
+      "sNearestDistanceM": 20.691,
+      "sMethod": "nearest full-profile row to layoutWorldXZ (derived; W36 full-arc-s normalization)",
+      "sNearestOnRoute": false,
+      "dims": {
+        "widthM": 2.5,
+        "heightM": 2.8,
+        "source": "portals-street.json (previously audited street portal)",
+        "confidence": "audited-street",
+        "basis": "audited-street",
+        "webResearch": null
+      },
+      "clearanceS": [
+        1859.15,
+        1862.85
+      ],
+      "auditLevel": "street-audited+union-static-probe",
+      "priorStreetAudit": {
+        "clearanceS": [
+          1859.15,
+          1862.85
+        ],
+        "widthM": 2.5,
+        "heightM": 2.8,
+        "s": 1861,
+        "note": "street-domain s; previously audited street portal (portals-street.json)"
+      },
+      "crossingEvidence": "prior street-portal audit (clearanceS) + W27 gate-cross walks the nearby station corridor (street-domain)",
+      "probe": {
+        "ok": true,
+        "method": "union-collision-grid-v1",
+        "chunkId": "full-009",
+        "probeXZ": [
+          -242.405,
+          -1764.445
+        ],
+        "probeXZSource": "centerlineWorld",
+        "groundY": 240.92,
+        "groundFrom": "full-009",
+        "groundFallback": false,
+        "grid": {
+          "lateralHalfM": 1.7,
+          "vMin": 0.15,
+          "vMax": 2.6,
+          "vStep": 0.1,
+          "uStep": 0.1,
+          "samples": 875,
+          "blockedSamples": 0,
+          "blockedRatio": 0
+        },
+        "clearWidthM": 3.5,
+        "clearHeightM": 2.5,
+        "centreFree": true,
+        "depthClear": true,
+        "depthSamples": [
+          {
+            "d": -1.5,
+            "blocked": false
+          },
+          {
+            "d": -1,
+            "blocked": false
+          },
+          {
+            "d": -0.5,
+            "blocked": false
+          },
+          {
+            "d": 0,
+            "blocked": false
+          },
+          {
+            "d": 0.5,
+            "blocked": false
+          },
+          {
+            "d": 1,
+            "blocked": false
+          },
+          {
+            "d": 1.5,
+            "blocked": false
+          }
+        ],
+        "meetsDeclaredWidth": true,
+        "meetsDeclaredHeight": false,
+        "pass": true
+      }
+    },
+    {
+      "id": "Portal_YitianmenPaifang",
+      "name": "一天门坊",
+      "stationId": "yitianmen",
+      "stationName": "一天门·孔子登临处",
+      "source": {
+        "coverageFile": "world-src/route-audit/portals-coverage.json",
+        "sourceFile": "public/v2/layout/hongmengong.json",
+        "sourcePointer": "/portals/6",
+        "sourceKind": "layout.portals"
+      },
+      "coverageBefore": "audited-street",
+      "legacyS": 1827,
+      "legacySDomain": "source-s",
+      "s": 1850.628,
+      "sNearestDistanceM": 29.884,
+      "sMethod": "nearest full-profile row to layoutWorldXZ (derived; W36 full-arc-s normalization)",
+      "sNearestOnRoute": false,
+      "dims": {
+        "widthM": 2.65,
+        "heightM": 2.8,
+        "source": "portals-street.json (previously audited street portal)",
+        "confidence": "audited-street",
+        "basis": "audited-street",
+        "webResearch": null
+      },
+      "clearanceS": [
+        1825.075,
+        1828.925
+      ],
+      "auditLevel": "street-audited+union-static-probe",
+      "priorStreetAudit": {
+        "clearanceS": [
+          1825.075,
+          1828.925
+        ],
+        "widthM": 2.65,
+        "heightM": 2.8,
+        "s": 1827,
+        "note": "street-domain s; previously audited street portal (portals-street.json)"
+      },
+      "crossingEvidence": "prior street-portal audit (clearanceS) + W27 gate-cross walks the nearby station corridor (street-domain)",
+      "probe": {
+        "ok": true,
+        "method": "union-collision-grid-v1",
+        "chunkId": "full-009",
+        "probeXZ": [
+          -230.519,
+          -1732.631
+        ],
+        "probeXZSource": "centerlineWorld",
+        "groundY": 237.758,
+        "groundFrom": "full-009",
+        "groundFallback": false,
+        "grid": {
+          "lateralHalfM": 1.775,
+          "vMin": 0.15,
+          "vMax": 2.6,
+          "vStep": 0.1,
+          "uStep": 0.1,
+          "samples": 925,
+          "blockedSamples": 0,
+          "blockedRatio": 0
+        },
+        "clearWidthM": 3.7,
+        "clearHeightM": 2.5,
+        "centreFree": true,
+        "depthClear": true,
+        "depthSamples": [
+          {
+            "d": -1.5,
+            "blocked": false
+          },
+          {
+            "d": -1,
+            "blocked": false
+          },
+          {
+            "d": -0.5,
+            "blocked": false
+          },
+          {
+            "d": 0,
+            "blocked": false
+          },
+          {
+            "d": 0.5,
+            "blocked": false
+          },
+          {
+            "d": 1,
+            "blocked": false
+          },
+          {
+            "d": 1.5,
+            "blocked": false
+          }
+        ],
+        "meetsDeclaredWidth": true,
+        "meetsDeclaredHeight": false,
+        "pass": true
+      }
+    },
+    {
+      "id": "Portal_遥参亭",
+      "name": "遥参亭南山门",
+      "stationId": "daimiao",
+      "stationName": "岱庙",
+      "source": {
+        "coverageFile": "world-src/route-audit/portals-coverage.json",
+        "sourceFile": "public/v2/layout/daimiao.json",
+        "sourcePointer": "/portals/0",
+        "sourceKind": "layout.portals"
+      },
+      "coverageBefore": "source-defined-unaudited",
+      "legacyS": null,
+      "legacySDomain": null,
+      "s": 0,
+      "sNearestDistanceM": 314.09,
+      "sMethod": "nearest full-profile row to layoutWorldXZ (derived; W36 full-arc-s normalization)",
+      "sNearestOnRoute": false,
+      "dims": {
+        "widthM": 2.3,
+        "heightM": 2.9,
+        "source": "portals-web-research.json (source-defined portal; explicit clear opening or layout dims)",
+        "confidence": "web-high",
+        "basis": "explicit-clear-opening",
+        "webResearch": {
+          "clearWidthM": 2.3,
+          "clearHeightM": 2.9,
+          "clearDimsConfidence": "high",
+          "bayWidthProxyM": null,
+          "layoutWidthM": null,
+          "layoutHeightM": null,
+          "sDerived": null,
+          "sDerivedConfidence": "none"
+        }
+      },
+      "clearanceS": null,
+      "auditLevel": "union-static-probe",
+      "priorStreetAudit": null,
+      "crossingEvidence": "no walked traversal; static union-collision probe only",
+      "probe": {
+        "ok": true,
+        "method": "union-collision-grid-v1",
+        "chunkId": "full-000",
+        "probeXZ": [
+          39.1,
+          309.54
+        ],
+        "probeXZSource": "layoutWorldXZ",
+        "groundY": 153.97,
+        "groundFrom": "full-000",
+        "groundFallback": false,
+        "grid": {
+          "lateralHalfM": 1.6,
+          "vMin": 0.15,
+          "vMax": 2.6,
+          "vStep": 0.1,
+          "uStep": 0.1,
+          "samples": 825,
+          "blockedSamples": 0,
+          "blockedRatio": 0
+        },
+        "clearWidthM": 3.3,
+        "clearHeightM": 2.5,
+        "centreFree": true,
+        "depthClear": true,
+        "depthSamples": [
+          {
+            "d": -1.5,
+            "blocked": false
+          },
+          {
+            "d": -1,
+            "blocked": false
+          },
+          {
+            "d": -0.5,
+            "blocked": false
+          },
+          {
+            "d": 0,
+            "blocked": false
+          },
+          {
+            "d": 0.5,
+            "blocked": false
+          },
+          {
+            "d": 1,
+            "blocked": false
+          },
+          {
+            "d": 1.5,
+            "blocked": false
+          }
+        ],
+        "meetsDeclaredWidth": true,
+        "meetsDeclaredHeight": false,
+        "pass": true
+      }
+    },
+    {
+      "id": "Portal_岱庙坊",
+      "name": "岱庙坊中门",
+      "stationId": "daimiao",
+      "stationName": "岱庙",
+      "source": {
+        "coverageFile": "world-src/route-audit/portals-coverage.json",
+        "sourceFile": "public/v2/layout/daimiao.json",
+        "sourcePointer": "/portals/1",
+        "sourceKind": "layout.portals"
+      },
+      "coverageBefore": "source-defined-unaudited",
+      "legacyS": null,
+      "legacySDomain": null,
+      "s": 0,
+      "sNearestDistanceM": 230.509,
+      "sMethod": "nearest full-profile row to layoutWorldXZ (derived; W36 full-arc-s normalization)",
+      "sNearestOnRoute": false,
+      "dims": {
+        "widthM": null,
+        "heightM": null,
+        "source": "portals-web-research.json (source-defined portal; explicit clear opening or layout dims)",
+        "confidence": "layout-or-proxy",
+        "basis": "none",
+        "webResearch": {
+          "clearWidthM": null,
+          "clearHeightM": null,
+          "clearDimsConfidence": "none",
+          "bayWidthProxyM": null,
+          "layoutWidthM": null,
+          "layoutHeightM": null,
+          "sDerived": null,
+          "sDerivedConfidence": "none"
+        }
+      },
+      "clearanceS": null,
+      "auditLevel": "union-static-probe",
+      "priorStreetAudit": null,
+      "crossingEvidence": "no walked traversal; static union-collision probe only",
+      "probe": {
+        "ok": true,
+        "method": "union-collision-grid-v1",
+        "chunkId": "full-000",
+        "probeXZ": [
+          28.58,
+          226.2
+        ],
+        "probeXZSource": "layoutWorldXZ",
+        "groundY": 153.97,
+        "groundFrom": "full-000",
+        "groundFallback": false,
+        "grid": {
+          "lateralHalfM": 1.65,
+          "vMin": 0.15,
+          "vMax": 2.6,
+          "vStep": 0.1,
+          "uStep": 0.1,
+          "samples": 825,
+          "blockedSamples": 0,
+          "blockedRatio": 0
+        },
+        "clearWidthM": 3.3,
+        "clearHeightM": 2.5,
+        "centreFree": true,
+        "depthClear": true,
+        "depthSamples": [
+          {
+            "d": -1.5,
+            "blocked": false
+          },
+          {
+            "d": -1,
+            "blocked": false
+          },
+          {
+            "d": -0.5,
+            "blocked": false
+          },
+          {
+            "d": 0,
+            "blocked": false
+          },
+          {
+            "d": 0.5,
+            "blocked": false
+          },
+          {
+            "d": 1,
+            "blocked": false
+          },
+          {
+            "d": 1.5,
+            "blocked": false
+          }
+        ],
+        "meetsDeclaredWidth": null,
+        "meetsDeclaredHeight": null,
+        "pass": true
+      }
+    },
+    {
+      "id": "Portal_正阳门",
+      "name": "正阳门中券门",
+      "stationId": "daimiao",
+      "stationName": "岱庙",
+      "source": {
+        "coverageFile": "world-src/route-audit/portals-coverage.json",
+        "sourceFile": "public/v2/layout/daimiao.json",
+        "sourcePointer": "/portals/2",
+        "sourceKind": "layout.portals"
+      },
+      "coverageBefore": "source-defined-unaudited",
+      "legacyS": null,
+      "legacySDomain": null,
+      "s": 0,
+      "sNearestDistanceM": 196.683,
+      "sMethod": "nearest full-profile row to layoutWorldXZ (derived; W36 full-arc-s normalization)",
+      "sNearestOnRoute": false,
+      "dims": {
+        "widthM": 4.03,
+        "heightM": 4.97,
+        "source": "portals-web-research.json (source-defined portal; explicit clear opening or layout dims)",
+        "confidence": "web-medium",
+        "basis": "explicit-clear-opening",
+        "webResearch": {
+          "clearWidthM": 4.03,
+          "clearHeightM": 4.97,
+          "clearDimsConfidence": "medium",
+          "bayWidthProxyM": null,
+          "layoutWidthM": null,
+          "layoutHeightM": null,
+          "sDerived": null,
+          "sDerivedConfidence": "none"
+        }
+      },
+      "clearanceS": null,
+      "auditLevel": "union-static-probe",
+      "priorStreetAudit": null,
+      "crossingEvidence": "no walked traversal; static union-collision probe only",
+      "probe": {
+        "ok": true,
+        "method": "union-collision-grid-v1",
+        "chunkId": "full-000",
+        "probeXZ": [
+          24.3,
+          192.37
+        ],
+        "probeXZSource": "layoutWorldXZ",
+        "groundY": 153.97,
+        "groundFrom": "full-000",
+        "groundFallback": false,
+        "grid": {
+          "lateralHalfM": 2.465,
+          "vMin": 0.15,
+          "vMax": 2.6,
+          "vStep": 0.1,
+          "uStep": 0.1,
+          "samples": 1275,
+          "blockedSamples": 0,
+          "blockedRatio": 0
+        },
+        "clearWidthM": 5.1,
+        "clearHeightM": 2.5,
+        "centreFree": true,
+        "depthClear": true,
+        "depthSamples": [
+          {
+            "d": -1.5,
+            "blocked": false
+          },
+          {
+            "d": -1,
+            "blocked": false
+          },
+          {
+            "d": -0.5,
+            "blocked": false
+          },
+          {
+            "d": 0,
+            "blocked": false
+          },
+          {
+            "d": 0.5,
+            "blocked": false
+          },
+          {
+            "d": 1,
+            "blocked": false
+          },
+          {
+            "d": 1.5,
+            "blocked": false
+          }
+        ],
+        "meetsDeclaredWidth": true,
+        "meetsDeclaredHeight": false,
+        "pass": true
+      }
+    },
+    {
+      "id": "Portal_配天门",
+      "name": "配天门明间",
+      "stationId": "daimiao",
+      "stationName": "岱庙",
+      "source": {
+        "coverageFile": "world-src/route-audit/portals-coverage.json",
+        "sourceFile": "public/v2/layout/daimiao.json",
+        "sourcePointer": "/portals/3",
+        "sourceKind": "layout.portals"
+      },
+      "coverageBefore": "source-defined-unaudited",
+      "legacyS": null,
+      "legacySDomain": null,
+      "s": 0,
+      "sNearestDistanceM": 100.886,
+      "sMethod": "nearest full-profile row to layoutWorldXZ (derived; W36 full-arc-s normalization)",
+      "sNearestOnRoute": false,
+      "dims": {
+        "widthM": null,
+        "heightM": null,
+        "source": "portals-web-research.json (source-defined portal; explicit clear opening or layout dims)",
+        "confidence": "layout-or-proxy",
+        "basis": "bay-width-proxy",
+        "webResearch": {
+          "clearWidthM": null,
+          "clearHeightM": null,
+          "clearDimsConfidence": "none",
+          "bayWidthProxyM": 4.45,
+          "layoutWidthM": null,
+          "layoutHeightM": null,
+          "sDerived": null,
+          "sDerivedConfidence": "none"
+        }
+      },
+      "clearanceS": null,
+      "auditLevel": "union-static-probe",
+      "priorStreetAudit": null,
+      "crossingEvidence": "no walked traversal; static union-collision probe only",
+      "probe": {
+        "ok": true,
+        "method": "union-collision-grid-v1",
+        "chunkId": "full-000",
+        "probeXZ": [
+          12.07,
+          95.54
+        ],
+        "probeXZSource": "layoutWorldXZ",
+        "groundY": 153.97,
+        "groundFrom": "full-000",
+        "groundFallback": false,
+        "grid": {
+          "lateralHalfM": 1.65,
+          "vMin": 0.15,
+          "vMax": 2.6,
+          "vStep": 0.1,
+          "uStep": 0.1,
+          "samples": 825,
+          "blockedSamples": 0,
+          "blockedRatio": 0
+        },
+        "clearWidthM": 3.3,
+        "clearHeightM": 2.5,
+        "centreFree": true,
+        "depthClear": true,
+        "depthSamples": [
+          {
+            "d": -1.5,
+            "blocked": false
+          },
+          {
+            "d": -1,
+            "blocked": false
+          },
+          {
+            "d": -0.5,
+            "blocked": false
+          },
+          {
+            "d": 0,
+            "blocked": false
+          },
+          {
+            "d": 0.5,
+            "blocked": false
+          },
+          {
+            "d": 1,
+            "blocked": false
+          },
+          {
+            "d": 1.5,
+            "blocked": false
+          }
+        ],
+        "meetsDeclaredWidth": null,
+        "meetsDeclaredHeight": null,
+        "pass": true
+      }
+    },
+    {
+      "id": "Portal_仁安门",
+      "name": "仁安门明间",
+      "stationId": "daimiao",
+      "stationName": "岱庙",
+      "source": {
+        "coverageFile": "world-src/route-audit/portals-coverage.json",
+        "sourceFile": "public/v2/layout/daimiao.json",
+        "sourcePointer": "/portals/4",
+        "sourceKind": "layout.portals"
+      },
+      "coverageBefore": "source-defined-unaudited",
+      "legacyS": null,
+      "legacySDomain": null,
+      "s": 0,
+      "sNearestDistanceM": 45.61,
+      "sMethod": "nearest full-profile row to layoutWorldXZ (derived; W36 full-arc-s normalization)",
+      "sNearestOnRoute": false,
+      "dims": {
+        "widthM": null,
+        "heightM": null,
+        "source": "portals-web-research.json (source-defined portal; explicit clear opening or layout dims)",
+        "confidence": "layout-or-proxy",
+        "basis": "bay-width-proxy",
+        "webResearch": {
+          "clearWidthM": null,
+          "clearHeightM": null,
+          "clearDimsConfidence": "none",
+          "bayWidthProxyM": 4.6,
+          "layoutWidthM": null,
+          "layoutHeightM": null,
+          "sDerived": null,
+          "sDerivedConfidence": "none"
+        }
+      },
+      "clearanceS": null,
+      "auditLevel": "union-static-probe",
+      "priorStreetAudit": null,
+      "crossingEvidence": "no walked traversal; static union-collision probe only",
+      "probe": {
+        "ok": true,
+        "method": "union-collision-grid-v1",
+        "chunkId": "full-000",
+        "probeXZ": [
+          4.5,
+          35.62
+        ],
+        "probeXZSource": "layoutWorldXZ",
+        "groundY": 153.97,
+        "groundFrom": "full-000",
+        "groundFallback": false,
+        "grid": {
+          "lateralHalfM": 1.65,
+          "vMin": 0.15,
+          "vMax": 2.6,
+          "vStep": 0.1,
+          "uStep": 0.1,
+          "samples": 825,
+          "blockedSamples": 0,
+          "blockedRatio": 0
+        },
+        "clearWidthM": 3.3,
+        "clearHeightM": 2.5,
+        "centreFree": true,
+        "depthClear": true,
+        "depthSamples": [
+          {
+            "d": -1.5,
+            "blocked": false
+          },
+          {
+            "d": -1,
+            "blocked": false
+          },
+          {
+            "d": -0.5,
+            "blocked": false
+          },
+          {
+            "d": 0,
+            "blocked": false
+          },
+          {
+            "d": 0.5,
+            "blocked": false
+          },
+          {
+            "d": 1,
+            "blocked": false
+          },
+          {
+            "d": 1.5,
+            "blocked": false
+          }
+        ],
+        "meetsDeclaredWidth": null,
+        "meetsDeclaredHeight": null,
+        "pass": true
+      }
+    },
+    {
+      "id": "Portal_天贶殿",
+      "name": "天贶殿明间门洞",
+      "stationId": "daimiao",
+      "stationName": "岱庙",
+      "source": {
+        "coverageFile": "world-src/route-audit/portals-coverage.json",
+        "sourceFile": "public/v2/layout/daimiao.json",
+        "sourcePointer": "/portals/5",
+        "sourceKind": "layout.portals"
+      },
+      "coverageBefore": "source-defined-unaudited",
+      "legacyS": null,
+      "legacySDomain": null,
+      "s": 71.874,
+      "sNearestDistanceM": 29.497,
+      "sMethod": "nearest full-profile row to layoutWorldXZ (derived; W36 full-arc-s normalization)",
+      "sNearestOnRoute": false,
+      "dims": {
+        "widthM": null,
+        "heightM": null,
+        "source": "portals-web-research.json (source-defined portal; explicit clear opening or layout dims)",
+        "confidence": "layout-or-proxy",
+        "basis": "bay-width-proxy",
+        "webResearch": {
+          "clearWidthM": null,
+          "clearHeightM": null,
+          "clearDimsConfidence": "none",
+          "bayWidthProxyM": 5.3,
+          "layoutWidthM": null,
+          "layoutHeightM": null,
+          "sDerived": 82.9,
+          "sDerivedConfidence": "low"
+        }
+      },
+      "clearanceS": null,
+      "auditLevel": "union-static-probe",
+      "priorStreetAudit": null,
+      "crossingEvidence": "no walked traversal; static union-collision probe only",
+      "probe": {
+        "ok": true,
+        "method": "union-collision-grid-v1",
+        "chunkId": "full-000",
+        "probeXZ": [
+          -9.02,
+          -71.43
+        ],
+        "probeXZSource": "layoutWorldXZ",
+        "groundY": 153.97,
+        "groundFrom": "full-000",
+        "groundFallback": false,
+        "grid": {
+          "lateralHalfM": 1.65,
+          "vMin": 0.15,
+          "vMax": 2.6,
+          "vStep": 0.1,
+          "uStep": 0.1,
+          "samples": 825,
+          "blockedSamples": 0,
+          "blockedRatio": 0
+        },
+        "clearWidthM": 3.3,
+        "clearHeightM": 2.5,
+        "centreFree": true,
+        "depthClear": true,
+        "depthSamples": [
+          {
+            "d": -1.5,
+            "blocked": false
+          },
+          {
+            "d": -1,
+            "blocked": false
+          },
+          {
+            "d": -0.5,
+            "blocked": false
+          },
+          {
+            "d": 0,
+            "blocked": false
+          },
+          {
+            "d": 0.5,
+            "blocked": false
+          },
+          {
+            "d": 1,
+            "blocked": false
+          },
+          {
+            "d": 1.5,
+            "blocked": false
+          }
+        ],
+        "meetsDeclaredWidth": null,
+        "meetsDeclaredHeight": null,
+        "pass": true
+      }
+    },
+    {
+      "id": "Portal_后寝宫",
+      "name": "后寝宫明间",
+      "stationId": "daimiao",
+      "stationName": "岱庙",
+      "source": {
+        "coverageFile": "world-src/route-audit/portals-coverage.json",
+        "sourceFile": "public/v2/layout/daimiao.json",
+        "sourcePointer": "/portals/6",
+        "sourceKind": "layout.portals"
+      },
+      "coverageBefore": "source-defined-unaudited",
+      "legacyS": null,
+      "legacySDomain": null,
+      "s": 152.223,
+      "sNearestDistanceM": 0.204,
+      "sMethod": "nearest full-profile row to layoutWorldXZ (derived; W36 full-arc-s normalization)",
+      "sNearestOnRoute": true,
+      "dims": {
+        "widthM": null,
+        "heightM": null,
+        "source": "portals-web-research.json (source-defined portal; explicit clear opening or layout dims)",
+        "confidence": "layout-or-proxy",
+        "basis": "none",
+        "webResearch": {
+          "clearWidthM": null,
+          "clearHeightM": null,
+          "clearDimsConfidence": "none",
+          "bayWidthProxyM": null,
+          "layoutWidthM": null,
+          "layoutHeightM": null,
+          "sDerived": 94.3,
+          "sDerivedConfidence": "very-low"
+        }
+      },
+      "clearanceS": null,
+      "auditLevel": "union-static-probe",
+      "priorStreetAudit": null,
+      "crossingEvidence": "W31 full-route e2e walks the full-profile centreline through this s (chunk-level walk, 0 fall/stuck) — portal lies on the walked centreline",
+      "probe": {
+        "ok": true,
+        "method": "union-collision-grid-v1",
+        "chunkId": "full-000",
+        "probeXZ": [
+          -15.85,
+          -125.5
+        ],
+        "probeXZSource": "layoutWorldXZ",
+        "groundY": 153.97,
+        "groundFrom": "full-000",
+        "groundFallback": false,
+        "grid": {
+          "lateralHalfM": 1.65,
+          "vMin": 0.15,
+          "vMax": 2.6,
+          "vStep": 0.1,
+          "uStep": 0.1,
+          "samples": 825,
+          "blockedSamples": 0,
+          "blockedRatio": 0
+        },
+        "clearWidthM": 3.3,
+        "clearHeightM": 2.5,
+        "centreFree": true,
+        "depthClear": true,
+        "depthSamples": [
+          {
+            "d": -1.5,
+            "blocked": false
+          },
+          {
+            "d": -1,
+            "blocked": false
+          },
+          {
+            "d": -0.5,
+            "blocked": false
+          },
+          {
+            "d": 0,
+            "blocked": false
+          },
+          {
+            "d": 0.5,
+            "blocked": false
+          },
+          {
+            "d": 1,
+            "blocked": false
+          },
+          {
+            "d": 1.5,
+            "blocked": false
+          }
+        ],
+        "meetsDeclaredWidth": null,
+        "meetsDeclaredHeight": null,
+        "pass": true
+      }
+    },
+    {
+      "id": "Portal_厚载门",
+      "name": "厚载门券门",
+      "stationId": "daimiao",
+      "stationName": "岱庙",
+      "source": {
+        "coverageFile": "world-src/route-audit/portals-coverage.json",
+        "sourceFile": "public/v2/layout/daimiao.json",
+        "sourcePointer": "/portals/7",
+        "sourceKind": "layout.portals"
+      },
+      "coverageBefore": "source-defined-unaudited",
+      "legacyS": null,
+      "legacySDomain": null,
+      "s": 219.223,
+      "sNearestDistanceM": 0.198,
+      "sMethod": "nearest full-profile row to layoutWorldXZ (derived; W36 full-arc-s normalization)",
+      "sNearestOnRoute": true,
+      "dims": {
+        "widthM": 4.6,
+        "heightM": 4.35,
+        "source": "portals-web-research.json (source-defined portal; explicit clear opening or layout dims)",
+        "confidence": "web-medium",
+        "basis": "explicit-clear-opening",
+        "webResearch": {
+          "clearWidthM": 4.6,
+          "clearHeightM": 4.35,
+          "clearDimsConfidence": "medium",
+          "bayWidthProxyM": null,
+          "layoutWidthM": null,
+          "layoutHeightM": null,
+          "sDerived": 238.3,
+          "sDerivedConfidence": "very-low"
+        }
+      },
+      "clearanceS": null,
+      "auditLevel": "union-static-probe",
+      "priorStreetAudit": null,
+      "crossingEvidence": "W31 full-route e2e walks the full-profile centreline through this s (chunk-level walk, 0 fall/stuck) — portal lies on the walked centreline",
+      "probe": {
+        "ok": true,
+        "method": "union-collision-grid-v1",
+        "chunkId": "full-001",
+        "probeXZ": [
+          -24.3,
+          -192.37
+        ],
+        "probeXZSource": "layoutWorldXZ",
+        "groundY": 153.97,
+        "groundFrom": "full-001",
+        "groundFallback": false,
+        "grid": {
+          "lateralHalfM": 2.5,
+          "vMin": 0.15,
+          "vMax": 2.6,
+          "vStep": 0.1,
+          "uStep": 0.1,
+          "samples": 1275,
+          "blockedSamples": 4,
+          "blockedRatio": 0.003
+        },
+        "clearWidthM": 5.1,
+        "clearHeightM": 2.5,
+        "centreFree": true,
+        "depthClear": true,
+        "depthSamples": [
+          {
+            "d": -1.5,
+            "blocked": false
+          },
+          {
+            "d": -1,
+            "blocked": false
+          },
+          {
+            "d": -0.5,
+            "blocked": false
+          },
+          {
+            "d": 0,
+            "blocked": false
+          },
+          {
+            "d": 0.5,
+            "blocked": false
+          },
+          {
+            "d": 1,
+            "blocked": false
+          },
+          {
+            "d": 1.5,
+            "blocked": false
+          }
+        ],
+        "meetsDeclaredWidth": true,
+        "meetsDeclaredHeight": false,
+        "pass": true
+      }
+    },
+    {
+      "id": "Portal_东华门",
+      "name": "东华门（青阳门）",
+      "stationId": "daimiao",
+      "stationName": "岱庙",
+      "source": {
+        "coverageFile": "world-src/route-audit/portals-coverage.json",
+        "sourceFile": "public/v2/layout/daimiao.json",
+        "sourcePointer": "/portals/8",
+        "sourceKind": "layout.portals"
+      },
+      "coverageBefore": "source-defined-unaudited",
+      "legacyS": null,
+      "legacySDomain": null,
+      "s": 69.602,
+      "sNearestDistanceM": 79.898,
+      "sMethod": "nearest full-profile row to layoutWorldXZ (derived; W36 full-arc-s normalization)",
+      "sNearestOnRoute": false,
+      "dims": {
+        "widthM": null,
+        "heightM": null,
+        "source": "portals-web-research.json (source-defined portal; explicit clear opening or layout dims)",
+        "confidence": "layout-or-proxy",
+        "basis": "none",
+        "webResearch": {
+          "clearWidthM": null,
+          "clearHeightM": null,
+          "clearDimsConfidence": "none",
+          "bayWidthProxyM": null,
+          "layoutWidthM": null,
+          "layoutHeightM": null,
+          "sDerived": 132.2,
+          "sDerivedConfidence": "very-low"
+        }
+      },
+      "clearanceS": null,
+      "auditLevel": "union-static-probe",
+      "priorStreetAudit": null,
+      "crossingEvidence": "no walked traversal; static union-collision probe only",
+      "probe": {
+        "ok": true,
+        "method": "union-collision-grid-v1",
+        "chunkId": "full-000",
+        "probeXZ": [
+          99.76,
+          -83.16
+        ],
+        "probeXZSource": "layoutWorldXZ",
+        "groundY": 153.97,
+        "groundFrom": "full-000",
+        "groundFallback": false,
+        "grid": {
+          "lateralHalfM": 1.65,
+          "vMin": 0.15,
+          "vMax": 2.6,
+          "vStep": 0.1,
+          "uStep": 0.1,
+          "samples": 825,
+          "blockedSamples": 0,
+          "blockedRatio": 0
+        },
+        "clearWidthM": 3.3,
+        "clearHeightM": 2.5,
+        "centreFree": true,
+        "depthClear": true,
+        "depthSamples": [
+          {
+            "d": -1.5,
+            "blocked": false
+          },
+          {
+            "d": -1,
+            "blocked": false
+          },
+          {
+            "d": -0.5,
+            "blocked": false
+          },
+          {
+            "d": 0,
+            "blocked": false
+          },
+          {
+            "d": 0.5,
+            "blocked": false
+          },
+          {
+            "d": 1,
+            "blocked": false
+          },
+          {
+            "d": 1.5,
+            "blocked": false
+          }
+        ],
+        "meetsDeclaredWidth": null,
+        "meetsDeclaredHeight": null,
+        "pass": true
+      }
+    },
+    {
+      "id": "Portal_西华门",
+      "name": "西华门（素景门）",
+      "stationId": "daimiao",
+      "stationName": "岱庙",
+      "source": {
+        "coverageFile": "world-src/route-audit/portals-coverage.json",
+        "sourceFile": "public/v2/layout/daimiao.json",
+        "sourcePointer": "/portals/9",
+        "sourceKind": "layout.portals"
+      },
+      "coverageBefore": "source-defined-unaudited",
+      "legacyS": null,
+      "legacySDomain": null,
+      "s": 142.381,
+      "sNearestDistanceM": 119.608,
+      "sMethod": "nearest full-profile row to layoutWorldXZ (derived; W36 full-arc-s normalization)",
+      "sNearestOnRoute": false,
+      "dims": {
+        "widthM": null,
+        "heightM": null,
+        "source": "portals-web-research.json (source-defined portal; explicit clear opening or layout dims)",
+        "confidence": "layout-or-proxy",
+        "basis": "none",
+        "webResearch": {
+          "clearWidthM": null,
+          "clearHeightM": null,
+          "clearDimsConfidence": "none",
+          "bayWidthProxyM": null,
+          "layoutWidthM": null,
+          "layoutHeightM": null,
+          "sDerived": 84.3,
+          "sDerivedConfidence": "very-low"
+        }
+      },
+      "clearanceS": null,
+      "auditLevel": "union-static-probe",
+      "priorStreetAudit": null,
+      "crossingEvidence": "no walked traversal; static union-collision probe only",
+      "probe": {
+        "ok": true,
+        "method": "union-collision-grid-v1",
+        "chunkId": "full-000",
+        "probeXZ": [
+          -117.31,
+          -55.74
+        ],
+        "probeXZSource": "layoutWorldXZ",
+        "groundY": 153.97,
+        "groundFrom": "full-000",
+        "groundFallback": false,
+        "grid": {
+          "lateralHalfM": 1.65,
+          "vMin": 0.15,
+          "vMax": 2.6,
+          "vStep": 0.1,
+          "uStep": 0.1,
+          "samples": 825,
+          "blockedSamples": 0,
+          "blockedRatio": 0
+        },
+        "clearWidthM": 3.3,
+        "clearHeightM": 2.5,
+        "centreFree": true,
+        "depthClear": true,
+        "depthSamples": [
+          {
+            "d": -1.5,
+            "blocked": false
+          },
+          {
+            "d": -1,
+            "blocked": false
+          },
+          {
+            "d": -0.5,
+            "blocked": false
+          },
+          {
+            "d": 0,
+            "blocked": false
+          },
+          {
+            "d": 0.5,
+            "blocked": false
+          },
+          {
+            "d": 1,
+            "blocked": false
+          },
+          {
+            "d": 1.5,
+            "blocked": false
+          }
+        ],
+        "meetsDeclaredWidth": null,
+        "meetsDeclaredHeight": null,
+        "pass": true
+      }
+    },
+    {
+      "id": "Portal_汉柏院",
+      "name": "汉柏院炳灵门",
+      "stationId": "daimiao",
+      "stationName": "岱庙",
+      "source": {
+        "coverageFile": "world-src/route-audit/portals-coverage.json",
+        "sourceFile": "public/v2/layout/daimiao.json",
+        "sourcePointer": "/portals/10",
+        "sourceKind": "layout.portals"
+      },
+      "coverageBefore": "source-defined-unaudited",
+      "legacyS": null,
+      "legacySDomain": null,
+      "s": 0,
+      "sNearestDistanceM": 136.271,
+      "sMethod": "nearest full-profile row to layoutWorldXZ (derived; W36 full-arc-s normalization)",
+      "sNearestOnRoute": false,
+      "dims": {
+        "widthM": null,
+        "heightM": null,
+        "source": "portals-web-research.json (source-defined portal; explicit clear opening or layout dims)",
+        "confidence": "layout-or-proxy",
+        "basis": "bay-width-proxy",
+        "webResearch": {
+          "clearWidthM": null,
+          "clearHeightM": null,
+          "clearDimsConfidence": "none",
+          "bayWidthProxyM": 3.56,
+          "layoutWidthM": null,
+          "layoutHeightM": null,
+          "sDerived": null,
+          "sDerivedConfidence": "none"
+        }
+      },
+      "clearanceS": null,
+      "auditLevel": "union-static-probe",
+      "priorStreetAudit": null,
+      "crossingEvidence": "no walked traversal; static union-collision probe only",
+      "probe": {
+        "ok": true,
+        "method": "union-collision-grid-v1",
+        "chunkId": "full-000",
+        "probeXZ": [
+          86.48,
+          118.09
+        ],
+        "probeXZSource": "layoutWorldXZ",
+        "groundY": 153.97,
+        "groundFrom": "full-000",
+        "groundFallback": false,
+        "grid": {
+          "lateralHalfM": 1.65,
+          "vMin": 0.15,
+          "vMax": 2.6,
+          "vStep": 0.1,
+          "uStep": 0.1,
+          "samples": 825,
+          "blockedSamples": 0,
+          "blockedRatio": 0
+        },
+        "clearWidthM": 3.3,
+        "clearHeightM": 2.5,
+        "centreFree": true,
+        "depthClear": true,
+        "depthSamples": [
+          {
+            "d": -1.5,
+            "blocked": false
+          },
+          {
+            "d": -1,
+            "blocked": false
+          },
+          {
+            "d": -0.5,
+            "blocked": false
+          },
+          {
+            "d": 0,
+            "blocked": false
+          },
+          {
+            "d": 0.5,
+            "blocked": false
+          },
+          {
+            "d": 1,
+            "blocked": false
+          },
+          {
+            "d": 1.5,
+            "blocked": false
+          }
+        ],
+        "meetsDeclaredWidth": null,
+        "meetsDeclaredHeight": null,
+        "pass": true
+      }
+    },
+    {
+      "id": "Portal_东御座",
+      "name": "东御座垂花门",
+      "stationId": "daimiao",
+      "stationName": "岱庙",
+      "source": {
+        "coverageFile": "world-src/route-audit/portals-coverage.json",
+        "sourceFile": "public/v2/layout/daimiao.json",
+        "sourcePointer": "/portals/11",
+        "sourceKind": "layout.portals"
+      },
+      "coverageBefore": "source-defined-unaudited",
+      "legacyS": null,
+      "legacySDomain": null,
+      "s": 95.722,
+      "sNearestDistanceM": 47.505,
+      "sMethod": "nearest full-profile row to layoutWorldXZ (derived; W36 full-arc-s normalization)",
+      "sNearestOnRoute": false,
+      "dims": {
+        "widthM": null,
+        "heightM": null,
+        "source": "portals-web-research.json (source-defined portal; explicit clear opening or layout dims)",
+        "confidence": "layout-or-proxy",
+        "basis": "none",
+        "webResearch": {
+          "clearWidthM": null,
+          "clearHeightM": null,
+          "clearDimsConfidence": "none",
+          "bayWidthProxyM": null,
+          "layoutWidthM": null,
+          "layoutHeightM": null,
+          "sDerived": 144.6,
+          "sDerivedConfidence": "low"
+        }
+      },
+      "clearanceS": null,
+      "auditLevel": "union-static-probe",
+      "priorStreetAudit": null,
+      "crossingEvidence": "no walked traversal; static union-collision probe only",
+      "probe": {
+        "ok": true,
+        "method": "union-collision-grid-v1",
+        "chunkId": "full-000",
+        "probeXZ": [
+          64.44,
+          -104.3
+        ],
+        "probeXZSource": "layoutWorldXZ",
+        "groundY": 153.97,
+        "groundFrom": "full-000",
+        "groundFallback": false,
+        "grid": {
+          "lateralHalfM": 1.65,
+          "vMin": 0.15,
+          "vMax": 2.6,
+          "vStep": 0.1,
+          "uStep": 0.1,
+          "samples": 825,
+          "blockedSamples": 3,
+          "blockedRatio": 0.004
+        },
+        "clearWidthM": 2.1,
+        "clearHeightM": 2.5,
+        "centreFree": true,
+        "depthClear": true,
+        "depthSamples": [
+          {
+            "d": -1.5,
+            "blocked": false
+          },
+          {
+            "d": -1,
+            "blocked": false
+          },
+          {
+            "d": -0.5,
+            "blocked": false
+          },
+          {
+            "d": 0,
+            "blocked": false
+          },
+          {
+            "d": 0.5,
+            "blocked": false
+          },
+          {
+            "d": 1,
+            "blocked": false
+          },
+          {
+            "d": 1.5,
+            "blocked": false
+          }
+        ],
+        "meetsDeclaredWidth": null,
+        "meetsDeclaredHeight": null,
+        "pass": true
+      }
+    },
+    {
+      "id": "shibapan.anchors.nantianmen.portal",
+      "name": "南天门城台券门",
+      "stationId": "shibapan",
+      "stationName": "十八盘",
+      "source": {
+        "coverageFile": "world-src/route-audit/portals-coverage.json",
+        "sourceFile": "public/v2/layout/shibapan.json",
+        "sourcePointer": "/anchors/nantianmen/portal",
+        "sourceKind": "layout.anchors.portal"
+      },
+      "coverageBefore": "source-defined-unaudited",
+      "legacyS": null,
+      "legacySDomain": null,
+      "s": 8553.939,
+      "sNearestDistanceM": 29.85,
+      "sMethod": "nearest full-profile row to layoutWorldXZ (derived; W36 full-arc-s normalization)",
+      "sNearestOnRoute": false,
+      "dims": {
+        "widthM": 3.7,
+        "heightM": 3.25,
+        "source": "portals-web-research.json (source-defined portal; explicit clear opening or layout dims)",
+        "confidence": "web-high",
+        "basis": "explicit-clear-opening",
+        "webResearch": {
+          "clearWidthM": 3.7,
+          "clearHeightM": 3.25,
+          "clearDimsConfidence": "high",
+          "bayWidthProxyM": null,
+          "layoutWidthM": 3.7,
+          "layoutHeightM": 3.25,
+          "sDerived": 8955.6,
+          "sDerivedConfidence": "low"
+        }
+      },
+      "clearanceS": null,
+      "auditLevel": "union-static-probe",
+      "priorStreetAudit": null,
+      "crossingEvidence": "no walked traversal; static union-collision probe only",
+      "probe": {
+        "ok": true,
+        "method": "union-collision-grid-v1",
+        "chunkId": "full-057",
+        "probeXZ": [
+          -2372.3,
+          -6819.12
+        ],
+        "probeXZSource": "layoutWorldXZ",
+        "groundY": 1424.217,
+        "groundFrom": "full-profile-y@nearest-s",
+        "groundFallback": true,
+        "grid": {
+          "lateralHalfM": 2.3,
+          "vMin": 0.15,
+          "vMax": 2.6,
+          "vStep": 0.1,
+          "uStep": 0.1,
+          "samples": 1175,
+          "blockedSamples": 0,
+          "blockedRatio": 0
+        },
+        "clearWidthM": 4.7,
+        "clearHeightM": 2.5,
+        "centreFree": true,
+        "depthClear": true,
+        "depthSamples": [
+          {
+            "d": -1.5,
+            "blocked": false
+          },
+          {
+            "d": -1,
+            "blocked": false
+          },
+          {
+            "d": -0.5,
+            "blocked": false
+          },
+          {
+            "d": 0,
+            "blocked": false
+          },
+          {
+            "d": 0.5,
+            "blocked": false
+          },
+          {
+            "d": 1,
+            "blocked": false
+          },
+          {
+            "d": 1.5,
+            "blocked": false
+          }
+        ],
+        "meetsDeclaredWidth": true,
+        "meetsDeclaredHeight": false,
+        "pass": true
+      }
+    }
+  ]
+}

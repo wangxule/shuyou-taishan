@@ -1,0 +1,4519 @@
+{
+  "$comment": "DESIGN-LEVEL MAINLINE CONTENT（设计级主线内容，非实测）— task-75 / d-story-content。范围：四章主线「一日登顶」，覆盖 world-src/route-stations.json 全部 26 站。站名、站序、章节与站锚 s 镜像自该文件 stations[].s（nominal arc s，m，四舍五入到 mm）；s 只是设计级落点：不是测绘实测锚点，不是 sNearestCurrent，也未按 offsetAtSM 做几何校正——接线时须以当前 guide 坐标复验。所有对话、图鉴、印章、物品与任务文案均为设计级草稿，未做文物/史实/古树校核，碑文与年代待文化顾问复核。结构沿用 src/gameplay/validate.ts 的 GameplayContent（items/stamps/codex/regions/quests/dialogues/interactions）；每条顶层实体带 designLevel:true（校验器容忍的附加标记，不是新 schema 字段），名称/章节含「设计级」。约定：stamp.d.<stationId> = 26 站印章；int.d.<id>.seal = 印台（once）；int.d.<id>.stop = 每站必到的 stop 停点（once，短对话）；int.d.<id>.talk = 5 站关键 NPC；int.d.<id>.chat = 2 处可选闲谈（s = 站锚 +1.5 m）。26 个 reach region 与站一一对应；岱庙为起点（initialS=0 已在 region 内，不设 reach objective）。四章与 route-stations chapter 1:1 对应（山麓→ch1，红门幽境→ch2，中天云梯→ch3，岱顶天街→ch4）。六类 hero 区在全表均有落点：① 岱庙序章（daimiao→yitianmen）；② 红门街市（关帝庙→红门宫）；③ 松石溪桥（红门宫→回马岭，含经石峪/云步桥/五大夫松）；④ 云梯天险（中天门→南天门，含十八盘/升仙坊）；⑤ 天门天街（南天门→天街）；⑥ 碧霞祠—唐摩崖—五岳独尊—玉皇顶—日观峰。详见 docs/plans/D-mainline-content.md。",
+  "items": [
+    {
+      "id": "item.d.permit",
+      "name": "一日登顶 · 通关文牒（设计级）",
+      "description": "二十六格留白的折页文牒。每到一站，在印台盖下一枚站印。设计级道具。",
+      "category": "quest",
+      "designLevel": true
+    },
+    {
+      "id": "item.d.rubbing",
+      "name": "经石峪拓片（设计级）",
+      "description": "经石峪护碑人相赠的拓片，拓的是《金刚经》里的一角。设计级道具。",
+      "category": "souvenir",
+      "designLevel": true
+    },
+    {
+      "id": "item.d.spring",
+      "name": "中天山泉（设计级）",
+      "description": "挑山工递来的一壶山泉水，上十八盘前解渴。设计级道具。",
+      "category": "consumable",
+      "designLevel": true
+    },
+    {
+      "id": "item.d.sachet",
+      "name": "碧霞平安香囊（设计级）",
+      "description": "碧霞祠知客相赠的平安香囊。设计级道具。",
+      "category": "souvenir",
+      "designLevel": true
+    },
+    {
+      "id": "item.d.postcard",
+      "name": "岱顶日出明信片（设计级）",
+      "description": "日观峰观日人相赠的日出明信片。设计级道具。",
+      "category": "souvenir",
+      "designLevel": true
+    },
+    {
+      "id": "item.d.ribbon",
+      "name": "登顶红绸（设计级）",
+      "description": "盖满二十六枚站印后系上的红绸。设计级道具。",
+      "category": "souvenir",
+      "designLevel": true
+    },
+    {
+      "id": "item.d.tea",
+      "name": "泰山女儿茶（设计级）",
+      "description": "快活三里茶棚的一碗女儿茶，一芽一叶。设计级道具。",
+      "category": "consumable",
+      "designLevel": true
+    }
+  ],
+  "codex": [
+    {
+      "id": "codex.d.station.daimiao",
+      "name": "岱庙（设计级）",
+      "description": "泰山脚下的古庙群，旧称东岳庙。一日登顶从这里起笔：先听晨钟，再领文牒。设计级导览条目，未做文物实测。",
+      "category": "station",
+      "designLevel": true
+    },
+    {
+      "id": "codex.d.station.daizongfang",
+      "name": "岱宗坊（设计级）",
+      "description": "登山御道上的第一道石坊，额题「岱宗坊」。过坊北望，岱宗已在眼前。设计级导览条目。",
+      "category": "station",
+      "designLevel": true
+    },
+    {
+      "id": "codex.d.station.guandimiao",
+      "name": "关帝庙（设计级）",
+      "description": "供奉关帝的庙宇，山麓晨钟由这里传来。香火与市声只隔一道红墙。设计级导览条目。",
+      "category": "station",
+      "designLevel": true
+    },
+    {
+      "id": "codex.d.station.yitianmen",
+      "name": "一天门·孔子登临处（设计级）",
+      "description": "一天门坊、孔子登临处坊、天阶坊三坊相连。过了三道坊，才算真正走进泰山。设计级导览条目。",
+      "category": "station",
+      "designLevel": true
+    },
+    {
+      "id": "codex.d.station.hongmengong",
+      "name": "红门宫（设计级）",
+      "description": "红门街市的尽头，朱墙宫门之后便是登山石阶。宫前古槐，是这一段路的记号。设计级导览条目。",
+      "category": "station",
+      "designLevel": true
+    },
+    {
+      "id": "codex.d.station.wanxianlou",
+      "name": "万仙楼（设计级）",
+      "description": "横跨登山道的楼阁，楼下是门洞，楼上是檐角。过楼便入「仙境」。设计级导览条目。",
+      "category": "station",
+      "designLevel": true
+    },
+    {
+      "id": "codex.d.station.doumugong",
+      "name": "斗母宫（设计级）",
+      "description": "松影里的宫观，山道在此转出一片清幽。院里古槐与石桌，是歇脚的好去处。设计级导览条目。",
+      "category": "station",
+      "designLevel": true
+    },
+    {
+      "id": "codex.d.station.jingshiyu",
+      "name": "经石峪（设计级）",
+      "description": "溪谷石坪上刻满《金刚经》，字大如斗，被称为「大字之祖」。旁边还有「高山流水」题刻。设计级导览条目。",
+      "category": "station",
+      "designLevel": true
+    },
+    {
+      "id": "codex.d.station.hutian",
+      "name": "壶天阁（设计级）",
+      "description": "半嵌在山坳里的阁楼，门联写「登此山一半，已是壶天」。至此已走完一半山路。设计级导览条目。",
+      "category": "station",
+      "designLevel": true
+    },
+    {
+      "id": "codex.d.station.huimaling",
+      "name": "回马岭（设计级）",
+      "description": "山路在此陡折，坊额题「回马岭」。传说马到此处也难以再上。设计级导览条目。",
+      "category": "station",
+      "designLevel": true
+    },
+    {
+      "id": "codex.d.station.zhongtianmen",
+      "name": "中天门（设计级）",
+      "description": "全路的中点。从此仰望，南天门依稀可见；十八盘还在云里。设计级导览条目。",
+      "category": "station",
+      "designLevel": true
+    },
+    {
+      "id": "codex.d.station.kuaihuosanli",
+      "name": "快活三里（设计级）",
+      "description": "十八盘前难得的一段平路，风从松林来，脚步都跟着轻快。设计级导览条目。",
+      "category": "station",
+      "designLevel": true
+    },
+    {
+      "id": "codex.d.station.yunbuqiao",
+      "name": "云步桥（设计级）",
+      "description": "跨涧的石桥，桥下云气浮动。桥头「斩云剑」尖石，传说能劈开云雾。设计级导览条目。",
+      "category": "station",
+      "designLevel": true
+    },
+    {
+      "id": "codex.d.station.wudafusong",
+      "name": "五大夫松（设计级）",
+      "description": "五株虬曲古松，相传因护驾有功受封「五大夫」。松涛过处，犹有旧年回声。设计级导览条目。",
+      "category": "station",
+      "designLevel": true
+    },
+    {
+      "id": "codex.d.station.wangrensong",
+      "name": "望人松（设计级）",
+      "description": "崖边探身的古松，枝干朝向山下，像在等归人。设计级导览条目。",
+      "category": "station",
+      "designLevel": true
+    },
+    {
+      "id": "codex.d.station.chaoyangdong",
+      "name": "朝阳洞（设计级）",
+      "description": "洞口朝东，迎第一缕朝阳。洞前歇一口气，前头便是十八盘。设计级导览条目。",
+      "category": "station",
+      "designLevel": true
+    },
+    {
+      "id": "codex.d.station.duisongshan",
+      "name": "对松山（设计级）",
+      "description": "双峰对峙，满山青松。松涛涌动时，像有潮水从山间经过。设计级导览条目。",
+      "category": "station",
+      "designLevel": true
+    },
+    {
+      "id": "codex.d.station.shibapan",
+      "name": "十八盘（设计级）",
+      "description": "贴着山壁直上的石阶，紧十八、慢十八、不紧不慢又十八。全程最陡的一段。设计级导览条目。",
+      "category": "station",
+      "designLevel": true
+    },
+    {
+      "id": "codex.d.station.shengxianfang",
+      "name": "升仙坊（设计级）",
+      "description": "十八盘尽头的石坊。过坊便说从人间走到了天界。设计级导览条目。",
+      "category": "station",
+      "designLevel": true
+    },
+    {
+      "id": "codex.d.station.nantianmen",
+      "name": "南天门（设计级）",
+      "description": "岱顶的门户，红柱金顶，门内人间、门外天街。回望十八盘，如同一条折线。设计级导览条目。",
+      "category": "station",
+      "designLevel": true
+    },
+    {
+      "id": "codex.d.station.tianjie",
+      "name": "天街（设计级）",
+      "description": "岱顶的街市，檐下灯笼一盏盏亮起。山风里飘着热汤与茶香。设计级导览条目。",
+      "category": "station",
+      "designLevel": true
+    },
+    {
+      "id": "codex.d.station.bixiaci",
+      "name": "碧霞祠（设计级）",
+      "description": "岱顶的碧霞元君祠，铜瓦映着天光，檐角风铃作响。设计级导览条目。",
+      "category": "station",
+      "designLevel": true
+    },
+    {
+      "id": "codex.d.station.tangmoya",
+      "name": "唐摩崖（设计级）",
+      "description": "大观峰石壁上的《纪泰山铭》，唐玄宗手书，字大如席。旁边还有「天下大观」题刻。设计级导览条目。",
+      "category": "station",
+      "designLevel": true
+    },
+    {
+      "id": "codex.d.station.wuyueduzun",
+      "name": "五岳独尊（设计级）",
+      "description": "山道旁的巨石，上刻「五岳独尊」四个大字。旁边还有「昂头天外」。设计级导览条目。",
+      "category": "station",
+      "designLevel": true
+    },
+    {
+      "id": "codex.d.station.yuhuangding",
+      "name": "玉皇顶（设计级）",
+      "description": "泰山之巅，玉皇庙前的无字碑默立千百年。四望群山，皆成脚下浪涛。设计级导览条目。",
+      "category": "station",
+      "designLevel": true
+    },
+    {
+      "id": "codex.d.station.riguanfeng",
+      "name": "日观峰·拱北石（设计级）",
+      "description": "岱顶观日之处，拱北石斜探天穹。等一轮红日从云海里跃出。设计级导览条目。",
+      "category": "station",
+      "designLevel": true
+    },
+    {
+      "id": "codex.d.inscription.qinkeshi",
+      "name": "秦泰山刻石（设计级）",
+      "description": "岱庙东御座院内的秦刻石，传为李斯小篆，今仅余数字。设计级条目，碑文与年代待校。",
+      "category": "inscription",
+      "designLevel": true
+    },
+    {
+      "id": "codex.d.inscription.daizongfang_e",
+      "name": "「岱宗坊」坊额（设计级）",
+      "description": "岱宗坊额上的三个字，是登山人抬头看见的第一句「山名」。设计级条目。",
+      "category": "inscription",
+      "designLevel": true
+    },
+    {
+      "id": "codex.d.inscription.yitianmen_e",
+      "name": "「一天门」坊额（设计级）",
+      "description": "一天门坊的石额。过此门，街市的热闹便留在身后。设计级条目。",
+      "category": "inscription",
+      "designLevel": true
+    },
+    {
+      "id": "codex.d.inscription.kongzi_e",
+      "name": "「孔子登临处」坊额（设计级）",
+      "description": "相传孔子曾登临于此。坊额五字，寄托着后人对「登高」的想象。设计级条目。",
+      "category": "inscription",
+      "designLevel": true
+    },
+    {
+      "id": "codex.d.inscription.tianjiefang_e",
+      "name": "「天阶」坊额（设计级）",
+      "description": "「天阶」二字，把眼前这条石阶称作通往天界的台阶。设计级条目。",
+      "category": "inscription",
+      "designLevel": true
+    },
+    {
+      "id": "codex.d.inscription.hongmen_e",
+      "name": "「红门宫」宫额（设计级）",
+      "description": "红门宫的宫名匾额。朱墙映着绿树，是红门街市的记号。设计级条目。",
+      "category": "inscription",
+      "designLevel": true
+    },
+    {
+      "id": "codex.d.inscription.denggaobizi",
+      "name": "「登高必自」碑（设计级）",
+      "description": "「登高必自卑」的缩写：想登高处，先从低处起步。设计级条目，碑文待校。",
+      "category": "inscription",
+      "designLevel": true
+    },
+    {
+      "id": "codex.d.inscription.wanxianlou_e",
+      "name": "「万仙楼」楼额（设计级）",
+      "description": "万仙楼的楼名匾额。楼跨山道，过楼如入仙班。设计级条目。",
+      "category": "inscription",
+      "designLevel": true
+    },
+    {
+      "id": "codex.d.inscription.doumugong_e",
+      "name": "「斗母宫」宫额（设计级）",
+      "description": "斗母宫的宫名匾额。松影里的宫门，由此转入一段清幽山径。设计级条目。",
+      "category": "inscription",
+      "designLevel": true
+    },
+    {
+      "id": "codex.d.inscription.jingangjing",
+      "name": "《金刚经》摩崖（设计级）",
+      "description": "经石峪石坪上的《金刚经》铭刻，字大如斗，被誉作「大字之祖」。设计级条目，原文与年代待校。",
+      "category": "inscription",
+      "designLevel": true
+    },
+    {
+      "id": "codex.d.inscription.gaoshanliushui",
+      "name": "「高山流水」题刻（设计级）",
+      "description": "经石峪溪边的「高山流水」四大字，与石上经文相映成趣。设计级条目。",
+      "category": "inscription",
+      "designLevel": true
+    },
+    {
+      "id": "codex.d.inscription.hutian_e",
+      "name": "「壶天阁」门联（设计级）",
+      "description": "「登此山一半，已是壶天；造极顶千重，尚多福地。」相传为壶天阁门联。设计级条目，文字待校。",
+      "category": "inscription",
+      "designLevel": true
+    },
+    {
+      "id": "codex.d.inscription.huimaling_e",
+      "name": "「回马岭」坊额（设计级）",
+      "description": "回马岭坊的石额。山势至此陡折，传说马亦难行。设计级条目。",
+      "category": "inscription",
+      "designLevel": true
+    },
+    {
+      "id": "codex.d.inscription.zhongtianmen_e",
+      "name": "「中天门」坊额（设计级）",
+      "description": "中天门坊的石额。走到这里，登山路正好过半。设计级条目。",
+      "category": "inscription",
+      "designLevel": true
+    },
+    {
+      "id": "codex.d.inscription.kuaihuo_e",
+      "name": "「快活三里」题刻（设计级）",
+      "description": "「快活三里」四字，说的是十八盘前那一段难得的平路。设计级条目。",
+      "category": "inscription",
+      "designLevel": true
+    },
+    {
+      "id": "codex.d.inscription.yunbuqiao_e",
+      "name": "「云步桥」题刻（设计级）",
+      "description": "云步桥头的题刻。桥下云气，桥上山风。设计级条目。",
+      "category": "inscription",
+      "designLevel": true
+    },
+    {
+      "id": "codex.d.inscription.zhanyunjian",
+      "name": "「斩云剑」题刻（设计级）",
+      "description": "云步桥头尖石的题刻。传说这柄「剑」能劈开山头的云雾。设计级条目。",
+      "category": "inscription",
+      "designLevel": true
+    },
+    {
+      "id": "codex.d.inscription.wudafusong_e",
+      "name": "「五大夫松」碑（设计级）",
+      "description": "五大夫松旁的碑刻。五株古松因「护驾受封」的传说得名。设计级条目。",
+      "category": "inscription",
+      "designLevel": true
+    },
+    {
+      "id": "codex.d.inscription.wangrensong_e",
+      "name": "「望人松」碑（设计级）",
+      "description": "望人松下的石碑。松枝探向山下，像在等候归人。设计级条目。",
+      "category": "inscription",
+      "designLevel": true
+    },
+    {
+      "id": "codex.d.inscription.chaoyangdong_e",
+      "name": "「朝阳洞」题刻（设计级）",
+      "description": "朝阳洞口的题刻。洞口朝东，第一缕朝阳最先照进这里。设计级条目。",
+      "category": "inscription",
+      "designLevel": true
+    },
+    {
+      "id": "codex.d.inscription.duisongshan_e",
+      "name": "「对松山」题刻（设计级）",
+      "description": "对松山间的题刻。双峰夹道，满山青松。设计级条目。",
+      "category": "inscription",
+      "designLevel": true
+    },
+    {
+      "id": "codex.d.inscription.shibapan_e",
+      "name": "「十八盘」题刻（设计级）",
+      "description": "十八盘石阶旁的题刻。石阶层层，直上云端。设计级条目。",
+      "category": "inscription",
+      "designLevel": true
+    },
+    {
+      "id": "codex.d.inscription.shengxianfang_e",
+      "name": "「升仙坊」坊额（设计级）",
+      "description": "升仙坊的石额。过坊，再往前便是南天门。设计级条目。",
+      "category": "inscription",
+      "designLevel": true
+    },
+    {
+      "id": "codex.d.inscription.nantianmen_e",
+      "name": "「南天门」匾联（设计级）",
+      "description": "南天门匾额与门联：「门辟九霄仰步三天胜迹，阶崇万级俯临千嶂奇观。」设计级条目，文字待校。",
+      "category": "inscription",
+      "designLevel": true
+    },
+    {
+      "id": "codex.d.inscription.tianjie_e",
+      "name": "「天街」题刻（设计级）",
+      "description": "天街街口的题刻。天上街市，檐下灯火。设计级条目。",
+      "category": "inscription",
+      "designLevel": true
+    },
+    {
+      "id": "codex.d.inscription.bixiaci_e",
+      "name": "「碧霞祠」匾额（设计级）",
+      "description": "碧霞祠的匾额。铜瓦、风铃与香火，是岱顶最安静的一角。设计级条目。",
+      "category": "inscription",
+      "designLevel": true
+    },
+    {
+      "id": "codex.d.inscription.jitaishanming",
+      "name": "《纪泰山铭》唐摩崖（设计级）",
+      "description": "唐玄宗手书的《纪泰山铭》，刻在大观峰石壁上，隶书大字，字大如席。设计级条目。",
+      "category": "inscription",
+      "designLevel": true
+    },
+    {
+      "id": "codex.d.inscription.tianxiadaguan",
+      "name": "「天下大观」题刻（设计级）",
+      "description": "大观峰石壁上的「天下大观」四字题刻，与《纪泰山铭》同崖。设计级条目。",
+      "category": "inscription",
+      "designLevel": true
+    },
+    {
+      "id": "codex.d.inscription.wuyueduzun_e",
+      "name": "「五岳独尊」题刻（设计级）",
+      "description": "「五岳独尊」四个大字刻在岱顶巨石上，是泰山最著名的题刻之一。设计级条目。",
+      "category": "inscription",
+      "designLevel": true
+    },
+    {
+      "id": "codex.d.inscription.angtoutianwai",
+      "name": "「昂头天外」题刻（设计级）",
+      "description": "「五岳独尊」旁的「昂头天外」题刻，抬头便是天。设计级条目。",
+      "category": "inscription",
+      "designLevel": true
+    },
+    {
+      "id": "codex.d.inscription.wuzibei",
+      "name": "无字碑（设计级）",
+      "description": "玉皇顶前的无字碑，碑面不着一字。有人说，是留给后人自己写的话。设计级条目。",
+      "category": "inscription",
+      "designLevel": true
+    },
+    {
+      "id": "codex.d.inscription.kongzixiaotianxia",
+      "name": "「孔子小天下处」碑（设计级）",
+      "description": "「孔子登东山而小鲁，登泰山而小天下」——岱顶的这方石碑，把这句话刻在了云里。设计级条目。",
+      "category": "inscription",
+      "designLevel": true
+    },
+    {
+      "id": "codex.d.inscription.yuhuangding_e",
+      "name": "「玉皇顶」题刻（设计级）",
+      "description": "玉皇顶的题刻。泰山之巅，四面皆成云浪。设计级条目。",
+      "category": "inscription",
+      "designLevel": true
+    },
+    {
+      "id": "codex.d.inscription.riguanfeng_e",
+      "name": "「日观峰」题刻（设计级）",
+      "description": "日观峰上的题刻。到此只为等一场日出。设计级条目。",
+      "category": "inscription",
+      "designLevel": true
+    },
+    {
+      "id": "codex.d.inscription.gongbeishi",
+      "name": "「拱北石」题刻（设计级）",
+      "description": "拱北石上的题刻。巨石斜斜探向天穹，像在朝北行礼。设计级条目。",
+      "category": "inscription",
+      "designLevel": true
+    },
+    {
+      "id": "codex.d.tree.hanbai",
+      "name": "岱庙汉柏（设计级）",
+      "description": "岱庙汉柏院的古柏，相传为汉武帝手植。树身虬曲，是岱庙最老的住户。设计级条目，树龄待校。",
+      "category": "tree",
+      "designLevel": true
+    },
+    {
+      "id": "codex.d.tree.tanghuai",
+      "name": "岱庙唐槐（设计级）",
+      "description": "岱庙里的唐槐，枝叶铺开像一把大伞。设计级条目，树龄待校。",
+      "category": "tree",
+      "designLevel": true
+    },
+    {
+      "id": "codex.d.tree.yinxing",
+      "name": "岱庙银杏（设计级）",
+      "description": "岱庙的古银杏，秋天满树金黄，是院里最亮的一笔。设计级条目。",
+      "category": "tree",
+      "designLevel": true
+    },
+    {
+      "id": "codex.d.tree.guandi_gubai",
+      "name": "关帝庙古柏（设计级）",
+      "description": "关帝庙院内的古柏，枝干斜斜探出红墙。设计级条目。",
+      "category": "tree",
+      "designLevel": true
+    },
+    {
+      "id": "codex.d.tree.wolonghuai",
+      "name": "红门宫卧龙槐（设计级）",
+      "description": "红门宫前的古槐，树干盘曲如卧龙，人称「卧龙槐」。设计级条目。",
+      "category": "tree",
+      "designLevel": true
+    },
+    {
+      "id": "codex.d.tree.doumu_guhuai",
+      "name": "斗母宫古槐（设计级）",
+      "description": "斗母宫院里的古槐，树影落在石桌上，替人遮一段阴凉。设计级条目。",
+      "category": "tree",
+      "designLevel": true
+    },
+    {
+      "id": "codex.d.tree.hutian_gubai",
+      "name": "壶天阁古柏（设计级）",
+      "description": "壶天阁旁的柏树，与石阁一同站在半山的风里。设计级条目。",
+      "category": "tree",
+      "designLevel": true
+    },
+    {
+      "id": "codex.d.tree.wudafusong",
+      "name": "五大夫松（设计级）",
+      "description": "五株古松，相传因护驾有功受封「五大夫」。松枝虬曲，如五位披甲老者。设计级条目，树龄与传说待校。",
+      "category": "tree",
+      "designLevel": true
+    },
+    {
+      "id": "codex.d.tree.wangrensong",
+      "name": "望人松（设计级）",
+      "description": "崖边探身的古松，枝干朝向山下，像在等一个归人。设计级条目。",
+      "category": "tree",
+      "designLevel": true
+    },
+    {
+      "id": "codex.d.tree.duisongshan_songlin",
+      "name": "对松山松林（设计级）",
+      "description": "对松山双峰夹道，满山青松层层叠叠。风过时，松涛如潮。设计级条目。",
+      "category": "tree",
+      "designLevel": true
+    },
+    {
+      "id": "codex.d.tree.chaoyang_gusong",
+      "name": "朝阳洞古松（设计级）",
+      "description": "朝阳洞旁的松树，每天最先接住山里的日出。设计级条目。",
+      "category": "tree",
+      "designLevel": true
+    },
+    {
+      "id": "codex.d.tree.bixia_gubai",
+      "name": "碧霞祠古柏（设计级）",
+      "description": "碧霞祠院里的古柏，铜瓦之下，香火之侧。设计级条目。",
+      "category": "tree",
+      "designLevel": true
+    },
+    {
+      "id": "codex.d.tree.yuhuang_gubai",
+      "name": "玉皇顶古柏（设计级）",
+      "description": "玉皇顶旁的柏树，风大，树却站得极稳。设计级条目。",
+      "category": "tree",
+      "designLevel": true
+    },
+    {
+      "id": "codex.d.tree.riguan_gubai",
+      "name": "日观峰古柏（设计级）",
+      "description": "日观峰上的古柏，看过的日出比谁都多。设计级条目。",
+      "category": "tree",
+      "designLevel": true
+    },
+    {
+      "id": "codex.d.culture.permit",
+      "name": "「一日登顶」通关文牒（设计级）",
+      "description": "二十六格留白的通关文牒。每到一站，在印台盖下一枚站印——这是「一日登顶」的玩法凭据。设计级设定。",
+      "category": "culture",
+      "designLevel": true
+    },
+    {
+      "id": "codex.d.culture.porter",
+      "name": "泰山挑山工（设计级）",
+      "description": "一根扁担、两条绳索，把山上的日子挑在肩上。中天门的挑山工，是这条路上的老熟人。设计级条目。",
+      "category": "culture",
+      "designLevel": true
+    },
+    {
+      "id": "codex.d.culture.bixia",
+      "name": "碧霞元君信仰（设计级）",
+      "description": "泰山碧霞祠供奉碧霞元君，民间称「泰山奶奶」。此处仅作导览，不涉宗教仪轨。设计级条目。",
+      "category": "culture",
+      "designLevel": true
+    },
+    {
+      "id": "codex.d.culture.sunrise",
+      "name": "岱顶观日（设计级）",
+      "description": "在日观峰等一场日出，是登泰山的压轴。日出与否看天，等一等，山会给答案。设计级条目。",
+      "category": "culture",
+      "designLevel": true
+    },
+    {
+      "id": "codex.d.culture.tea",
+      "name": "泰山女儿茶（设计级）",
+      "description": "泰山向阳坡的女儿茶，一芽一叶。快活三里的茶棚里，一碗热茶正好歇脚。设计级条目。",
+      "category": "culture",
+      "designLevel": true
+    },
+    {
+      "id": "codex.d.culture.tianjie",
+      "name": "天街灯火（设计级）",
+      "description": "天街的灯笼，是给晚归的登山人留的。山风再大，灯也亮着。设计级条目。",
+      "category": "culture",
+      "designLevel": true
+    },
+    {
+      "id": "codex.d.chapter.1",
+      "name": "第一章 · 山麓晨钟（设计级）",
+      "description": "卯时从岱庙晨钟出发，经岱宗坊、关帝庙、一天门，走完山麓四站。",
+      "category": "chapter",
+      "designLevel": true
+    },
+    {
+      "id": "codex.d.chapter.2",
+      "name": "第二章 · 红门松石（设计级）",
+      "description": "过红门宫、万仙楼、斗母宫、经石峪、壶天阁、回马岭——松石溪桥，全程最从容的一段。",
+      "category": "chapter",
+      "designLevel": true
+    },
+    {
+      "id": "codex.d.chapter.3",
+      "name": "第三章 · 云梯天险（设计级）",
+      "description": "中天门起，经快活三里、云步桥、五大夫松、望人松、朝阳洞、对松山，踏上十八盘，过升仙坊，抵达南天门。",
+      "category": "chapter",
+      "designLevel": true
+    },
+    {
+      "id": "codex.d.chapter.4",
+      "name": "第四章 · 岱顶日出（设计级）",
+      "description": "天街、碧霞祠、唐摩崖、五岳独尊、玉皇顶，直到日观峰·拱北石。二十六印圆满，一日登顶。",
+      "category": "chapter",
+      "designLevel": true
+    }
+  ],
+  "stamps": [
+    {
+      "id": "stamp.d.daimiao",
+      "name": "岱庙印（设计级）",
+      "description": "第 1 站 · 岱庙站印。晨钟声里盖下第一枚，一日登顶由此起笔。设计级印章。",
+      "stationId": "daimiao",
+      "s": 0,
+      "codexId": "codex.d.station.daimiao",
+      "designLevel": true
+    },
+    {
+      "id": "stamp.d.daizongfang",
+      "name": "岱宗坊印（设计级）",
+      "description": "第 2 站 · 岱宗坊站印。过坊北望，岱宗在眼。设计级印章。",
+      "stationId": "daizongfang",
+      "s": 694.126,
+      "codexId": "codex.d.station.daizongfang",
+      "designLevel": true
+    },
+    {
+      "id": "stamp.d.guandimiao",
+      "name": "关帝庙印（设计级）",
+      "description": "第 3 站 · 关帝庙站印。山麓晨钟，送人上山。设计级印章。",
+      "stationId": "guandimiao",
+      "s": 1677.313,
+      "codexId": "codex.d.station.guandimiao",
+      "designLevel": true
+    },
+    {
+      "id": "stamp.d.yitianmen",
+      "name": "一天门·孔子登临处印（设计级）",
+      "description": "第 4 站 · 一天门站印。三坊相接，一步入山。设计级印章。",
+      "stationId": "yitianmen",
+      "s": 1896.819,
+      "codexId": "codex.d.station.yitianmen",
+      "designLevel": true
+    },
+    {
+      "id": "stamp.d.hongmengong",
+      "name": "红门宫印（设计级）",
+      "description": "第 5 站 · 红门宫站印。朱墙宫门，红门街市的尽头。设计级印章。",
+      "stationId": "hongmengong",
+      "s": 1902.456,
+      "codexId": "codex.d.station.hongmengong",
+      "designLevel": true
+    },
+    {
+      "id": "stamp.d.wanxianlou",
+      "name": "万仙楼印（设计级）",
+      "description": "第 6 站 · 万仙楼站印。楼下过门，楼上听风。设计级印章。",
+      "stationId": "wanxianlou",
+      "s": 2299.135,
+      "codexId": "codex.d.station.wanxianlou",
+      "designLevel": true
+    },
+    {
+      "id": "stamp.d.doumugong",
+      "name": "斗母宫印（设计级）",
+      "description": "第 7 站 · 斗母宫站印。松影清幽，古槐留客。设计级印章。",
+      "stationId": "doumugong",
+      "s": 3174.973,
+      "codexId": "codex.d.station.doumugong",
+      "designLevel": true
+    },
+    {
+      "id": "stamp.d.jingshiyu",
+      "name": "经石峪印（设计级）",
+      "description": "第 8 站 · 经石峪站印。石上金刚，字大如斗。设计级印章。",
+      "stationId": "jingshiyu",
+      "s": 3738.664,
+      "codexId": "codex.d.station.jingshiyu",
+      "designLevel": true
+    },
+    {
+      "id": "stamp.d.hutian",
+      "name": "壶天阁印（设计级）",
+      "description": "第 9 站 · 壶天阁站印。一半壶天，一半还在脚下。设计级印章。",
+      "stationId": "hutian",
+      "s": 5447.939,
+      "codexId": "codex.d.station.hutian",
+      "designLevel": true
+    },
+    {
+      "id": "stamp.d.huimaling",
+      "name": "回马岭印（设计级）",
+      "description": "第 10 站 · 回马岭站印。勒马回望，山高路陡。设计级印章。",
+      "stationId": "huimaling",
+      "s": 5594.459,
+      "codexId": "codex.d.station.huimaling",
+      "designLevel": true
+    },
+    {
+      "id": "stamp.d.zhongtianmen",
+      "name": "中天门印（设计级）",
+      "description": "第 11 站 · 中天门站印。半程已过，天梯在望。设计级印章。",
+      "stationId": "zhongtianmen",
+      "s": 6018.695,
+      "codexId": "codex.d.station.zhongtianmen",
+      "designLevel": true
+    },
+    {
+      "id": "stamp.d.kuaihuosanli",
+      "name": "快活三里印（设计级）",
+      "description": "第 12 站 · 快活三里站印。难得平路，松风送爽。设计级印章。",
+      "stationId": "kuaihuosanli",
+      "s": 6572.489,
+      "codexId": "codex.d.station.kuaihuosanli",
+      "designLevel": true
+    },
+    {
+      "id": "stamp.d.yunbuqiao",
+      "name": "云步桥印（设计级）",
+      "description": "第 13 站 · 云步桥站印。桥上云生，桥下溪响。设计级印章。",
+      "stationId": "yunbuqiao",
+      "s": 7038.379,
+      "codexId": "codex.d.station.yunbuqiao",
+      "designLevel": true
+    },
+    {
+      "id": "stamp.d.wudafusong",
+      "name": "五大夫松印（设计级）",
+      "description": "第 14 站 · 五大夫松站印。古松五株，涛声如旧。设计级印章。",
+      "stationId": "wudafusong",
+      "s": 7077.476,
+      "codexId": "codex.d.station.wudafusong",
+      "designLevel": true
+    },
+    {
+      "id": "stamp.d.wangrensong",
+      "name": "望人松印（设计级）",
+      "description": "第 15 站 · 望人松站印。崖边古松，犹在望人。设计级印章。",
+      "stationId": "wangrensong",
+      "s": 7197.692,
+      "codexId": "codex.d.station.wangrensong",
+      "designLevel": true
+    },
+    {
+      "id": "stamp.d.chaoyangdong",
+      "name": "朝阳洞印（设计级）",
+      "description": "第 16 站 · 朝阳洞站印。洞口迎日，前路更陡。设计级印章。",
+      "stationId": "chaoyangdong",
+      "s": 7276.045,
+      "codexId": "codex.d.station.chaoyangdong",
+      "designLevel": true
+    },
+    {
+      "id": "stamp.d.duisongshan",
+      "name": "对松山印（设计级）",
+      "description": "第 17 站 · 对松山站印。双峰松涛，如潮如海。设计级印章。",
+      "stationId": "duisongshan",
+      "s": 7721.936,
+      "codexId": "codex.d.station.duisongshan",
+      "designLevel": true
+    },
+    {
+      "id": "stamp.d.shibapan",
+      "name": "十八盘印（设计级）",
+      "description": "第 18 站 · 十八盘站印。石阶贴壁，直上云端。设计级印章。",
+      "stationId": "shibapan",
+      "s": 8090.274,
+      "codexId": "codex.d.station.shibapan",
+      "designLevel": true
+    },
+    {
+      "id": "stamp.d.shengxianfang",
+      "name": "升仙坊印（设计级）",
+      "description": "第 19 站 · 升仙坊站印。过坊一步，便是天门。设计级印章。",
+      "stationId": "shengxianfang",
+      "s": 8375.04,
+      "codexId": "codex.d.station.shengxianfang",
+      "designLevel": true
+    },
+    {
+      "id": "stamp.d.nantianmen",
+      "name": "南天门印（设计级）",
+      "description": "第 20 站 · 南天门站印。门分人天，回望来路。设计级印章。",
+      "stationId": "nantianmen",
+      "s": 8523.388,
+      "codexId": "codex.d.station.nantianmen",
+      "designLevel": true
+    },
+    {
+      "id": "stamp.d.tianjie",
+      "name": "天街印（设计级）",
+      "description": "第 21 站 · 天街站印。天上街市，檐下灯火。设计级印章。",
+      "stationId": "tianjie",
+      "s": 8812.926,
+      "codexId": "codex.d.station.tianjie",
+      "designLevel": true
+    },
+    {
+      "id": "stamp.d.bixiaci",
+      "name": "碧霞祠印（设计级）",
+      "description": "第 22 站 · 碧霞祠站印。铜瓦风铃，香火清音。设计级印章。",
+      "stationId": "bixiaci",
+      "s": 9168.177,
+      "codexId": "codex.d.station.bixiaci",
+      "designLevel": true
+    },
+    {
+      "id": "stamp.d.tangmoya",
+      "name": "唐摩崖印（设计级）",
+      "description": "第 23 站 · 唐摩崖站印。石上铭文，字大如席。设计级印章。",
+      "stationId": "tangmoya",
+      "s": 9367.558,
+      "codexId": "codex.d.station.tangmoya",
+      "designLevel": true
+    },
+    {
+      "id": "stamp.d.wuyueduzun",
+      "name": "五岳独尊印（设计级）",
+      "description": "第 24 站 · 五岳独尊站印。四个大字，一座泰山。设计级印章。",
+      "stationId": "wuyueduzun",
+      "s": 9529.596,
+      "codexId": "codex.d.station.wuyueduzun",
+      "designLevel": true
+    },
+    {
+      "id": "stamp.d.yuhuangding",
+      "name": "玉皇顶印（设计级）",
+      "description": "第 25 站 · 玉皇顶站印。泰山之巅，四望皆云。设计级印章。",
+      "stationId": "yuhuangding",
+      "s": 9601.518,
+      "codexId": "codex.d.station.yuhuangding",
+      "designLevel": true
+    },
+    {
+      "id": "stamp.d.riguanfeng",
+      "name": "日观峰·拱北石印（设计级）",
+      "description": "第 26 站 · 日观峰站印。二十六印圆满，静候日出。设计级印章。",
+      "stationId": "riguanfeng",
+      "s": 9887.019,
+      "codexId": "codex.d.station.riguanfeng",
+      "designLevel": true
+    }
+  ],
+  "regions": [
+    {
+      "id": "region.d.daimiao",
+      "label": "岱庙 · 到站（设计级）",
+      "s": 0,
+      "radiusM": 6,
+      "designLevel": true
+    },
+    {
+      "id": "region.d.daizongfang",
+      "label": "岱宗坊 · 到站（设计级）",
+      "s": 694.126,
+      "radiusM": 6,
+      "designLevel": true
+    },
+    {
+      "id": "region.d.guandimiao",
+      "label": "关帝庙 · 到站（设计级）",
+      "s": 1677.313,
+      "radiusM": 6,
+      "designLevel": true
+    },
+    {
+      "id": "region.d.yitianmen",
+      "label": "一天门·孔子登临处 · 到站（设计级）",
+      "s": 1896.819,
+      "radiusM": 2.7,
+      "designLevel": true
+    },
+    {
+      "id": "region.d.hongmengong",
+      "label": "红门宫 · 到站（设计级）",
+      "s": 1902.456,
+      "radiusM": 2.7,
+      "designLevel": true
+    },
+    {
+      "id": "region.d.wanxianlou",
+      "label": "万仙楼 · 到站（设计级）",
+      "s": 2299.135,
+      "radiusM": 6,
+      "designLevel": true
+    },
+    {
+      "id": "region.d.doumugong",
+      "label": "斗母宫 · 到站（设计级）",
+      "s": 3174.973,
+      "radiusM": 6,
+      "designLevel": true
+    },
+    {
+      "id": "region.d.jingshiyu",
+      "label": "经石峪 · 到站（设计级）",
+      "s": 3738.664,
+      "radiusM": 6,
+      "designLevel": true
+    },
+    {
+      "id": "region.d.hutian",
+      "label": "壶天阁 · 到站（设计级）",
+      "s": 5447.939,
+      "radiusM": 6,
+      "designLevel": true
+    },
+    {
+      "id": "region.d.huimaling",
+      "label": "回马岭 · 到站（设计级）",
+      "s": 5594.459,
+      "radiusM": 6,
+      "designLevel": true
+    },
+    {
+      "id": "region.d.zhongtianmen",
+      "label": "中天门 · 到站（设计级）",
+      "s": 6018.695,
+      "radiusM": 6,
+      "designLevel": true
+    },
+    {
+      "id": "region.d.kuaihuosanli",
+      "label": "快活三里 · 到站（设计级）",
+      "s": 6572.489,
+      "radiusM": 6,
+      "designLevel": true
+    },
+    {
+      "id": "region.d.yunbuqiao",
+      "label": "云步桥 · 到站（设计级）",
+      "s": 7038.379,
+      "radiusM": 6,
+      "designLevel": true
+    },
+    {
+      "id": "region.d.wudafusong",
+      "label": "五大夫松 · 到站（设计级）",
+      "s": 7077.476,
+      "radiusM": 6,
+      "designLevel": true
+    },
+    {
+      "id": "region.d.wangrensong",
+      "label": "望人松 · 到站（设计级）",
+      "s": 7197.692,
+      "radiusM": 6,
+      "designLevel": true
+    },
+    {
+      "id": "region.d.chaoyangdong",
+      "label": "朝阳洞 · 到站（设计级）",
+      "s": 7276.045,
+      "radiusM": 6,
+      "designLevel": true
+    },
+    {
+      "id": "region.d.duisongshan",
+      "label": "对松山 · 到站（设计级）",
+      "s": 7721.936,
+      "radiusM": 6,
+      "designLevel": true
+    },
+    {
+      "id": "region.d.shibapan",
+      "label": "十八盘 · 到站（设计级）",
+      "s": 8090.274,
+      "radiusM": 6,
+      "designLevel": true
+    },
+    {
+      "id": "region.d.shengxianfang",
+      "label": "升仙坊 · 到站（设计级）",
+      "s": 8375.04,
+      "radiusM": 6,
+      "designLevel": true
+    },
+    {
+      "id": "region.d.nantianmen",
+      "label": "南天门 · 到站（设计级）",
+      "s": 8523.388,
+      "radiusM": 6,
+      "designLevel": true
+    },
+    {
+      "id": "region.d.tianjie",
+      "label": "天街 · 到站（设计级）",
+      "s": 8812.926,
+      "radiusM": 6,
+      "designLevel": true
+    },
+    {
+      "id": "region.d.bixiaci",
+      "label": "碧霞祠 · 到站（设计级）",
+      "s": 9168.177,
+      "radiusM": 6,
+      "designLevel": true
+    },
+    {
+      "id": "region.d.tangmoya",
+      "label": "唐摩崖 · 到站（设计级）",
+      "s": 9367.558,
+      "radiusM": 6,
+      "designLevel": true
+    },
+    {
+      "id": "region.d.wuyueduzun",
+      "label": "五岳独尊 · 到站（设计级）",
+      "s": 9529.596,
+      "radiusM": 6,
+      "designLevel": true
+    },
+    {
+      "id": "region.d.yuhuangding",
+      "label": "玉皇顶 · 到站（设计级）",
+      "s": 9601.518,
+      "radiusM": 6,
+      "designLevel": true
+    },
+    {
+      "id": "region.d.riguanfeng",
+      "label": "日观峰·拱北石 · 到站（设计级）",
+      "s": 9887.019,
+      "radiusM": 6,
+      "designLevel": true
+    }
+  ],
+  "quests": [
+    {
+      "id": "dmain.ch1.shanlu",
+      "title": "第一章 · 山麓晨钟",
+      "chapter": "一日登顶 · 第一章 · 山麓晨钟（设计级）",
+      "description": "岱庙序章 → 红门街市：卯时，岱庙晨钟响起。领过一日登顶通关文牒，从岱庙起，经岱宗坊、关帝庙、一天门·孔子登临处，走完山麓四站，把第一枚印盖在晨光里。",
+      "autoStart": true,
+      "onStart": [
+        {
+          "type": "giveItem",
+          "id": "item.d.permit",
+          "count": 1
+        },
+        {
+          "type": "unlockCodex",
+          "id": "codex.d.culture.permit"
+        },
+        {
+          "type": "setFlag",
+          "id": "dmain.started"
+        },
+        {
+          "type": "setFlag",
+          "id": "dmain.ch1.started"
+        }
+      ],
+      "stages": [
+        {
+          "id": "stage.dmain.daimiao",
+          "title": "第1站 · 岱庙 · 晨钟开山",
+          "objectives": [
+            {
+              "id": "o.daimiao.stop",
+              "kind": "interact",
+              "target": "int.d.daimiao.stop",
+              "description": "在「岱庙」驻足：听晨钟"
+            },
+            {
+              "id": "o.daimiao.seal",
+              "kind": "interact",
+              "target": "int.d.daimiao.seal",
+              "description": "在「岱庙」印台盖下第 1 枚站印"
+            },
+            {
+              "id": "o.daimiao.talk",
+              "kind": "talk",
+              "target": "npc.d.daimiao.keeper",
+              "description": "与岱庙守钟人交谈"
+            }
+          ]
+        },
+        {
+          "id": "stage.dmain.daizongfang",
+          "title": "第2站 · 岱宗坊 · 岱宗在望",
+          "objectives": [
+            {
+              "id": "o.daizongfang.reach",
+              "kind": "reach",
+              "target": "region.d.daizongfang",
+              "description": "走到「岱宗坊」站区"
+            },
+            {
+              "id": "o.daizongfang.stop",
+              "kind": "interact",
+              "target": "int.d.daizongfang.stop",
+              "description": "在「岱宗坊」驻足：过岱宗坊"
+            },
+            {
+              "id": "o.daizongfang.seal",
+              "kind": "interact",
+              "target": "int.d.daizongfang.seal",
+              "description": "在「岱宗坊」印台盖下第 2 枚站印"
+            }
+          ]
+        },
+        {
+          "id": "stage.dmain.guandimiao",
+          "title": "第3站 · 关帝庙 · 山麓晨钟",
+          "objectives": [
+            {
+              "id": "o.guandimiao.reach",
+              "kind": "reach",
+              "target": "region.d.guandimiao",
+              "description": "走到「关帝庙」站区"
+            },
+            {
+              "id": "o.guandimiao.stop",
+              "kind": "interact",
+              "target": "int.d.guandimiao.stop",
+              "description": "在「关帝庙」驻足：听晨钟"
+            },
+            {
+              "id": "o.guandimiao.seal",
+              "kind": "interact",
+              "target": "int.d.guandimiao.seal",
+              "description": "在「关帝庙」印台盖下第 3 枚站印"
+            }
+          ]
+        },
+        {
+          "id": "stage.dmain.yitianmen",
+          "title": "第4站 · 一天门 · 三坊接天",
+          "objectives": [
+            {
+              "id": "o.yitianmen.reach",
+              "kind": "reach",
+              "target": "region.d.yitianmen",
+              "description": "走到「一天门·孔子登临处」站区"
+            },
+            {
+              "id": "o.yitianmen.stop",
+              "kind": "interact",
+              "target": "int.d.yitianmen.stop",
+              "description": "在「一天门·孔子登临处」驻足：望三坊"
+            },
+            {
+              "id": "o.yitianmen.seal",
+              "kind": "interact",
+              "target": "int.d.yitianmen.seal",
+              "description": "在「一天门·孔子登临处」印台盖下第 4 枚站印"
+            }
+          ]
+        }
+      ],
+      "onComplete": [
+        {
+          "type": "setFlag",
+          "id": "dmain.ch1.done"
+        },
+        {
+          "type": "addCounter",
+          "id": "dmain.chapters",
+          "count": 1
+        },
+        {
+          "type": "unlockCodex",
+          "id": "codex.d.chapter.1"
+        },
+        {
+          "type": "startQuest",
+          "questId": "dmain.ch2.hongmen"
+        }
+      ],
+      "designLevel": true
+    },
+    {
+      "id": "dmain.ch2.hongmen",
+      "title": "第二章 · 红门松石",
+      "chapter": "一日登顶 · 第二章 · 红门幽境（设计级）",
+      "description": "红门街市 → 松石溪桥：过红门宫，穿万仙楼，在斗母宫听松，在经石峪读经，再上壶天阁、回马岭。松石溪桥六站，是全程最从容的一段。",
+      "onStart": [
+        {
+          "type": "setFlag",
+          "id": "dmain.ch2.started"
+        }
+      ],
+      "stages": [
+        {
+          "id": "stage.dmain.hongmengong",
+          "title": "第5站 · 红门宫 · 朱墙入山",
+          "objectives": [
+            {
+              "id": "o.hongmengong.reach",
+              "kind": "reach",
+              "target": "region.d.hongmengong",
+              "description": "走到「红门宫」站区"
+            },
+            {
+              "id": "o.hongmengong.stop",
+              "kind": "interact",
+              "target": "int.d.hongmengong.stop",
+              "description": "在「红门宫」驻足：望宫门"
+            },
+            {
+              "id": "o.hongmengong.seal",
+              "kind": "interact",
+              "target": "int.d.hongmengong.seal",
+              "description": "在「红门宫」印台盖下第 5 枚站印"
+            }
+          ]
+        },
+        {
+          "id": "stage.dmain.wanxianlou",
+          "title": "第6站 · 万仙楼 · 楼下过仙",
+          "objectives": [
+            {
+              "id": "o.wanxianlou.reach",
+              "kind": "reach",
+              "target": "region.d.wanxianlou",
+              "description": "走到「万仙楼」站区"
+            },
+            {
+              "id": "o.wanxianlou.stop",
+              "kind": "interact",
+              "target": "int.d.wanxianlou.stop",
+              "description": "在「万仙楼」驻足：过楼洞"
+            },
+            {
+              "id": "o.wanxianlou.seal",
+              "kind": "interact",
+              "target": "int.d.wanxianlou.seal",
+              "description": "在「万仙楼」印台盖下第 6 枚站印"
+            }
+          ]
+        },
+        {
+          "id": "stage.dmain.doumugong",
+          "title": "第7站 · 斗母宫 · 松影清幽",
+          "objectives": [
+            {
+              "id": "o.doumugong.reach",
+              "kind": "reach",
+              "target": "region.d.doumugong",
+              "description": "走到「斗母宫」站区"
+            },
+            {
+              "id": "o.doumugong.stop",
+              "kind": "interact",
+              "target": "int.d.doumugong.stop",
+              "description": "在「斗母宫」驻足：松影小憩"
+            },
+            {
+              "id": "o.doumugong.seal",
+              "kind": "interact",
+              "target": "int.d.doumugong.seal",
+              "description": "在「斗母宫」印台盖下第 7 枚站印"
+            }
+          ]
+        },
+        {
+          "id": "stage.dmain.jingshiyu",
+          "title": "第8站 · 经石峪 · 石上金刚",
+          "objectives": [
+            {
+              "id": "o.jingshiyu.reach",
+              "kind": "reach",
+              "target": "region.d.jingshiyu",
+              "description": "走到「经石峪」站区"
+            },
+            {
+              "id": "o.jingshiyu.stop",
+              "kind": "interact",
+              "target": "int.d.jingshiyu.stop",
+              "description": "在「经石峪」驻足：读石经"
+            },
+            {
+              "id": "o.jingshiyu.seal",
+              "kind": "interact",
+              "target": "int.d.jingshiyu.seal",
+              "description": "在「经石峪」印台盖下第 8 枚站印"
+            },
+            {
+              "id": "o.jingshiyu.talk",
+              "kind": "talk",
+              "target": "npc.d.jingshiyu.keeper",
+              "description": "与经石峪护碑人交谈"
+            }
+          ]
+        },
+        {
+          "id": "stage.dmain.hutian",
+          "title": "第9站 · 壶天阁 · 一半壶天",
+          "objectives": [
+            {
+              "id": "o.hutian.reach",
+              "kind": "reach",
+              "target": "region.d.hutian",
+              "description": "走到「壶天阁」站区"
+            },
+            {
+              "id": "o.hutian.stop",
+              "kind": "interact",
+              "target": "int.d.hutian.stop",
+              "description": "在「壶天阁」驻足：读门联"
+            },
+            {
+              "id": "o.hutian.seal",
+              "kind": "interact",
+              "target": "int.d.hutian.seal",
+              "description": "在「壶天阁」印台盖下第 9 枚站印"
+            }
+          ]
+        },
+        {
+          "id": "stage.dmain.huimaling",
+          "title": "第10站 · 回马岭 · 勒马回望",
+          "objectives": [
+            {
+              "id": "o.huimaling.reach",
+              "kind": "reach",
+              "target": "region.d.huimaling",
+              "description": "走到「回马岭」站区"
+            },
+            {
+              "id": "o.huimaling.stop",
+              "kind": "interact",
+              "target": "int.d.huimaling.stop",
+              "description": "在「回马岭」驻足：勒马回望"
+            },
+            {
+              "id": "o.huimaling.seal",
+              "kind": "interact",
+              "target": "int.d.huimaling.seal",
+              "description": "在「回马岭」印台盖下第 10 枚站印"
+            }
+          ]
+        }
+      ],
+      "onComplete": [
+        {
+          "type": "setFlag",
+          "id": "dmain.ch2.done"
+        },
+        {
+          "type": "addCounter",
+          "id": "dmain.chapters",
+          "count": 1
+        },
+        {
+          "type": "unlockCodex",
+          "id": "codex.d.chapter.2"
+        },
+        {
+          "type": "startQuest",
+          "questId": "dmain.ch3.yunti"
+        }
+      ],
+      "designLevel": true
+    },
+    {
+      "id": "dmain.ch3.yunti",
+      "title": "第三章 · 云梯天险",
+      "chapter": "一日登顶 · 第三章 · 中天云梯（设计级）",
+      "description": "云梯天险：从中天门出发，走快活三里，过云步桥、五大夫松、望人松、朝阳洞、对松山，踏上十八盘，过升仙坊，抵达南天门。天梯十站，一步一息。",
+      "onStart": [
+        {
+          "type": "setFlag",
+          "id": "dmain.ch3.started"
+        }
+      ],
+      "stages": [
+        {
+          "id": "stage.dmain.zhongtianmen",
+          "title": "第11站 · 中天门 · 半程回望",
+          "objectives": [
+            {
+              "id": "o.zhongtianmen.reach",
+              "kind": "reach",
+              "target": "region.d.zhongtianmen",
+              "description": "走到「中天门」站区"
+            },
+            {
+              "id": "o.zhongtianmen.stop",
+              "kind": "interact",
+              "target": "int.d.zhongtianmen.stop",
+              "description": "在「中天门」驻足：回望半程"
+            },
+            {
+              "id": "o.zhongtianmen.seal",
+              "kind": "interact",
+              "target": "int.d.zhongtianmen.seal",
+              "description": "在「中天门」印台盖下第 11 枚站印"
+            },
+            {
+              "id": "o.zhongtianmen.talk",
+              "kind": "talk",
+              "target": "npc.d.zhongtianmen.porter",
+              "description": "与中天门挑山工交谈"
+            }
+          ]
+        },
+        {
+          "id": "stage.dmain.kuaihuosanli",
+          "title": "第12站 · 快活三里 · 平路难得",
+          "objectives": [
+            {
+              "id": "o.kuaihuosanli.reach",
+              "kind": "reach",
+              "target": "region.d.kuaihuosanli",
+              "description": "走到「快活三里」站区"
+            },
+            {
+              "id": "o.kuaihuosanli.stop",
+              "kind": "interact",
+              "target": "int.d.kuaihuosanli.stop",
+              "description": "在「快活三里」驻足：松风歇脚"
+            },
+            {
+              "id": "o.kuaihuosanli.seal",
+              "kind": "interact",
+              "target": "int.d.kuaihuosanli.seal",
+              "description": "在「快活三里」印台盖下第 12 枚站印"
+            }
+          ]
+        },
+        {
+          "id": "stage.dmain.yunbuqiao",
+          "title": "第13站 · 云步桥 · 桥上云生",
+          "objectives": [
+            {
+              "id": "o.yunbuqiao.reach",
+              "kind": "reach",
+              "target": "region.d.yunbuqiao",
+              "description": "走到「云步桥」站区"
+            },
+            {
+              "id": "o.yunbuqiao.stop",
+              "kind": "interact",
+              "target": "int.d.yunbuqiao.stop",
+              "description": "在「云步桥」驻足：桥上听溪"
+            },
+            {
+              "id": "o.yunbuqiao.seal",
+              "kind": "interact",
+              "target": "int.d.yunbuqiao.seal",
+              "description": "在「云步桥」印台盖下第 13 枚站印"
+            }
+          ]
+        },
+        {
+          "id": "stage.dmain.wudafusong",
+          "title": "第14站 · 五大夫松 · 松涛旧话",
+          "objectives": [
+            {
+              "id": "o.wudafusong.reach",
+              "kind": "reach",
+              "target": "region.d.wudafusong",
+              "description": "走到「五大夫松」站区"
+            },
+            {
+              "id": "o.wudafusong.stop",
+              "kind": "interact",
+              "target": "int.d.wudafusong.stop",
+              "description": "在「五大夫松」驻足：松下听涛"
+            },
+            {
+              "id": "o.wudafusong.seal",
+              "kind": "interact",
+              "target": "int.d.wudafusong.seal",
+              "description": "在「五大夫松」印台盖下第 14 枚站印"
+            }
+          ]
+        },
+        {
+          "id": "stage.dmain.wangrensong",
+          "title": "第15站 · 望人松 · 崖边候人",
+          "objectives": [
+            {
+              "id": "o.wangrensong.reach",
+              "kind": "reach",
+              "target": "region.d.wangrensong",
+              "description": "走到「望人松」站区"
+            },
+            {
+              "id": "o.wangrensong.stop",
+              "kind": "interact",
+              "target": "int.d.wangrensong.stop",
+              "description": "在「望人松」驻足：崖边看松"
+            },
+            {
+              "id": "o.wangrensong.seal",
+              "kind": "interact",
+              "target": "int.d.wangrensong.seal",
+              "description": "在「望人松」印台盖下第 15 枚站印"
+            }
+          ]
+        },
+        {
+          "id": "stage.dmain.chaoyangdong",
+          "title": "第16站 · 朝阳洞 · 洞口迎日",
+          "objectives": [
+            {
+              "id": "o.chaoyangdong.reach",
+              "kind": "reach",
+              "target": "region.d.chaoyangdong",
+              "description": "走到「朝阳洞」站区"
+            },
+            {
+              "id": "o.chaoyangdong.stop",
+              "kind": "interact",
+              "target": "int.d.chaoyangdong.stop",
+              "description": "在「朝阳洞」驻足：洞口迎日"
+            },
+            {
+              "id": "o.chaoyangdong.seal",
+              "kind": "interact",
+              "target": "int.d.chaoyangdong.seal",
+              "description": "在「朝阳洞」印台盖下第 16 枚站印"
+            }
+          ]
+        },
+        {
+          "id": "stage.dmain.duisongshan",
+          "title": "第17站 · 对松山 · 双峰松涛",
+          "objectives": [
+            {
+              "id": "o.duisongshan.reach",
+              "kind": "reach",
+              "target": "region.d.duisongshan",
+              "description": "走到「对松山」站区"
+            },
+            {
+              "id": "o.duisongshan.stop",
+              "kind": "interact",
+              "target": "int.d.duisongshan.stop",
+              "description": "在「对松山」驻足：听松涛"
+            },
+            {
+              "id": "o.duisongshan.seal",
+              "kind": "interact",
+              "target": "int.d.duisongshan.seal",
+              "description": "在「对松山」印台盖下第 17 枚站印"
+            }
+          ]
+        },
+        {
+          "id": "stage.dmain.shibapan",
+          "title": "第18站 · 十八盘 · 天梯在望",
+          "objectives": [
+            {
+              "id": "o.shibapan.reach",
+              "kind": "reach",
+              "target": "region.d.shibapan",
+              "description": "走到「十八盘」站区"
+            },
+            {
+              "id": "o.shibapan.stop",
+              "kind": "interact",
+              "target": "int.d.shibapan.stop",
+              "description": "在「十八盘」驻足：数台阶"
+            },
+            {
+              "id": "o.shibapan.seal",
+              "kind": "interact",
+              "target": "int.d.shibapan.seal",
+              "description": "在「十八盘」印台盖下第 18 枚站印"
+            }
+          ]
+        },
+        {
+          "id": "stage.dmain.shengxianfang",
+          "title": "第19站 · 升仙坊 · 一步登天",
+          "objectives": [
+            {
+              "id": "o.shengxianfang.reach",
+              "kind": "reach",
+              "target": "region.d.shengxianfang",
+              "description": "走到「升仙坊」站区"
+            },
+            {
+              "id": "o.shengxianfang.stop",
+              "kind": "interact",
+              "target": "int.d.shengxianfang.stop",
+              "description": "在「升仙坊」驻足：过升仙坊"
+            },
+            {
+              "id": "o.shengxianfang.seal",
+              "kind": "interact",
+              "target": "int.d.shengxianfang.seal",
+              "description": "在「升仙坊」印台盖下第 19 枚站印"
+            }
+          ]
+        },
+        {
+          "id": "stage.dmain.nantianmen",
+          "title": "第20站 · 南天门 · 门分人天",
+          "objectives": [
+            {
+              "id": "o.nantianmen.reach",
+              "kind": "reach",
+              "target": "region.d.nantianmen",
+              "description": "走到「南天门」站区"
+            },
+            {
+              "id": "o.nantianmen.stop",
+              "kind": "interact",
+              "target": "int.d.nantianmen.stop",
+              "description": "在「南天门」驻足：天门回望"
+            },
+            {
+              "id": "o.nantianmen.seal",
+              "kind": "interact",
+              "target": "int.d.nantianmen.seal",
+              "description": "在「南天门」印台盖下第 20 枚站印"
+            }
+          ]
+        }
+      ],
+      "onComplete": [
+        {
+          "type": "setFlag",
+          "id": "dmain.ch3.done"
+        },
+        {
+          "type": "addCounter",
+          "id": "dmain.chapters",
+          "count": 1
+        },
+        {
+          "type": "unlockCodex",
+          "id": "codex.d.chapter.3"
+        },
+        {
+          "type": "startQuest",
+          "questId": "dmain.ch4.daiding"
+        }
+      ],
+      "designLevel": true
+    },
+    {
+      "id": "dmain.ch4.daiding",
+      "title": "第四章 · 岱顶日出",
+      "chapter": "一日登顶 · 第四章 · 岱顶天街（设计级）",
+      "description": "天门天街 → 碧霞祠 → 唐摩崖 → 五岳独尊 → 玉皇顶 → 日观峰：入南天门，行天街，谒碧霞祠，读唐摩崖，抚五岳独尊，登玉皇顶，最后到日观峰·拱北石，等一场日出。二十六印圆满，一日登顶。",
+      "onStart": [
+        {
+          "type": "setFlag",
+          "id": "dmain.ch4.started"
+        }
+      ],
+      "stages": [
+        {
+          "id": "stage.dmain.tianjie",
+          "title": "第21站 · 天街 · 天上街市",
+          "objectives": [
+            {
+              "id": "o.tianjie.reach",
+              "kind": "reach",
+              "target": "region.d.tianjie",
+              "description": "走到「天街」站区"
+            },
+            {
+              "id": "o.tianjie.stop",
+              "kind": "interact",
+              "target": "int.d.tianjie.stop",
+              "description": "在「天街」驻足：看灯火"
+            },
+            {
+              "id": "o.tianjie.seal",
+              "kind": "interact",
+              "target": "int.d.tianjie.seal",
+              "description": "在「天街」印台盖下第 21 枚站印"
+            }
+          ]
+        },
+        {
+          "id": "stage.dmain.bixiaci",
+          "title": "第22站 · 碧霞祠 · 铜瓦风铃",
+          "objectives": [
+            {
+              "id": "o.bixiaci.reach",
+              "kind": "reach",
+              "target": "region.d.bixiaci",
+              "description": "走到「碧霞祠」站区"
+            },
+            {
+              "id": "o.bixiaci.stop",
+              "kind": "interact",
+              "target": "int.d.bixiaci.stop",
+              "description": "在「碧霞祠」驻足：听檐铃"
+            },
+            {
+              "id": "o.bixiaci.seal",
+              "kind": "interact",
+              "target": "int.d.bixiaci.seal",
+              "description": "在「碧霞祠」印台盖下第 22 枚站印"
+            },
+            {
+              "id": "o.bixiaci.talk",
+              "kind": "talk",
+              "target": "npc.d.bixiaci.attendant",
+              "description": "与碧霞祠知客交谈"
+            }
+          ]
+        },
+        {
+          "id": "stage.dmain.tangmoya",
+          "title": "第23站 · 唐摩崖 · 石上铭文",
+          "objectives": [
+            {
+              "id": "o.tangmoya.reach",
+              "kind": "reach",
+              "target": "region.d.tangmoya",
+              "description": "走到「唐摩崖」站区"
+            },
+            {
+              "id": "o.tangmoya.stop",
+              "kind": "interact",
+              "target": "int.d.tangmoya.stop",
+              "description": "在「唐摩崖」驻足：读纪泰山铭"
+            },
+            {
+              "id": "o.tangmoya.seal",
+              "kind": "interact",
+              "target": "int.d.tangmoya.seal",
+              "description": "在「唐摩崖」印台盖下第 23 枚站印"
+            }
+          ]
+        },
+        {
+          "id": "stage.dmain.wuyueduzun",
+          "title": "第24站 · 五岳独尊 · 四字摩天",
+          "objectives": [
+            {
+              "id": "o.wuyueduzun.reach",
+              "kind": "reach",
+              "target": "region.d.wuyueduzun",
+              "description": "走到「五岳独尊」站区"
+            },
+            {
+              "id": "o.wuyueduzun.stop",
+              "kind": "interact",
+              "target": "int.d.wuyueduzun.stop",
+              "description": "在「五岳独尊」驻足：看五岳独尊"
+            },
+            {
+              "id": "o.wuyueduzun.seal",
+              "kind": "interact",
+              "target": "int.d.wuyueduzun.seal",
+              "description": "在「五岳独尊」印台盖下第 24 枚站印"
+            }
+          ]
+        },
+        {
+          "id": "stage.dmain.yuhuangding",
+          "title": "第25站 · 玉皇顶 · 泰山之巅",
+          "objectives": [
+            {
+              "id": "o.yuhuangding.reach",
+              "kind": "reach",
+              "target": "region.d.yuhuangding",
+              "description": "走到「玉皇顶」站区"
+            },
+            {
+              "id": "o.yuhuangding.stop",
+              "kind": "interact",
+              "target": "int.d.yuhuangding.stop",
+              "description": "在「玉皇顶」驻足：立泰山之巅"
+            },
+            {
+              "id": "o.yuhuangding.seal",
+              "kind": "interact",
+              "target": "int.d.yuhuangding.seal",
+              "description": "在「玉皇顶」印台盖下第 25 枚站印"
+            }
+          ]
+        },
+        {
+          "id": "stage.dmain.riguanfeng",
+          "title": "第26站 · 日观峰 · 等一场日出",
+          "objectives": [
+            {
+              "id": "o.riguanfeng.reach",
+              "kind": "reach",
+              "target": "region.d.riguanfeng",
+              "description": "走到「日观峰·拱北石」站区"
+            },
+            {
+              "id": "o.riguanfeng.stop",
+              "kind": "interact",
+              "target": "int.d.riguanfeng.stop",
+              "description": "在「日观峰·拱北石」驻足：等一场日出"
+            },
+            {
+              "id": "o.riguanfeng.seal",
+              "kind": "interact",
+              "target": "int.d.riguanfeng.seal",
+              "description": "在「日观峰·拱北石」印台盖下第 26 枚站印"
+            },
+            {
+              "id": "o.riguanfeng.talk",
+              "kind": "talk",
+              "target": "npc.d.riguanfeng.watcher",
+              "description": "与日观峰观日人交谈"
+            }
+          ]
+        }
+      ],
+      "onComplete": [
+        {
+          "type": "setFlag",
+          "id": "dmain.ch4.done"
+        },
+        {
+          "type": "addCounter",
+          "id": "dmain.chapters",
+          "count": 1
+        },
+        {
+          "type": "unlockCodex",
+          "id": "codex.d.chapter.4"
+        },
+        {
+          "type": "setFlag",
+          "id": "dmain.complete"
+        },
+        {
+          "type": "setFlag",
+          "id": "dmain.sunrise"
+        },
+        {
+          "type": "addCounter",
+          "id": "dmain.mainline.completions",
+          "count": 1
+        },
+        {
+          "type": "giveItem",
+          "id": "item.d.ribbon",
+          "count": 1
+        }
+      ],
+      "designLevel": true
+    }
+  ],
+  "dialogues": [
+    {
+      "id": "dlg.d.daimiao.stop",
+      "start": "look",
+      "nodes": [
+        {
+          "id": "look",
+          "speaker": "岱庙 · 晨钟",
+          "text": "天色未亮，岱庙的钟声先醒了。钟声撞开山门的寂静，也撞开了这一日的登顶路。",
+          "effects": [
+            {
+              "type": "unlockCodex",
+              "id": "codex.d.inscription.qinkeshi"
+            },
+            {
+              "type": "unlockCodex",
+              "id": "codex.d.tree.yinxing"
+            }
+          ],
+          "next": "after"
+        },
+        {
+          "id": "after",
+          "speaker": "岱庙 · 晨钟",
+          "text": "钟声余韵里，抬头看殿前古柏的影子——它们比任何一位香客都更早等在这里。"
+        }
+      ],
+      "designLevel": true
+    },
+    {
+      "id": "dlg.d.daizongfang.stop",
+      "start": "look",
+      "nodes": [
+        {
+          "id": "look",
+          "speaker": "岱宗坊",
+          "text": "一座石坊孤零零立在街口，额上「岱宗」二字，像给整座山先报了个名。",
+          "effects": [
+            {
+              "type": "unlockCodex",
+              "id": "codex.d.inscription.daizongfang_e"
+            }
+          ],
+          "next": "after"
+        },
+        {
+          "id": "after",
+          "speaker": "岱宗坊",
+          "text": "过坊往北，脚下的路便由市声转为山声。先别急着走，回头看一眼来处。"
+        }
+      ],
+      "designLevel": true
+    },
+    {
+      "id": "dlg.d.guandimiao.stop",
+      "start": "look",
+      "nodes": [
+        {
+          "id": "look",
+          "speaker": "关帝庙",
+          "text": "红墙之内香烟袅袅，关帝庙把喧闹的街市隔在门外。",
+          "effects": [
+            {
+              "type": "unlockCodex",
+              "id": "codex.d.tree.guandi_gubai"
+            }
+          ],
+          "next": "after"
+        },
+        {
+          "id": "after",
+          "speaker": "关帝庙",
+          "text": "老人说，山脚这一钟一鼓，是给登山人壮行的。听一会儿，再上路。"
+        }
+      ],
+      "designLevel": true
+    },
+    {
+      "id": "dlg.d.yitianmen.stop",
+      "start": "look",
+      "nodes": [
+        {
+          "id": "look",
+          "speaker": "一天门·孔子登临处",
+          "text": "三座石坊沿坡递进：一天门、孔子登临处、天阶。过了这里，才算真正踏进泰山的门。",
+          "effects": [
+            {
+              "type": "unlockCodex",
+              "id": "codex.d.inscription.yitianmen_e"
+            },
+            {
+              "type": "unlockCodex",
+              "id": "codex.d.inscription.kongzi_e"
+            },
+            {
+              "type": "unlockCodex",
+              "id": "codex.d.inscription.tianjiefang_e"
+            }
+          ],
+          "next": "after"
+        },
+        {
+          "id": "after",
+          "speaker": "一天门·孔子登临处",
+          "text": "坊柱被行人的手磨得发亮。仰首看额，仿佛也看见千年来无数登山客抬头的那一瞬。"
+        }
+      ],
+      "designLevel": true
+    },
+    {
+      "id": "dlg.d.hongmengong.stop",
+      "start": "look",
+      "nodes": [
+        {
+          "id": "look",
+          "speaker": "红门宫",
+          "text": "红门宫的朱墙被晨光一照，像刚开的意思。宫前古槐的影子斜斜落在石阶上。",
+          "effects": [
+            {
+              "type": "unlockCodex",
+              "id": "codex.d.inscription.hongmen_e"
+            },
+            {
+              "type": "unlockCodex",
+              "id": "codex.d.inscription.denggaobizi"
+            },
+            {
+              "type": "unlockCodex",
+              "id": "codex.d.tree.wolonghuai"
+            }
+          ],
+          "next": "after"
+        },
+        {
+          "id": "after",
+          "speaker": "红门宫",
+          "text": "从这里开始，石阶一级一级往上，街市的热闹渐渐退到身后。"
+        }
+      ],
+      "designLevel": true
+    },
+    {
+      "id": "dlg.d.wanxianlou.stop",
+      "start": "look",
+      "nodes": [
+        {
+          "id": "look",
+          "speaker": "万仙楼",
+          "text": "万仙楼横跨在登山道上，楼下门洞幽暗，抬头才看得见檐角。",
+          "effects": [
+            {
+              "type": "unlockCodex",
+              "id": "codex.d.inscription.wanxianlou_e"
+            }
+          ],
+          "next": "after"
+        },
+        {
+          "id": "after",
+          "speaker": "万仙楼",
+          "text": "传说过楼便入了仙界。别急，先把这一处楼影记在眼里。"
+        }
+      ],
+      "designLevel": true
+    },
+    {
+      "id": "dlg.d.doumugong.stop",
+      "start": "look",
+      "nodes": [
+        {
+          "id": "look",
+          "speaker": "斗母宫",
+          "text": "山道拐进一片清幽，斗母宫的檐角从松影里探出来。",
+          "effects": [
+            {
+              "type": "unlockCodex",
+              "id": "codex.d.inscription.doumugong_e"
+            },
+            {
+              "type": "unlockCodex",
+              "id": "codex.d.tree.doumu_guhuai"
+            }
+          ],
+          "next": "after"
+        },
+        {
+          "id": "after",
+          "speaker": "斗母宫",
+          "text": "院里一株古槐，枝影落在石桌上。坐一坐，听一会儿风。"
+        }
+      ],
+      "designLevel": true
+    },
+    {
+      "id": "dlg.d.jingshiyu.stop",
+      "start": "look",
+      "nodes": [
+        {
+          "id": "look",
+          "speaker": "经石峪",
+          "text": "一整面山谷的青石上，刻满了《金刚经》。字大如斗，岁月把石面磨得发亮。",
+          "effects": [
+            {
+              "type": "unlockCodex",
+              "id": "codex.d.inscription.jingangjing"
+            }
+          ],
+          "next": "after"
+        },
+        {
+          "id": "after",
+          "speaker": "经石峪",
+          "text": "水声在石缝里响。风过时，仿佛经声也跟着响起来。"
+        }
+      ],
+      "designLevel": true
+    },
+    {
+      "id": "dlg.d.hutian.stop",
+      "start": "look",
+      "nodes": [
+        {
+          "id": "look",
+          "speaker": "壶天阁",
+          "text": "壶天阁的石门楼半嵌在山坳里，门联字迹沉静：登此山一半，已是壶天。",
+          "effects": [
+            {
+              "type": "unlockCodex",
+              "id": "codex.d.inscription.hutian_e"
+            },
+            {
+              "type": "unlockCodex",
+              "id": "codex.d.tree.hutian_gubai"
+            }
+          ],
+          "next": "after"
+        },
+        {
+          "id": "after",
+          "speaker": "壶天阁",
+          "text": "站在阁前回望，来路已经在脚下缩成一条线。"
+        }
+      ],
+      "designLevel": true
+    },
+    {
+      "id": "dlg.d.huimaling.stop",
+      "start": "look",
+      "nodes": [
+        {
+          "id": "look",
+          "speaker": "回马岭",
+          "text": "山路在这里猛地一折，坊额上三个字：回马岭。",
+          "effects": [
+            {
+              "type": "unlockCodex",
+              "id": "codex.d.inscription.huimaling_e"
+            }
+          ],
+          "next": "after"
+        },
+        {
+          "id": "after",
+          "speaker": "回马岭",
+          "text": "再往上的路，马也难行了。这一次回望，是给自己鼓劲。"
+        }
+      ],
+      "designLevel": true
+    },
+    {
+      "id": "dlg.d.zhongtianmen.stop",
+      "start": "look",
+      "nodes": [
+        {
+          "id": "look",
+          "speaker": "中天门",
+          "text": "中天门到了。山道在这里分成两半，一半已走过，一半还在云里。",
+          "effects": [
+            {
+              "type": "unlockCodex",
+              "id": "codex.d.inscription.zhongtianmen_e"
+            }
+          ],
+          "next": "after"
+        },
+        {
+          "id": "after",
+          "speaker": "中天门",
+          "text": "抬头看，南天门像一粒小小的墨点挂在天边——那就是今天的去处。"
+        }
+      ],
+      "designLevel": true
+    },
+    {
+      "id": "dlg.d.kuaihuosanli.stop",
+      "start": "look",
+      "nodes": [
+        {
+          "id": "look",
+          "speaker": "快活三里",
+          "text": "难得的一段平路。风从松林里吹出来，连脚步都跟着轻了。",
+          "effects": [
+            {
+              "type": "unlockCodex",
+              "id": "codex.d.inscription.kuaihuo_e"
+            }
+          ],
+          "next": "after"
+        },
+        {
+          "id": "after",
+          "speaker": "快活三里",
+          "text": "快活三里，是泰山给登山人留的一点甜头。"
+        }
+      ],
+      "designLevel": true
+    },
+    {
+      "id": "dlg.d.yunbuqiao.stop",
+      "start": "look",
+      "nodes": [
+        {
+          "id": "look",
+          "speaker": "云步桥",
+          "text": "石桥跨过一道溪涧，桥下云气浮动，像踩在云上。",
+          "effects": [
+            {
+              "type": "unlockCodex",
+              "id": "codex.d.inscription.yunbuqiao_e"
+            },
+            {
+              "type": "unlockCodex",
+              "id": "codex.d.inscription.zhanyunjian"
+            }
+          ],
+          "next": "after"
+        },
+        {
+          "id": "after",
+          "speaker": "云步桥",
+          "text": "桥头有一块尖石叫斩云剑，传说能劈开山头的云雾。"
+        }
+      ],
+      "designLevel": true
+    },
+    {
+      "id": "dlg.d.wudafusong.stop",
+      "start": "look",
+      "nodes": [
+        {
+          "id": "look",
+          "speaker": "五大夫松",
+          "text": "五棵古松立在石阶旁，树干虬曲，像五位披甲的老者。",
+          "effects": [
+            {
+              "type": "unlockCodex",
+              "id": "codex.d.inscription.wudafusong_e"
+            },
+            {
+              "type": "unlockCodex",
+              "id": "codex.d.tree.wudafusong"
+            }
+          ],
+          "next": "after"
+        },
+        {
+          "id": "after",
+          "speaker": "五大夫松",
+          "text": "史书说它们因护驾受封「五大夫」。风过松涛，仿佛还带着旧年的回声。"
+        }
+      ],
+      "designLevel": true
+    },
+    {
+      "id": "dlg.d.wangrensong.stop",
+      "start": "look",
+      "nodes": [
+        {
+          "id": "look",
+          "speaker": "望人松",
+          "text": "一株松树从崖边探出身来，枝干朝向山下，像在等一个归人。",
+          "effects": [
+            {
+              "type": "unlockCodex",
+              "id": "codex.d.inscription.wangrensong_e"
+            },
+            {
+              "type": "unlockCodex",
+              "id": "codex.d.tree.wangrensong"
+            }
+          ],
+          "next": "after"
+        },
+        {
+          "id": "after",
+          "speaker": "望人松",
+          "text": "人们叫它望人松。你回头看一眼，山下恰好也有人抬头。"
+        }
+      ],
+      "designLevel": true
+    },
+    {
+      "id": "dlg.d.chaoyangdong.stop",
+      "start": "look",
+      "nodes": [
+        {
+          "id": "look",
+          "speaker": "朝阳洞",
+          "text": "洞口朝东，朝阳最先照进来。洞中石壁被年月熏得发暗。",
+          "effects": [
+            {
+              "type": "unlockCodex",
+              "id": "codex.d.inscription.chaoyangdong_e"
+            },
+            {
+              "type": "unlockCodex",
+              "id": "codex.d.tree.chaoyang_gusong"
+            }
+          ],
+          "next": "after"
+        },
+        {
+          "id": "after",
+          "speaker": "朝阳洞",
+          "text": "站在洞口歇一口气，前头就是更陡的十八盘。"
+        }
+      ],
+      "designLevel": true
+    },
+    {
+      "id": "dlg.d.duisongshan.stop",
+      "start": "look",
+      "nodes": [
+        {
+          "id": "look",
+          "speaker": "对松山",
+          "text": "双峰对峙，满山青松层层叠叠。风过处，松涛像水声一样涌过来。",
+          "effects": [
+            {
+              "type": "unlockCodex",
+              "id": "codex.d.inscription.duisongshan_e"
+            },
+            {
+              "type": "unlockCodex",
+              "id": "codex.d.tree.duisongshan_songlin"
+            }
+          ],
+          "next": "after"
+        },
+        {
+          "id": "after",
+          "speaker": "对松山",
+          "text": "从松林里仰望，十八盘的石阶细细一道，挂在两峰之间。"
+        }
+      ],
+      "designLevel": true
+    },
+    {
+      "id": "dlg.d.shibapan.stop",
+      "start": "look",
+      "nodes": [
+        {
+          "id": "look",
+          "speaker": "十八盘",
+          "text": "石阶贴着山壁直上，仰不见顶。人说：紧十八，慢十八，不紧不慢又十八。",
+          "effects": [
+            {
+              "type": "unlockCodex",
+              "id": "codex.d.inscription.shibapan_e"
+            }
+          ],
+          "next": "after"
+        },
+        {
+          "id": "after",
+          "speaker": "十八盘",
+          "text": "数着台阶走，路反而会短一些。第一阶，从这里开始。"
+        }
+      ],
+      "designLevel": true
+    },
+    {
+      "id": "dlg.d.shengxianfang.stop",
+      "start": "look",
+      "nodes": [
+        {
+          "id": "look",
+          "speaker": "升仙坊",
+          "text": "升仙坊立在十八盘的尽头。过这道坊，便说要从人间走进天界。",
+          "effects": [
+            {
+              "type": "unlockCodex",
+              "id": "codex.d.inscription.shengxianfang_e"
+            }
+          ],
+          "next": "after"
+        },
+        {
+          "id": "after",
+          "speaker": "升仙坊",
+          "text": "腿在抖，气在喘。可抬头一看，南天门已经近得能看得清门洞了。"
+        }
+      ],
+      "designLevel": true
+    },
+    {
+      "id": "dlg.d.nantianmen.stop",
+      "start": "look",
+      "nodes": [
+        {
+          "id": "look",
+          "speaker": "南天门",
+          "text": "南天门到了。红柱金顶，门洞像一道分界线：门内，是人间；门外，是天街。",
+          "effects": [
+            {
+              "type": "unlockCodex",
+              "id": "codex.d.inscription.nantianmen_e"
+            }
+          ],
+          "next": "after"
+        },
+        {
+          "id": "after",
+          "speaker": "南天门",
+          "text": "回望来路，十八盘像一条折线垂在山间。把这一天，先记在这里。"
+        }
+      ],
+      "designLevel": true
+    },
+    {
+      "id": "dlg.d.tianjie.stop",
+      "start": "look",
+      "nodes": [
+        {
+          "id": "look",
+          "speaker": "天街",
+          "text": "天街在岱顶铺开，檐下灯笼一盏盏亮起来。山风里飘着热汤和茶香。",
+          "effects": [
+            {
+              "type": "unlockCodex",
+              "id": "codex.d.inscription.tianjie_e"
+            }
+          ],
+          "next": "after"
+        },
+        {
+          "id": "after",
+          "speaker": "天街",
+          "text": "天上亦有市井。走一走，听一听街上的脚步声。"
+        }
+      ],
+      "designLevel": true
+    },
+    {
+      "id": "dlg.d.bixiaci.stop",
+      "start": "look",
+      "nodes": [
+        {
+          "id": "look",
+          "speaker": "碧霞祠",
+          "text": "碧霞祠的铜瓦在暮色里泛着光，檐角的风铃被山风吹响。",
+          "effects": [
+            {
+              "type": "unlockCodex",
+              "id": "codex.d.inscription.bixiaci_e"
+            },
+            {
+              "type": "unlockCodex",
+              "id": "codex.d.tree.bixia_gubai"
+            }
+          ],
+          "next": "after"
+        },
+        {
+          "id": "after",
+          "speaker": "碧霞祠",
+          "text": "香火极盛。进殿时放轻脚步，只把心愿悄悄放在这里。"
+        }
+      ],
+      "designLevel": true
+    },
+    {
+      "id": "dlg.d.tangmoya.stop",
+      "start": "look",
+      "nodes": [
+        {
+          "id": "look",
+          "speaker": "唐摩崖",
+          "text": "大观峰石壁上，唐玄宗手书的《纪泰山铭》铺开一面石墙，字大如席。",
+          "effects": [
+            {
+              "type": "unlockCodex",
+              "id": "codex.d.inscription.jitaishanming"
+            },
+            {
+              "type": "unlockCodex",
+              "id": "codex.d.inscription.tianxiadaguan"
+            }
+          ],
+          "next": "after"
+        },
+        {
+          "id": "after",
+          "speaker": "唐摩崖",
+          "text": "隶书的笔画被风雨洗过千年。站远一点看，才看得清它们的呼吸。"
+        }
+      ],
+      "designLevel": true
+    },
+    {
+      "id": "dlg.d.wuyueduzun.stop",
+      "start": "look",
+      "nodes": [
+        {
+          "id": "look",
+          "speaker": "五岳独尊",
+          "text": "一块巨石立在山道旁，上刻四个大字：五岳独尊。所有人都在这里停一停。",
+          "effects": [
+            {
+              "type": "unlockCodex",
+              "id": "codex.d.inscription.wuyueduzun_e"
+            },
+            {
+              "type": "unlockCodex",
+              "id": "codex.d.inscription.angtoutianwai"
+            }
+          ],
+          "next": "after"
+        },
+        {
+          "id": "after",
+          "speaker": "五岳独尊",
+          "text": "字是前人写的，气魄却是整座山的。合个影，也把这四个字记在心里。"
+        }
+      ],
+      "designLevel": true
+    },
+    {
+      "id": "dlg.d.yuhuangding.stop",
+      "start": "look",
+      "nodes": [
+        {
+          "id": "look",
+          "speaker": "玉皇顶",
+          "text": "玉皇顶到了——泰山之巅。玉皇庙前的无字碑，一个字也没有，却站了千百年。",
+          "effects": [
+            {
+              "type": "unlockCodex",
+              "id": "codex.d.inscription.wuzibei"
+            },
+            {
+              "type": "unlockCodex",
+              "id": "codex.d.inscription.kongzixiaotianxia"
+            },
+            {
+              "type": "unlockCodex",
+              "id": "codex.d.inscription.yuhuangding_e"
+            },
+            {
+              "type": "unlockCodex",
+              "id": "codex.d.tree.yuhuang_gubai"
+            }
+          ],
+          "next": "after"
+        },
+        {
+          "id": "after",
+          "speaker": "玉皇顶",
+          "text": "风在这里大得多。四面望去，群山都成了脚下的浪。"
+        }
+      ],
+      "designLevel": true
+    },
+    {
+      "id": "dlg.d.riguanfeng.stop",
+      "start": "look",
+      "nodes": [
+        {
+          "id": "look",
+          "speaker": "日观峰·拱北石",
+          "text": "天还没亮，日观峰上已经站满了人。拱北石斜斜探向天穹。",
+          "effects": [
+            {
+              "type": "unlockCodex",
+              "id": "codex.d.inscription.riguanfeng_e"
+            },
+            {
+              "type": "unlockCodex",
+              "id": "codex.d.inscription.gongbeishi"
+            },
+            {
+              "type": "unlockCodex",
+              "id": "codex.d.tree.riguan_gubai"
+            }
+          ],
+          "next": "after"
+        },
+        {
+          "id": "after",
+          "speaker": "日观峰·拱北石",
+          "text": "东方先是一线灰白，接着是一线金红。等一等，太阳就要出来了。"
+        }
+      ],
+      "designLevel": true
+    },
+    {
+      "id": "dlg.d.daimiao.keeper",
+      "start": "root",
+      "npc": "npc.d.daimiao.keeper",
+      "nodes": [
+        {
+          "id": "root",
+          "speaker": "岱庙守钟人",
+          "text": "客官来得巧，晨钟刚响过头一声。今日要登顶？先到这印台前盖下第一枚印吧。",
+          "choices": [
+            {
+              "id": "take_road",
+              "text": "请指路。这一日，我想走到最高处。",
+              "next": "receive"
+            },
+            {
+              "id": "ask_bell",
+              "text": "这晨钟，有什么讲究？",
+              "next": "lore"
+            },
+            {
+              "id": "leave",
+              "text": "先去盖印。"
+            }
+          ]
+        },
+        {
+          "id": "receive",
+          "speaker": "岱庙守钟人",
+          "text": "文牒二十六格，一站在一格。印泥是朱砂的，盖下去便算数。",
+          "effects": [
+            {
+              "type": "unlockCodex",
+              "id": "codex.d.tree.hanbai"
+            },
+            {
+              "type": "unlockCodex",
+              "id": "codex.d.tree.tanghuai"
+            }
+          ],
+          "next": "blessing"
+        },
+        {
+          "id": "blessing",
+          "speaker": "岱庙守钟人",
+          "text": "钟声送客。出岱庙往北，一路有坊有碑，慢慢走。"
+        },
+        {
+          "id": "lore",
+          "speaker": "岱庙守钟人",
+          "text": "岱庙的钟一响，就是新的一天。登山人听了钟声才动身，图的是个「起头」。",
+          "next": "root"
+        }
+      ],
+      "designLevel": true
+    },
+    {
+      "id": "dlg.d.jingshiyu.keeper",
+      "start": "root",
+      "npc": "npc.d.jingshiyu.keeper",
+      "nodes": [
+        {
+          "id": "root",
+          "speaker": "经石峪护碑人",
+          "text": "看这满谷经字的人不少，真肯坐下来读的却不多。客官是来登顶的？",
+          "choices": [
+            {
+              "id": "listen",
+              "text": "是。想先听一听经石峪的来历。",
+              "next": "tell"
+            },
+            {
+              "id": "ask_who",
+              "text": "这些字是谁刻的？",
+              "next": "lore"
+            },
+            {
+              "id": "leave",
+              "text": "赶路要紧。"
+            }
+          ]
+        },
+        {
+          "id": "tell",
+          "speaker": "经石峪护碑人",
+          "text": "北齐时有人把这卷《金刚经》刻在溪边的石坪上。字大如斗，水涨时还能听见字在石下响。",
+          "effects": [
+            {
+              "type": "unlockCodex",
+              "id": "codex.d.inscription.gaoshanliushui"
+            }
+          ],
+          "next": "gift"
+        },
+        {
+          "id": "gift",
+          "speaker": "经石峪护碑人",
+          "text": "前头路远。这张拓片带上——照着老法子拓的，留个念想。",
+          "effects": [
+            {
+              "type": "giveItem",
+              "id": "item.d.rubbing",
+              "count": 1
+            }
+          ],
+          "next": "farewell"
+        },
+        {
+          "id": "farewell",
+          "speaker": "经石峪护碑人",
+          "text": "看够了就上路吧。十八盘在云里等着呢。"
+        },
+        {
+          "id": "lore",
+          "speaker": "经石峪护碑人",
+          "text": "年头久了，谁也说不全。只知这一谷的字，是泰山的「大字之祖」。",
+          "next": "root"
+        }
+      ],
+      "designLevel": true
+    },
+    {
+      "id": "dlg.d.zhongtianmen.porter",
+      "start": "root",
+      "npc": "npc.d.zhongtianmen.porter",
+      "nodes": [
+        {
+          "id": "root",
+          "speaker": "中天门挑山工",
+          "text": "歇歇脚？我这担子刚从红门挑上来，扁担都还热着。",
+          "choices": [
+            {
+              "id": "ask_road",
+              "text": "师傅，前面还有多远才到顶？",
+              "next": "tell"
+            },
+            {
+              "id": "ask_life",
+              "text": "一天要挑几趟？",
+              "next": "lore"
+            },
+            {
+              "id": "leave",
+              "text": "不打扰了。"
+            }
+          ]
+        },
+        {
+          "id": "tell",
+          "speaker": "中天门挑山工",
+          "text": "过了中天门，才算真正开始爬山。十八盘在云里，抬头看不见头。",
+          "next": "gift"
+        },
+        {
+          "id": "gift",
+          "speaker": "中天门挑山工",
+          "text": "这壶山泉水给你。上十八盘，别逞强，慢慢走。",
+          "effects": [
+            {
+              "type": "giveItem",
+              "id": "item.d.spring",
+              "count": 1
+            },
+            {
+              "type": "unlockCodex",
+              "id": "codex.d.culture.porter"
+            }
+          ],
+          "next": "ending"
+        },
+        {
+          "id": "ending",
+          "speaker": "中天门挑山工",
+          "text": "到了南天门，替我看一眼天街的灯。"
+        },
+        {
+          "id": "lore",
+          "speaker": "中天门挑山工",
+          "text": "年轻时候一天两趟，如今一趟。山养人，也教人慢。",
+          "next": "root"
+        }
+      ],
+      "designLevel": true
+    },
+    {
+      "id": "dlg.d.bixiaci.attendant",
+      "start": "root",
+      "npc": "npc.d.bixiaci.attendant",
+      "nodes": [
+        {
+          "id": "root",
+          "speaker": "碧霞祠知客",
+          "text": "碧霞祠里敬的是碧霞元君。客官，进殿时放轻脚步。",
+          "choices": [
+            {
+              "id": "ask_story",
+              "text": "请讲讲这祠的来历。",
+              "next": "tell"
+            },
+            {
+              "id": "ask_name",
+              "text": "山里人怎么称呼碧霞元君？",
+              "next": "lore"
+            },
+            {
+              "id": "leave",
+              "text": "路过看看。"
+            }
+          ]
+        },
+        {
+          "id": "tell",
+          "speaker": "碧霞祠知客",
+          "text": "碧霞祠在岱顶立了上千年。铜瓦、铁瓦，都是山里人一点点背上来的。",
+          "next": "gift"
+        },
+        {
+          "id": "gift",
+          "speaker": "碧霞祠知客",
+          "text": "这枚平安香囊带上。山顶风硬，愿你此行平安。",
+          "effects": [
+            {
+              "type": "giveItem",
+              "id": "item.d.sachet",
+              "count": 1
+            },
+            {
+              "type": "unlockCodex",
+              "id": "codex.d.culture.bixia"
+            }
+          ],
+          "next": "ending"
+        },
+        {
+          "id": "ending",
+          "speaker": "碧霞祠知客",
+          "text": "上玉皇顶还有一程。天黑了别急，岱顶的星子很亮。"
+        },
+        {
+          "id": "lore",
+          "speaker": "碧霞祠知客",
+          "text": "老人们叫她「泰山奶奶」。上山的人，总愿意来跟她说几句话。",
+          "next": "root"
+        }
+      ],
+      "designLevel": true
+    },
+    {
+      "id": "dlg.d.riguanfeng.watcher",
+      "start": "root",
+      "npc": "npc.d.riguanfeng.watcher",
+      "nodes": [
+        {
+          "id": "root",
+          "speaker": "日观峰观日人",
+          "text": "来了？这个位置看日出最好。再等一刻，天边就要亮了。",
+          "choices": [
+            {
+              "id": "wait",
+              "text": "我等这一场日出，从岱庙一直走到这里。",
+              "next": "tell"
+            },
+            {
+              "id": "ask",
+              "text": "每天都能看到日出吗？",
+              "next": "lore"
+            },
+            {
+              "id": "leave",
+              "text": "我另寻个地方。"
+            }
+          ]
+        },
+        {
+          "id": "tell",
+          "speaker": "日观峰观日人",
+          "text": "看日出讲缘分。云薄了，太阳会从云海里滚出来；云厚了，天光也会把云染红。",
+          "next": "gift"
+        },
+        {
+          "id": "gift",
+          "speaker": "日观峰观日人",
+          "text": "这张明信片送你。二十六枚印都盖齐了吧？",
+          "effects": [
+            {
+              "type": "giveItem",
+              "id": "item.d.postcard",
+              "count": 1
+            },
+            {
+              "type": "unlockCodex",
+              "id": "codex.d.culture.sunrise"
+            }
+          ],
+          "next": "ending"
+        },
+        {
+          "id": "ending",
+          "speaker": "日观峰观日人",
+          "text": "太阳出来了。你的一日登顶，成了。"
+        },
+        {
+          "id": "lore",
+          "speaker": "日观峰观日人",
+          "text": "看不看得到，都在山上。等一等，山会给你答案。",
+          "next": "root"
+        }
+      ],
+      "designLevel": true
+    },
+    {
+      "id": "dlg.d.kuaihuosanli.teavendor",
+      "start": "root",
+      "npc": "npc.d.kuaihuosanli.teavendor",
+      "onEnd": [
+        {
+          "type": "unlockCodex",
+          "id": "codex.d.culture.tea"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "root",
+          "speaker": "快活三里茶棚老板",
+          "text": "走累了吧？茶棚里有热茶，坐坐再走。",
+          "choices": [
+            {
+              "id": "tea",
+              "text": "来一碗女儿茶。",
+              "effects": [
+                {
+                  "type": "giveItem",
+                  "id": "item.d.tea",
+                  "count": 1
+                }
+              ],
+              "next": "served"
+            },
+            {
+              "id": "ask_name",
+              "text": "快活三里，为什么叫这名字？",
+              "next": "lore"
+            },
+            {
+              "id": "leave",
+              "text": "不渴，谢了。"
+            }
+          ]
+        },
+        {
+          "id": "served",
+          "speaker": "快活三里茶棚老板",
+          "text": "泰山女儿茶，一芽一叶。喝了这碗，后头的路就好走了。",
+          "next": "ending"
+        },
+        {
+          "id": "ending",
+          "speaker": "快活三里茶棚老板",
+          "text": "十八盘就在前头。茶钱不必了，就当给你壮行。"
+        },
+        {
+          "id": "lore",
+          "speaker": "快活三里茶棚老板",
+          "text": "难走的山路里，难得有三里平地。走起来快活，就叫开了。",
+          "next": "root"
+        }
+      ],
+      "designLevel": true
+    },
+    {
+      "id": "dlg.d.tianjie.lanternkeeper",
+      "start": "root",
+      "npc": "npc.d.tianjie.lanternkeeper",
+      "onEnd": [
+        {
+          "type": "unlockCodex",
+          "id": "codex.d.culture.tianjie"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "root",
+          "speaker": "天街灯笼铺老板",
+          "text": "天街的灯，是给晚归的登山人留的。要看看么？",
+          "choices": [
+            {
+              "id": "look",
+              "text": "看看灯，也听听天街的事。",
+              "next": "tell"
+            },
+            {
+              "id": "leave",
+              "text": "不了，赶着找住处。"
+            }
+          ]
+        },
+        {
+          "id": "tell",
+          "speaker": "天街灯笼铺老板",
+          "text": "这条街东西不过一里，灯笼却挂了好几百年。风大，灯却不容易灭。",
+          "next": "ending"
+        },
+        {
+          "id": "ending",
+          "speaker": "天街灯笼铺老板",
+          "text": "夜里山风大，灯却一盏也没灭过。大概是因为，总有人愿意上来点它。"
+        }
+      ],
+      "designLevel": true
+    }
+  ],
+  "interactions": [
+    {
+      "id": "int.d.daimiao.seal",
+      "kind": "stamp",
+      "label": "岱庙 · 印台",
+      "prompt": "盖印",
+      "s": 0,
+      "radiusM": 3,
+      "once": true,
+      "conditions": [
+        {
+          "type": "item",
+          "id": "item.d.permit",
+          "min": 1
+        },
+        {
+          "type": "quest",
+          "questId": "dmain.ch1.shanlu",
+          "status": "active",
+          "stage": 0
+        }
+      ],
+      "disabledHint": "先走到第 1 站「岱庙」，完成前面站点后再来盖印。",
+      "effects": [
+        {
+          "type": "addStamp",
+          "id": "stamp.d.daimiao"
+        },
+        {
+          "type": "unlockCodex",
+          "id": "codex.d.station.daimiao"
+        }
+      ],
+      "designLevel": true
+    },
+    {
+      "id": "int.d.daimiao.stop",
+      "kind": "inspect",
+      "label": "岱庙 · 晨钟",
+      "prompt": "驻足",
+      "s": 0,
+      "radiusM": 3,
+      "once": true,
+      "conditions": [
+        {
+          "type": "quest",
+          "questId": "dmain.ch1.shanlu",
+          "status": "active",
+          "stage": 0
+        }
+      ],
+      "disabledHint": "先走到第 1 站「岱庙」，再来此处驻足。",
+      "dialogue": "dlg.d.daimiao.stop",
+      "designLevel": true
+    },
+    {
+      "id": "int.d.daimiao.talk",
+      "kind": "talk",
+      "label": "岱庙守钟人",
+      "prompt": "交谈",
+      "s": 0,
+      "radiusM": 3,
+      "conditions": [
+        {
+          "type": "quest",
+          "questId": "dmain.ch1.shanlu",
+          "minStage": 0
+        }
+      ],
+      "disabledHint": "先走到第 1 站「岱庙」，再与岱庙守钟人交谈。",
+      "dialogue": "dlg.d.daimiao.keeper",
+      "designLevel": true
+    },
+    {
+      "id": "int.d.daizongfang.seal",
+      "kind": "stamp",
+      "label": "岱宗坊 · 印台",
+      "prompt": "盖印",
+      "s": 694.126,
+      "radiusM": 3,
+      "once": true,
+      "conditions": [
+        {
+          "type": "item",
+          "id": "item.d.permit",
+          "min": 1
+        },
+        {
+          "type": "quest",
+          "questId": "dmain.ch1.shanlu",
+          "status": "active",
+          "stage": 1
+        }
+      ],
+      "disabledHint": "先走到第 2 站「岱宗坊」，完成前面站点后再来盖印。",
+      "effects": [
+        {
+          "type": "addStamp",
+          "id": "stamp.d.daizongfang"
+        },
+        {
+          "type": "unlockCodex",
+          "id": "codex.d.station.daizongfang"
+        }
+      ],
+      "designLevel": true
+    },
+    {
+      "id": "int.d.daizongfang.stop",
+      "kind": "inspect",
+      "label": "岱宗坊 · 石坊",
+      "prompt": "驻足",
+      "s": 694.126,
+      "radiusM": 3,
+      "once": true,
+      "conditions": [
+        {
+          "type": "quest",
+          "questId": "dmain.ch1.shanlu",
+          "status": "active",
+          "stage": 1
+        }
+      ],
+      "disabledHint": "先走到第 2 站「岱宗坊」，再来此处驻足。",
+      "dialogue": "dlg.d.daizongfang.stop",
+      "designLevel": true
+    },
+    {
+      "id": "int.d.guandimiao.seal",
+      "kind": "stamp",
+      "label": "关帝庙 · 印台",
+      "prompt": "盖印",
+      "s": 1677.313,
+      "radiusM": 3,
+      "once": true,
+      "conditions": [
+        {
+          "type": "item",
+          "id": "item.d.permit",
+          "min": 1
+        },
+        {
+          "type": "quest",
+          "questId": "dmain.ch1.shanlu",
+          "status": "active",
+          "stage": 2
+        }
+      ],
+      "disabledHint": "先走到第 3 站「关帝庙」，完成前面站点后再来盖印。",
+      "effects": [
+        {
+          "type": "addStamp",
+          "id": "stamp.d.guandimiao"
+        },
+        {
+          "type": "unlockCodex",
+          "id": "codex.d.station.guandimiao"
+        }
+      ],
+      "designLevel": true
+    },
+    {
+      "id": "int.d.guandimiao.stop",
+      "kind": "inspect",
+      "label": "关帝庙 · 钟前",
+      "prompt": "驻足",
+      "s": 1677.313,
+      "radiusM": 3,
+      "once": true,
+      "conditions": [
+        {
+          "type": "quest",
+          "questId": "dmain.ch1.shanlu",
+          "status": "active",
+          "stage": 2
+        }
+      ],
+      "disabledHint": "先走到第 3 站「关帝庙」，再来此处驻足。",
+      "dialogue": "dlg.d.guandimiao.stop",
+      "designLevel": true
+    },
+    {
+      "id": "int.d.yitianmen.seal",
+      "kind": "stamp",
+      "label": "一天门·孔子登临处 · 印台",
+      "prompt": "盖印",
+      "s": 1896.819,
+      "radiusM": 2.7,
+      "once": true,
+      "conditions": [
+        {
+          "type": "item",
+          "id": "item.d.permit",
+          "min": 1
+        },
+        {
+          "type": "quest",
+          "questId": "dmain.ch1.shanlu",
+          "status": "active",
+          "stage": 3
+        }
+      ],
+      "disabledHint": "先走到第 4 站「一天门·孔子登临处」，完成前面站点后再来盖印。",
+      "effects": [
+        {
+          "type": "addStamp",
+          "id": "stamp.d.yitianmen"
+        },
+        {
+          "type": "unlockCodex",
+          "id": "codex.d.station.yitianmen"
+        }
+      ],
+      "designLevel": true
+    },
+    {
+      "id": "int.d.yitianmen.stop",
+      "kind": "inspect",
+      "label": "一天门 · 三坊",
+      "prompt": "驻足",
+      "s": 1896.819,
+      "radiusM": 2.7,
+      "once": true,
+      "conditions": [
+        {
+          "type": "quest",
+          "questId": "dmain.ch1.shanlu",
+          "status": "active",
+          "stage": 3
+        }
+      ],
+      "disabledHint": "先走到第 4 站「一天门·孔子登临处」，再来此处驻足。",
+      "dialogue": "dlg.d.yitianmen.stop",
+      "designLevel": true
+    },
+    {
+      "id": "int.d.hongmengong.seal",
+      "kind": "stamp",
+      "label": "红门宫 · 印台",
+      "prompt": "盖印",
+      "s": 1902.456,
+      "radiusM": 2.7,
+      "once": true,
+      "conditions": [
+        {
+          "type": "item",
+          "id": "item.d.permit",
+          "min": 1
+        },
+        {
+          "type": "quest",
+          "questId": "dmain.ch2.hongmen",
+          "status": "active",
+          "stage": 0
+        }
+      ],
+      "disabledHint": "先走到第 5 站「红门宫」，完成前面站点后再来盖印。",
+      "effects": [
+        {
+          "type": "addStamp",
+          "id": "stamp.d.hongmengong"
+        },
+        {
+          "type": "unlockCodex",
+          "id": "codex.d.station.hongmengong"
+        }
+      ],
+      "designLevel": true
+    },
+    {
+      "id": "int.d.hongmengong.stop",
+      "kind": "inspect",
+      "label": "红门宫 · 宫门",
+      "prompt": "驻足",
+      "s": 1902.456,
+      "radiusM": 2.7,
+      "once": true,
+      "conditions": [
+        {
+          "type": "quest",
+          "questId": "dmain.ch2.hongmen",
+          "status": "active",
+          "stage": 0
+        }
+      ],
+      "disabledHint": "先走到第 5 站「红门宫」，再来此处驻足。",
+      "dialogue": "dlg.d.hongmengong.stop",
+      "designLevel": true
+    },
+    {
+      "id": "int.d.wanxianlou.seal",
+      "kind": "stamp",
+      "label": "万仙楼 · 印台",
+      "prompt": "盖印",
+      "s": 2299.135,
+      "radiusM": 3,
+      "once": true,
+      "conditions": [
+        {
+          "type": "item",
+          "id": "item.d.permit",
+          "min": 1
+        },
+        {
+          "type": "quest",
+          "questId": "dmain.ch2.hongmen",
+          "status": "active",
+          "stage": 1
+        }
+      ],
+      "disabledHint": "先走到第 6 站「万仙楼」，完成前面站点后再来盖印。",
+      "effects": [
+        {
+          "type": "addStamp",
+          "id": "stamp.d.wanxianlou"
+        },
+        {
+          "type": "unlockCodex",
+          "id": "codex.d.station.wanxianlou"
+        }
+      ],
+      "designLevel": true
+    },
+    {
+      "id": "int.d.wanxianlou.stop",
+      "kind": "inspect",
+      "label": "万仙楼 · 楼洞",
+      "prompt": "驻足",
+      "s": 2299.135,
+      "radiusM": 3,
+      "once": true,
+      "conditions": [
+        {
+          "type": "quest",
+          "questId": "dmain.ch2.hongmen",
+          "status": "active",
+          "stage": 1
+        }
+      ],
+      "disabledHint": "先走到第 6 站「万仙楼」，再来此处驻足。",
+      "dialogue": "dlg.d.wanxianlou.stop",
+      "designLevel": true
+    },
+    {
+      "id": "int.d.doumugong.seal",
+      "kind": "stamp",
+      "label": "斗母宫 · 印台",
+      "prompt": "盖印",
+      "s": 3174.973,
+      "radiusM": 3,
+      "once": true,
+      "conditions": [
+        {
+          "type": "item",
+          "id": "item.d.permit",
+          "min": 1
+        },
+        {
+          "type": "quest",
+          "questId": "dmain.ch2.hongmen",
+          "status": "active",
+          "stage": 2
+        }
+      ],
+      "disabledHint": "先走到第 7 站「斗母宫」，完成前面站点后再来盖印。",
+      "effects": [
+        {
+          "type": "addStamp",
+          "id": "stamp.d.doumugong"
+        },
+        {
+          "type": "unlockCodex",
+          "id": "codex.d.station.doumugong"
+        }
+      ],
+      "designLevel": true
+    },
+    {
+      "id": "int.d.doumugong.stop",
+      "kind": "inspect",
+      "label": "斗母宫 · 古槐",
+      "prompt": "驻足",
+      "s": 3174.973,
+      "radiusM": 3,
+      "once": true,
+      "conditions": [
+        {
+          "type": "quest",
+          "questId": "dmain.ch2.hongmen",
+          "status": "active",
+          "stage": 2
+        }
+      ],
+      "disabledHint": "先走到第 7 站「斗母宫」，再来此处驻足。",
+      "dialogue": "dlg.d.doumugong.stop",
+      "designLevel": true
+    },
+    {
+      "id": "int.d.jingshiyu.seal",
+      "kind": "stamp",
+      "label": "经石峪 · 印台",
+      "prompt": "盖印",
+      "s": 3738.664,
+      "radiusM": 3,
+      "once": true,
+      "conditions": [
+        {
+          "type": "item",
+          "id": "item.d.permit",
+          "min": 1
+        },
+        {
+          "type": "quest",
+          "questId": "dmain.ch2.hongmen",
+          "status": "active",
+          "stage": 3
+        }
+      ],
+      "disabledHint": "先走到第 8 站「经石峪」，完成前面站点后再来盖印。",
+      "effects": [
+        {
+          "type": "addStamp",
+          "id": "stamp.d.jingshiyu"
+        },
+        {
+          "type": "unlockCodex",
+          "id": "codex.d.station.jingshiyu"
+        }
+      ],
+      "designLevel": true
+    },
+    {
+      "id": "int.d.jingshiyu.stop",
+      "kind": "inspect",
+      "label": "经石峪 · 石经",
+      "prompt": "驻足",
+      "s": 3738.664,
+      "radiusM": 3,
+      "once": true,
+      "conditions": [
+        {
+          "type": "quest",
+          "questId": "dmain.ch2.hongmen",
+          "status": "active",
+          "stage": 3
+        }
+      ],
+      "disabledHint": "先走到第 8 站「经石峪」，再来此处驻足。",
+      "dialogue": "dlg.d.jingshiyu.stop",
+      "designLevel": true
+    },
+    {
+      "id": "int.d.jingshiyu.talk",
+      "kind": "talk",
+      "label": "经石峪护碑人",
+      "prompt": "交谈",
+      "s": 3738.664,
+      "radiusM": 3,
+      "conditions": [
+        {
+          "type": "quest",
+          "questId": "dmain.ch2.hongmen",
+          "minStage": 3
+        }
+      ],
+      "disabledHint": "先走到第 8 站「经石峪」，再与经石峪护碑人交谈。",
+      "dialogue": "dlg.d.jingshiyu.keeper",
+      "designLevel": true
+    },
+    {
+      "id": "int.d.hutian.seal",
+      "kind": "stamp",
+      "label": "壶天阁 · 印台",
+      "prompt": "盖印",
+      "s": 5447.939,
+      "radiusM": 3,
+      "once": true,
+      "conditions": [
+        {
+          "type": "item",
+          "id": "item.d.permit",
+          "min": 1
+        },
+        {
+          "type": "quest",
+          "questId": "dmain.ch2.hongmen",
+          "status": "active",
+          "stage": 4
+        }
+      ],
+      "disabledHint": "先走到第 9 站「壶天阁」，完成前面站点后再来盖印。",
+      "effects": [
+        {
+          "type": "addStamp",
+          "id": "stamp.d.hutian"
+        },
+        {
+          "type": "unlockCodex",
+          "id": "codex.d.station.hutian"
+        }
+      ],
+      "designLevel": true
+    },
+    {
+      "id": "int.d.hutian.stop",
+      "kind": "inspect",
+      "label": "壶天阁 · 门联",
+      "prompt": "驻足",
+      "s": 5447.939,
+      "radiusM": 3,
+      "once": true,
+      "conditions": [
+        {
+          "type": "quest",
+          "questId": "dmain.ch2.hongmen",
+          "status": "active",
+          "stage": 4
+        }
+      ],
+      "disabledHint": "先走到第 9 站「壶天阁」，再来此处驻足。",
+      "dialogue": "dlg.d.hutian.stop",
+      "designLevel": true
+    },
+    {
+      "id": "int.d.huimaling.seal",
+      "kind": "stamp",
+      "label": "回马岭 · 印台",
+      "prompt": "盖印",
+      "s": 5594.459,
+      "radiusM": 3,
+      "once": true,
+      "conditions": [
+        {
+          "type": "item",
+          "id": "item.d.permit",
+          "min": 1
+        },
+        {
+          "type": "quest",
+          "questId": "dmain.ch2.hongmen",
+          "status": "active",
+          "stage": 5
+        }
+      ],
+      "disabledHint": "先走到第 10 站「回马岭」，完成前面站点后再来盖印。",
+      "effects": [
+        {
+          "type": "addStamp",
+          "id": "stamp.d.huimaling"
+        },
+        {
+          "type": "unlockCodex",
+          "id": "codex.d.station.huimaling"
+        }
+      ],
+      "designLevel": true
+    },
+    {
+      "id": "int.d.huimaling.stop",
+      "kind": "inspect",
+      "label": "回马岭 · 坊前",
+      "prompt": "驻足",
+      "s": 5594.459,
+      "radiusM": 3,
+      "once": true,
+      "conditions": [
+        {
+          "type": "quest",
+          "questId": "dmain.ch2.hongmen",
+          "status": "active",
+          "stage": 5
+        }
+      ],
+      "disabledHint": "先走到第 10 站「回马岭」，再来此处驻足。",
+      "dialogue": "dlg.d.huimaling.stop",
+      "designLevel": true
+    },
+    {
+      "id": "int.d.zhongtianmen.seal",
+      "kind": "stamp",
+      "label": "中天门 · 印台",
+      "prompt": "盖印",
+      "s": 6018.695,
+      "radiusM": 3,
+      "once": true,
+      "conditions": [
+        {
+          "type": "item",
+          "id": "item.d.permit",
+          "min": 1
+        },
+        {
+          "type": "quest",
+          "questId": "dmain.ch3.yunti",
+          "status": "active",
+          "stage": 0
+        }
+      ],
+      "disabledHint": "先走到第 11 站「中天门」，完成前面站点后再来盖印。",
+      "effects": [
+        {
+          "type": "addStamp",
+          "id": "stamp.d.zhongtianmen"
+        },
+        {
+          "type": "unlockCodex",
+          "id": "codex.d.station.zhongtianmen"
+        }
+      ],
+      "designLevel": true
+    },
+    {
+      "id": "int.d.zhongtianmen.stop",
+      "kind": "inspect",
+      "label": "中天门 · 回望",
+      "prompt": "驻足",
+      "s": 6018.695,
+      "radiusM": 3,
+      "once": true,
+      "conditions": [
+        {
+          "type": "quest",
+          "questId": "dmain.ch3.yunti",
+          "status": "active",
+          "stage": 0
+        }
+      ],
+      "disabledHint": "先走到第 11 站「中天门」，再来此处驻足。",
+      "dialogue": "dlg.d.zhongtianmen.stop",
+      "designLevel": true
+    },
+    {
+      "id": "int.d.zhongtianmen.talk",
+      "kind": "talk",
+      "label": "中天门挑山工",
+      "prompt": "交谈",
+      "s": 6018.695,
+      "radiusM": 3,
+      "conditions": [
+        {
+          "type": "quest",
+          "questId": "dmain.ch3.yunti",
+          "minStage": 0
+        }
+      ],
+      "disabledHint": "先走到第 11 站「中天门」，再与中天门挑山工交谈。",
+      "dialogue": "dlg.d.zhongtianmen.porter",
+      "designLevel": true
+    },
+    {
+      "id": "int.d.kuaihuosanli.seal",
+      "kind": "stamp",
+      "label": "快活三里 · 印台",
+      "prompt": "盖印",
+      "s": 6572.489,
+      "radiusM": 3,
+      "once": true,
+      "conditions": [
+        {
+          "type": "item",
+          "id": "item.d.permit",
+          "min": 1
+        },
+        {
+          "type": "quest",
+          "questId": "dmain.ch3.yunti",
+          "status": "active",
+          "stage": 1
+        }
+      ],
+      "disabledHint": "先走到第 12 站「快活三里」，完成前面站点后再来盖印。",
+      "effects": [
+        {
+          "type": "addStamp",
+          "id": "stamp.d.kuaihuosanli"
+        },
+        {
+          "type": "unlockCodex",
+          "id": "codex.d.station.kuaihuosanli"
+        }
+      ],
+      "designLevel": true
+    },
+    {
+      "id": "int.d.kuaihuosanli.stop",
+      "kind": "inspect",
+      "label": "快活三里 · 松风",
+      "prompt": "驻足",
+      "s": 6572.489,
+      "radiusM": 3,
+      "once": true,
+      "conditions": [
+        {
+          "type": "quest",
+          "questId": "dmain.ch3.yunti",
+          "status": "active",
+          "stage": 1
+        }
+      ],
+      "disabledHint": "先走到第 12 站「快活三里」，再来此处驻足。",
+      "dialogue": "dlg.d.kuaihuosanli.stop",
+      "designLevel": true
+    },
+    {
+      "id": "int.d.kuaihuosanli.chat",
+      "kind": "talk",
+      "label": "快活三里茶棚老板",
+      "prompt": "搭话",
+      "s": 6574.02,
+      "radiusM": 2.4,
+      "once": true,
+      "dialogue": "dlg.d.kuaihuosanli.teavendor",
+      "designLevel": true
+    },
+    {
+      "id": "int.d.yunbuqiao.seal",
+      "kind": "stamp",
+      "label": "云步桥 · 印台",
+      "prompt": "盖印",
+      "s": 7038.379,
+      "radiusM": 3,
+      "once": true,
+      "conditions": [
+        {
+          "type": "item",
+          "id": "item.d.permit",
+          "min": 1
+        },
+        {
+          "type": "quest",
+          "questId": "dmain.ch3.yunti",
+          "status": "active",
+          "stage": 2
+        }
+      ],
+      "disabledHint": "先走到第 13 站「云步桥」，完成前面站点后再来盖印。",
+      "effects": [
+        {
+          "type": "addStamp",
+          "id": "stamp.d.yunbuqiao"
+        },
+        {
+          "type": "unlockCodex",
+          "id": "codex.d.station.yunbuqiao"
+        }
+      ],
+      "designLevel": true
+    },
+    {
+      "id": "int.d.yunbuqiao.stop",
+      "kind": "inspect",
+      "label": "云步桥 · 桥头",
+      "prompt": "驻足",
+      "s": 7038.379,
+      "radiusM": 3,
+      "once": true,
+      "conditions": [
+        {
+          "type": "quest",
+          "questId": "dmain.ch3.yunti",
+          "status": "active",
+          "stage": 2
+        }
+      ],
+      "disabledHint": "先走到第 13 站「云步桥」，再来此处驻足。",
+      "dialogue": "dlg.d.yunbuqiao.stop",
+      "designLevel": true
+    },
+    {
+      "id": "int.d.wudafusong.seal",
+      "kind": "stamp",
+      "label": "五大夫松 · 印台",
+      "prompt": "盖印",
+      "s": 7077.476,
+      "radiusM": 3,
+      "once": true,
+      "conditions": [
+        {
+          "type": "item",
+          "id": "item.d.permit",
+          "min": 1
+        },
+        {
+          "type": "quest",
+          "questId": "dmain.ch3.yunti",
+          "status": "active",
+          "stage": 3
+        }
+      ],
+      "disabledHint": "先走到第 14 站「五大夫松」，完成前面站点后再来盖印。",
+      "effects": [
+        {
+          "type": "addStamp",
+          "id": "stamp.d.wudafusong"
+        },
+        {
+          "type": "unlockCodex",
+          "id": "codex.d.station.wudafusong"
+        }
+      ],
+      "designLevel": true
+    },
+    {
+      "id": "int.d.wudafusong.stop",
+      "kind": "inspect",
+      "label": "五大夫松 · 松下",
+      "prompt": "驻足",
+      "s": 7077.476,
+      "radiusM": 3,
+      "once": true,
+      "conditions": [
+        {
+          "type": "quest",
+          "questId": "dmain.ch3.yunti",
+          "status": "active",
+          "stage": 3
+        }
+      ],
+      "disabledHint": "先走到第 14 站「五大夫松」，再来此处驻足。",
+      "dialogue": "dlg.d.wudafusong.stop",
+      "designLevel": true
+    },
+    {
+      "id": "int.d.wangrensong.seal",
+      "kind": "stamp",
+      "label": "望人松 · 印台",
+      "prompt": "盖印",
+      "s": 7197.692,
+      "radiusM": 3,
+      "once": true,
+      "conditions": [
+        {
+          "type": "item",
+          "id": "item.d.permit",
+          "min": 1
+        },
+        {
+          "type": "quest",
+          "questId": "dmain.ch3.yunti",
+          "status": "active",
+          "stage": 4
+        }
+      ],
+      "disabledHint": "先走到第 15 站「望人松」，完成前面站点后再来盖印。",
+      "effects": [
+        {
+          "type": "addStamp",
+          "id": "stamp.d.wangrensong"
+        },
+        {
+          "type": "unlockCodex",
+          "id": "codex.d.station.wangrensong"
+        }
+      ],
+      "designLevel": true
+    },
+    {
+      "id": "int.d.wangrensong.stop",
+      "kind": "inspect",
+      "label": "望人松 · 崖边",
+      "prompt": "驻足",
+      "s": 7197.692,
+      "radiusM": 3,
+      "once": true,
+      "conditions": [
+        {
+          "type": "quest",
+          "questId": "dmain.ch3.yunti",
+          "status": "active",
+          "stage": 4
+        }
+      ],
+      "disabledHint": "先走到第 15 站「望人松」，再来此处驻足。",
+      "dialogue": "dlg.d.wangrensong.stop",
+      "designLevel": true
+    },
+    {
+      "id": "int.d.chaoyangdong.seal",
+      "kind": "stamp",
+      "label": "朝阳洞 · 印台",
+      "prompt": "盖印",
+      "s": 7276.045,
+      "radiusM": 3,
+      "once": true,
+      "conditions": [
+        {
+          "type": "item",
+          "id": "item.d.permit",
+          "min": 1
+        },
+        {
+          "type": "quest",
+          "questId": "dmain.ch3.yunti",
+          "status": "active",
+          "stage": 5
+        }
+      ],
+      "disabledHint": "先走到第 16 站「朝阳洞」，完成前面站点后再来盖印。",
+      "effects": [
+        {
+          "type": "addStamp",
+          "id": "stamp.d.chaoyangdong"
+        },
+        {
+          "type": "unlockCodex",
+          "id": "codex.d.station.chaoyangdong"
+        }
+      ],
+      "designLevel": true
+    },
+    {
+      "id": "int.d.chaoyangdong.stop",
+      "kind": "inspect",
+      "label": "朝阳洞 · 洞口",
+      "prompt": "驻足",
+      "s": 7276.045,
+      "radiusM": 3,
+      "once": true,
+      "conditions": [
+        {
+          "type": "quest",
+          "questId": "dmain.ch3.yunti",
+          "status": "active",
+          "stage": 5
+        }
+      ],
+      "disabledHint": "先走到第 16 站「朝阳洞」，再来此处驻足。",
+      "dialogue": "dlg.d.chaoyangdong.stop",
+      "designLevel": true
+    },
+    {
+      "id": "int.d.duisongshan.seal",
+      "kind": "stamp",
+      "label": "对松山 · 印台",
+      "prompt": "盖印",
+      "s": 7721.936,
+      "radiusM": 3,
+      "once": true,
+      "conditions": [
+        {
+          "type": "item",
+          "id": "item.d.permit",
+          "min": 1
+        },
+        {
+          "type": "quest",
+          "questId": "dmain.ch3.yunti",
+          "status": "active",
+          "stage": 6
+        }
+      ],
+      "disabledHint": "先走到第 17 站「对松山」，完成前面站点后再来盖印。",
+      "effects": [
+        {
+          "type": "addStamp",
+          "id": "stamp.d.duisongshan"
+        },
+        {
+          "type": "unlockCodex",
+          "id": "codex.d.station.duisongshan"
+        }
+      ],
+      "designLevel": true
+    },
+    {
+      "id": "int.d.duisongshan.stop",
+      "kind": "inspect",
+      "label": "对松山 · 松涛",
+      "prompt": "驻足",
+      "s": 7721.936,
+      "radiusM": 3,
+      "once": true,
+      "conditions": [
+        {
+          "type": "quest",
+          "questId": "dmain.ch3.yunti",
+          "status": "active",
+          "stage": 6
+        }
+      ],
+      "disabledHint": "先走到第 17 站「对松山」，再来此处驻足。",
+      "dialogue": "dlg.d.duisongshan.stop",
+      "designLevel": true
+    },
+    {
+      "id": "int.d.shibapan.seal",
+      "kind": "stamp",
+      "label": "十八盘 · 印台",
+      "prompt": "盖印",
+      "s": 8090.274,
+      "radiusM": 3,
+      "once": true,
+      "conditions": [
+        {
+          "type": "item",
+          "id": "item.d.permit",
+          "min": 1
+        },
+        {
+          "type": "quest",
+          "questId": "dmain.ch3.yunti",
+          "status": "active",
+          "stage": 7
+        }
+      ],
+      "disabledHint": "先走到第 18 站「十八盘」，完成前面站点后再来盖印。",
+      "effects": [
+        {
+          "type": "addStamp",
+          "id": "stamp.d.shibapan"
+        },
+        {
+          "type": "unlockCodex",
+          "id": "codex.d.station.shibapan"
+        }
+      ],
+      "designLevel": true
+    },
+    {
+      "id": "int.d.shibapan.stop",
+      "kind": "inspect",
+      "label": "十八盘 · 起步",
+      "prompt": "驻足",
+      "s": 8090.274,
+      "radiusM": 3,
+      "once": true,
+      "conditions": [
+        {
+          "type": "quest",
+          "questId": "dmain.ch3.yunti",
+          "status": "active",
+          "stage": 7
+        }
+      ],
+      "disabledHint": "先走到第 18 站「十八盘」，再来此处驻足。",
+      "dialogue": "dlg.d.shibapan.stop",
+      "designLevel": true
+    },
+    {
+      "id": "int.d.shengxianfang.seal",
+      "kind": "stamp",
+      "label": "升仙坊 · 印台",
+      "prompt": "盖印",
+      "s": 8375.04,
+      "radiusM": 3,
+      "once": true,
+      "conditions": [
+        {
+          "type": "item",
+          "id": "item.d.permit",
+          "min": 1
+        },
+        {
+          "type": "quest",
+          "questId": "dmain.ch3.yunti",
+          "status": "active",
+          "stage": 8
+        }
+      ],
+      "disabledHint": "先走到第 19 站「升仙坊」，完成前面站点后再来盖印。",
+      "effects": [
+        {
+          "type": "addStamp",
+          "id": "stamp.d.shengxianfang"
+        },
+        {
+          "type": "unlockCodex",
+          "id": "codex.d.station.shengxianfang"
+        }
+      ],
+      "designLevel": true
+    },
+    {
+      "id": "int.d.shengxianfang.stop",
+      "kind": "inspect",
+      "label": "升仙坊 · 坊前",
+      "prompt": "驻足",
+      "s": 8375.04,
+      "radiusM": 3,
+      "once": true,
+      "conditions": [
+        {
+          "type": "quest",
+          "questId": "dmain.ch3.yunti",
+          "status": "active",
+          "stage": 8
+        }
+      ],
+      "disabledHint": "先走到第 19 站「升仙坊」，再来此处驻足。",
+      "dialogue": "dlg.d.shengxianfang.stop",
+      "designLevel": true
+    },
+    {
+      "id": "int.d.nantianmen.seal",
+      "kind": "stamp",
+      "label": "南天门 · 印台",
+      "prompt": "盖印",
+      "s": 8523.388,
+      "radiusM": 3,
+      "once": true,
+      "conditions": [
+        {
+          "type": "item",
+          "id": "item.d.permit",
+          "min": 1
+        },
+        {
+          "type": "quest",
+          "questId": "dmain.ch3.yunti",
+          "status": "active",
+          "stage": 9
+        }
+      ],
+      "disabledHint": "先走到第 20 站「南天门」，完成前面站点后再来盖印。",
+      "effects": [
+        {
+          "type": "addStamp",
+          "id": "stamp.d.nantianmen"
+        },
+        {
+          "type": "unlockCodex",
+          "id": "codex.d.station.nantianmen"
+        }
+      ],
+      "designLevel": true
+    },
+    {
+      "id": "int.d.nantianmen.stop",
+      "kind": "inspect",
+      "label": "南天门 · 回望",
+      "prompt": "驻足",
+      "s": 8523.388,
+      "radiusM": 3,
+      "once": true,
+      "conditions": [
+        {
+          "type": "quest",
+          "questId": "dmain.ch3.yunti",
+          "status": "active",
+          "stage": 9
+        }
+      ],
+      "disabledHint": "先走到第 20 站「南天门」，再来此处驻足。",
+      "dialogue": "dlg.d.nantianmen.stop",
+      "designLevel": true
+    },
+    {
+      "id": "int.d.tianjie.seal",
+      "kind": "stamp",
+      "label": "天街 · 印台",
+      "prompt": "盖印",
+      "s": 8812.926,
+      "radiusM": 3,
+      "once": true,
+      "conditions": [
+        {
+          "type": "item",
+          "id": "item.d.permit",
+          "min": 1
+        },
+        {
+          "type": "quest",
+          "questId": "dmain.ch4.daiding",
+          "status": "active",
+          "stage": 0
+        }
+      ],
+      "disabledHint": "先走到第 21 站「天街」，完成前面站点后再来盖印。",
+      "effects": [
+        {
+          "type": "addStamp",
+          "id": "stamp.d.tianjie"
+        },
+        {
+          "type": "unlockCodex",
+          "id": "codex.d.station.tianjie"
+        }
+      ],
+      "designLevel": true
+    },
+    {
+      "id": "int.d.tianjie.stop",
+      "kind": "inspect",
+      "label": "天街 · 灯火",
+      "prompt": "驻足",
+      "s": 8812.926,
+      "radiusM": 3,
+      "once": true,
+      "conditions": [
+        {
+          "type": "quest",
+          "questId": "dmain.ch4.daiding",
+          "status": "active",
+          "stage": 0
+        }
+      ],
+      "disabledHint": "先走到第 21 站「天街」，再来此处驻足。",
+      "dialogue": "dlg.d.tianjie.stop",
+      "designLevel": true
+    },
+    {
+      "id": "int.d.tianjie.chat",
+      "kind": "talk",
+      "label": "天街灯笼铺老板",
+      "prompt": "搭话",
+      "s": 8814.426,
+      "radiusM": 2.4,
+      "once": true,
+      "dialogue": "dlg.d.tianjie.lanternkeeper",
+      "designLevel": true
+    },
+    {
+      "id": "int.d.bixiaci.seal",
+      "kind": "stamp",
+      "label": "碧霞祠 · 印台",
+      "prompt": "盖印",
+      "s": 9168.177,
+      "radiusM": 3,
+      "once": true,
+      "conditions": [
+        {
+          "type": "item",
+          "id": "item.d.permit",
+          "min": 1
+        },
+        {
+          "type": "quest",
+          "questId": "dmain.ch4.daiding",
+          "status": "active",
+          "stage": 1
+        }
+      ],
+      "disabledHint": "先走到第 22 站「碧霞祠」，完成前面站点后再来盖印。",
+      "effects": [
+        {
+          "type": "addStamp",
+          "id": "stamp.d.bixiaci"
+        },
+        {
+          "type": "unlockCodex",
+          "id": "codex.d.station.bixiaci"
+        }
+      ],
+      "designLevel": true
+    },
+    {
+      "id": "int.d.bixiaci.stop",
+      "kind": "inspect",
+      "label": "碧霞祠 · 檐铃",
+      "prompt": "驻足",
+      "s": 9168.177,
+      "radiusM": 3,
+      "once": true,
+      "conditions": [
+        {
+          "type": "quest",
+          "questId": "dmain.ch4.daiding",
+          "status": "active",
+          "stage": 1
+        }
+      ],
+      "disabledHint": "先走到第 22 站「碧霞祠」，再来此处驻足。",
+      "dialogue": "dlg.d.bixiaci.stop",
+      "designLevel": true
+    },
+    {
+      "id": "int.d.bixiaci.talk",
+      "kind": "talk",
+      "label": "碧霞祠知客",
+      "prompt": "交谈",
+      "s": 9168.177,
+      "radiusM": 3,
+      "conditions": [
+        {
+          "type": "quest",
+          "questId": "dmain.ch4.daiding",
+          "minStage": 1
+        }
+      ],
+      "disabledHint": "先走到第 22 站「碧霞祠」，再与碧霞祠知客交谈。",
+      "dialogue": "dlg.d.bixiaci.attendant",
+      "designLevel": true
+    },
+    {
+      "id": "int.d.tangmoya.seal",
+      "kind": "stamp",
+      "label": "唐摩崖 · 印台",
+      "prompt": "盖印",
+      "s": 9367.558,
+      "radiusM": 3,
+      "once": true,
+      "conditions": [
+        {
+          "type": "item",
+          "id": "item.d.permit",
+          "min": 1
+        },
+        {
+          "type": "quest",
+          "questId": "dmain.ch4.daiding",
+          "status": "active",
+          "stage": 2
+        }
+      ],
+      "disabledHint": "先走到第 23 站「唐摩崖」，完成前面站点后再来盖印。",
+      "effects": [
+        {
+          "type": "addStamp",
+          "id": "stamp.d.tangmoya"
+        },
+        {
+          "type": "unlockCodex",
+          "id": "codex.d.station.tangmoya"
+        }
+      ],
+      "designLevel": true
+    },
+    {
+      "id": "int.d.tangmoya.stop",
+      "kind": "inspect",
+      "label": "唐摩崖 · 铭文",
+      "prompt": "驻足",
+      "s": 9367.558,
+      "radiusM": 3,
+      "once": true,
+      "conditions": [
+        {
+          "type": "quest",
+          "questId": "dmain.ch4.daiding",
+          "status": "active",
+          "stage": 2
+        }
+      ],
+      "disabledHint": "先走到第 23 站「唐摩崖」，再来此处驻足。",
+      "dialogue": "dlg.d.tangmoya.stop",
+      "designLevel": true
+    },
+    {
+      "id": "int.d.wuyueduzun.seal",
+      "kind": "stamp",
+      "label": "五岳独尊 · 印台",
+      "prompt": "盖印",
+      "s": 9529.596,
+      "radiusM": 3,
+      "once": true,
+      "conditions": [
+        {
+          "type": "item",
+          "id": "item.d.permit",
+          "min": 1
+        },
+        {
+          "type": "quest",
+          "questId": "dmain.ch4.daiding",
+          "status": "active",
+          "stage": 3
+        }
+      ],
+      "disabledHint": "先走到第 24 站「五岳独尊」，完成前面站点后再来盖印。",
+      "effects": [
+        {
+          "type": "addStamp",
+          "id": "stamp.d.wuyueduzun"
+        },
+        {
+          "type": "unlockCodex",
+          "id": "codex.d.station.wuyueduzun"
+        }
+      ],
+      "designLevel": true
+    },
+    {
+      "id": "int.d.wuyueduzun.stop",
+      "kind": "inspect",
+      "label": "五岳独尊 · 石前",
+      "prompt": "驻足",
+      "s": 9529.596,
+      "radiusM": 3,
+      "once": true,
+      "conditions": [
+        {
+          "type": "quest",
+          "questId": "dmain.ch4.daiding",
+          "status": "active",
+          "stage": 3
+        }
+      ],
+      "disabledHint": "先走到第 24 站「五岳独尊」，再来此处驻足。",
+      "dialogue": "dlg.d.wuyueduzun.stop",
+      "designLevel": true
+    },
+    {
+      "id": "int.d.yuhuangding.seal",
+      "kind": "stamp",
+      "label": "玉皇顶 · 印台",
+      "prompt": "盖印",
+      "s": 9601.518,
+      "radiusM": 3,
+      "once": true,
+      "conditions": [
+        {
+          "type": "item",
+          "id": "item.d.permit",
+          "min": 1
+        },
+        {
+          "type": "quest",
+          "questId": "dmain.ch4.daiding",
+          "status": "active",
+          "stage": 4
+        }
+      ],
+      "disabledHint": "先走到第 25 站「玉皇顶」，完成前面站点后再来盖印。",
+      "effects": [
+        {
+          "type": "addStamp",
+          "id": "stamp.d.yuhuangding"
+        },
+        {
+          "type": "unlockCodex",
+          "id": "codex.d.station.yuhuangding"
+        }
+      ],
+      "designLevel": true
+    },
+    {
+      "id": "int.d.yuhuangding.stop",
+      "kind": "inspect",
+      "label": "玉皇顶 · 无字碑",
+      "prompt": "驻足",
+      "s": 9601.518,
+      "radiusM": 3,
+      "once": true,
+      "conditions": [
+        {
+          "type": "quest",
+          "questId": "dmain.ch4.daiding",
+          "status": "active",
+          "stage": 4
+        }
+      ],
+      "disabledHint": "先走到第 25 站「玉皇顶」，再来此处驻足。",
+      "dialogue": "dlg.d.yuhuangding.stop",
+      "designLevel": true
+    },
+    {
+      "id": "int.d.riguanfeng.seal",
+      "kind": "stamp",
+      "label": "日观峰·拱北石 · 印台",
+      "prompt": "盖印",
+      "s": 9887.019,
+      "radiusM": 3,
+      "once": true,
+      "conditions": [
+        {
+          "type": "item",
+          "id": "item.d.permit",
+          "min": 1
+        },
+        {
+          "type": "quest",
+          "questId": "dmain.ch4.daiding",
+          "status": "active",
+          "stage": 5
+        }
+      ],
+      "disabledHint": "先走到第 26 站「日观峰·拱北石」，完成前面站点后再来盖印。",
+      "effects": [
+        {
+          "type": "addStamp",
+          "id": "stamp.d.riguanfeng"
+        },
+        {
+          "type": "unlockCodex",
+          "id": "codex.d.station.riguanfeng"
+        }
+      ],
+      "designLevel": true
+    },
+    {
+      "id": "int.d.riguanfeng.stop",
+      "kind": "inspect",
+      "label": "日观峰 · 等日出",
+      "prompt": "驻足",
+      "s": 9887.019,
+      "radiusM": 3,
+      "once": true,
+      "conditions": [
+        {
+          "type": "quest",
+          "questId": "dmain.ch4.daiding",
+          "status": "active",
+          "stage": 5
+        }
+      ],
+      "disabledHint": "先走到第 26 站「日观峰·拱北石」，再来此处驻足。",
+      "dialogue": "dlg.d.riguanfeng.stop",
+      "designLevel": true
+    },
+    {
+      "id": "int.d.riguanfeng.talk",
+      "kind": "talk",
+      "label": "日观峰观日人",
+      "prompt": "交谈",
+      "s": 9887.019,
+      "radiusM": 3,
+      "conditions": [
+        {
+          "type": "quest",
+          "questId": "dmain.ch4.daiding",
+          "minStage": 5
+        }
+      ],
+      "disabledHint": "先走到第 26 站「日观峰·拱北石」，再与日观峰观日人交谈。",
+      "dialogue": "dlg.d.riguanfeng.watcher",
+      "designLevel": true
+    }
+  ]
+}

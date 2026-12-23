@@ -1,0 +1,2853 @@
+{
+  "schemaVersion": "route-stations-2",
+  "generatedAt": "2026-12-20T03:45:34.968Z",
+  "title": "泰山御道 26 站 → corridor s 映射（B1 / task-6）",
+  "status": "candidate-source-mapping",
+  "scope": "B1 站→s 对齐（B1 G2 arc-s + S1 stair-redrape 快照）：重算 26 站 offsetAtSM/sNearestCurrent/confidence/candidateRanges/summary；更新 world-src/route-stations.json 与 docs/plans/B1-stations.md；scripts/update-route-stations.mjs 含 --check。未接入 build/runtime，未跑 build 或走测。",
+  "pathBase": "repo root: shuyou-taishan/ (all paths are repo-root-relative)",
+  "snapshot": {
+    "fullProfile": {
+      "path": "openworld/public/data/generated/full-profile.json",
+      "sha256": "f3e1fc83b92845dafc95ae1890eba3ed6653f28f9a4a190a7c91e58f197349ee",
+      "sha256_16": "f3e1fc83b92845da",
+      "bytes": 1921500,
+      "rows": 13042,
+      "sMin": 0,
+      "sMax": 9869.632718558894,
+      "lengthM": 9869.632718558894,
+      "sourceSMax": 10412.2,
+      "zeroLengthSteps": 1633,
+      "arcLengthSchemaVersion": "arc-length-1"
+    },
+    "worldV2": {
+      "path": "openworld/public/data/world.v2.b3.json",
+      "sha256": "fc28790c7c7573de90b5b729831849bebe4f266263a181c0d785154e8fff376a",
+      "contentHash": "deb17775e7544583",
+      "generatedAt": "2026-12-20T03:45:30.689Z"
+    },
+    "decisions": {
+      "path": "openworld/world-src/decisions/data-repairs.json",
+      "sha256": "662c874a7d84a8baa544ad777b8e73cf9817eb23eafa78b3808dcc2fa3e4710f"
+    },
+    "sourceSProfile": {
+      "path": "openworld/.tmp/b1-arc-reparam/baseline/public/data/generated/full-profile.json",
+      "sha256": "163a0a6928c9ec45f6c255f6c007d604939036539a43fbb013c10fad512e5c71"
+    }
+  },
+  "sDefinition": {
+    "name": "full-route arc-length s (B1 G2 + S1 stair redrape)",
+    "unit": "m",
+    "range": [
+      0,
+      9869.632718558894
+    ],
+    "definition": "s = cumulative horizontal (x,z) distance along the current candidate full-route centreline (B1 G2 arc-length reparameterization, 2026-12-19 17:30 +08; B1 stairs R1 / S1, 17:54 +08, re-draped 3 stair windows: arc s changed only there, sMax 8902.46495118527).",
+    "source": "openworld/public/data/generated/full-profile.json arrays.s",
+    "sameSKeysAs": [
+      "openworld/public/data/generated/full-profile.json arrays.s",
+      "openworld/public/data/world.v2.json routes[id=full].sMin/sMax",
+      "openworld/public/data/generated/full/* collision sRange/data.s"
+    ],
+    "isCurrentCandidateArcLength": true,
+    "sSpanM": 9869.632718558894,
+    "sourceS": {
+      "name": "source-s (legacy centreline parameter)",
+      "unit": "m",
+      "range": [
+        0,
+        10412.2
+      ],
+      "source": "data/v2/geo/hongmen-centerline.json stops[].distM = cumulativeM[stops[].index] (0.1 m rounded)",
+      "note": "旧 s 口径（本次改名 sourceS 保留在每站）。candidate decision 的 fromS/toS、street route s 1652.6–1897.5、stairs route s 8251.5–8890.1 仍是这个域。B1 G2 后 full 的 s 不再等于 sourceS。"
+    },
+    "crossRouteWarning": "B1 G2 后 full s（arc, 0–8902.465）与 street s（1652.6–1897.5）/ stairs s（8251.5–8890.1，均 raw/source-s 域）不是同一把尺，数值区间也重叠。一律用 (routeId, s) 作键，不可跨 route 比较 s。",
+    "note": "station.s = arcAtSourceS(station.sourceS)。sourceS→arcS 行表在 B1 G2 时 = 163a0a 重参数化前 full-profile 的同行表（11700 行，同行一一对应）；S1（task-20）后 3 个楼梯窗（fullStairBypasses 8588/8682/8871）把 raw stair 行回填（s/y/stepIdx/zoneIdx/riser 不变，只改 x/z），行数 11700→13043：窗外按 163a0a 参照对齐，窗内按 raw corridor 的 sourceS 行重构。offsetAtSM 由该 arc s 处的 guide 点计算：S1 只改 3 窗几何 → shengxianfang 9.97→9.68、nantianmen 19.32→26.06，其余 24 站不变；offsetCurrentM 26/26 不变 → confidence 仍 13/6/7。"
+  },
+  "sMapping": {
+    "schemaVersion": "source-s-to-arc-s-2",
+    "method": "arcAtSourceS(q): binary search q in the resolved sourceS row table; exact row -> arcS[i]; else linear interpolation in sourceS between adjacent rows; clamp at ends. Same formula as build-world.mjs arcAtSourceS (B1 G2). The row table is the pre-reparam 163a0a sourceS sequence, with the 3 S1 fullStairBypass windows rebuilt from raw corridor rows (see sourceSReconstruction).",
+    "rationale": "B1 G2 re-indexed 11700 rows to arc length (row i: sourceS[i] -> arcS[i]). S1 (task-20) restored 1668 raw stair rows inside 3 fullStairBypass windows (superseding 325 spliced rows) -> 13043 rows. Outside the windows the sourceS sequence and geometry equal the pre-reparam reference; inside windows y/stepIdx/zoneIdx/riser equal the raw corridor rows (only x/z redraped). The sourceS row table is rebuilt accordingly and validated before use.",
+    "sourceSProfile": {
+      "path": "openworld/.tmp/b1-arc-reparam/baseline/public/data/generated/full-profile.json",
+      "sha256": "163a0a6928c9ec45f6c255f6c007d604939036539a43fbb013c10fad512e5c71"
+    },
+    "arcProfile": {
+      "path": "openworld/public/data/generated/full-profile.json",
+      "sha256": "f3e1fc83b92845dafc95ae1890eba3ed6653f28f9a4a190a7c91e58f197349ee"
+    },
+    "sourceSReconstruction": {
+      "mode": "stair-redrape-row-restore",
+      "task": "task-20 (b1-stair-redrape) / B1 stairs R1 S1",
+      "rowsBefore": 11700,
+      "rowsAfter": 13042,
+      "windows": [
+        {
+          "id": "b1-8588-stairs-redrape",
+          "sourceFromS": 8573.6,
+          "sourceToS": 8658.4,
+          "oldRows": 86,
+          "rawRows": 492,
+          "newRowStart": 9632,
+          "newRowEnd": 10123
+        },
+        {
+          "id": "b1-8682-stairs-requantize",
+          "sourceFromS": 8660.8,
+          "sourceToS": 8774.8,
+          "oldRows": 115,
+          "rawRows": 676,
+          "newRowStart": 10138,
+          "newRowEnd": 10813
+        },
+        {
+          "id": "b1-8871-stairs-requantize",
+          "sourceFromS": 8816.5,
+          "sourceToS": 8939.1,
+          "oldRows": 124,
+          "rawRows": 500,
+          "newRowStart": 11068,
+          "newRowEnd": 11567
+        }
+      ],
+      "oldRows": 325,
+      "rawRows": 1668,
+      "outsideRowsVerified": 8782,
+      "outsideGeometryMismatches": 0,
+      "outsideStepIdxZoneIdxChanged": 709,
+      "filletReplay": [
+        {
+          "id": "b1-g2-fillet-t1-f01-c06-1875",
+          "prescreenFix": "F01",
+          "fromS": 1874,
+          "toS": 1878.6,
+          "rows": 6
+        },
+        {
+          "id": "b1-g2-fillet-t1-f02-c06-1915",
+          "prescreenFix": "F02",
+          "fromS": 1913.6,
+          "toS": 1916,
+          "rows": 3
+        },
+        {
+          "id": "b1-g2-fillet-t1-f03-c09-5625",
+          "prescreenFix": "F03",
+          "fromS": 5604,
+          "toS": 5626,
+          "rows": 23
+        },
+        {
+          "id": "b1-g2-fillet-t1-f04-c12-6297",
+          "prescreenFix": "F04",
+          "fromS": 6294,
+          "toS": 6302,
+          "rows": 9
+        },
+        {
+          "id": "b1-g2-fillet-t1-f07-c31-9758",
+          "prescreenFix": "F07",
+          "fromS": 9757.1,
+          "toS": 9760.1,
+          "rows": 4
+        },
+        {
+          "id": "b1-g2-fillet-t1-f08-c32-9861",
+          "prescreenFix": "F08",
+          "fromS": 9856.1,
+          "toS": 9865.1,
+          "rows": 10
+        },
+        {
+          "id": "b1-g2-fillet-t1-f09-c32-9895",
+          "prescreenFix": "F09",
+          "fromS": 9894.1,
+          "toS": 9899.1,
+          "rows": 6
+        },
+        {
+          "id": "b1-g2-fillet-t2-f10-c01",
+          "prescreenFix": "F10",
+          "fromS": 28,
+          "toS": 43,
+          "rows": 16
+        },
+        {
+          "id": "b1-g2-fillet-t2-f11-c02",
+          "prescreenFix": "F11",
+          "fromS": 92,
+          "toS": 99,
+          "rows": 8
+        },
+        {
+          "id": "b1-g2-fillet-t2-f12-c03",
+          "prescreenFix": "F12",
+          "fromS": 126,
+          "toS": 134,
+          "rows": 9
+        },
+        {
+          "id": "b1-g2-fillet-t2-f13-c04",
+          "prescreenFix": "F13",
+          "fromS": 1428,
+          "toS": 1440,
+          "rows": 13
+        },
+        {
+          "id": "b1-g2-fillet-t2-f14-c07",
+          "prescreenFix": "F14",
+          "fromS": 4444,
+          "toS": 4472,
+          "rows": 29
+        },
+        {
+          "id": "b1-g2-fillet-t2-f15-c10",
+          "prescreenFix": "F15",
+          "fromS": 5771,
+          "toS": 5783,
+          "rows": 13
+        },
+        {
+          "id": "b1-g2-fillet-t2-f16-c11",
+          "prescreenFix": "F16",
+          "fromS": 6075,
+          "toS": 6078,
+          "rows": 4
+        },
+        {
+          "id": "b1-g2-fillet-t2-f17-c13",
+          "prescreenFix": "F17",
+          "fromS": 6338,
+          "toS": 6340,
+          "rows": 3
+        },
+        {
+          "id": "b1-g2-fillet-t2-f18-c14",
+          "prescreenFix": "F18",
+          "fromS": 6461,
+          "toS": 6474,
+          "rows": 14
+        },
+        {
+          "id": "b1-g2-fillet-t2-f19-c16",
+          "prescreenFix": "F19",
+          "fromS": 6619,
+          "toS": 6625,
+          "rows": 7
+        },
+        {
+          "id": "b1-g2-fillet-t2-f20-c17",
+          "prescreenFix": "F20",
+          "fromS": 6733,
+          "toS": 6741,
+          "rows": 9
+        },
+        {
+          "id": "b1-g2-fillet-t2-f21-c18",
+          "prescreenFix": "F21",
+          "fromS": 6801,
+          "toS": 6805,
+          "rows": 5
+        },
+        {
+          "id": "b1-g2-fillet-t2-f22-c19",
+          "prescreenFix": "F22",
+          "fromS": 6836,
+          "toS": 6847,
+          "rows": 12
+        },
+        {
+          "id": "b1-g2-fillet-t2-f23-c22",
+          "prescreenFix": "F23",
+          "fromS": 7272,
+          "toS": 7275,
+          "rows": 4
+        },
+        {
+          "id": "b1-g2-fillet-t2-f24-c23",
+          "prescreenFix": "F24",
+          "fromS": 7305,
+          "toS": 7311,
+          "rows": 7
+        },
+        {
+          "id": "b1-g2-fillet-t2-f25-c25",
+          "prescreenFix": "F25",
+          "fromS": 8121,
+          "toS": 8123,
+          "rows": 3
+        },
+        {
+          "id": "b1-g2-fillet-t2-f26-c26",
+          "prescreenFix": "F26",
+          "fromS": 8945.1,
+          "toS": 8957.1,
+          "rows": 13
+        },
+        {
+          "id": "b1-g2-fillet-t2-f27-c27",
+          "prescreenFix": "F27",
+          "fromS": 9015.1,
+          "toS": 9021.1,
+          "rows": 7
+        },
+        {
+          "id": "b1-g2-fillet-t2-f28-c29",
+          "prescreenFix": "F28",
+          "fromS": 9510.1,
+          "toS": 9515.1,
+          "rows": 6
+        },
+        {
+          "id": "b1-g2-fillet-t2-f29-c33",
+          "prescreenFix": "F29",
+          "fromS": 10271.1,
+          "toS": 10282.1,
+          "rows": 12
+        },
+        {
+          "id": "b1-g2-fillet-t3-f30-c05",
+          "prescreenFix": "F30",
+          "fromS": 1796,
+          "toS": 1814,
+          "rows": 19
+        },
+        {
+          "id": "b1-g2-fillet-t3-f31-c15",
+          "prescreenFix": "F31",
+          "fromS": 6534,
+          "toS": 6561,
+          "rows": 28
+        },
+        {
+          "id": "b1-g2-fillet-t3-f32-c20",
+          "prescreenFix": "F32",
+          "fromS": 6983,
+          "toS": 7016,
+          "rows": 34
+        },
+        {
+          "id": "b1-g2-fillet-t3-f33-c08-rev2",
+          "prescreenFix": "F33",
+          "fromS": 4649,
+          "toS": 4688,
+          "rows": 40
+        },
+        {
+          "id": "b1-g2-fillet-t4-f34-c01",
+          "prescreenFix": "F34",
+          "fromS": 7138,
+          "toS": 7165,
+          "rows": 28
+        },
+        {
+          "id": "b1-g2-fillet-t4-f35-c02",
+          "prescreenFix": "F35",
+          "fromS": 7417,
+          "toS": 7475,
+          "rows": 59
+        },
+        {
+          "id": "b1-g2-fillet-t4-f36-c03",
+          "prescreenFix": "F36",
+          "fromS": 10381.1,
+          "toS": 10404.1,
+          "rows": 24
+        },
+        {
+          "id": "b1-g2-radius-01",
+          "prescreenFix": "R01",
+          "fromS": 9850.1,
+          "toS": 9873.1,
+          "rows": 24
+        },
+        {
+          "id": "b1-g2-radius-02",
+          "prescreenFix": "R02",
+          "fromS": 1873,
+          "toS": 1914.8,
+          "rows": 43
+        },
+        {
+          "id": "b1-g2-radius-03",
+          "prescreenFix": "R03",
+          "fromS": 9887.1,
+          "toS": 9901.1,
+          "rows": 15
+        },
+        {
+          "id": "b1-g2-radius-04",
+          "prescreenFix": "R04",
+          "fromS": 7281,
+          "toS": 7325,
+          "rows": 45
+        },
+        {
+          "id": "b1-g2-radius-05",
+          "prescreenFix": "R05",
+          "fromS": 6547,
+          "toS": 6570,
+          "rows": 24
+        },
+        {
+          "id": "b1-g2-radius-06",
+          "prescreenFix": "R06",
+          "fromS": 7004,
+          "toS": 7019,
+          "rows": 16
+        },
+        {
+          "id": "b1-g2-radius-07",
+          "prescreenFix": "R07",
+          "fromS": 9012.1,
+          "toS": 9025.1,
+          "rows": 14
+        },
+        {
+          "id": "b1-g2-radius-08",
+          "prescreenFix": "R08",
+          "fromS": 5584,
+          "toS": 5630,
+          "rows": 47
+        },
+        {
+          "id": "b1-g2-radius-09",
+          "prescreenFix": "R09",
+          "fromS": 6443,
+          "toS": 6487,
+          "rows": 45
+        }
+      ],
+      "detourReplay": [
+        {
+          "id": "b1-station-detour-jingshiyu-3386-4190",
+          "fromS": 3386,
+          "toS": 4190,
+          "rows": 805,
+          "replacedRows": 805
+        },
+        {
+          "id": "b1-station-detour-wangrensong-chaoyangdong-7488-7734",
+          "fromS": 7488,
+          "toS": 7734,
+          "rows": 247,
+          "replacedRows": 247
+        },
+        {
+          "id": "b1-station-detour-tianjie-9093-9378",
+          "fromS": 9093.1,
+          "toS": 9378.1,
+          "rows": 286,
+          "replacedRows": 286
+        },
+        {
+          "id": "b1-station-detour-bixiaci-9577-9721",
+          "fromS": 9577.1,
+          "toS": 9721.1,
+          "rows": 145,
+          "replacedRows": 145
+        },
+        {
+          "id": "b1-station-detour-wuyueduzun-yuhuangding-9931-10240",
+          "fromS": 9931.1,
+          "toS": 10240.1,
+          "rows": 310,
+          "replacedRows": 310
+        }
+      ],
+      "note": "fullStairBypasses keep every raw stair row (s/y/stepIdx/zoneIdx/riser untouched, only x/z redraped onto the chord); sourceS sequence is rebuilt from pre-reparam reference (outside) + raw corridor arrays.s (inside the 3 windows) and validated against the current full-profile. Task-23: after the stair restore, active fullCurves tagged prescreenFix (b1-g2-fillet) replay their window source-s as n+1 uniform samples (n=round(toS-fromS)) like build-world."
+    },
+    "stationMappings": [
+      {
+        "id": "daimiao",
+        "sourceS": 0,
+        "s": 0
+      },
+      {
+        "id": "daizongfang",
+        "sourceS": 667.5,
+        "s": 665.089259
+      },
+      {
+        "id": "guandimiao",
+        "sourceS": 1652.6,
+        "s": 1649.246776
+      },
+      {
+        "id": "yitianmen",
+        "sourceS": 1881.2,
+        "s": 1868.781819
+      },
+      {
+        "id": "hongmengong",
+        "sourceS": 1897.5,
+        "s": 1874.418792
+      },
+      {
+        "id": "wanxianlou",
+        "sourceS": 2305.4,
+        "s": 2271.097984
+      },
+      {
+        "id": "doumugong",
+        "sourceS": 3181.5,
+        "s": 3147.055721
+      },
+      {
+        "id": "jingshiyu",
+        "sourceS": 3801.8,
+        "s": 3710.840885
+      },
+      {
+        "id": "hutian",
+        "sourceS": 5566.5,
+        "s": 5420.274529
+      },
+      {
+        "id": "huimaling",
+        "sourceS": 5772.3,
+        "s": 5566.889189
+      },
+      {
+        "id": "zhongtianmen",
+        "sourceS": 6269.4,
+        "s": 5991.865985
+      },
+      {
+        "id": "kuaihuosanli",
+        "sourceS": 6848.4,
+        "s": 6550.709632
+      },
+      {
+        "id": "yunbuqiao",
+        "sourceS": 7363.8,
+        "s": 7017.067589
+      },
+      {
+        "id": "wudafusong",
+        "sourceS": 7415.1,
+        "s": 7056.164896
+      },
+      {
+        "id": "wangrensong",
+        "sourceS": 7544.5,
+        "s": 7176.413789
+      },
+      {
+        "id": "chaoyangdong",
+        "sourceS": 7619,
+        "s": 7254.766872
+      },
+      {
+        "id": "duisongshan",
+        "sourceS": 8059.1,
+        "s": 7700.720079
+      },
+      {
+        "id": "shibapan",
+        "sourceS": 8431.2,
+        "s": 8069.35945
+      },
+      {
+        "id": "shengxianfang",
+        "sourceS": 8732.5,
+        "s": 8354.219422
+      },
+      {
+        "id": "nantianmen",
+        "sourceS": 8890.1,
+        "s": 8502.566253
+      },
+      {
+        "id": "tianjie",
+        "sourceS": 9248.9,
+        "s": 8792.819026
+      },
+      {
+        "id": "bixiaci",
+        "sourceS": 9653.6,
+        "s": 9149.167898
+      },
+      {
+        "id": "tangmoya",
+        "sourceS": 9872.7,
+        "s": 9349.005082
+      },
+      {
+        "id": "wuyueduzun",
+        "sourceS": 10045.6,
+        "s": 9511.146939
+      },
+      {
+        "id": "yuhuangding",
+        "sourceS": 10117.7,
+        "s": 9583.069102
+      },
+      {
+        "id": "riguanfeng",
+        "sourceS": 10412.2,
+        "s": 9869.632719
+      }
+    ],
+    "unionBoundaries": [
+      {
+        "ids": [
+          "b1-g2-fillet-t2-f10-c01"
+        ],
+        "sourceFromS": 28,
+        "sourceToS": 43,
+        "fromS": 27.979434,
+        "toS": 41.772653
+      },
+      {
+        "ids": [
+          "b1-g2-fillet-t2-f11-c02"
+        ],
+        "sourceFromS": 92,
+        "sourceToS": 99,
+        "fromS": 90.798476,
+        "toS": 97.115236
+      },
+      {
+        "ids": [
+          "b1-g2-fillet-t2-f12-c03"
+        ],
+        "sourceFromS": 126,
+        "sourceToS": 134,
+        "fromS": 124.096035,
+        "toS": 131.619063
+      },
+      {
+        "ids": [
+          "b1-g2-fillet-t2-f13-c04"
+        ],
+        "sourceFromS": 1428,
+        "sourceToS": 1440,
+        "fromS": 1425.603227,
+        "toS": 1436.651422
+      },
+      {
+        "ids": [
+          "b1-g2-fillet-t3-f30-c05"
+        ],
+        "sourceFromS": 1796,
+        "sourceToS": 1814,
+        "fromS": 1792.621504,
+        "toS": 1806.56825
+      },
+      {
+        "ids": [
+          "b1-g2-radius-02",
+          "hairpin-chord-candidate",
+          "b1-1896-corner-fillet",
+          "b1-g2-fillet-t1-f01-c06-1875",
+          "b1-g2-fillet-t1-f02-c06-1915"
+        ],
+        "sourceFromS": 1873,
+        "sourceToS": 1916,
+        "fromS": 1865.571404,
+        "toS": 1881.751097
+      },
+      {
+        "ids": [
+          "b1-station-detour-jingshiyu-3386-4190"
+        ],
+        "sourceFromS": 3386,
+        "sourceToS": 4190,
+        "fromS": 3351.477142,
+        "toS": 4046.355911
+      },
+      {
+        "ids": [
+          "b1-g2-fillet-t2-f14-c07"
+        ],
+        "sourceFromS": 4444,
+        "sourceToS": 4472,
+        "fromS": 4300.304111,
+        "toS": 4327.54449
+      },
+      {
+        "ids": [
+          "b1-g2-fillet-t3-f33-c08-rev2"
+        ],
+        "sourceFromS": 4649,
+        "sourceToS": 4688,
+        "fromS": 4504.49243,
+        "toS": 4541.967433
+      },
+      {
+        "ids": [
+          "b1-5660-zigzag-bypass",
+          "b1-g2-radius-08",
+          "b1-g2-fillet-t1-f03-c09-5625"
+        ],
+        "sourceFromS": 5584,
+        "sourceToS": 5710,
+        "fromS": 5437.759637,
+        "toS": 5504.927962
+      },
+      {
+        "ids": [
+          "b1-g2-fillet-t2-f15-c10"
+        ],
+        "sourceFromS": 5771,
+        "sourceToS": 5783,
+        "fromS": 5565.918297,
+        "toS": 5577.59747
+      },
+      {
+        "ids": [
+          "b1-5860-uturn-bezier",
+          "b1-5955-uturn-bezier",
+          "b1-5936-seam-fillet"
+        ],
+        "sourceFromS": 5802,
+        "sourceToS": 5976,
+        "fromS": 5596.438908,
+        "toS": 5705.776221
+      },
+      {
+        "ids": [
+          "b1-g2-fillet-t2-f16-c11"
+        ],
+        "sourceFromS": 6075,
+        "sourceToS": 6078,
+        "fromS": 5804.830138,
+        "toS": 5807.713284
+      },
+      {
+        "ids": [
+          "b1-6264-loop-bypass",
+          "b1-6264-loop-entry-fillet",
+          "b1-g2-fillet-t1-f04-c12-6297"
+        ],
+        "sourceFromS": 6240,
+        "sourceToS": 6302,
+        "fromS": 5969.633469,
+        "toS": 6019.918368
+      },
+      {
+        "ids": [
+          "b1-g2-fillet-t2-f17-c13"
+        ],
+        "sourceFromS": 6338,
+        "sourceToS": 6340,
+        "fromS": 6055.854253,
+        "toS": 6057.806564
+      },
+      {
+        "ids": [
+          "b1-g2-radius-09",
+          "b1-g2-fillet-t2-f18-c14"
+        ],
+        "sourceFromS": 6443,
+        "sourceToS": 6487,
+        "fromS": 6160.761976,
+        "toS": 6196.150614
+      },
+      {
+        "ids": [
+          "b1-g2-fillet-t3-f31-c15",
+          "b1-g2-radius-05"
+        ],
+        "sourceFromS": 6534,
+        "sourceToS": 6570,
+        "fromS": 6243.111239,
+        "toS": 6274.039607
+      },
+      {
+        "ids": [
+          "b1-g2-fillet-t2-f19-c16"
+        ],
+        "sourceFromS": 6619,
+        "sourceToS": 6625,
+        "fromS": 6323.04618,
+        "toS": 6328.657137
+      },
+      {
+        "ids": [
+          "b1-g2-fillet-t2-f20-c17"
+        ],
+        "sourceFromS": 6733,
+        "sourceToS": 6741,
+        "fromS": 6436.673473,
+        "toS": 6444.23759
+      },
+      {
+        "ids": [
+          "b1-g2-fillet-t2-f21-c18"
+        ],
+        "sourceFromS": 6801,
+        "sourceToS": 6805,
+        "fromS": 6504.195243,
+        "toS": 6508.051058
+      },
+      {
+        "ids": [
+          "b1-g2-fillet-t2-f22-c19"
+        ],
+        "sourceFromS": 6836,
+        "sourceToS": 6847,
+        "fromS": 6539.079261,
+        "toS": 6549.380565
+      },
+      {
+        "ids": [
+          "b1-6851-loop-bypass",
+          "b1-g2-fillet-t3-f32-c20",
+          "b1-g2-radius-06"
+        ],
+        "sourceFromS": 6848,
+        "sourceToS": 7019,
+        "fromS": 6550.394912,
+        "toS": 6688.532634
+      },
+      {
+        "ids": [
+          "b1-g2-fillet-t4-f34-c01"
+        ],
+        "sourceFromS": 7138,
+        "sourceToS": 7165,
+        "fromS": 6807.408411,
+        "toS": 6827.569299
+      },
+      {
+        "ids": [
+          "b1-g2-fillet-t2-f23-c22"
+        ],
+        "sourceFromS": 7272,
+        "sourceToS": 7275,
+        "fromS": 6934.544013,
+        "toS": 6937.442571
+      },
+      {
+        "ids": [
+          "b1-g2-radius-04",
+          "b1-g2-fillet-t2-f24-c23"
+        ],
+        "sourceFromS": 7281,
+        "sourceToS": 7325,
+        "fromS": 6943.461804,
+        "toS": 6983.740354
+      },
+      {
+        "ids": [
+          "b1-7375-switchback-bypass",
+          "b1-g2-fillet-t4-f35-c02"
+        ],
+        "sourceFromS": 7341,
+        "sourceToS": 7475,
+        "fromS": 6999.691007,
+        "toS": 7104.081547
+      },
+      {
+        "ids": [
+          "b1-station-detour-wangrensong-chaoyangdong-7488-7734"
+        ],
+        "sourceFromS": 7488,
+        "sourceToS": 7734,
+        "fromS": 7117.002869,
+        "toS": 7375.710828
+      },
+      {
+        "ids": [
+          "b1-g2-fillet-t2-f25-c25"
+        ],
+        "sourceFromS": 8121,
+        "sourceToS": 8123,
+        "fromS": 7762.564108,
+        "toS": 7764.486104
+      },
+      {
+        "ids": [
+          "b1-8588-stairs-redrape"
+        ],
+        "sourceFromS": 8573.6,
+        "sourceToS": 8658.4,
+        "fromS": 8211.797268,
+        "toS": 8289.222402
+      },
+      {
+        "ids": [
+          "b1-8682-stairs-requantize"
+        ],
+        "sourceFromS": 8660.8,
+        "sourceToS": 8774.8,
+        "fromS": 8291.602985,
+        "toS": 8393.041935
+      },
+      {
+        "ids": [
+          "b1-8871-stairs-requantize"
+        ],
+        "sourceFromS": 8816.5,
+        "sourceToS": 8939.1,
+        "fromS": 8434.74092,
+        "toS": 8520.516043
+      },
+      {
+        "ids": [
+          "b1-g2-fillet-t2-f26-c26"
+        ],
+        "sourceFromS": 8945.1,
+        "sourceToS": 8957.1,
+        "fromS": 8526.40287,
+        "toS": 8537.635165
+      },
+      {
+        "ids": [
+          "b1-g2-radius-07",
+          "b1-g2-fillet-t2-f27-c27"
+        ],
+        "sourceFromS": 9012.1,
+        "sourceToS": 9025.1,
+        "fromS": 8592.592707,
+        "toS": 8603.640922
+      },
+      {
+        "ids": [
+          "b1-station-detour-tianjie-9093-9378"
+        ],
+        "sourceFromS": 9093.1,
+        "sourceToS": 9378.1,
+        "fromS": 8671.560266,
+        "toS": 8893.381435
+      },
+      {
+        "ids": [
+          "b1-9453-zone14-bypass"
+        ],
+        "sourceFromS": 9407.1,
+        "sourceToS": 9477.1,
+        "fromS": 8922.331508,
+        "toS": 8973.127072
+      },
+      {
+        "ids": [
+          "b1-g2-fillet-t2-f28-c29"
+        ],
+        "sourceFromS": 9510.1,
+        "sourceToS": 9515.1,
+        "fromS": 9005.985836,
+        "toS": 9010.583316
+      },
+      {
+        "ids": [
+          "b1-station-detour-bixiaci-9577-9721"
+        ],
+        "sourceFromS": 9577.1,
+        "sourceToS": 9721.1,
+        "fromS": 9072.591702,
+        "toS": 9216.732526
+      },
+      {
+        "ids": [
+          "b1-9858-zone16-bypass",
+          "b1-9863-zone16-bypass",
+          "b1-g2-radius-01",
+          "b1-9909-hermite",
+          "b1-g2-radius-03",
+          "b1-g2-fillet-t1-f08-c32-9861",
+          "b1-g2-fillet-t1-f09-c32-9895",
+          "b1-g2-fillet-t1-f07-c31-9758"
+        ],
+        "sourceFromS": 9757.1,
+        "sourceToS": 9917.1,
+        "fromS": 9252.658491,
+        "toS": 9382.940621
+      },
+      {
+        "ids": [
+          "b1-station-detour-wuyueduzun-yuhuangding-9931-10240"
+        ],
+        "sourceFromS": 9931.1,
+        "sourceToS": 10240.1,
+        "fromS": 9396.918243,
+        "toS": 9705.174473
+      },
+      {
+        "ids": [
+          "b1-g2-fillet-t2-f29-c33"
+        ],
+        "sourceFromS": 10271.1,
+        "sourceToS": 10282.1,
+        "fromS": 9736.189281,
+        "toS": 9746.755561
+      },
+      {
+        "ids": [
+          "b1-g2-fillet-t4-f36-c03"
+        ],
+        "sourceFromS": 10381.1,
+        "sourceToS": 10404.1,
+        "fromS": 9845.78343,
+        "toS": 9861.597582
+      }
+    ]
+  },
+  "confidenceLegend": {
+    "high": "当前 candidate full-profile 最近点距中心线站点 ≤1.0 m（offsetCurrentM；未被 candidate 改线实质影响）。可用 s 当站地址。",
+    "medium": "当前 candidate full-profile 最近点距中心线站点 1.0–20 m（s 落在激活 candidate replacement union 内）。名义地址 s 可用；若要在当前 candidate guide 上放触发点，用 sNearestCurrent。",
+    "low": "当前 candidate full-profile 最近点距中心线站点 >20 m（candidate bypass 切断/绕开该站，或删掉支路）。未做 source-level 处置前，不能声称该站可达。",
+    "thresholdsM": {
+      "highMax": 1,
+      "mediumMax": 20
+    },
+    "note": "confidence 是“对当前 candidate full-profile 的可用度”，不是对中心线 sourceS 来源的怀疑：26/26 的 sourceS 都直接来自 centerline stops[].distM（并与 tour stops[].distM 逐值一致）。offsetCurrentM 26/26 与 163a0a pre-S1 相同（S1 stair-redrape 未改变任何站的最近点距离），confidence 仍 high 13 / medium 6 / low 7。"
+  },
+  "summary": {
+    "stations": 26,
+    "withS": 26,
+    "missingS": 0,
+    "confidence": {
+      "high": 16,
+      "medium": 10,
+      "low": 0
+    },
+    "inActiveCandidateReplacementUnion": 17,
+    "offsetCurrentLe1m": 16,
+    "offsetCurrentGt1Le20m": 10,
+    "offsetCurrentGt20m": 0,
+    "maxOffsetCurrentM": 19.28,
+    "maxOffsetCurrentStationId": "nantianmen",
+    "meanOffsetCurrentM": 2.58,
+    "candidateReplacementUnion": {
+      "intervals": 41,
+      "totalM": 2905.05,
+      "pctOfSSpan": 29.43,
+      "sourceTotalM": 3442.4,
+      "sourcePctOfSourceSSpan": 33.06
+    },
+    "portals": 4,
+    "portalLinkedStations": 2,
+    "snapDistOver10M": 10,
+    "snapDistOver20M": 4,
+    "sNearestCurrentMonotonic": true,
+    "sNearestCurrentInversions": 0,
+    "nearestInversions": [],
+    "sSpanM": 9869.632718558894,
+    "sourceSMaxM": 10412.2,
+    "arcLengthM": 9869.63,
+    "sVsSourceSDeltaM": -542.57,
+    "sVsSourceSDeltaPct": -5.21,
+    "lowStationIds": [],
+    "mediumStationIds": [
+      "yitianmen",
+      "hongmengong",
+      "zhongtianmen",
+      "yunbuqiao",
+      "wangrensong",
+      "chaoyangdong",
+      "shengxianfang",
+      "nantianmen",
+      "tianjie",
+      "wuyueduzun"
+    ],
+    "stairRedrape": {
+      "windows": 3,
+      "rowsBefore": 11700,
+      "rowsAfter": 13042,
+      "oldRows": 325,
+      "rawRows": 1668
+    },
+    "note": "所有数量由本文件同一快照计算；见 docs/plans/B1-stations.md 表与 §6。"
+  },
+  "legacyRouteKm": {
+    "haversineTotalKm": 8.406,
+    "routeKmLast": 8.406,
+    "naiveScaleFactor": 1238.66286,
+    "naiveMaxAbsErrorM": 617.5,
+    "naiveMeanAbsErrorM": 288.2,
+    "bestLinearFit": {
+      "slope": 1.2538,
+      "intercept": -366.2,
+      "r2": 0.99734,
+      "rmseM": 165.8
+    },
+    "conclusion": "route_km is a 26-stop straight-chord haversine total (8.406 km), not the OSM centreline distance; do not scale it to s."
+  },
+  "candidateReplacementUnion": [
+    {
+      "fromS": 27.979434,
+      "toS": 41.772653,
+      "ids": [
+        "b1-g2-fillet-t2-f10-c01"
+      ],
+      "sourceFromS": 28,
+      "sourceToS": 43
+    },
+    {
+      "fromS": 90.798476,
+      "toS": 97.115236,
+      "ids": [
+        "b1-g2-fillet-t2-f11-c02"
+      ],
+      "sourceFromS": 92,
+      "sourceToS": 99
+    },
+    {
+      "fromS": 124.096035,
+      "toS": 131.619063,
+      "ids": [
+        "b1-g2-fillet-t2-f12-c03"
+      ],
+      "sourceFromS": 126,
+      "sourceToS": 134
+    },
+    {
+      "fromS": 1425.603227,
+      "toS": 1436.651422,
+      "ids": [
+        "b1-g2-fillet-t2-f13-c04"
+      ],
+      "sourceFromS": 1428,
+      "sourceToS": 1440
+    },
+    {
+      "fromS": 1792.621504,
+      "toS": 1806.56825,
+      "ids": [
+        "b1-g2-fillet-t3-f30-c05"
+      ],
+      "sourceFromS": 1796,
+      "sourceToS": 1814
+    },
+    {
+      "fromS": 1865.571404,
+      "toS": 1881.751097,
+      "ids": [
+        "b1-g2-radius-02",
+        "hairpin-chord-candidate",
+        "b1-1896-corner-fillet",
+        "b1-g2-fillet-t1-f01-c06-1875",
+        "b1-g2-fillet-t1-f02-c06-1915"
+      ],
+      "sourceFromS": 1873,
+      "sourceToS": 1916
+    },
+    {
+      "fromS": 3351.477142,
+      "toS": 4046.355911,
+      "ids": [
+        "b1-station-detour-jingshiyu-3386-4190"
+      ],
+      "sourceFromS": 3386,
+      "sourceToS": 4190
+    },
+    {
+      "fromS": 4300.304111,
+      "toS": 4327.54449,
+      "ids": [
+        "b1-g2-fillet-t2-f14-c07"
+      ],
+      "sourceFromS": 4444,
+      "sourceToS": 4472
+    },
+    {
+      "fromS": 4504.49243,
+      "toS": 4541.967433,
+      "ids": [
+        "b1-g2-fillet-t3-f33-c08-rev2"
+      ],
+      "sourceFromS": 4649,
+      "sourceToS": 4688
+    },
+    {
+      "fromS": 5437.759637,
+      "toS": 5504.927962,
+      "ids": [
+        "b1-5660-zigzag-bypass",
+        "b1-g2-radius-08",
+        "b1-g2-fillet-t1-f03-c09-5625"
+      ],
+      "sourceFromS": 5584,
+      "sourceToS": 5710
+    },
+    {
+      "fromS": 5565.918297,
+      "toS": 5577.59747,
+      "ids": [
+        "b1-g2-fillet-t2-f15-c10"
+      ],
+      "sourceFromS": 5771,
+      "sourceToS": 5783
+    },
+    {
+      "fromS": 5596.438908,
+      "toS": 5705.776221,
+      "ids": [
+        "b1-5860-uturn-bezier",
+        "b1-5955-uturn-bezier",
+        "b1-5936-seam-fillet"
+      ],
+      "sourceFromS": 5802,
+      "sourceToS": 5976
+    },
+    {
+      "fromS": 5804.830138,
+      "toS": 5807.713284,
+      "ids": [
+        "b1-g2-fillet-t2-f16-c11"
+      ],
+      "sourceFromS": 6075,
+      "sourceToS": 6078
+    },
+    {
+      "fromS": 5969.633469,
+      "toS": 6019.918368,
+      "ids": [
+        "b1-6264-loop-bypass",
+        "b1-6264-loop-entry-fillet",
+        "b1-g2-fillet-t1-f04-c12-6297"
+      ],
+      "sourceFromS": 6240,
+      "sourceToS": 6302
+    },
+    {
+      "fromS": 6055.854253,
+      "toS": 6057.806564,
+      "ids": [
+        "b1-g2-fillet-t2-f17-c13"
+      ],
+      "sourceFromS": 6338,
+      "sourceToS": 6340
+    },
+    {
+      "fromS": 6160.761976,
+      "toS": 6196.150614,
+      "ids": [
+        "b1-g2-radius-09",
+        "b1-g2-fillet-t2-f18-c14"
+      ],
+      "sourceFromS": 6443,
+      "sourceToS": 6487
+    },
+    {
+      "fromS": 6243.111239,
+      "toS": 6274.039607,
+      "ids": [
+        "b1-g2-fillet-t3-f31-c15",
+        "b1-g2-radius-05"
+      ],
+      "sourceFromS": 6534,
+      "sourceToS": 6570
+    },
+    {
+      "fromS": 6323.04618,
+      "toS": 6328.657137,
+      "ids": [
+        "b1-g2-fillet-t2-f19-c16"
+      ],
+      "sourceFromS": 6619,
+      "sourceToS": 6625
+    },
+    {
+      "fromS": 6436.673473,
+      "toS": 6444.23759,
+      "ids": [
+        "b1-g2-fillet-t2-f20-c17"
+      ],
+      "sourceFromS": 6733,
+      "sourceToS": 6741
+    },
+    {
+      "fromS": 6504.195243,
+      "toS": 6508.051058,
+      "ids": [
+        "b1-g2-fillet-t2-f21-c18"
+      ],
+      "sourceFromS": 6801,
+      "sourceToS": 6805
+    },
+    {
+      "fromS": 6539.079261,
+      "toS": 6549.380565,
+      "ids": [
+        "b1-g2-fillet-t2-f22-c19"
+      ],
+      "sourceFromS": 6836,
+      "sourceToS": 6847
+    },
+    {
+      "fromS": 6550.394912,
+      "toS": 6688.532634,
+      "ids": [
+        "b1-6851-loop-bypass",
+        "b1-g2-fillet-t3-f32-c20",
+        "b1-g2-radius-06"
+      ],
+      "sourceFromS": 6848,
+      "sourceToS": 7019
+    },
+    {
+      "fromS": 6807.408411,
+      "toS": 6827.569299,
+      "ids": [
+        "b1-g2-fillet-t4-f34-c01"
+      ],
+      "sourceFromS": 7138,
+      "sourceToS": 7165
+    },
+    {
+      "fromS": 6934.544013,
+      "toS": 6937.442571,
+      "ids": [
+        "b1-g2-fillet-t2-f23-c22"
+      ],
+      "sourceFromS": 7272,
+      "sourceToS": 7275
+    },
+    {
+      "fromS": 6943.461804,
+      "toS": 6983.740354,
+      "ids": [
+        "b1-g2-radius-04",
+        "b1-g2-fillet-t2-f24-c23"
+      ],
+      "sourceFromS": 7281,
+      "sourceToS": 7325
+    },
+    {
+      "fromS": 6999.691007,
+      "toS": 7104.081547,
+      "ids": [
+        "b1-7375-switchback-bypass",
+        "b1-g2-fillet-t4-f35-c02"
+      ],
+      "sourceFromS": 7341,
+      "sourceToS": 7475
+    },
+    {
+      "fromS": 7117.002869,
+      "toS": 7375.710828,
+      "ids": [
+        "b1-station-detour-wangrensong-chaoyangdong-7488-7734"
+      ],
+      "sourceFromS": 7488,
+      "sourceToS": 7734
+    },
+    {
+      "fromS": 7762.564108,
+      "toS": 7764.486104,
+      "ids": [
+        "b1-g2-fillet-t2-f25-c25"
+      ],
+      "sourceFromS": 8121,
+      "sourceToS": 8123
+    },
+    {
+      "fromS": 8211.797268,
+      "toS": 8289.222402,
+      "ids": [
+        "b1-8588-stairs-redrape"
+      ],
+      "sourceFromS": 8573.6,
+      "sourceToS": 8658.4
+    },
+    {
+      "fromS": 8291.602985,
+      "toS": 8393.041935,
+      "ids": [
+        "b1-8682-stairs-requantize"
+      ],
+      "sourceFromS": 8660.8,
+      "sourceToS": 8774.8
+    },
+    {
+      "fromS": 8434.74092,
+      "toS": 8520.516043,
+      "ids": [
+        "b1-8871-stairs-requantize"
+      ],
+      "sourceFromS": 8816.5,
+      "sourceToS": 8939.1
+    },
+    {
+      "fromS": 8526.40287,
+      "toS": 8537.635165,
+      "ids": [
+        "b1-g2-fillet-t2-f26-c26"
+      ],
+      "sourceFromS": 8945.1,
+      "sourceToS": 8957.1
+    },
+    {
+      "fromS": 8592.592707,
+      "toS": 8603.640922,
+      "ids": [
+        "b1-g2-radius-07",
+        "b1-g2-fillet-t2-f27-c27"
+      ],
+      "sourceFromS": 9012.1,
+      "sourceToS": 9025.1
+    },
+    {
+      "fromS": 8671.560266,
+      "toS": 8893.381435,
+      "ids": [
+        "b1-station-detour-tianjie-9093-9378"
+      ],
+      "sourceFromS": 9093.1,
+      "sourceToS": 9378.1
+    },
+    {
+      "fromS": 8922.331508,
+      "toS": 8973.127072,
+      "ids": [
+        "b1-9453-zone14-bypass"
+      ],
+      "sourceFromS": 9407.1,
+      "sourceToS": 9477.1
+    },
+    {
+      "fromS": 9005.985836,
+      "toS": 9010.583316,
+      "ids": [
+        "b1-g2-fillet-t2-f28-c29"
+      ],
+      "sourceFromS": 9510.1,
+      "sourceToS": 9515.1
+    },
+    {
+      "fromS": 9072.591702,
+      "toS": 9216.732526,
+      "ids": [
+        "b1-station-detour-bixiaci-9577-9721"
+      ],
+      "sourceFromS": 9577.1,
+      "sourceToS": 9721.1
+    },
+    {
+      "fromS": 9252.658491,
+      "toS": 9382.940621,
+      "ids": [
+        "b1-9858-zone16-bypass",
+        "b1-9863-zone16-bypass",
+        "b1-g2-radius-01",
+        "b1-9909-hermite",
+        "b1-g2-radius-03",
+        "b1-g2-fillet-t1-f08-c32-9861",
+        "b1-g2-fillet-t1-f09-c32-9895",
+        "b1-g2-fillet-t1-f07-c31-9758"
+      ],
+      "sourceFromS": 9757.1,
+      "sourceToS": 9917.1
+    },
+    {
+      "fromS": 9396.918243,
+      "toS": 9705.174473,
+      "ids": [
+        "b1-station-detour-wuyueduzun-yuhuangding-9931-10240"
+      ],
+      "sourceFromS": 9931.1,
+      "sourceToS": 10240.1
+    },
+    {
+      "fromS": 9736.189281,
+      "toS": 9746.755561,
+      "ids": [
+        "b1-g2-fillet-t2-f29-c33"
+      ],
+      "sourceFromS": 10271.1,
+      "sourceToS": 10282.1
+    },
+    {
+      "fromS": 9845.78343,
+      "toS": 9861.597582,
+      "ids": [
+        "b1-g2-fillet-t4-f36-c03"
+      ],
+      "sourceFromS": 10381.1,
+      "sourceToS": 10404.1
+    }
+  ],
+  "candidateReplacementUnionNote": "Union of active candidate replacements, MAPPED TO ARC s (fromS/toS) with the source-s windows kept as sourceFromS/sourceToS: hairpin-chord-candidate fromS 1874.6→fullExtensionToS 1914, plus fullBypasses/fullCurves/fullStairBypasses with status candidate-pending-field-validation (sorted by sourceFromS, overlapping source-s intervals merged, then arcAtSourceS applied to both endpoints). ids are ordered by original source-s span descending, so ids[0] is the primary decision. 41 intervals; source-s 3442.4 m; arc 2905.05 m. Used only to flag candidateRanges; it is not a provenance change.",
+  "sources": [
+    {
+      "id": "centerline",
+      "path": "data/v2/geo/hongmen-centerline.json",
+      "role": "source-s source: 873-point centreline; sourceS = stops[].distM = cumulativeM[stops[].index]",
+      "usedFor": [
+        "sourceS",
+        "x",
+        "z",
+        "snapDistM"
+      ],
+      "notes": "26 stops; stops[i].index strictly increasing; lengthM 10412.2. Built by scripts/v2/build-geo.mjs (OSM way graph + 26 seed-stop snaps). distM rounded to 0.1 m.",
+      "sha256": "17635edc1861f8192a73b91bee6ae9998223de009866b6d1e21f825cc3365962"
+    },
+    {
+      "id": "tour",
+      "path": "data/v2/tours/hongmen.json",
+      "role": "cross-check: independent copies of the same 26 sourceS/x/z/elevationM",
+      "usedFor": [
+        "crossCheck"
+      ],
+      "notes": "26/26 stops[].distM exactly equal to centreline stops[].distM; x/z/elevationM also equal.",
+      "sha256": "43b674740923947ad67b1ebad5708c12e6de27858efcc2d802cea12f5b5cb9ab"
+    },
+    {
+      "id": "stops",
+      "path": "data/stops.json",
+      "role": "old-site station identity: id, order, name, englishName, lat, lon, altitude_m, route_km",
+      "usedFor": [
+        "name",
+        "order",
+        "lat",
+        "lon",
+        "altitudeM",
+        "routeKm",
+        "aliases"
+      ],
+      "notes": "Old-site seed data. lat/lon are the 26 seed coordinates; route_km is NOT s (see legacyRouteKm).",
+      "sha256": "bae0d47b2c67ce1588d71f757fdcc65eb79975ffb4be810a1dfa62fad16cbbdc"
+    },
+    {
+      "id": "route-profile",
+      "path": "data/route-profile.json",
+      "role": "provenance of legacy route_km: cumulative haversine over 26 stop coords",
+      "usedFor": [
+        "legacyRouteKm check"
+      ],
+      "notes": "Recomputed haversine total 8.406 km matches route_km (max |diff| <= 0.0005 km). Mean Earth radius 6371.0088 km per source.",
+      "sha256": "1c31dc40d249f7992220c91a06dea3a8c8dbccb2fdea10d32c31e7a8585a73a2"
+    },
+    {
+      "id": "landmarks-seed",
+      "path": "data/v2/landmarks.seed.json",
+      "role": "v2 station seed: id/order/name/lat/lon/elevationM/local{x,y,z}; identity cross-check",
+      "usedFor": [
+        "crossCheck"
+      ],
+      "notes": "Same ids/order/lat/lon/elevationM as stops.json; not used as s.",
+      "sha256": "dbad0865dc20010cf360842de540b4e050d235f02e94ce04bb25afd5baf7a4b0"
+    },
+    {
+      "id": "corridor-profile",
+      "path": "openworld/public/data/corridor/profile.json",
+      "role": "raw corridor profile; source-s keys domain 0..10412.2 (13042 rows, 13 cols); also the source of restored stair rows for the 3 S1 fullStairBypass windows",
+      "usedFor": [
+        "sourceS domain check",
+        "S1 stair row restore"
+      ],
+      "notes": "Not directly used to set station s; verifies that corridor source-s keys share the centreline sourceS domain. After B1 G2 this file is NOT the same s domain as full-profile arrays.s. S1: raw window rows supply sourceS/y/stepIdx/zoneIdx/riser for the 3 fullStairBypass windows (current full-profile keeps those fields; only x/z is redraped).",
+      "sha256": "e3e1d6fdafa69f9e41789a08d5f1921c507648aa45709f08eeeca517564d220f"
+    },
+    {
+      "id": "full-profile",
+      "path": "openworld/public/data/generated/full-profile.json",
+      "role": "current candidate full route guide (13042 rows; B1 G2 + S1 stair-redrape arc-length s); used for offsets, nearest s and station s",
+      "usedFor": [
+        "s",
+        "sNearestCurrent",
+        "offsetCurrentM",
+        "offsetAtSM"
+      ],
+      "notes": "sha256 f3e1fc83b92845da... is route[full].guide.sha256. arrays.s = cumulative horizontal distance: sMax 9869.632719 (sourceSMax 10412.2, zeroLengthSteps 1633, rows 13042). sourceS->arcS table: pre-reparam sourceS reference sha 163a0a6928c9ec45... with S1 fullStairBypass windows rebuilt from raw corridor rows (see sMapping.sourceSReconstruction).",
+      "sha256": "f3e1fc83b92845dafc95ae1890eba3ed6653f28f9a4a190a7c91e58f197349ee"
+    },
+    {
+      "id": "decisions",
+      "path": "openworld/world-src/decisions/data-repairs.json",
+      "role": "active candidate decisions (source-s fromS/toS windows) defining candidateRanges",
+      "usedFor": [
+        "candidateRanges",
+        "candidateReplacementUnion"
+      ],
+      "notes": "hairpin-chord-candidate fromS 1874.6 to fullExtensionToS 1914 + 7 pending fullBypasses + 49 pending fullCurves + 3 pending fullStairBypasses (S1; supersede 3 stair fullBypasses; status candidate-pending-field-validation) -> union 41 intervals; source-s 3442.4 m (33.06% of source-s span); arc-mapped 2905.05 m (29.43% of arc s span). Superseded/rejected decisions excluded; fullStairSmooths (1, 8352.17–8361.12) is a centerline smoothing, not a replacement window, and is excluded as in task-18.",
+      "sha256": "662c874a7d84a8baa544ad777b8e73cf9817eb23eafa78b3808dcc2fa3e4710f"
+    },
+    {
+      "id": "portals-street",
+      "path": "openworld/world-src/route-audit/portals-street.json",
+      "role": "4 street portal audits (s, widthM, heightM, clearanceS)",
+      "usedFor": [
+        "portals",
+        "portalIds"
+      ],
+      "notes": "Only 4 street portals exist; other hero-area portals not audited. Link to station is semantic (name cluster), not equal-s.",
+      "sha256": "a23cbe4855408a7b8314e8e1220206e4fa1dcc52ef70529ee0b928d5245f258d"
+    },
+    {
+      "id": "world-v2",
+      "path": "openworld/public/data/world.v2.json",
+      "role": "current world manifest snapshot: route[full].sMin 0, sMax 9869.633 (arc s), guide sha256 f3e1fc83b92845da..., contentHash deb17775e7544583",
+      "usedFor": [
+        "binding"
+      ],
+      "notes": "Snapshot generatedAt 2026-12-20T03:45:30.689Z. Full guide s is arc length (B1 G2 + S1 stair redrape); street/stairs s remain source-s. If full-profile/world changes, rerun scripts/update-route-stations.mjs.",
+      "sha256": "fc28790c7c7573de90b5b729831849bebe4f266263a181c0d785154e8fff376a"
+    },
+    {
+      "id": "street-normalized",
+      "path": "openworld/public/data/generated/street.normalized.json",
+      "role": "street route guide; fromS 1652.6, toS 1896.6, route sMax 1897.5 (source-s domain, context only)",
+      "usedFor": [
+        "context"
+      ],
+      "notes": "Street route sMin equals guandimiao sourceS; hongmengong sourceS equals street sMax; 3 一天门 portals and 红门拱洞 s refer to this street/source-s domain. After B1 G2 these values are NOT comparable to full arc s.",
+      "sha256": "b17e72910e68eea4bac6fa58f54aa32c151ab12c40395e0cb24dd8e27e9c60a8"
+    },
+    {
+      "id": "full-profile-source-s",
+      "path": "openworld/.tmp/b1-arc-reparam/baseline/public/data/generated/full-profile.json",
+      "sha256": "163a0a6928c9ec45f6c255f6c007d604939036539a43fbb013c10fad512e5c71",
+      "role": "pre-reparameterization full-profile (sourceS domain; sha 163a0a…): arrays.s = sourceS; reference for the sourceS -> arcS row table",
+      "usedFor": [
+        "sMapping",
+        "s"
+      ],
+      "notes": "sourceS reference. After S1 rows are not identical to this reference: outside the 3 fullStairBypass windows the sourceS sequence and geometry match; inside windows rows come from raw corridor profile arrays.s (see sMapping.sourceSReconstruction). Held under .tmp (b1-arc-reparam/baseline or b1-clear02-topology/step2-c2); pass --source-s-profile if moved."
+    }
+  ],
+  "references": [
+    "research/stops.md — coordinate/altitude provenance per station; route_km definition; coordinate approximations (§4, §8)",
+    "research/v2/geo.md — centreline build: snap, Dijkstra, resample 873 pts, stops[].distM = cumulativeM[index], snapDistM caveats (§3)",
+    "research/v2/m3-tour.md — old v2 tour 26-station distM table (§4) — same s values as centerline",
+    "docs/v2/M11_CORRIDOR_PLAN.md — §5 portal s values; explicitly notes yitianmen anchor s=1881.2",
+    "docs/reviews/b1-bypass-review.md — F4 (s not arc length), F6 (26站 s missing), G5 (station→s mapping requirement)",
+    "docs/plans/B1-route-cleanup.md — B1 gate: \"26站有s\" / \"0站无映射\" requirement"
+  ],
+  "portals": [
+    {
+      "id": "yitianmen-fang",
+      "name": "一天门坊",
+      "s": 1827,
+      "widthM": 2.65,
+      "heightM": 2.8,
+      "clearanceS": [
+        1825.075,
+        1828.925
+      ],
+      "stationId": "yitianmen",
+      "portalMinusStationS": -54.2,
+      "note": "按名称簇挂到 yitianmen（语义链接，不是同一点）。portal s=1827 比 stop s=1881.2 小 54.2 m，不能当站 s。"
+    },
+    {
+      "id": "kongzi-denglinchu-fang",
+      "name": "孔子登临处坊",
+      "s": 1844,
+      "widthM": 3.1,
+      "heightM": 3.1,
+      "clearanceS": [
+        1841.85,
+        1846.15
+      ],
+      "stationId": "yitianmen",
+      "portalMinusStationS": -37.2,
+      "note": "按名称簇挂到 yitianmen（语义链接，不是同一点）。portal s=1844 比 stop s=1881.2 小 37.2 m，不能当站 s。"
+    },
+    {
+      "id": "tianjie-fang",
+      "name": "天阶坊",
+      "s": 1861,
+      "widthM": 2.5,
+      "heightM": 2.8,
+      "clearanceS": [
+        1859.15,
+        1862.85
+      ],
+      "stationId": "yitianmen",
+      "portalMinusStationS": -20.2,
+      "note": "按名称簇挂到 yitianmen（语义链接，不是同一点）。portal s=1861 比 stop s=1881.2 小 20.2 m，不能当站 s。"
+    },
+    {
+      "id": "hongmen-arch",
+      "name": "红门拱洞",
+      "s": 1898,
+      "widthM": 2.95,
+      "heightM": 2.6,
+      "clearanceS": [
+        1892.5,
+        1897.5
+      ],
+      "stationId": "hongmengong",
+      "portalMinusStationS": 0.5,
+      "note": "贴近 hongmengong stop s=1897.5（Δ=+0.5 m）；clearanceS 1892.5–1897.5 与 street route sMax 1897.5 相接。"
+    }
+  ],
+  "stations": [
+    {
+      "id": "daimiao",
+      "order": 1,
+      "name": "岱庙",
+      "englishName": "Dai Temple",
+      "aliases": [
+        "daimiao",
+        "东岳庙",
+        "泰安市博物馆",
+        "Dai Temple"
+      ],
+      "chapter": "山麓",
+      "type": "博物馆",
+      "s": 0,
+      "source": "data/v2/geo/hongmen-centerline.json#stops[0].distM",
+      "confidence": "high",
+      "notes": "中心线起点：sourceS=0 → arc s=0，即 x=26.56,z=-4.30；无 candidate 改线，当前 full-profile offsetCurrentM 0.00 m，offsetAtSM 0.00 m。seed 坐标到中心线 snap 26.9 m（岱庙是面状院落，s 以 snap 后步道点为准）。旧 route_km=0 只在此点与 source-s 天然一致。",
+      "routeKm": 0,
+      "lat": 36.194667,
+      "lon": 117.124528,
+      "altitudeM": 154,
+      "x": 26.56,
+      "z": -4.3,
+      "snapDistM": 26.9,
+      "sNearestCurrent": 0,
+      "offsetCurrentM": 0,
+      "offsetAtSM": 0,
+      "currentArcAtS": 0,
+      "candidateRanges": [],
+      "portalIds": [],
+      "sourceS": 0
+    },
+    {
+      "id": "daizongfang",
+      "order": 2,
+      "name": "岱宗坊",
+      "englishName": "Daizong Archway",
+      "aliases": [
+        "daizongfang",
+        "Daizong Archway"
+      ],
+      "chapter": "山麓",
+      "type": "坊门",
+      "s": 665.089259,
+      "source": "data/v2/geo/hongmen-centerline.json#stops[1].distM",
+      "confidence": "high",
+      "notes": "无 candidate 改线，当前 full-profile 与中心线重合（offsetCurrentM 0.00 m，offsetAtSM 0.01 m）；snap 11.7 m。旧 route_km 0.621 按总量等比放大为 769.2 m，与 source-s 差 +101.7 m，不能当 s。",
+      "routeKm": 0.621,
+      "lat": 36.20025,
+      "lon": 117.124528,
+      "altitudeM": 164,
+      "x": -12.5,
+      "z": -619.87,
+      "snapDistM": 11.7,
+      "sNearestCurrent": 665.1,
+      "offsetCurrentM": 0,
+      "offsetAtSM": 0.01,
+      "currentArcAtS": 665.089259,
+      "candidateRanges": [],
+      "portalIds": [],
+      "sourceS": 667.5
+    },
+    {
+      "id": "guandimiao",
+      "order": 3,
+      "name": "关帝庙",
+      "englishName": "Guandi Temple",
+      "aliases": [
+        "guandimiao",
+        "Guandi Temple"
+      ],
+      "chapter": "山麓",
+      "type": "宫观",
+      "s": 1649.246776,
+      "source": "data/v2/geo/hongmen-centerline.json#stops[2].distM",
+      "confidence": "high",
+      "notes": "无 candidate 改线，offsetCurrentM 0.00 m。sourceS=1652.6 与 street route sMin=1652.6 重合（street 段起点；street 的 s 仍是 source-s 域，arc s=1649.246776 与它不同域）；snap 11.3 m。",
+      "routeKm": 1.598,
+      "lat": 36.208833,
+      "lon": 117.122194,
+      "altitudeM": 229,
+      "x": -200.71,
+      "z": -1569.14,
+      "snapDistM": 11.3,
+      "sNearestCurrent": 1649.2,
+      "offsetCurrentM": 0,
+      "offsetAtSM": 0,
+      "currentArcAtS": 1649.246776,
+      "candidateRanges": [],
+      "portalIds": [],
+      "sourceS": 1652.6
+    },
+    {
+      "id": "yitianmen",
+      "order": 4,
+      "name": "一天门·孔子登临处",
+      "englishName": "First Gate · Confucius Landing Place",
+      "aliases": [
+        "yitianmen",
+        "一天门",
+        "孔子登临处",
+        "一天门坊",
+        "孔子登临处坊",
+        "天阶坊",
+        "First Gate · Confucius Landing Place"
+      ],
+      "chapter": "山麓",
+      "type": "坊门",
+      "s": 1868.781819,
+      "source": "data/v2/geo/hongmen-centerline.json#stops[3].distM",
+      "confidence": "medium",
+      "notes": "落在 hairpin-chord-candidate union（arc s 1865.57–1881.75；source-s 1873–1916，含 b1-1896-corner-fillet）内；最近当前走廊 s=1869.4（offsetCurrentM 4.27 m），同 s 处 offsetAtSM 4.35 m → medium。名称对应的 3 个坊 portal（一天门坊 1827 / 孔子登临处坊 1844 / 天阶坊 1861，source-s 域）都早于本站 sourceS=1881.2；站点 anchor 在 天阶坊 之后、红门拱洞 1898 之前（M11 计划亦记 yitianmen anchor s=1881.2，source-s 域）。",
+      "routeKm": 1.814,
+      "lat": 36.21075,
+      "lon": 117.121806,
+      "altitudeM": 240,
+      "x": -245.9,
+      "z": -1781.77,
+      "snapDistM": 2.1,
+      "sNearestCurrent": 1869.4,
+      "offsetCurrentM": 4.27,
+      "offsetAtSM": 4.35,
+      "currentArcAtS": 1868.781819,
+      "candidateRanges": [
+        {
+          "id": "b1-g2-radius-02",
+          "fromS": 1865.571404,
+          "toS": 1881.751097,
+          "ids": [
+            "b1-g2-radius-02",
+            "hairpin-chord-candidate",
+            "b1-1896-corner-fillet",
+            "b1-g2-fillet-t1-f01-c06-1875",
+            "b1-g2-fillet-t1-f02-c06-1915"
+          ],
+          "sourceFromS": 1873,
+          "sourceToS": 1916
+        }
+      ],
+      "portalIds": [
+        "yitianmen-fang",
+        "kongzi-denglinchu-fang",
+        "tianjie-fang"
+      ],
+      "sourceS": 1881.2
+    },
+    {
+      "id": "hongmengong",
+      "order": 5,
+      "name": "红门宫",
+      "englishName": "Hongmen Palace",
+      "aliases": [
+        "hongmengong",
+        "红门",
+        "红门拱洞",
+        "Hongmen Palace"
+      ],
+      "chapter": "红门幽境",
+      "type": "宫观",
+      "s": 1874.418792,
+      "source": "data/v2/geo/hongmen-centerline.json#stops[4].distM",
+      "confidence": "medium",
+      "notes": "落在 hairpin-chord-candidate union（arc s 1865.57–1881.75；source-s 1873–1916，含 b1-1896-corner-fillet）内；最近当前走廊 s=1875.9（offsetCurrentM 6.66 m），同 s 处 offsetAtSM 6.93 m → medium（旧 9b205b 快照为 high 0.69；163a0a 快照起 medium）。sourceS=1897.5 等于 street route sMax；红门拱洞 portal s=1898（clearanceS 1892.5–1897.5，source-s 域）距 0.5 m。",
+      "routeKm": 1.827,
+      "lat": 36.210722,
+      "lon": 117.121667,
+      "altitudeM": 243,
+      "x": -258.77,
+      "z": -1778.61,
+      "snapDistM": 2,
+      "sNearestCurrent": 1875.9,
+      "offsetCurrentM": 6.66,
+      "offsetAtSM": 6.93,
+      "currentArcAtS": 1874.418792,
+      "candidateRanges": [
+        {
+          "id": "b1-g2-radius-02",
+          "fromS": 1865.571404,
+          "toS": 1881.751097,
+          "ids": [
+            "b1-g2-radius-02",
+            "hairpin-chord-candidate",
+            "b1-1896-corner-fillet",
+            "b1-g2-fillet-t1-f01-c06-1875",
+            "b1-g2-fillet-t1-f02-c06-1915"
+          ],
+          "sourceFromS": 1873,
+          "sourceToS": 1916
+        }
+      ],
+      "portalIds": [
+        "hongmen-arch"
+      ],
+      "sourceS": 1897.5
+    },
+    {
+      "id": "wanxianlou",
+      "order": 6,
+      "name": "万仙楼",
+      "englishName": "Wanxian Tower",
+      "aliases": [
+        "wanxianlou",
+        "Wanxian Tower"
+      ],
+      "chapter": "红门幽境",
+      "type": "楼阁",
+      "s": 2271.097984,
+      "source": "data/v2/geo/hongmen-centerline.json#stops[5].distM",
+      "confidence": "high",
+      "notes": "无 candidate 改线，offsetCurrentM 0.00 m，offsetAtSM 0.01 m；snap 3.4 m。",
+      "routeKm": 2.217,
+      "lat": 36.214,
+      "lon": 117.120111,
+      "altitudeM": 295,
+      "x": -396.55,
+      "z": -2144.92,
+      "snapDistM": 3.4,
+      "sNearestCurrent": 2271.1,
+      "offsetCurrentM": 0,
+      "offsetAtSM": 0.01,
+      "currentArcAtS": 2271.097984,
+      "candidateRanges": [],
+      "portalIds": [],
+      "sourceS": 2305.4
+    },
+    {
+      "id": "doumugong",
+      "order": 7,
+      "name": "斗母宫",
+      "englishName": "Doumu Palace",
+      "aliases": [
+        "doumugong",
+        "Doumu Palace"
+      ],
+      "chapter": "红门幽境",
+      "type": "宫观",
+      "s": 3147.055721,
+      "source": "data/v2/geo/hongmen-centerline.json#stops[6].distM",
+      "confidence": "high",
+      "notes": "无 candidate 改线，offsetCurrentM 0.00 m；snap 11.4 m。旧 route_km 等比放大在此站误差最大（+617.5 m），说明 route_km 不可按比例换算。",
+      "routeKm": 3.067,
+      "lat": 36.221028,
+      "lon": 117.116389,
+      "altitudeM": 380,
+      "x": -745.79,
+      "z": -2918.69,
+      "snapDistM": 11.4,
+      "sNearestCurrent": 3147.1,
+      "offsetCurrentM": 0,
+      "offsetAtSM": 0,
+      "currentArcAtS": 3147.055721,
+      "candidateRanges": [],
+      "portalIds": [],
+      "sourceS": 3181.5
+    },
+    {
+      "id": "jingshiyu",
+      "order": 8,
+      "name": "经石峪",
+      "englishName": "Sutra Stone Valley",
+      "aliases": [
+        "jingshiyu",
+        "金刚经石刻",
+        "经石峪石刻",
+        "Sutra Stone Valley"
+      ],
+      "chapter": "红门幽境",
+      "type": "石刻",
+      "s": 3710.840885,
+      "source": "data/v2/geo/hongmen-centerline.json#stops[7].distM",
+      "confidence": "high",
+      "notes": "落在 b1-clear02-merge-3386-4190-chord（arc s 3351.48–4046.36；source-s 3386–4190）内：clear-02 新拓扑把原 3386–4145 hairpin complex（b1-3475-zone-bypass + raw 3502–3656 + b1-3800-hairpin-redesign-long-hermite）加 4145–4190 exit bend 合为一条 3386→4190 直弦（after-bypass 25→0）。站到最近当前走廊 offsetCurrentM 0.01 m（s=3651.1），同 s 处 offsetAtSM 33.07 m → high；需 source-level 恢复支路/另设观景支线后才算可达。snap 2.4 m。",
+      "routeKm": 3.523,
+      "lat": 36.225,
+      "lon": 117.117639,
+      "altitudeM": 452,
+      "x": -625.65,
+      "z": -3364.64,
+      "snapDistM": 2.4,
+      "sNearestCurrent": 3651.1,
+      "offsetCurrentM": 0.01,
+      "offsetAtSM": 33.07,
+      "currentArcAtS": 3710.840885,
+      "candidateRanges": [
+        {
+          "id": "b1-station-detour-jingshiyu-3386-4190",
+          "fromS": 3351.477142,
+          "toS": 4046.355911,
+          "ids": [
+            "b1-station-detour-jingshiyu-3386-4190"
+          ],
+          "sourceFromS": 3386,
+          "sourceToS": 4190
+        }
+      ],
+      "portalIds": [],
+      "sourceS": 3801.8
+    },
+    {
+      "id": "hutian",
+      "order": 9,
+      "name": "壶天阁",
+      "englishName": "Hutian Pavilion",
+      "aliases": [
+        "hutian",
+        "Hutian Pavilion"
+      ],
+      "chapter": "红门幽境",
+      "type": "楼阁",
+      "s": 5420.274529,
+      "source": "data/v2/geo/hongmen-centerline.json#stops[8].distM",
+      "confidence": "high",
+      "notes": "无 candidate 改线，offsetCurrentM 0.00 m；snap 13.4 m。",
+      "routeKm": 4.815,
+      "lat": 36.234306,
+      "lon": 117.109,
+      "altitudeM": 665,
+      "x": -1389.26,
+      "z": -4401.45,
+      "snapDistM": 13.4,
+      "sNearestCurrent": 5420.3,
+      "offsetCurrentM": 0,
+      "offsetAtSM": 0,
+      "currentArcAtS": 5420.274529,
+      "candidateRanges": [],
+      "portalIds": [],
+      "sourceS": 5566.5
+    },
+    {
+      "id": "huimaling",
+      "order": 10,
+      "name": "回马岭",
+      "englishName": "Huima Ridge",
+      "aliases": [
+        "huimaling",
+        "回马岭坊",
+        "Huima Ridge"
+      ],
+      "chapter": "红门幽境",
+      "type": "关隘",
+      "s": 5566.889189,
+      "source": "data/v2/geo/hongmen-centerline.json#stops[9].distM",
+      "confidence": "high",
+      "notes": "无 candidate 改线，offsetCurrentM 0.43 m；snap 33.8 m（seed 坐标离中心线较远，s 以中心线 snap 点为准）。",
+      "routeKm": 4.979,
+      "lat": 36.235361,
+      "lon": 117.107722,
+      "altitudeM": 669,
+      "x": -1482.26,
+      "z": -4509.78,
+      "snapDistM": 33.8,
+      "sNearestCurrent": 5567.1,
+      "offsetCurrentM": 0.43,
+      "offsetAtSM": 0.47,
+      "currentArcAtS": 5566.889189,
+      "candidateRanges": [
+        {
+          "id": "b1-g2-fillet-t2-f15-c10",
+          "fromS": 5565.918297,
+          "toS": 5577.59747,
+          "ids": [
+            "b1-g2-fillet-t2-f15-c10"
+          ],
+          "sourceFromS": 5771,
+          "sourceToS": 5783
+        }
+      ],
+      "portalIds": [],
+      "sourceS": 5772.3
+    },
+    {
+      "id": "zhongtianmen",
+      "order": 11,
+      "name": "中天门",
+      "englishName": "Zhongtianmen (Middle Heaven Gate)",
+      "aliases": [
+        "zhongtianmen",
+        "中天门坊",
+        "Zhongtianmen (Middle Heaven Gate)"
+      ],
+      "chapter": "中天云梯",
+      "type": "坊门",
+      "s": 5991.865985,
+      "source": "data/v2/geo/hongmen-centerline.json#stops[10].distM",
+      "confidence": "medium",
+      "notes": "落在 b1-6264-loop-bypass union（arc s 5969.63–6019.92；source-s 6240–6302，含 b1-6264-loop-entry-fillet）内；最近当前走廊 s=5989.8，offsetCurrentM 3.67 m，同 s 处 offsetAtSM 4.20 m → medium。snap 0.9 m。",
+      "routeKm": 5.367,
+      "lat": 36.238778,
+      "lon": 117.108556,
+      "altitudeM": 843,
+      "x": -1441.57,
+      "z": -4891.94,
+      "snapDistM": 0.9,
+      "sNearestCurrent": 5989.8,
+      "offsetCurrentM": 3.67,
+      "offsetAtSM": 4.2,
+      "currentArcAtS": 5991.865985,
+      "candidateRanges": [
+        {
+          "id": "b1-6264-loop-bypass",
+          "fromS": 5969.633469,
+          "toS": 6019.918368,
+          "ids": [
+            "b1-6264-loop-bypass",
+            "b1-6264-loop-entry-fillet",
+            "b1-g2-fillet-t1-f04-c12-6297"
+          ],
+          "sourceFromS": 6240,
+          "sourceToS": 6302
+        }
+      ],
+      "portalIds": [],
+      "sourceS": 6269.4
+    },
+    {
+      "id": "kuaihuosanli",
+      "order": 12,
+      "name": "快活三里",
+      "englishName": "Kuaihuo Sanli (Three Pleasant Li)",
+      "aliases": [
+        "kuaihuosanli",
+        "Kuaihuo Sanli (Three Pleasant Li)"
+      ],
+      "chapter": "中天云梯",
+      "type": "山道",
+      "s": 6550.709632,
+      "source": "data/v2/geo/hongmen-centerline.json#stops[11].distM",
+      "confidence": "high",
+      "notes": "落在 b1-6851-loop-bypass（arc s 6550.39–6688.53；source-s 6848–7019）的起点边界内；最近当前走廊 s=6550.8，offsetCurrentM 0.03 m。snapDistM 56.1 m 为全表最大（seed 坐标是 OSM 内插近似，必须以中心线 snap 点为准）。",
+      "routeKm": 5.765,
+      "lat": 36.242278,
+      "lon": 117.107625,
+      "altitudeM": 840,
+      "x": -1469.79,
+      "z": -5272.5,
+      "snapDistM": 56.1,
+      "sNearestCurrent": 6550.8,
+      "offsetCurrentM": 0.03,
+      "offsetAtSM": 0.09,
+      "currentArcAtS": 6550.709632,
+      "candidateRanges": [
+        {
+          "id": "b1-6851-loop-bypass",
+          "fromS": 6550.394912,
+          "toS": 6688.532634,
+          "ids": [
+            "b1-6851-loop-bypass",
+            "b1-g2-fillet-t3-f32-c20",
+            "b1-g2-radius-06"
+          ],
+          "sourceFromS": 6848,
+          "sourceToS": 7019
+        }
+      ],
+      "portalIds": [],
+      "sourceS": 6848.4
+    },
+    {
+      "id": "yunbuqiao",
+      "order": 13,
+      "name": "云步桥",
+      "englishName": "Yunbu Bridge",
+      "aliases": [
+        "yunbuqiao",
+        "Yunbu Bridge"
+      ],
+      "chapter": "中天云梯",
+      "type": "桥亭",
+      "s": 7017.067589,
+      "source": "data/v2/geo/hongmen-centerline.json#stops[12].distM",
+      "confidence": "medium",
+      "notes": "落在 b1-7375-switchback-bypass（arc s 6999.69–7104.08；source-s 7341–7475）内；最近当前走廊 s=7017.6，offsetCurrentM 7.35 m，同 s 处 offsetAtSM 7.36 m → medium。snap 10.1 m。",
+      "routeKm": 6.163,
+      "lat": 36.245778,
+      "lon": 117.106694,
+      "altitudeM": 892,
+      "x": -1606.05,
+      "z": -5676.67,
+      "snapDistM": 10.1,
+      "sNearestCurrent": 7017.6,
+      "offsetCurrentM": 7.35,
+      "offsetAtSM": 7.36,
+      "currentArcAtS": 7017.067589,
+      "candidateRanges": [
+        {
+          "id": "b1-7375-switchback-bypass",
+          "fromS": 6999.691007,
+          "toS": 7104.081547,
+          "ids": [
+            "b1-7375-switchback-bypass",
+            "b1-g2-fillet-t4-f35-c02"
+          ],
+          "sourceFromS": 7341,
+          "sourceToS": 7475
+        }
+      ],
+      "portalIds": [],
+      "sourceS": 7363.8
+    },
+    {
+      "id": "wudafusong",
+      "order": 14,
+      "name": "五大夫松",
+      "englishName": "Pines of the Five Grandees",
+      "aliases": [
+        "wudafusong",
+        "五大夫松坊",
+        "五松亭",
+        "Pines of the Five Grandees"
+      ],
+      "chapter": "中天云梯",
+      "type": "古树",
+      "s": 7056.164896,
+      "source": "data/v2/geo/hongmen-centerline.json#stops[13].distM",
+      "confidence": "high",
+      "notes": "落在 b1-7375-switchback-bypass（arc s 6999.69–7104.08；source-s 7341–7475）末尾；最近当前走廊 s=7055.7，offsetCurrentM 0.11 m，同 s 处 offsetAtSM 0.50 m → high。snap 5.8 m。",
+      "routeKm": 6.208,
+      "lat": 36.246167,
+      "lon": 117.106528,
+      "altitudeM": 914,
+      "x": -1619.44,
+      "z": -5713.08,
+      "snapDistM": 5.8,
+      "sNearestCurrent": 7055.7,
+      "offsetCurrentM": 0.11,
+      "offsetAtSM": 0.5,
+      "currentArcAtS": 7056.164896,
+      "candidateRanges": [
+        {
+          "id": "b1-7375-switchback-bypass",
+          "fromS": 6999.691007,
+          "toS": 7104.081547,
+          "ids": [
+            "b1-7375-switchback-bypass",
+            "b1-g2-fillet-t4-f35-c02"
+          ],
+          "sourceFromS": 7341,
+          "sourceToS": 7475
+        }
+      ],
+      "portalIds": [],
+      "sourceS": 7415.1
+    },
+    {
+      "id": "wangrensong",
+      "order": 15,
+      "name": "望人松",
+      "englishName": "Wangren Pine",
+      "aliases": [
+        "wangrensong",
+        "Wangren Pine"
+      ],
+      "chapter": "中天云梯",
+      "type": "古树",
+      "s": 7176.413789,
+      "source": "data/v2/geo/hongmen-centerline.json#stops[14].distM",
+      "confidence": "medium",
+      "notes": "落在 b1-7571-hermite（arc s 7117–7375.71；source-s 7488–7734）内；最近当前走廊 s=7169.3，offsetCurrentM 3.80 m（同 s 处 offsetAtSM 9.50 m）→ medium；candidate 改线使站远离当前走廊。snap 1.1 m。",
+      "routeKm": 6.279,
+      "lat": 36.2464,
+      "lon": 117.1058,
+      "altitudeM": 920,
+      "x": -1689.08,
+      "z": -5736.68,
+      "snapDistM": 1.1,
+      "sNearestCurrent": 7169.3,
+      "offsetCurrentM": 3.8,
+      "offsetAtSM": 9.5,
+      "currentArcAtS": 7176.413789,
+      "candidateRanges": [
+        {
+          "id": "b1-station-detour-wangrensong-chaoyangdong-7488-7734",
+          "fromS": 7117.002869,
+          "toS": 7375.710828,
+          "ids": [
+            "b1-station-detour-wangrensong-chaoyangdong-7488-7734"
+          ],
+          "sourceFromS": 7488,
+          "sourceToS": 7734
+        }
+      ],
+      "portalIds": [],
+      "sourceS": 7544.5
+    },
+    {
+      "id": "chaoyangdong",
+      "order": 16,
+      "name": "朝阳洞",
+      "englishName": "Chaoyang Cave",
+      "aliases": [
+        "chaoyangdong",
+        "Chaoyang Cave"
+      ],
+      "chapter": "中天云梯",
+      "type": "洞穴",
+      "s": 7254.766872,
+      "source": "data/v2/geo/hongmen-centerline.json#stops[15].distM",
+      "confidence": "medium",
+      "notes": "落在 b1-7571-hermite（arc s 7117–7375.71；source-s 7488–7734）内；最近当前走廊 s=7285.7，offsetCurrentM 7.78 m（同 s 处 offsetAtSM 36.65 m）→ medium。原中心线在此有 source-s≈7616.5–7624.5 的 out-and-back 尖峰（build-corridor 曾设 shortcut），candidate 整段替换后站被切断。snap 7.4 m。",
+      "routeKm": 6.346,
+      "lat": 36.24645,
+      "lon": 117.10505,
+      "altitudeM": 1000,
+      "x": -1750.59,
+      "z": -5744.4,
+      "snapDistM": 7.4,
+      "sNearestCurrent": 7285.7,
+      "offsetCurrentM": 7.78,
+      "offsetAtSM": 36.65,
+      "currentArcAtS": 7254.766872,
+      "candidateRanges": [
+        {
+          "id": "b1-station-detour-wangrensong-chaoyangdong-7488-7734",
+          "fromS": 7117.002869,
+          "toS": 7375.710828,
+          "ids": [
+            "b1-station-detour-wangrensong-chaoyangdong-7488-7734"
+          ],
+          "sourceFromS": 7488,
+          "sourceToS": 7734
+        }
+      ],
+      "portalIds": [],
+      "sourceS": 7619
+    },
+    {
+      "id": "duisongshan",
+      "order": 17,
+      "name": "对松山",
+      "englishName": "Duisong Mountain",
+      "aliases": [
+        "duisongshan",
+        "Duisong Mountain"
+      ],
+      "chapter": "中天云梯",
+      "type": "山岭",
+      "s": 7700.720079,
+      "source": "data/v2/geo/hongmen-centerline.json#stops[16].distM",
+      "confidence": "high",
+      "notes": "无 candidate 改线，offsetCurrentM 0.01 m；snap 43.1 m（seed 来自论文采样点，s 以中心线 snap 点为准）。",
+      "routeKm": 6.761,
+      "lat": 36.25,
+      "lon": 117.103611,
+      "altitudeM": 1120,
+      "x": -1926.38,
+      "z": -6117.39,
+      "snapDistM": 43.1,
+      "sNearestCurrent": 7700.7,
+      "offsetCurrentM": 0.01,
+      "offsetAtSM": 0.01,
+      "currentArcAtS": 7700.720079,
+      "candidateRanges": [],
+      "portalIds": [],
+      "sourceS": 8059.1
+    },
+    {
+      "id": "shibapan",
+      "order": 18,
+      "name": "十八盘",
+      "englishName": "Eighteen Bends",
+      "aliases": [
+        "shibapan",
+        "十八盤",
+        "Eighteen Bends"
+      ],
+      "chapter": "中天云梯",
+      "type": "山道",
+      "s": 8069.35945,
+      "source": "data/v2/geo/hongmen-centerline.json#stops[17].distM",
+      "confidence": "high",
+      "notes": "无 candidate 改线，offsetCurrentM 0.00 m；位于 慢十八盘（source-s 8251.5–8471.3）内。snap 10.8 m。",
+      "routeKm": 7.119,
+      "lat": 36.252321,
+      "lon": 117.10085,
+      "altitudeM": 1228,
+      "x": -2146.23,
+      "z": -6391.49,
+      "snapDistM": 10.8,
+      "sNearestCurrent": 8069.4,
+      "offsetCurrentM": 0,
+      "offsetAtSM": 0,
+      "currentArcAtS": 8069.35945,
+      "candidateRanges": [],
+      "portalIds": [],
+      "sourceS": 8431.2
+    },
+    {
+      "id": "shengxianfang",
+      "order": 19,
+      "name": "升仙坊",
+      "englishName": "Shengxian Archway",
+      "aliases": [
+        "shengxianfang",
+        "昇仙坊",
+        "Shengxian Archway"
+      ],
+      "chapter": "中天云梯",
+      "type": "坊门",
+      "s": 8354.219422,
+      "source": "data/v2/geo/hongmen-centerline.json#stops[18].distM",
+      "confidence": "medium",
+      "notes": "落在 b1-8682-stairs-requantize（arc s 8291.6–8393.04；source-s 8660.8–8774.8）内；最近当前走廊 s=8352.4，offsetCurrentM 9.52 m，同 s 处 offsetAtSM 9.68 m → medium（S1 8682 requantize 后重算）。snap 0 m。注意十八盘边界 anchor 昇仙坊=8735.6（source-s 域），比站 sourceS=8732.5 大 3.1 m（anchor 是台阶号锚点，不是站 s）。",
+      "routeKm": 7.405,
+      "lat": 36.254642,
+      "lon": 117.099472,
+      "altitudeM": 1341,
+      "x": -2259.51,
+      "z": -6649.74,
+      "snapDistM": 0,
+      "sNearestCurrent": 8352.4,
+      "offsetCurrentM": 9.52,
+      "offsetAtSM": 9.68,
+      "currentArcAtS": 8354.219422,
+      "candidateRanges": [
+        {
+          "id": "b1-8682-stairs-requantize",
+          "fromS": 8291.602985,
+          "toS": 8393.041935,
+          "ids": [
+            "b1-8682-stairs-requantize"
+          ],
+          "sourceFromS": 8660.8,
+          "sourceToS": 8774.8
+        }
+      ],
+      "portalIds": [],
+      "sourceS": 8732.5
+    },
+    {
+      "id": "nantianmen",
+      "order": 20,
+      "name": "南天门",
+      "englishName": "Nantianmen (South Heaven Gate)",
+      "aliases": [
+        "nantianmen",
+        "南天門",
+        "Nantianmen (South Heaven Gate)"
+      ],
+      "chapter": "中天云梯",
+      "type": "关隘",
+      "s": 8502.566253,
+      "source": "data/v2/geo/hongmen-centerline.json#stops[19].distM",
+      "confidence": "medium",
+      "notes": "落在 b1-8871-stairs-requantize（arc s 8434.74–8520.52；source-s 8816.5–8939.1）内；最近当前走廊 s=8485.0，offsetCurrentM 19.28 m，同 s 处 offsetAtSM 26.06 m → medium（S1 8871 requantize 后重算；arc s = 新 jin stairSections toM）。snap 0.9 m；为紧十八盘终点 anchor sourceS=8890.1 同值。",
+      "routeKm": 7.541,
+      "lat": 36.255472,
+      "lon": 117.098361,
+      "altitudeM": 1416,
+      "x": -2360.13,
+      "z": -6741.22,
+      "snapDistM": 0.9,
+      "sNearestCurrent": 8485,
+      "offsetCurrentM": 19.28,
+      "offsetAtSM": 26.06,
+      "currentArcAtS": 8502.566253,
+      "candidateRanges": [
+        {
+          "id": "b1-8871-stairs-requantize",
+          "fromS": 8434.74092,
+          "toS": 8520.516043,
+          "ids": [
+            "b1-8871-stairs-requantize"
+          ],
+          "sourceFromS": 8816.5,
+          "sourceToS": 8939.1
+        }
+      ],
+      "portalIds": [],
+      "sourceS": 8890.1
+    },
+    {
+      "id": "tianjie",
+      "order": 21,
+      "name": "天街",
+      "englishName": "Heavenly Street",
+      "aliases": [
+        "tianjie",
+        "Heavenly Street"
+      ],
+      "chapter": "岱顶天街",
+      "type": "街市",
+      "s": 8792.819026,
+      "source": "data/v2/geo/hongmen-centerline.json#stops[20].distM",
+      "confidence": "medium",
+      "notes": "落在 b1-9211-long-bypass（arc s 8671.56–8893.38；source-s 9093.1–9378.1）内；最近当前走廊 s=8792.3，offsetCurrentM 1.26 m（同 s 处 offsetAtSM 1.38 m）→ medium。snap 6.2 m。",
+      "routeKm": 7.732,
+      "lat": 36.255405,
+      "lon": 117.10049,
+      "altitudeM": 1450,
+      "x": -2162.86,
+      "z": -6737.78,
+      "snapDistM": 6.2,
+      "sNearestCurrent": 8792.3,
+      "offsetCurrentM": 1.26,
+      "offsetAtSM": 1.38,
+      "currentArcAtS": 8792.819026,
+      "candidateRanges": [
+        {
+          "id": "b1-station-detour-tianjie-9093-9378",
+          "fromS": 8671.560266,
+          "toS": 8893.381435,
+          "ids": [
+            "b1-station-detour-tianjie-9093-9378"
+          ],
+          "sourceFromS": 9093.1,
+          "sourceToS": 9378.1
+        }
+      ],
+      "portalIds": [],
+      "sourceS": 9248.9
+    },
+    {
+      "id": "bixiaci",
+      "order": 22,
+      "name": "碧霞祠",
+      "englishName": "Bixia Temple",
+      "aliases": [
+        "bixiaci",
+        "Bixia Temple"
+      ],
+      "chapter": "岱顶天街",
+      "type": "宫观",
+      "s": 9149.167898,
+      "source": "data/v2/geo/hongmen-centerline.json#stops[21].distM",
+      "confidence": "high",
+      "notes": "落在 b1-9638-zone15-bypass（arc s 9072.59–9216.73；source-s 9577.1–9721.1）内；最近当前走廊 s=9142.8（在 bypass 起点之前）offsetCurrentM 0.36 m，同 s 处 offsetAtSM 6.02 m → high。snap 2.7 m。",
+      "routeKm": 7.963,
+      "lat": 36.255583,
+      "lon": 117.103056,
+      "altitudeM": 1477,
+      "x": -1936.16,
+      "z": -6756.78,
+      "snapDistM": 2.7,
+      "sNearestCurrent": 9142.8,
+      "offsetCurrentM": 0.36,
+      "offsetAtSM": 6.02,
+      "currentArcAtS": 9149.167898,
+      "candidateRanges": [
+        {
+          "id": "b1-station-detour-bixiaci-9577-9721",
+          "fromS": 9072.591702,
+          "toS": 9216.732526,
+          "ids": [
+            "b1-station-detour-bixiaci-9577-9721"
+          ],
+          "sourceFromS": 9577.1,
+          "sourceToS": 9721.1
+        }
+      ],
+      "portalIds": [],
+      "sourceS": 9653.6
+    },
+    {
+      "id": "tangmoya",
+      "order": 23,
+      "name": "唐摩崖",
+      "englishName": "Tang Dynasty Cliff Inscription",
+      "aliases": [
+        "tangmoya",
+        "纪泰山铭",
+        "纪泰山铭石刻",
+        "Tang Dynasty Cliff Inscription"
+      ],
+      "chapter": "岱顶天街",
+      "type": "石刻",
+      "s": 9349.005082,
+      "source": "data/v2/geo/hongmen-centerline.json#stops[22].distM",
+      "confidence": "high",
+      "notes": "落在 b1-9863-zone16-bypass（arc s 9252.66–9382.94；source-s 9757.1–9917.1）内，但 candidate 几何仍贴近：最近 s=9348.6，offsetCurrentM 0.41 m（同 s 处 offsetAtSM 0.55 m）→ high。snap 2.4 m。",
+      "routeKm": 8.03,
+      "lat": 36.256083,
+      "lon": 117.103472,
+      "altitudeM": 1490,
+      "x": -1901.4,
+      "z": -6807.88,
+      "snapDistM": 2.4,
+      "sNearestCurrent": 9348.6,
+      "offsetCurrentM": 0.41,
+      "offsetAtSM": 0.55,
+      "currentArcAtS": 9349.005082,
+      "candidateRanges": [
+        {
+          "id": "b1-9858-zone16-bypass",
+          "fromS": 9252.658491,
+          "toS": 9382.940621,
+          "ids": [
+            "b1-9858-zone16-bypass",
+            "b1-9863-zone16-bypass",
+            "b1-g2-radius-01",
+            "b1-9909-hermite",
+            "b1-g2-radius-03",
+            "b1-g2-fillet-t1-f08-c32-9861",
+            "b1-g2-fillet-t1-f09-c32-9895",
+            "b1-g2-fillet-t1-f07-c31-9758"
+          ],
+          "sourceFromS": 9757.1,
+          "sourceToS": 9917.1
+        }
+      ],
+      "portalIds": [],
+      "sourceS": 9872.7
+    },
+    {
+      "id": "wuyueduzun",
+      "order": 24,
+      "name": "五岳独尊",
+      "englishName": "The Five Sacred Mountains' Sovereign",
+      "aliases": [
+        "wuyueduzun",
+        "五岳独尊石",
+        "The Five Sacred Mountains' Sovereign"
+      ],
+      "chapter": "岱顶天街",
+      "type": "石刻",
+      "s": 9511.146939,
+      "source": "data/v2/geo/hongmen-centerline.json#stops[23].distM",
+      "confidence": "medium",
+      "notes": "落在 b1-z18-v2-bezier-9931.1-10240.1-p24.1（arc s 9396.92–9705.17；source-s 9931.1–10240.1）内；最近当前走廊 s=9455.8，offsetCurrentM 2.04 m（同 s 处 offsetAtSM 56.15 m）→ medium。clear-06 的 z18 v2 bezier 取代旧 b1-10076-zone18-bypass，把本站甩出 20 m 外。snap 2.9 m。",
+      "routeKm": 8.104,
+      "lat": 36.256753,
+      "lon": 117.103501,
+      "altitudeM": 1511,
+      "x": -1900.08,
+      "z": -6882.42,
+      "snapDistM": 2.9,
+      "sNearestCurrent": 9455.8,
+      "offsetCurrentM": 2.04,
+      "offsetAtSM": 56.15,
+      "currentArcAtS": 9511.146939,
+      "candidateRanges": [
+        {
+          "id": "b1-station-detour-wuyueduzun-yuhuangding-9931-10240",
+          "fromS": 9396.918243,
+          "toS": 9705.174473,
+          "ids": [
+            "b1-station-detour-wuyueduzun-yuhuangding-9931-10240"
+          ],
+          "sourceFromS": 9931.1,
+          "sourceToS": 10240.1
+        }
+      ],
+      "portalIds": [],
+      "sourceS": 10045.6
+    },
+    {
+      "id": "yuhuangding",
+      "order": 25,
+      "name": "玉皇顶",
+      "englishName": "Jade Emperor Peak",
+      "aliases": [
+        "yuhuangding",
+        "玉皇庙",
+        "天柱峰",
+        "Jade Emperor Peak"
+      ],
+      "chapter": "岱顶天街",
+      "type": "山巅",
+      "s": 9583.069102,
+      "source": "data/v2/geo/hongmen-centerline.json#stops[24].distM",
+      "confidence": "high",
+      "notes": "落在 b1-z18-v2-bezier-9931.1-10240.1-p24.1（arc s 9396.92–9705.17；source-s 9931.1–10240.1）内；最近当前走廊 s=9503.3，offsetCurrentM 0.02 m（同 s 处 offsetAtSM 45.34 m）→ high。snap 0.6 m。",
+      "routeKm": 8.153,
+      "lat": 36.257028,
+      "lon": 117.103083,
+      "altitudeM": 1532.7,
+      "x": -1935.39,
+      "z": -6915.39,
+      "snapDistM": 0.6,
+      "sNearestCurrent": 9503.3,
+      "offsetCurrentM": 0.02,
+      "offsetAtSM": 45.34,
+      "currentArcAtS": 9583.069102,
+      "candidateRanges": [
+        {
+          "id": "b1-station-detour-wuyueduzun-yuhuangding-9931-10240",
+          "fromS": 9396.918243,
+          "toS": 9705.174473,
+          "ids": [
+            "b1-station-detour-wuyueduzun-yuhuangding-9931-10240"
+          ],
+          "sourceFromS": 9931.1,
+          "sourceToS": 10240.1
+        }
+      ],
+      "portalIds": [],
+      "sourceS": 10117.7
+    },
+    {
+      "id": "riguanfeng",
+      "order": 26,
+      "name": "日观峰·拱北石",
+      "englishName": "Sunrise Viewing Peak · Gongbei Rock",
+      "aliases": [
+        "riguanfeng",
+        "日观峰",
+        "拱北石",
+        "Sunrise Viewing Peak · Gongbei Rock"
+      ],
+      "chapter": "岱顶天街",
+      "type": "山岭",
+      "s": 9869.632719,
+      "source": "data/v2/geo/hongmen-centerline.json#stops[25].distM",
+      "confidence": "high",
+      "notes": "终点站：arc s=8902.465=sMax，offsetCurrentM 0.00 m；无 candidate 改线；snap 0.8 m。",
+      "routeKm": 8.406,
+      "lat": 36.25624,
+      "lon": 117.10573,
+      "altitudeM": 1534,
+      "x": -1697.66,
+      "z": -6826.87,
+      "snapDistM": 0.8,
+      "sNearestCurrent": 9869.6,
+      "offsetCurrentM": 0,
+      "offsetAtSM": 0,
+      "currentArcAtS": 9869.632719,
+      "candidateRanges": [],
+      "portalIds": [],
+      "sourceS": 10412.2
+    }
+  ],
+  "validation": {
+    "ok": true,
+    "summary": "14/14 hard checks PASS; advisory failures: none",
+    "hardPassed": 14,
+    "hardTotal": 14,
+    "advisoryFailures": [],
+    "note": "ok=true iff all severity=hard checks pass. severity=advisory failures do not invalidate the mapping; sNearestCurrentMonotonic is false after the z18 bezier (clear-06) because yuhuangding lands ahead of wuyueduzun along the guide. Never sort/address stations by sNearestCurrent; use nominal s/order.",
+    "checks": [
+      {
+        "id": "stationCount",
+        "ok": true,
+        "severity": "hard",
+        "detail": "26 stations, order 1..26 continuous; s distinct 26/26"
+      },
+      {
+        "id": "identityMatchesOldStops",
+        "ok": true,
+        "severity": "hard",
+        "detail": "id/order equal data/stops.json and centerline.stops; name equal in all 26; x/z/snapDistM equal centerline stops 26/26"
+      },
+      {
+        "id": "sourceSEqualsCenterlineDistM",
+        "ok": true,
+        "severity": "hard",
+        "detail": "26/26 sourceS === centerline stops[].distM"
+      },
+      {
+        "id": "sourceSEqualsTourDistM",
+        "ok": true,
+        "severity": "hard",
+        "detail": "26/26 sourceS === tours/hongmen.json stops[].distM"
+      },
+      {
+        "id": "sStrictlyIncreasing",
+        "ok": true,
+        "severity": "hard",
+        "detail": "s[0]=0 < ... < s[25]=9869.632719 (arc s)"
+      },
+      {
+        "id": "sWithinRange",
+        "ok": true,
+        "severity": "hard",
+        "detail": "all arc s within [0, 9869.633] (6-decimal rounding tolerance 1e-6)"
+      },
+      {
+        "id": "centerlineIndexBinding",
+        "ok": true,
+        "severity": "hard",
+        "detail": "sourceS === cumulativeM[index] and x,z === points[index] (26/26)"
+      },
+      {
+        "id": "sourceSReconstruction",
+        "ok": true,
+        "severity": "hard",
+        "detail": "rows 11700 -> 13042; 3 fullStairBypass windows: old 325 -> raw 1668 rows; 8782 outside rows geometry+sourceS == pre-reparam reference (stepIdx/zoneIdx 0->-1 on 709 generated rows); window rows y/stepIdx/zoneIdx/riser == raw corridor rows; sourceS monotonic, last=10412.2"
+      },
+      {
+        "id": "requiredFieldsPresent",
+        "ok": true,
+        "severity": "hard",
+        "detail": "name, s, sourceS, source, confidence, notes, aliases, sNearestCurrent, offsetCurrentM, offsetAtSM, candidateRanges present+nonempty for all 26"
+      },
+      {
+        "id": "snapshotBinding",
+        "ok": true,
+        "severity": "hard",
+        "detail": "guide sha f3e1fc83b92845da == route[full].guide.sha256; bytes 1921500; world contentHash deb17775e7544583 == sha256(routes)[:16]; route s 0..9869.632718558894"
+      },
+      {
+        "id": "arcLengthInvariant",
+        "ok": true,
+        "severity": "hard",
+        "detail": "13042 rows: max|ds - hypot(dx,dz)|=9.09e-13 (viol 0), non-monotonic rows 0, zero-length steps 1633, s[0]=0, s[last]=9869.632718558894 == lengthM"
+      },
+      {
+        "id": "sEqualsArcAtSourceS",
+        "ok": true,
+        "severity": "hard",
+        "detail": "26/26 s === round(arcAtSourceS(sourceS), 6); max|dev|=0.00e+0"
+      },
+      {
+        "id": "confidenceRubric",
+        "ok": true,
+        "severity": "hard",
+        "detail": "confidence === rubric(offsetCurrentM): high 16 / medium 10 / low 0"
+      },
+      {
+        "id": "candidateRangesFromUnion",
+        "ok": true,
+        "severity": "hard",
+        "detail": "17/26 stations inside mapped active candidate union (41 intervals; arc 2905.05 m; 29.43%); source-s 3442.4 m; 33.06%"
+      },
+      {
+        "id": "sNearestCurrentMonotonic",
+        "ok": true,
+        "severity": "advisory",
+        "detail": "sNearestCurrent strictly increasing over all 26"
+      }
+    ]
+  },
+  "gaps": [
+    {
+      "id": "G1-arc-s-does-not-equal-source-s",
+      "severity": "caveat",
+      "text": "B1 G2 已把 full guide 的 s 重参数化为累计水平弧长（sMax 9869.63；原 source-s 10412.2）。sourceS 仍保留在每站（centerline stops[].distM）；candidate decisions 的 fromS/toS 与 street/stairs 的 s 仍是 source-s 域。full arc s 与 street/stairs s 数值区间重叠但不同域；必须先按 routeId 分域，不得跨 route 比较/相减 s。"
+    },
+    {
+      "id": "G2-7-stations-severed-by-candidate-bypass",
+      "severity": "blocking",
+      "text": "0/26 站 offsetCurrentM >20 m（low）：。需 source-level 恢复支路/改线或加 spur 后才可宣称可达。与旧 9b205b 快照比：jingshiyu 96.21→0.01（clear-02 merge）；wuyueduzun 0.64→2.04、yuhuangding 6.27→0.02（clear-06 z18 bezier）；hongmengong 0.69→6.66（high→medium）。"
+    },
+    {
+      "id": "G3-6-stations-offset-1to20m",
+      "severity": "warning",
+      "text": "10/26 站 candidate offset 1–20 m：yitianmen 4.27, hongmengong 6.66, zhongtianmen 3.67, yunbuqiao 7.35, wangrensong 3.80, chaoyangdong 7.78, shengxianfang 9.52, nantianmen 19.28, tianjie 1.26, wuyueduzun 2.04。名义 s 仍可用；若在 candidate guide 上放触发点用 sNearestCurrent。"
+    },
+    {
+      "id": "G4-portals-incomplete",
+      "severity": "blocking",
+      "text": "world-src 只有 4 个 street portal（街段 4/4）；其余 hero 区 portal 未审计；M11_CORRIDOR_PLAN 提到的 7 portal 只有 4 个有净空数据。"
+    },
+    {
+      "id": "G5-stop-vs-portal-s-not-same",
+      "severity": "warning",
+      "text": "yitianmen sourceS=1881.2 而 3 个同名坊 portal s=1827/1844/1861（早 20–54 m）；hongmengong sourceS=1897.5 vs 红门拱洞 portal s=1898（Δ0.5 m）。这些 portal s 是 street/source-s 域；只做名称簇语义链接，不当作同一 s，也不可与 full arc s 混算。"
+    },
+    {
+      "id": "G6-snap-offset",
+      "severity": "caveat",
+      "text": "snapDistM >20 m 的有 4 站：kuaihuosanli 0.03, duisongshan 0.01, huimaling 0.43, daimiao 0.00；>10 m 共 10 站。s 是中心线 snap 点；seed lat/lon 只是元数据，不可当站位坐标。"
+    },
+    {
+      "id": "G7-not-integrated",
+      "severity": "todo",
+      "text": "route-stations.json 仍是 source-level 文件，未接入 scripts/build-world.mjs、world.v2.json、validate-world.mjs 或运行时。已新增 scripts/update-route-stations.mjs（重算 + --check）；接入接口建议见 B1-stations.md §10。"
+    },
+    {
+      "id": "G8-shengxianfang-anchor-vs-stop",
+      "severity": "caveat",
+      "text": "十八盘边界 anchor shengxianfang=8735.6（source-s），stop sourceS shengxianfang=8732.5（差 3.1 m）；两者在现有数据并存（tour walk split 也用 3.1 m 段），不可混用。"
+    },
+    {
+      "id": "G9-legacy-route-km-not-s",
+      "severity": "caveat",
+      "text": "旧 route_km = 26 站折线 haversine 8.406 km，不是中心线 s；等比放大最大误差 617.5 m、平均 288.2 m（最佳线性拟合 R² 0.99734 / RMSE 165.8 m）。不可用 route_km 推导 s。"
+    },
+    {
+      "id": "G10-snearestcurrent-not-monotonic",
+      "severity": "warning",
+      "text": "sNearestCurrent 严格递增。"
+    },
+    {
+      "id": "G11-source-s-arc-s-mapping-is-a-snapshot",
+      "severity": "caveat",
+      "text": "station s 由 pre-reparam sourceS 参照（sha256 163a0a6928c9ec45…）重构的 sourceS 行表 → 当前 full-profile arcS（13042 行）线性映射得到：B1 G2 时同行一一对应；S1 后 3 个 fullStairBypass 窗（8588/8682/8871）的行从 raw corridor 回填（旧 325 → raw 1668 行）。任何 full-profile 几何或行数变化后必须重跑 scripts/update-route-stations.mjs；若映射基准丢失，传 --source-s-profile。当前快照 full-profile sha256 f3e1fc83b92845da…、world contentHash deb17775e7544583。"
+    },
+    {
+      "id": "G12-s1-stair-redrape-arc-shift",
+      "severity": "caveat",
+      "text": "S1（task-20 b1-stair-redrape，17:54 +08）把 3 个 stair fullBypass 换成 fullStairBypasses（1:1 保行 redrape）：rows 11700→13043、zeroLengthSteps 824→1633、sMax 8902.46539098→8902.46495119（−0.00044 m）。站 s 变化：shengxianfang 7766.472747→7765.282406、nantianmen 7897.303778→7913.629237（=新 jin stairSections toM），tianjie/bixiaci/tangmoya/wuyueduzun/yuhuangding 与 riguanfeng 各 −0.00044；offsetAtSM 变：shengxianfang 9.97→9.68、nantianmen 19.32→26.06。union 8–10 的 ids 换成 b1-8588-stairs-redrape / b1-8682-stairs-requantize / b1-8871-stairs-requantize，arc 端点随新映射更新；shibapan 与所有 offsetCurrentM/confidence 不变（13/6/7）。"
+    }
+  ],
+  "methodNote": "s = arc-length address on the full guide = arcAtSourceS(sourceS); sourceS = centerline stops[].distM (kept on every station). arcAtSourceS is the same linear row mapping as build-world.mjs B1 G2 over the resolved sourceS row table: pre-reparam 163a0a reference; after S1 (task-20) the 3 fullStairBypass windows are rebuilt from raw corridor rows (11700 -> 13042 rows; see sMapping.sourceSReconstruction). offsetAtSM = |station (x,z) - full-profile atS(s)|; sNearestCurrent = nearest point on the current full-profile polyline (arc s); offsetCurrentM = that distance; confidence = offsetCurrentM<=1 high, <=20 medium, else low; candidateRanges = active candidate union (hairpin + fullBypasses + fullCurves + fullStairBypasses; source-s windows) mapped endpoint-wise via arcAtSourceS covering s. currentArcAtS is kept as an alias of s. Details + formulas: docs/plans/B1-stations.md. After any rebuild rerun scripts/update-route-stations.mjs (--check fails when stale).",
+  "note": "B3 M4 alias: world.v2.b3.json is a byte-identical mirror of canonical world.v2.json; only snapshot.worldV2.path points at the alias. The 26 station records are unchanged from route-stations.json."
+}

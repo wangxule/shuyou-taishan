@@ -1,0 +1,440 @@
+{
+  "schemaVersion": "landmark-manifest-1",
+  "generatedAt": "2026-12-20T05:56:03.443Z",
+  "generatedBy": "scripts/landmark-import-batch2.mjs",
+  "id": "hutian",
+  "stationId": "hutian",
+  "order": 9,
+  "name": "壶天阁",
+  "nameEn": "Hutian Pavilion",
+  "englishName": "Hutian Pavilion",
+  "type": "楼阁",
+  "chapter": "红门幽境",
+  "area": "红门幽境",
+  "s": 5453.965598,
+  "status": "partial",
+  "audioZoneId": "audio.hutian",
+  "refs": {
+    "visual": "hutian",
+    "collision": "hutian",
+    "navigation": "hutian",
+    "gameplay": "hutian",
+    "audio": "hutian"
+  },
+  "anchor": {
+    "x": -1401,
+    "y": 665,
+    "z": -4395.02,
+    "yawDeg": 0,
+    "elevationM": 665,
+    "source": "inventory:anchor(=legacy-manifest-anchor)"
+  },
+  "stationAnchor": {
+    "s": 5453.965598,
+    "x": -1389.26,
+    "y": 664.975,
+    "z": -4401.45,
+    "elevationM": 665,
+    "yawDeg": 208.693,
+    "tx": -0.48,
+    "tz": -0.877,
+    "fullProfileRowIndex": 5566,
+    "fullProfileRowS": 5453.464,
+    "distanceToAnchorM": 13.386,
+    "insideWorldBounds": true,
+    "source": "world-src/route-stations.json station.s -> public/data/generated/full-profile.json (interpolated)",
+    "routeStationXZ": [
+      -1389.26,
+      -4401.45
+    ],
+    "routeStationSnapDistM": 13.4,
+    "routeStationXZAgreementM": 0,
+    "routeStationNote": "无 candidate 改线，offsetCurrentM 0.00 m；snap 13.4 m。"
+  },
+  "navigation": {
+    "stationId": "hutian",
+    "routeId": "full",
+    "s": 5453.965598,
+    "entry": [
+      -1389.26,
+      664.975,
+      -4401.45
+    ],
+    "entryNodeId": 16699,
+    "entryNodeS": 5453.464,
+    "entryNodeDistanceM": 0.501
+  },
+  "bounds": {
+    "min": [
+      -1427.45,
+      661.671,
+      -4430.456
+    ],
+    "max": [
+      -1375.626,
+      681.323,
+      -4367.903
+    ],
+    "center": [
+      -1401.538,
+      671.497,
+      -4399.179
+    ],
+    "radiusM": 41.788,
+    "basis": "world-baked LOD0 exact vertex bbox (world coords)"
+  },
+  "boundsLocal": {
+    "min": [
+      -42,
+      -3.613,
+      -40
+    ],
+    "max": [
+      42,
+      16.323,
+      29
+    ]
+  },
+  "dimensionsM": [
+    84,
+    19.94,
+    69
+  ],
+  "lods": {
+    "lod0": {
+      "state": "ready",
+      "url": "landmarks/hutian/lod0.glb",
+      "bytes": 11673952,
+      "triangles": 42784,
+      "sha256": "da9b6d9c61f76edf",
+      "sha256Full": "da9b6d9c61f76edfbc1384e7c238e03c2a2f8d38d9364e6b71e6268ef2c25722",
+      "worldBaked": true,
+      "source": "legacy public/v2/world/hutian.lod0.glb (byte-identical copy)"
+    },
+    "lod1": {
+      "state": "ready",
+      "url": "landmarks/hutian/lod1.glb",
+      "bytes": 334328,
+      "triangles": 3912,
+      "sha256": "b84c85b15818c0a5",
+      "sha256Full": "b84c85b15818c0a5040277b10a6a7dc0b0d489d7e84f8d4f490e61c636a1aff9",
+      "worldBaked": true,
+      "source": "legacy public/v2/world/hutian.lod1.glb (byte-identical copy)"
+    },
+    "hlod": {
+      "state": "missing",
+      "url": null,
+      "bytes": null,
+      "triangles": null,
+      "sha256": null,
+      "sha256Full": null
+    }
+  },
+  "collision": {
+    "state": "ready",
+    "url": "landmarks/hutian/collision.json",
+    "bytes": 43949,
+    "sha256": "3e24e7b97728aa6e",
+    "sha256Full": "3e24e7b97728aa6ea76a859d2cc5496551f6ec3eb23a6a908d5de50bf1be39d4",
+    "schemaVersion": "collider-proxy-v1",
+    "note": "P1 batch2 estimated structure obstacle collision: 2m raster boxes above anchor.elevationM+0.8 m, 3m route corridor carved; NO ground slab (sloped terraced terrain)."
+  },
+  "views": [
+    {
+      "id": "arrival",
+      "role": "arrival",
+      "name": "到站视角 · 壶天阁·山门与元君殿全景（精选旧站机位）",
+      "position": [
+        -1376,
+        686,
+        -4371.02
+      ],
+      "lookAt": [
+        -1400.5,
+        669,
+        -4399.02
+      ],
+      "fovDeg": 42,
+      "source": "curated legacy layout.cameras[aerial] via anchor+yaw (== legacy manifest camerasWorld)",
+      "derivation": {
+        "arrivalCameraId": "aerial",
+        "stationDerivedEye": {
+          "s": 5453.965598,
+          "x": -1389.26,
+          "y": 666.63,
+          "z": -4401.45,
+          "lookAt": [
+            -1401,
+            669.3,
+            -4395.02
+          ],
+          "fovDeg": 55,
+          "eyeHeightM": 1.65
+        },
+        "reason": "P1 batch2 curated-arrival policy (same as batch1): the arrival view is a curated legacy world camera from the legacy manifest camerasWorld; the station-derived eye point is recorded as derivation.stationDerivedEye only (not used as the arrival camera)."
+      }
+    },
+    {
+      "id": "hero",
+      "role": "hero",
+      "name": "壶天阁·盘道仰望（略俯）",
+      "position": [
+        -1399.6,
+        670.6,
+        -4371.52
+      ],
+      "lookAt": [
+        -1401,
+        669.3,
+        -4395.02
+      ],
+      "fovDeg": 50,
+      "source": "legacy layout.cameras[hero] via anchor+yaw (== legacy manifest camerasWorld)"
+    }
+  ],
+  "legacyViews": [
+    {
+      "id": "hero",
+      "name": "壶天阁·盘道仰望（略俯）",
+      "position": [
+        -1399.6,
+        670.6,
+        -4371.52
+      ],
+      "lookAt": [
+        -1401,
+        669.3,
+        -4395.02
+      ],
+      "fovDeg": 50,
+      "source": "legacy layout.cameras via anchor+yaw (== camerasWorld)"
+    },
+    {
+      "id": "detail",
+      "name": "壶天阁·石匾与内联（近景）",
+      "position": [
+        -1400.5,
+        668.9,
+        -4385.02
+      ],
+      "lookAt": [
+        -1401,
+        667.9,
+        -4391.07
+      ],
+      "fovDeg": 54,
+      "source": "legacy layout.cameras via anchor+yaw (== camerasWorld)"
+    },
+    {
+      "id": "oblique",
+      "name": "壶天阁·西南侧望（双柏与踏跺）",
+      "position": [
+        -1414.5,
+        673.2,
+        -4379.52
+      ],
+      "lookAt": [
+        -1400.8,
+        669.5,
+        -4393.82
+      ],
+      "fovDeg": 45,
+      "source": "legacy layout.cameras via anchor+yaw (== camerasWorld)"
+    },
+    {
+      "id": "yuanjun",
+      "name": "壶天阁·后院元君殿（瓊霄珠照）",
+      "position": [
+        -1398.2,
+        670.2,
+        -4400.62
+      ],
+      "lookAt": [
+        -1399.5,
+        668.2,
+        -4409.62
+      ],
+      "fovDeg": 56,
+      "source": "legacy layout.cameras via anchor+yaw (== camerasWorld)"
+    },
+    {
+      "id": "aerial",
+      "name": "壶天阁·山门与元君殿全景",
+      "position": [
+        -1376,
+        686,
+        -4371.02
+      ],
+      "lookAt": [
+        -1400.5,
+        669,
+        -4399.02
+      ],
+      "fovDeg": 42,
+      "source": "legacy layout.cameras via anchor+yaw (== camerasWorld)"
+    }
+  ],
+  "suggestedViewIds": [
+    "arrival",
+    "hero",
+    "detail",
+    "oblique",
+    "yuanjun"
+  ],
+  "tourExtraViewIds": [
+    "detail",
+    "oblique",
+    "yuanjun"
+  ],
+  "gameplay": {
+    "stampId": "stamp.d.hutian",
+    "stopId": "int.d.hutian.stop",
+    "storyId": "codex.d.station.hutian",
+    "sealInteractionId": "int.d.hutian.seal",
+    "stopDialogueId": "dlg.d.hutian.stop",
+    "regionId": "region.d.hutian",
+    "stageId": "stage.dmain.hutian",
+    "questId": "dmain.ch2.hongmen",
+    "dialogueIds": [
+      "dlg.d.hutian.stop"
+    ],
+    "designLevel": true
+  },
+  "source": {
+    "inventoryId": "hutian",
+    "legacyHotspotId": "hutian",
+    "origin": "legacy site read-only import: public/v2/models/landmarks/hutian.glb (local coords) -> world-src/landmarks/hutian/source.glb; world LOD0/LOD1 copied byte-identically from legacy public/v2/world; anchor = legacy manifest anchor {\"x\":-1401,\"y\":665,\"z\":-4395.02,\"yawDeg\":0,\"elevationM\":665,\"source\":\"inventory:anchor(=legacy-manifest-anchor)\"}",
+    "inventoryPath": "world-src/panorama/landmark-inventory.json",
+    "inventoryState": "ready",
+    "inventoryStateReasons": [],
+    "legacyPlacement": "public/v2/data/world-placement.json#stops.hutian",
+    "legacyLayout": "public/v2/layout/hutian.json",
+    "legacyManifest": "public/v2/world/manifest.json#stops[id=hutian]",
+    "legacyModelPath": "public/v2/models/landmarks/hutian.glb",
+    "legacyModelBytes": 12637608,
+    "legacyModelSha256": "f832704a920241beb199dfc660939aac6a2035aac1ec8280ffbd96b57148d8a3",
+    "legacyLod0Path": "public/v2/world/hutian.lod0.glb",
+    "legacyLod1Path": "public/v2/world/hutian.lod1.glb",
+    "ownerZone": "hutian",
+    "aliasOf": null,
+    "importedSource": "world-src/landmarks/hutian/source.glb",
+    "importScript": "scripts/landmark-import-batch2.mjs",
+    "readOnlyLegacy": true,
+    "generatedAt": "2026-12-20T05:56:03.443Z"
+  },
+  "license": {
+    "declared": "MIT",
+    "scope": "project-original procedural model + embedded procedural textures",
+    "evidence": [
+      "../LICENSE (MIT, Copyright (c) 2026 wangxule)",
+      "../docs/CREDITS.md §1: models/** = 本项目自建/程序生成 → MIT",
+      "legacy layout notes: 模型为程序化 bpy 生成，无外部模型/贴图"
+    ],
+    "status": "claimed-not-legally-reviewed — legacy docs claim MIT; re-verify before public release",
+    "thirdParty": "legacy reference photos are NOT part of the imported GLB and were not copied"
+  },
+  "anchorDecision": {
+    "anchorSource": "legacy world manifest anchor (== inventory anchor)",
+    "anchor": {
+      "x": -1401,
+      "y": 665,
+      "z": -4395.02,
+      "yawDeg": 0,
+      "elevationM": 665,
+      "source": "inventory:anchor(=legacy-manifest-anchor)"
+    },
+    "placementAnchor": {
+      "x": -1401,
+      "z": -4395.02,
+      "baseElevationM": 665,
+      "yawDeg": 0
+    },
+    "anchorMatchesPlacement": true,
+    "stationS": 5453.965598,
+    "stationPoint": [
+      -1389.26,
+      664.975,
+      -4401.45
+    ],
+    "stationAnchorDistanceM": 13.386,
+    "policy": "anchor = model placement anchor (NOT the station s point); stationAnchor is the current full-profile point at s and is used for the arrival eye.",
+    "note": "s is the post-P2 (task-98) arc-length value (+33.691069 for stations downstream of daimiao); no M9 warp applies to this station."
+  },
+  "anchorProvenance": {
+    "legacyManifestAnchor": null,
+    "placementAnchor": {
+      "x": -1401,
+      "z": -4395.02,
+      "baseElevationM": 665,
+      "yawDeg": 0
+    },
+    "currentStationS": 5453.965598,
+    "currentStationPoint": [
+      -1389.26,
+      664.975,
+      -4401.45
+    ],
+    "distanceAnchorToStationM": 13.386,
+    "stationInsideWorldBounds": true,
+    "note": "anchor unchanged from legacy placement; stationAnchor recomputed from post-P2 full-profile"
+  },
+  "budget": {
+    "targets": {
+      "lod0TrisMax": 200000,
+      "lod1TrisMax": 30000,
+      "hlodTrisMax": 2000,
+      "textureMaxDim": 2048
+    },
+    "actual": {
+      "lod0Triangles": 42784,
+      "lod1Triangles": 3912,
+      "hlodTriangles": null,
+      "textureMaxDimension": null,
+      "lod0Bytes": 11673952,
+      "lod1Bytes": 334328,
+      "collisionBytes": 43949,
+      "obstacleBoxes": 53
+    },
+    "violations": [
+      "hlod missing"
+    ]
+  },
+  "validation": {
+    "evidence": "evidence/panorama-p1-batch2-audit.json",
+    "ok": true,
+    "checks": null,
+    "failed": 0
+  },
+  "notes": [
+    "P1 batch2 import (task-102): legacy source copied byte-identically; legacy world-baked LOD0/LOD1 copied byte-identically; anchor transform validated against LOD0 bbox.",
+    "s = 5453.965598 is the post-P2 (task-98 arc-length reindex) station value; stationAnchor is sampled from the current full-profile at that s.",
+    "status=partial: lod0/lod1 ready; hlod missing; collision = estimated structure obstacle boxes (no ground slab).",
+    "views[] = arrival + hero (contract); legacyViews = all 5 legacy layout cameras transformed via anchor; tourExtraViewIds adds curated legacy views to the guided tour.",
+    "anchor.y === anchor.elevationM (world y is elevation); anchor is the model placement anchor, not stationAnchor."
+  ],
+  "collisionSummary": {
+    "X0": -1432,
+    "Z0": -4434,
+    "X1": -1372,
+    "Z1": -4364,
+    "nx": 30,
+    "nz": 35,
+    "blockAbove": 665.8,
+    "blockAboveOffset": 0.8,
+    "trianglesTotal": 25216,
+    "trianglesAboveThreshold": 22678,
+    "blockedRaw": 353,
+    "carved": 80,
+    "blockedAfter": 273,
+    "obstacles": 53,
+    "proxies": 53,
+    "minRouteY": 659.68,
+    "bottom": 657.68,
+    "sRange": [
+      5410.478814940715,
+      5510.637589736571
+    ]
+  },
+  "lod0DistanceM": null,
+  "lod0DistanceReason": null
+}

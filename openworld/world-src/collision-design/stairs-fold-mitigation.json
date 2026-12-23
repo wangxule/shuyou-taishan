@@ -1,0 +1,159 @@
+{
+  "schemaVersion": "stairs-fold-mitigation-design-3",
+  "id": "stairs-fold-mitigation-design",
+  "title": "B2 Q05-G1b stairs ramp fold mitigation — local centreline Laplacian windows + global tangent-field smoothing",
+  "appliesTo": "stairs",
+  "status": "candidate-pending-field-validation",
+  "confidence": "designed",
+  "license": "MIT-project-original",
+  "decisionId": "b2-stairs-fold-mitigation-candidate",
+  "revision": "Q05-G1b",
+  "source": "scripts/collision-proxy-bake.mjs buildStairsProxyDocs() / applyStairsFoldMitigation(): post-processes the corridor-profile non-riser rows over the stairs route span [8251.5, 8890.1] before boundary-station insertion. Collision-candidate geometry repair derived from corridor/profile.json (not surveyed).",
+  "problem": "The corridor-profile stairs centreline is a tight zigzag: per-row tangents rotate up to ~130 deg inside ~0.7 m while the ramp ribbon is 4.6 m wide (lats [-2.3,0,2.3]). expandRampGrid builds every cross-section perpendicular to the per-row tangent, so adjacent cross-sections sweep through each other and a far leg ribbon folds back over the walk band: Q-05 ground fold hits (quadDist >= 2) and, at 8589 / 8860.5, the fold wall blocks the Q-09 stairs walker.",
+  "algorithm": {
+    "kind": "two-part: (1) local centreline Laplacian smoothing windows on x,z; (2) global tangent-field smoothing on tx,tz (chord over +/-k rows)",
+    "part1_windows": "for a window [i0,i1]: Jacobi Laplacian x_i <- x_i + 0.5*(mean(x_j, j in [i-k,i+k]) - x_i), same for z, iterations times; neighbourhood clamped to the stairs span; x,z rounded 6 dp; tangents recomputed by central difference over [i0-1, i1+1] after each window",
+    "part2_tangent": "after the windows: for every stairs non-riser row i: (tx_i,tz_i) = normalize((x[i+k]-x[i-k], z[i+k]-z[i-k])) (one-sided at the span ends), rounded 6 dp",
+    "tangentSmoothingK": 10,
+    "rounding": "6 decimals",
+    "preserved": [
+      "s (all rows)",
+      "y (all rows)",
+      "lats",
+      "dys",
+      "row count",
+      "boundary-station insertion rule"
+    ],
+    "rationale": "part 1 spreads the sharp corners so the walk band is not overlapped and the Q-09 walker gets through; part 2 rotates the cross-sections onto the chord direction so the ribbon quads are not twisted (and removes the residual fold hits without moving the centreline further).",
+    "notUsed": [
+      "no lats narrowing",
+      "no ramp split",
+      "no threshold change",
+      "no QA change"
+    ]
+  },
+  "windows": [
+    {
+      "cellId": "stairs-01",
+      "fromS": 8351.61,
+      "toS": 8361.68,
+      "rowCount": 19,
+      "k": 5,
+      "iterations": 4,
+      "tangentPad": 1,
+      "role": "fold cluster 8354.25–8356.25 (11 hit samples in the R1 analytic reclassify)"
+    },
+    {
+      "cellId": "stairs-05",
+      "fromS": 8586.39,
+      "toS": 8598.8,
+      "rowCount": 37,
+      "k": 9,
+      "iterations": 4,
+      "tangentPad": 1,
+      "role": "Q09 blocker bujinbuman up @8589; fold cluster 8588.5–8595 (80 hit samples)"
+    },
+    {
+      "cellId": "stairs-05",
+      "fromS": 8602.24,
+      "toS": 8612.93,
+      "rowCount": 32,
+      "k": 7,
+      "iterations": 4,
+      "tangentPad": 1,
+      "role": "fold cluster 8606–8607.5 (6 hit samples)"
+    },
+    {
+      "cellId": "stairs-07",
+      "fromS": 8678.05,
+      "toS": 8687.7,
+      "rowCount": 29,
+      "k": 9,
+      "iterations": 4,
+      "tangentPad": 1,
+      "role": "fold cluster 8681.75–8682.5 (4 hit samples)"
+    },
+    {
+      "cellId": "stairs-10",
+      "fromS": 8855.15,
+      "toS": 8874.75,
+      "rowCount": 61,
+      "k": 7,
+      "iterations": 5,
+      "tangentPad": 1,
+      "role": "Q09 blocker jin up @8860.5; fold clusters 8858.75–8860.5, 8866.25–8868.5, 8870.75–8872 (44 hit samples)"
+    }
+  ],
+  "affectedCells": [
+    "stairs-00",
+    "stairs-01",
+    "stairs-02",
+    "stairs-03",
+    "stairs-04",
+    "stairs-05",
+    "stairs-06",
+    "stairs-07",
+    "stairs-08",
+    "stairs-09",
+    "stairs-10"
+  ],
+  "notes": [
+    "Candidate-only collision repair; confidence designed. Needs owner sign-off before it is recorded as accepted.",
+    "s and y are preserved exactly -> Q-04 groundY values / seams and Q-07g/h ramp-vs-visual / station match are unchanged. x,z move only in the 6 windows (max shift ~1.62 m); tx,tz are re-derived globally (tangent-field smoothing k=8).",
+    "The corridor-profile source is NOT edited: this is the B2 collision candidate layer only (world.v2.b2.json staged bake).",
+    "Q05-G1b fold hits (analytic reclassify, quadDist>=2): 154 -> 0 on stairs. The QA/Havok Q-05 reading and Q-09 outcome are in evidence/b2-q05-g1b-fold-fix.json.",
+    "Result (task-47, v3): Q-05 stairs fold 154 -> 0 (quadDist>=2; analytic + Node Havok reclassify), stairs hits 331 -> 53 (all local); bujinbuman up unlocked (stuck@8589 -> reached); jin up walks to the grid end s=8890.0 grounded .9571 (QA reached threshold 8890.05 unreachable on the 0.25 m grid). Tail centreline untouched; tangent field global k=10. See evidence/b2-q05-g1b-fold-fix.json."
+  ],
+  "result": {
+    "status": "applied to staged bake only (world.v2.b2.json contentHash 3671fb4bea54fc51); canonical world.v2.json untouched (sha 4a950e86…)",
+    "worldContentHash": "3671fb4bea54fc51",
+    "worldStagedSha256": "36a11d663dd115fd79cc30df1f27e2d872e009063bf39937443e5d04836dfa19",
+    "changedRows": 1634,
+    "totalRows": 1634,
+    "maxCenterlineShiftM": 1.6209,
+    "maxShiftAtS": 8591.56,
+    "maxTangentTurnDeg": 40.32,
+    "tangentSmoothingK": 10,
+    "q05StairsHitsBefore": 331,
+    "q05StairsHitsAfter": 53,
+    "q05StairsFoldBefore": 154,
+    "q05StairsFoldAfter": 0,
+    "q05StairsLocalBefore": 174,
+    "q05StairsLocalAfter": 53,
+    "q05TotalHitsBefore": 762,
+    "q05TotalHitsAfter": 484,
+    "q09": {
+      "bujinbumanUp": "stuck@8589 (grounded .9239) -> reached (7714 ticks, .9924)",
+      "jinUp": "stuck@8860.75 -> walks to the last 0.25 m grid sample s=8890.0, grounded .9571; flagged up_not_reached+up_stuck because the QA reach threshold toM-0.05=8890.05 is unreachable on the 0.25 m grid (fixture boundary blocker)",
+      "manUp": ".9918 reached",
+      "passCountBefore": 13,
+      "passCountAfter": 13,
+      "upPassCountBefore": 1,
+      "upPassCountAfter": 2
+    },
+    "otherQa": {
+      "q01": true,
+      "q04": true,
+      "q06": true,
+      "q07": true,
+      "q08": true,
+      "q10": true
+    },
+    "railBandReclip": {
+      "clipped": 7,
+      "conflicts": 34,
+      "dropped": 0,
+      "perCell": {
+        "stairs-05": 4,
+        "stairs-07": 1,
+        "stairs-10": 2
+      }
+    },
+    "determinism": {
+      "contentHashRun1": "3671fb4bea54fc51",
+      "contentHashRun2": "3671fb4bea54fc51",
+      "docsEqual": true
+    },
+    "evidence": "evidence/b2-q05-g1b-fold-fix.json; evidence/b2-q05-g1b-q05-classify.json; evidence/b2-q05-g1b-determinism.json"
+  }
+}

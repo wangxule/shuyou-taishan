@@ -1,0 +1,527 @@
+{
+  "schemaVersion": "landmark-manifest-1",
+  "generatedAt": "2026-12-20T05:56:03.443Z",
+  "generatedBy": "scripts/landmark-import-batch2.mjs",
+  "id": "doumugong",
+  "stationId": "doumugong",
+  "order": 7,
+  "name": "斗母宫",
+  "nameEn": "Doumu Palace",
+  "englishName": "Doumu Palace",
+  "type": "宫观",
+  "chapter": "红门幽境",
+  "area": "红门幽境",
+  "s": 3174.9731,
+  "status": "ready",
+  "audioZoneId": "audio.doumugong",
+  "refs": {
+    "visual": "doumugong",
+    "collision": "doumugong",
+    "navigation": "doumugong",
+    "gameplay": "doumugong",
+    "audio": "doumugong"
+  },
+  "anchor": {
+    "x": -735.25,
+    "y": 380,
+    "z": -2923.02,
+    "yawDeg": 0,
+    "elevationM": 380,
+    "source": "inventory:anchor(=legacy-manifest-anchor)"
+  },
+  "stationAnchor": {
+    "s": 3174.9731,
+    "x": -745.79,
+    "y": 381.09815,
+    "z": -2918.69,
+    "elevationM": 380,
+    "yawDeg": 202.333,
+    "tx": -0.379,
+    "tz": -0.925,
+    "fullProfileRowIndex": 3181,
+    "fullProfileRowS": 3180.249,
+    "distanceToAnchorM": 11.395,
+    "insideWorldBounds": true,
+    "source": "world-src/route-stations.json station.s -> public/data/generated/full-profile.json (interpolated)",
+    "routeStationXZ": [
+      -745.79,
+      -2918.69
+    ],
+    "routeStationSnapDistM": 11.4,
+    "routeStationXZAgreementM": 0,
+    "routeStationNote": "无 candidate 改线，offsetCurrentM 0.00 m；snap 11.4 m。旧 route_km 等比放大在此站误差最大（+617.5 m），说明 route_km 不可按比例换算。"
+  },
+  "navigation": {
+    "stationId": "doumugong",
+    "routeId": "full",
+    "s": 3174.9731,
+    "entry": [
+      -745.79,
+      381.09815,
+      -2918.69
+    ],
+    "entryNodeId": 9544,
+    "entryNodeS": 3174.475,
+    "entryNodeDistanceM": 0.532
+  },
+  "bounds": {
+    "min": [
+      -746.54,
+      375.74,
+      -2989.45
+    ],
+    "max": [
+      -672.58,
+      397.06,
+      -2877.43
+    ],
+    "center": [
+      -709.56,
+      386.4,
+      -2933.44
+    ],
+    "radiusM": 67.96,
+    "basis": "W49 site-first shifted LOD0 bbox (world coords)"
+  },
+  "boundsLocal": {
+    "min": [
+      -36.638,
+      -4.259,
+      -56.02
+    ],
+    "max": [
+      37.5,
+      17.063,
+      57
+    ]
+  },
+  "dimensionsM": [
+    74.14,
+    21.32,
+    113.02
+  ],
+  "lods": {
+    "lod0": {
+      "state": "ready",
+      "url": "landmarks/doumugong/lod0.glb",
+      "bytes": 21306036,
+      "triangles": 133050,
+      "sha256": "eb14070729f6a963",
+      "sha256Full": "eb14070729f6a9634819451b26cbf2370f527ef10d4060594ba74d25b6ff4697",
+      "worldBaked": true,
+      "source": "legacy public/v2/world/doumugong.lod0.glb (byte-identical copy)"
+    },
+    "lod1": {
+      "state": "ready",
+      "url": "landmarks/doumugong/lod1.glb",
+      "bytes": 718196,
+      "triangles": 6636,
+      "sha256": "f8a48ac4fb8fbc8d",
+      "sha256Full": "f8a48ac4fb8fbc8dd256431df513afb9722d9ab46df19e45b1f7250f919b0ef3",
+      "worldBaked": true,
+      "source": "legacy public/v2/world/doumugong.lod1.glb (byte-identical copy)"
+    },
+    "hlod": {
+      "state": "ready",
+      "url": "landmarks/doumugong/hlod.glb",
+      "bytes": 310712,
+      "triangles": 1842,
+      "sha256": "d3bfd92acb5a84e4",
+      "sha256Full": "d3bfd92acb5a84e49483a92b977b75e0da7501285c78d8a65dd98900f934ff88",
+      "worldBaked": true,
+      "kind": "hlod-vertex-cluster-massing",
+      "sourceLod": "lod1",
+      "cellM": 0.6,
+      "clusters": 1345,
+      "vertexColors": true,
+      "textures": 0,
+      "source": "scripts/pano-hlod-batch.mjs — 3D vertex clustering of the LOD1 vertex-colour proxy, per-face average vertex colour",
+      "note": "Far-distance massing proxy only (0.6 m cells; blocky). Built from the LOD1 proxy (single material + COLOR_0) rather than the full LOD0, because LOD0-level clustering leaves sparse floating triangles. Not loaded by the current landmarkRuntime (it loads lod0/lod1 only) — HLOD is contract/budget-complete, runtime wiring pending."
+    }
+  },
+  "collision": {
+    "state": "ready",
+    "url": "landmarks/doumugong/collision.json",
+    "bytes": 3109549,
+    "sha256": "7c9121e668d0804c",
+    "sha256Full": "7c9121e668d0804cb965e1386bb0fe03a1687b8453cb501ff869493f1da22fa9",
+    "schemaVersion": "collider-proxy-v1",
+    "note": "W8 walkable collision (Daimiao-style, 2026-12-20): structure shell trimesh from world-baked lod0 (non-vegetation, area >= 0.02 m2, ground rect, vertical band -1.0..+4.5 m) + ground terrace trimesh + boundary walls + tree trunk cylinders (vegetation clusters). P1 2m any-top obstacle boxes removed. ESTIMATED, not surveyed.",
+    "ground": {
+      "kind": "route-following-heightfield-terrace",
+      "method": "h(x,z) = y of nearest full-profile centreline point (window-limited); 2 m grid trimesh",
+      "rect": [
+        -775.156,
+        -670.58,
+        -2991.45,
+        -2875.43
+      ],
+      "sRange": [
+        3149.973,
+        3199.973
+      ],
+      "cluster": "doumugong",
+      "grid": [
+        43,
+        48
+      ],
+      "gridStepM": 2.5,
+      "triangles": 3948,
+      "groundProxies": 3,
+      "boundaryWalls": 70,
+      "gapHalfM": 4.5,
+      "wallUpM": 3,
+      "wallThicknessM": 0.3,
+      "corridorClampD": 5,
+      "corridorClampMarginM": 0.2,
+      "clampedVerts": 202,
+      "note": "estimated walkable terrace following route elevation, corridor-clamped below the route ramp; boundary walls stop walking off the edge; not surveyed"
+    },
+    "shell": {
+      "kind": "landmark-structure-shell-trimesh",
+      "source": "lod0",
+      "triangles": 15116,
+      "proxies": 8,
+      "areaMinM2": 0.02,
+      "bandDownM": 1,
+      "bandUpM": 4.5,
+      "vegetationExcluded": true,
+      "treeTrunkColliders": 27,
+      "excludedNodesByRegex": "/(vegetation|foliage|leafcard|needle|pine|shrub|trunk|cypress|tree|bamboo|flower|grass|herb)/i"
+    }
+  },
+  "views": [
+    {
+      "id": "arrival",
+      "role": "arrival",
+      "name": "到站视角 · 斗母宫·三进院落全景（西南俯瞰）（精选旧站机位）",
+      "position": [
+        -766.25,
+        405,
+        -2877.02
+      ],
+      "lookAt": [
+        -734.65,
+        382.2,
+        -2922.02
+      ],
+      "fovDeg": 46,
+      "source": "curated legacy layout.cameras[overview] via anchor+yaw (== legacy manifest camerasWorld)",
+      "derivation": {
+        "arrivalCameraId": "overview",
+        "stationDerivedEye": {
+          "s": 3180.74679,
+          "x": -745.79,
+          "y": 381.66,
+          "z": -2918.69,
+          "lookAt": [
+            -745.85,
+            382.2,
+            -2914.12
+          ],
+          "fovDeg": 55,
+          "eyeHeightM": 1.65
+        },
+        "reason": "P1 batch2 curated-arrival policy (same as batch1): the arrival view is a curated legacy world camera from the legacy manifest camerasWorld; the station-derived eye point is recorded as derivation.stationDerivedEye only (not used as the arrival camera)."
+      }
+    },
+    {
+      "id": "hero",
+      "role": "hero",
+      "name": "斗母宫·西山门与香炉（人视）",
+      "position": [
+        -755.85,
+        382.7,
+        -2908.72
+      ],
+      "lookAt": [
+        -745.85,
+        382.2,
+        -2914.12
+      ],
+      "fovDeg": 55,
+      "source": "legacy layout.cameras[hero] via anchor+yaw (== legacy manifest camerasWorld)"
+    }
+  ],
+  "lod0DistanceM": 71,
+  "lod0DistanceReason": "wide/long site: arrival/station point are 60.84/11.39 m from anchor; LOD0 floor = ceil(max+10) so the detailed model shows at authored views (max(global setting, this))",
+  "legacyViews": [
+    {
+      "id": "hero",
+      "name": "斗母宫·西山门与香炉（人视）",
+      "position": [
+        -755.85,
+        382.7,
+        -2908.72
+      ],
+      "lookAt": [
+        -745.85,
+        382.2,
+        -2914.12
+      ],
+      "fovDeg": 55,
+      "source": "legacy layout.cameras via anchor+yaw (== camerasWorld)"
+    },
+    {
+      "id": "overview",
+      "name": "斗母宫·三进院落全景（西南俯瞰）",
+      "position": [
+        -766.25,
+        405,
+        -2877.02
+      ],
+      "lookAt": [
+        -734.65,
+        382.2,
+        -2922.02
+      ],
+      "fovDeg": 46,
+      "source": "legacy layout.cameras via anchor+yaw (== camerasWorld)"
+    },
+    {
+      "id": "detail",
+      "name": "斗母宫·山门匾额与铜香炉",
+      "position": [
+        -751.15,
+        383,
+        -2910.52
+      ],
+      "lookAt": [
+        -745.45,
+        382.5,
+        -2914.42
+      ],
+      "fovDeg": 55,
+      "source": "legacy layout.cameras via anchor+yaw (== camerasWorld)"
+    },
+    {
+      "id": "mainhall",
+      "name": "斗母殿·中院正殿",
+      "position": [
+        -741.85,
+        383.5,
+        -2916.82
+      ],
+      "lookAt": [
+        -731.85,
+        383,
+        -2915.02
+      ],
+      "fovDeg": 55,
+      "source": "legacy layout.cameras via anchor+yaw (== camerasWorld)"
+    },
+    {
+      "id": "northcourt",
+      "name": "北院·听泉山房与观音堂",
+      "position": [
+        -732.45,
+        384.6,
+        -2936.52
+      ],
+      "lookAt": [
+        -729.05,
+        382.2,
+        -2953.02
+      ],
+      "fovDeg": 55,
+      "source": "legacy layout.cameras via anchor+yaw (== camerasWorld)"
+    }
+  ],
+  "suggestedViewIds": [
+    "arrival",
+    "hero",
+    "detail",
+    "mainhall",
+    "northcourt"
+  ],
+  "tourExtraViewIds": [
+    "detail",
+    "mainhall",
+    "northcourt"
+  ],
+  "gameplay": {
+    "stampId": "stamp.d.doumugong",
+    "stopId": "int.d.doumugong.stop",
+    "storyId": "codex.d.station.doumugong",
+    "sealInteractionId": "int.d.doumugong.seal",
+    "stopDialogueId": "dlg.d.doumugong.stop",
+    "regionId": "region.d.doumugong",
+    "stageId": "stage.dmain.doumugong",
+    "questId": "dmain.ch2.hongmen",
+    "dialogueIds": [
+      "dlg.d.doumugong.stop"
+    ],
+    "designLevel": true
+  },
+  "source": {
+    "inventoryId": "doumugong",
+    "legacyHotspotId": "doumugong",
+    "origin": "legacy site read-only import: public/v2/models/landmarks/doumugong.glb (local coords) -> world-src/landmarks/doumugong/source.glb; world LOD0/LOD1 copied byte-identically from legacy public/v2/world; anchor = legacy manifest anchor {\"x\":-735.25,\"y\":380,\"z\":-2923.02,\"yawDeg\":0,\"elevationM\":380,\"source\":\"inventory:anchor(=legacy-manifest-anchor)\"}",
+    "inventoryPath": "world-src/panorama/landmark-inventory.json",
+    "inventoryState": "ready",
+    "inventoryStateReasons": [],
+    "legacyPlacement": "public/v2/data/world-placement.json#stops.doumugong",
+    "legacyLayout": "public/v2/layout/doumugong.json",
+    "legacyManifest": "public/v2/world/manifest.json#stops[id=doumugong]",
+    "legacyModelPath": "public/v2/models/landmarks/doumugong.glb",
+    "legacyModelBytes": 19317956,
+    "legacyModelSha256": "7d954c49847590df6f7c496702be736cf6238db89f9fb544664ea5a96ba41954",
+    "legacyLod0Path": "public/v2/world/doumugong.lod0.glb",
+    "legacyLod1Path": "public/v2/world/doumugong.lod1.glb",
+    "ownerZone": "doumugong",
+    "aliasOf": null,
+    "importedSource": "world-src/landmarks/doumugong/source.glb",
+    "importScript": "scripts/landmark-import-batch2.mjs",
+    "readOnlyLegacy": true,
+    "generatedAt": "2026-12-20T05:56:03.443Z"
+  },
+  "license": {
+    "declared": "MIT",
+    "scope": "project-original procedural model + embedded procedural textures",
+    "evidence": [
+      "../LICENSE (MIT, Copyright (c) 2026 wangxule)",
+      "../docs/CREDITS.md §1: models/** = 本项目自建/程序生成 → MIT",
+      "legacy layout notes: 模型为程序化 bpy 生成，无外部模型/贴图"
+    ],
+    "status": "claimed-not-legally-reviewed — legacy docs claim MIT; re-verify before public release",
+    "thirdParty": "legacy reference photos are NOT part of the imported GLB and were not copied"
+  },
+  "anchorDecision": {
+    "anchorSource": "legacy world manifest anchor (== inventory anchor)",
+    "anchor": {
+      "x": -735.25,
+      "y": 380,
+      "z": -2923.02,
+      "yawDeg": 0,
+      "elevationM": 380,
+      "source": "inventory:anchor(=legacy-manifest-anchor)"
+    },
+    "placementAnchor": {
+      "x": -735.25,
+      "z": -2923.02,
+      "baseElevationM": 380,
+      "yawDeg": 0
+    },
+    "anchorMatchesPlacement": true,
+    "stationS": 3180.74679,
+    "stationPoint": [
+      -745.79,
+      381.09815,
+      -2918.69
+    ],
+    "stationAnchorDistanceM": 11.395,
+    "policy": "anchor = model placement anchor (NOT the station s point); stationAnchor is the current full-profile point at s and is used for the arrival eye.",
+    "note": "s is the post-P2 (task-98) arc-length value (+33.691069 for stations downstream of daimiao); no M9 warp applies to this station."
+  },
+  "anchorProvenance": {
+    "legacyManifestAnchor": null,
+    "placementAnchor": {
+      "x": -735.25,
+      "z": -2923.02,
+      "baseElevationM": 380,
+      "yawDeg": 0
+    },
+    "currentStationS": 3180.74679,
+    "currentStationPoint": [
+      -745.79,
+      381.09815,
+      -2918.69
+    ],
+    "distanceAnchorToStationM": 11.395,
+    "stationInsideWorldBounds": true,
+    "note": "anchor unchanged from legacy placement; stationAnchor recomputed from post-P2 full-profile"
+  },
+  "budget": {
+    "targets": {
+      "lod0TrisMax": 200000,
+      "lod1TrisMax": 30000,
+      "hlodTrisMax": 2000,
+      "textureMaxDim": 2048
+    },
+    "actual": {
+      "lod0Triangles": 133050,
+      "lod1Triangles": 6636,
+      "hlodTriangles": 1842,
+      "textureMaxDimension": 1024,
+      "lod0Bytes": 18367504,
+      "lod1Bytes": 558924,
+      "collisionBytes": 3109549,
+      "obstacleBoxes": 0,
+      "imageBytes": 9560365,
+      "hlodBytes": 244264,
+      "groundProxies": 3,
+      "boundaryWalls": 70,
+      "structureShellProxies": 8,
+      "structureShellTriangles": 15116,
+      "treeTrunkColliders": 27
+    },
+    "violations": [],
+    "before": {
+      "status": "partial",
+      "lod0": {
+        "state": "ready",
+        "url": "landmarks/doumugong/lod0.glb",
+        "bytes": 18367504,
+        "triangles": 133050,
+        "sha256": "db3dd449c7c40c7d",
+        "sha256Full": "db3dd449c7c40c7debe31cd011d722eeb7fb4753484559bd5b36d5ce8c700e60",
+        "worldBaked": true,
+        "source": "legacy public/v2/world/doumugong.lod0.glb (byte-identical copy)"
+      },
+      "hlod": {
+        "state": "missing",
+        "url": null,
+        "bytes": null,
+        "triangles": null,
+        "sha256": null,
+        "sha256Full": null
+      }
+    },
+    "note": "task-103 (2026-12-20): HLOD 0 -> 1842 tris (<=2k, cellM 0.6) via scripts/pano-hlod-batch.mjs; LOD0 unchanged (133050 tris). budget.actual textureMaxDimension now measured (1024). Remaining violations: none."
+  },
+  "validation": {
+    "evidence": "evidence/panorama-p1-batch2-audit.json",
+    "ok": true,
+    "checks": null,
+    "failed": 0
+  },
+  "notes": [
+    "P1 batch2 import (task-102): legacy source copied byte-identically; legacy world-baked LOD0/LOD1 copied byte-identically; anchor transform validated against LOD0 bbox.",
+    "s = 3180.74679 is the post-P2 (task-98 arc-length reindex) station value; stationAnchor is sampled from the current full-profile at that s.",
+    "status=partial: lod0/lod1 ready; hlod missing; collision = estimated structure obstacle boxes (no ground slab).",
+    "views[] = arrival + hero (contract); legacyViews = all 5 legacy layout cameras transformed via anchor; tourExtraViewIds adds curated legacy views to the guided tour.",
+    "anchor.y === anchor.elevationM (world y is elevation); anchor is the model placement anchor, not stationAnchor.",
+    "task-103 LOD/HLOD batch (2026-12-20): hlod.glb added (hlod-vertex-cluster-massing from LOD1 proxy, 1842 tris, cellM 0.6, 244264 B, sha256 5feff00f26d4179f); status partial -> ready. Remaining budget: none. report docs/plans/PANORAMA-LOD-HLOD.md; evidence/pano-hlod-batch/.",
+    "task-105 P2 ground (2026-12-20): estimated nearest-centreline heightfield terrace (rect [-775.156, -670.58, -2991.45, -2875.43], grid 43x48 @ ~2 m, 3948 tris) + 70 convex boundary walls (4.5 m route gap zones); cluster doumugong. Leaving the route lands on this terrace at route elevation; perimeter walls stop walking off the edge. Not surveyed. See docs/plans/PANORAMA-P2-GROUND.md.",
+    "task-109 rim fix: corridor clamp — grid vertices within 5 m of the route centreline capped to min(centreline y within D) - 0.2 m (202 verts), so the terrace never sits above the route ramp; fixes capsule stalls at s≈8040/8326/8472."
+  ],
+  "collisionSummary": {
+    "X0": -776,
+    "Z0": -2984,
+    "X1": -694,
+    "Z1": -2864,
+    "nx": 41,
+    "nz": 60,
+    "blockAbove": 380.8,
+    "blockAboveOffset": 0.8,
+    "trianglesTotal": 94254,
+    "trianglesAboveThreshold": 76889,
+    "blockedRaw": 927,
+    "carved": 105,
+    "blockedAfter": 822,
+    "obstacles": 104,
+    "proxies": 104,
+    "minRouteY": 374.15,
+    "bottom": 372.15,
+    "sRange": [
+      3119.20729351431,
+      3256.2580575756792
+    ],
+    "w8Shell": {
+      "triangles": 15116,
+      "proxies": 8,
+      "treeTrunks": 27,
+      "droppedObstacleBoxes": 0
+    }
+  }
+}

@@ -1,0 +1,566 @@
+{
+  "$comment": "DESIGN-LEVEL TEST CONTENT (设计级测试内容，非正式文案 / 非测绘实测): C vertical slice task-62. Data-only gameplay content tied to the street route (s 1652.6..1897.5). Placement s-values are design estimates around 关帝庙 / 茶肆 / 一天门坊 / 红门宫, not surveyed anchors. All copy here is placeholder design-level text, not production script.",
+  "items": [
+    {
+      "id": "item.cslice.stampbook",
+      "name": "通关文牒（设计级）",
+      "description": "红门街市沿街盖印的折页。设计级测试道具。",
+      "category": "quest"
+    },
+    {
+      "id": "item.cslice.tea",
+      "name": "女儿茶（设计级）",
+      "description": "泰山向阳坡的一芽一叶；此处为设计级测试道具。",
+      "category": "consumable"
+    },
+    {
+      "id": "item.cslice.postcard",
+      "name": "红门明信片（设计级）",
+      "description": "印着红门宫山门的明信片。设计级测试道具。",
+      "category": "souvenir"
+    }
+  ],
+  "codex": [
+    {
+      "id": "codex.cslice.guanmiao",
+      "name": "关帝庙（设计级）",
+      "description": "设计级图鉴条目：关帝庙位于泰山南麓，是登山御道的起点之一。",
+      "category": "place"
+    },
+    {
+      "id": "codex.cslice.hongmen",
+      "name": "红门宫（设计级）",
+      "description": "设计级图鉴条目：红门宫在一天门之上，是红门街市的标志。",
+      "category": "place"
+    },
+    {
+      "id": "codex.cslice.tea",
+      "name": "泰山女儿茶（设计级）",
+      "description": "设计级图鉴条目：泰山向阳坡出产的女儿茶，一芽一叶。",
+      "category": "culture"
+    },
+    {
+      "id": "codex.cslice.firstseal",
+      "name": "红门初印（设计级）",
+      "description": "设计级图鉴条目：两枚印章集齐，山门试印完成。",
+      "category": "collection"
+    }
+  ],
+  "stamps": [
+    {
+      "id": "stamp.cslice.guanmiao",
+      "name": "关帝庙印（设计级）",
+      "stationId": "station.cslice.guanmiao",
+      "s": 1667,
+      "codexId": "codex.cslice.guanmiao",
+      "description": "设计级印章：关帝庙印台。"
+    },
+    {
+      "id": "stamp.cslice.hongmen",
+      "name": "红门宫印（设计级）",
+      "stationId": "station.cslice.hongmen",
+      "s": 1876.5,
+      "codexId": "codex.cslice.hongmen",
+      "description": "设计级印章：红门宫印台。"
+    }
+  ],
+  "regions": [
+    {
+      "id": "station.cslice.yitianmen",
+      "label": "一天门坊（设计级）",
+      "s": 1869.4,
+      "radiusM": 10
+    }
+  ],
+  "quests": [
+    {
+      "id": "cslice.main.first_seal",
+      "title": "红门初印",
+      "chapter": "序章 · 山门试印（设计级）",
+      "description": "向关帝庙守门人问路，在殿前印台盖下第一枚印，再走到一天门坊与红门宫。",
+      "autoStart": true,
+      "onStart": [
+        {
+          "type": "giveItem",
+          "id": "item.cslice.stampbook",
+          "count": 1
+        }
+      ],
+      "stages": [
+        {
+          "id": "stage.ask",
+          "title": "山门问路",
+          "objectives": [
+            {
+              "id": "o.ask.gatekeeper",
+              "kind": "talk",
+              "target": "npc.cslice.gatekeeper",
+              "description": "向关帝庙守门人问路"
+            },
+            {
+              "id": "o.stamp.guanmiao",
+              "kind": "interact",
+              "target": "int.cslice.guanmiao.stamp",
+              "description": "在关帝庙印台盖下第一枚印"
+            }
+          ],
+          "onComplete": [
+            {
+              "type": "setFlag",
+              "id": "cslice.ask.done"
+            }
+          ]
+        },
+        {
+          "id": "stage.market",
+          "title": "红门寻印",
+          "objectives": [
+            {
+              "id": "o.reach.yitianmen",
+              "kind": "reach",
+              "target": "station.cslice.yitianmen",
+              "description": "走到一天门坊前"
+            },
+            {
+              "id": "o.stamp.hongmen",
+              "kind": "interact",
+              "target": "int.cslice.hongmen.stamp",
+              "description": "在红门宫印台盖下红门宫印"
+            }
+          ],
+          "onEnter": [
+            {
+              "type": "setFlag",
+              "id": "cslice.market.entered"
+            },
+            {
+              "type": "setFlag",
+              "id": "cslice.side.tea.available"
+            }
+          ],
+          "onComplete": [
+            {
+              "type": "giveItem",
+              "id": "item.cslice.postcard",
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "onComplete": [
+        {
+          "type": "setFlag",
+          "id": "cslice.main.done"
+        },
+        {
+          "type": "addCounter",
+          "id": "cslice.main.completions",
+          "count": 1
+        },
+        {
+          "type": "unlockCodex",
+          "id": "codex.cslice.firstseal"
+        }
+      ]
+    },
+    {
+      "id": "cslice.side.tea",
+      "title": "一壶女儿茶",
+      "chapter": "支线 · 茶肆托付（设计级）",
+      "description": "替茶肆老板把一壶女儿茶送到一天门坊的货郎手里。",
+      "onStart": [
+        {
+          "type": "setFlag",
+          "id": "cslice.side.tea.accepted"
+        }
+      ],
+      "stages": [
+        {
+          "id": "stage.take_tea",
+          "title": "接过茶壶",
+          "objectives": [
+            {
+              "id": "o.side.collect.tea",
+              "kind": "collect",
+              "target": "item.cslice.tea",
+              "count": 1,
+              "description": "从茶肆老板手中接过女儿茶"
+            }
+          ],
+          "onEnter": [
+            {
+              "type": "setFlag",
+              "id": "cslice.side.tea.entered"
+            }
+          ],
+          "onComplete": [
+            {
+              "type": "setFlag",
+              "id": "cslice.tea.inhand"
+            }
+          ]
+        },
+        {
+          "id": "stage.deliver",
+          "title": "送茶",
+          "objectives": [
+            {
+              "id": "o.side.porter",
+              "kind": "talk",
+              "target": "npc.cslice.porter",
+              "description": "把女儿茶交给一天门货郎"
+            }
+          ],
+          "onComplete": [
+            {
+              "type": "unlockCodex",
+              "id": "codex.cslice.tea"
+            },
+            {
+              "type": "giveItem",
+              "id": "item.cslice.postcard",
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "onComplete": [
+        {
+          "type": "setFlag",
+          "id": "cslice.side.tea.done"
+        },
+        {
+          "type": "addCounter",
+          "id": "cslice.side.tea.completions",
+          "count": 1
+        }
+      ]
+    }
+  ],
+  "dialogues": [
+    {
+      "id": "dlg.cslice.gatekeeper",
+      "start": "greet",
+      "npc": "npc.cslice.gatekeeper",
+      "onEnd": [
+        {
+          "type": "addCounter",
+          "id": "cslice.talk.gatekeeper",
+          "count": 1
+        }
+      ],
+      "nodes": [
+        {
+          "id": "greet",
+          "speaker": "关帝庙守门人",
+          "text": "客官请了。上山之前，可先到殿前印台盖一枚关帝庙的印，讨个彩头。",
+          "choices": [
+            {
+              "id": "ask_way",
+              "text": "上山怎么走？",
+              "next": "way"
+            },
+            {
+              "id": "ask_stamp",
+              "text": "印台在何处？",
+              "conditions": [
+                {
+                  "type": "item",
+                  "id": "item.cslice.stampbook",
+                  "min": 1
+                }
+              ],
+              "hint": "先领通关文牒",
+              "next": "stamp_info"
+            },
+            {
+              "id": "leave",
+              "text": "告辞。"
+            }
+          ]
+        },
+        {
+          "id": "way",
+          "speaker": "关帝庙守门人",
+          "text": "出庙门沿御道向东，过一天门坊，便到红门宫。街市上茶肆、货摊一应俱全。",
+          "next": "way_more"
+        },
+        {
+          "id": "way_more",
+          "speaker": "关帝庙守门人",
+          "text": "走到红门宫，也莫忘再盖一枚印。两枚印齐了，才算开了山门。",
+          "next": "greet"
+        },
+        {
+          "id": "stamp_info",
+          "speaker": "关帝庙守门人",
+          "text": "文牒带好。殿前石台便是盖印处，走近按 G 即可。",
+          "next": "greet"
+        }
+      ]
+    },
+    {
+      "id": "dlg.cslice.tea",
+      "start": "root",
+      "npc": "npc.cslice.tea",
+      "onEnd": [
+        {
+          "type": "addCounter",
+          "id": "cslice.talk.tea",
+          "count": 1
+        }
+      ],
+      "nodes": [
+        {
+          "id": "root",
+          "speaker": "茶肆老板",
+          "text": "上山路远，喝碗热茶再走？",
+          "choices": [
+            {
+              "id": "buy_tea",
+              "text": "来一碗女儿茶。",
+              "effects": [
+                {
+                  "type": "giveItem",
+                  "id": "item.cslice.tea",
+                  "count": 1
+                }
+              ],
+              "next": "served"
+            },
+            {
+              "id": "accept_side",
+              "text": "老板，可有要帮忙的？",
+              "conditions": [
+                {
+                  "type": "flag",
+                  "id": "cslice.ask.done"
+                },
+                {
+                  "type": "quest",
+                  "questId": "cslice.side.tea",
+                  "status": "notStarted"
+                }
+              ],
+              "hint": "先向守门人问过路",
+              "effects": [
+                {
+                  "type": "startQuest",
+                  "questId": "cslice.side.tea"
+                },
+                {
+                  "type": "giveItem",
+                  "id": "item.cslice.tea",
+                  "count": 1
+                }
+              ],
+              "next": "side_offer"
+            },
+            {
+              "id": "ask_lore",
+              "text": "这茶有什么讲究？",
+              "next": "lore"
+            },
+            {
+              "id": "leave",
+              "text": "改日再来。"
+            }
+          ]
+        },
+        {
+          "id": "served",
+          "speaker": "茶肆老板",
+          "text": "茶给您续在竹筒里，路上慢慢喝。",
+          "next": "root"
+        },
+        {
+          "id": "side_offer",
+          "speaker": "茶肆老板",
+          "text": "帮我把这壶女儿茶送到一天门坊的货郎手里，可好？",
+          "next": "root"
+        },
+        {
+          "id": "lore",
+          "speaker": "茶肆老板",
+          "text": "女儿茶采自泰山向阳坡，一芽一叶，回甘最久。",
+          "next": "root"
+        }
+      ]
+    },
+    {
+      "id": "dlg.cslice.porter",
+      "start": "greet",
+      "npc": "npc.cslice.porter",
+      "onEnd": [
+        {
+          "type": "addCounter",
+          "id": "cslice.talk.porter",
+          "count": 1
+        }
+      ],
+      "nodes": [
+        {
+          "id": "greet",
+          "speaker": "一天门货郎",
+          "text": "这位客官，是茶肆老板托你来的？",
+          "choices": [
+            {
+              "id": "deliver",
+              "text": "正是，茶给您送到了。",
+              "conditions": [
+                {
+                  "type": "item",
+                  "id": "item.cslice.tea",
+                  "min": 1
+                }
+              ],
+              "hint": "身上没有女儿茶",
+              "effects": [
+                {
+                  "type": "takeItem",
+                  "id": "item.cslice.tea",
+                  "count": 1
+                },
+                {
+                  "type": "setFlag",
+                  "id": "cslice.porter.received"
+                }
+              ],
+              "next": "received"
+            },
+            {
+              "id": "later",
+              "text": "还没准备好。"
+            }
+          ]
+        },
+        {
+          "id": "received",
+          "speaker": "一天门货郎",
+          "text": "好茶！替我谢过老板。",
+          "next": "farewell"
+        },
+        {
+          "id": "farewell",
+          "speaker": "一天门货郎",
+          "text": "上山路滑，慢些走。"
+        }
+      ]
+    }
+  ],
+  "interactions": [
+    {
+      "id": "int.cslice.gatekeeper.talk",
+      "kind": "talk",
+      "label": "关帝庙守门人",
+      "prompt": "交谈",
+      "s": 1660,
+      "radiusM": 3,
+      "dialogue": "dlg.cslice.gatekeeper"
+    },
+    {
+      "id": "int.cslice.guanmiao.stamp",
+      "kind": "stamp",
+      "label": "关帝庙印台",
+      "prompt": "盖印",
+      "s": 1667,
+      "radiusM": 2.5,
+      "conditions": [
+        {
+          "type": "item",
+          "id": "item.cslice.stampbook",
+          "min": 1
+        }
+      ],
+      "disabledHint": "先向守门人领取通关文牒",
+      "effects": [
+        {
+          "type": "addStamp",
+          "id": "stamp.cslice.guanmiao"
+        },
+        {
+          "type": "unlockCodex",
+          "id": "codex.cslice.guanmiao"
+        }
+      ],
+      "once": true
+    },
+    {
+      "id": "int.cslice.tea.talk",
+      "kind": "talk",
+      "label": "茶肆老板",
+      "prompt": "交谈",
+      "s": 1790,
+      "radiusM": 3.5,
+      "conditions": [
+        {
+          "type": "quest",
+          "questId": "cslice.main.first_seal",
+          "status": "active",
+          "minStage": 1
+        }
+      ],
+      "disabledHint": "先向守门人问路、盖好关帝庙印",
+      "dialogue": "dlg.cslice.tea"
+    },
+    {
+      "id": "int.cslice.porter.talk",
+      "kind": "talk",
+      "label": "一天门货郎",
+      "prompt": "交谈",
+      "s": 1862,
+      "radiusM": 2.5,
+      "conditions": [
+        {
+          "type": "quest",
+          "questId": "cslice.side.tea",
+          "status": "active"
+        }
+      ],
+      "disabledHint": "先接下茶肆老板的托付",
+      "dialogue": "dlg.cslice.porter"
+    },
+    {
+      "id": "int.cslice.yitianmen.view",
+      "kind": "inspect",
+      "label": "一天门坊",
+      "prompt": "仰望",
+      "s": 1869.4,
+      "radiusM": 3.5,
+      "cooldownSec": 20,
+      "effects": [
+        {
+          "type": "addCounter",
+          "id": "cslice.yitianmen.viewed",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "int.cslice.hongmen.stamp",
+      "kind": "stamp",
+      "label": "红门宫印台",
+      "prompt": "盖印",
+      "s": 1876.5,
+      "radiusM": 2.5,
+      "conditions": [
+        {
+          "type": "stamp",
+          "id": "stamp.cslice.guanmiao"
+        }
+      ],
+      "disabledHint": "先到关帝庙印台盖印",
+      "effects": [
+        {
+          "type": "addStamp",
+          "id": "stamp.cslice.hongmen"
+        },
+        {
+          "type": "unlockCodex",
+          "id": "codex.cslice.hongmen"
+        }
+      ],
+      "once": true
+    }
+  ]
+}

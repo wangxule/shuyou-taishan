@@ -1,0 +1,209 @@
+{
+  "$comment": "DESIGN-LEVEL TEST CONTENT (设计级测试内容，非正式文案 / 非测绘实测): C 阶段延伸接线 task-65 — timeWeather + shop/wallet. This file ADDS to (never edits) world-src/gameplay/c-street-slice.content.json (task-62). s anchors are design estimates on the street arc-length axis (1652.6..1897.5), not surveyed anchors. All names/prices/quest copy are placeholder design-level test data, not production content.",
+  "walletInitial": {
+    "coin": 30,
+    "token": 2
+  },
+  "gameplay": {
+    "items": [
+      {
+        "id": "item.cslice.cake",
+        "name": "晨间素饼（设计级）",
+        "description": "晨市摊现烙的素饼。设计级测试道具。",
+        "category": "consumable"
+      },
+      {
+        "id": "item.cslice.gingertea",
+        "name": "热姜茶（设计级）",
+        "description": "雨雪天暖身的热姜茶。设计级测试道具。",
+        "category": "consumable"
+      },
+      {
+        "id": "item.cslice.incense",
+        "name": "红门香（设计级）",
+        "description": "红门香火铺的一束线香。设计级测试道具。",
+        "category": "souvenir"
+      }
+    ],
+    "codex": [
+      {
+        "id": "codex.cslice.market",
+        "name": "红门晨市（设计级）",
+        "description": "设计级图鉴条目：红门街市清晨的早市与素饼。",
+        "category": "culture"
+      },
+      {
+        "id": "codex.cslice.incense",
+        "name": "红门香火（设计级）",
+        "description": "设计级图鉴条目：红门宫前的香火铺与线香。",
+        "category": "culture"
+      }
+    ],
+    "quests": [
+      {
+        "id": "cslice.side.market",
+        "title": "晨市尝鲜",
+        "chapter": "支线 · 晨市一尝（设计级）",
+        "description": "在红门晨市摊买一块晨间素饼，尝尝红门街市的早味。",
+        "autoStart": true,
+        "stages": [
+          {
+            "id": "stage.buy_cake",
+            "title": "买一块晨间素饼",
+            "objectives": [
+              {
+                "id": "o.market.cake",
+                "kind": "collect",
+                "target": "item.cslice.cake",
+                "count": 1,
+                "description": "在晨市摊买一块晨间素饼"
+              }
+            ],
+            "onComplete": [
+              {
+                "type": "setFlag",
+                "id": "cslice.market.tasted"
+              }
+            ]
+          }
+        ],
+        "onComplete": [
+          {
+            "type": "unlockCodex",
+            "id": "codex.cslice.market"
+          },
+          {
+            "type": "addCounter",
+            "id": "cslice.side.market.completions",
+            "count": 1
+          }
+        ]
+      }
+    ],
+    "interactions": [
+      {
+        "id": "int.cslice.morning.shop",
+        "kind": "shop",
+        "label": "红门晨市摊（设计级）",
+        "prompt": "逛早市",
+        "s": 1808,
+        "radiusM": 3,
+        "effects": [
+          {
+            "type": "openShop",
+            "id": "shop.cslice.morning"
+          }
+        ]
+      },
+      {
+        "id": "int.cslice.incense.shop",
+        "kind": "shop",
+        "label": "红门香火铺（设计级）",
+        "prompt": "交易",
+        "s": 1888,
+        "radiusM": 3,
+        "effects": [
+          {
+            "type": "openShop",
+            "id": "shop.cslice.incense"
+          }
+        ]
+      }
+    ]
+  },
+  "shops": {
+    "$comment": "DESIGN-LEVEL shop table (task-65): 2 design-level shops, 2 currencies, 3 offers. Currency balances live in GameplayState.counters['wallet.<id>']; purchase counts in counters['shop.bought.<shop>.<offer>'] (C-shop contract).",
+    "currencies": [
+      {
+        "id": "coin",
+        "name": "铜钱",
+        "symbol": "文",
+        "description": "设计级货币：红门街市流通的铜钱。"
+      },
+      {
+        "id": "token",
+        "name": "香火券",
+        "symbol": "券",
+        "description": "设计级货币：红门香火铺的兑换券。"
+      }
+    ],
+    "shops": [
+      {
+        "id": "shop.cslice.morning",
+        "name": "红门晨市摊（设计级）",
+        "description": "晨间才开张的早市小摊：素饼与热姜茶。",
+        "currency": "coin",
+        "requireOpen": true,
+        "disabledHint": "先在晨市摊前按 G 开张",
+        "maxPerTrade": 2,
+        "offers": [
+          {
+            "id": "cake",
+            "itemId": "item.cslice.cake",
+            "buyPrice": 4,
+            "sellPrice": 1,
+            "stock": 6,
+            "buyLimit": 2,
+            "maxPerTrade": 2,
+            "conditions": [
+              {
+                "type": "time",
+                "from": "06:00",
+                "to": "10:00"
+              }
+            ],
+            "disabledHint": "晨间 06:00–10:00 才出炉"
+          },
+          {
+            "id": "ginger_tea",
+            "itemId": "item.cslice.gingertea",
+            "buyPrice": 8,
+            "sellPrice": 3,
+            "stock": 4,
+            "maxPerTrade": 1,
+            "conditions": [
+              {
+                "type": "weather",
+                "anyOf": [
+                  "rain",
+                  "afterrain",
+                  "snow"
+                ]
+              }
+            ],
+            "disabledHint": "雨雪天才有热姜茶"
+          }
+        ]
+      },
+      {
+        "id": "shop.cslice.incense",
+        "name": "红门香火铺（设计级）",
+        "description": "红门宫前的香火铺，用香火券交易。",
+        "currency": "token",
+        "conditions": [
+          {
+            "type": "stamp",
+            "id": "stamp.cslice.hongmen"
+          }
+        ],
+        "disabledHint": "先在红门宫印台盖印，香火铺才开张",
+        "offers": [
+          {
+            "id": "incense",
+            "itemId": "item.cslice.incense",
+            "buyPrice": 2,
+            "sellPrice": 1,
+            "stock": 3,
+            "maxPerTrade": 1,
+            "onBuy": [
+              {
+                "type": "unlockCodex",
+                "id": "codex.cslice.incense"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

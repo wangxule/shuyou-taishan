@@ -1,0 +1,1839 @@
+{
+  "schemaVersion": "panorama-anchor-prior-1",
+  "generatedAt": "2026-12-20T03:51:26.092Z",
+  "generatedBy": "scripts/extract-attraction-prior.mjs",
+  "title": "Panorama attraction anchor prior (legacy-site read-only snapshot, 26 stations)",
+  "note": "anchor = CURRENT legacy manifest anchor (LOD0 baked with it); placementAnchor = pre-warp M8-0 placement prior. NOT a runtime input: world.v3 attractions copy the anchor fields only. boundsPrior / legacyHero are priors only, not measured bounds/views.",
+  "sources": {
+    "legacyManifest": {
+      "path": "public/v2/world/manifest.json",
+      "sha256": "24f736c363814ff75f732535b530043f57dd2e83b446aefc3dd0def1f88747f3",
+      "bytes": 145170
+    },
+    "legacyPlacement": {
+      "path": "public/v2/data/world-placement.json",
+      "sha256": "f72df9f4cd4e9fcf85ea9a60dca33ed8474ce39a0cf6399e50d3bc35a08fbb8b",
+      "bytes": 122152
+    }
+  },
+  "stationSource": {
+    "path": "world-src/route-stations.json",
+    "sha256": "b50c52646cfd68c64be86bfd9f2938c0436f5d3f5e8636489d9b87d571495659",
+    "bytes": 90029
+  },
+  "warpedStations": [
+    "shibapan",
+    "shengxianfang",
+    "nantianmen"
+  ],
+  "stations": [
+    {
+      "stationId": "daimiao",
+      "order": 1,
+      "anchor": {
+        "x": 0,
+        "y": 154,
+        "z": 0,
+        "yawDeg": 7.2,
+        "elevationM": 154
+      },
+      "placementAnchor": {
+        "x": 0,
+        "z": 0,
+        "baseElevationM": 154,
+        "yawDeg": 7.2
+      },
+      "anchorMatchesPlacement": true,
+      "boundsPrior": {
+        "min": [
+          -142.841,
+          153.561,
+          -216.084
+        ],
+        "max": [
+          157.95,
+          178.202,
+          335.683
+        ],
+        "center": [
+          7.55,
+          165.88,
+          59.8
+        ],
+        "radiusM": 314.46
+      },
+      "footprintM": [
+        236.7,
+        527.3
+      ],
+      "terrainPolicy": "global",
+      "ownerZone": "daimiao",
+      "aliasOf": null,
+      "zoneAnchor": null,
+      "legacyLod0": {
+        "path": "v2/world/daimiao.lod0.glb",
+        "triangles": 467081,
+        "bytes": 31321916
+      },
+      "legacyLod1": {
+        "path": "v2/world/daimiao.lod1.glb",
+        "triangles": 5056,
+        "bytes": 310012
+      },
+      "legacyViewCount": 17,
+      "legacyHero": {
+        "id": "hero",
+        "name": "中轴全景 · 自南向北（遥参亭→厚载门）",
+        "position": [
+          46.62,
+          216,
+          369.07
+        ],
+        "target": [
+          8.15,
+          160,
+          64.49
+        ],
+        "fov": 21.7
+      }
+    },
+    {
+      "stationId": "daizongfang",
+      "order": 2,
+      "anchor": {
+        "x": -0.79,
+        "y": 164,
+        "z": -619.26,
+        "yawDeg": 0,
+        "elevationM": 164
+      },
+      "placementAnchor": {
+        "x": -0.79,
+        "z": -619.26,
+        "baseElevationM": 164,
+        "yawDeg": 0
+      },
+      "anchorMatchesPlacement": true,
+      "boundsPrior": {
+        "min": [
+          -19.231,
+          163.6,
+          -642.26
+        ],
+        "max": [
+          17.658,
+          175.646,
+          -596.26
+        ],
+        "center": [
+          -0.79,
+          169.62,
+          -619.26
+        ],
+        "radiusM": 30.09
+      },
+      "footprintM": [
+        36.89,
+        46
+      ],
+      "terrainPolicy": "global",
+      "ownerZone": "daizongfang",
+      "aliasOf": null,
+      "zoneAnchor": null,
+      "legacyLod0": {
+        "path": "v2/world/daizongfang.lod0.glb",
+        "triangles": 29818,
+        "bytes": 6022976
+      },
+      "legacyLod1": {
+        "path": "v2/world/daizongfang.lod1.glb",
+        "triangles": 5474,
+        "bytes": 447272
+      },
+      "legacyViewCount": 4,
+      "legacyHero": {
+        "id": "hero",
+        "name": "岱宗坊·南面全景",
+        "position": [
+          6.01,
+          168.2,
+          -601.66
+        ],
+        "target": [
+          -0.79,
+          167.4,
+          -619.26
+        ],
+        "fov": 46
+      }
+    },
+    {
+      "stationId": "guandimiao",
+      "order": 3,
+      "anchor": {
+        "x": -211.82,
+        "y": 229,
+        "z": -1571,
+        "yawDeg": 0,
+        "elevationM": 229
+      },
+      "placementAnchor": {
+        "x": -211.82,
+        "z": -1571,
+        "baseElevationM": 229,
+        "yawDeg": 0
+      },
+      "anchorMatchesPlacement": true,
+      "boundsPrior": {
+        "min": [
+          -240.845,
+          228.6,
+          -1601.89
+        ],
+        "max": [
+          -193.82,
+          241.923,
+          -1544
+        ],
+        "center": [
+          -217.33,
+          235.26,
+          -1572.95
+        ],
+        "radiusM": 37.88
+      },
+      "footprintM": [
+        47.03,
+        57.89
+      ],
+      "terrainPolicy": "global",
+      "ownerZone": "guandimiao",
+      "aliasOf": null,
+      "zoneAnchor": null,
+      "legacyLod0": {
+        "path": "v2/world/guandimiao.lod0.glb",
+        "triangles": 117954,
+        "bytes": 13923464
+      },
+      "legacyLod1": {
+        "path": "v2/world/guandimiao.lod1.glb",
+        "triangles": 27136,
+        "bytes": 2261496
+      },
+      "legacyViewCount": 5,
+      "legacyHero": {
+        "id": "hero",
+        "name": "关帝庙·山门与露台（南望北）",
+        "position": [
+          -210.22,
+          234,
+          -1551.4
+        ],
+        "target": [
+          -211.82,
+          233.6,
+          -1558.2
+        ],
+        "fov": 66
+      }
+    },
+    {
+      "stationId": "yitianmen",
+      "order": 4,
+      "anchor": {
+        "x": -246.96,
+        "y": 240,
+        "z": -1783.59,
+        "yawDeg": 0,
+        "elevationM": 240
+      },
+      "placementAnchor": {
+        "x": -246.96,
+        "z": -1783.59,
+        "baseElevationM": 240,
+        "yawDeg": 0
+      },
+      "anchorMatchesPlacement": true,
+      "boundsPrior": {
+        "min": [
+          -287.45,
+          235.55,
+          -1764.27
+        ],
+        "max": [
+          -231.45,
+          265.55,
+          -1708.27
+        ],
+        "center": [
+          -259.45,
+          246.55,
+          -1736.27
+        ],
+        "radiusM": 28
+      },
+      "footprintM": [
+        34.81,
+        56.32
+      ],
+      "terrainPolicy": "global",
+      "ownerZone": "hongmengong",
+      "aliasOf": "hongmengong",
+      "zoneAnchor": {
+        "x": -259.45,
+        "z": -1736.27,
+        "elevationM": 240.55
+      },
+      "legacyLod0": null,
+      "legacyLod1": null,
+      "legacyViewCount": 1,
+      "legacyHero": {
+        "id": "archways",
+        "name": "一天门—孔子登临处石坊群",
+        "position": [
+          -258.65,
+          244.5,
+          -1719.67
+        ],
+        "target": [
+          -259.45,
+          242.3,
+          -1734.97
+        ],
+        "fov": 60
+      }
+    },
+    {
+      "stationId": "hongmengong",
+      "order": 5,
+      "anchor": {
+        "x": -259.45,
+        "y": 243,
+        "z": -1780.47,
+        "yawDeg": 0,
+        "elevationM": 243
+      },
+      "placementAnchor": {
+        "x": -259.45,
+        "z": -1780.47,
+        "baseElevationM": 243,
+        "yawDeg": 0
+      },
+      "anchorMatchesPlacement": true,
+      "boundsPrior": {
+        "min": [
+          -302.184,
+          236.422,
+          -1821.47
+        ],
+        "max": [
+          -221.45,
+          255.957,
+          -1713.47
+        ],
+        "center": [
+          -261.82,
+          246.19,
+          -1767.47
+        ],
+        "radiusM": 68.12
+      },
+      "footprintM": [
+        86,
+        116
+      ],
+      "terrainPolicy": "global",
+      "ownerZone": "hongmengong",
+      "aliasOf": null,
+      "zoneAnchor": null,
+      "legacyLod0": {
+        "path": "v2/world/hongmengong.lod0.glb",
+        "triangles": 175170,
+        "bytes": 22510576
+      },
+      "legacyLod1": {
+        "path": "v2/world/hongmengong.lod1.glb",
+        "triangles": 16304,
+        "bytes": 1349384
+      },
+      "legacyViewCount": 6,
+      "legacyHero": {
+        "id": "hero",
+        "name": "飞云阁·红门中轴（人视）",
+        "position": [
+          -258.55,
+          245,
+          -1759.97
+        ],
+        "target": [
+          -259.45,
+          247.4,
+          -1780.47
+        ],
+        "fov": 56
+      }
+    },
+    {
+      "stationId": "wanxianlou",
+      "order": 6,
+      "anchor": {
+        "x": -399.77,
+        "y": 295,
+        "z": -2143.89,
+        "yawDeg": 0,
+        "elevationM": 295
+      },
+      "placementAnchor": {
+        "x": -399.77,
+        "z": -2143.89,
+        "baseElevationM": 295,
+        "yawDeg": 0
+      },
+      "anchorMatchesPlacement": true,
+      "boundsPrior": {
+        "min": [
+          -417.844,
+          294.6,
+          -2167.89
+        ],
+        "max": [
+          -381.399,
+          306.95,
+          -2119.89
+        ],
+        "center": [
+          -399.62,
+          300.77,
+          -2143.89
+        ],
+        "radiusM": 30.76
+      },
+      "footprintM": [
+        36.45,
+        48
+      ],
+      "terrainPolicy": "global",
+      "ownerZone": "wanxianlou",
+      "aliasOf": null,
+      "zoneAnchor": null,
+      "legacyLod0": {
+        "path": "v2/world/wanxianlou.lod0.glb",
+        "triangles": 31756,
+        "bytes": 7854736
+      },
+      "legacyLod1": {
+        "path": "v2/world/wanxianlou.lod1.glb",
+        "triangles": 11784,
+        "bytes": 987624
+      },
+      "legacyViewCount": 4,
+      "legacyHero": {
+        "id": "hero",
+        "name": "万仙楼·西南仰望",
+        "position": [
+          -390.57,
+          300.4,
+          -2120.89
+        ],
+        "target": [
+          -399.77,
+          300.2,
+          -2143.89
+        ],
+        "fov": 46
+      }
+    },
+    {
+      "stationId": "doumugong",
+      "order": 7,
+      "anchor": {
+        "x": -735.25,
+        "y": 380,
+        "z": -2923.02,
+        "yawDeg": 0,
+        "elevationM": 380
+      },
+      "placementAnchor": {
+        "x": -735.25,
+        "z": -2923.02,
+        "baseElevationM": 380,
+        "yawDeg": 0
+      },
+      "anchorMatchesPlacement": true,
+      "boundsPrior": {
+        "min": [
+          -771.888,
+          375.741,
+          -2979.04
+        ],
+        "max": [
+          -697.922,
+          397.063,
+          -2867.02
+        ],
+        "center": [
+          -734.9,
+          386.4,
+          -2923.03
+        ],
+        "radiusM": 67.96
+      },
+      "footprintM": [
+        74.14,
+        113.02
+      ],
+      "terrainPolicy": "global",
+      "ownerZone": "doumugong",
+      "aliasOf": null,
+      "zoneAnchor": null,
+      "legacyLod0": {
+        "path": "v2/world/doumugong.lod0.glb",
+        "triangles": 133050,
+        "bytes": 18367504
+      },
+      "legacyLod1": {
+        "path": "v2/world/doumugong.lod1.glb",
+        "triangles": 6636,
+        "bytes": 558924
+      },
+      "legacyViewCount": 5,
+      "legacyHero": {
+        "id": "hero",
+        "name": "斗母宫·西山门与香炉（人视）",
+        "position": [
+          -755.85,
+          382.7,
+          -2908.72
+        ],
+        "target": [
+          -745.85,
+          382.2,
+          -2914.12
+        ],
+        "fov": 55
+      }
+    },
+    {
+      "stationId": "jingshiyu",
+      "order": 8,
+      "anchor": {
+        "x": -623.44,
+        "y": 452,
+        "z": -3363.72,
+        "yawDeg": 0,
+        "elevationM": 452
+      },
+      "placementAnchor": {
+        "x": -623.44,
+        "z": -3363.72,
+        "baseElevationM": 452,
+        "yawDeg": 0
+      },
+      "anchorMatchesPlacement": true,
+      "boundsPrior": {
+        "min": [
+          -672.075,
+          450.37,
+          -3413.4
+        ],
+        "max": [
+          -577.389,
+          472.507,
+          -3323.748
+        ],
+        "center": [
+          -624.73,
+          461.44,
+          -3368.57
+        ],
+        "radiusM": 66.13
+      },
+      "footprintM": [
+        94.69,
+        89.65
+      ],
+      "terrainPolicy": "global",
+      "ownerZone": "jingshiyu",
+      "aliasOf": null,
+      "zoneAnchor": null,
+      "legacyLod0": {
+        "path": "v2/world/jingshiyu.lod0.glb",
+        "triangles": 77570,
+        "bytes": 26708896
+      },
+      "legacyLod1": {
+        "path": "v2/world/jingshiyu.lod1.glb",
+        "triangles": 1652,
+        "bytes": 133280
+      },
+      "legacyViewCount": 5,
+      "legacyHero": {
+        "id": "hero",
+        "name": "经石峪·石坪《金刚经》全景（东南俯瞰）",
+        "position": [
+          -599.44,
+          476,
+          -3323.72
+        ],
+        "target": [
+          -624.94,
+          454.2,
+          -3366.72
+        ],
+        "fov": 46
+      }
+    },
+    {
+      "stationId": "hutian",
+      "order": 9,
+      "anchor": {
+        "x": -1401,
+        "y": 665,
+        "z": -4395.02,
+        "yawDeg": 0,
+        "elevationM": 665
+      },
+      "placementAnchor": {
+        "x": -1401,
+        "z": -4395.02,
+        "baseElevationM": 665,
+        "yawDeg": 0
+      },
+      "anchorMatchesPlacement": true,
+      "boundsPrior": {
+        "min": [
+          -1427.45,
+          661.671,
+          -4430.456
+        ],
+        "max": [
+          -1375.626,
+          681.323,
+          -4367.903
+        ],
+        "center": [
+          -1401.54,
+          671.5,
+          -4399.18
+        ],
+        "radiusM": 41.79
+      },
+      "footprintM": [
+        84,
+        69
+      ],
+      "terrainPolicy": "global",
+      "ownerZone": "hutian",
+      "aliasOf": null,
+      "zoneAnchor": null,
+      "legacyLod0": {
+        "path": "v2/world/hutian.lod0.glb",
+        "triangles": 42784,
+        "bytes": 11673952
+      },
+      "legacyLod1": {
+        "path": "v2/world/hutian.lod1.glb",
+        "triangles": 3912,
+        "bytes": 334328
+      },
+      "legacyViewCount": 5,
+      "legacyHero": {
+        "id": "hero",
+        "name": "壶天阁·盘道仰望（略俯）",
+        "position": [
+          -1399.6,
+          670.6,
+          -4371.52
+        ],
+        "target": [
+          -1401,
+          669.3,
+          -4395.02
+        ],
+        "fov": 50
+      }
+    },
+    {
+      "stationId": "huimaling",
+      "order": 10,
+      "anchor": {
+        "x": -1515.97,
+        "y": 669,
+        "z": -4511.92,
+        "yawDeg": 0,
+        "elevationM": 669
+      },
+      "placementAnchor": {
+        "x": -1515.97,
+        "z": -4511.92,
+        "baseElevationM": 669,
+        "yawDeg": 0
+      },
+      "anchorMatchesPlacement": true,
+      "boundsPrior": {
+        "min": [
+          -1558.168,
+          630.442,
+          -4569.576
+        ],
+        "max": [
+          -1474.913,
+          692.506,
+          -4466.074
+        ],
+        "center": [
+          -1516.54,
+          661.47,
+          -4517.82
+        ],
+        "radiusM": 73.31
+      },
+      "footprintM": [
+        396,
+        414
+      ],
+      "terrainPolicy": "global",
+      "ownerZone": "huimaling",
+      "aliasOf": null,
+      "zoneAnchor": null,
+      "legacyLod0": {
+        "path": "v2/world/huimaling.lod0.glb",
+        "triangles": 60090,
+        "bytes": 8504228
+      },
+      "legacyLod1": {
+        "path": "v2/world/huimaling.lod1.glb",
+        "triangles": 5798,
+        "bytes": 525756
+      },
+      "legacyViewCount": 5,
+      "legacyHero": {
+        "id": "hero",
+        "name": "回马岭石坊 · 自南来盘道仰看",
+        "position": [
+          -1515.27,
+          671.9,
+          -4499.72
+        ],
+        "target": [
+          -1515.97,
+          671,
+          -4511.92
+        ],
+        "fov": 50
+      }
+    },
+    {
+      "stationId": "zhongtianmen",
+      "order": 11,
+      "anchor": {
+        "x": -1441.45,
+        "y": 843,
+        "z": -4891.01,
+        "yawDeg": 0,
+        "elevationM": 843
+      },
+      "placementAnchor": {
+        "x": -1441.45,
+        "z": -4891.01,
+        "baseElevationM": 843,
+        "yawDeg": 0
+      },
+      "anchorMatchesPlacement": true,
+      "boundsPrior": {
+        "min": [
+          -1498.349,
+          827.491,
+          -4977.486
+        ],
+        "max": [
+          -1386.019,
+          925.015,
+          -4830.133
+        ],
+        "center": [
+          -1442.18,
+          876.25,
+          -4903.81
+        ],
+        "radiusM": 104.69
+      },
+      "footprintM": [
+        480,
+        480
+      ],
+      "terrainPolicy": "global",
+      "ownerZone": "zhongtianmen",
+      "aliasOf": null,
+      "zoneAnchor": null,
+      "legacyLod0": {
+        "path": "v2/world/zhongtianmen.lod0.glb",
+        "triangles": 87838,
+        "bytes": 11448840
+      },
+      "legacyLod1": {
+        "path": "v2/world/zhongtianmen.lod1.glb",
+        "triangles": 5424,
+        "bytes": 465052
+      },
+      "legacyViewCount": 5,
+      "legacyHero": {
+        "id": "hero",
+        "name": "中天门广场全景 · 石坊、财神庙、茶楼、红墙蓝窗楼与慈恩亭",
+        "position": [
+          -1455.45,
+          855.5,
+          -4857.01
+        ],
+        "target": [
+          -1439.95,
+          845.5,
+          -4897.01
+        ],
+        "fov": 55
+      }
+    },
+    {
+      "stationId": "kuaihuosanli",
+      "order": 12,
+      "anchor": {
+        "x": -1525.54,
+        "y": 840,
+        "z": -5279.13,
+        "yawDeg": 0,
+        "elevationM": 840
+      },
+      "placementAnchor": {
+        "x": -1525.54,
+        "z": -5279.13,
+        "baseElevationM": 840,
+        "yawDeg": 0
+      },
+      "anchorMatchesPlacement": true,
+      "boundsPrior": {
+        "min": [
+          -1553.06,
+          836.66,
+          -5359.868
+        ],
+        "max": [
+          -1499.095,
+          867.512,
+          -5206.532
+        ],
+        "center": [
+          -1526.08,
+          852.09,
+          -5283.2
+        ],
+        "radiusM": 82.73
+      },
+      "footprintM": [
+        378,
+        414
+      ],
+      "terrainPolicy": "global",
+      "ownerZone": "kuaihuosanli",
+      "aliasOf": null,
+      "zoneAnchor": null,
+      "legacyLod0": {
+        "path": "v2/world/kuaihuosanli.lod0.glb",
+        "triangles": 53174,
+        "bytes": 7905764
+      },
+      "legacyLod1": {
+        "path": "v2/world/kuaihuosanli.lod1.glb",
+        "triangles": 668,
+        "bytes": 57752
+      },
+      "legacyViewCount": 5,
+      "legacyHero": {
+        "id": "hero",
+        "name": "快活三里缓坡盘道 · 南望北（玉液泉、石笋、东崖题刻）",
+        "position": [
+          -1525.34,
+          844.4,
+          -5216.13
+        ],
+        "target": [
+          -1523.04,
+          840.8,
+          -5261.13
+        ],
+        "fov": 56
+      }
+    },
+    {
+      "stationId": "yunbuqiao",
+      "order": 13,
+      "anchor": {
+        "x": -1609.62,
+        "y": 892,
+        "z": -5667.26,
+        "yawDeg": 0,
+        "elevationM": 892
+      },
+      "placementAnchor": {
+        "x": -1609.62,
+        "z": -5667.26,
+        "baseElevationM": 892,
+        "yawDeg": 0
+      },
+      "anchorMatchesPlacement": true,
+      "boundsPrior": {
+        "min": [
+          -1639.791,
+          880.576,
+          -5698.76
+        ],
+        "max": [
+          -1577.362,
+          914.037,
+          -5641.167
+        ],
+        "center": [
+          -1608.58,
+          897.31,
+          -5669.96
+        ],
+        "radiusM": 45.65
+      },
+      "footprintM": [
+        62.43,
+        58.09
+      ],
+      "terrainPolicy": "global",
+      "ownerZone": "yunbuqiao",
+      "aliasOf": null,
+      "zoneAnchor": null,
+      "legacyLod0": {
+        "path": "v2/world/yunbuqiao.lod0.glb",
+        "triangles": 60050,
+        "bytes": 10111036
+      },
+      "legacyLod1": {
+        "path": "v2/world/yunbuqiao.lod1.glb",
+        "triangles": 2848,
+        "bytes": 257284
+      },
+      "legacyViewCount": 5,
+      "legacyHero": {
+        "id": "hero",
+        "name": "云步桥 · 云桥飞瀑（东南望西北）",
+        "position": [
+          -1596.82,
+          897.2,
+          -5654.46
+        ],
+        "target": [
+          -1609.62,
+          891.6,
+          -5673.06
+        ],
+        "fov": 52
+      }
+    },
+    {
+      "stationId": "wudafusong",
+      "order": 14,
+      "anchor": {
+        "x": -1624.58,
+        "y": 914,
+        "z": -5710.39,
+        "yawDeg": 0,
+        "elevationM": 914
+      },
+      "placementAnchor": {
+        "x": -1624.58,
+        "z": -5710.39,
+        "baseElevationM": 914,
+        "yawDeg": 0
+      },
+      "anchorMatchesPlacement": true,
+      "boundsPrior": {
+        "min": [
+          -1653.46,
+          912.206,
+          -5740.81
+        ],
+        "max": [
+          -1595.388,
+          934.755,
+          -5687.088
+        ],
+        "center": [
+          -1624.42,
+          923.48,
+          -5713.95
+        ],
+        "radiusM": 41.13
+      },
+      "footprintM": [
+        58.07,
+        53.72
+      ],
+      "terrainPolicy": "global",
+      "ownerZone": "wudafusong",
+      "aliasOf": null,
+      "zoneAnchor": null,
+      "legacyLod0": {
+        "path": "v2/world/wudafusong.lod0.glb",
+        "triangles": 75322,
+        "bytes": 10384128
+      },
+      "legacyLod1": {
+        "path": "v2/world/wudafusong.lod1.glb",
+        "triangles": 3402,
+        "bytes": 317796
+      },
+      "legacyViewCount": 5,
+      "legacyHero": {
+        "id": "hero",
+        "name": "五大夫松 · 石坊与五松亭（东南望西北）",
+        "position": [
+          -1609.58,
+          922.8,
+          -5690.89
+        ],
+        "target": [
+          -1624.28,
+          917,
+          -5710.39
+        ],
+        "fov": 48
+      }
+    },
+    {
+      "stationId": "wangrensong",
+      "order": 15,
+      "anchor": {
+        "x": -1690.01,
+        "y": 920,
+        "z": -5736.16,
+        "yawDeg": 0,
+        "elevationM": 920
+      },
+      "placementAnchor": {
+        "x": -1690.01,
+        "z": -5736.16,
+        "baseElevationM": 920,
+        "yawDeg": 0
+      },
+      "anchorMatchesPlacement": true,
+      "boundsPrior": {
+        "min": [
+          -1718.125,
+          909.154,
+          -5765.652
+        ],
+        "max": [
+          -1658.493,
+          939.27,
+          -5712.415
+        ],
+        "center": [
+          -1688.31,
+          924.21,
+          -5739.03
+        ],
+        "radiusM": 42.71
+      },
+      "footprintM": [
+        128,
+        122
+      ],
+      "terrainPolicy": "global",
+      "ownerZone": "wangrensong",
+      "aliasOf": null,
+      "zoneAnchor": null,
+      "legacyLod0": {
+        "path": "v2/world/wangrensong.lod0.glb",
+        "triangles": 19648,
+        "bytes": 5821596
+      },
+      "legacyLod1": {
+        "path": "v2/world/wangrensong.lod1.glb",
+        "triangles": 2000,
+        "bytes": 182536
+      },
+      "legacyViewCount": 5,
+      "legacyHero": {
+        "id": "hero",
+        "name": "望人松 · 招手枝与华盖（观景台仰观）",
+        "position": [
+          -1679.41,
+          917.6,
+          -5726.86
+        ],
+        "target": [
+          -1689.51,
+          923.6,
+          -5735.66
+        ],
+        "fov": 58
+      }
+    },
+    {
+      "stationId": "chaoyangdong",
+      "order": 16,
+      "anchor": {
+        "x": -1757.41,
+        "y": 1000,
+        "z": -5741.63,
+        "yawDeg": 0,
+        "elevationM": 1000
+      },
+      "placementAnchor": {
+        "x": -1757.41,
+        "z": -5741.63,
+        "baseElevationM": 1000,
+        "yawDeg": 0
+      },
+      "anchorMatchesPlacement": true,
+      "boundsPrior": {
+        "min": [
+          -1784.41,
+          996.9,
+          -5771.63
+        ],
+        "max": [
+          -1728.189,
+          1034.197,
+          -5716.137
+        ],
+        "center": [
+          -1756.3,
+          1015.55,
+          -5743.88
+        ],
+        "radiusM": 43.68
+      },
+      "footprintM": [
+        56.22,
+        55.49
+      ],
+      "terrainPolicy": "global",
+      "ownerZone": "chaoyangdong",
+      "aliasOf": null,
+      "zoneAnchor": null,
+      "legacyLod0": {
+        "path": "v2/world/chaoyangdong.lod0.glb",
+        "triangles": 95994,
+        "bytes": 11341624
+      },
+      "legacyLod1": {
+        "path": "v2/world/chaoyangdong.lod1.glb",
+        "triangles": 9180,
+        "bytes": 778040
+      },
+      "legacyViewCount": 5,
+      "legacyHero": {
+        "id": "hero",
+        "name": "朝阳洞 · 御风崖与万丈碑（南望北）",
+        "position": [
+          -1755.91,
+          1003,
+          -5720.13
+        ],
+        "target": [
+          -1754.41,
+          1006.2,
+          -5740.63
+        ],
+        "fov": 62
+      }
+    },
+    {
+      "stationId": "duisongshan",
+      "order": 17,
+      "anchor": {
+        "x": -1887.12,
+        "y": 1110.3,
+        "z": -6135.26,
+        "yawDeg": 0,
+        "elevationM": 1110.3
+      },
+      "placementAnchor": {
+        "x": -1887.12,
+        "z": -6135.26,
+        "baseElevationM": 1110.3,
+        "yawDeg": 0
+      },
+      "anchorMatchesPlacement": true,
+      "boundsPrior": {
+        "min": [
+          -1954.994,
+          1104.792,
+          -6193.238
+        ],
+        "max": [
+          -1820.614,
+          1190.709,
+          -6081.929
+        ],
+        "center": [
+          -1887.8,
+          1147.75,
+          -6137.58
+        ],
+        "radiusM": 97.25
+      },
+      "footprintM": [
+        134.9,
+        115.9
+      ],
+      "terrainPolicy": "global",
+      "ownerZone": "duisongshan",
+      "aliasOf": null,
+      "zoneAnchor": null,
+      "legacyLod0": {
+        "path": "v2/world/duisongshan.lod0.glb",
+        "triangles": 86834,
+        "bytes": 9750420
+      },
+      "legacyLod1": {
+        "path": "v2/world/duisongshan.lod1.glb",
+        "triangles": 644,
+        "bytes": 61996
+      },
+      "legacyViewCount": 5,
+      "legacyHero": {
+        "id": "hero",
+        "name": "对松山 · 双峰松海",
+        "position": [
+          -1887.12,
+          1156.3,
+          -6053.26
+        ],
+        "target": [
+          -1887.12,
+          1150.3,
+          -6143.26
+        ],
+        "fov": 55
+      }
+    },
+    {
+      "stationId": "shibapan",
+      "order": 18,
+      "anchor": {
+        "x": -2186.4,
+        "y": 1165.8,
+        "z": -6468.8,
+        "yawDeg": 27.909,
+        "elevationM": 1165.8
+      },
+      "placementAnchor": {
+        "x": -2189.646,
+        "z": -6472.635,
+        "baseElevationM": 1146,
+        "yawDeg": 27.909
+      },
+      "anchorMatchesPlacement": false,
+      "boundsPrior": {
+        "min": [
+          -2398.929,
+          1173.929,
+          -6766.266
+        ],
+        "max": [
+          -2055.116,
+          1426.472,
+          -6244.072
+        ],
+        "center": [
+          -2227.02,
+          1300.2,
+          -6505.17
+        ],
+        "radiusM": 337.15
+      },
+      "footprintM": [
+        800,
+        1000
+      ],
+      "terrainPolicy": "global",
+      "ownerZone": "shibapan",
+      "aliasOf": null,
+      "zoneAnchor": null,
+      "legacyLod0": {
+        "path": "v2/world/shibapan.lod0.glb",
+        "triangles": 114595,
+        "bytes": 11026780
+      },
+      "legacyLod1": {
+        "path": "v2/world/shibapan.lod1.glb",
+        "triangles": 13680,
+        "bytes": 1150584
+      },
+      "legacyViewCount": 14,
+      "legacyHero": {
+        "id": "overview",
+        "name": "十八盘全景 · 东南俯瞰",
+        "position": [
+          -1720.48,
+          1640.56,
+          -6184.02
+        ],
+        "target": [
+          -2198.82,
+          1272.21,
+          -6490.76
+        ],
+        "fov": 56
+      }
+    },
+    {
+      "stationId": "shengxianfang",
+      "order": 19,
+      "anchor": {
+        "x": -2262.2,
+        "y": 1342.5,
+        "z": -6651.3,
+        "yawDeg": 0,
+        "elevationM": 1342.5
+      },
+      "placementAnchor": {
+        "x": -2259.5,
+        "z": -6649.76,
+        "baseElevationM": 1341,
+        "yawDeg": 0
+      },
+      "anchorMatchesPlacement": false,
+      "boundsPrior": {
+        "min": [
+          -2300.21,
+          1337.5,
+          -6689.27
+        ],
+        "max": [
+          -2224.21,
+          1367.5,
+          -6613.27
+        ],
+        "center": [
+          -2262.2,
+          1348.5,
+          -6651.3
+        ],
+        "radiusM": 38
+      },
+      "footprintM": [
+        59.4,
+        75.38
+      ],
+      "terrainPolicy": "clip-corridor",
+      "ownerZone": "shibapan",
+      "aliasOf": "shibapan",
+      "zoneAnchor": {
+        "x": -2262.2,
+        "z": -6651.3,
+        "elevationM": 1342.5
+      },
+      "legacyLod0": null,
+      "legacyLod1": null,
+      "legacyViewCount": 2,
+      "legacyHero": {
+        "id": "shengxianfang",
+        "name": "升仙坊 · 紧十八入口",
+        "position": [
+          -2250.01,
+          1337.59,
+          -6640.92
+        ],
+        "target": [
+          -2262.2,
+          1344.51,
+          -6651.28
+        ],
+        "fov": 50
+      }
+    },
+    {
+      "stationId": "nantianmen",
+      "order": 20,
+      "anchor": {
+        "x": -2359.8,
+        "y": 1416,
+        "z": -6740.7,
+        "yawDeg": 0,
+        "elevationM": 1416
+      },
+      "placementAnchor": {
+        "x": -2359.4,
+        "z": -6741.72,
+        "baseElevationM": 1416,
+        "yawDeg": 0
+      },
+      "anchorMatchesPlacement": false,
+      "boundsPrior": {
+        "min": [
+          -2404.79,
+          1411,
+          -6785.73
+        ],
+        "max": [
+          -2314.79,
+          1441,
+          -6695.73
+        ],
+        "center": [
+          -2359.8,
+          1422,
+          -6740.7
+        ],
+        "radiusM": 45
+      },
+      "footprintM": [
+        87,
+        90.3
+      ],
+      "terrainPolicy": "clip-corridor",
+      "ownerZone": "shibapan",
+      "aliasOf": "shibapan",
+      "zoneAnchor": {
+        "x": -2359.8,
+        "z": -6740.7,
+        "elevationM": 1416
+      },
+      "legacyLod0": null,
+      "legacyLod1": null,
+      "legacyViewCount": 2,
+      "legacyHero": {
+        "id": "nantianmen",
+        "name": "南天门 · 门前仰望",
+        "position": [
+          -2344.38,
+          1408.92,
+          -6737.43
+        ],
+        "target": [
+          -2359.78,
+          1420,
+          -6740.73
+        ],
+        "fov": 52
+      }
+    },
+    {
+      "stationId": "tianjie",
+      "order": 21,
+      "anchor": {
+        "x": -2168.13,
+        "y": 1450,
+        "z": -6734.48,
+        "yawDeg": 0,
+        "elevationM": 1450
+      },
+      "placementAnchor": {
+        "x": -2168.13,
+        "z": -6734.48,
+        "baseElevationM": 1450,
+        "yawDeg": 0
+      },
+      "anchorMatchesPlacement": true,
+      "boundsPrior": {
+        "min": [
+          -2180.809,
+          1436.799,
+          -6759.409
+        ],
+        "max": [
+          -2063.384,
+          1465.37,
+          -6718.264
+        ],
+        "center": [
+          -2122.1,
+          1451.08,
+          -6738.84
+        ],
+        "radiusM": 63.83
+      },
+      "footprintM": [
+        233.39,
+        235.96
+      ],
+      "terrainPolicy": "global",
+      "ownerZone": "tianjie",
+      "aliasOf": null,
+      "zoneAnchor": null,
+      "legacyLod0": {
+        "path": "v2/world/tianjie.lod0.glb",
+        "triangles": 65192,
+        "bytes": 5444152
+      },
+      "legacyLod1": {
+        "path": "v2/world/tianjie.lod1.glb",
+        "triangles": 4544,
+        "bytes": 325652
+      },
+      "legacyViewCount": 5,
+      "legacyHero": {
+        "id": "hero",
+        "name": "天街 · 天街坊（四柱三间三楼）与崖边街肆",
+        "position": [
+          -2184.13,
+          1457.2,
+          -6729.48
+        ],
+        "target": [
+          -2156.13,
+          1452.6,
+          -6736.48
+        ],
+        "fov": 42
+      }
+    },
+    {
+      "stationId": "bixiaci",
+      "order": 22,
+      "anchor": {
+        "x": -1937.64,
+        "y": 1477,
+        "z": -6754.47,
+        "yawDeg": 0,
+        "elevationM": 1477
+      },
+      "placementAnchor": {
+        "x": -1937.64,
+        "z": -6754.47,
+        "baseElevationM": 1477,
+        "yawDeg": 0
+      },
+      "anchorMatchesPlacement": true,
+      "boundsPrior": {
+        "min": [
+          -1992.64,
+          1475.999,
+          -6809.47
+        ],
+        "max": [
+          -1882.64,
+          1491.9,
+          -6692.47
+        ],
+        "center": [
+          -1937.64,
+          1483.95,
+          -6750.97
+        ],
+        "radiusM": 80.69
+      },
+      "footprintM": [
+        110,
+        117
+      ],
+      "terrainPolicy": "global",
+      "ownerZone": "bixiaci",
+      "aliasOf": null,
+      "zoneAnchor": null,
+      "legacyLod0": {
+        "path": "v2/world/bixiaci.lod0.glb",
+        "triangles": 252554,
+        "bytes": 17351400
+      },
+      "legacyLod1": {
+        "path": "v2/world/bixiaci.lod1.glb",
+        "triangles": 18436,
+        "bytes": 1097156
+      },
+      "legacyViewCount": 5,
+      "legacyHero": {
+        "id": "hero",
+        "name": "碧霞祠 · 自南俯瞰中轴（照壁—火池—南神门—大山门—香亭—铜瓦大殿）",
+        "position": [
+          -1922.64,
+          1503,
+          -6688.47
+        ],
+        "target": [
+          -1937.64,
+          1480,
+          -6762.47
+        ],
+        "fov": 30
+      }
+    },
+    {
+      "stationId": "tangmoya",
+      "order": 23,
+      "anchor": {
+        "x": -1900.32,
+        "y": 1490,
+        "z": -6809.97,
+        "yawDeg": 0,
+        "elevationM": 1490
+      },
+      "placementAnchor": {
+        "x": -1900.32,
+        "z": -6809.97,
+        "baseElevationM": 1490,
+        "yawDeg": 0
+      },
+      "anchorMatchesPlacement": true,
+      "boundsPrior": {
+        "min": [
+          -1951.222,
+          1480.06,
+          -6862.541
+        ],
+        "max": [
+          -1849.273,
+          1515.291,
+          -6779.384
+        ],
+        "center": [
+          -1900.25,
+          1497.68,
+          -6820.96
+        ],
+        "radiusM": 68.1
+      },
+      "footprintM": [
+        101.95,
+        83.16
+      ],
+      "terrainPolicy": "global",
+      "ownerZone": "tangmoya",
+      "aliasOf": null,
+      "zoneAnchor": null,
+      "legacyLod0": {
+        "path": "v2/world/tangmoya.lod0.glb",
+        "triangles": 45324,
+        "bytes": 5306572
+      },
+      "legacyLod1": {
+        "path": "v2/world/tangmoya.lod1.glb",
+        "triangles": 1602,
+        "bytes": 114300
+      },
+      "legacyViewCount": 5,
+      "legacyHero": {
+        "id": "hero",
+        "name": "唐摩崖 · 大观峰南向崖壁《纪泰山铭》全景（13.2 × 5.3 m）",
+        "position": [
+          -1900.32,
+          1498.2,
+          -6777.97
+        ],
+        "target": [
+          -1900.32,
+          1496.4,
+          -6809.97
+        ],
+        "fov": 32
+      }
+    },
+    {
+      "stationId": "wuyueduzun",
+      "order": 24,
+      "anchor": {
+        "x": -1897.8,
+        "y": 1511,
+        "z": -6884.29,
+        "yawDeg": 0,
+        "elevationM": 1511
+      },
+      "placementAnchor": {
+        "x": -1897.8,
+        "z": -6884.29,
+        "baseElevationM": 1511,
+        "yawDeg": 0
+      },
+      "anchorMatchesPlacement": true,
+      "boundsPrior": {
+        "min": [
+          -1943.523,
+          1479.644,
+          -6932.317
+        ],
+        "max": [
+          -1844.026,
+          1519.029,
+          -6841.593
+        ],
+        "center": [
+          -1893.77,
+          1499.34,
+          -6886.95
+        ],
+        "radiusM": 70.15
+      },
+      "footprintM": [
+        730.82,
+        730.82
+      ],
+      "terrainPolicy": "global",
+      "ownerZone": "wuyueduzun",
+      "aliasOf": null,
+      "zoneAnchor": null,
+      "legacyLod0": {
+        "path": "v2/world/wuyueduzun.lod0.glb",
+        "triangles": 15706,
+        "bytes": 6355272
+      },
+      "legacyLod1": {
+        "path": "v2/world/wuyueduzun.lod1.glb",
+        "triangles": 7184,
+        "bytes": 626264
+      },
+      "legacyViewCount": 5,
+      "legacyHero": {
+        "id": "hero",
+        "name": "五岳独尊 · 正面人视",
+        "position": [
+          -1893.6,
+          1513,
+          -6875.69
+        ],
+        "target": [
+          -1897.7,
+          1513,
+          -6886.89
+        ],
+        "fov": 50
+      }
+    },
+    {
+      "stationId": "yuhuangding",
+      "order": 25,
+      "anchor": {
+        "x": -1935.38,
+        "y": 1532.7,
+        "z": -6914.75,
+        "yawDeg": 0,
+        "elevationM": 1532.7
+      },
+      "placementAnchor": {
+        "x": -1935.38,
+        "z": -6914.75,
+        "baseElevationM": 1532.7,
+        "yawDeg": 0
+      },
+      "anchorMatchesPlacement": true,
+      "boundsPrior": {
+        "min": [
+          -1979.772,
+          1503.344,
+          -6962.824
+        ],
+        "max": [
+          -1877.171,
+          1541.375,
+          -6846.355
+        ],
+        "center": [
+          -1928.47,
+          1522.36,
+          -6904.59
+        ],
+        "radiusM": 79.9
+      },
+      "footprintM": [
+        728.46,
+        728.46
+      ],
+      "terrainPolicy": "global",
+      "ownerZone": "yuhuangding",
+      "aliasOf": null,
+      "zoneAnchor": null,
+      "legacyLod0": {
+        "path": "v2/world/yuhuangding.lod0.glb",
+        "triangles": 42266,
+        "bytes": 9339820
+      },
+      "legacyLod1": {
+        "path": "v2/world/yuhuangding.lod1.glb",
+        "triangles": 2206,
+        "bytes": 190332
+      },
+      "legacyViewCount": 5,
+      "legacyHero": {
+        "id": "hero",
+        "name": "玉皇顶 · 玉皇庙全景",
+        "position": [
+          -1911.88,
+          1547.2,
+          -6882.75
+        ],
+        "target": [
+          -1935.38,
+          1535.3,
+          -6914.75
+        ],
+        "fov": 45
+      }
+    },
+    {
+      "stationId": "riguanfeng",
+      "order": 26,
+      "anchor": {
+        "x": -1697.49,
+        "y": 1534,
+        "z": -6827.6,
+        "yawDeg": 0,
+        "elevationM": 1534
+      },
+      "placementAnchor": {
+        "x": -1697.49,
+        "z": -6827.6,
+        "baseElevationM": 1534,
+        "yawDeg": 0
+      },
+      "anchorMatchesPlacement": true,
+      "boundsPrior": {
+        "min": [
+          -1765.438,
+          1503.646,
+          -6878.473
+        ],
+        "max": [
+          -1650.081,
+          1557.2,
+          -6760.019
+        ],
+        "center": [
+          -1707.76,
+          1530.42,
+          -6819.25
+        ],
+        "radiusM": 86.9
+      },
+      "footprintM": [
+        825.12,
+        825.12
+      ],
+      "terrainPolicy": "global",
+      "ownerZone": "riguanfeng",
+      "aliasOf": null,
+      "zoneAnchor": null,
+      "legacyLod0": {
+        "path": "v2/world/riguanfeng.lod0.glb",
+        "triangles": 35670,
+        "bytes": 7562484
+      },
+      "legacyLod1": {
+        "path": "v2/world/riguanfeng.lod1.glb",
+        "triangles": 2812,
+        "bytes": 243888
+      },
+      "legacyViewCount": 5,
+      "legacyHero": {
+        "id": "hero",
+        "name": "日观峰 · 拱北石",
+        "position": [
+          -1688.69,
+          1536.9,
+          -6825.9
+        ],
+        "target": [
+          -1697.69,
+          1536.3,
+          -6830.4
+        ],
+        "fov": 46
+      }
+    }
+  ]
+}

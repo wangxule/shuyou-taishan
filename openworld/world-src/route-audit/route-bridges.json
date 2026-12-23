@@ -1,0 +1,110 @@
+{
+  "schemaVersion": "w36-route-bridges-1",
+  "generatedAt": "2026-12-21T05:29:33.575Z",
+  "generatedBy": "scripts/audit-route-bridges.mjs (task-153 W36 content-route-life)",
+  "title": "W36 route bridges — all bridge-deck features on the route (dataset + union deck walkability probe)",
+  "note": "Design-level: s anchors are station anchors; deck spans use the source-stated length where present. Union collision probe (static) over the deck span: ground continuity, centreline blocked=0, lateral free width. Not a surveyed clearance certificate; rails are NOT modelled (railProxies=0) and are not claimed.",
+  "definitions": {
+    "featureUniverse": "portals-coverage.json textCandidates where kind === \"bridge-deck\" (the complete route bridge feature list)",
+    "pass": "samples>0 && void===0 && blockedCentre===0 && maxAbsGroundRouteDiffM<=0.35 && lateralFreeWidthM>=0.8"
+  },
+  "counts": {
+    "total": 2,
+    "pass": 2,
+    "byStation": [
+      "yunbuqiao",
+      "jingshiyu"
+    ],
+    "allRouteBridgeFeaturesCovered": true
+  },
+  "bridges": [
+    {
+      "id": "yunbuqiao-bridge",
+      "name": "云步桥桥面",
+      "stationId": "yunbuqiao",
+      "kind": "bridge-deck",
+      "s": 7038.379,
+      "sRange": [
+        7032.279,
+        7044.479
+      ],
+      "source": {
+        "file": "public/v2/layout/yunbuqiao.json",
+        "pointer": "/notes/0",
+        "quote": "桥长 12.2 m、宽 4.35 m、单孔跨度 11.8 m",
+        "coverageId": "yunbuqiao-bridge"
+      },
+      "declared": {
+        "widthM": 4.35,
+        "lengthM": 12.2,
+        "note": "桥长 12.2 m、宽 4.35 m、单孔跨度 11.8 m",
+        "evidenceLevel": "source-stated design-level"
+      },
+      "clearance": {
+        "method": "union-collision-bridge-deck-scan-v1",
+        "chunkId": "full-036",
+        "samples": 25,
+        "void": 0,
+        "blockedCentre": 0,
+        "maxAbsGroundRouteDiffM": 0.164,
+        "lateralFreeWidthM": 6.1,
+        "lateralBlockedSamples": 0,
+        "railProxiesInChunk": 0,
+        "bridgeSemanticKinds": [],
+        "pass": true
+      },
+      "caveats": [
+        "union collider has no dedicated bridge-deck semantic kind; deck is ordinary route/landmark ground",
+        "no rail proxies in this chunk — bridge rail not modelled; not asserted",
+        "s anchor = station anchor s; deck span design-level length from source note"
+      ],
+      "auditLevel": "union-static-probe"
+    },
+    {
+      "id": "jingshiyu-shuyu-bridge",
+      "name": "经石峪漱玉桥（示意）",
+      "stationId": "jingshiyu",
+      "kind": "bridge-deck",
+      "s": 3738.664,
+      "sRange": [
+        3732.664,
+        3744.664
+      ],
+      "source": {
+        "file": "public/v2/layout/jingshiyu.json",
+        "pointer": "/notes/6",
+        "quote": "溪谷、漱玉桥（示意）、石栏、南坡步道、试剑石、石坊均为示意性复原；未考订精准桥位与坊位",
+        "coverageId": "jingshiyu-shuyu-bridge"
+      },
+      "declared": {
+        "widthM": null,
+        "lengthM": 12,
+        "note": "示意性复原，未考订精准桥位/坊位 → 不能当 portal 候选尺寸。",
+        "evidenceLevel": "schematic-示意 (not surveyed)"
+      },
+      "clearance": {
+        "method": "union-collision-bridge-deck-scan-v1",
+        "chunkId": "full-019",
+        "samples": 25,
+        "void": 0,
+        "blockedCentre": 0,
+        "maxAbsGroundRouteDiffM": 0.128,
+        "lateralFreeWidthM": 6.1,
+        "lateralBlockedSamples": 0,
+        "railProxiesInChunk": 0,
+        "bridgeSemanticKinds": [],
+        "pass": true
+      },
+      "caveats": [
+        "union collider has no dedicated bridge-deck semantic kind; deck is ordinary route/landmark ground",
+        "no rail proxies in this chunk — bridge rail not modelled; not asserted",
+        "漱玉桥 is a schematic (示意) layout note with no surveyed position/dims; s anchor = station anchor (design-level)"
+      ],
+      "auditLevel": "union-static-probe"
+    }
+  ],
+  "inputs": {
+    "coverage": "752450a7e6ddbecc",
+    "fullProfile": "2ad6f730da7c47ac"
+  }
+}

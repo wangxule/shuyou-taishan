@@ -1,0 +1,82 @@
+{
+  "schemaVersion": "street-fold-mitigation-design-1",
+  "id": "street-fold-mitigation-design",
+  "title": "B2 Q05-G1b street ramp fold mitigation — local tangent-field smoothing (street-b zigzag + street-c hairpin entry)",
+  "appliesTo": "street",
+  "status": "candidate-pending-field-validation",
+  "confidence": "designed",
+  "license": "MIT-project-original",
+  "decisionId": "b2-street-fold-mitigation-candidate",
+  "revision": "Q05-G1b-street",
+  "source": "scripts/collision-proxy-bake.mjs buildStreetProxyDocs() / applyStreetFoldMitigation(): post-processes the street lane.points tangents only (tx,tz) inside two s-windows before building the cell ramps. Collision-candidate geometry repair derived from public/data/generated/street.normalized.json (not surveyed).",
+  "problem": "The street-b centreline is a 1 m zigzag (rows 1797.6–1814.6) with four ~90° heading turns (94.5° at 1800.6, 67.9° at 1804.6, 66.5° at 1807.6, 89.3° at 1810.6) and street-c turns 64.0° at 1875.6; the ribbon is 5.4 m wide (lats [-2.7,0,2.7]). Per-row tangents are constant per run, so expandRampGrid cross-sections sweep through each other and the same ribbon folds back over the walk band: 59 Q-05 ground fold hits (quadDist>=2) in 5 clusters (street-b 1797.85–1798.6 / 1800.85–1802.6 / 1804.35–1805.6 / 1807.35–1808.6; street-c 1873.35–1873.6), clearance 0.021–0.125 m. B2-residual-disposition §2.4 Q05-G1b (must fix, not waive).",
+  "algorithm": {
+    "kind": "local tangent-field smoothing on tx,tz only (chord direction over +/-k lane points, clamped to the 246-point street lane)",
+    "rule": "for every lane point index i inside a window [i0,i1]: (tx_i,tz_i) = normalize((x[i+k]-x[i-k], z[i+k]-z[i-k])), k clamped to [0, n-1]; rounded 6 dp. No other point outside the window is touched.",
+    "preserved": [
+      "s (all rows)",
+      "x (all rows)",
+      "y (all rows)",
+      "z (all rows)",
+      "lats",
+      "dys",
+      "row count",
+      "boundary-station insertion rule",
+      "cell spans",
+      "portals"
+    ],
+    "rationale": "rotating the cross-sections onto the chord direction removes the cross-section sweep / quad warp that produced the 59 street fold hits without moving the centreline (x,z), so Q-04 (s/y-based), Q-07 (y/s-based), Q-09 centreline steering (lambda=0) and all portal s ranges are untouched in geometry. Verified analytically: street Q-05 hits 109 = local 50 + fold 59 -> 0 hits after the windows.",
+    "notUsed": [
+      "no lats narrowing",
+      "no ramp split",
+      "no x,z centreline shift",
+      "no threshold change",
+      "no QA change"
+    ],
+    "windows": "street-b 1790.6–1820.6 (31 lane points, k=10); street-c 1864.6–1884.6 (21 lane points, k=10)",
+    "tangentSmoothingK": 10,
+    "rounding": "6 decimals"
+  },
+  "windows": [
+    {
+      "cellId": "street-b",
+      "fromS": 1790.6,
+      "toS": 1820.6,
+      "rowCount": 31,
+      "k": 10,
+      "role": "covers street-b fold clusters 1797.85–1798.6, 1800.85–1802.6, 1804.35–1805.6, 1807.35–1808.6 (59 hits / 56 of them; max quadDist 3)"
+    },
+    {
+      "cellId": "street-c",
+      "fromS": 1864.6,
+      "toS": 1884.6,
+      "rowCount": 21,
+      "k": 10,
+      "role": "covers street-c fold cluster 1873.35–1873.6 (3 hits, quadDist 2) around the 64° hairpin entry at 1874.6"
+    }
+  ],
+  "affectedCells": [
+    "street-b",
+    "street-c"
+  ],
+  "result": {
+    "analyticQ05Street": {
+      "before": {
+        "hits": 109,
+        "local": 50,
+        "fold": 59
+      },
+      "after": {
+        "hits": 0,
+        "local": 0,
+        "fold": 0
+      }
+    },
+    "maxTangentChangeDeg": 72.28,
+    "maxTangentChangeAtS": 1800.6,
+    "maxAdjacentTangentTurnAfterDeg": 5.24,
+    "changedLanePoints": 52,
+    "totalLanePoints": 246,
+    "sXYUnchanged": true
+  }
+}

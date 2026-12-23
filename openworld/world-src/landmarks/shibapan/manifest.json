@@ -1,0 +1,678 @@
+{
+  "schemaVersion": "landmark-manifest-1",
+  "generatedAt": "2026-12-20T05:56:03.443Z",
+  "generatedBy": "scripts/landmark-import-batch2.mjs",
+  "id": "shibapan",
+  "stationId": "shibapan",
+  "order": 18,
+  "name": "十八盘",
+  "nameEn": "Eighteen Bends",
+  "englishName": "Eighteen Bends",
+  "type": "山道",
+  "chapter": "中天云梯",
+  "area": "中天云梯",
+  "s": 8090.27433,
+  "status": "ready",
+  "audioZoneId": "audio.shibapan",
+  "refs": {
+    "visual": "shibapan",
+    "collision": "shibapan",
+    "navigation": "shibapan",
+    "gameplay": "shibapan",
+    "audio": "shibapan"
+  },
+  "anchor": {
+    "x": -2186.4,
+    "y": 1165.8,
+    "z": -6468.8,
+    "yawDeg": 27.909,
+    "elevationM": 1165.8,
+    "source": "inventory:anchor(=legacy-manifest-anchor)"
+  },
+  "stationAnchor": {
+    "s": 8090.27433,
+    "x": -2146.232143,
+    "y": 1230.54,
+    "z": -6391.49,
+    "elevationM": 1228,
+    "yawDeg": 184.622,
+    "tx": -0.087,
+    "tz": -0.996,
+    "fullProfileRowIndex": 8895,
+    "fullProfileRowS": 8102.88,
+    "distanceToAnchorM": 87.122,
+    "insideWorldBounds": true,
+    "source": "world-src/route-stations.json station.s -> public/data/generated/full-profile.json (interpolated)",
+    "routeStationXZ": [
+      -2146.23,
+      -6391.49
+    ],
+    "routeStationSnapDistM": 10.8,
+    "routeStationXZAgreementM": 0.002,
+    "routeStationNote": "无 candidate 改线，offsetCurrentM 0.00 m；位于 慢十八盘（source-s 8251.5–8471.3）内。snap 10.8 m。"
+  },
+  "navigation": {
+    "stationId": "shibapan",
+    "routeId": "full",
+    "s": 8090.27433,
+    "entry": [
+      -2146.232143,
+      1230.54,
+      -6391.49
+    ],
+    "entryNodeId": 26686,
+    "entryNodeS": 8090.104,
+    "entryNodeDistanceM": 0.174
+  },
+  "bounds": {
+    "min": [
+      -2398.929,
+      1173.929,
+      -6766.266
+    ],
+    "max": [
+      -2055.116,
+      1426.472,
+      -6244.072
+    ],
+    "center": [
+      -2227.022,
+      1300.201,
+      -6505.169
+    ],
+    "radiusM": 337.147,
+    "basis": "world-baked LOD0 exact vertex bbox (world coords)"
+  },
+  "boundsLocal": {
+    "min": [
+      -400,
+      -32,
+      -500
+    ],
+    "max": [
+      400,
+      423.842,
+      500
+    ]
+  },
+  "dimensionsM": [
+    800,
+    455.84,
+    1000
+  ],
+  "lods": {
+    "lod0": {
+      "state": "ready",
+      "url": "landmarks/shibapan/lod0.glb",
+      "bytes": 11026780,
+      "triangles": 114595,
+      "sha256": "b3812a2b5b342b52",
+      "sha256Full": "b3812a2b5b342b526d8348d4ad8f561415776562cdb010ac95d440bd1ad21158",
+      "worldBaked": true,
+      "source": "legacy public/v2/world/shibapan.lod0.glb (byte-identical copy)"
+    },
+    "lod1": {
+      "state": "ready",
+      "url": "landmarks/shibapan/lod1.glb",
+      "bytes": 1807364,
+      "triangles": 13680,
+      "sha256": "2fa713e62c5dd78c",
+      "sha256Full": "2fa713e62c5dd78c3181e170e12dae468e28f5b011f450ce3cd69b4663848b2d",
+      "worldBaked": true,
+      "source": "legacy public/v2/world/shibapan.lod1.glb (byte-identical copy)"
+    },
+    "hlod": {
+      "state": "ready",
+      "url": "landmarks/shibapan/hlod.glb",
+      "bytes": 404232,
+      "triangles": 1975,
+      "sha256": "6f3a2187519319de",
+      "sha256Full": "6f3a2187519319deb6547515c7670faa4c2c3ba92b1c7ddfd52364a026c7e932",
+      "worldBaked": true,
+      "kind": "hlod-vertex-cluster-massing",
+      "sourceLod": "lod1",
+      "cellM": 1.7,
+      "clusters": 1590,
+      "vertexColors": true,
+      "textures": 0,
+      "source": "scripts/pano-hlod-batch.mjs — 3D vertex clustering of the LOD1 vertex-colour proxy, per-face average vertex colour",
+      "note": "Far-distance massing proxy only (1.7 m cells; blocky). Built from the LOD1 proxy (single material + COLOR_0) rather than the full LOD0, because LOD0-level clustering leaves sparse floating triangles. Not loaded by the current landmarkRuntime (it loads lod0/lod1 only) — HLOD is contract/budget-complete, runtime wiring pending."
+    }
+  },
+  "collision": {
+    "state": "ready",
+    "url": "landmarks/shibapan/collision.json",
+    "bytes": 1751073,
+    "sha256": "2d4e5ceee5ab75ad",
+    "sha256Full": "2d4e5ceee5ab75adcea0d40dd03b50e44b797d4e500cfaf6e2d517bfb64162fe",
+    "schemaVersion": "collider-proxy-v1",
+    "note": "W8 walkable collision (Daimiao-style, 2026-12-20): structure shell trimesh from world-baked lod0 (non-vegetation, area >= 0.02 m2, ground rect, vertical band -1.0..+4.5 m) + ground terrace trimesh + boundary walls + tree trunk cylinders (vegetation clusters). P1 2m any-top obstacle boxes removed. ESTIMATED, not surveyed.",
+    "ground": {
+      "kind": "route-following-heightfield-terrace",
+      "method": "h(x,z) = y of nearest full-profile centreline point (window-limited); 2 m grid trimesh",
+      "rect": [
+        -2177.45,
+        -2113.21,
+        -6433.13,
+        -6351.75
+      ],
+      "sRange": [
+        8065.274,
+        8115.274
+      ],
+      "cluster": "shibapan",
+      "grid": [
+        34,
+        42
+      ],
+      "gridStepM": 2,
+      "triangles": 2706,
+      "groundProxies": 2,
+      "boundaryWalls": 46,
+      "gapHalfM": 4.5,
+      "wallUpM": 3,
+      "wallThicknessM": 0.3,
+      "corridorClampD": 5,
+      "corridorClampMarginM": 0.2,
+      "clampedVerts": 259,
+      "note": "estimated walkable terrace following route elevation, corridor-clamped below the route ramp; boundary walls stop walking off the edge; not surveyed"
+    },
+    "shell": {
+      "kind": "landmark-structure-shell-trimesh",
+      "source": "lod0",
+      "triangles": 7611,
+      "proxies": 4,
+      "areaMinM2": 0.02,
+      "bandDownM": 1,
+      "bandUpM": 4.5,
+      "vegetationExcluded": true,
+      "treeTrunkColliders": 0,
+      "excludedNodesByRegex": "/(vegetation|foliage|leafcard|needle|pine|shrub|trunk|cypress|tree|bamboo|flower|grass|herb)/i"
+    }
+  },
+  "views": [
+    {
+      "id": "arrival",
+      "role": "arrival",
+      "name": "到站视角 · 开山 · 慢十八起点（精选旧站机位）",
+      "position": [
+        -2058.33,
+        1176.53,
+        -6247.15
+      ],
+      "lookAt": [
+        -2075.97,
+        1186.68,
+        -6266.94
+      ],
+      "fovDeg": 60,
+      "source": "curated legacy manifest camerasWorld[kaishan] (M9 warp baked, world coords)",
+      "derivation": {
+        "arrivalCameraId": "kaishan",
+        "stationDerivedEye": {
+          "s": 8103.050519,
+          "x": -2146.23,
+          "y": 1232.19,
+          "z": -6391.49,
+          "lookAt": [
+            -2222.58,
+            1302.3,
+            -6565.93
+          ],
+          "fovDeg": 55,
+          "eyeHeightM": 1.65
+        },
+        "reason": "P1 batch2 curated-arrival policy (same as batch1): the arrival view is a curated legacy world camera from the legacy manifest camerasWorld; the station-derived eye point is recorded as derivation.stationDerivedEye only (not used as the arrival camera)."
+      }
+    },
+    {
+      "id": "hero",
+      "role": "hero",
+      "name": "不紧不慢又十八",
+      "position": [
+        -2205.54,
+        1281.25,
+        -6521.15
+      ],
+      "lookAt": [
+        -2222.58,
+        1302.3,
+        -6565.93
+      ],
+      "fovDeg": 58,
+      "source": "legacy manifest camerasWorld[mid18] (M9 warp baked, world coords)"
+    }
+  ],
+  "lod0DistanceM": 267,
+  "lod0DistanceReason": "wide/long site: arrival/station point are 256.21/108.54 m from anchor; LOD0 floor = ceil(max+10) so the detailed model shows at authored views (max(global setting, this))",
+  "legacyViews": [
+    {
+      "id": "overview",
+      "name": "十八盘全景 · 东南俯瞰",
+      "position": [
+        -1720.48,
+        1640.56,
+        -6184.02
+      ],
+      "lookAt": [
+        -2198.82,
+        1272.21,
+        -6490.76
+      ],
+      "fovDeg": 56,
+      "source": "legacy manifest camerasWorld (M9 warp baked)"
+    },
+    {
+      "id": "kaishan",
+      "name": "开山 · 慢十八起点",
+      "position": [
+        -2058.33,
+        1176.53,
+        -6247.15
+      ],
+      "lookAt": [
+        -2075.97,
+        1186.68,
+        -6266.94
+      ],
+      "fovDeg": 60,
+      "source": "legacy manifest camerasWorld (M9 warp baked)"
+    },
+    {
+      "id": "slow18",
+      "name": "慢十八 · 盘道",
+      "position": [
+        -2090.59,
+        1197.99,
+        -6303.87
+      ],
+      "lookAt": [
+        -2104.57,
+        1209.29,
+        -6336.65
+      ],
+      "fovDeg": 58,
+      "source": "legacy manifest camerasWorld (M9 warp baked)"
+    },
+    {
+      "id": "longmen",
+      "name": "龙门坊平台",
+      "position": [
+        -2155.57,
+        1238.15,
+        -6410.93
+      ],
+      "lookAt": [
+        -2173.1,
+        1252.01,
+        -6444.03
+      ],
+      "fovDeg": 58,
+      "source": "legacy manifest camerasWorld (M9 warp baked)"
+    },
+    {
+      "id": "mid18",
+      "name": "不紧不慢又十八",
+      "position": [
+        -2205.54,
+        1281.25,
+        -6521.15
+      ],
+      "lookAt": [
+        -2222.58,
+        1302.3,
+        -6565.93
+      ],
+      "fovDeg": 58,
+      "source": "legacy manifest camerasWorld (M9 warp baked)"
+    },
+    {
+      "id": "shengxianfang",
+      "name": "升仙坊 · 紧十八入口",
+      "position": [
+        -2250.01,
+        1337.59,
+        -6640.92
+      ],
+      "lookAt": [
+        -2262.2,
+        1344.51,
+        -6651.28
+      ],
+      "fovDeg": 50,
+      "source": "legacy manifest camerasWorld (M9 warp baked)"
+    },
+    {
+      "id": "shengxianfang_close",
+      "name": "升仙坊近景",
+      "position": [
+        -2257.26,
+        1341.54,
+        -6647.62
+      ],
+      "lookAt": [
+        -2262.2,
+        1344.61,
+        -6651.28
+      ],
+      "fovDeg": 44,
+      "source": "legacy manifest camerasWorld (M9 warp baked)"
+    },
+    {
+      "id": "tight18",
+      "name": "紧十八 · 仰望南天门",
+      "position": [
+        -2302.71,
+        1374.71,
+        -6693.6
+      ],
+      "lookAt": [
+        -2359.78,
+        1421,
+        -6740.73
+      ],
+      "fovDeg": 46,
+      "source": "legacy manifest camerasWorld (M9 warp baked)"
+    },
+    {
+      "id": "nantianmen",
+      "name": "南天门 · 门前仰望",
+      "position": [
+        -2344.38,
+        1408.92,
+        -6737.43
+      ],
+      "lookAt": [
+        -2359.78,
+        1420,
+        -6740.73
+      ],
+      "fovDeg": 52,
+      "source": "legacy manifest camerasWorld (M9 warp baked)"
+    },
+    {
+      "id": "nantianmen_close",
+      "name": "南天门 · 城台与摩空阁",
+      "position": [
+        -2350.23,
+        1415.08,
+        -6738.29
+      ],
+      "lookAt": [
+        -2359.78,
+        1420.6,
+        -6740.73
+      ],
+      "fovDeg": 58,
+      "source": "legacy manifest camerasWorld (M9 warp baked)"
+    },
+    {
+      "id": "lookback",
+      "name": "南天门回望十八盘",
+      "position": [
+        -2350.67,
+        1415.48,
+        -6738.39
+      ],
+      "lookAt": [
+        -2283.31,
+        1360.04,
+        -6669.71
+      ],
+      "fovDeg": 55,
+      "source": "legacy manifest camerasWorld (M9 warp baked)"
+    },
+    {
+      "id": "downlook",
+      "name": "紧十八 · 回望来路",
+      "position": [
+        -2337.12,
+        1396.18,
+        -6727.04
+      ],
+      "lookAt": [
+        -2285.07,
+        1360.52,
+        -6671.85
+      ],
+      "fovDeg": 55,
+      "source": "legacy manifest camerasWorld (M9 warp baked)"
+    },
+    {
+      "id": "tianmen_yunti",
+      "name": "题刻 · 天門雲梯（升仙坊东南崖）",
+      "position": [
+        -2251.73,
+        1338.65,
+        -6642.86
+      ],
+      "lookAt": [
+        -2256.17,
+        1343.46,
+        -6649.89
+      ],
+      "fovDeg": 46,
+      "source": "legacy manifest camerasWorld (M9 warp baked)"
+    },
+    {
+      "id": "ruden_tianji",
+      "name": "题刻 · 如登天（紧十八西崖）",
+      "position": [
+        -2280.09,
+        1356.78,
+        -6666.07
+      ],
+      "lookAt": [
+        -2287.88,
+        1362.04,
+        -6671.61
+      ],
+      "fovDeg": 46,
+      "source": "legacy manifest camerasWorld (M9 warp baked)"
+    }
+  ],
+  "suggestedViewIds": [
+    "arrival",
+    "hero",
+    "slow18",
+    "longmen",
+    "tight18",
+    "overview",
+    "lookback",
+    "nantianmen"
+  ],
+  "tourExtraViewIds": [
+    "slow18",
+    "longmen",
+    "tight18",
+    "overview",
+    "lookback",
+    "nantianmen"
+  ],
+  "gameplay": {
+    "stampId": "stamp.d.shibapan",
+    "stopId": "int.d.shibapan.stop",
+    "storyId": "codex.d.station.shibapan",
+    "sealInteractionId": "int.d.shibapan.seal",
+    "stopDialogueId": "dlg.d.shibapan.stop",
+    "regionId": "region.d.shibapan",
+    "stageId": "stage.dmain.shibapan",
+    "questId": "dmain.ch3.yunti",
+    "dialogueIds": [
+      "dlg.d.shibapan.stop"
+    ],
+    "designLevel": true
+  },
+  "source": {
+    "inventoryId": "shibapan",
+    "legacyHotspotId": "shibapan",
+    "origin": "legacy site read-only import: public/v2/models/pilots/shibapan.glb (local coords) -> world-src/landmarks/shibapan/source.glb; world LOD0/LOD1 copied byte-identically from legacy public/v2/world; anchor = legacy manifest anchor {\"x\":-2186.4,\"y\":1165.8,\"z\":-6468.8,\"yawDeg\":27.909,\"elevationM\":1165.8,\"source\":\"inventory:anchor(=legacy-manifest-anchor)\"}",
+    "inventoryPath": "world-src/panorama/landmark-inventory.json",
+    "inventoryState": "ready",
+    "inventoryStateReasons": [],
+    "legacyPlacement": "public/v2/data/world-placement.json#stops.shibapan",
+    "legacyLayout": "public/v2/layout/shibapan.json",
+    "legacyManifest": "public/v2/world/manifest.json#stops[id=shibapan]",
+    "legacyModelPath": "public/v2/models/pilots/shibapan.glb",
+    "legacyModelBytes": 25870364,
+    "legacyModelSha256": "3d23e4e6b709f5ab120fd97951793fc9559e5a77f0e3d83f11c968cb1625a555",
+    "legacyLod0Path": "public/v2/world/shibapan.lod0.glb",
+    "legacyLod1Path": "public/v2/world/shibapan.lod1.glb",
+    "ownerZone": "shibapan",
+    "aliasOf": null,
+    "importedSource": "world-src/landmarks/shibapan/source.glb",
+    "importScript": "scripts/landmark-import-batch2.mjs",
+    "readOnlyLegacy": true,
+    "generatedAt": "2026-12-20T05:56:03.443Z"
+  },
+  "license": {
+    "declared": "MIT",
+    "scope": "project-original procedural model + embedded procedural textures",
+    "evidence": [
+      "../LICENSE (MIT, Copyright (c) 2026 wangxule)",
+      "../docs/CREDITS.md §1: models/** = 本项目自建/程序生成 → MIT",
+      "legacy layout notes: 模型为程序化 bpy 生成，无外部模型/贴图"
+    ],
+    "status": "claimed-not-legally-reviewed — legacy docs claim MIT; re-verify before public release",
+    "thirdParty": "legacy reference photos are NOT part of the imported GLB and were not copied"
+  },
+  "anchorDecision": {
+    "anchorSource": "legacy world manifest anchor (== inventory anchor)",
+    "anchor": {
+      "x": -2186.4,
+      "y": 1165.8,
+      "z": -6468.8,
+      "yawDeg": 27.909,
+      "elevationM": 1165.8,
+      "source": "inventory:anchor(=legacy-manifest-anchor)"
+    },
+    "placementAnchor": {
+      "x": -2189.646,
+      "z": -6472.635,
+      "baseElevationM": 1146,
+      "yawDeg": 27.909
+    },
+    "anchorMatchesPlacement": false,
+    "stationS": 8103.050519,
+    "stationPoint": [
+      -2146.232,
+      1230.54,
+      -6391.49
+    ],
+    "stationAnchorDistanceM": 87.122,
+    "policy": "anchor = model placement anchor (NOT the station s point); stationAnchor is the current full-profile point at s and is used for the arrival eye.",
+    "note": "M9 shibapan path-level warp applies: legacy world-baked LOD0/LOD1 + camerasWorld are warped; anchor = post-warp manifest anchor."
+  },
+  "anchorProvenance": {
+    "legacyManifestAnchor": null,
+    "placementAnchor": {
+      "x": -2189.646,
+      "z": -6472.635,
+      "baseElevationM": 1146,
+      "yawDeg": 27.909
+    },
+    "currentStationS": 8103.050519,
+    "currentStationPoint": [
+      -2146.232,
+      1230.54,
+      -6391.49
+    ],
+    "distanceAnchorToStationM": 87.122,
+    "stationInsideWorldBounds": true,
+    "note": "anchor = post-warp legacy manifest anchor (M9 warp); stationAnchor recomputed from post-P2 full-profile"
+  },
+  "budget": {
+    "targets": {
+      "lod0TrisMax": 200000,
+      "lod1TrisMax": 30000,
+      "hlodTrisMax": 2000,
+      "textureMaxDim": 2048
+    },
+    "actual": {
+      "lod0Triangles": 114595,
+      "lod1Triangles": 13680,
+      "hlodTriangles": 1975,
+      "textureMaxDimension": 1024,
+      "lod0Bytes": 11026780,
+      "lod1Bytes": 1150584,
+      "collisionBytes": 1751073,
+      "obstacleBoxes": 0,
+      "imageBytes": 2628423,
+      "hlodBytes": 261816,
+      "groundProxies": 2,
+      "boundaryWalls": 46,
+      "structureShellProxies": 4,
+      "structureShellTriangles": 7611,
+      "treeTrunkColliders": 0
+    },
+    "violations": [],
+    "before": {
+      "status": "partial",
+      "lod0": {
+        "state": "ready",
+        "url": "landmarks/shibapan/lod0.glb",
+        "bytes": 11026780,
+        "triangles": 114595,
+        "sha256": "b3812a2b5b342b52",
+        "sha256Full": "b3812a2b5b342b526d8348d4ad8f561415776562cdb010ac95d440bd1ad21158",
+        "worldBaked": true,
+        "source": "legacy public/v2/world/shibapan.lod0.glb (byte-identical copy)"
+      },
+      "hlod": {
+        "state": "missing",
+        "url": null,
+        "bytes": null,
+        "triangles": null,
+        "sha256": null,
+        "sha256Full": null
+      }
+    },
+    "note": "task-103 (2026-12-20): HLOD 0 -> 1975 tris (<=2k, cellM 1.7) via scripts/pano-hlod-batch.mjs; LOD0 unchanged (114595 tris). budget.actual textureMaxDimension now measured (1024). Remaining violations: none."
+  },
+  "validation": {
+    "evidence": "evidence/panorama-p1-batch2-audit.json",
+    "ok": true,
+    "checks": null,
+    "failed": 0
+  },
+  "notes": [
+    "P1 batch2 import (task-102): legacy source copied byte-identically; legacy world-baked LOD0/LOD1 copied byte-identically; anchor transform validated against LOD0 bbox.",
+    "s = 8103.050519 is the post-P2 (task-98 arc-length reindex) station value; stationAnchor is sampled from the current full-profile at that s.",
+    "status=partial: lod0/lod1 ready; hlod missing; collision = estimated structure obstacle boxes (no ground slab).",
+    "views[] = arrival + hero (contract); legacyViews = all 14 legacy layout cameras transformed via anchor; tourExtraViewIds adds curated legacy views to the guided tour.",
+    "anchor.y === anchor.elevationM (world y is elevation); anchor is the model placement anchor, not stationAnchor.",
+    "M9 shibapan path-level non-rigid warp applies: the legacy world-baked LOD0/LOD1 (and legacy manifest camerasWorld) are already warped; we copy them as-is and use camerasWorld directly (no anchor transform check).",
+    "task-103 LOD/HLOD batch (2026-12-20): hlod.glb added (hlod-vertex-cluster-massing from LOD1 proxy, 1975 tris, cellM 1.7, 261816 B, sha256 59f1405259ecfe1c); status partial -> ready. Remaining budget: none. report docs/plans/PANORAMA-LOD-HLOD.md; evidence/pano-hlod-batch/.",
+    "task-105 P2 ground (2026-12-20): estimated nearest-centreline heightfield terrace (rect [-2177.45, -2113.21, -6433.13, -6351.75], grid 34x42 @ ~2 m, 2706 tris) + 46 convex boundary walls (4.5 m route gap zones); cluster shibapan. Leaving the route lands on this terrace at route elevation; perimeter walls stop walking off the edge. Not surveyed. See docs/plans/PANORAMA-P2-GROUND.md.",
+    "task-109 rim fix: corridor clamp — grid vertices within 5 m of the route centreline capped to min(centreline y within D) - 0.2 m (259 verts), so the terrace never sits above the route ramp; fixes capsule stalls at s≈8040/8326/8472."
+  ],
+  "collisionSummary": {
+    "X0": -2402,
+    "Z0": -6770,
+    "X1": -2052,
+    "Z1": -6240,
+    "nx": 175,
+    "nz": 265,
+    "blockAbove": 1166.6,
+    "blockAboveOffset": 0.8,
+    "trianglesTotal": 114595,
+    "trianglesAboveThreshold": 114595,
+    "blockedRaw": 1294,
+    "carved": 763,
+    "blockedAfter": 531,
+    "obstacles": 73,
+    "proxies": 73,
+    "minRouteY": 1170.25,
+    "bottom": 1163.8,
+    "sRange": [
+      7913.184798968191,
+      8886.598151189906
+    ],
+    "w8Shell": {
+      "triangles": 7611,
+      "proxies": 4,
+      "treeTrunks": 0,
+      "droppedObstacleBoxes": 0
+    }
+  }
+}

@@ -1,0 +1,444 @@
+{
+  "schemaVersion": "landmark-manifest-1",
+  "generatedAt": "2026-12-20T05:56:03.443Z",
+  "generatedBy": "scripts/landmark-import-batch2.mjs",
+  "id": "tianjie",
+  "stationId": "tianjie",
+  "order": 21,
+  "name": "天街",
+  "nameEn": "Heavenly Street",
+  "englishName": "Heavenly Street",
+  "type": "街市",
+  "chapter": "岱顶天街",
+  "area": "岱顶天街",
+  "s": 8826.510096,
+  "status": "partial",
+  "audioZoneId": "audio.tianjie",
+  "refs": {
+    "visual": "tianjie",
+    "collision": "tianjie",
+    "navigation": "tianjie",
+    "gameplay": "tianjie",
+    "audio": "tianjie"
+  },
+  "anchor": {
+    "x": -2168.13,
+    "y": 1450,
+    "z": -6734.48,
+    "yawDeg": 0,
+    "elevationM": 1450,
+    "source": "inventory:anchor(=legacy-manifest-anchor)"
+  },
+  "stationAnchor": {
+    "s": 8826.510096,
+    "x": -2162.36,
+    "y": 1451.161,
+    "z": -6739.066,
+    "elevationM": 1450,
+    "yawDeg": 93.739,
+    "tx": 0.996,
+    "tz": -0.065,
+    "fullProfileRowIndex": 11876,
+    "fullProfileRowS": 8825.888,
+    "distanceToAnchorM": 7.37,
+    "insideWorldBounds": true,
+    "source": "world-src/route-stations.json station.s -> public/data/generated/full-profile.json (interpolated)",
+    "routeStationXZ": [
+      -2162.86,
+      -6737.78
+    ],
+    "routeStationSnapDistM": 6.2,
+    "routeStationXZAgreementM": 1.38,
+    "routeStationNote": "落在 b1-9211-long-bypass（arc s 8705.25–8927.07；source-s 9093.1–9378.1）内；最近当前走廊 s=8826.0，offsetCurrentM 1.26 m（同 s 处 offsetAtSM 1.38 m）→ medium。snap 6.2 m。"
+  },
+  "navigation": {
+    "stationId": "tianjie",
+    "routeId": "full",
+    "s": 8826.510096,
+    "entry": [
+      -2162.36,
+      1451.161,
+      -6739.066
+    ],
+    "entryNodeId": 35632,
+    "entryNodeS": 8826.666,
+    "entryNodeDistanceM": 0.163
+  },
+  "bounds": {
+    "min": [
+      -2180.809,
+      1436.799,
+      -6759.409
+    ],
+    "max": [
+      -2063.384,
+      1465.37,
+      -6718.264
+    ],
+    "center": [
+      -2122.096,
+      1451.085,
+      -6738.836
+    ],
+    "radiusM": 63.832,
+    "basis": "world-baked LOD0 exact vertex bbox (world coords)"
+  },
+  "boundsLocal": {
+    "min": [
+      -83.39,
+      -37.387,
+      -24.929
+    ],
+    "max": [
+      150,
+      28.175,
+      211.027
+    ]
+  },
+  "dimensionsM": [
+    233.39,
+    65.56,
+    235.96
+  ],
+  "lods": {
+    "lod0": {
+      "state": "ready",
+      "url": "landmarks/tianjie/lod0.glb",
+      "bytes": 5444152,
+      "triangles": 65192,
+      "sha256": "215dff099768e6d3",
+      "sha256Full": "215dff099768e6d37b4947505af9673a8facb3c40a6b04ff983bcdbc8c5033d5",
+      "worldBaked": true,
+      "source": "legacy public/v2/world/tianjie.lod0.glb (byte-identical copy)"
+    },
+    "lod1": {
+      "state": "ready",
+      "url": "landmarks/tianjie/lod1.glb",
+      "bytes": 325652,
+      "triangles": 4544,
+      "sha256": "3c680baa5ce925b8",
+      "sha256Full": "3c680baa5ce925b8b07e95b96fb2f0928b8fcfed0a4c50cf6b44c5cfb05ba699",
+      "worldBaked": true,
+      "source": "legacy public/v2/world/tianjie.lod1.glb (byte-identical copy)"
+    },
+    "hlod": {
+      "state": "missing",
+      "url": null,
+      "bytes": null,
+      "triangles": null,
+      "sha256": null,
+      "sha256Full": null
+    }
+  },
+  "collision": {
+    "state": "ready",
+    "url": "landmarks/tianjie/collision.json",
+    "bytes": 44177,
+    "sha256": "ee8aec22a70a69c9",
+    "sha256Full": "ee8aec22a70a69c977454d77a823c6a36cb02b72fa30f774eb5a506c3fd597b2",
+    "schemaVersion": "collider-proxy-v1",
+    "note": "P1 batch2 estimated structure obstacle collision: 2m raster boxes above anchor.elevationM+0.8 m, 3m route corridor carved; NO ground slab (sloped terraced terrain)."
+  },
+  "views": [
+    {
+      "id": "arrival",
+      "role": "arrival",
+      "name": "到站视角 · 天街 · 俯瞰街肆—北崖—南栏—云海（精选旧站机位）",
+      "position": [
+        -2194.13,
+        1480,
+        -6688.48
+      ],
+      "lookAt": [
+        -2140.13,
+        1450,
+        -6737.48
+      ],
+      "fovDeg": 36,
+      "source": "curated legacy layout.cameras[aerial] via anchor+yaw (== legacy manifest camerasWorld)",
+      "derivation": {
+        "arrivalCameraId": "aerial",
+        "stationDerivedEye": {
+          "s": 8826.510096,
+          "x": -2162.36,
+          "y": 1452.81,
+          "z": -6739.07,
+          "lookAt": [
+            -2156.13,
+            1452.6,
+            -6736.48
+          ],
+          "fovDeg": 55,
+          "eyeHeightM": 1.65
+        },
+        "reason": "P1 batch2 curated-arrival policy (same as batch1): the arrival view is a curated legacy world camera from the legacy manifest camerasWorld; the station-derived eye point is recorded as derivation.stationDerivedEye only (not used as the arrival camera)."
+      }
+    },
+    {
+      "id": "hero",
+      "role": "hero",
+      "name": "天街 · 天街坊（四柱三间三楼）与崖边街肆",
+      "position": [
+        -2184.13,
+        1457.2,
+        -6729.48
+      ],
+      "lookAt": [
+        -2156.13,
+        1452.6,
+        -6736.48
+      ],
+      "fovDeg": 42,
+      "source": "legacy layout.cameras[hero] via anchor+yaw (== legacy manifest camerasWorld)"
+    }
+  ],
+  "lod0DistanceM": 71,
+  "lod0DistanceReason": "wide/long site: arrival/station point are 60.76/7.46 m from anchor; LOD0 floor = ceil(max+10) so the detailed model shows at authored views (max(global setting, this))",
+  "legacyViews": [
+    {
+      "id": "hero",
+      "name": "天街 · 天街坊（四柱三间三楼）与崖边街肆",
+      "position": [
+        -2184.13,
+        1457.2,
+        -6729.48
+      ],
+      "lookAt": [
+        -2156.13,
+        1452.6,
+        -6736.48
+      ],
+      "fovDeg": 42,
+      "source": "legacy layout.cameras via anchor+yaw (== camerasWorld)"
+    },
+    {
+      "id": "aerial",
+      "name": "天街 · 俯瞰街肆—北崖—南栏—云海",
+      "position": [
+        -2194.13,
+        1480,
+        -6688.48
+      ],
+      "lookAt": [
+        -2140.13,
+        1450,
+        -6737.48
+      ],
+      "fovDeg": 36,
+      "source": "legacy layout.cameras via anchor+yaw (== camerasWorld)"
+    },
+    {
+      "id": "street",
+      "name": "天街街心 · 仿古商铺/茶楼/招幌/石栏",
+      "position": [
+        -2148.13,
+        1455.2,
+        -6732.48
+      ],
+      "lookAt": [
+        -2116.13,
+        1452.6,
+        -6737.48
+      ],
+      "fovDeg": 38,
+      "source": "legacy layout.cameras via anchor+yaw (== camerasWorld)"
+    },
+    {
+      "id": "sea",
+      "name": "天街南栏 · 俯瞰云海与远山",
+      "position": [
+        -2138.13,
+        1454.6,
+        -6730.08
+      ],
+      "lookAt": [
+        -2120.13,
+        1444,
+        -6688.48
+      ],
+      "fovDeg": 46,
+      "source": "legacy layout.cameras via anchor+yaw (== camerasWorld)"
+    },
+    {
+      "id": "fang",
+      "name": "天街坊近景 · 盘龙石柱 · 武中奇题额「天街」右起",
+      "position": [
+        -2181.63,
+        1455.6,
+        -6731.88
+      ],
+      "lookAt": [
+        -2168.13,
+        1454.6,
+        -6734.48
+      ],
+      "fovDeg": 42,
+      "source": "legacy layout.cameras via anchor+yaw (== camerasWorld)"
+    }
+  ],
+  "suggestedViewIds": [
+    "arrival",
+    "hero",
+    "street",
+    "sea",
+    "fang"
+  ],
+  "tourExtraViewIds": [
+    "street",
+    "sea",
+    "fang"
+  ],
+  "gameplay": {
+    "stampId": "stamp.d.tianjie",
+    "stopId": "int.d.tianjie.stop",
+    "storyId": "codex.d.station.tianjie",
+    "sealInteractionId": "int.d.tianjie.seal",
+    "stopDialogueId": "dlg.d.tianjie.stop",
+    "regionId": "region.d.tianjie",
+    "stageId": "stage.dmain.tianjie",
+    "questId": "dmain.ch4.daiding",
+    "dialogueIds": [
+      "dlg.d.tianjie.stop",
+      "dlg.d.tianjie.lanternkeeper"
+    ],
+    "designLevel": true
+  },
+  "source": {
+    "inventoryId": "tianjie",
+    "legacyHotspotId": "tianjie",
+    "origin": "legacy site read-only import: public/v2/models/landmarks/tianjie.glb (local coords) -> world-src/landmarks/tianjie/source.glb; world LOD0/LOD1 copied byte-identically from legacy public/v2/world; anchor = legacy manifest anchor {\"x\":-2168.13,\"y\":1450,\"z\":-6734.48,\"yawDeg\":0,\"elevationM\":1450,\"source\":\"inventory:anchor(=legacy-manifest-anchor)\"}",
+    "inventoryPath": "world-src/panorama/landmark-inventory.json",
+    "inventoryState": "rebuild",
+    "inventoryStateReasons": [
+      "no-reference-photos",
+      "partial-scope"
+    ],
+    "legacyPlacement": "public/v2/data/world-placement.json#stops.tianjie",
+    "legacyLayout": "public/v2/layout/tianjie.json",
+    "legacyManifest": "public/v2/world/manifest.json#stops[id=tianjie]",
+    "legacyModelPath": "public/v2/models/landmarks/tianjie.glb",
+    "legacyModelBytes": 5826740,
+    "legacyModelSha256": "b8af156367c0e8490466e093e0b0e358a344aad0a6a6a6571016ba5686228112",
+    "legacyLod0Path": "public/v2/world/tianjie.lod0.glb",
+    "legacyLod1Path": "public/v2/world/tianjie.lod1.glb",
+    "ownerZone": "tianjie",
+    "aliasOf": null,
+    "importedSource": "world-src/landmarks/tianjie/source.glb",
+    "importScript": "scripts/landmark-import-batch2.mjs",
+    "readOnlyLegacy": true,
+    "generatedAt": "2026-12-20T05:56:03.443Z"
+  },
+  "license": {
+    "declared": "MIT",
+    "scope": "project-original procedural model + embedded procedural textures",
+    "evidence": [
+      "../LICENSE (MIT, Copyright (c) 2026 wangxule)",
+      "../docs/CREDITS.md §1: models/** = 本项目自建/程序生成 → MIT",
+      "legacy layout notes: 模型为程序化 bpy 生成，无外部模型/贴图"
+    ],
+    "status": "claimed-not-legally-reviewed — legacy docs claim MIT; re-verify before public release",
+    "thirdParty": "legacy reference photos are NOT part of the imported GLB and were not copied"
+  },
+  "anchorDecision": {
+    "anchorSource": "legacy world manifest anchor (== inventory anchor)",
+    "anchor": {
+      "x": -2168.13,
+      "y": 1450,
+      "z": -6734.48,
+      "yawDeg": 0,
+      "elevationM": 1450,
+      "source": "inventory:anchor(=legacy-manifest-anchor)"
+    },
+    "placementAnchor": {
+      "x": -2168.13,
+      "z": -6734.48,
+      "baseElevationM": 1450,
+      "yawDeg": 0
+    },
+    "anchorMatchesPlacement": true,
+    "stationS": 8826.510096,
+    "stationPoint": [
+      -2162.36,
+      1451.161,
+      -6739.066
+    ],
+    "stationAnchorDistanceM": 7.37,
+    "policy": "anchor = model placement anchor (NOT the station s point); stationAnchor is the current full-profile point at s and is used for the arrival eye.",
+    "note": "s is the post-P2 (task-98) arc-length value (+33.691069 for stations downstream of daimiao); no M9 warp applies to this station."
+  },
+  "anchorProvenance": {
+    "legacyManifestAnchor": null,
+    "placementAnchor": {
+      "x": -2168.13,
+      "z": -6734.48,
+      "baseElevationM": 1450,
+      "yawDeg": 0
+    },
+    "currentStationS": 8826.510096,
+    "currentStationPoint": [
+      -2162.36,
+      1451.161,
+      -6739.066
+    ],
+    "distanceAnchorToStationM": 7.37,
+    "stationInsideWorldBounds": true,
+    "note": "anchor unchanged from legacy placement; stationAnchor recomputed from post-P2 full-profile"
+  },
+  "budget": {
+    "targets": {
+      "lod0TrisMax": 200000,
+      "lod1TrisMax": 30000,
+      "hlodTrisMax": 2000,
+      "textureMaxDim": 2048
+    },
+    "actual": {
+      "lod0Triangles": 65192,
+      "lod1Triangles": 4544,
+      "hlodTriangles": null,
+      "textureMaxDimension": null,
+      "lod0Bytes": 5444152,
+      "lod1Bytes": 325652,
+      "collisionBytes": 44177,
+      "obstacleBoxes": 53
+    },
+    "violations": [
+      "hlod missing"
+    ]
+  },
+  "validation": {
+    "evidence": "evidence/panorama-p1-batch2-audit.json",
+    "ok": true,
+    "checks": null,
+    "failed": 0
+  },
+  "notes": [
+    "P1 batch2 import (task-102): legacy source copied byte-identically; legacy world-baked LOD0/LOD1 copied byte-identically; anchor transform validated against LOD0 bbox.",
+    "s = 8826.510096 is the post-P2 (task-98 arc-length reindex) station value; stationAnchor is sampled from the current full-profile at that s.",
+    "status=partial: lod0/lod1 ready; hlod missing; collision = estimated structure obstacle boxes (no ground slab).",
+    "views[] = arrival + hero (contract); legacyViews = all 5 legacy layout cameras transformed via anchor; tourExtraViewIds adds curated legacy views to the guided tour.",
+    "anchor.y === anchor.elevationM (world y is elevation); anchor is the model placement anchor, not stationAnchor."
+  ],
+  "collisionSummary": {
+    "X0": -2184,
+    "Z0": -6764,
+    "X1": -2060,
+    "Z1": -6714,
+    "nx": 62,
+    "nz": 25,
+    "blockAbove": 1450.8,
+    "blockAboveOffset": 0.8,
+    "trianglesTotal": 53886,
+    "trianglesAboveThreshold": 47037,
+    "blockedRaw": 604,
+    "carved": 78,
+    "blockedAfter": 526,
+    "obstacles": 53,
+    "proxies": 53,
+    "minRouteY": 1447.78,
+    "bottom": 1445.78,
+    "sRange": [
+      8793.977808121917,
+      8877.257623758078
+    ]
+  }
+}

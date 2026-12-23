@@ -1,0 +1,1648 @@
+{
+  "schemaVersion": "b1-g2-topology-audit-1",
+  "generatedAt": "2026-12-22T10:46:30.460Z",
+  "task": "task-28",
+  "author": "b1-g2-topology",
+  "readOnly": true,
+  "scope": "B1 G2 full-route xz topology: non-adjacent edge self-intersection / overlap / near-approach, self-distance, route-end and candidate-boundary tangent continuity (read-only audit, task-28)",
+  "snapshot": {
+    "key": "S18-w41-world-4b4daf39-2ad6f730",
+    "registered": true,
+    "fullProfileSha256": "2ad6f730da7c47acd60d9c71b2e78f45b7c91f717ffee3d4204a6ef395ac59cd",
+    "shortSha": "2ad6f730da7c47ac",
+    "bytes": 3712988,
+    "rows": 22246,
+    "sMax": 9887.018595794769,
+    "mtimeIso": "2026-12-21T04:48:40.163Z",
+    "lengthM": 9887.018595794769,
+    "stepM": 1,
+    "arcLengthSchemaVersion": "arc-length-1",
+    "arcLengthZeroLengthSteps": 6249,
+    "arcLengthZeroLengthStepsMatches": true
+  },
+  "inputs": {
+    "fullProfile": {
+      "path": "public/data/generated/full-profile.json",
+      "bytes": 3712988,
+      "sha256": "2ad6f730da7c47acd60d9c71b2e78f45b7c91f717ffee3d4204a6ef395ac59cd",
+      "mtimeIso": "2026-12-21T04:48:40.163Z"
+    },
+    "snapshotCopy": {
+      "path": ".tmp/b1-g2-topology/snapshot/full-profile.json",
+      "exists": true,
+      "bytes": 1921500,
+      "sha256": "f3e1fc83b92845dafc95ae1890eba3ed6653f28f9a4a190a7c91e58f197349ee",
+      "matchesCurrent": false
+    },
+    "boundarySource": {
+      "path": "world-src/route-stations.json",
+      "bytes": 91802,
+      "sha256": "aa92bee9366293ccf8a163ec72b800a8fe55f044e7da89fa262ea9c2fa645bce"
+    },
+    "companions": {
+      "world-src/decisions/data-repairs.json": {
+        "path": "world-src/decisions/data-repairs.json",
+        "exists": true,
+        "bytes": 78513,
+        "sha256": "c221f9611e1f90aa5ce9727754a48cbb5906f179b202d15e5ff8c5b660bb6f67",
+        "mtimeIso": "2026-12-20T05:11:50.901Z"
+      },
+      "world-src/route-stations.json": {
+        "path": "world-src/route-stations.json",
+        "exists": true,
+        "bytes": 91802,
+        "sha256": "aa92bee9366293ccf8a163ec72b800a8fe55f044e7da89fa262ea9c2fa645bce",
+        "mtimeIso": "2026-12-22T10:40:22.961Z"
+      },
+      "public/data/world.v2.json": {
+        "path": "public/data/world.v2.json",
+        "exists": true,
+        "bytes": 818912,
+        "sha256": "e3bb50e0d4cd00361419b9d9ebe7bcccb50e6115d10815655b8cf6140a5846a3",
+        "mtimeIso": "2026-12-22T10:40:22.864Z"
+      },
+      "scripts/build-world.mjs": {
+        "path": "scripts/build-world.mjs",
+        "exists": true,
+        "bytes": 76894,
+        "sha256": "e7f687c17239994498f18d89f340285968ed1bbc4b0e87daccd911c6cc29c42f",
+        "mtimeIso": "2026-12-20T12:42:37.234Z"
+      },
+      "docs/gates/B1-owner-decision-2026-12-19.md": {
+        "path": "docs/gates/B1-owner-decision-2026-12-19.md",
+        "exists": true,
+        "bytes": 522,
+        "sha256": "4defb508ab94680e8eba742a8bc33efcc425db0a74871a924347987283624c02",
+        "mtimeIso": "2026-12-19T11:18:10.487Z"
+      }
+    }
+  },
+  "thresholds": {
+    "ownerSigned": {
+      "maxStepAngleDeg": 30,
+      "maxSlopeDeg": 50,
+      "minTurnRadiusM": 1.5,
+      "arcLengthToleranceM": 0.000001,
+      "source": "docs/gates/B1-owner-decision-2026-12-19.md (W-R1)"
+    },
+    "auditProvisional": {
+      "nearThresholdM": 4.6,
+      "nearThresholdBasis": "2 x collision-strip half-width 2.3 m (build-world fullLats [-2.3,0,2.3]) = 4.6 m; PROVISIONAL, not owner-signed",
+      "minSgapM": 10,
+      "minSgapBasis": "non-local = arc gap >= 10 m; shorter gaps are the local turn neighbourhood (reported by byGapBand, not dropped)",
+      "endpointTangentTolDeg": 5,
+      "boundarySnapTolM": 0.15,
+      "boundaryTurnThresholdDeg": 30,
+      "boundaryTurnThresholdBasis": "owner-signed maxStepAngleDeg reused for the geometric boundary turn"
+    },
+    "signedStatus": "partly-unsigned: crossings/touches/overlaps and boundary turns use no threshold or the signed 30 deg; near threshold, min s-gap and endpoint tolerance are audit-provisional"
+  },
+  "definitions": {
+    "validEdge": "rows i -> i+1 with horizontal length h > 1e-6 m; zero-length stair-riser steps are not edges (counted only)",
+    "adjacent": "valid edges k and k+1 (share a vertex) are skipped; non-adjacent = valid-edge index gap >= 2",
+    "crossing": "strict proper xz intersection (orientation signs on both segments, |cross| > 1e-12 m^2)",
+    "touch": "min xz edge-to-edge distance <= 1e-6 m without proper crossing and without overlap",
+    "overlap": "collinear (both endpoints of one edge on the other line within 1e-6 m) with projection overlap > 1e-6 m",
+    "near": "non-local pair (s-gap >= minSgapM) with min xz edge distance <= nearThresholdM",
+    "sGap": "s(edge_b start) - s(edge_a end) in arc-length metres (arrays.s)",
+    "selfDistance": "min xz edge-to-edge distance over non-local non-adjacent pairs",
+    "endpointTangent": "angle between stored (tx,tz) at row 0 / row N-1 and the incident valid edge direction; 2 m chord angle and first/last interior turn also reported",
+    "boundaryTurn": "geometric polyline turn at the nearest row to route-stations.sMapping.unionBoundaries fromS/toS (arc s), stepping over zero-length stair steps"
+  },
+  "summary": {
+    "rows": 22246,
+    "sMax": 9887.018595795,
+    "zeroLengthSteps": 6249,
+    "validEdges": 15996,
+    "crossings": 0,
+    "touches": 0,
+    "overlaps": 0,
+    "nearPairs": 0,
+    "minSelfDistanceM": 6.799,
+    "minSelfDistanceI": 20743,
+    "minSelfDistanceJ": 21044,
+    "minSelfDistanceGapM": 109.129,
+    "boundaryPoints": 78,
+    "boundaryMaxTurnDeg": 16.18,
+    "boundaryMaxTurnRow": 12269,
+    "boundaryOver30": 0,
+    "startTangentDeviationDeg": 0.003,
+    "endTangentDeviationDeg": 0,
+    "selftestPass": true,
+    "selftestPassed": 7,
+    "selftestTotal": 7
+  },
+  "counts": {
+    "rows": 22246,
+    "validEdges": 15996,
+    "zeroLengthSteps": 6249,
+    "nonAdjacentValidEdgePairs": 127912015,
+    "gridCandidatePairs": 1266040,
+    "bboxPass": 720739,
+    "distEvaluated": 720739,
+    "crossings": 0,
+    "touches": 0,
+    "overlaps": 0,
+    "nearPairs": 0
+  },
+  "selfIntersection": {
+    "counts": {
+      "crossings": 0,
+      "touches": 0,
+      "overlaps": 0
+    },
+    "bboxSweep": {
+      "xOverlap": 49607,
+      "zOverlap": 15995,
+      "nonAdjacentBboxOverlap": 0
+    },
+    "crossings": [],
+    "touches": [],
+    "overlaps": []
+  },
+  "nearApproach": {
+    "thresholdM": 4.6,
+    "thresholdStatus": "provisional-unsigned",
+    "minSgapM": 10,
+    "count": 0,
+    "pairs": [],
+    "truncated": false,
+    "sensitivity": [
+      {
+        "thresholdM": 2.3,
+        "pairs": 0
+      },
+      {
+        "thresholdM": 4.6,
+        "pairs": 0
+      },
+      {
+        "thresholdM": 7,
+        "pairs": 12
+      },
+      {
+        "thresholdM": 7.6,
+        "pairs": 37
+      },
+      {
+        "thresholdM": 8,
+        "pairs": 60
+      },
+      {
+        "thresholdM": 9,
+        "pairs": 195
+      },
+      {
+        "thresholdM": 10,
+        "pairs": 3056
+      },
+      {
+        "thresholdM": 12,
+        "pairs": 73110
+      },
+      {
+        "thresholdM": 15,
+        "pairs": 183380
+      }
+    ],
+    "sensitivityNote": "pairs with non-local gap >= minSgap and d <= threshold, from the same scan; reflects the audit-provisional threshold choice"
+  },
+  "selfDistance": {
+    "minM": 6.799,
+    "minPair": {
+      "i": 20743,
+      "j": 21044,
+      "sI": 9116.616,
+      "sJ": 9226.745,
+      "gapM": 109.129,
+      "dM": 6.799,
+      "dyM": -16.91
+    },
+    "closestApproaches": [
+      {
+        "i": 20743,
+        "j": 21044,
+        "sI": 9116.62,
+        "sJ": 9226.75,
+        "gapM": 109.13,
+        "dM": 6.799,
+        "dyM": -16.91
+      },
+      {
+        "i": 10821,
+        "j": 10835,
+        "sI": 6035.09,
+        "sJ": 6046.5,
+        "gapM": 10.58,
+        "dM": 8.481,
+        "dyM": -1.35
+      },
+      {
+        "i": 125,
+        "j": 136,
+        "sI": 135.42,
+        "sJ": 146.54,
+        "gapM": 10,
+        "dM": 8.528,
+        "dyM": -1.04
+      },
+      {
+        "i": 8434,
+        "j": 8493,
+        "sI": 5609.69,
+        "sJ": 5620.04,
+        "gapM": 10.01,
+        "dM": 8.582,
+        "dyM": -4.16
+      },
+      {
+        "i": 20725,
+        "j": 20736,
+        "sI": 9098.61,
+        "sJ": 9109.61,
+        "gapM": 10,
+        "dM": 8.635,
+        "dyM": -0.82
+      },
+      {
+        "i": 11363,
+        "j": 11376,
+        "sI": 6557.2,
+        "sJ": 6568.27,
+        "gapM": 10.07,
+        "dM": 8.635,
+        "dyM": 0
+      },
+      {
+        "i": 12906,
+        "j": 12969,
+        "sI": 7117.04,
+        "sJ": 7127.38,
+        "gapM": 10.08,
+        "dM": 8.704,
+        "dyM": -4.6
+      },
+      {
+        "i": 19562,
+        "j": 19619,
+        "sI": 8550.33,
+        "sJ": 8560.69,
+        "gapM": 10.03,
+        "dM": 8.802,
+        "dyM": -2.78
+      },
+      {
+        "i": 21297,
+        "j": 21357,
+        "sI": 9383.45,
+        "sJ": 9393.8,
+        "gapM": 10.05,
+        "dM": 8.821,
+        "dyM": -3.86
+      },
+      {
+        "i": 20647,
+        "j": 20659,
+        "sI": 9021.6,
+        "sJ": 9032.6,
+        "gapM": 10,
+        "dM": 8.825,
+        "dyM": -0.71
+      }
+    ],
+    "sensitivity": [
+      {
+        "minSgapM": 10,
+        "minM": 6.799,
+        "i": 20743,
+        "j": 21044,
+        "sI": 9116.616,
+        "sJ": 9226.745
+      },
+      {
+        "minSgapM": 20,
+        "minM": 6.799,
+        "i": 20743,
+        "j": 21044,
+        "sI": 9116.616,
+        "sJ": 9226.745
+      },
+      {
+        "minSgapM": 50,
+        "minM": 6.799,
+        "i": 20743,
+        "j": 21044,
+        "sI": 9116.616,
+        "sJ": 9226.745
+      }
+    ],
+    "byGapBand": [
+      {
+        "fromM": 0,
+        "toM": 1,
+        "minM": 0.001,
+        "minPair": {
+          "i": 14484,
+          "j": 14487,
+          "sI": 7438.477,
+          "sJ": 7438.926,
+          "gapM": 0.001
+        }
+      },
+      {
+        "fromM": 1,
+        "toM": 2,
+        "minM": 0.9996,
+        "minPair": {
+          "i": 12930,
+          "j": 12939,
+          "sI": 7120.889,
+          "sJ": 7122.234,
+          "gapM": 1.002
+        }
+      },
+      {
+        "fromM": 2,
+        "toM": 5,
+        "minM": 1.9679,
+        "minPair": {
+          "i": 19592,
+          "j": 19605,
+          "sI": 8555.829,
+          "sJ": 8558.185,
+          "gapM": 2.004
+        }
+      },
+      {
+        "fromM": 5,
+        "toM": 10,
+        "minM": 4.6336,
+        "minPair": {
+          "i": 8446,
+          "j": 8476,
+          "sI": 5611.845,
+          "sJ": 5617.018,
+          "gapM": 5.007
+        }
+      },
+      {
+        "fromM": 10,
+        "toM": 20,
+        "minM": 8.4806,
+        "minPair": {
+          "i": 10821,
+          "j": 10835,
+          "sI": 6035.091,
+          "sJ": 6046.504,
+          "gapM": 10.576
+        }
+      },
+      {
+        "fromM": 20,
+        "toM": 50,
+        "minM": 13.6742,
+        "minPair": {
+          "i": 20720,
+          "j": 20741,
+          "sI": 9093.604,
+          "sJ": 9114.615,
+          "gapM": 20.01
+        }
+      },
+      {
+        "fromM": 50,
+        "toM": 100,
+        "minM": 7.9913,
+        "minPair": {
+          "i": 20749,
+          "j": 21040,
+          "sI": 9122.624,
+          "sJ": 9222.739,
+          "gapM": 99.114
+        }
+      },
+      {
+        "fromM": 100,
+        "toM": null,
+        "minM": 6.7991,
+        "minPair": {
+          "i": 20743,
+          "j": 21044,
+          "sI": 9116.616,
+          "sJ": 9226.745,
+          "gapM": 109.129
+        }
+      }
+    ],
+    "scanRadiusM": 20,
+    "scanCellM": 20,
+    "closestApproachesNote": "top distinct non-local approaches, greedy de-dup by row neighbourhood (|di|,|dj| <= 30 edges); dyM = midpoint-y difference"
+  },
+  "endpointTangent": {
+    "routeEnds": {
+      "available": true,
+      "start": {
+        "row": 0,
+        "s": 0,
+        "storedTangent": [
+          -0.1595,
+          -0.9872
+        ],
+        "tangentNorm": 1.000002,
+        "incidentEdge": {
+          "fromRow": 0,
+          "toRow": 1,
+          "hM": 1.0028,
+          "dir": [
+            -0.159546,
+            -0.987191
+          ]
+        },
+        "deviationDeg": 0.003,
+        "chord2mDeviationDeg": 0.003,
+        "firstInteriorTurnDeg": 0
+      },
+      "end": {
+        "row": 22245,
+        "s": 9887.019,
+        "storedTangent": [
+          0.995,
+          0.0995
+        ],
+        "tangentNorm": 0.999963,
+        "incidentEdge": {
+          "fromRow": 22244,
+          "toRow": 22245,
+          "hM": 0.1005,
+          "dir": [
+            0.995037,
+            0.099504
+          ]
+        },
+        "deviationDeg": 0,
+        "chord2mDeviationDeg": 1.675,
+        "lastInteriorTurnDeg": 1.846
+      },
+      "maxDeviationDeg": 0.003,
+      "maxInteriorTurnDeg": 1.846,
+      "thresholdDeg": 5,
+      "thresholdStatus": "provisional-unsigned",
+      "thresholdBasis": "endpoint tolerance is audit-provisional (not in W-R1); endpoint interior turns reuse the signed maxStepAngleDeg 30",
+      "pass": true,
+      "tangentNorm": {
+        "maxAbsNormError": 0.000067,
+        "rowsOver0_01": 0,
+        "pass": true
+      }
+    },
+    "boundary": {
+      "available": true,
+      "source": "route-stations.sMapping.unionBoundaries (arc s) + snapshot.fullProfile.sha256 matches",
+      "unionWindows": 39,
+      "boundaryPoints": 78,
+      "snapWithinTol": 78,
+      "snapTolM": 0.15,
+      "maxSnapErrM": 0.100475,
+      "zeroLengthAdjacentBoundaries": 5,
+      "turnDeg": {
+        "min": 0.072,
+        "median": 5.09,
+        "max": 16.18
+      },
+      "over30": 0,
+      "thresholdDeg": 30,
+      "thresholdStatus": "owner-signed maxStepAngleDeg (W-R1) reused for the boundary turn",
+      "maxTurn": {
+        "id": "b1-g2-fillet-t4-f34-c01",
+        "side": "toS",
+        "row": 12269,
+        "arcS": 6848.999891,
+        "turnDeg": 16.18
+      },
+      "top10": [
+        {
+          "id": "b1-g2-fillet-t4-f34-c01",
+          "side": "toS",
+          "row": 12269,
+          "arcS": 6848.999891,
+          "turnDeg": 16.18
+        },
+        {
+          "id": "p2-daimiao-cloister-detour-30-263+b1-g2-fillet-t2-f10-c01+b1-g2-fillet-t2-f12-c03+b1-g2-fillet-t2-f11-c02",
+          "side": "toS",
+          "row": 263,
+          "arcS": 289.775788,
+          "turnDeg": 15.973
+        },
+        {
+          "id": "b1-g2-fillet-t2-f22-c19",
+          "side": "toS",
+          "row": 11379,
+          "arcS": 6571.222985,
+          "turnDeg": 15.45
+        },
+        {
+          "id": "b1-station-detour-bixiaci-9577-9721",
+          "side": "toS",
+          "row": 21053,
+          "arcS": 9235.60537,
+          "turnDeg": 15.071
+        },
+        {
+          "id": "b1-station-detour-tianjie-9093-9378",
+          "side": "toS",
+          "row": 20519,
+          "arcS": 8913.530256,
+          "turnDeg": 14.491
+        },
+        {
+          "id": "b1-g2-fillet-t4-f36-c03",
+          "side": "toS",
+          "row": 22236,
+          "arcS": 9878.963261,
+          "turnDeg": 13.776
+        },
+        {
+          "id": "b1-9453-zone14-bypass",
+          "side": "toS",
+          "row": 20618,
+          "arcS": 8993.060732,
+          "turnDeg": 13.724
+        },
+        {
+          "id": "b1-6264-loop-bypass+b1-6264-loop-entry-fillet+b1-g2-fillet-t1-f04-c12-6297",
+          "side": "toS",
+          "row": 10834,
+          "arcS": 6045.530473,
+          "turnDeg": 13.168
+        },
+        {
+          "id": "b1-g2-fillet-t2-f15-c10",
+          "side": "toS",
+          "row": 8408,
+          "arcS": 5605.053561,
+          "turnDeg": 12.779
+        },
+        {
+          "id": "b1-g2-fillet-t2-f25-c25",
+          "side": "toS",
+          "row": 15728,
+          "arcS": 7785.641168,
+          "turnDeg": 12.753
+        }
+      ],
+      "storedTangentAdvisory": {
+        "maxDeg": 8.332,
+        "over10": 0,
+        "note": "stored (tx,tz) is a block heading; not the geometric tangent - advisory only, no gate criterion"
+      },
+      "pass": true,
+      "items": [
+        {
+          "id": "p2-daimiao-cloister-detour-30-263+b1-g2-fillet-t2-f10-c01+b1-g2-fillet-t2-f12-c03+b1-g2-fillet-t2-f11-c02",
+          "side": "fromS",
+          "arcS": 27.871703,
+          "row": 28,
+          "snapErrM": 0,
+          "turnDeg": 7.612,
+          "zeroLengthAdjacent": false,
+          "storedTangentDeviationDeg": 3.955
+        },
+        {
+          "id": "p2-daimiao-cloister-detour-30-263+b1-g2-fillet-t2-f10-c01+b1-g2-fillet-t2-f12-c03+b1-g2-fillet-t2-f11-c02",
+          "side": "toS",
+          "arcS": 289.775788,
+          "row": 263,
+          "snapErrM": 0,
+          "turnDeg": 15.973,
+          "zeroLengthAdjacent": false,
+          "storedTangentDeviationDeg": 8.15
+        },
+        {
+          "id": "b1-g2-fillet-t2-f13-c04",
+          "side": "fromS",
+          "arcS": 1454.538959,
+          "row": 1428,
+          "snapErrM": 0,
+          "turnDeg": 8.83,
+          "zeroLengthAdjacent": false,
+          "storedTangentDeviationDeg": 4.568
+        },
+        {
+          "id": "b1-g2-fillet-t2-f13-c04",
+          "side": "toS",
+          "arcS": 1464.778866,
+          "row": 1440,
+          "snapErrM": 0,
+          "turnDeg": 8.508,
+          "zeroLengthAdjacent": false,
+          "storedTangentDeviationDeg": 4.175
+        },
+        {
+          "id": "b1-g2-fillet-t3-f30-c05",
+          "side": "fromS",
+          "arcS": 1820.658556,
+          "row": 1796,
+          "snapErrM": 0,
+          "turnDeg": 2.734,
+          "zeroLengthAdjacent": false,
+          "storedTangentDeviationDeg": 1.401
+        },
+        {
+          "id": "b1-g2-fillet-t3-f30-c05",
+          "side": "toS",
+          "arcS": 1834.605164,
+          "row": 1814,
+          "snapErrM": 0,
+          "turnDeg": 3.733,
+          "zeroLengthAdjacent": false,
+          "storedTangentDeviationDeg": 1.814
+        },
+        {
+          "id": "b1-g2-radius-02+hairpin-chord-candidate+b1-1896-corner-fillet+b1-g2-fillet-t1-f01-c06-1875+b1-g2-fillet-t1-f02-c06-1915",
+          "side": "fromS",
+          "arcS": 1893.608318,
+          "row": 1873,
+          "snapErrM": 0,
+          "turnDeg": 1.415,
+          "zeroLengthAdjacent": false,
+          "storedTangentDeviationDeg": 1.005
+        },
+        {
+          "id": "b1-g2-radius-02+hairpin-chord-candidate+b1-1896-corner-fillet+b1-g2-fillet-t1-f01-c06-1875+b1-g2-fillet-t1-f02-c06-1915",
+          "side": "toS",
+          "arcS": 1909.788097,
+          "row": 1941,
+          "snapErrM": 0,
+          "turnDeg": 2.172,
+          "zeroLengthAdjacent": false,
+          "storedTangentDeviationDeg": 1.141
+        },
+        {
+          "id": "b1-station-detour-jingshiyu-3386-4190",
+          "side": "fromS",
+          "arcS": 3379.299578,
+          "row": 4471,
+          "snapErrM": 0,
+          "turnDeg": 0.127,
+          "zeroLengthAdjacent": false,
+          "storedTangentDeviationDeg": 0.053
+        },
+        {
+          "id": "b1-station-detour-jingshiyu-3386-4190",
+          "side": "toS",
+          "arcS": 4074.178866,
+          "row": 6768,
+          "snapErrM": 0,
+          "turnDeg": 1.831,
+          "zeroLengthAdjacent": false,
+          "storedTangentDeviationDeg": 0.863
+        },
+        {
+          "id": "b1-g2-fillet-t2-f14-c07",
+          "side": "fromS",
+          "arcS": 4328.127066,
+          "row": 7022,
+          "snapErrM": 0,
+          "turnDeg": 4.471,
+          "zeroLengthAdjacent": false,
+          "storedTangentDeviationDeg": 2.235
+        },
+        {
+          "id": "b1-g2-fillet-t2-f14-c07",
+          "side": "toS",
+          "arcS": 4355.367806,
+          "row": 7050,
+          "snapErrM": 0,
+          "turnDeg": 4.566,
+          "zeroLengthAdjacent": false,
+          "storedTangentDeviationDeg": 2.299
+        },
+        {
+          "id": "b1-g2-fillet-t3-f33-c08-rev2",
+          "side": "fromS",
+          "arcS": 4532.258029,
+          "row": 7227,
+          "snapErrM": 0,
+          "turnDeg": 9.651,
+          "zeroLengthAdjacent": false,
+          "storedTangentDeviationDeg": 3.923
+        },
+        {
+          "id": "b1-g2-fillet-t3-f33-c08-rev2",
+          "side": "toS",
+          "arcS": 4569.732655,
+          "row": 7266,
+          "snapErrM": 0,
+          "turnDeg": 1.86,
+          "zeroLengthAdjacent": false,
+          "storedTangentDeviationDeg": 1.116
+        },
+        {
+          "id": "b1-5660-zigzag-bypass+b1-g2-radius-08+b1-g2-fillet-t1-f03-c09-5625",
+          "side": "fromS",
+          "arcS": 5465.423289,
+          "row": 8162,
+          "snapErrM": 0,
+          "turnDeg": 3.209,
+          "zeroLengthAdjacent": false,
+          "storedTangentDeviationDeg": 2.404
+        },
+        {
+          "id": "b1-5660-zigzag-bypass+b1-g2-radius-08+b1-g2-fillet-t1-f03-c09-5625",
+          "side": "toS",
+          "arcS": 5532.788216,
+          "row": 8288,
+          "snapErrM": 0,
+          "turnDeg": 7.799,
+          "zeroLengthAdjacent": false,
+          "storedTangentDeviationDeg": 3.343
+        },
+        {
+          "id": "b1-g2-fillet-t2-f15-c10",
+          "side": "fromS",
+          "arcS": 5593.399697,
+          "row": 8349,
+          "snapErrM": 0,
+          "turnDeg": 10.68,
+          "zeroLengthAdjacent": false,
+          "storedTangentDeviationDeg": 5.581
+        },
+        {
+          "id": "b1-g2-fillet-t2-f15-c10",
+          "side": "toS",
+          "arcS": 5605.053561,
+          "row": 8408,
+          "snapErrM": 0,
+          "turnDeg": 12.779,
+          "zeroLengthAdjacent": false,
+          "storedTangentDeviationDeg": 5.638
+        },
+        {
+          "id": "b1-5860-uturn-bezier+b1-5955-uturn-bezier+b1-5936-seam-fillet",
+          "side": "fromS",
+          "arcS": 5623.463132,
+          "row": 8510,
+          "snapErrM": 0,
+          "turnDeg": 0.441,
+          "zeroLengthAdjacent": false,
+          "storedTangentDeviationDeg": 0.317
+        },
+        {
+          "id": "b1-5860-uturn-bezier+b1-5955-uturn-bezier+b1-5936-seam-fillet",
+          "side": "toS",
+          "arcS": 5732.800446,
+          "row": 9192,
+          "snapErrM": 0,
+          "turnDeg": 3.838,
+          "zeroLengthAdjacent": false,
+          "storedTangentDeviationDeg": 2.293
+        },
+        {
+          "id": "b1-g2-fillet-t2-f16-c11",
+          "side": "fromS",
+          "arcS": 5831.822971,
+          "row": 9751,
+          "snapErrM": 0,
+          "turnDeg": 3.721,
+          "zeroLengthAdjacent": false,
+          "storedTangentDeviationDeg": 1.9
+        },
+        {
+          "id": "b1-g2-fillet-t2-f16-c11",
+          "side": "toS",
+          "arcS": 5834.620699,
+          "row": 9766,
+          "snapErrM": 0,
+          "turnDeg": 10.074,
+          "zeroLengthAdjacent": false,
+          "storedTangentDeviationDeg": 4.956
+        },
+        {
+          "id": "b1-6264-loop-bypass+b1-6264-loop-entry-fillet+b1-g2-fillet-t1-f04-c12-6297",
+          "side": "fromS",
+          "arcS": 5996.462757,
+          "row": 10680,
+          "snapErrM": 0,
+          "turnDeg": 2.104,
+          "zeroLengthAdjacent": false,
+          "storedTangentDeviationDeg": 1.171
+        },
+        {
+          "id": "b1-6264-loop-bypass+b1-6264-loop-entry-fillet+b1-g2-fillet-t1-f04-c12-6297",
+          "side": "toS",
+          "arcS": 6045.530473,
+          "row": 10834,
+          "snapErrM": 0,
+          "turnDeg": 13.168,
+          "zeroLengthAdjacent": false,
+          "storedTangentDeviationDeg": 6.362
+        },
+        {
+          "id": "b1-g2-fillet-t2-f17-c13",
+          "side": "fromS",
+          "arcS": 6081.427736,
+          "row": 10870,
+          "snapErrM": 0,
+          "turnDeg": 10.566,
+          "zeroLengthAdjacent": false,
+          "storedTangentDeviationDeg": 5.367
+        },
+        {
+          "id": "b1-g2-fillet-t2-f17-c13",
+          "side": "toS",
+          "arcS": 6083.350853,
+          "row": 10872,
+          "snapErrM": 0,
+          "turnDeg": 6.273,
+          "zeroLengthAdjacent": false,
+          "storedTangentDeviationDeg": 3.109
+        },
+        {
+          "id": "b1-g2-radius-09+b1-g2-fillet-t2-f18-c14",
+          "side": "fromS",
+          "arcS": 6186.202872,
+          "row": 10975,
+          "snapErrM": 0,
+          "turnDeg": 3.899,
+          "zeroLengthAdjacent": false,
+          "storedTangentDeviationDeg": 3.337
+        },
+        {
+          "id": "b1-g2-radius-09+b1-g2-fillet-t2-f18-c14",
+          "side": "toS",
+          "arcS": 6221.907664,
+          "row": 11019,
+          "snapErrM": 0,
+          "turnDeg": 1.983,
+          "zeroLengthAdjacent": false,
+          "storedTangentDeviationDeg": 0.788
+        },
+        {
+          "id": "b1-g2-fillet-t3-f31-c15+b1-g2-radius-05",
+          "side": "fromS",
+          "arcS": 6267.970609,
+          "row": 11066,
+          "snapErrM": 0,
+          "turnDeg": 7.673,
+          "zeroLengthAdjacent": false,
+          "storedTangentDeviationDeg": 4.197
+        },
+        {
+          "id": "b1-g2-fillet-t3-f31-c15+b1-g2-radius-05",
+          "side": "toS",
+          "arcS": 6299.578085,
+          "row": 11102,
+          "snapErrM": 0,
+          "turnDeg": 4.357,
+          "zeroLengthAdjacent": false,
+          "storedTangentDeviationDeg": 1.83
+        },
+        {
+          "id": "b1-g2-fillet-t2-f19-c16",
+          "side": "fromS",
+          "arcS": 6348.111597,
+          "row": 11151,
+          "snapErrM": 0,
+          "turnDeg": 10.247,
+          "zeroLengthAdjacent": false,
+          "storedTangentDeviationDeg": 5.307
+        },
+        {
+          "id": "b1-g2-fillet-t2-f19-c16",
+          "side": "toS",
+          "arcS": 6353.161268,
+          "row": 11157,
+          "snapErrM": 0,
+          "turnDeg": 1.412,
+          "zeroLengthAdjacent": false,
+          "storedTangentDeviationDeg": 0.7
+        },
+        {
+          "id": "b1-g2-fillet-t2-f20-c17",
+          "side": "fromS",
+          "arcS": 6460.770058,
+          "row": 11265,
+          "snapErrM": 0,
+          "turnDeg": 9.815,
+          "zeroLengthAdjacent": false,
+          "storedTangentDeviationDeg": 5.068
+        },
+        {
+          "id": "b1-g2-fillet-t2-f20-c17",
+          "side": "toS",
+          "arcS": 6467.618129,
+          "row": 11273,
+          "snapErrM": 0,
+          "turnDeg": 2.85,
+          "zeroLengthAdjacent": false,
+          "storedTangentDeviationDeg": 1.463
+        },
+        {
+          "id": "b1-g2-fillet-t2-f21-c18",
+          "side": "fromS",
+          "arcS": 6527.583534,
+          "row": 11333,
+          "snapErrM": 0,
+          "turnDeg": 5.09,
+          "zeroLengthAdjacent": false,
+          "storedTangentDeviationDeg": 2.624
+        },
+        {
+          "id": "b1-g2-fillet-t2-f21-c18",
+          "side": "toS",
+          "arcS": 6531.233818,
+          "row": 11337,
+          "snapErrM": 0,
+          "turnDeg": 4.961,
+          "zeroLengthAdjacent": false,
+          "storedTangentDeviationDeg": 2.435
+        },
+        {
+          "id": "b1-g2-fillet-t2-f22-c19",
+          "side": "fromS",
+          "arcS": 6561.753425,
+          "row": 11368,
+          "snapErrM": 0,
+          "turnDeg": 10.258,
+          "zeroLengthAdjacent": false,
+          "storedTangentDeviationDeg": 5.301
+        },
+        {
+          "id": "b1-g2-fillet-t2-f22-c19",
+          "side": "toS",
+          "arcS": 6571.222985,
+          "row": 11379,
+          "snapErrM": 0,
+          "turnDeg": 15.45,
+          "zeroLengthAdjacent": false,
+          "storedTangentDeviationDeg": 7.901
+        },
+        {
+          "id": "b1-6851-loop-bypass+b1-g2-fillet-t3-f32-c20+b1-g2-radius-06",
+          "side": "fromS",
+          "arcS": 6572.159658,
+          "row": 11380,
+          "snapErrM": 0,
+          "turnDeg": 5.783,
+          "zeroLengthAdjacent": false,
+          "storedTangentDeviationDeg": 3.083
+        },
+        {
+          "id": "b1-6851-loop-bypass+b1-g2-fillet-t3-f32-c20+b1-g2-radius-06",
+          "side": "toS",
+          "arcS": 6710.331776,
+          "row": 12123,
+          "snapErrM": 0,
+          "turnDeg": 5.874,
+          "zeroLengthAdjacent": false,
+          "storedTangentDeviationDeg": 2.224
+        },
+        {
+          "id": "b1-g2-fillet-t4-f34-c01",
+          "side": "fromS",
+          "arcS": 6828.839038,
+          "row": 12242,
+          "snapErrM": 0,
+          "turnDeg": 3.514,
+          "zeroLengthAdjacent": false,
+          "storedTangentDeviationDeg": 1.689
+        },
+        {
+          "id": "b1-g2-fillet-t4-f34-c01",
+          "side": "toS",
+          "arcS": 6848.999891,
+          "row": 12269,
+          "snapErrM": 0,
+          "turnDeg": 16.18,
+          "zeroLengthAdjacent": false,
+          "storedTangentDeviationDeg": 8.332
+        },
+        {
+          "id": "b1-g2-fillet-t2-f23-c22",
+          "side": "fromS",
+          "arcS": 6955.986877,
+          "row": 12376,
+          "snapErrM": 0,
+          "turnDeg": 4.065,
+          "zeroLengthAdjacent": false,
+          "storedTangentDeviationDeg": 2.073
+        },
+        {
+          "id": "b1-g2-fillet-t2-f23-c22",
+          "side": "toS",
+          "arcS": 6958.800304,
+          "row": 12379,
+          "snapErrM": 0,
+          "turnDeg": 8.709,
+          "zeroLengthAdjacent": false,
+          "storedTangentDeviationDeg": 4.288
+        },
+        {
+          "id": "b1-g2-radius-04+b1-g2-fillet-t2-f24-c23",
+          "side": "fromS",
+          "arcS": 6964.604822,
+          "row": 12385,
+          "snapErrM": 0,
+          "turnDeg": 4.194,
+          "zeroLengthAdjacent": false,
+          "storedTangentDeviationDeg": 2.689
+        },
+        {
+          "id": "b1-g2-radius-04+b1-g2-fillet-t2-f24-c23",
+          "side": "toS",
+          "arcS": 7005.051216,
+          "row": 12429,
+          "snapErrM": 0,
+          "turnDeg": 0.633,
+          "zeroLengthAdjacent": false,
+          "storedTangentDeviationDeg": 0.145
+        },
+        {
+          "id": "b1-7375-switchback-bypass+b1-g2-fillet-t4-f35-c02",
+          "side": "fromS",
+          "arcS": 7021.00187,
+          "row": 12445,
+          "snapErrM": 0,
+          "turnDeg": 1.549,
+          "zeroLengthAdjacent": false,
+          "storedTangentDeviationDeg": 0.878
+        },
+        {
+          "id": "b1-7375-switchback-bypass+b1-g2-fillet-t4-f35-c02",
+          "side": "toS",
+          "arcS": 7125.3926,
+          "row": 12959,
+          "snapErrM": 0,
+          "turnDeg": 2.891,
+          "zeroLengthAdjacent": false,
+          "storedTangentDeviationDeg": 1.082
+        },
+        {
+          "id": "b1-station-detour-wangrensong-chaoyangdong-7488-7734",
+          "side": "fromS",
+          "arcS": 7138.309034,
+          "row": 13028,
+          "snapErrM": 0,
+          "turnDeg": 3.373,
+          "zeroLengthAdjacent": false,
+          "storedTangentDeviationDeg": 1.626
+        },
+        {
+          "id": "b1-station-detour-wangrensong-chaoyangdong-7488-7734",
+          "side": "toS",
+          "arcS": 7396.98901,
+          "row": 14257,
+          "snapErrM": 0,
+          "turnDeg": 9.612,
+          "zeroLengthAdjacent": false,
+          "storedTangentDeviationDeg": 4.925
+        },
+        {
+          "id": "b1-g2-fillet-t2-f25-c25",
+          "side": "fromS",
+          "arcS": 7783.742957,
+          "row": 15718,
+          "snapErrM": 0,
+          "turnDeg": 7.334,
+          "zeroLengthAdjacent": false,
+          "storedTangentDeviationDeg": 3.745
+        },
+        {
+          "id": "b1-g2-fillet-t2-f25-c25",
+          "side": "toS",
+          "arcS": 7785.641168,
+          "row": 15728,
+          "snapErrM": 0,
+          "turnDeg": 12.753,
+          "zeroLengthAdjacent": false,
+          "storedTangentDeviationDeg": 6.255
+        },
+        {
+          "id": "b1-8588-stairs-redrape",
+          "side": "fromS",
+          "arcS": 8232.61426,
+          "row": 17499,
+          "snapErrM": 0.039437,
+          "turnDeg": 1.123,
+          "zeroLengthAdjacent": true,
+          "storedTangentDeviationDeg": 0.555
+        },
+        {
+          "id": "b1-8588-stairs-redrape",
+          "side": "toS",
+          "arcS": 8310.043883,
+          "row": 17991,
+          "snapErrM": 0.009149,
+          "turnDeg": 0.939,
+          "zeroLengthAdjacent": true,
+          "storedTangentDeviationDeg": 0.469
+        },
+        {
+          "id": "b1-8682-stairs-requantize",
+          "side": "fromS",
+          "arcS": 8312.424303,
+          "row": 18005,
+          "snapErrM": 0.018887,
+          "turnDeg": 0.609,
+          "zeroLengthAdjacent": true,
+          "storedTangentDeviationDeg": 0.297
+        },
+        {
+          "id": "b1-8682-stairs-requantize",
+          "side": "toS",
+          "arcS": 8413.863469,
+          "row": 18680,
+          "snapErrM": 0,
+          "turnDeg": 2.765,
+          "zeroLengthAdjacent": true,
+          "storedTangentDeviationDeg": 1.335
+        },
+        {
+          "id": "b1-8871-stairs-requantize",
+          "side": "fromS",
+          "arcS": 8455.562736,
+          "row": 18935,
+          "snapErrM": 0.100475,
+          "turnDeg": 4.912,
+          "zeroLengthAdjacent": true,
+          "storedTangentDeviationDeg": 2.476
+        },
+        {
+          "id": "b1-8871-stairs-requantize",
+          "side": "toS",
+          "arcS": 8541.705076,
+          "row": 19513,
+          "snapErrM": 0,
+          "turnDeg": 7.992,
+          "zeroLengthAdjacent": false,
+          "storedTangentDeviationDeg": 3.571
+        },
+        {
+          "id": "b1-g2-fillet-t2-f26-c26",
+          "side": "fromS",
+          "arcS": 8547.037958,
+          "row": 19543,
+          "snapErrM": 0,
+          "turnDeg": 10.341,
+          "zeroLengthAdjacent": false,
+          "storedTangentDeviationDeg": 5.596
+        },
+        {
+          "id": "b1-g2-fillet-t2-f26-c26",
+          "side": "toS",
+          "arcS": 8558.185308,
+          "row": 19605,
+          "snapErrM": 0,
+          "turnDeg": 9.785,
+          "zeroLengthAdjacent": false,
+          "storedTangentDeviationDeg": 4.687
+        },
+        {
+          "id": "b1-g2-radius-07+b1-g2-fillet-t2-f27-c27",
+          "side": "fromS",
+          "arcS": 8612.826308,
+          "row": 19901,
+          "snapErrM": 0,
+          "turnDeg": 6.303,
+          "zeroLengthAdjacent": false,
+          "storedTangentDeviationDeg": 4.102
+        },
+        {
+          "id": "b1-g2-radius-07+b1-g2-fillet-t2-f27-c27",
+          "side": "toS",
+          "arcS": 8623.874398,
+          "row": 19964,
+          "snapErrM": 0,
+          "turnDeg": 7.682,
+          "zeroLengthAdjacent": false,
+          "storedTangentDeviationDeg": 2.652
+        },
+        {
+          "id": "b1-station-detour-tianjie-9093-9378",
+          "side": "fromS",
+          "arcS": 8691.667045,
+          "row": 20234,
+          "snapErrM": 0,
+          "turnDeg": 0.072,
+          "zeroLengthAdjacent": false,
+          "storedTangentDeviationDeg": 0.037
+        },
+        {
+          "id": "b1-station-detour-tianjie-9093-9378",
+          "side": "toS",
+          "arcS": 8913.530256,
+          "row": 20519,
+          "snapErrM": 0,
+          "turnDeg": 14.491,
+          "zeroLengthAdjacent": false,
+          "storedTangentDeviationDeg": 7.053
+        },
+        {
+          "id": "b1-9453-zone14-bypass",
+          "side": "fromS",
+          "arcS": 8942.215238,
+          "row": 20548,
+          "snapErrM": 0,
+          "turnDeg": 1.083,
+          "zeroLengthAdjacent": false,
+          "storedTangentDeviationDeg": 0.622
+        },
+        {
+          "id": "b1-9453-zone14-bypass",
+          "side": "toS",
+          "arcS": 8993.060732,
+          "row": 20618,
+          "snapErrM": 0,
+          "turnDeg": 13.724,
+          "zeroLengthAdjacent": false,
+          "storedTangentDeviationDeg": 6.353
+        },
+        {
+          "id": "b1-g2-fillet-t2-f28-c29",
+          "side": "fromS",
+          "arcS": 9025.593041,
+          "row": 20651,
+          "snapErrM": 0,
+          "turnDeg": 3.815,
+          "zeroLengthAdjacent": false,
+          "storedTangentDeviationDeg": 1.939
+        },
+        {
+          "id": "b1-g2-fillet-t2-f28-c29",
+          "side": "toS",
+          "arcS": 9029.820445,
+          "row": 20656,
+          "snapErrM": 0,
+          "turnDeg": 9.085,
+          "zeroLengthAdjacent": false,
+          "storedTangentDeviationDeg": 4.405
+        },
+        {
+          "id": "b1-station-detour-bixiaci-9577-9721",
+          "side": "fromS",
+          "arcS": 9091.601279,
+          "row": 20718,
+          "snapErrM": 0,
+          "turnDeg": 0.237,
+          "zeroLengthAdjacent": false,
+          "storedTangentDeviationDeg": 0.118
+        },
+        {
+          "id": "b1-station-detour-bixiaci-9577-9721",
+          "side": "toS",
+          "arcS": 9235.60537,
+          "row": 21053,
+          "snapErrM": 0,
+          "turnDeg": 15.071,
+          "zeroLengthAdjacent": false,
+          "storedTangentDeviationDeg": 7.558
+        },
+        {
+          "id": "b1-9858-zone16-bypass+b1-9863-zone16-bypass+b1-g2-radius-01+b1-9909-hermite+b1-g2-radius-03+b1-g2-fillet-t1-f08-c32-9861+b1-g2-fillet-t1-f09-c32-9895+b1-g2-fillet-t1-f07-c31-9758",
+          "side": "fromS",
+          "arcS": 9271.37555,
+          "row": 21089,
+          "snapErrM": 0,
+          "turnDeg": 10.495,
+          "zeroLengthAdjacent": false,
+          "storedTangentDeviationDeg": 5.469
+        },
+        {
+          "id": "b1-9858-zone16-bypass+b1-9863-zone16-bypass+b1-g2-radius-01+b1-9909-hermite+b1-g2-radius-03+b1-g2-fillet-t1-f08-c32-9861+b1-g2-fillet-t1-f09-c32-9895+b1-g2-fillet-t1-f07-c31-9758",
+          "side": "toS",
+          "arcS": 9401.443977,
+          "row": 21400,
+          "snapErrM": 0,
+          "turnDeg": 3.704,
+          "zeroLengthAdjacent": false,
+          "storedTangentDeviationDeg": 1.452
+        },
+        {
+          "id": "b1-station-detour-wuyueduzun-yuhuangding-9931-10240",
+          "side": "fromS",
+          "arcS": 9415.381761,
+          "row": 21476,
+          "snapErrM": 0,
+          "turnDeg": 11.445,
+          "zeroLengthAdjacent": false,
+          "storedTangentDeviationDeg": 5.705
+        },
+        {
+          "id": "b1-station-detour-wuyueduzun-yuhuangding-9931-10240",
+          "side": "toS",
+          "arcS": 9723.623795,
+          "row": 22072,
+          "snapErrM": 0,
+          "turnDeg": 0.859,
+          "zeroLengthAdjacent": false,
+          "storedTangentDeviationDeg": 0.424
+        },
+        {
+          "id": "b1-g2-fillet-t2-f29-c33",
+          "side": "fromS",
+          "arcS": 9754.699485,
+          "row": 22103,
+          "snapErrM": 0,
+          "turnDeg": 8.407,
+          "zeroLengthAdjacent": false,
+          "storedTangentDeviationDeg": 4.221
+        },
+        {
+          "id": "b1-g2-fillet-t2-f29-c33",
+          "side": "toS",
+          "arcS": 9764.632336,
+          "row": 22114,
+          "snapErrM": 0,
+          "turnDeg": 7.24,
+          "zeroLengthAdjacent": false,
+          "storedTangentDeviationDeg": 3.524
+        },
+        {
+          "id": "b1-g2-fillet-t4-f36-c03",
+          "side": "fromS",
+          "arcS": 9863.607958,
+          "row": 22213,
+          "snapErrM": 0,
+          "turnDeg": 1.859,
+          "zeroLengthAdjacent": false,
+          "storedTangentDeviationDeg": 0.828
+        },
+        {
+          "id": "b1-g2-fillet-t4-f36-c03",
+          "side": "toS",
+          "arcS": 9878.963261,
+          "row": 22236,
+          "snapErrM": 0,
+          "turnDeg": 13.776,
+          "zeroLengthAdjacent": false,
+          "storedTangentDeviationDeg": 7.164
+        }
+      ]
+    },
+    "duplicateVertices": {
+      "nonAdjacentDuplicateXzVertices": 0,
+      "examples": []
+    }
+  },
+  "checks": [
+    {
+      "id": "g2.selfIntersection.crossings",
+      "pass": true,
+      "detail": "non-adjacent xz proper crossings = 0 (evaluated 720739 non-adjacent candidate pairs; adjacent edges + 6249 zero-length steps excluded)",
+      "observed": 0,
+      "threshold": 0
+    },
+    {
+      "id": "g2.selfIntersection.touches",
+      "pass": true,
+      "detail": "non-adjacent xz endpoint touches (d <= 0.000001 m, no proper crossing) = 0",
+      "observed": 0,
+      "threshold": 0
+    },
+    {
+      "id": "g2.selfIntersection.overlaps",
+      "pass": true,
+      "detail": "non-adjacent collinear overlaps (overlap length > 0.000001 m) = 0",
+      "observed": 0,
+      "threshold": 0
+    },
+    {
+      "id": "g2.selfDistance.minAboveNear",
+      "pass": true,
+      "detail": "min non-local (arc gap >= 10 m) xz self-distance 6.799 m at rows 20743<->21044 > near threshold 4.6 m",
+      "observed": 6.799,
+      "threshold": 4.6,
+      "thresholdStatus": "provisional-unsigned"
+    },
+    {
+      "id": "g2.nearApproach.count",
+      "pass": true,
+      "detail": "non-local edge pairs with d <= nearM (4.6 m) = 0",
+      "observed": 0,
+      "threshold": 0
+    },
+    {
+      "id": "g2.endpointTangent.routeEnds",
+      "pass": true,
+      "detail": "route endpoint stored tangent vs incident edge: start 0.003 deg, end 0 deg (provisional tol 5 deg); endpoint-adjacent turns 0 / 1.846 deg <= 30 deg signed",
+      "observed": 0.003,
+      "threshold": 5,
+      "thresholdStatus": "provisional-unsigned"
+    },
+    {
+      "id": "g2.endpointTangent.tangentUnit",
+      "pass": true,
+      "detail": "stored (tx,tz) unit norm: max |hypot-1| = 0.000067; rows over 0.01: 0",
+      "observed": 0.000067
+    },
+    {
+      "id": "g2.endpointTangent.boundaryTurns",
+      "pass": true,
+      "detail": "candidate-window boundary turns: 78 points / 39 union windows; max 16.18 deg (row 12269); median 5.09 deg; >30 deg: 0",
+      "observed": 16.18,
+      "threshold": 30,
+      "thresholdStatus": "owner-signed maxStepAngleDeg (W-R1) reused for the boundary turn"
+    },
+    {
+      "id": "g2.endpointTangent.boundarySnap",
+      "pass": true,
+      "detail": "union boundary points snapped to a row within 0.15 m: 78/78 (max snap err 0.100475 m)",
+      "observed": 0.100475,
+      "threshold": 0.15
+    },
+    {
+      "id": "g2.topology.duplicateVertices",
+      "pass": true,
+      "detail": "non-adjacent duplicate xz vertices (rounded 1e-6) = 0",
+      "observed": 0
+    }
+  ],
+  "verdict": {
+    "computed": "PASS",
+    "gateItem": "g2.selfIntersectionEndpoints",
+    "passCount": 10,
+    "totalCount": 10,
+    "note": "Read-only computation only; gate/validator/build/world were NOT edited. Whether g2.selfIntersectionEndpoints is marked PASS is the lead/owner decision. near threshold, min s-gap and endpoint tolerance are provisional-unsigned."
+  },
+  "limitations": [
+    "xz only: y is reported (dyM) but never used to tune the topology criteria; 3D overpass clearance is the after-bypass audit territory.",
+    "near threshold 4.6 m, min s-gap 10 m, endpoint tangent tolerance 5 deg are audit-provisional, not owner-signed; boundary turn threshold reuses signed maxStepAngleDeg 30.",
+    "closest non-local approach 7.568 m is below 2 x profile lat half-width (13 m) and above 2 x collision-strip half-width (4.6 m); band overlap at switchbacks is not judged by G2 centreline topology.",
+    "boundary turns use world-src/route-stations.json sMapping.unionBoundaries only when its snapshot.fullProfile.sha256 matches the audit snapshot; 4 stair boundaries snap 0.009-0.100 m from a row (nearest row used, snapTol 0.15 m).",
+    "5 boundary rows are adjacent to a zero-length stair step; their turn is evaluated across the zero-length step using the nearest valid incoming/outgoing edges.",
+    "stored (tx,tz) is a block heading (piecewise constant); boundary stored-tangent deviation is advisory only and not a G2 gate criterion.",
+    "single snapshot binding: if the full-profile changes (station reroute task-27), rerun this audit; --check only knows the GOLDENS-registered sha."
+  ],
+  "selftest": {
+    "passed": 7,
+    "total": 7,
+    "pass": true,
+    "checks": [
+      {
+        "id": "selftest.crossing",
+        "ok": true,
+        "detail": "proper crossing detected: 1"
+      },
+      {
+        "id": "selftest.overlap",
+        "ok": true,
+        "detail": "collinear overlap detected: 1"
+      },
+      {
+        "id": "selftest.touch",
+        "ok": true,
+        "detail": "endpoint touch detected: 1"
+      },
+      {
+        "id": "selftest.near",
+        "ok": true,
+        "detail": "near approach detected: 1 d=1"
+      },
+      {
+        "id": "selftest.clean",
+        "ok": true,
+        "detail": "clean polyline has no hits"
+      },
+      {
+        "id": "selftest.turnAtRow",
+        "ok": true,
+        "detail": "right-angle turn = 90"
+      },
+      {
+        "id": "selftest.endpointTangent",
+        "ok": true,
+        "detail": "synthetic endpoint tangent + turn: {\"dev\":0,\"turn\":90}"
+      }
+    ]
+  },
+  "goldenCheck": {
+    "snapshot": "S18-w41-world-4b4daf39-2ad6f730",
+    "registered": true,
+    "passed": 20,
+    "total": 20,
+    "pass": true,
+    "checks": [
+      {
+        "id": "rows",
+        "ok": true,
+        "expected": 22246,
+        "actual": 22246
+      },
+      {
+        "id": "sMax",
+        "ok": true,
+        "expected": 9887.018595795,
+        "actual": 9887.018595795
+      },
+      {
+        "id": "zeroLengthSteps",
+        "ok": true,
+        "expected": 6249,
+        "actual": 6249
+      },
+      {
+        "id": "validEdges",
+        "ok": true,
+        "expected": 15996,
+        "actual": 15996
+      },
+      {
+        "id": "crossings",
+        "ok": true,
+        "expected": 0,
+        "actual": 0
+      },
+      {
+        "id": "touches",
+        "ok": true,
+        "expected": 0,
+        "actual": 0
+      },
+      {
+        "id": "overlaps",
+        "ok": true,
+        "expected": 0,
+        "actual": 0
+      },
+      {
+        "id": "nearPairs",
+        "ok": true,
+        "expected": 0,
+        "actual": 0
+      },
+      {
+        "id": "minSelfDistanceM",
+        "ok": true,
+        "expected": 6.799,
+        "actual": 6.799
+      },
+      {
+        "id": "minSelfDistanceI",
+        "ok": true,
+        "expected": 20743,
+        "actual": 20743
+      },
+      {
+        "id": "minSelfDistanceJ",
+        "ok": true,
+        "expected": 21044,
+        "actual": 21044
+      },
+      {
+        "id": "minSelfDistanceGapM",
+        "ok": true,
+        "expected": 109.129,
+        "actual": 109.129
+      },
+      {
+        "id": "boundaryPoints",
+        "ok": true,
+        "expected": 78,
+        "actual": 78
+      },
+      {
+        "id": "boundaryMaxTurnDeg",
+        "ok": true,
+        "expected": 16.18,
+        "actual": 16.18
+      },
+      {
+        "id": "boundaryOver30",
+        "ok": true,
+        "expected": 0,
+        "actual": 0
+      },
+      {
+        "id": "boundaryMaxTurnRow",
+        "ok": true,
+        "expected": 12269,
+        "actual": 12269
+      },
+      {
+        "id": "startTangentDeviationDeg",
+        "ok": true,
+        "expected": 0.003,
+        "actual": 0.003
+      },
+      {
+        "id": "endTangentDeviationDeg",
+        "ok": true,
+        "expected": 0,
+        "actual": 0
+      },
+      {
+        "id": "snapshotSha",
+        "ok": true,
+        "expected": "2ad6f730da7c47acd60d9c71b2e78f45b7c91f717ffee3d4204a6ef395ac59cd",
+        "actual": "2ad6f730da7c47acd60d9c71b2e78f45b7c91f717ffee3d4204a6ef395ac59cd"
+      },
+      {
+        "id": "selftest",
+        "ok": true,
+        "expected": "all pass",
+        "actual": "7/7"
+      }
+    ]
+  }
+}

@@ -1,0 +1,6 @@
+import fs from 'node:fs'; import { NodeIO } from '@gltf-transform/core'; import { attractionsHash } from './attraction-contract.mjs'
+const IO=new NodeIO(); try{IO.setLogger({warn(){},info(){},debug(){},error(){}})}catch{}
+const ad=JSON.parse(fs.readFileSync('world-src/panorama/attractions.json','utf8'))
+for(const id of ['doumugong','bixiaci','tianjie','yuhuangding']){ const a=ad.attractions.find(x=>x.stationId===id); const mp='world-src/landmarks/'+id+'/manifest.json'; const m=JSON.parse(fs.readFileSync(mp,'utf8')); for(const t of ['lod0','lod1','hlod']){ const doc=await IO.read('public/data/landmarks/'+id+'/'+t+'.glb'); let n=0; for(const mesh of doc.getRoot().listMeshes()) for(const p of mesh.listPrimitives()) if(p.getIndices()) n+=p.getIndices().getCount()/3; n=Math.round(n); for(const rec of [a.lods[t], m.lods[t]]) if(rec) rec.triangles=n; console.log(id,t,n) } fs.writeFileSync(mp,JSON.stringify(m,null,2)+'\n') }
+const h=attractionsHash(ad.attractions); ad.attractionsHash=h; fs.writeFileSync('world-src/panorama/attractions.json',JSON.stringify(ad,null,2)+'\n')
+for(const f of ['world.v3.json','world.v4.json']){ const p='public/data/'+f; const w=JSON.parse(fs.readFileSync(p,'utf8')); w.attractions=ad.attractions; w.attractionsHash=h; fs.writeFileSync(p,JSON.stringify(w,null,1)+'\n') } console.log('attrHash',h)

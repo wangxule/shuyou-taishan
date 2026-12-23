@@ -1,0 +1,766 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://shuyou-taishan.local/schemas/attraction.schema.json",
+  "title": "Panorama attraction record v1 — world.v3 attractions[] item",
+  "description": "PANORAMA-MASTERPLAN §2.2 attraction record. One record per route station (stationId = primary key). additive to world.v2; cross-field binding rules (exact station bijection, s/area equality, refs -> stationId, gameplay id resolution, asset byte/sha binding, status derivation) are enforced by scripts/attraction-contract.mjs / validate-world.mjs / validate-panorama-gate.mjs. area = route-stations.chapter (4 chapters), NOT the §3.4 asset-priority batches.",
+  "type": "object",
+  "required": [
+    "id",
+    "stationId",
+    "order",
+    "name",
+    "s",
+    "area",
+    "status",
+    "anchor",
+    "stationAnchor",
+    "bounds",
+    "lods",
+    "collision",
+    "views",
+    "audioZoneId",
+    "gameplay",
+    "refs",
+    "source",
+    "license"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]*$",
+      "description": "Natural primary key; MUST equal stationId."
+    },
+    "stationId": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]*$",
+      "description": "route-stations.json stations[].id."
+    },
+    "order": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Must equal stations[].order; attractions[] is ordered by it."
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "englishName": {
+      "type": "string"
+    },
+    "type": {
+      "type": "string"
+    },
+    "s": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Arc-length station s (m); must equal route-stations stations[].s."
+    },
+    "area": {
+      "enum": [
+        "山麓",
+        "红门幽境",
+        "中天云梯",
+        "岱顶天街"
+      ],
+      "description": "Must equal route-stations stations[].chapter (4 chapters; NOT §3.4 priority batches)."
+    },
+    "status": {
+      "enum": [
+        "contract-only",
+        "partial",
+        "ready"
+      ],
+      "description": "Declared readiness. MUST equal deriveAttractionStatus(): contract-only = all asset slots missing + bounds null + views []; ready = lod0/lod1/hlod/collision all state=ready + bounds + arrival/hero views; else partial."
+    },
+    "anchor": {
+      "$ref": "#/$defs/anchor"
+    },
+    "stationAnchor": {
+      "$ref": "#/$defs/stationAnchor"
+    },
+    "bounds": {
+      "$ref": "#/$defs/bounds"
+    },
+    "lods": {
+      "$ref": "#/$defs/lods"
+    },
+    "collision": {
+      "$ref": "#/$defs/collisionState"
+    },
+    "views": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/view"
+      }
+    },
+    "audioZoneId": {
+      "type": "string",
+      "pattern": "^audio\\.[a-z][a-z0-9-]*$",
+      "description": "Reserved audio zone id; MUST equal audio.<stationId>. Audio layer delivery is P4."
+    },
+    "gameplay": {
+      "$ref": "#/$defs/gameplay"
+    },
+    "refs": {
+      "$ref": "#/$defs/refs"
+    },
+    "navigation": {
+      "$ref": "#/$defs/navigation"
+    },
+    "source": {
+      "$ref": "#/$defs/source"
+    },
+    "license": {
+      "$ref": "#/$defs/license"
+    },
+    "prior": {
+      "type": "object",
+      "description": "Read-only legacy priors (anchor prior, bounds prior, hero view, legacy lods). Never treated as measured data."
+    }
+  },
+  "additionalProperties": true,
+  "$defs": {
+    "vec3": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "prefixItems": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "number"
+        },
+        {
+          "type": "number"
+        }
+      ],
+      "items": false
+    },
+    "anchor": {
+      "type": "object",
+      "required": [
+        "x",
+        "y",
+        "z",
+        "yawDeg",
+        "elevationM"
+      ],
+      "description": "Landmark placement anchor in current world coords (model origin). y = elevation (m a.s.l.) and MUST equal elevationM. NOT the station s point — that is stationAnchor.",
+      "properties": {
+        "x": {
+          "type": "number"
+        },
+        "y": {
+          "type": "number"
+        },
+        "z": {
+          "type": "number"
+        },
+        "yawDeg": {
+          "type": "number",
+          "minimum": -360,
+          "maximum": 360
+        },
+        "elevationM": {
+          "type": "number"
+        },
+        "source": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": true
+    },
+    "stationAnchor": {
+      "type": "object",
+      "required": [
+        "s",
+        "x",
+        "y",
+        "z",
+        "elevationM"
+      ],
+      "description": "Route approach point: full-profile sample at station.s (arc length). entry for navigation.entry.",
+      "properties": {
+        "s": {
+          "type": "number"
+        },
+        "x": {
+          "type": "number"
+        },
+        "y": {
+          "type": "number"
+        },
+        "z": {
+          "type": "number"
+        },
+        "yawDeg": {
+          "type": "number",
+          "minimum": -360,
+          "maximum": 360
+        },
+        "elevationM": {
+          "type": "number"
+        },
+        "source": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": true
+    },
+    "bounds": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "required": [
+            "min",
+            "max"
+          ],
+          "properties": {
+            "min": {
+              "$ref": "#/$defs/vec3"
+            },
+            "max": {
+              "$ref": "#/$defs/vec3"
+            },
+            "center": {
+              "$ref": "#/$defs/vec3"
+            },
+            "radiusM": {
+              "type": "number",
+              "minimum": 0
+            },
+            "basis": {
+              "type": "string"
+            },
+            "source": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": true
+        }
+      ]
+    },
+    "lods": {
+      "type": "object",
+      "required": [
+        "lod0",
+        "lod1",
+        "hlod"
+      ],
+      "properties": {
+        "lod0": {
+          "$ref": "#/$defs/lodState"
+        },
+        "lod1": {
+          "$ref": "#/$defs/lodState"
+        },
+        "hlod": {
+          "$ref": "#/$defs/lodState"
+        }
+      },
+      "additionalProperties": false
+    },
+    "lodState": {
+      "type": "object",
+      "required": [
+        "state",
+        "url",
+        "bytes",
+        "triangles",
+        "sha256"
+      ],
+      "properties": {
+        "state": {
+          "enum": [
+            "missing",
+            "staged",
+            "ready"
+          ]
+        },
+        "url": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "description": "Relative to public/data. Non-missing state MUST use landmarks/<stationId>/..."
+        },
+        "bytes": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "triangles": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "sha256": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[0-9a-f]{16}$",
+          "description": "16-hex sha256 prefix, same convention as world.v2 layer records."
+        },
+        "sha256Full": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "schemaVersion": {
+          "type": "string"
+        },
+        "note": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": true,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "state": {
+                "const": "missing"
+              }
+            },
+            "required": [
+              "state"
+            ]
+          },
+          "then": {
+            "properties": {
+              "url": {
+                "type": "null"
+              },
+              "bytes": {
+                "type": "null"
+              },
+              "triangles": {
+                "type": "null"
+              },
+              "sha256": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "state": {
+                "enum": [
+                  "staged",
+                  "ready"
+                ]
+              }
+            },
+            "required": [
+              "state"
+            ]
+          },
+          "then": {
+            "required": [
+              "url",
+              "bytes",
+              "triangles",
+              "sha256"
+            ],
+            "properties": {
+              "url": {
+                "type": "string",
+                "minLength": 1
+              },
+              "bytes": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "triangles": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "sha256": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{16}$"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "collisionState": {
+      "type": "object",
+      "required": [
+        "state",
+        "url",
+        "bytes",
+        "sha256"
+      ],
+      "properties": {
+        "state": {
+          "enum": [
+            "missing",
+            "staged",
+            "ready"
+          ]
+        },
+        "url": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "description": "Relative to public/data; non-missing MUST be landmarks/<stationId>/collision.json."
+        },
+        "bytes": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "sha256": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[0-9a-f]{16}$"
+        },
+        "sha256Full": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "schemaVersion": {
+          "type": "string"
+        },
+        "note": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": true,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "state": {
+                "const": "missing"
+              }
+            },
+            "required": [
+              "state"
+            ]
+          },
+          "then": {
+            "properties": {
+              "url": {
+                "type": "null"
+              },
+              "bytes": {
+                "type": "null"
+              },
+              "sha256": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "state": {
+                "enum": [
+                  "staged",
+                  "ready"
+                ]
+              }
+            },
+            "required": [
+              "state"
+            ]
+          },
+          "then": {
+            "required": [
+              "url",
+              "bytes",
+              "sha256"
+            ],
+            "properties": {
+              "url": {
+                "type": "string",
+                "minLength": 1
+              },
+              "bytes": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "sha256": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{16}$"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "view": {
+      "type": "object",
+      "required": [
+        "id",
+        "position",
+        "lookAt"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "description": "ready attractions must include arrival and hero."
+        },
+        "position": {
+          "$ref": "#/$defs/vec3"
+        },
+        "lookAt": {
+          "$ref": "#/$defs/vec3"
+        },
+        "fovDeg": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "exclusiveMaximum": 179
+        },
+        "role": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "source": {
+          "type": "string"
+        },
+        "note": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": true
+    },
+    "gameplay": {
+      "type": "object",
+      "required": [
+        "stampId",
+        "stopId",
+        "storyId"
+      ],
+      "description": "Bindings into world-src/gameplay/d-mainline.content.json for the SAME stationId: stampId=stamp.d.<id>, stopId=int.d.<id>.stop (驻足), storyId=codex.d.station.<id>. Optional ids validated when present.",
+      "properties": {
+        "stampId": {
+          "type": "string",
+          "pattern": "^stamp\\.d\\.[a-z][a-z0-9-]*$"
+        },
+        "stopId": {
+          "type": "string",
+          "pattern": "^int\\.d\\.[a-z][a-z0-9-]*\\.stop$"
+        },
+        "storyId": {
+          "type": "string",
+          "pattern": "^codex\\.d\\.station\\.[a-z][a-z0-9-]*$"
+        },
+        "sealInteractionId": {
+          "type": "string"
+        },
+        "stopDialogueId": {
+          "type": "string"
+        },
+        "questId": {
+          "type": "string"
+        },
+        "stageId": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": true
+    },
+    "refs": {
+      "type": "object",
+      "required": [
+        "visual",
+        "collision",
+        "navigation",
+        "gameplay",
+        "audio"
+      ],
+      "description": "§2.2 binding rule: each of the five content refs MUST name the same stationId (the attraction's own stationId).",
+      "properties": {
+        "visual": {
+          "type": "string",
+          "minLength": 1
+        },
+        "collision": {
+          "type": "string",
+          "minLength": 1
+        },
+        "navigation": {
+          "type": "string",
+          "minLength": 1
+        },
+        "gameplay": {
+          "type": "string",
+          "minLength": 1
+        },
+        "audio": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "navigation": {
+      "type": "object",
+      "required": [
+        "stationId",
+        "routeId",
+        "s",
+        "entry"
+      ],
+      "properties": {
+        "stationId": {
+          "type": "string"
+        },
+        "routeId": {
+          "type": "string",
+          "description": "world route id (full)."
+        },
+        "s": {
+          "type": "number"
+        },
+        "entry": {
+          "$ref": "#/$defs/vec3",
+          "description": "MUST equal stationAnchor x/z."
+        },
+        "entryNodeId": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "entryNodeS": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "entryNodeDistanceM": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        }
+      },
+      "additionalProperties": true
+    },
+    "source": {
+      "type": "object",
+      "required": [
+        "inventoryId",
+        "legacyHotspotId",
+        "origin"
+      ],
+      "properties": {
+        "inventoryId": {
+          "type": "string"
+        },
+        "legacyHotspotId": {
+          "type": "string"
+        },
+        "origin": {
+          "type": "string",
+          "minLength": 1
+        },
+        "inventoryPath": {
+          "type": "string"
+        },
+        "inventoryState": {
+          "enum": [
+            "ready",
+            "fix",
+            "rebuild",
+            null
+          ]
+        },
+        "legacyManifest": {
+          "type": "string"
+        },
+        "legacyPlacement": {
+          "type": "string"
+        },
+        "legacyModelPath": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "legacyLod0Path": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "legacyLod1Path": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "ownerZone": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "aliasOf": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "note": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": true
+    },
+    "license": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1
+        },
+        {
+          "type": "object",
+          "required": [
+            "status"
+          ],
+          "properties": {
+            "status": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "additionalProperties": true
+        }
+      ]
+    }
+  }
+}
