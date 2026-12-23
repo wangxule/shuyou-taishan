@@ -1,0 +1,49 @@
+{
+  "schemaVersion": "pano-w47final-rebind-1",
+  "generatedAt": "2026-12-21T13:05:18.415Z",
+  "world": "797d387c5b8c8114",
+  "union": "58aed72b75d9fc0d",
+  "hashes": {
+    "worldV2": "c8f479e9d193eb41",
+    "worldV3": "f5a7a735ba0b19ce",
+    "worldV4": "52f5e3b2b56c836e",
+    "unionManifest": "c6870a339dfcc52d",
+    "full065": "6256fa1684816320",
+    "attractions": "14b43e27bb07f958",
+    "profile": "2ad6f730da7c47ac",
+    "attractionsHash": "4c1fafefb2bf40aa"
+  },
+  "results": {
+    "guard": {
+      "file": "evidence/pano-polish-travel/pano-guard-e2e.json",
+      "passed": 58,
+      "total": 58,
+      "generatedAt": "2026-12-21T12:22:16.623Z"
+    },
+    "corner": {
+      "file": "evidence/pano-w25/corner-stress.json",
+      "passed": 272,
+      "total": 272,
+      "generatedAt": "2026-12-21T12:53:55.244Z"
+    },
+    "w32": {
+      "file": "evidence/pano-w32/gongbei-climb-e2e.json",
+      "passed": 9,
+      "total": 9,
+      "world": "797d387c5b8c8114",
+      "generatedAt": "2026-12-21T12:26:38.967Z"
+    },
+    "site25": {
+      "file": "evidence/pano-w8/pano-site25-enter-e2e.json",
+      "passed": 207,
+      "total": 209,
+      "generatedAt": "2026-12-21T13:04:44.022Z",
+      "failing": [
+        "s.hongmengong.wallBlocks",
+        "s.riguanfeng.wallBlocks"
+      ],
+      "status": "same 2 wallBlocks flake (see site25-wall-flake-w45.json); no threshold change"
+    }
+  },
+  "notes": "W47 FINAL: LOD0+lod1+hlod carve + terrain cap (3656). union collision unchanged 58aed72b => same e2e results (re-ran on 797d). Entries from 4c37 rebuild (union unchanged) reused; builder rerun was too slow and killed."
+}

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>泰山行者 · 云阶 — Babylon AvatarVisual preview (P1 evidence)</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <style>
+      html, body { margin: 0; height: 100%; overflow: hidden; background: #0d1518; }
+      #stage { display: block; width: 100vw; height: 100vh; outline: none; }
+      #hud {
+        position: fixed; left: 18px; top: 16px; z-index: 2; pointer-events: none;
+        padding: 12px 16px 11px; border-radius: 10px; color: #e9f2ef;
+        background: rgba(7, 15, 18, 0.62); border: 1px solid rgba(214, 232, 225, 0.18);
+        font: 12px/1.55 system-ui, "Microsoft YaHei", "Segoe UI", sans-serif;
+        text-shadow: 0 1px 2px rgba(0, 0, 0, 0.55);
+      }
+      #hud .title { font-size: 15px; font-weight: 600; letter-spacing: 0.04em; color: #f2d98b; }
+      #hud .sub { opacity: 0.72; margin-bottom: 4px; }
+      #hud b { color: #b8ecd8; font-weight: 600; }
+      #err {
+        position: fixed; left: 18px; bottom: 18px; z-index: 3; max-width: 70vw;
+        padding: 10px 14px; border-radius: 8px; background: #511; color: #ffd9d9;
+        font: 13px/1.45 ui-monospace, Consolas, monospace; white-space: pre-wrap; display: none;
+      }
+    </style>
+  </head>
+  <body>
+    <canvas id="stage"></canvas>
+    <div id="hud">
+      <div class="title">泰山行者 · 云阶 — Babylon AvatarVisual</div>
+      <div class="sub">Panorama P1 · task-95 · Rocketbox MIT · 80 joints · 8 clips</div>
+      <div>clip <b id="hud-clip">—</b> · state <b id="hud-state">—</b> · speedState <b id="hud-speed">—</b></div>
+      <div>timeScale <b id="hud-ts">—</b> · pose <b id="hud-pose">—</b></div>
+    </div>
+    <div id="err"></div>
+    <script type="module" src="./preview.ts"></script>
+  </body>
+</html>

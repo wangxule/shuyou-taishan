@@ -1,0 +1,194 @@
+{
+  "schemaVersion": "pano-w37-summary-1",
+  "generatedAt": "2026-12-22T10:53:24.638Z",
+  "task": "task-154",
+  "wave": "W37 content-interiors",
+  "status": "PASS — W49 P1c FINAL rebind 4997064cd74b8e0d (hutian relocated side -1; hongmen threshold ramp)",
+  "world": {
+    "contentHash": "4997064cd74b8e0d",
+    "unionContentHash": "0a86a610cf984450",
+    "unionManifestSha16": "ee401c17de3bd44d",
+    "graphSha16": "25ab59c4d474125e",
+    "profileSha16": "2ad6f730da7c47ac",
+    "attractionsHash": "ad9e1925a84a9366",
+    "w2sha16": "e3bb50e0d4cd0036",
+    "w3sha16": "bba552e5321ef8f7",
+    "w4sha16": "01b2e7c389b3f044",
+    "interiorsContentHash": "2d00039554336e45",
+    "history": "W37 delivered on 4b4daf39; W43/W44/W41 → d381 (hongmen step-up regression) → 7f3e carve → f6e2 → FINAL #3 4c379caa9a1961fb (W44 hairpin guard: full-061 also back to 3-col ramp; shoulder 58 chunks). W37 interiors unchanged.",
+    "attractionsJsonSha16": "c98e5c6a0d08f964",
+    "landmarkInventorySha16": "1d293ac0088cc790",
+    "routeStationsSha16": "aa92bee9366293cc",
+    "postFinal3Sync": "stationSource sync: world.v3 sha -> bc01687e642b78be; contentHash 4c379caa9a1961fb unchanged; v2/v4/union/graph unchanged",
+    "w47Note": "W47 step1 visual carve (20 landmark LOD0, 13,745 tris): attractions.json 6f108af7, attractionsHash 3fa3cd7a, v3 50351566, v4 7d5a3eb9; contentHash 4c379caa9a1961fb unchanged; v2/union/graph unchanged; lod1/hlod unchanged",
+    "w47FinalNote": "W47 FINAL: LOD0 carve (13,745 tris) + 19 landmark lod1+hlod carve (38 files) + terrain cap s3600-3760 (terrain-high sha 66a22fe4c59f6f7d); contentHash 797d387c5b8c8114; union/graph/profile/shoulder unchanged",
+    "w49Note": "W49 P1c FINAL: hutian relocated side +1 -> -1 (same hostS 5457.435) after P1 hutian shell overlap (329/6720 hits); hongmen threshold ramp (step box -> ~18deg ramp b -1.5..-0.9 from 240.30 to 240.45) after P1 ground 239.67; interiors 04d58eb5 -> cfd8e22d -> 2d00039554336e45; shoulder 98875979d807b60b; merged preview 31c134cb4cda8e5c"
+  },
+  "interiors": {
+    "w37-hongmen-tea": {
+      "hostS": 1874.611,
+      "floorY": 240.45,
+      "walkInTicks": 73,
+      "walkOutTicks": 34,
+      "prompt": "int.w37.hongmen.menu",
+      "collisionBodies": 15,
+      "visualTriangles": 844,
+      "gameplayNodes": 9,
+      "usedInteractions": 5
+    },
+    "w37-hutian-tea": {
+      "hostS": 5457.435,
+      "floorY": 665.77,
+      "walkInTicks": 80,
+      "walkOutTicks": 34,
+      "prompt": "int.w37.hutian.sign",
+      "collisionBodies": 13,
+      "visualTriangles": 808,
+      "gameplayNodes": 8,
+      "usedInteractions": 4
+    },
+    "w37-yunbu-tea": {
+      "hostS": 7026.337,
+      "floorY": 897.45,
+      "walkInTicks": 71,
+      "walkOutTicks": 34,
+      "prompt": "int.w37.yunbu.sign",
+      "collisionBodies": 12,
+      "visualTriangles": 724,
+      "gameplayNodes": 8,
+      "usedInteractions": 4
+    },
+    "w37-tianjie-inn": {
+      "hostS": 8849.662,
+      "floorY": 1457.52,
+      "walkInTicks": 71,
+      "walkOutTicks": 34,
+      "prompt": "int.w37.tianjie.lantern",
+      "collisionBodies": 13,
+      "visualTriangles": 796,
+      "gameplayNodes": 8,
+      "usedInteractions": 4
+    },
+    "w37-yuhuang-hall": {
+      "hostS": 9594.935,
+      "floorY": 1532.77,
+      "walkInTicks": 71,
+      "walkOutTicks": 34,
+      "prompt": "int.w37.yuhuang.incense",
+      "collisionBodies": 13,
+      "visualTriangles": 764,
+      "gameplayNodes": 9,
+      "usedInteractions": 5
+    },
+    "w37-tangmoya-study": {
+      "hostS": 9342.978,
+      "floorY": 1490.57,
+      "walkInTicks": 77,
+      "walkOutTicks": 34,
+      "prompt": "int.w37.tangmoya.rub",
+      "collisionBodies": 12,
+      "visualTriangles": 762,
+      "gameplayNodes": 7,
+      "usedInteractions": 3
+    }
+  },
+  "checks": {
+    "e2e": {
+      "passed": 180,
+      "failed": 0,
+      "durationMs": 360531,
+      "report": "evidence/pano-w37/pano-w37-interiors-e2e.json"
+    },
+    "staticAudit": {
+      "passed": 182,
+      "failed": 0,
+      "report": "evidence/pano-w37/static-audit.json"
+    },
+    "unit": {
+      "passed": 9,
+      "failed": 0,
+      "report": "evidence/pano-w37/unit-w37Interiors.log"
+    },
+    "validateWorld": {
+      "v2": "PASS",
+      "v3": "PASS",
+      "v4": "PASS",
+      "reports": [
+        "evidence/pano-w37/world-v2-validation.json",
+        "evidence/pano-w37/world-v3-validation.json",
+        "evidence/pano-w37/world-v4-validation.json"
+      ]
+    },
+    "typecheck": "PASS (evidence/pano-w37/typecheck.log)",
+    "w39UnitRegression": "7/7 PASS on f6e2",
+    "w49P1c": {
+      "staticAudit": "182/182",
+      "unit": "9/9",
+      "validateWorld": "v2/v3/v4 PASS",
+      "e2e": "180/180"
+    }
+  },
+  "build": {
+    "interiors": 6,
+    "visualBytes": 632440,
+    "triangles": 4698,
+    "collisionBytes": 72617,
+    "collisionProxies": 78,
+    "gameplayNodes": 49,
+    "hlodTriangles": 96,
+    "hlodBytes": 19492,
+    "navNodes": 90
+  },
+  "density": {
+    "points": 818,
+    "meanPer100m": 8.27,
+    "below3Windows": 0,
+    "minWindowCount": 3,
+    "added": 49,
+    "addedByCategory": {
+      "see": 24,
+      "hear": 6,
+      "do": 13,
+      "keep": 6
+    },
+    "addedByInterior": {
+      "w37-hongmen-tea": 9,
+      "w37-hutian-tea": 8,
+      "w37-yunbu-tea": 8,
+      "w37-tianjie-inn": 8,
+      "w37-yuhuang-hall": 9,
+      "w37-tangmoya-study": 7
+    }
+  },
+  "densityBefore": {
+    "points": 769,
+    "meanPer100m": 7.78,
+    "below3Windows": 0,
+    "minWindowCount": 3
+  },
+  "files": {
+    "design": "world-src/interiors/w37-interiors.design.json",
+    "content": "world-src/gameplay/w37-interiors.content.json",
+    "layerPack": "world-src/interiors/w37-interiors.by-cell.json",
+    "ledger": "world-src/content/w37-interior-density.json",
+    "data": "public/data/interiors/*, public/data/audio/cells/w37-*.audio.json, public/data/generated/nav/interior/cells/w37-*.nav.json, public/data/hlod/cells/w37-*.hlod.glb",
+    "scripts": [
+      "scripts/build-w37-interiors.mjs",
+      "scripts/apply-w37-interiors.mjs",
+      "scripts/audit-w37-interiors.mjs"
+    ],
+    "tests": [
+      "tests/unit/w37Interiors.test.mjs",
+      "tests/pano-w37-interiors-e2e.mjs"
+    ],
+    "doc": "docs/plans/PANORAMA-W37-INTERIORS.md"
+  },
+  "caveats": [
+    "DESIGN-LEVEL: sites, room sizes, furniture, copy, codex, quest are project-original design content, not surveyed.",
+    "Interiors are new standalone room volumes placed beside the host route (verified clear of union solids at strict probes); they are not cut into the existing landmark hall meshes.",
+    "Visual geometry is vertex-coloured simplified stylised rooms (no textures); hero-grade but not photoreal.",
+    "W37 audio adds a deterministic indoor attenuation of the existing soundscape (interiorId active) + the interior cell-audio-v1 plan; no new audio assets.",
+    "W37 interior navigation blocks exist and validate, but NPC/NavWorld paths do not use interior nodes (walking player only).",
+    "W44 wide-ramp temporarily broke hongmen step-up (d381); fixed by world-unify carving the 6 W37 interior chunks back to pre-W44 3-col route-ground ramp (7f3e) and f6e2 cleanup of stale shoulder records."
+  ]
+}

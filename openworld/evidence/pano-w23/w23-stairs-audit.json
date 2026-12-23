@@ -1,0 +1,185 @@
+{
+  "schemaVersion": "w23-stairs-audit-1",
+  "task": "task-141",
+  "generatedAt": "2026-12-21T01:12:43.867Z",
+  "pass": true,
+  "checks": [
+    {
+      "id": "A01 rows/sMax/arc",
+      "ok": true,
+      "detail": "rows 22246 sMax 9887.018595794769 maxArcErr 9.28e-10"
+    },
+    {
+      "id": "A02 old 1633 preserved",
+      "ok": true,
+      "detail": "keys 1633 y-equal true"
+    },
+    {
+      "id": "A03 6249 distinct (zone:step) = 1633+4616",
+      "ok": true,
+      "detail": "keys 6249 sections 15"
+    },
+    {
+      "id": "A04 new window geometry",
+      "ok": true,
+      "detail": "steps 4616 rise 0.1208..0.1999 run 0.4311..0.4520"
+    },
+    {
+      "id": "A05 stair coverage",
+      "ok": true,
+      "detail": "len 2663.73 m (26.9%) steps 6249 rise 1059.0"
+    },
+    {
+      "id": "A06 non-stair steepness reduced; all leftover >=15% inherited",
+      "ok": true,
+      "detail": "max 54.6% (old 74.0%); >=15% 128 rows/109m (old 1937 rows); inherited 128/128; new introduced 0"
+    },
+    {
+      "id": "A07 flat runs preserved",
+      "ok": true,
+      "detail": "kuaihuosanli 0.21% yuhuangding-riguan 0.36% daimiao-daizongfang 1.55%"
+    },
+    {
+      "id": "A08 anchors: 11 stationAnchor.y updated, rest unchanged",
+      "ok": true,
+      "detail": "[\"wanxianlou:0.2\",\"doumugong:0.2\",\"jingshiyu:15.18\",\"yunbuqiao:0.38\",\"wudafusong:-0.92\",\"wangrensong:43.19\",\"chaoyangdong:21.44\",\"duisongshan:0.26\",\"tianjie:0.03\",\"bixiaci:1.63\",\"tangmoya:0.12\"]"
+    },
+    {
+      "id": "A09 world validators contents",
+      "ok": true,
+      "detail": "contentHash 2012082d530306d1 attractions 33740da972f85b4d guide e73bd7d488dae4cc"
+    },
+    {
+      "id": "A10 budgets 128/192 MiB",
+      "ok": true,
+      "detail": "{\"maxVisualBytes\":134217728,\"maxTotalBytes\":201326592}"
+    },
+    {
+      "id": "A11 W23 e2e 57/57",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "A12 full route both dirs",
+      "ok": true,
+      "detail": "fwd 284.3→9886.92 ticks 273935; rev 9886.92→283.17 ticks 261761"
+    },
+    {
+      "id": "A13 world counts",
+      "ok": true,
+      "detail": "{\"cells\":66,\"navNodes\":66738,\"zeroSteps\":6249}"
+    }
+  ],
+  "stats": {
+    "rows": 22246,
+    "oldRows": 13042,
+    "steps": 6249,
+    "oldSteps": 1633,
+    "newSteps": 4616,
+    "stairSections": 15,
+    "stairLenM": 2663.73,
+    "stairRiseM": 1059.01,
+    "stairSharePct": 26.9,
+    "rampMaxPct": 54.61,
+    "arcMaxErr": 9.275644141659711e-10,
+    "anchorYDiffs": 11
+  },
+  "windows": [
+    {
+      "id": "w23-u04",
+      "fromM": 1904.25,
+      "toM": 1931.83,
+      "steps": 61,
+      "stepRiseM": 0.18,
+      "runM": 0.4520047137337158
+    },
+    {
+      "id": "w23-u05",
+      "fromM": 2299.74,
+      "toM": 2423.72,
+      "steps": 276,
+      "stepRiseM": 0.17,
+      "runM": 0.449198536538385
+    },
+    {
+      "id": "w23-u06",
+      "fromM": 3175.47,
+      "toM": 3268.41,
+      "steps": 208,
+      "stepRiseM": 0.17,
+      "runM": 0.44681816895106863
+    },
+    {
+      "id": "w23-u07",
+      "fromM": 3679.21,
+      "toM": 4015.41,
+      "steps": 748,
+      "stepRiseM": 0.17,
+      "runM": 0.4494603432578125
+    },
+    {
+      "id": "w23-u09",
+      "fromM": 5595.03,
+      "toM": 6016.69,
+      "steps": 978,
+      "stepRiseM": 0.17316598500340827,
+      "runM": 0.4311428738488155
+    },
+    {
+      "id": "w23-u11",
+      "fromM": 6572.98,
+      "toM": 6701.52,
+      "steps": 287,
+      "stepRiseM": 0.19980269100936626,
+      "runM": 0.4478791021522894
+    },
+    {
+      "id": "w23-u12",
+      "fromM": 7039.29,
+      "toM": 7269.73,
+      "steps": 514,
+      "stepRiseM": 0.19991575781540868,
+      "runM": 0.44832960061600435
+    },
+    {
+      "id": "w23-u13",
+      "fromM": 7307.59,
+      "toM": 7577.91,
+      "steps": 601,
+      "stepRiseM": 0.1997848068285067,
+      "runM": 0.44977666516184134
+    },
+    {
+      "id": "w23-u14",
+      "fromM": 7722.84,
+      "toM": 7844.61,
+      "steps": 272,
+      "stepRiseM": 0.1986029411764705,
+      "runM": 0.4476947375995504
+    },
+    {
+      "id": "w23-u16",
+      "fromM": 8523.75,
+      "toM": 8669.68,
+      "steps": 324,
+      "stepRiseM": 0.12084135802469102,
+      "runM": 0.45038176212354325
+    },
+    {
+      "id": "w23-u18",
+      "fromM": 9162.68,
+      "toM": 9204.71,
+      "steps": 96,
+      "stepRiseM": 0.12552083333333286,
+      "runM": 0.43790364710838503
+    },
+    {
+      "id": "w23-u19",
+      "fromM": 9367.25,
+      "toM": 9480.21,
+      "steps": 251,
+      "stepRiseM": 0.16788924302788866,
+      "runM": 0.4500425231392392
+    }
+  ]
+}

@@ -1,0 +1,346 @@
+{
+  "schemaVersion": "b6-camera-collision-1",
+  "generatedAt": "2026-12-22T11:53:31.515Z",
+  "generator": "tests/b6-camera-collision.mjs",
+  "scriptSha256": "fe7a0b6869057784f7693fbaf986c977c4b091e38bb0cadf626d63390079b32a",
+  "binding": {
+    "worldContentHash": "4997064cd74b8e0d",
+    "worldV2Sha256": "e3bb50e0d4cd00361419b9d9ebe7bcccb50e6115d10815655b8cf6140a5846a3",
+    "fullProfileSha256": "2ad6f730da7c47acd60d9c71b2e78f45b7c91f717ffee3d4204a6ef395ac59cd",
+    "rawProfileSha256": "e3e1d6fdafa69f9e41789a08d5f1921c507648aa45709f08eeeca517564d220f",
+    "streetNormalizedSha256": "b17e72910e68eea4bac6fa58f54aa32c151ab12c40395e0cb24dd8e27e9c60a8",
+    "traceSha256": "41d586a7caaa966112d763e8298c39f66f20bda53bad4b963eaa0ac06c1ce009",
+    "traceRows": 535693,
+    "turnTick": 278753,
+    "scriptSha256": "fe7a0b6869057784f7693fbaf986c977c4b091e38bb0cadf626d63390079b32a"
+  },
+  "config": {
+    "armLength": 4.2,
+    "shoulderOffset": 0.3,
+    "collisionRadius": 0.22,
+    "pivotHeight": 1.55,
+    "eyeHeight": 1.62,
+    "lookAhead": 8,
+    "recoverSpeed": 6,
+    "minSpringArm": 0.02
+  },
+  "sampling": {
+    "fullWalkStrideTicks": 300,
+    "pitches": [
+      0,
+      -0.35,
+      -0.85,
+      -1.35,
+      0.35,
+      0.85,
+      1.35
+    ],
+    "yawOffsets": [
+      0,
+      1.5707963267948966,
+      -1.5707963267948966,
+      3.141592653589793
+    ],
+    "edgePitches": [
+      0,
+      0.85,
+      1.35
+    ],
+    "edgeYawOffsets": [
+      0,
+      1.5707963267948966,
+      -1.5707963267948966,
+      3.141592653589793
+    ],
+    "edgeLateralM": 1.2
+  },
+  "routes": {
+    "full": {
+      "docs": 66,
+      "samples": {
+        "center": 1786,
+        "edge": 742
+      },
+      "poses": 58912,
+      "blocked": 21922,
+      "squeezed": 9,
+      "violations": 0,
+      "reverseRayHits": 0,
+      "byPitch": {
+        "0": 481,
+        "0.85": 10070,
+        "1.35": 10112,
+        "0.35": 1220,
+        "-0.85": 14,
+        "-0.35": 20,
+        "-1.35": 5
+      },
+      "sMin": 20.017436512473918,
+      "sMax": 9885.93,
+      "minHitDistance": 0.06307820546606843
+    },
+    "street": {
+      "docs": 3,
+      "samples": {
+        "center": 82,
+        "edge": 82
+      },
+      "poses": 3280,
+      "blocked": 1410,
+      "squeezed": 0,
+      "violations": 0,
+      "reverseRayHits": 0,
+      "byPitch": {
+        "0": 4,
+        "0.85": 645,
+        "1.35": 650,
+        "0.35": 111
+      },
+      "sMin": 1652.6,
+      "sMax": 1895.6,
+      "minHitDistance": 1.3287632191561416
+    },
+    "stairs": {
+      "docs": 11,
+      "samples": {
+        "center": 163,
+        "edge": 162
+      },
+      "poses": 6508,
+      "blocked": 3386,
+      "squeezed": 0,
+      "violations": 0,
+      "reverseRayHits": 0,
+      "byPitch": {
+        "0": 346,
+        "0.85": 1265,
+        "1.35": 1299,
+        "0.35": 465,
+        "-0.85": 4,
+        "-0.35": 7
+      },
+      "sMin": 8253.74,
+      "sMax": 8887.16,
+      "minHitDistance": 0.36375316197394225
+    }
+  },
+  "summary": {
+    "ok": true,
+    "poses": 68700,
+    "blocked": 26718,
+    "squeezed": 9,
+    "violations": 0,
+    "reverseRayHits": 0,
+    "durationMs": 3214
+  },
+  "checks": [
+    {
+      "id": "binding.world",
+      "ok": true,
+      "detail": "contentHash 4997064cd74b8e0d"
+    },
+    {
+      "id": "binding.trace",
+      "ok": true,
+      "detail": "rows 535693 / header 535693"
+    },
+    {
+      "id": "camera.coverage",
+      "ok": true,
+      "detail": "center samples full/street/stairs = 1786/82/163"
+    },
+    {
+      "id": "camera.exercised",
+      "ok": true,
+      "detail": "blocked 26718 / squeezed 9 of 68700 poses"
+    },
+    {
+      "id": "camera.invariants",
+      "ok": true,
+      "detail": "0 violations over 68700 poses",
+      "data": {
+        "violations": []
+      }
+    },
+    {
+      "id": "camera.noThroughWall",
+      "ok": true,
+      "detail": "blocked poses keep camera 0.22 m before the first hit (MIN_SPRING_ARM squeeze documented); reverse visibility hits 0"
+    },
+    {
+      "id": "camera.squeezeDisclosed",
+      "ok": true,
+      "detail": "9 squeeze pose(s): arm collapsed to MIN_SPRING_ARM; camera still before hit",
+      "data": {
+        "samples": [
+          {
+            "route": "full",
+            "family": "edge-",
+            "s": 20.017436512473918,
+            "pitch": 0.85,
+            "yawOffset": 0,
+            "hitDistance": 0.0819,
+            "armLength": 0.02
+          },
+          {
+            "route": "full",
+            "family": "edge-",
+            "s": 20.017436512473918,
+            "pitch": 1.35,
+            "yawOffset": 0,
+            "hitDistance": 0.0631,
+            "armLength": 0.02
+          },
+          {
+            "route": "full",
+            "family": "edge-",
+            "s": 20.017436512473918,
+            "pitch": 0.85,
+            "yawOffset": 1.571,
+            "hitDistance": 0.0819,
+            "armLength": 0.02
+          },
+          {
+            "route": "full",
+            "family": "edge-",
+            "s": 20.017436512473918,
+            "pitch": 1.35,
+            "yawOffset": 1.571,
+            "hitDistance": 0.0631,
+            "armLength": 0.02
+          },
+          {
+            "route": "full",
+            "family": "edge-",
+            "s": 20.017436512473918,
+            "pitch": 0.85,
+            "yawOffset": -1.571,
+            "hitDistance": 0.0819,
+            "armLength": 0.02
+          },
+          {
+            "route": "full",
+            "family": "edge-",
+            "s": 20.017436512473918,
+            "pitch": 1.35,
+            "yawOffset": -1.571,
+            "hitDistance": 0.0631,
+            "armLength": 0.02
+          },
+          {
+            "route": "full",
+            "family": "edge-",
+            "s": 20.017436512473918,
+            "pitch": 0,
+            "yawOffset": 3.142,
+            "hitDistance": 0.2133,
+            "armLength": 0.02
+          },
+          {
+            "route": "full",
+            "family": "edge-",
+            "s": 20.017436512473918,
+            "pitch": 0.85,
+            "yawOffset": 3.142,
+            "hitDistance": 0.0819,
+            "armLength": 0.02
+          },
+          {
+            "route": "full",
+            "family": "edge-",
+            "s": 20.017436512473918,
+            "pitch": 1.35,
+            "yawOffset": 3.142,
+            "hitDistance": 0.0631,
+            "armLength": 0.02
+          }
+        ]
+      }
+    }
+  ],
+  "violations": [],
+  "squeezedSamples": [
+    {
+      "route": "full",
+      "family": "edge-",
+      "s": 20.017436512473918,
+      "pitch": 0.85,
+      "yawOffset": 0,
+      "hitDistance": 0.0819,
+      "armLength": 0.02
+    },
+    {
+      "route": "full",
+      "family": "edge-",
+      "s": 20.017436512473918,
+      "pitch": 1.35,
+      "yawOffset": 0,
+      "hitDistance": 0.0631,
+      "armLength": 0.02
+    },
+    {
+      "route": "full",
+      "family": "edge-",
+      "s": 20.017436512473918,
+      "pitch": 0.85,
+      "yawOffset": 1.571,
+      "hitDistance": 0.0819,
+      "armLength": 0.02
+    },
+    {
+      "route": "full",
+      "family": "edge-",
+      "s": 20.017436512473918,
+      "pitch": 1.35,
+      "yawOffset": 1.571,
+      "hitDistance": 0.0631,
+      "armLength": 0.02
+    },
+    {
+      "route": "full",
+      "family": "edge-",
+      "s": 20.017436512473918,
+      "pitch": 0.85,
+      "yawOffset": -1.571,
+      "hitDistance": 0.0819,
+      "armLength": 0.02
+    },
+    {
+      "route": "full",
+      "family": "edge-",
+      "s": 20.017436512473918,
+      "pitch": 1.35,
+      "yawOffset": -1.571,
+      "hitDistance": 0.0631,
+      "armLength": 0.02
+    },
+    {
+      "route": "full",
+      "family": "edge-",
+      "s": 20.017436512473918,
+      "pitch": 0,
+      "yawOffset": 3.142,
+      "hitDistance": 0.2133,
+      "armLength": 0.02
+    },
+    {
+      "route": "full",
+      "family": "edge-",
+      "s": 20.017436512473918,
+      "pitch": 0.85,
+      "yawOffset": 3.142,
+      "hitDistance": 0.0819,
+      "armLength": 0.02
+    },
+    {
+      "route": "full",
+      "family": "edge-",
+      "s": 20.017436512473918,
+      "pitch": 1.35,
+      "yawOffset": 3.142,
+      "hitDistance": 0.0631,
+      "armLength": 0.02
+    }
+  ],
+  "note": "Offline B6 camera collision sweep: real CameraRig + real Havok camera-channel raycasts against the canonical 80-cell collider-proxy-v1 docs, sampled on the same walk trace / lane / profile as the authoritative walks. Full route: both legs of the 546,544-tick trace. Camera yaw = walk/lane tangent + {0, +-90 deg, 180 deg}; pitch covers the full input clamp [-1.35, 1.35]."
+}

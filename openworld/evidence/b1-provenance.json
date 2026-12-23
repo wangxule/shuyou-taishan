@@ -1,0 +1,286 @@
+{
+  "schemaVersion": "b1-provenance-summary-1",
+  "generatedAt": "2026-12-19T12:25:36.553Z",
+  "task": "task-34",
+  "author": "b1-provenance-fixer",
+  "result": "S7 candidate-level G1 fullRouteProvenance closed: full route decisionIds 67 active candidate ids; 66/66 cells decisionIds non-empty (44 candidate-window cells + 22 baseline cells = corridor-baseline-no-candidate-change); windows mapped source-s -> arc-s. Gate after refreeze: 28 PASS / 0 FAIL / 1 NOT_DONE / 0 ADVISORY (blocker portals.coverage). B1 still FAIL; candidate-level only.",
+  "snapshot": {
+    "worldV2Sha256": "4a950e86d247a7c87d183e55d5c6096670b898f8141cda585ef0e4727fb8bd84",
+    "worldContentHash": "bc7b79a810fce2b7",
+    "worldV2GeneratedAt": "2026-12-19T12:15:17.121Z",
+    "worldV2Bytes": 386389,
+    "fullProfileSha256": "f3e1fc83b92845dafc95ae1890eba3ed6653f28f9a4a190a7c91e58f197349ee",
+    "fullProfileBytes": 1921500,
+    "fullProfileRows": 13042,
+    "sMax": 9869.632718558894,
+    "dataRepairsSha256": "662c874a7d84a8baa544ad777b8e73cf9817eb23eafa78b3808dcc2fa3e4710f",
+    "fullVisualManifestSha256": "03babb16b7ad3fae4246517ce39f6a626ac604a27e766c40fb2fc5671dd28838",
+    "visualSourceAuditSha256": "38be1c2be4c63cf03b436d6d1d4b043dee6782b90639d1bd07c2d7accc0f2beb",
+    "shotsSha256": "f92c54a8d14a43e644dec702c1bb6c18e208d5139331902b71b1bc2c9d76052a",
+    "afterBypassAuditSha256": "87f1bfc5b2975dffed1a3c672c919f72ab51ea1c460ec4f6831030d443dce6ad",
+    "validationSha256": "dd51d3b91e78d32811c78eba1b217555caa6a77d2b3ad478ab065958e7c6bef6",
+    "routeStationsSha256": "9f73a3e4a140f28e4de069630c3861fedd76254d0a7f6c946292f4d86d29c895",
+    "g2TopologyAuditSha256": "5653a374350fceb3a89e840e8b60e4c960bf7e10585729ed596559e76830a276",
+    "dispositionSha256": "f3090c03ba979ed332fa6829156b573cf848295a48ffb7fca9b398f60ccf881f",
+    "boundariesSha256": "9f1b05622c71b223a375ac52046dd8bbcabefd2b246b9ef7264481d1e6c5b309",
+    "probeSha256": "d979f90c2734611376c8d86d05955ea3d103e9dde45f6fd98f43b6174d89a5dc",
+    "probeRepeatSha256": "36e46b69e2d81f9f068bbdae2f48aa738c8d1fd91db5a62d2abcc1d07f201d51",
+    "probeBiSha256": "a75ab5e175f811eb850dea938f4f2c1850d05598de7da11a3da05976aef8eda6",
+    "walkExtrasSha256": "08ea8e5d5fe73e119123b93bd4edfe22b30664c81c7333887fae29dd42719e41",
+    "walkTraceSha256": "c7e176420f21f28c1f65d92f3a3b696ae7100db3f50d0f02f7bb72950756b389",
+    "ledgerSha256": "9a1a608f8e76bf794a4aa05b9eb5098948286e1d711012dd6df1fc3b05f72493",
+    "ledgerS6ArchiveSha256": "5089cf73a1cf63ef6cf75b3fdcfdc5afed98d2f555579f68d49eb55afcc80c82",
+    "gateReportSha256": "6114067e3850831e63d5bd1a8de9b9b808e3da394c93a6969a0cebb35161dd9b",
+    "gateS6ArchiveSha256": "13d735beb6a8a5d9e5970de81fc58db3301e9e4f2cb7ff93b8d455bcad027c41",
+    "buildWorldSha256": "7ab5386a8902835f30373c86c658c67c927f57e8971eaf010d3d819303358ad1",
+    "validateB1GateSha256": "2625b3cf4a66f69098f4e487ad6f47999bf872a7259166408dc4c56671bcc879"
+  },
+  "provenance": {
+    "schemaVersion": "b1-full-route-decision-provenance-1",
+    "baselineMarker": "corridor-baseline-no-candidate-change",
+    "routeDecisionIds": 67,
+    "candidateWindowCount": 67,
+    "candidateCellCount": 44,
+    "baselineCellCount": 22,
+    "baselineCellIds": [
+      "full-001",
+      "full-002",
+      "full-003",
+      "full-004",
+      "full-005",
+      "full-006",
+      "full-010",
+      "full-011",
+      "full-012",
+      "full-013",
+      "full-014",
+      "full-015",
+      "full-021",
+      "full-024",
+      "full-025",
+      "full-026",
+      "full-039",
+      "full-041",
+      "full-044",
+      "full-045",
+      "full-046",
+      "full-047"
+    ],
+    "excludedActiveCandidates": [
+      {
+        "id": "stairs-riser-omit",
+        "reason": "stairs route collision heightfield filter (appliesTo=stairs); no fromS/toS window and not applied to the full guide"
+      }
+    ],
+    "sourceIds": [
+      "corridor-profile",
+      "corridor-manifest",
+      "b1-decision-ledger",
+      "v4-textures-manifest",
+      "b1-full-visual-manifest"
+    ],
+    "groups": {
+      "fullCurves": 49,
+      "repairs.fullExtension": 1,
+      "fullDetours": 5,
+      "fullBypasses": 7,
+      "fullStairSmooths": 2,
+      "fullStairBypasses": 3
+    },
+    "windowSource": "world-src/decisions/data-repairs.json (source-s fromS/toS) -> arcAtSourceS -> cell arc interval intersection",
+    "decisionLedgerSource": {
+      "id": "b1-decision-ledger",
+      "path": "world-src/decisions/data-repairs.json",
+      "role": "decision-ledger",
+      "license": "MIT-project-original",
+      "confidence": "designed",
+      "bytes": 76710,
+      "sha256": "662c874a7d84a8ba"
+    }
+  },
+  "gate": {
+    "path": "evidence/b1-provenance-gate-report.json",
+    "sha256": "6114067e3850831e63d5bd1a8de9b9b808e3da394c93a6969a0cebb35161dd9b",
+    "generatedAt": "2026-12-19T12:24:54.966Z",
+    "verdict": "FAIL",
+    "exitCode": 1,
+    "summary": {
+      "total": 29,
+      "pass": 28,
+      "fail": 0,
+      "notDone": 1,
+      "advisory": 0,
+      "blocking": 28,
+      "blockingPass": 27,
+      "blockers": 1,
+      "core": {
+        "total": 13,
+        "pass": 13,
+        "fail": 0,
+        "notDone": 0,
+        "advisory": 0
+      },
+      "extended": {
+        "total": 16,
+        "pass": 15,
+        "fail": 0,
+        "notDone": 1,
+        "advisory": 0
+      },
+      "byGate": {
+        "G7": {
+          "total": 3,
+          "pass": 3,
+          "fail": 0,
+          "notDone": 0,
+          "advisory": 0
+        },
+        "G3": {
+          "total": 4,
+          "pass": 4,
+          "fail": 0,
+          "notDone": 0,
+          "advisory": 0
+        },
+        "G6": {
+          "total": 7,
+          "pass": 7,
+          "fail": 0,
+          "notDone": 0,
+          "advisory": 0
+        },
+        "G2": {
+          "total": 7,
+          "pass": 7,
+          "fail": 0,
+          "notDone": 0,
+          "advisory": 0
+        },
+        "G5": {
+          "total": 5,
+          "pass": 4,
+          "fail": 0,
+          "notDone": 1,
+          "advisory": 0
+        },
+        "G1": {
+          "total": 2,
+          "pass": 2,
+          "fail": 0,
+          "notDone": 0,
+          "advisory": 0
+        },
+        "G4": {
+          "total": 1,
+          "pass": 1,
+          "fail": 0,
+          "notDone": 0,
+          "advisory": 0
+        }
+      }
+    },
+    "blockers": [
+      "portals.coverage:NOT_DONE"
+    ],
+    "g1": "PASS",
+    "g1Data": {
+      "routeHasDecisionIds": true,
+      "cellsWithDecisionIds": 66,
+      "fullCellCount": 66,
+      "sourceIds": [
+        "corridor-profile",
+        "corridor-manifest",
+        "b1-decision-ledger",
+        "v4-textures-manifest",
+        "b1-full-visual-manifest"
+      ],
+      "candidateWindowCount": 67,
+      "candidateCellCount": 44,
+      "baselineCellCount": 22,
+      "baselineMarker": "corridor-baseline-no-candidate-change",
+      "baselineCellIds": [
+        "full-001",
+        "full-002",
+        "full-003",
+        "full-004",
+        "full-005",
+        "full-006",
+        "full-010",
+        "full-011",
+        "full-012",
+        "full-013",
+        "full-014",
+        "full-015",
+        "full-021",
+        "full-024",
+        "full-025",
+        "full-026",
+        "full-039",
+        "full-041",
+        "full-044",
+        "full-045",
+        "full-046",
+        "full-047"
+      ],
+      "provenanceProblems": [],
+      "decisionLedgerSourceBound": true,
+      "provenanceSchema": "b1-full-route-decision-provenance-1"
+    }
+  },
+  "ledger": {
+    "sha256": "9a1a608f8e76bf794a4aa05b9eb5098948286e1d711012dd6df1fc3b05f72493",
+    "snapshotStage": "S7",
+    "assertions": 21,
+    "assertionsAllOk": true,
+    "residual": {
+      "note": "After this S7 re-freeze the gate has 0 FAIL and 1 NOT_DONE blocking item left: portals.coverage (not addressed by task-34).",
+      "notDone": [
+        "portals.coverage"
+      ],
+      "advisory": []
+    }
+  },
+  "changedFiles": [
+    "scripts/build-world.mjs",
+    "scripts/validate-b1-gate.mjs",
+    "public/data/world.v2.json",
+    "public/data/generated/full-visual-manifest.json",
+    "world-src/route-stations.json",
+    "world-src/route-audit/after-bypass-audit.json",
+    "world-src/route-audit/g2-topology-audit.json",
+    "world-src/route-audit/overpass-disposition.json",
+    "world-src/route-audit/visual-source-audit.json",
+    "evidence/b1-arc-reparam.json",
+    "evidence/b1-gate-report.json",
+    "evidence/b1-provenance-gate-report.json",
+    "test-results/b1-gate-report.json",
+    "evidence/b1-after-bypass-audit-final.json",
+    "evidence/b1-after-bypass-audit-arc.json",
+    "evidence/b-full-route-probe.json",
+    "evidence/b-full-route-probe-repeat.json",
+    "evidence/b-full-route-probe-bi.json",
+    "evidence/b-full-route-walk-extras.json",
+    "evidence/b-full-route-walk-trace.json.gz",
+    "test-results/b-full-route-walk-extras.json",
+    "test-results/b-full-route-probe.json",
+    "test-results/world-v2-validation.json",
+    "evidence/b1-visual-source-audit.json",
+    "evidence/b1-visual-source-shots.json",
+    "docs/plans/B1-provenance.md",
+    "docs/gates/B1-s7-snapshot.md",
+    "docs/plans/B1-route-cleanup.md",
+    "docs/gates/B1-status.md",
+    "docs/plans/B1-stations.md"
+  ],
+  "archives": {
+    "ledgerS6": "evidence/b1-arc-reparam.s6-archive.json",
+    "gateS6": "evidence/b1-gate-report.s6-archive.json"
+  },
+  "caveats": [
+    "candidate-level provenance only: all 67 decisions stay candidate-pending-field-validation / designed; 0 accepted; no owner signature claimed; not design acceptance",
+    "B1 gate still FAIL (exit 1): sole remaining blocker is portals.coverage NOT_DONE (unchanged by task-34)",
+    "geometry unchanged: full-profile sha f3e1fc83... and sMax 9869.632718558894; decisions data-repairs.json unchanged (662c874a...)",
+    "baseline cells carry only corridor-baseline-no-candidate-change: no active candidate window intersects their arc interval; their geometry is the unmodified corridor baseline (raw profile rows, arc-length s)",
+    "world contentHash changed only because routes/cells now carry decisionIds/decisionProvenance + sourceIds/b1-decision-ledger source; manifest.generatedAt=world.generatedAt so manifest sha and dependent visual evidence were re-frozen too"
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "schemaVersion": "w49-p1b-final-1",
+  "generatedAt": "2026-12-22T02:05:30.520Z",
+  "contentHash": "2933e1e9751910ba",
+  "v2": "1465f345f51f7eb3",
+  "v3": "d23e93b0c5e1394a",
+  "v4": "6633d7cce6fa0b20",
+  "attractions": "ec96a64752a67501",
+  "attrHash": "fce248130a950738",
+  "interiors": "2d00039554336e45",
+  "union": "031637341e804f5e",
+  "unionManifest": "596b9f2c28a1fbe5",
+  "unionManifestFile": "596b9f2c28a1fbe5",
+  "shoulder": "d1509c3fb9b4e22e",
+  "routeStations": "39efbb87ff3764da",
+  "spatialGraph": "25ab59c4d474125e",
+  "pwaChapters": "42637ce49494b372",
+  "mergedPreview": "c6a6aaf899af0ae1",
+  "merged": {
+    "contentHash": "c6a6aaf899af0ae1",
+    "tris": 4327281,
+    "assets": {
+      "gltf": 1827148,
+      "bin": 367929952,
+      "textures": 153391861,
+      "total": 523148961,
+      "manifest": 21719,
+      "files": 66
+    }
+  },
+  "validators": {
+    "worldV2": "PASS",
+    "worldV3": "PASS",
+    "worldV4": "PASS",
+    "spatialAssembly": "PASS 22/22",
+    "w44": "PASS 6/6",
+    "w48Preview": "PASS",
+    "w48MergedE2E": "26/26",
+    "w37InteriorsE2E": "180/180",
+    "w37StaticAudit": "182/182",
+    "w31SpatialE2E": "PASS 88/88",
+    "w32GongbeiE2E": "9/9",
+    "w26StreetAuditConflicts": 0
+  },
+  "w49P1bChanges": [
+    "W26: trimmed yitianmen:boundary:wall:34..41 (8 walls) from BOTH yitianmen + hongmengong collision.json (80->72 boundary walls; proxy 89->81, 109->101); ground/shell/tree unchanged; collision sha yitianmen 957ef025a52bf25f / hongmengong 6e710d8e35d9d992; w26-audit conflicts 18->0 (bays L/R-31..39 s1808.65..1841.621)",
+    "W37: interiors rebuilt by content-interiors -> interiorsContentHash 2d00039554336e45 (hutian-tea relocated side -1 at same s 5457.4 => roomBodyFreeOfUnionSolids 0/6720; hongmen-tea flush-step ramp fix walkIn restored); static audit 182/182; W37 e2e 180/180",
+    "W32: world-unify carved riguanfeng shell 328 tris in box x[-1698.3,-1694.7] y[1536.4,1538.5] z[-6832.6,-6828.4] (scripts/w49-riguanfeng-shell-carve.mjs); shell count synced in manifest (8753->8425); W32 gongbei climb e2e 9/9",
+    "full chain re-run: union b4935389 -> shoulder 03163734 -> world-v4 -> rebind-w43-w44 -> attractions rebind (attrHash fce248130a950738) -> hlod sync -> nav rebuild+loop -> contentHash 2933e1e9751910ba -> route-stations -> pwa-chapters -> merged all-66 c6a6aaf899af0ae1",
+    "merged all-66 rebuilt: 4,327,281 tris; assets gltf 1,827,148 + bin 367,929,952 + textures 153,391,861 (430) + manifest 21,719 = 523,170,680 B",
+    "also fixed: w49-p1-rebind-attractions shell-count sync (no accidental daimiao budget change: reverted)"
+  ],
+  "notes": [
+    "daimiao unchanged special; W47 terrain cap/W44 shoulder retained",
+    "tier blocking after P1 (lod0/lod1/hlod=0 for 25 non-daimiao) unchanged in P1b (no LOD geometry change)",
+    "previous P1a FINAL d4d2645805275576 archived as w49-p1a-final-d4d2.json (superseded)"
+  ],
+  "pwaChaptersChecked": true
+}

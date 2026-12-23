@@ -1,0 +1,101 @@
+{
+  "schemaVersion": "pano-w40-rebind-1",
+  "task": "task-157 / hairpin-fix rebind",
+  "generatedAt": "2026-12-21T10:45:12.754Z",
+  "finalWorldContentHash": "4c379caa9a1961fb",
+  "anchorsSha256": "0b07d747fb201516",
+  "hashes": {
+    "worldV2Sha16": "6f4e59fe55e79612",
+    "worldV2Bytes": 818559,
+    "worldV3Sha16": "50351566c02bc9f9",
+    "worldV3Bytes": 1552755,
+    "worldV4Sha16": "7d5a3eb95cc974d0",
+    "worldV4Bytes": 1292843,
+    "unionContentHash": "58aed72b75d9fc0d",
+    "shoulderChunks": 58,
+    "attractionsSha16": "6f108af7c72d66f8",
+    "attractionsBytes": 550048,
+    "inventorySha16": "22665e731f415c24",
+    "inventoryBytes": 214165,
+    "routeStationsSha16": "085f24d49d2b4130",
+    "routeStationsBytes": 91802,
+    "attractionsHash": "3fa3cd7a9b0cb2f1"
+  },
+  "from": "f6e2015b946a7019",
+  "note": "18:39:55 hairpin 修复后 world → 4c379caa9a1961fb；union 58aed72b；shoulder 58 chunks (=manifest 58)",
+  "checks": {
+    "unitPassed": 11,
+    "unitTotal": 11,
+    "auditPassed": 37,
+    "auditTotal": 37,
+    "e2ePassed": 67,
+    "e2eTotal": 67,
+    "e2eWorld": "4c379caa9a1961fb",
+    "anchorsSha": "0b07d747fb201516",
+    "worldV4Hash": "4c379caa9a1961fb",
+    "w44ShoulderRecords": 58,
+    "w44ShoulderManifestChunks": 58,
+    "pwaChaptersCheck": "OK",
+    "typecheck": "exit 0"
+  },
+  "changes": [
+    "build-w40-living → anchors worldContentHash=4c379caa9a1961fb, anchorsSha256=0b07d747fb201516",
+    "unit(2)/audit/e2e expected world → 4c379caa9a1961fb; audit union → 58aed72b75d9fc0d; w44ShoulderRecords 59→58",
+    "e2e rerun 67/67 (world 4c379caa); screenshots/contact sheet regenerated; a/b changedRatio 3.20%; living tick avg 0.04ms",
+    "doc §9 / README / summary → 4c379caa; rebind-4c379caa.json"
+  ],
+  "regressionFound": false,
+  "postFinal3Sync": {
+    "note": "post-FINAL#3 stationSource sync (panorama gate 31/33 → 33/33): route-stations 追加 w41/w45 字段后重跑 w23-sync-panorama；contentHash 4c379caa 不变；world.v2/v4/union/graph/attrHash 不变",
+    "worldV3Sha16": "bc01687e642b78be",
+    "attractionsSha16": "41e6cac48ca26e56",
+    "inventorySha16": "22665e731f415c24",
+    "routeStationsSha16": "085f24d49d2b4130",
+    "unchanged": [
+      "contentHash 4c379caa9a1961fb",
+      "world.v2 6f4e59fe55e79612",
+      "world.v4 3bc18dec62abe2dd",
+      "union 58aed72b75d9fc0d",
+      "graph 25ab59c4d474125e",
+      "attractionsHash c7eecebed5e8dcd4",
+      "profile 2ad6f730da7c47ac"
+    ],
+    "supersededBy": "w47Step1"
+  },
+  "updatedAt": "2026-12-21T12:01:33.096Z",
+  "w47Step1": {
+    "note": "W47 step1 visual carve: 20 landmark LOD0 carved along W8 shell corridor (13,745 tris); lod1/hlod untouched; contentHash/routes unchanged; full-009 3-col ramp unchanged",
+    "worldV3Sha16": "50351566c02bc9f9",
+    "worldV4Sha16": "7d5a3eb95cc974d0",
+    "attractionsSha16": "6f108af7c72d66f8",
+    "attractionsHash": "3fa3cd7a9b0cb2f1",
+    "unchanged": [
+      "contentHash 4c379caa9a1961fb",
+      "world.v2 6f4e59fe55e79612",
+      "union 58aed72b75d9fc0d",
+      "graph 25ab59c4d474125e",
+      "inventory 22665e731f415c24",
+      "route-stations 085f24d49d2b4130",
+      "profile 2ad6f730da7c47ac"
+    ],
+    "carved": [
+      "doumugong 2083",
+      "shibapan 2097",
+      "bixiaci 3002",
+      "yuhuangding 1026",
+      "tianjie 1010",
+      "tangmoya 984",
+      "riguanfeng 816",
+      "shengxianfang 755",
+      "wuyueduzun 609",
+      "yitianmen 122",
+      "hongmengong 321",
+      "wanxianlou 218",
+      "… 20 landmarks total"
+    ],
+    "notDone": [
+      "s3656.7 bench/zone 岩板尚未归属定、未修",
+      "lod1/hlod 未 carve"
+    ]
+  }
+}

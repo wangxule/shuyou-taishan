@@ -1,0 +1,19 @@
+{
+  "schemaVersion": "pano-w18-e2e-retired-1",
+  "retired": true,
+  "retiredAt": "2026-12-21T10:30:00+08:00",
+  "supersededBy": "evidence/pano-w26/pano-w26-e2e.json",
+  "supersededTest": "tests/pano-w26-street-landmark-e2e.mjs",
+  "currentResult": {
+    "checks": 68,
+    "passed": 68,
+    "failed": 0,
+    "ok": true
+  },
+  "reason": "W23 (6249-step profile) + W24 (26 LOD0 landmarks auto-stream) + W26 (landmark-clear street cut 98→58 bays, 1677.7–1891.6→1723.745–1841.621) invalidated the W18 assertions. Old W18 source archived at tests/archive/pano-w18-roadside-e2e.W18-historical.mjs; stale 56/62 run kept as pano-w18-e2e.stale-after-w26.json.",
+  "seeAlso": [
+    "evidence/pano-w18/RETIRED.md",
+    "docs/plans/PANORAMA-W26-STREET-REBAKE-LANDMARK.md",
+    "scripts/audit-w26-street-landmark.mjs"
+  ]
+}

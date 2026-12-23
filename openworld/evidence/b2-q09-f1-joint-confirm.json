@@ -1,0 +1,348 @@
+{
+  "schemaVersion": "b2-q09-f1-joint-confirm-2",
+  "task": "task-48 follow-up — independent confirmation of task-47 v3 final joint QA",
+  "date": "2026-12-19",
+  "title": "Independent confirmation (v3 FINAL): controller keepContactTolerance 0.12 + task-47 fold fix v3 — world 3671fb4bea54fc51",
+  "history": "v1 (world 686f80f5, sha a0e1e904) numbers were confirmed but its §10.4 \"reach-threshold only\" claim was contradicted by the data (walker stalled at 8889). fold-fixer withdrew v1, fixed the tail (v3). This record replaces the interim v1 confirmation.",
+  "world": {
+    "contentHash": "3671fb4bea54fc51",
+    "stagedSha256": "36a11d663dd115fd79cc30df1f27e2d872e009063bf39937443e5d04836dfa19",
+    "stagedBytes": 393853,
+    "collisionBytes": 1539899,
+    "cells": 80,
+    "proxies": 897,
+    "portals": 4,
+    "canonicalWorldSha256": "4a950e86d247a7c87d183e55d5c6096670b898f8141cda585ef0e4727fb8bd84",
+    "note": "world/collision changed by task-47 v3 from 9459335dd5ce9a7b to 3671fb4bea54fc51; canonical world.v2.json sha unchanged 4a950e86…"
+  },
+  "controller": {
+    "file": "src/game/playerController.ts",
+    "sha256": "59d0af13c34e9cc750cb3821e975de228d3472e9e114e9183765f197c3fe6a68",
+    "keepContactTolerance": 0.12,
+    "note": "task-48 change intact after v3 rebake (sha unchanged 59d0af13…)"
+  },
+  "canonical": {
+    "qa": {
+      "path": "test-results/b2-collider-qa.json",
+      "sha256": "f0bfe1d5bc12b7a9ab6af148f3369e4ca5c0b33c6e66b6e6e94987a969d567f9",
+      "bytes": 543875,
+      "equalToEvidence": true
+    },
+    "physics": {
+      "path": "test-results/b2-collider-physics.json",
+      "sha256": "5bc9571109a29ae172b3cc5a1d3d4cf1df544373e7ff8cd179734fa192355637",
+      "equalToEvidence": true
+    },
+    "validation": {
+      "path": "test-results/b2-collider-validation.json",
+      "sha256": "5fe8d7125cb054156da59cafee0ba57f2f9beced49f9b092aa4720a7a63b206d",
+      "equalToEvidence": true
+    }
+  },
+  "independentRerun": {
+    "command": "node tests/b2-collider-qa.mjs --world public/data/world.v2.b2.json --report test-results/b2-collider-qa-joint-confirm-v3.json --physics-report test-results/b2-collider-physics-joint-confirm-v3.json",
+    "report": "evidence/b2-collider-qa-joint-confirm.json",
+    "reportSha256": "9856bb9744dbf8cce5c07064d248718fc69d7a4c0df6eecf7e78201529b1af98",
+    "physicsReport": "evidence/b2-collider-physics-joint-confirm.json",
+    "physicsReportSha256": "4d4449b1f5feebdd3bfaabed2ec7f516654f7dedde037e6431d74efda0354fe4",
+    "exitCode": 1,
+    "exitCodeMeaning": "report.pass=false overall (Q-05/Q-09 FAIL) — expected; same as canonical",
+    "semanticEqualAfterStrippingTimingFields": true,
+    "semanticEqualDetail": "normalized JSON (timing/report-path fields removed) identical, 277072 chars; q05/q08/q09/warnings all equal",
+    "driverMs": 5197
+  },
+  "confirmed": {
+    "overall": {
+      "pass": false,
+      "staticPass": true,
+      "physicsPass": false,
+      "failures": [
+        "Q-05",
+        "Q-09"
+      ],
+      "warnings": [
+        "portal_center_xz_far_from_guide",
+        "q10_budget_over_waived",
+        "seam_window_delta_y_warn"
+      ],
+      "warningCount": 3
+    },
+    "q05": {
+      "hits": 484,
+      "bySemantic": {
+        "ground": 484,
+        "solid": 0,
+        "rail": 0,
+        "door": 0,
+        "water": 0,
+        "trigger": 0
+      },
+      "groundHitClasses": {
+        "sameStation": 9,
+        "localFold": 475,
+        "farGround": 0,
+        "unknown": 0
+      },
+      "minHeadroomM": 0.0201,
+      "minBlockingHeadroomM": 2,
+      "clearanceBuckets": {
+        "lt005": 411,
+        "lt01": 65,
+        "lt02": 8,
+        "lt03": 0,
+        "lt05": 0,
+        "lt10": 0,
+        "ge10": 0
+      },
+      "routes": [
+        {
+          "id": "street",
+          "hits": 109,
+          "classes": {
+            "sameStation": 6,
+            "localFold": 103,
+            "farGround": 0,
+            "unknown": 0
+          },
+          "min": 0.0202
+        },
+        {
+          "id": "stairs",
+          "hits": 53,
+          "classes": {
+            "sameStation": 3,
+            "localFold": 50,
+            "farGround": 0,
+            "unknown": 0
+          },
+          "min": 0.0201
+        },
+        {
+          "id": "full",
+          "hits": 322,
+          "classes": {
+            "sameStation": 0,
+            "localFold": 322,
+            "farGround": 0,
+            "unknown": 0
+          },
+          "min": 0.0201
+        }
+      ]
+    },
+    "q09": {
+      "pass": false,
+      "passCount": 13,
+      "failedCount": 77,
+      "reasonsHistogram": {
+        "reverse_grounded_below_0.99": 74,
+        "down_grounded_below_0.95": 3,
+        "up_not_reached": 1,
+        "up_stuck": 1
+      },
+      "stairsAggregate": {
+        "passCount": 0,
+        "upPassCount": 2,
+        "downPassCount": 0,
+        "ticks": 35104,
+        "reasonsHistogram": {
+          "down_grounded_below_0.95": 3,
+          "up_not_reached": 1,
+          "up_stuck": 1
+        }
+      },
+      "stairsSections": [
+        {
+          "id": "man-shibapan",
+          "pass": false,
+          "reasons": [
+            "down_grounded_below_0.95"
+          ],
+          "up": {
+            "g": 0.9918,
+            "reached": true,
+            "stuck": false,
+            "stuckAtS": null,
+            "endS": 8471.25,
+            "targetS": 8471.3,
+            "ticks": 6220
+          },
+          "down": {
+            "g": 0.175,
+            "reached": true,
+            "ticks": 5593
+          }
+        },
+        {
+          "id": "bujinbuman-shibapan",
+          "pass": false,
+          "reasons": [
+            "down_grounded_below_0.95"
+          ],
+          "up": {
+            "g": 0.9924,
+            "reached": true,
+            "stuck": false,
+            "stuckAtS": null,
+            "endS": 8735.75,
+            "targetS": 8735.6,
+            "ticks": 7714
+          },
+          "down": {
+            "g": 0.1462,
+            "reached": true,
+            "ticks": 6614
+          }
+        },
+        {
+          "id": "jin-shibapan",
+          "pass": false,
+          "reasons": [
+            "up_not_reached",
+            "up_stuck",
+            "down_grounded_below_0.95"
+          ],
+          "up": {
+            "g": 0.9571,
+            "reached": false,
+            "stuck": true,
+            "stuckAtS": 8890,
+            "endS": 8890,
+            "targetS": 8890.1,
+            "ticks": 5149
+          },
+          "down": {
+            "g": 0.1277,
+            "reached": true,
+            "ticks": 3814
+          }
+        }
+      ],
+      "seamAggregates": [
+        {
+          "id": "street",
+          "count": 2,
+          "pass": 0,
+          "fwd": 2,
+          "rev": 0,
+          "fg": 1,
+          "rg": 0.6756,
+          "revMin": 0.6579,
+          "cross": 0.002,
+          "win": 0.0054
+        },
+        {
+          "id": "stairs",
+          "count": 10,
+          "pass": 0,
+          "fwd": 10,
+          "rev": 0,
+          "fg": 1,
+          "rg": 0.253,
+          "revMin": 0.2136,
+          "cross": 0.03,
+          "win": 0.0409
+        },
+        {
+          "id": "full",
+          "count": 65,
+          "pass": 7,
+          "fwd": 65,
+          "rev": 7,
+          "fg": 1,
+          "rg": 0.4762,
+          "revMin": 0.1845,
+          "cross": 0.0436,
+          "win": 0.0545
+        }
+      ],
+      "portalPass": 4,
+      "pushPass": true
+    },
+    "q08": {
+      "pass": true,
+      "failedAssertions": 0
+    },
+    "other": {
+      "q01": "PASS (ajv 80/80)",
+      "q04": "PASS",
+      "q06static": "PASS",
+      "q07": "PASS (slopeMax 36.493°, 7e 0, 7h 0)",
+      "q10": "PASS (D-04 waived; overRoutes [stairs], 1.4323x)"
+    },
+    "validator": {
+      "ok": true,
+      "errors": 0,
+      "warnings": 0,
+      "worldContentHash": "3671fb4bea54fc51"
+    },
+    "q05HavokRecheck": {
+      "hits": 53,
+      "missing": 0,
+      "local": 53,
+      "fold": 0,
+      "byCell": {
+        "stairs-10": {
+          "hits": 53,
+          "fold": 0,
+          "local": 53
+        }
+      },
+      "note": "independent Node Havok rerun of stairs Q-05: 53 hits, all quadDist<=1, fold 0 (stairs-10 only)"
+    },
+    "determinism": "evidence/b2-q05-g1b-determinism.json equal=true (run1.docs == run2.docs, both 80 docs), hash 3671fb4bea54fc51",
+    "regressions": {
+      "typecheck": 0,
+      "unit": "216/216 pass",
+      "checkE2e": "CHECK-E2E PASS (smoke 4/4 + probe-state)",
+      "note": "re-run by b2-contact-fixer on v3 state"
+    }
+  },
+  "v3TailVerification": {
+    "steepTrianglesNyLt0_2": [
+      13,
+      23
+    ],
+    "tailSge8886_5": [
+      3,
+      1
+    ],
+    "rows93_113XZIdenticalToPreFold": true,
+    "rows93_113MatchCorridorProfile": "21/21",
+    "tangentChangedRows93_113": 21,
+    "maxTangentTurnDeg": 40.316,
+    "maxActualSlopeDegStairs10": {
+      "before": 31.57,
+      "after": 39.72
+    },
+    "tailRuns": {
+      "min": 0.262,
+      "max": 0.33,
+      "note": "min 0.262 at i=103 same as before/profile; §10 text says 0.32–0.35 (minor)"
+    },
+    "tailChord993_113": 6.466,
+    "note": "v1 1.36 m gap / tail twist gone; x,z rows 93..113 identical to pre-fold (= corridor profile)"
+  },
+  "newBlockerQ09JinUp": {
+    "claim": "jin-shibapan up reaches last 0.25 m grid sample s=8890.0, grounded .9571, then up_stuck; reached threshold now.s>=toS-0.05=8890.05 is unreachable on the grid (max sample 8890.0).",
+    "confirmed": true,
+    "report": "stuckAtS=8890, endS=8890, ticks=5149, groundedRatio=.9571",
+    "nodeReplay": "max s=8890 first at tick 4848; 300 ticks no progress -> stuck; down reached as reported",
+    "arithmetic": "buildPath 2555 samples, last = 8890.0 (verified); toS = stairSections[2].toM = 8890.1 -> threshold 8890.05; nearestOnPath returns sample s -> cannot reach",
+    "disposition": "owner decision (QA fixture boundary): append route.sMax sample / grid-aligned reach tolerance; no QA code changed by task-47/48"
+  },
+  "minorDocNits": [
+    "docs/plans/B2-qa-status.md §10.3: D-04 budget ratio written 1.4321×; QA warning says 333581 > 232891 (1.4323×) — should be 1.4323×",
+    "§10.1: \"93..113 段长 6.79 m\" — chord sum rows 93..113 is 6.466 m (same before/after); 6.79 corresponds to starting at row 92",
+    "§10.3: \"tail runs 0.32–0.35\" — min run is 0.262 m (i=103), same as pre-fold/profile; rest 0.32–0.33"
+  ],
+  "artifacts": [
+    "evidence/b2-collider-qa-joint-confirm.json",
+    "evidence/b2-collider-physics-joint-confirm.json",
+    "evidence/b2-q05-g1b-havok-confirm.json",
+    ".tmp/b2-contact-fixer/jin-reach-probe2.mjs (replayed: maxS 8890 at tick 4848)",
+    ".tmp/b2-contact-fixer/v3-tail-geom.mjs",
+    ".tmp/b2-contact-fixer/v3-tail-rows-check.cjs",
+    ".tmp/b2-contact-fixer/profile-tail-check.cjs"
+  ]
+}

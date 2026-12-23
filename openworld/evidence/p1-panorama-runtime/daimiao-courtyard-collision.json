@@ -1,0 +1,61 @@
+{
+  "schemaVersion": "daimiao-courtyard-collision-report-1",
+  "generatedAt": "2026-12-20T04:29:25.796Z",
+  "generator": "scripts/daimiao-courtyard-collision.mjs",
+  "source": "public/data/landmarks/daimiao/lod0.glb",
+  "output": "public/data/landmarks/daimiao/collision.json",
+  "bytes": 245432,
+  "sha256": "081412b4f67715b077eec4863f6bd3647b1df216780498706f8f70bf6cbbafaf",
+  "sha256_16": "081412b4f67715b0",
+  "grid": {
+    "CELL": 2,
+    "X0": -150,
+    "Z0": -225,
+    "nx": 158,
+    "nz": 163
+  },
+  "thresholds": {
+    "groundTop": 153.97,
+    "blockAbove": 154.6,
+    "carveRadiusM": 3
+  },
+  "stats": {
+    "trianglesScanned": 273463,
+    "blockedCellsRaw": 6500,
+    "carvedCells": 234,
+    "blockedCellsAfterCarve": 6266,
+    "obstacleBoxes": 296,
+    "proxyCount": 302,
+    "semanticCounts": {
+      "ground": 1,
+      "solid": 301
+    },
+    "groundTop": 153.97,
+    "northGapX": [
+      22,
+      44
+    ]
+  },
+  "checks": [
+    {
+      "id": "ground.present",
+      "ok": true
+    },
+    {
+      "id": "obstacles.present",
+      "ok": true
+    },
+    {
+      "id": "perimeter.present",
+      "ok": true
+    },
+    {
+      "id": "route.carved",
+      "ok": true
+    },
+    {
+      "id": "proxies.uniqueIds",
+      "ok": true
+    }
+  ]
+}

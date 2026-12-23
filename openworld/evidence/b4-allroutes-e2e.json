@@ -1,0 +1,703 @@
+{
+  "generatedAt": "2026-12-22T11:26:32.364Z",
+  "base": "http://127.0.0.1:4195",
+  "worldContentHash": "4997064cd74b8e0d",
+  "worldSha256": "e3bb50e0d4cd00361419b9d9ebe7bcccb50e6115d10815655b8cf6140a5846a3",
+  "checks": [
+    {
+      "name": "street/boot ready",
+      "pass": true,
+      "detail": {
+        "wallReadyMs": 899
+      }
+    },
+    {
+      "name": "street/served world is the S12 all-routes snapshot",
+      "pass": true,
+      "detail": "4997064cd74b8e0d"
+    },
+    {
+      "name": "street/v2 mode, street-a loaded, no failures",
+      "pass": true,
+      "detail": {
+        "loaded": [
+          "street-a",
+          "street-b"
+        ],
+        "failed": []
+      }
+    },
+    {
+      "name": "street/cell.loaded requiredLayers includes navigation",
+      "pass": true,
+      "detail": [
+        [
+          "gameplay",
+          "collision",
+          "navigation"
+        ]
+      ]
+    },
+    {
+      "name": "street/navigation layer.ready events observed",
+      "pass": true,
+      "detail": [
+        "street-a",
+        "street-b"
+      ]
+    },
+    {
+      "name": "street/stats notes disclose B4 navigation gate",
+      "pass": true,
+      "detail": [
+        "B3: WorldStreamer v2 route runtime (default for all routes) — anchor-window prefetch, gate-first layer order, maxConcurrent=2, abort/retry/backoff, byte budgets.",
+        "B3/B4: route.streaming.requiredLayers = [\"gameplay\",\"collision\",\"navigation\"]; navigation is a required gate layer (nav-cell-v1 blocks, loader registered).",
+        "B4: navigation gate = verified nav-cell-v1 per-cell blocks (bytes/sha256 checked); cross-cell portal edges live in route.navigation.manifest (loadNavigationManifest).",
+        "B2: collision is instantiated from collider-proxy-v1 documents (one static Havok shape per proxy, filter masks applied); guide is navigation only."
+      ]
+    },
+    {
+      "name": "street/navSummary: 3 routes, active=street",
+      "pass": true,
+      "detail": {
+        "routeIds": [
+          "full",
+          "street",
+          "stairs"
+        ],
+        "activeRouteId": "street"
+      }
+    },
+    {
+      "name": "street/navSummary: every route is one connected component",
+      "pass": true,
+      "detail": {
+        "full": {
+          "routeId": "full",
+          "nodes": 66738,
+          "reached": 66738,
+          "components": 1,
+          "allConnected": true
+        },
+        "street": {
+          "routeId": "street",
+          "nodes": 738,
+          "reached": 738,
+          "components": 1,
+          "allConnected": true
+        },
+        "stairs": {
+          "routeId": "stairs",
+          "nodes": 9801,
+          "reached": 9801,
+          "components": 1,
+          "allConnected": true
+        }
+      }
+    },
+    {
+      "name": "street/navSummary: union all routes is one connected component (seam bridges)",
+      "pass": true,
+      "detail": {
+        "union": {
+          "nodes": 77277,
+          "reached": 77277,
+          "components": 1,
+          "allConnected": true,
+          "seams": true
+        },
+        "seams": [
+          {
+            "pair": "full|street",
+            "fromRouteId": "full",
+            "toRouteId": "street",
+            "maxDistanceM": 0.75,
+            "bridges": 414,
+            "maxBridgeDistanceM": 0.749401,
+            "maxBridgeCost": 0.749401
+          },
+          {
+            "pair": "full|stairs",
+            "fromRouteId": "full",
+            "toRouteId": "stairs",
+            "maxDistanceM": 0.75,
+            "bridges": 6283,
+            "maxBridgeDistanceM": 0.749076,
+            "maxBridgeCost": 0.749076
+          }
+        ]
+      }
+    },
+    {
+      "name": "street/navQuery: street end-to-end A* crosses 3 cells",
+      "pass": true,
+      "detail": {
+        "routeId": "street",
+        "cost": 232.049,
+        "nodeCount": 244,
+        "startNodeId": 4,
+        "goalNodeId": 733,
+        "cellIds": [
+          "street-a",
+          "street-b",
+          "street-c"
+        ],
+        "cellTransitions": 2,
+        "expanded": 703
+      }
+    },
+    {
+      "name": "street/simulate crosses into street-b with 0 falls and no stuck",
+      "pass": true,
+      "detail": {
+        "endS": 1742.6,
+        "ticks": 2404,
+        "fall": 0
+      }
+    },
+    {
+      "name": "street/after walk: street-b gate loaded via navigation; no failures",
+      "pass": true,
+      "detail": {
+        "loaded": [
+          "street-a",
+          "street-b"
+        ],
+        "failed": [],
+        "navReadyCells": [
+          "street-a",
+          "street-b"
+        ],
+        "counters": {
+          "attempts": 12,
+          "retries": 0,
+          "cancels": 0,
+          "evictions": 0,
+          "stalls": 0,
+          "dedupeHits": 3,
+          "budgetSkips": 0,
+          "preemptions": 0,
+          "acquires": 0,
+          "releases": 0,
+          "timeouts": 0,
+          "budgetOverruns": 0,
+          "listenerErrors": 0,
+          "staleDiscards": 0
+        }
+      }
+    },
+    {
+      "name": "street/navAcross: street -> full -> stairs via 2 seam bridges",
+      "pass": true,
+      "detail": {
+        "routeIds": [
+          "street",
+          "full",
+          "stairs"
+        ],
+        "routeTransitions": 2,
+        "cost": 7771.577,
+        "seamEdges": [
+          {
+            "fromRouteId": "street",
+            "fromNodeId": 232,
+            "toRouteId": "full",
+            "toNodeId": 5191,
+            "cost": 0.399707
+          },
+          {
+            "fromRouteId": "full",
+            "fromNodeId": 55987,
+            "toRouteId": "stairs",
+            "toNodeId": 7636,
+            "cost": 0.240046
+          }
+        ]
+      }
+    },
+    {
+      "name": "street/navAcross seams:false -> null (routes independent without seams)",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "street/0 console+page errors on nav-gated boot+walk+NavWorld",
+      "pass": true,
+      "detail": {
+        "console": [],
+        "page": []
+      }
+    },
+    {
+      "name": "stairs/boot ready",
+      "pass": true,
+      "detail": {
+        "wallReadyMs": 1062
+      }
+    },
+    {
+      "name": "stairs/served world is the S12 all-routes snapshot",
+      "pass": true,
+      "detail": "4997064cd74b8e0d"
+    },
+    {
+      "name": "stairs/v2 mode, stairs-00 loaded, no failures",
+      "pass": true,
+      "detail": {
+        "loaded": [
+          "stairs-00",
+          "stairs-01"
+        ],
+        "failed": []
+      }
+    },
+    {
+      "name": "stairs/cell.loaded requiredLayers includes navigation",
+      "pass": true,
+      "detail": [
+        [
+          "gameplay",
+          "collision",
+          "navigation"
+        ]
+      ]
+    },
+    {
+      "name": "stairs/navigation layer.ready events observed",
+      "pass": true,
+      "detail": [
+        "stairs-00",
+        "stairs-01"
+      ]
+    },
+    {
+      "name": "stairs/navSummary: active=stairs, 3 routes, all connected",
+      "pass": true,
+      "detail": {
+        "activeRouteId": "stairs",
+        "conn": [
+          [
+            "full",
+            true
+          ],
+          [
+            "street",
+            true
+          ],
+          [
+            "stairs",
+            true
+          ]
+        ]
+      }
+    },
+    {
+      "name": "stairs/navQuery: stairs end-to-end A* crosses 11 cells",
+      "pass": true,
+      "detail": {
+        "cellIds": [
+          "stairs-00",
+          "stairs-01",
+          "stairs-02",
+          "stairs-03",
+          "stairs-04",
+          "stairs-05",
+          "stairs-06",
+          "stairs-07",
+          "stairs-08",
+          "stairs-09",
+          "stairs-10"
+        ],
+        "transitions": 10,
+        "cost": 878.163,
+        "nodeCount": 3263
+      }
+    },
+    {
+      "name": "stairs/simulate crosses into stairs-01 with 0 falls and no stuck",
+      "pass": true,
+      "detail": {
+        "endS": 8338.19,
+        "ticks": 2547,
+        "fall": 0
+      }
+    },
+    {
+      "name": "stairs/after walk: stairs-01 gate loaded via navigation; no failures",
+      "pass": true,
+      "detail": {
+        "loaded": [
+          "stairs-00",
+          "stairs-01",
+          "stairs-02"
+        ],
+        "failed": [],
+        "navReadyCells": [
+          "stairs-00",
+          "stairs-01",
+          "stairs-02"
+        ],
+        "counters": {
+          "attempts": 17,
+          "retries": 0,
+          "cancels": 0,
+          "evictions": 0,
+          "stalls": 0,
+          "dedupeHits": 3,
+          "budgetSkips": 0,
+          "preemptions": 0,
+          "acquires": 0,
+          "releases": 0,
+          "timeouts": 0,
+          "budgetOverruns": 0,
+          "listenerErrors": 0,
+          "staleDiscards": 0
+        }
+      }
+    },
+    {
+      "name": "stairs/0 console+page errors on nav-gated boot+walk+NavWorld",
+      "pass": true,
+      "detail": {
+        "console": [],
+        "page": []
+      }
+    },
+    {
+      "name": "full/boot ready on S12 canonical",
+      "pass": true,
+      "detail": {
+        "wallReadyMs": 2823
+      }
+    },
+    {
+      "name": "full/served world is S12 canonical",
+      "pass": true,
+      "detail": {
+        "loaded": [
+          "full-000",
+          "full-001"
+        ],
+        "failed": []
+      }
+    },
+    {
+      "name": "full/navSummary: active=full, 66-cell graph in the 3-route NavWorld",
+      "pass": true,
+      "detail": {
+        "active": "full",
+        "union": {
+          "nodes": 77277,
+          "reached": 77277,
+          "components": 1,
+          "allConnected": true,
+          "seams": true
+        }
+      }
+    },
+    {
+      "name": "full/navQuery: full end-to-end A* crosses 66 cells",
+      "pass": true,
+      "detail": {
+        "cells": 66,
+        "transitions": 65,
+        "cost": 10870.79
+      }
+    },
+    {
+      "name": "full/0 console+page errors",
+      "pass": true,
+      "detail": {
+        "console": [],
+        "page": []
+      }
+    }
+  ],
+  "zones": {
+    "street": {
+      "wallReadyMs": 899,
+      "boot": {
+        "loaded": [
+          "street-a",
+          "street-b"
+        ],
+        "counters": {
+          "attempts": 11,
+          "retries": 0,
+          "cancels": 0,
+          "evictions": 0,
+          "stalls": 0,
+          "dedupeHits": 3,
+          "budgetSkips": 0,
+          "preemptions": 0,
+          "acquires": 0,
+          "releases": 0,
+          "timeouts": 0,
+          "budgetOverruns": 0,
+          "listenerErrors": 0,
+          "staleDiscards": 0
+        }
+      },
+      "navQuery": {
+        "routeId": "street",
+        "cost": 232.049,
+        "nodeCount": 244,
+        "startNodeId": 4,
+        "goalNodeId": 733,
+        "cellIds": [
+          "street-a",
+          "street-b",
+          "street-c"
+        ],
+        "cellTransitions": 2,
+        "expanded": 703
+      },
+      "sim": {
+        "ok": true,
+        "reachedStopAt": true,
+        "endS": 1742.6,
+        "simulatedTicks": 2404,
+        "fallRespawns": 0,
+        "stuck": false
+      },
+      "after": {
+        "loaded": [
+          "street-a",
+          "street-b"
+        ],
+        "failed": [],
+        "navReadyCells": [
+          "street-a",
+          "street-b"
+        ],
+        "counters": {
+          "attempts": 12,
+          "retries": 0,
+          "cancels": 0,
+          "evictions": 0,
+          "stalls": 0,
+          "dedupeHits": 3,
+          "budgetSkips": 0,
+          "preemptions": 0,
+          "acquires": 0,
+          "releases": 0,
+          "timeouts": 0,
+          "budgetOverruns": 0,
+          "listenerErrors": 0,
+          "staleDiscards": 0
+        }
+      },
+      "errors": {
+        "console": [],
+        "page": []
+      }
+    },
+    "stairs": {
+      "wallReadyMs": 1062,
+      "boot": {
+        "loaded": [
+          "stairs-00",
+          "stairs-01"
+        ],
+        "counters": {
+          "attempts": 9,
+          "retries": 0,
+          "cancels": 0,
+          "evictions": 0,
+          "stalls": 0,
+          "dedupeHits": 3,
+          "budgetSkips": 0,
+          "preemptions": 0,
+          "acquires": 0,
+          "releases": 0,
+          "timeouts": 0,
+          "budgetOverruns": 0,
+          "listenerErrors": 0,
+          "staleDiscards": 0
+        }
+      },
+      "navQuery": {
+        "routeId": "stairs",
+        "cost": 878.163,
+        "nodeCount": 3263,
+        "startNodeId": 7,
+        "goalNodeId": 9793,
+        "cellIds": [
+          "stairs-00",
+          "stairs-01",
+          "stairs-02",
+          "stairs-03",
+          "stairs-04",
+          "stairs-05",
+          "stairs-06",
+          "stairs-07",
+          "stairs-08",
+          "stairs-09",
+          "stairs-10"
+        ],
+        "cellTransitions": 10,
+        "expanded": 9751
+      },
+      "sim": {
+        "ok": true,
+        "reachedStopAt": true,
+        "endS": 8338.19,
+        "simulatedTicks": 2547,
+        "fallRespawns": 0,
+        "stuck": false
+      },
+      "after": {
+        "loaded": [
+          "stairs-00",
+          "stairs-01",
+          "stairs-02"
+        ],
+        "failed": [],
+        "navReadyCells": [
+          "stairs-00",
+          "stairs-01",
+          "stairs-02"
+        ],
+        "counters": {
+          "attempts": 17,
+          "retries": 0,
+          "cancels": 0,
+          "evictions": 0,
+          "stalls": 0,
+          "dedupeHits": 3,
+          "budgetSkips": 0,
+          "preemptions": 0,
+          "acquires": 0,
+          "releases": 0,
+          "timeouts": 0,
+          "budgetOverruns": 0,
+          "listenerErrors": 0,
+          "staleDiscards": 0
+        }
+      },
+      "errors": {
+        "console": [],
+        "page": []
+      }
+    },
+    "full": {
+      "wallReadyMs": 2823,
+      "boot": {
+        "loaded": [
+          "full-000",
+          "full-001"
+        ],
+        "counters": {
+          "attempts": 9,
+          "retries": 0,
+          "cancels": 1,
+          "evictions": 0,
+          "stalls": 0,
+          "dedupeHits": 3,
+          "budgetSkips": 0,
+          "preemptions": 0,
+          "acquires": 0,
+          "releases": 0,
+          "timeouts": 0,
+          "budgetOverruns": 0,
+          "listenerErrors": 0,
+          "staleDiscards": 0
+        }
+      },
+      "navQuery": {
+        "cells": 66,
+        "transitions": 65,
+        "cost": 10870.79,
+        "nodeCount": 22219
+      },
+      "errors": {
+        "console": [],
+        "page": []
+      }
+    }
+  },
+  "crossRoute": {
+    "routeId": "street",
+    "cost": 7771.577,
+    "nodeCount": 17664,
+    "cellIds": [
+      "street-a",
+      "full-008",
+      "full-009",
+      "full-010",
+      "full-011",
+      "full-012",
+      "full-013",
+      "full-014",
+      "full-015",
+      "full-016",
+      "full-017",
+      "full-018",
+      "full-019",
+      "full-020",
+      "full-021",
+      "full-022",
+      "full-023",
+      "full-024",
+      "full-025",
+      "full-026",
+      "full-027",
+      "full-028",
+      "full-029",
+      "full-030",
+      "full-031",
+      "full-032",
+      "full-033",
+      "full-034",
+      "full-035",
+      "full-036",
+      "full-037",
+      "full-038",
+      "full-039",
+      "full-040",
+      "full-041",
+      "full-042",
+      "full-043",
+      "full-044",
+      "full-045",
+      "full-046",
+      "full-047",
+      "full-048",
+      "full-049",
+      "full-050",
+      "full-051",
+      "full-052",
+      "full-053",
+      "stairs-08",
+      "stairs-09",
+      "stairs-10"
+    ],
+    "cellTransitions": 49,
+    "routeIds": [
+      "street",
+      "full",
+      "stairs"
+    ],
+    "routeTransitions": 2,
+    "seamEdges": [
+      {
+        "fromRouteId": "street",
+        "fromNodeId": 232,
+        "toRouteId": "full",
+        "toNodeId": 5191,
+        "cost": 0.399707
+      },
+      {
+        "fromRouteId": "full",
+        "fromNodeId": 55987,
+        "toRouteId": "stairs",
+        "toNodeId": 7636,
+        "cost": 0.240046
+      }
+    ],
+    "expanded": 66316
+  },
+  "pass": 30,
+  "total": 30,
+  "ok": true
+}

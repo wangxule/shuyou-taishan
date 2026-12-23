@@ -1,0 +1,57 @@
+{
+  "schemaVersion": "pano-w38-rebind-8",
+  "task": "task-155",
+  "reboundAt": "2026-12-22T10:58:28.427Z",
+  "status": "FINAL — W49 P1c 4997064cd74b8e0d",
+  "world": {
+    "v4ContentHash": "4997064cd74b8e0d",
+    "unionContentHash": "0a86a610cf984450",
+    "unionManifestSha16": "ee401c17de3bd44d",
+    "spatialGraphSha16": "25ab59c4d474125e",
+    "profileSha16": "2ad6f730da7c47ac",
+    "profileBytes": 3712988,
+    "attractionsHash": "ad9e1925a84a9366",
+    "worldV2Sha16": "e3bb50e0d4cd0036",
+    "worldV3Sha16": "bba552e5321ef8f7",
+    "worldV4Sha16": "01b2e7c389b3f044",
+    "attractionsJsonSha16": "c98e5c6a0d08f964",
+    "unionManifestFileSha16": "ee401c17de3bd44d"
+  },
+  "e2e": {
+    "path": "evidence/pano-w38/footik-e2e.json",
+    "generatedAt": "2026-12-22T10:58:07.846Z",
+    "passed": 40,
+    "failed": 0,
+    "base": "http://127.0.0.1:4180",
+    "sha16": "7c55b721d7108963"
+  },
+  "runsOnP1c": [
+    {
+      "generatedAt": "2026-12-22T10:56:21.386Z",
+      "passed": 40,
+      "failed": 0
+    },
+    {
+      "generatedAt": "2026-12-22T10:58:07.846Z",
+      "passed": 40,
+      "failed": 0,
+      "current": true
+    }
+  ],
+  "history": [
+    "d38126de",
+    "f6e2015b",
+    "4c379caa",
+    "797d387c",
+    "56242095",
+    "d4d26458 (WIP flux, not evidence)",
+    "2933e1e9 (WIP flux, not evidence)",
+    "4997064c (FINAL)"
+  ],
+  "notes": [
+    "W49 P1/P1b attempts hit world re-bake flux (stream timeout, boot layer-record sha mismatch, land-state flake) — not treated as evidence.",
+    "e2e robustness added: idle frame polling, adaptive gongbei climb, jump landing polling, walk-start detection with one re-teleport recovery. None triggered in the two 4997 runs.",
+    "manifestSha16 == unionManifestFileSha16 == ee401c17de3bd44d (W49 P1 bug fixed).",
+    "W38 did not modify world/public data."
+  ]
+}

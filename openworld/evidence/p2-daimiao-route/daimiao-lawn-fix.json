@@ -1,0 +1,55 @@
+{
+  "schemaVersion": "p2b-daimiao-lawn-fix-1",
+  "generatedAt": "2026-12-20T08:21:02.716Z",
+  "symptom": "用户截图（岱庙庭院中心 s=7.0, lateral −17.84, x11.5 z14.3）: 一大块绿色草坪盖住庭院铺装。根因：landscape terrain 的 corridor blend 只在 guide 附近（R0 42 m）把高度压到 route y−1.15；院墙边缘的 raw DEM 最高 ~160 m，高于 154 m 铺装 → 从铺装里「长」出来。另外去主路化后 s>60 m 处 Daimiao LOD1（无 ground 网格）上场 → 同样露出 terrain 草地。",
+  "fix1": {
+    "what": "build-landscape.mjs: TERRAIN_SITE_CLAMPS — daimiao bounds ±45 m 内 terrain 高度 clamp 到 stationAnchor.elevationM − 1.0 = 153.0 (只对 daimiao；其他山岳景点不 clamp，避免挖坑)",
+    "result": "daimiao bbox 内 terrain > 153.97 的采样点 3814/5538 → 0/5538",
+    "files": [
+      "scripts/build-landscape.mjs",
+      "public/data/landscape/terrain-high.json",
+      "public/data/landscape/terrain-standard.json",
+      "public/data/landscape/landscape.json",
+      "public/data/landscape/vegetation/*"
+    ]
+  },
+  "fix2": {
+    "what": "attractions daimiao.lod0DistanceM = 400 (manifest + attractions.json) → effective = max(global setting, 400)；LOD0 (含 Ground_岱庙 地坪) 在整个岱庙场地内保持显示；之前 60 m 外切 LOD1（无 ground）→ 露草地",
+    "result": "s=80 (86 m from anchor) activeLod lod0；s=160/200/240 亦 lod0",
+    "files": [
+      "world-src/panorama/attractions.json",
+      "world-src/landmarks/daimiao/manifest.json",
+      "public/data/world.v3.json"
+    ]
+  },
+  "tests": "panorama-e2e hero.lodActive 改为按 per-station lod0DistanceM(400) 断言；pano-config-ui-e2e liveLod0ToLod1 改为断言 override 生效（slider 不能把 daimiao 低于 400）",
+  "hashes": {
+    "worldV3Sha16": "0af6417a28cca98c",
+    "worldV3Bytes": 959765,
+    "attractionsHash": "b551bd28c622b520",
+    "worldV2ContentHash": "a55922c3543c803e",
+    "attractionsJsonSha16": "37f5d7e60a8f4155",
+    "daimiaoManifestSha16": "b09670c465bbaabf",
+    "landscapeJsonSha16": "436ee46caa91577a",
+    "terrainHighSha16": "61cdf6604618e1ea",
+    "terrainStandardSha16": "c913048a71730a3c"
+  },
+  "validation": {
+    "unit": {
+      "total": 843,
+      "pass": 841,
+      "fail": 0,
+      "skipped": 2
+    },
+    "panoramaE2E": "524/524 PASS",
+    "panoConfigUiE2E": "53/53 PASS",
+    "validateWorld": "PASS (242 warnings)",
+    "panoramaGate": "33/33 PASS"
+  },
+  "shots": {
+    "before": "evidence/p2-daimiao-route/lawn-fix/before-user.jpg",
+    "afterSamePose": "evidence/p2-daimiao-route/lawn-fix/after-same-pose.png",
+    "afterS80Lod0": "evidence/p2-daimiao-route/lawn-fix/after-s80-lod0-ground.png",
+    "beforeS160": "evidence/p2-daimiao-route/lawn-fix/before-lod0-s160-terrain-grass.png"
+  }
+}

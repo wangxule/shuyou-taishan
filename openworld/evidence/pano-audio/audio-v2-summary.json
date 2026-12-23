@@ -1,0 +1,171 @@
+{
+  "schemaVersion": "pano-audio-v2-summary-1",
+  "generatedAt": "2026-12-20",
+  "task": "audio-v2 (task-111 follow-up) — auto narration, POIs, walking subtitles, settings toggles",
+  "userRequest": "听解说能否在操作时同步播放，听解说到了固定地点要自动播放，可以在设置里面设置关闭等。听解说内容要再全面一些，特别是26个景点，要介绍详尽全面些，甚至人物跑到石碑或建筑物都有响应的来历、故事介绍，自动播放。",
+  "app": {
+    "sha256AudioV2Frozen": "310E57A71A3976BD815190DCF5CC8880D2D5C4461AE6C5F080664FECE24C72F4",
+    "bytes": 209677,
+    "mtime": "2026-12-20 17:49:09",
+    "note": "audio-v2 frozen at 310E57A7…; pano-avatar then merged footsteps/mocap into app.ts → final E45D5522… (211,493 B). All audio-v2 hooks preserved; audio e2e + autoguide e2e rerun on final hash.",
+    "finalSha256": "E45D5522167ED0862F7775D3E1EF70EB5A19F9F7141F8B3275A25ACBA151ADF1",
+    "finalBytes": 211493,
+    "finalMtime": "2026-12-20 17:58:48"
+  },
+  "worldContentHash": "a55922c3543c803e",
+  "content": {
+    "stations": 26,
+    "stationNarrationChars": 5349,
+    "stationDurationSec": 1149.3,
+    "poiCount": 28,
+    "poiNarrationChars": 4977,
+    "poiDurationSec": 1066,
+    "totalGuideDurationSec": 2215.3,
+    "totalGuideCues": 327,
+    "guideBytes": 13313232,
+    "totalAudioBytes": 22165392,
+    "totalAudioMB": 21.14,
+    "stationNarrationCharsBefore": 2871,
+    "stationDurationSecBefore": 626.6,
+    "poiKinds": [
+      "建筑",
+      "碑刻",
+      "古树",
+      "泉瀑",
+      "山石",
+      "门坊",
+      "观景"
+    ],
+    "tts": "edge-tts zh-CN-YunyangNeural rate -4% (synthetic); cues from SentenceBoundary",
+    "designLevel": true,
+    "culturalReview": "pending"
+  },
+  "autoGuide": {
+    "module": "src/audio/autoGuide.ts — AutoGuideController (pure state machine)",
+    "enterRadius": "station 30 m / poi 20–34 m; exit = radius + hysteresis 12 m",
+    "queueMax": 4,
+    "cooldownMs": 15000,
+    "priority": "station (0) before POI (1), then nearer first",
+    "queuePolicy": "enqueue on enter; takeNext only when voice idle; drop queued entries if player left; re-enter after cooldown re-triggers; disable clears state; re-enable rediscovers current zone; manual play clears queue; start failure rolls back",
+    "sceneInput": "AudioScene.x/z/playing ← snapshot.x/z + gameRoot.state === \"playing\"",
+    "dialoguePolicy": "on screen dialogue → audioExperience.stopGuide(true) (immediate duck release → c-slice ducks===1)",
+    "ducks": "auto finish / auto switch / manual switch release previous duck immediately (no stacked ducks)"
+  },
+  "settings": {
+    "fields": [
+      "autoGuide (default true)",
+      "guideSubtitles (default true)"
+    ],
+    "controls": [
+      "#settings-autoguide — 到点自动解说（走近 26 站与石碑/建筑自动播放）",
+      "#settings-guidesubtitles — 自动解说字幕（行走时底部显示解说文字）"
+    ],
+    "storage": "shuyou-ts.settings.v1 (schemaVersion 2)",
+    "instant": true
+  },
+  "ui": {
+    "subtitleHud": "#audio-guide-subtitle (pointer-events:none; 200ms timer; only when panel closed + subtitles on + playing)",
+    "panelChanges": [
+      "close() no longer stopGuide",
+      "#ag-auto-status",
+      "#ag-pois POI buttons",
+      "POI playback via #ag-play/_playPoi",
+      "debugState adds entryId/entryKind/auto/subtitlesEnabled/subtitleVisible/autoGuideEnabled/autoQueue"
+    ],
+    "key": "U opens/closes 听山; Esc closes; pointer lock guard unchanged from task-111"
+  },
+  "filesAdded": [
+    "src/audio/autoGuide.ts",
+    "tests/unit/audioAutoGuide.test.mjs",
+    "tests/audio-autoguide-e2e.mjs",
+    "world-src/audio/taishan-pois.json",
+    "public/audio/guide/poi.*.mp3 (28 files)",
+    "evidence/pano-audio/audio-autoguide-e2e.json",
+    "evidence/pano-audio/audio-v2-summary.json",
+    "evidence/pano-audio/shots/audio-autoguide-hud.png",
+    "evidence/pano-audio/shots/audio-autoguide-poi-tiankuang.png"
+  ],
+  "filesModified": [
+    "src/game/app.ts",
+    "src/audio/audioExperience.ts",
+    "src/audio/aiGuide.ts",
+    "src/ui/audioGuidePanel.ts",
+    "src/core/settings.ts",
+    "src/ui/settingsPanel.ts",
+    "tests/unit/panoramaAudio.test.mjs",
+    "tests/audio-experience-e2e.mjs",
+    "package.json",
+    "scripts/audio/gen_guide_tts.py",
+    "scripts/audio/build_audio_manifest.py",
+    "scripts/audio/audit_audio_assets.py",
+    "world-src/audio/taishan-guide.json",
+    "public/audio/guide.json",
+    "public/audio/guide/manifest.json",
+    "public/audio/guide/*.mp3 (26 station re-voiced)",
+    "public/audio/manifest.json",
+    "docs/plans/PANORAMA-AUDIO.md (§13)",
+    "evidence/pano-audio/audio-assets-qa.json",
+    "evidence/pano-audio/audio-experience-e2e.json"
+  ],
+  "tests": {
+    "tsc": "npx tsc --noEmit → exit 0 (final app E45D)",
+    "unit": {
+      "tests": 967,
+      "pass": 965,
+      "skipped": 2,
+      "fail": 0,
+      "addedByAudioV2": 10,
+      "note": "audioAutoGuide 8 + panoramaAudio auto-guide integration 2; other +6 = pano-avatar footstep tests; avatar import expectations updated by pano-avatar."
+    },
+    "audioExperienceE2e": {
+      "checks": 44,
+      "pass": 44,
+      "file": "evidence/pano-audio/audio-experience-e2e.json",
+      "note": "43 before + 1 autoGuide-off-for-manual-flow; rerun on final app E45D"
+    },
+    "audioAutoguideE2e": {
+      "checks": 39,
+      "pass": 39,
+      "file": "evidence/pano-audio/audio-autoguide-e2e.json",
+      "note": "rerun on final app E45D"
+    },
+    "cSliceE2e": "309/309 PASS on final app E45D (evidence/c-slice-e2e.json)",
+    "dMainlineE2e": "450/450 PASS on final app E45D (evidence/d-mainline-e2e.json)",
+    "panoConfigUiE2e": "53/53 PASS on audio-v2 310E57 (pre-avatar merge; not rerun on E45D; gate full run will cover)",
+    "audioAssetsQa": "ok=true (26 stations + 28 pois; 327 cues; 2215.3s; 21.14MB)",
+    "postWorldFreezeRerun": {
+      "at": "18:10–18:13",
+      "audioExperienceE2e": "44/44 PASS",
+      "audioAutoguideE2e": "39/39 PASS",
+      "cSliceE2e": "309/309 PASS",
+      "dMainlineE2e": "450/450 PASS"
+    }
+  },
+  "evidenceFiles": {
+    "doc": "docs/plans/PANORAMA-AUDIO.md §13",
+    "qa": "evidence/pano-audio/audio-assets-qa.json",
+    "audioE2e": "evidence/pano-audio/audio-experience-e2e.json",
+    "autoguideE2e": "evidence/pano-audio/audio-autoguide-e2e.json",
+    "shots": [
+      "evidence/pano-audio/shots/audio-autoguide-hud.png",
+      "evidence/pano-audio/shots/audio-autoguide-poi-tiankuang.png"
+    ]
+  },
+  "boundaries": [
+    "POI x/z = world.v3 legacyViews lookAt (design-level approximation, not surveyed); some daimiao courtyard POIs require walking into the courtyard to trigger.",
+    "No human listening review; TTS synthetic; narration/POI text design-level with culturalReview pending.",
+    "Auto narration is long (station 36–64 s, POI 33–44 s); queue+hysteresis+cooldown+leave-drop bound it; user can turn it off in Settings.",
+    "Verified in Chromium headless 1280×800 only."
+  ],
+  "gate": "world frozen 18:09:26 + app E45D frozen; pinging pano-gate-rebind for final rebind (18:13)",
+  "backup": ".tmp/audio-v2-backup/ (pre-v2 copies + app-after-audio-v2.ts)",
+  "worldFreeze": {
+    "contentHash": "a55922c3543c803e",
+    "worldV3Sha256": "6d441c69dafccfcc11cad1bfcc622c1ff73122287988447262091351d5bff324",
+    "attractionsHash": "b9fc4d365131d854",
+    "daimiaoCollisionSha256": "ddf8febae5e264a9a4249dfcd4b643b488e77c8c95bc3d723abca37db56f0560",
+    "daimiaoManifestSha256": "84ee04a93ec9b0527583aba8018f2446b707f8efeaf02c44eaa1760a7693fa88",
+    "frozenAt": "2026-12-20 18:09:26",
+    "note": "pano-daimiao-routefix world freeze; contentHash stays a55922c3543c803e"
+  }
+}

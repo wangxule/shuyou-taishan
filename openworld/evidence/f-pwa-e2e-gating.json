@@ -1,0 +1,17 @@
+{
+  "purpose": "Confirm vite --mode e2e build activates no PWA UI and registers no service worker; existing __openworld adapter intact (guards the existing e2e matrix).",
+  "command": "npx vite build --mode e2e --outDir .tmp/f-pwa-e2e-build --emptyOutDir && node .tmp/f-pwa-gating-check.mjs",
+  "e2eBuildId": "b-d064d90adf3d",
+  "result": {
+    "pwaRoot": false,
+    "pwaStartBtn": false,
+    "pwaOpenBtn": false,
+    "apiPresent": true,
+    "ready": true,
+    "swRegistration": false,
+    "cacheKeys": [],
+    "startVisible": true,
+    "errors": []
+  },
+  "note": "Temp e2e outDir was removed after the check; dist/ remains the production build with PWA enabled."
+}

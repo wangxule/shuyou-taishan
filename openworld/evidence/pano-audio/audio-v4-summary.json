@@ -1,0 +1,539 @@
+{
+  "schemaVersion": "pano-audio-v4-summary-1",
+  "task": "task-128 audio-v4 — 诗咏 + 帝王封禅听史",
+  "generatedAt": "2026-12-20 21:53",
+  "userRequest": [
+    "根据景点，把著名古人对景点或泰山的古诗，词，典故等加入听山讲解音频。",
+    "包括帝王封禅泰山的历史等内容。"
+  ],
+  "whatShipped": {
+    "poems": 33,
+    "poemStations": 26,
+    "poemChars": 1373,
+    "historyChapters": 7,
+    "historyChars": 927,
+    "historyDurationSec": 198.7,
+    "stationsNarrationChars": 7319,
+    "stationsDurationSec": 1570.2,
+    "poiNarrationChars": 4977,
+    "poiDurationSec": 1066,
+    "totalGuideDurationSec": 2834.8,
+    "totalGuideCues": 449,
+    "totalGuideBytes": 17033328,
+    "totalAudioBytes": 29449429,
+    "totalAudioMB": 28.09,
+    "musicBytes": 7428179,
+    "ambienceBytes": 4987922
+  },
+  "design": {
+    "poemShape": "{id, stationId, title, author, dynasty, text, note, sourceRefs}; GuideStation.poemIds[] links (1–2 per station).",
+    "historyShape": "{id, order, name, title, era, text, sourceRefs, audio, durationSec, cues} → GuideHistory / entryKind \"history\" playable via playGuide().",
+    "narrationIntegration": "poem text with author is appended to station narration (e.g. \"诗咏：唐·杜甫《望岳》——…\") and re-TTS; auto-guide and manual playback both speak the poems.",
+    "ui": "听山 panel: #ag-poems (poem cards: title / dynasty·author / text / note / source) + #ag-history (7 chapter buttons, active highlight, click play). debugState adds poemCount/historyCount/poemCards/historyItems.",
+    "autoGuide": "unchanged 54 triggers = 26 stations + 28 POIs; history is manual play from panel (not auto-triggered).",
+    "appChangedByAudioV4": false,
+    "appHashAtVerification": "2EC44C57370380B0D5CABAB0FEFC10DABC7ED1147E03592E71B3BC11946A54A6 (21:47:03, other agents; audio-v4 did not touch app.ts)"
+  },
+  "history": [
+    {
+      "id": "history.fengshan.01",
+      "order": 1,
+      "title": "封禅，从上古说起",
+      "era": "上古—先秦",
+      "durationSec": 34.61,
+      "text": "封禅，是古代帝王在泰山举行的最高等级祭祀：在泰山之巅筑坛祭天，报答上天之功，叫做“封”；在泰山脚下辟场祭地，叫做“禅”。汉代《史记·封禅书》记载，管仲说：古者封泰山、禅梁父者七十二家，而他所记得的只有十二家。齐桓公想封禅，管仲以祥瑞未至相劝。传说无怀氏、神农、黄帝、尧、舜等七十二王都曾封泰山——真正留下明确记载的，要到秦始皇。"
+    },
+    {
+      "id": "history.fengshan.02",
+      "order": 2,
+      "title": "秦始皇封禅与五大夫松",
+      "era": "秦 · 前219",
+      "durationSec": 29.95,
+      "text": "公元前二一九年，秦始皇二十八年，始皇帝东巡，登泰山封禅。他在泰山上下立石颂功，相传碑文由丞相李斯用小篆书写。下山时遇到暴风雨，始皇在一棵松树下避雨；因护驾有功，封这棵树为“五大夫”。五大夫是秦代二十等爵中的第九级爵位，不是五棵松树。两千多年后，五大夫松仍立在登山路口，讲着这场风雨。"
+    },
+    {
+      "id": "history.fengshan.03",
+      "order": 3,
+      "title": "汉武帝七登泰山",
+      "era": "西汉 · 前110—前89",
+      "durationSec": 25.25,
+      "text": "汉武帝刘彻是封禅泰山最频繁的皇帝。从元封元年，也就是公元前一一〇年，到征和四年，公元前八九年，他七次登上泰山，五次举行封禅。汉武帝亲自制定礼仪，先祭地，再祭天，仪程隐秘。后来的人传说，岱庙里的汉柏，就是汉武帝封禅时亲手栽下的。"
+    },
+    {
+      "id": "history.fengshan.04",
+      "order": 4,
+      "title": "汉光武帝与唐高宗武则天",
+      "era": "东汉—唐 · 56 / 666",
+      "durationSec": 24.17,
+      "text": "东汉建武三十二年，公元五六年，汉光武帝刘秀东巡泰山，举行封禅；这是东汉的盛典。唐高宗乾封元年，公元六六六年，唐高宗与皇后武则天东封泰山，武则天在封禅大典中担任亚献，成为礼仪中罕见的一幕。此后，唐玄宗又把封禅推向了新的高峰。"
+    },
+    {
+      "id": "history.fengshan.05",
+      "order": 5,
+      "title": "唐玄宗与《纪泰山铭》",
+      "era": "唐 · 725—726",
+      "durationSec": 29.79,
+      "text": "唐玄宗开元十三年，公元七二五年，玄宗东封泰山。第二年，也就是开元十四年，公元七二六年，他亲笔撰写的《纪泰山铭》刻上大观峰崖壁：隶书，一千零八字，气势恢宏。铭文里说：慈者，覆无疆之言；俭者，崇将来之训；自满者人损，自谦者天益。唐玄宗用一篇铭文，为大唐的封禅留下了近一千三百年的墨迹。"
+    },
+    {
+      "id": "history.fengshan.06",
+      "order": 6,
+      "title": "宋真宗：最后一位封禅的皇帝",
+      "era": "北宋 · 1008",
+      "durationSec": 27.16,
+      "text": "宋真宗大中祥符元年，公元一〇〇八年，真宗东封泰山，这也是历史上最后一次有明确记载的封禅。为纪念这次大典，朝廷兴建了天贶殿——“天贶”，意为上天赏赐。宋真宗之后，封禅泰山的历史画上了句号；元、明、清的皇帝仍会来泰山祭祀、题诗、立碑，却不再举行封禅大典。"
+    },
+    {
+      "id": "history.fengshan.07",
+      "order": 7,
+      "title": "从封禅到祭祀：明清的泰山",
+      "era": "明—清",
+      "durationSec": 27.76,
+      "text": "明朝建立后，朝廷不再举行劳费巨大的封禅，而把祭泰山列为国家常规祭祀。洪武三年，公元一三七〇年，去掉了泰山神的封号，只称“东岳泰山之神”，祭祀主要在岱庙举行。清代的康熙、乾隆等皇帝多次到泰安，谒岱庙、登岱顶、题诗刻石——今天登山路上许多御碑和诗刻，就是这段历史的见证。"
+    }
+  ],
+  "poemsByStation": [
+    {
+      "stationId": "daimiao",
+      "poemIds": [
+        "poem.daimiao.migong",
+        "poem.daimiao.qianlong_yedaimiao"
+      ],
+      "poems": [
+        {
+          "title": "鲁颂·閟宫（节选）",
+          "author": "《诗经》",
+          "dynasty": "先秦",
+          "text": "泰山岩岩，鲁邦所詹。\n奄有龟蒙，遂荒大东。\n至于海邦，淮夷来同。\n莫不率从，鲁侯之功。"
+        },
+        {
+          "title": "谒岱庙",
+          "author": "乾隆",
+          "dynasty": "清",
+          "text": "来因瞻岱宗，岱庙谒诚恭。\n封禅事无我，阜安祈为农。\n代天敷物育，福国锡时雍。\n九叩申虔谢，八旬实罕逢。"
+        }
+      ]
+    },
+    {
+      "stationId": "daizongfang",
+      "poemIds": [
+        "poem.daizongfang.dufu_wangyue"
+      ],
+      "poems": [
+        {
+          "title": "望岳",
+          "author": "杜甫",
+          "dynasty": "唐",
+          "text": "岱宗夫如何？齐鲁青未了。\n造化钟神秀，阴阳割昏晓。\n荡胸生曾云，决眦入归鸟。\n会当凌绝顶，一览众山小。"
+        }
+      ]
+    },
+    {
+      "stationId": "guandimiao",
+      "poemIds": [
+        "poem.guandimiao.zhengqige",
+        "poem.guandimiao.couplet"
+      ],
+      "poems": [
+        {
+          "title": "正气歌（节选）",
+          "author": "文天祥",
+          "dynasty": "宋",
+          "text": "天地有正气，杂然赋流形。\n下则为河岳，上则为日星。"
+        },
+        {
+          "title": "泰山关帝庙楹联",
+          "author": "佚名",
+          "dynasty": "传世",
+          "text": "汉封侯，宋封王，明封大帝；儒称圣，释称佛，道称天尊。"
+        }
+      ]
+    },
+    {
+      "stationId": "yitianmen",
+      "poemIds": [
+        "poem.yitianmen.mengzi",
+        "poem.yitianmen.zhongyong"
+      ],
+      "poems": [
+        {
+          "title": "孟子·尽心上（节选）",
+          "author": "孟子及其弟子",
+          "dynasty": "战国",
+          "text": "孔子登东山而小鲁，登泰山而小天下。"
+        },
+        {
+          "title": "礼记·中庸（节选）",
+          "author": "《礼记》",
+          "dynasty": "先秦",
+          "text": "君子之道，辟如行远必自迩，辟如登高必自卑。"
+        }
+      ]
+    },
+    {
+      "stationId": "hongmengong",
+      "poemIds": [
+        "poem.hongmengong.shen_deqian"
+      ],
+      "poems": [
+        {
+          "title": "红门",
+          "author": "沈德潜",
+          "dynasty": "清",
+          "text": "到顶五十盘，红门初起步。\n回看下方人，已在云中住。"
+        }
+      ]
+    },
+    {
+      "stationId": "wanxianlou",
+      "poemIds": [
+        "poem.wanxianlou.zhao_guolin"
+      ],
+      "poems": [
+        {
+          "title": "万仙楼二首（其一·节选）",
+          "author": "赵国麟",
+          "dynasty": "清",
+          "text": "樱桃正熟时，箫鼓喧清昼。\n游人集万仙，山灵若驰骤。\n仙人厌繁嚣，隐约栖岩窦。\n泠泠石上淙，终古弹清奏。"
+        }
+      ]
+    },
+    {
+      "stationId": "doumugong",
+      "poemIds": [
+        "poem.doumugong.song_siren"
+      ],
+      "poems": [
+        {
+          "title": "斗母宫",
+          "author": "宋思仁",
+          "dynasty": "清",
+          "text": "上方钟磬出云微，斗母宫严静掩扉。\n满涧松阴尘不到，夜深风雨有龙归。"
+        }
+      ]
+    },
+    {
+      "stationId": "jingshiyu",
+      "poemIds": [
+        "poem.jingshiyu.cui_yingqi",
+        "poem.jingshiyu.jingang"
+      ],
+      "poems": [
+        {
+          "title": "题晒经石水帘",
+          "author": "崔应麒",
+          "dynasty": "明",
+          "text": "晒经石上水帘泉，谁挽银河落半天。\n新月控钩朝挂玉，长风吹浪暮疑烟。\n梵音溅沫乾还湿，曲涧流云断复连。\n选胜具觞恣幽赏，题诗愧乏笔如椽。"
+        },
+        {
+          "title": "《金刚经》偈（节选）",
+          "author": "鸠摩罗什 译",
+          "dynasty": "后秦",
+          "text": "一切有为法，如梦幻泡影，如露亦如电，应作如是观。"
+        }
+      ]
+    },
+    {
+      "stationId": "hutian",
+      "poemIds": [
+        "poem.hutian.qianlong"
+      ],
+      "poems": [
+        {
+          "title": "游壶天阁",
+          "author": "乾隆",
+          "dynasty": "清",
+          "text": "策马上丹梯，据床憩紫阁。\n既狭乃开阔，俯畅临碧落。\n山灵知我来，为我搴云幕。\n壶天运万象，揽结难依著。\n岳麓未及半，得未曾有乐。\n极顶纵吟眸，兴会当何苦。"
+        }
+      ]
+    },
+    {
+      "stationId": "huimaling",
+      "poemIds": [
+        "poem.huimaling.qianlong"
+      ],
+      "poems": [
+        {
+          "title": "回马岭",
+          "author": "乾隆",
+          "dynasty": "清",
+          "text": "昔人回马地，进马跋岩扃。\n夫子有明训，功毋一篑停。"
+        }
+      ]
+    },
+    {
+      "stationId": "zhongtianmen",
+      "poemIds": [
+        "poem.zhongtianmen.xiao_xiezhong"
+      ],
+      "poems": [
+        {
+          "title": "二天门",
+          "author": "萧协中",
+          "dynasty": "明",
+          "text": "危梯百磴入旻苍，宫阙崔巍俯大荒。\n云锁洞门飘细细，烟生璧水起茫茫。\n山情似欲呈人媚，客袂偏宜袭草香。\n展转纵观忘世虑，不知杖屐到何方。"
+        }
+      ]
+    },
+    {
+      "stationId": "kuaihuosanli",
+      "poemIds": [
+        "poem.kuaihuosanli.li_xueshi"
+      ],
+      "poems": [
+        {
+          "title": "快活三",
+          "author": "李学诗",
+          "dynasty": "明",
+          "text": "人情轻便易，世路重艰难。\n不走巉岩路，谁知快活三。"
+        }
+      ]
+    },
+    {
+      "stationId": "yunbuqiao",
+      "poemIds": [
+        "poem.yunbuqiao.chen_fengwu"
+      ],
+      "poems": [
+        {
+          "title": "云步桥",
+          "author": "陈凤梧",
+          "dynasty": "明",
+          "text": "百丈崖高锁云烟，半空垂下玉龙涎。\n天晴六月常飞雨，风静三更自奏弦。\n苍水佩悬云片片，珠帘洞织月娟娟。\n晚山倒着肩舆下，回看斜阳景更艳。"
+        }
+      ]
+    },
+    {
+      "stationId": "wudafusong",
+      "poemIds": [
+        "poem.wudafusong.qianlong"
+      ],
+      "poems": [
+        {
+          "title": "咏五大夫松",
+          "author": "乾隆",
+          "dynasty": "清",
+          "text": "何人补署大夫名，五老须眉宛笑迎。\n即此今兮即此昔，抑为辱也抑为荣。\n盘盘欲学苍龙舞，谡谡时闻清籁声。\n记取一枝偏称意，他年为挂月轮明。"
+        }
+      ]
+    },
+    {
+      "stationId": "wangrensong",
+      "poemIds": [
+        "poem.wangrensong.lunyu"
+      ],
+      "poems": [
+        {
+          "title": "论语·子罕（节选）",
+          "author": "孔子及其弟子",
+          "dynasty": "春秋",
+          "text": "岁寒，然后知松柏之后凋也。"
+        }
+      ]
+    },
+    {
+      "stationId": "chaoyangdong",
+      "poemIds": [
+        "poem.chaoyangdong.qianlong"
+      ],
+      "poems": [
+        {
+          "title": "咏朝阳洞",
+          "author": "乾隆",
+          "dynasty": "清",
+          "text": "回峦抱深凹，曦光每独受。\n所以朝阳名，名山率常有。\n是处辟云关，坦区得数亩。\n结构寄幽偏，潇洒开窗牖。\n历险欣就夷，稍息复进走。\n即景悟为学，无穷戒株守。"
+        }
+      ]
+    },
+    {
+      "stationId": "duisongshan",
+      "poemIds": [
+        "poem.duisongshan.qianlong"
+      ],
+      "poems": [
+        {
+          "title": "对松山",
+          "author": "乾隆",
+          "dynasty": "清",
+          "text": "岱岳最佳处，对松真绝奇。\n古心谁得貌，变态不容思。\n万嶂惟全碧，四时无改枝。\n依稀佺羡辈，倚树斸灵芝。"
+        }
+      ]
+    },
+    {
+      "stationId": "shibapan",
+      "poemIds": [
+        "poem.shibapan.jiang_chun",
+        "poem.shibapan.yao_nai"
+      ],
+      "poems": [
+        {
+          "title": "登泰山（其二·节选）",
+          "author": "江春",
+          "dynasty": "清",
+          "text": "直上高无极，横空十八盘。\n俯瞰东山小，平临北斗寒。"
+        },
+        {
+          "title": "登泰山记（节选）",
+          "author": "姚鼐",
+          "dynasty": "清",
+          "text": "道中迷雾冰滑，磴几不可登。及既上，苍山负雪，明烛天南。"
+        }
+      ]
+    },
+    {
+      "stationId": "shengxianfang",
+      "poemIds": [
+        "poem.shengxianfang.libai"
+      ],
+      "poems": [
+        {
+          "title": "游泰山六首（其一·节选）",
+          "author": "李白",
+          "dynasty": "唐",
+          "text": "登高望蓬瀛，想象金银台。\n天门一长啸，万里清风来。"
+        }
+      ]
+    },
+    {
+      "stationId": "nantianmen",
+      "poemIds": [
+        "poem.nantianmen.chen_yi",
+        "poem.nantianmen.couplet"
+      ],
+      "poems": [
+        {
+          "title": "登南天门",
+          "author": "陈沂",
+          "dynasty": "明",
+          "text": "望入天门十二重，夐然飞雾半虚空。\n千寻不假钩梯上，一窍惟容箭括通。\n风气荡摩鹏翮外，日光摇漾海波中。\n欲求阊阖无人问，但拟彤云是帝宫。"
+        },
+        {
+          "title": "南天门楹联",
+          "author": "佚名",
+          "dynasty": "传世",
+          "text": "门辟九霄仰步三天胜迹；阶崇万级俯临千嶂奇观。"
+        }
+      ]
+    },
+    {
+      "stationId": "tianjie",
+      "poemIds": [
+        "poem.tianjie.feng_shike"
+      ],
+      "poems": [
+        {
+          "title": "泰山记（节选）",
+          "author": "冯时可",
+          "dynasty": "明",
+          "text": "因登绝顶，行四十里，宿野人之庐。"
+        }
+      ]
+    },
+    {
+      "stationId": "bixiaci",
+      "poemIds": [
+        "poem.bixiaci.zha_zhilong"
+      ],
+      "poems": [
+        {
+          "title": "碧霞宫（节选）",
+          "author": "查志隆",
+          "dynasty": "明",
+          "text": "神名碧霞，谁所封兮。\n云冠雾裳，庙貌隆兮。\n月星光彩，冰雪容兮。"
+        }
+      ]
+    },
+    {
+      "stationId": "tangmoya",
+      "poemIds": [
+        "poem.tangmoya.jitaishanming"
+      ],
+      "poems": [
+        {
+          "title": "纪泰山铭（节选）",
+          "author": "唐玄宗",
+          "dynasty": "唐",
+          "text": "朕维宝行三德，曰：慈、俭、谦。慈者，覆无疆之言；俭者，崇将来之训；自满者人损，自谦者天益。苟如是，则轨迹易循，基构易守。"
+        }
+      ]
+    },
+    {
+      "stationId": "wuyueduzun",
+      "poemIds": [
+        "poem.wuyueduzun.shi_jie"
+      ],
+      "poems": [
+        {
+          "title": "泰山",
+          "author": "石介",
+          "dynasty": "宋",
+          "text": "七百里鲁望，北瞻何岩岩。\n诸山知峻极，五岳独尊严。\n寰宇登来小，龟蒙视觉凡。\n此为群物祖，草木莫锄芟。"
+        }
+      ]
+    },
+    {
+      "stationId": "yuhuangding",
+      "poemIds": [
+        "poem.yuhuangding.yuan_fu"
+      ],
+      "poems": [
+        {
+          "title": "玉皇顶",
+          "author": "袁䅮",
+          "dynasty": "明",
+          "text": "此处堪舒啸，风光别一天。\n乾坤双眼尽，云雨半空悬。\n群岳如孙拱，长河似带缠。\n空余金检在，封禅不知年。"
+        }
+      ]
+    },
+    {
+      "stationId": "riguanfeng",
+      "poemIds": [
+        "poem.riguanfeng.yao_nai",
+        "poem.riguanfeng.libai_richu"
+      ],
+      "poems": [
+        {
+          "title": "登泰山记（节选）",
+          "author": "姚鼐",
+          "dynasty": "清",
+          "text": "戊申晦，五鼓，与子颍坐日观亭，待日出。大风扬积雪击面。……极天云一线异色，须臾成五采。日上，正赤如丹，下有红光动摇承之，或曰，此东海也。"
+        },
+        {
+          "title": "日出行（节选）",
+          "author": "李白",
+          "dynasty": "唐",
+          "text": "日出东方隈，似从地底来。历天又入海，六龙所舍安在哉？"
+        }
+      ]
+    }
+  ],
+  "hashes": {
+    "audioManifestSha256": "9b6733f933bbfff59f560431300069965d5eadcb7f794cad3a2c7f6b14a7c7ab",
+    "guideJsonSha256": "ad01c8df2e1ba786c3fd4b1557b0b5e3e636b23401eff5a3d2e28ef7677a054e",
+    "guideManifestSha256": "73b1ae239f70a12e093a52cfc7fa37cf574bbbe3bf1a913049cf5bd8ac6181a2",
+    "audioGuidePanelSha256": "fe22b2e412642c7e476779954fc3ec9b6af0608cca3d5e3bdb293570b155649a"
+  },
+  "tests": {
+    "tsc": "npx tsc --noEmit → 0",
+    "panoramaAudioUnit": "17/17 pass (16 before + 1 Fengshan history playback integration)",
+    "audioAutoguideE2e": "47/47 PASS (was 39; +8: poem cards 2, history list 7, debug, play history.fengshan.05, cue advancing, active highlight, continues after close)",
+    "audioExperienceE2e": "44/44 PASS (after stable window rerun; first attempt interrupted by HMR reload from concurrent app.ts edit)",
+    "fullUnit": "npm run test:unit at 21:52 → 1003 tests / 979 pass / 2 skipped / 22 fail — all 22 are world/nav/B5/slice assertions from concurrent other-line edits, not audio; panoramaAudio 17/17 passes",
+    "audit": "audit_audio_assets.py ok=true; build_audio_manifest.py OK"
+  },
+  "evidence": {
+    "doc": "docs/plans/PANORAMA-AUDIO.md §15",
+    "assetsQa": "evidence/pano-audio/audio-assets-qa.json",
+    "autoguideE2e": "evidence/pano-audio/audio-autoguide-e2e.json",
+    "audioE2e": "evidence/pano-audio/audio-experience-e2e.json",
+    "summary": "evidence/pano-audio/audio-v4-summary.json",
+    "screenshot": "evidence/pano-audio/shots/audio-autoguide-poems.png"
+  },
+  "boundaries": [
+    "Poems/classics sourced from public materials; some variants; design-level and culturalReview pending; sourceRefs/notes on each.",
+    "Some are related classics rather than site-specific inscriptions (e.g. 文天祥《正气歌》, 《论语》 for 望人松); notes explain.",
+    "Station narration is now longer (45–92 s); history chapters are manual play only (not auto).",
+    "TTS synthetic; polyphonic/rare characters may be misread — listening review pending.",
+    "Unit full-suite failures at this time are unrelated concurrent-world/nav/B5 issues, not audio."
+  ]
+}

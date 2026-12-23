@@ -1,0 +1,482 @@
+{
+  "schemaVersion": "b1-arc-reparam-1",
+  "generatedAt": "2026-12-19T09:42:04.808Z",
+  "author": "b1-arc-reparam",
+  "task": "task-16",
+  "status": "arc-length reparameterization implemented & verified on candidate state. after-bypass stays 0 flagged / 0 zones; bidirectional walk passes. B1 NOT passed (G2 curvature thresholds unsigned + 88.86deg max step / 77 steps >30 remain; G4/G5/G6/G7 debts remain).",
+  "summary": {
+    "sMaxBefore": 10412.2,
+    "sMaxAfter": 8902.465390980335,
+    "horizontalLengthM": 8902.465,
+    "maxAbsDeltaSMinusHorizontal": 9.032774528350274e-13,
+    "afterBypass": "0 flagged / 0 zones (unchanged)",
+    "walk": "F 1->8902.36 242666 ticks; R 8902.36->0 230805 ticks; reached, stuck=false, fallRespawns=0; 2 runs identical",
+    "gates": "world:validate PASS; typecheck PASS; test:unit 96/0; check:e2e PASS; b1-evidence-check PASS 25/25"
+  },
+  "inputs": {
+    "baseline": {
+      "fullProfileSha256": "163a0a6928c9ec45f6c255f6c007d604939036539a43fbb013c10fad512e5c71",
+      "fullProfileBytes": 1504703,
+      "worldV2Sha256": "f96087db9327a021b50bdf4bf22b8af39d128e473dbae59ccfc3c7e204e4c6e7",
+      "worldV2ContentHash": "5b706ee0603be74f",
+      "worldV2GeneratedAt": "2026-12-19T09:22:02.803Z",
+      "afterBypassAuditSha256": "a3b7060bb2e607cee7d376793440e035e5f0c1aec22dca897f5d955e0e054c5b",
+      "validationSha256": "d71ee1942ede8a8fc610139b2858f3776df94fc7a26a3d41ecb2cc6183a8a2fd",
+      "buildWorldSha256": "53879f4241708d39534261f9fd5210727046d86b1755c368d5f1cc110cb141c5",
+      "v4OverlaySha256": "abb1ccffeac48eeac56e6281808091c604de3ab9faa08402677d60d0d9bfc12f",
+      "validateWorldSha256": "4ee138ce0e46399f8600914a3e0d5e92bc4417ca73986ce4c70d34e67da7a582",
+      "stairsWorldSha256": "07ec29b69918a1805fc7aac0fdebf4625592c06a47200bd1b5d45c0892017b39",
+      "appTsSha256": "4faa735bfad02b3c69764d5b57ed3f4a62daa6df2fb95592c3b0c1be07eb53fb",
+      "dataRepairsSha256": "afc5860a0be591a9865cfd7afcea6526cc95b29578f1026a4441534bee8274a6",
+      "snapshotDir": ".tmp/b1-arc-reparam/baseline/",
+      "snapshotFileCount": 82
+    },
+    "final": {
+      "fullProfileSha256": "b1c0a9e9ada4eb9a01e038abf4874edfef3f4757748bd191851bb7afa9154283",
+      "fullProfileBytes": 1649654,
+      "worldV2Sha256": "6e675576575a4e6366d474db9588b7f8c24e221f6b4dcd1d263e288551acb9da",
+      "worldV2ContentHash": "59c699b8617b8a6d",
+      "worldV2GeneratedAt": "2026-12-19T09:37:30.241Z",
+      "afterBypassAuditSha256": "3a4dc2d164132f1e5150567315f250f445de2304203b0c95dc884329c5988b13",
+      "validationSha256": "24d7337ecd243310defb7579dbc875cb2954336e9aba3214405b2723a0c6458f",
+      "probeSha256": "8cad8742fd8b444e96535f91518a287d1124e5bef6673b0c86a6a3ad160b49a4",
+      "probeBytes": 36350,
+      "boundaryEvidenceSha256": "a0fd998d9fca51b1e7f80fec9c051ee7f132ba4621e6f4c93bb80184cd787169",
+      "buildWorldSha256": "c4672cd4b0a8e8a6a9a74ffbfaf3ab0b2c572c140efaab973cfacf484ff26a82",
+      "v4OverlaySha256": "6b82cca063099cf89ab7c548289ae8d4f7e78b18bf59939e301c8348cc03a86b",
+      "validateWorldSha256": "43b177648c0ddc2474d0670012c3df7b1bcc791d493c87908740efe644610b12",
+      "stairsWorldSha256": "476e1730dd99264d93f207225ec7f777a619afbb1f489becd19a209e6fd07c35",
+      "appTsSha256": "3845f8759a67ebb26f534fd697f52a38b40fb9a1c479ec985aee1c333ad8f673",
+      "probeScriptSha256": "da72e8cb531681b675f1a606752f1c13c40fac06b0e7f556055cbcad710a2dd9"
+    }
+  },
+  "change": {
+    "what": "full-route guide s reparameterized to arc length (cumulative horizontal distance) in scripts/build-world.mjs; route sMax/lengthM, 66 cell s ranges + titles, per-cell collision sRange/data.s, stairSections fromM/toM, arcLength metadata and v4-overlay boundary check synchronized.",
+    "algorithm": "after all candidate transforms (fullBypasses/fullCurves/fullStairSmooths) and before writing full-profile.json: arcS[0]=0; arcS[i]=arcS[i-1]+hypot(dx,dz) over candidate rows; overwrite s=arcS. sourceS (0..10412.2) is retained only to map old boundaries: arcAtSourceS(q)=arcS[lo-1]+t*(arcS[lo]-arcS[lo-1]) for bracketing sourceS rows (exact hits use arcS[i]); chunk boundaries and stairSections fromM/toM are mapped with it. Collision row set is reselected per cell by new boundary +/-1.2 arc-metres (non-riser rows only) so sRange/data.s share the arc s domain.",
+    "s": {
+      "rows": 11700,
+      "sMaxBefore": 10412.2,
+      "sMaxAfter": 8902.465390980335,
+      "horizontalLengthM": 8902.465390980335,
+      "maxAbsDeltaSMinusHorizontal": 9.032774528350274e-13,
+      "nonMonotonicSteps": 0,
+      "zeroLengthSteps": 824,
+      "arraysExceptSIdenticalToBaseline": {
+        "x": true,
+        "y": true,
+        "z": true,
+        "tx": true,
+        "tz": true,
+        "stepIdx": true,
+        "zoneIdx": true,
+        "riser": true
+      }
+    },
+    "cells": {
+      "count": 66,
+      "contiguous": true,
+      "sRangeEqualsMappedBoundary": true,
+      "firstS": 0,
+      "lastS": 8902.465390980335,
+      "note": "boundaries are mapped raw chunk boundaries, not round 200 m numbers (e.g. full-000 0-199.269, full-041 7250.642-7343.458); keeps each cell aligned with its unchanged v4 chunk visual"
+    },
+    "collision": {
+      "oldRows": 11090,
+      "newRows": 11156,
+      "rule": "non-riser rows within mapped boundary +/-1.2 arc m",
+      "sRangeEqualsCellS": true,
+      "uncoveredNonRiserRows": 0,
+      "coverageNote": "up to 2 cells overlap rows in the 1.2m boundary bands"
+    },
+    "stairSections": [
+      {
+        "id": "man-shibapan",
+        "fromM": 7302.04881433146,
+        "toM": 7520.5183541131555,
+        "steps": 393
+      },
+      {
+        "id": "bujinbuman-shibapan",
+        "fromM": 7520.5183541131555,
+        "toM": 7769.230660789749,
+        "steps": 767
+      },
+      {
+        "id": "jin-shibapan",
+        "fromM": 7769.230660789749,
+        "toM": 7897.303777532621,
+        "steps": 473
+      }
+    ],
+    "route": {
+      "sMin": 0,
+      "sMax": 8902.465390980335,
+      "spawnS": 0.5,
+      "streaming": {
+        "lookaheadM": 300,
+        "unloadBehindM": 100,
+        "groundOverlapM": 1.2
+      },
+      "arcLength": {
+        "schemaVersion": "arc-length-1",
+        "definition": "s = cumulative horizontal (x,z) distance along the candidate centreline",
+        "sMax": 8902.465390980335,
+        "sourceSMax": 10412.2,
+        "zeroLengthSteps": 824,
+        "rows": 11700,
+        "note": "candidate decision windows (fullBypasses/fullCurves/fullStairSmooths fromS/toS) and stairSections source values are in the source-s domain; arrays.s / stairSections.fromM/toM in this file are arc length"
+      }
+    },
+    "decisionsDomain": "data-repairs.json unchanged (sha afc5860a...): fullBypasses/fullCurves/fullStairSmooths fromS/toS remain source-s and are only used inside build-world BEFORE this mapping. arcLength.note records this.",
+    "crossRoute": "reparameterization is FULL-ROUTE ONLY. street (1652.6..1897.5) and stairs (8251.5..8890.1) keep raw-s; full arc-s is no longer the same coordinate as street/stairs s. route-stations.json recalculation is task-18 (b1-station-wire), not this task."
+  },
+  "runtimeGuardFix": {
+    "why": "After the reparam, guard walls generated in stairsWorld.ts from sparse s sampling (cell.s[0]+1.6, +3.6) became misplaced relative to the centreline: the first post-reparam probe passed forward but reverse stuck at arc s 8631.08 (7350 ticks; adjacent guard box 0.37m from stuck point; centreline clearance 0 there). This was a regression in a passing walk gate, so the guard generator was fixed (not the s contract).",
+    "what": [
+      "full-route guard offsets now use the chord normal (nx=-cos(yaw), nz=sin(yaw)) instead of the start tangent (nx=-a.tz, nz=a.tx); chordNormal only for route.kind===corridor-full-probe so street/stairs unchanged",
+      "clipped last guard box half-length is now the actual span length hypot(b-a)/2+0.2 instead of WALL_LEN/2+0.2 (which reached ~2m back into the previous chord and blocked the centreline at 8712.74); applies to both routes"
+    ],
+    "file": "src/game/stairsWorld.ts",
+    "sha256After": "476e1730dd99264d93f207225ec7f777a619afbb1f489becd19a209e6fd07c35",
+    "baselineNote": "pre-change copy was not in the first snapshot; reconstructed by reversing the two edits and stored at .tmp/b1-arc-reparam/baseline/src/game/stairsWorld.ts (sha256 07ec29b69918a1805fc7aac0fdebf4625592c06a47200bd1b5d45c0892017b39)"
+  },
+  "afterBypass": {
+    "baseline": {
+      "flagged": 0,
+      "zones": 0,
+      "badAngles": 1725,
+      "badSlope": 824,
+      "maxSlopeDeg": 90,
+      "sMax": 10412.2,
+      "generatedAt": "2026-12-19T09:27:36.670Z"
+    },
+    "final": {
+      "flagged": 0,
+      "zones": 0,
+      "badAngles": 1725,
+      "badSlope": 824,
+      "maxSlopeDeg": 90,
+      "sMax": 8902.465390980335,
+      "generatedAt": "2026-12-19T09:37:37.002Z"
+    },
+    "note": "geometry unchanged, only s fields in audit moved to arc s; flagged 0 / zones 0 preserved; thresholds unchanged."
+  },
+  "geometryAfter": {
+    "maxStepDeg": 88.86,
+    "maxStepAtArcS": 6602.3,
+    "maxStepAtSourceS": 7468,
+    "stepsOver30": 77,
+    "maxSlopeDeg": 36.49,
+    "maxSlopeAtArcS": 5063.5,
+    "maxSlopeAtSourceS": 5802,
+    "stepsOver50Slope": 0,
+    "zeroLengthSteps": 824,
+    "note": "identical to pre-reparam geometry (same counts: 88.86deg max step at source s 7468, 77 steps >30deg, 36.49deg max slope at source s 5802). G2 as a whole still NOT PASS: reviewer thresholds are unsigned and the 88.86deg/77>30deg debts remain."
+  },
+  "walk": {
+    "final": {
+      "forward": {
+        "startS": 1,
+        "endS": 8902.36,
+        "reachedStopAt": true,
+        "stuck": false,
+        "stuckAtS": null,
+        "simulatedTicks": 242666,
+        "groundedTicks": 240255,
+        "ungroundedTicks": 2411,
+        "fallRespawns": 0
+      },
+      "reverse": {
+        "startS": 8902.36,
+        "endS": 0,
+        "reachedStopAt": true,
+        "stuck": false,
+        "stuckAtS": null,
+        "simulatedTicks": 230805,
+        "groundedTicks": 90674,
+        "ungroundedTicks": 140131,
+        "fallRespawns": 0
+      },
+      "consoleErrors": 0,
+      "pageErrors": 0,
+      "elapsedMs": 50991,
+      "generatedAt": "2026-12-19T09:38:36.924Z",
+      "stopAt": {
+        "forward": 8901.765390980334,
+        "reverse": 1,
+        "forwardBackoffS": 0.7
+      },
+      "bindingOk": true,
+      "worldContentHash": "59c699b8617b8a6d",
+      "guideSha256": "b1c0a9e9ada4eb9a"
+    },
+    "repeatRun2": {
+      "generatedAt": "2026-12-19T09:41:10.955Z",
+      "elapsedMs": 52910,
+      "identicalTicks": true
+    },
+    "baselineForComparison": {
+      "forwardTicks": 242760,
+      "reverseTicks": 230904
+    }
+  },
+  "attempts": [
+    {
+      "id": "A0-baseline",
+      "state": "pre-reparam (contentHash 5b706ee0603be74f)",
+      "result": "F 242760 / R 230904 ticks, reached, stuck=false, fall=0"
+    },
+    {
+      "id": "A1-reparam-no-guard-fix",
+      "files": [
+        ".tmp/b1-arc-reparam/probe-arc-run1.json",
+        ".tmp/b1-arc-reparam/reverse-only-run1.json"
+      ],
+      "result": "forward PASS 242826 ticks; reverse STUCK at arc s 8631.08 after 7350 ticks (lateral 0.92, fall=0). Cause: tangent-normal guard box at 8625.9 side +1 was 0.37m from the stuck point; old s sampling had different phase."
+    },
+    {
+      "id": "A2-chord-normal-only",
+      "files": [
+        ".tmp/b1-arc-reparam/reverse-only-chordnormal.json"
+      ],
+      "result": "reverse PASSED 8631 area but STUCK at 8712.74 after 5209 ticks. Cause: clipped last guard at 8714.58 kept full 2.0m half-length, extended back to 8712.1; centreline clearance 0."
+    },
+    {
+      "id": "A3-chord-normal+spanlen",
+      "files": [
+        ".tmp/b1-arc-reparam/reverse-only-chordnormal-lenfix.json",
+        ".tmp/b1-arc-reparam/probe-arc-full-run1.json"
+      ],
+      "result": "reverse PASS 230799 ticks; then both directions PASS F 242666 / R 230805 (probe before final clean rebuild, same contentHash 59c699b8617b8a6d)."
+    },
+    {
+      "id": "A4-final-clean-rebuild+probe",
+      "files": [
+        "evidence/b-full-route-probe.json",
+        ".tmp/b1-arc-reparam/probe-final-run2.json"
+      ],
+      "result": "world sha 6e675576..., guide b1c0a9e9..., F 242666 / R 230805, reached, stuck=false, fall=0, console/page errors 0, bindingOk true; repeat run identical ticks."
+    }
+  ],
+  "regressions": {
+    "worldValidate": {
+      "ok": true,
+      "errors": 0,
+      "warnings": 320,
+      "routes": 3,
+      "contentHash": "59c699b8617b8a6d",
+      "arcLength": {
+        "contract": "g2-arc-length-1",
+        "route": "full",
+        "sMin": 0,
+        "sMax": 8902.465390980335,
+        "rows": 11700,
+        "horizontalLengthM": 8902.465,
+        "maxAbsDeltaSMinusHorizontalM": 9.032774528350274e-13,
+        "gapViolations": 0,
+        "nonMonotonicSteps": 0,
+        "zeroLengthSteps": 824,
+        "cellsChecked": 66,
+        "collisionRowsChecked": 11156,
+        "collisionViolations": 0
+      }
+    },
+    "typecheck": {
+      "ok": true,
+      "note": "tsc --noEmit exit 0 after final edits"
+    },
+    "unit": {
+      "pass": 96,
+      "fail": 0
+    },
+    "checkE2e": {
+      "ok": true,
+      "smoke": [
+        {
+          "zone": "street",
+          "quality": "standard",
+          "ok": true,
+          "walk": {
+            "ok": true,
+            "reachedStopAt": true,
+            "startS": 1660.6,
+            "endS": 1896.6,
+            "simulatedTicks": 5761,
+            "fallRespawns": 0
+          },
+          "consoleErrors": 0,
+          "pageErrors": 0
+        },
+        {
+          "zone": "street",
+          "quality": "high",
+          "ok": true,
+          "walk": {
+            "ok": true,
+            "reachedStopAt": true,
+            "startS": 1660.6,
+            "endS": 1896.6,
+            "simulatedTicks": 5759,
+            "fallRespawns": 0
+          },
+          "consoleErrors": 0,
+          "pageErrors": 0
+        },
+        {
+          "zone": "stairs",
+          "quality": "standard",
+          "ok": true,
+          "walk": {
+            "ok": true,
+            "reachedStopAt": true,
+            "startS": 8258.77,
+            "endS": 8340.43,
+            "simulatedTicks": 2315,
+            "fallRespawns": 0
+          },
+          "consoleErrors": 0,
+          "pageErrors": 0
+        },
+        {
+          "zone": "stairs",
+          "quality": "high",
+          "ok": true,
+          "walk": {
+            "ok": true,
+            "reachedStopAt": true,
+            "startS": 8258.77,
+            "endS": 8340.43,
+            "simulatedTicks": 2315,
+            "fallRespawns": 0
+          },
+          "consoleErrors": 0,
+          "pageErrors": 0
+        }
+      ]
+    },
+    "evidenceCheck": {
+      "ok": true,
+      "note": "node scripts/b1-evidence-check.mjs PASS 25/25; b1-probe-binding --require-walk-pass PASS 26/26"
+    }
+  },
+  "evidence": {
+    "ledger": "evidence/b1-arc-reparam.json",
+    "boundaries": "evidence/b1-arc-reparam-boundaries.json",
+    "audit": "evidence/b1-after-bypass-audit-arc.json",
+    "auditFinal": "evidence/b1-after-bypass-audit-final.json",
+    "probe": "evidence/b-full-route-probe.json",
+    "probeBi": "evidence/b-full-route-probe-bi.json",
+    "probeBiArc": "evidence/b-full-route-probe-arc-bi.json",
+    "validation": "test-results/world-v2-validation.json",
+    "doc": "docs/plans/B1-route-cleanup.md"
+  },
+  "rollback": {
+    "snapshotDir": ".tmp/b1-arc-reparam/baseline/",
+    "manifest": ".tmp/b1-arc-reparam/baseline/MANIFEST.json",
+    "note": "snapshot is the pre-reparam state (contentHash 5b706ee0603be74f, full-profile 163a0a69..., world sha f96087db...). Restore only files changed by this task: public/data/generated/full-profile.json, public/data/world.v2.json, public/data/generated/full/*.collision.json (66), scripts/build-world.mjs, scripts/v4-overlay.mjs, scripts/validate-world.mjs, src/game/stairsWorld.ts, src/game/app.ts, world-src/route-audit/after-bypass-audit.json, test-results/world-v2-validation.json, and evidence/b-full-route-probe.json + evidence/b-full-route-probe-bi.json (baseline copies). Do NOT restore tests/probe-full-route.mjs or world-src/route-stations.json from this snapshot: they were updated after the snapshot by other tasks (b1-probe-binding / b1-station-wire). The snapshot did not include stairsWorld.ts originally; a pre-change reconstruction is at .tmp/b1-arc-reparam/baseline/src/game/stairsWorld.ts (sha 07ec29b6...). No rollback was applied: final verified state passes."
+  },
+  "assertions": [
+    {
+      "id": "A1",
+      "claim": "sMax equals horizontal polyline length",
+      "ok": true,
+      "value": 8902.465390980335
+    },
+    {
+      "id": "A2",
+      "claim": "each step |ds - horizontal| <= 1e-6",
+      "ok": true,
+      "value": 9.032774528350274e-13
+    },
+    {
+      "id": "A3",
+      "claim": "s monotonic; 824 zero-length riser steps preserved",
+      "ok": true,
+      "value": {
+        "mono": 0,
+        "zeroLengthSteps": 824
+      }
+    },
+    {
+      "id": "A4",
+      "claim": "x/y/z/tx/tz/stepIdx/zoneIdx/riser arrays identical to baseline",
+      "ok": true,
+      "value": {
+        "x": true,
+        "y": true,
+        "z": true,
+        "tx": true,
+        "tz": true,
+        "stepIdx": true,
+        "zoneIdx": true,
+        "riser": true
+      }
+    },
+    {
+      "id": "A5",
+      "claim": "66 cell s ranges contiguous, first 0, last sMax",
+      "ok": true,
+      "value": 66
+    },
+    {
+      "id": "A6",
+      "claim": "collision sRange == cell s; non-riser rows fully covered",
+      "ok": true,
+      "value": {
+        "collRows": 11156,
+        "uncoveredNonRiser": 0
+      }
+    },
+    {
+      "id": "A7",
+      "claim": "after-bypass 0 flagged / 0 zones preserved",
+      "ok": true,
+      "value": {
+        "flagged": 0,
+        "zones": 0
+      }
+    },
+    {
+      "id": "A8",
+      "claim": "geometry counts unchanged (88.86 / 77 / 36.49 / 0 / 824)",
+      "ok": true,
+      "value": {
+        "maxStep": 88.86,
+        "stepsOver30": 77,
+        "maxSlope": 36.49
+      }
+    },
+    {
+      "id": "A9",
+      "claim": "bidirectional walk passes on final state; repeat identical",
+      "ok": true,
+      "value": {
+        "f": 242666,
+        "r": 230805
+      }
+    },
+    {
+      "id": "A10",
+      "claim": "world:validate PASS incl. G2 arc-length contract; 0 errors / 320 warnings",
+      "ok": true,
+      "value": {
+        "errors": 0,
+        "warnings": 320
+      }
+    },
+    {
+      "id": "A11",
+      "claim": "typecheck PASS; unit 96 pass / 0 fail; check:e2e PASS",
+      "ok": true,
+      "value": {
+        "unit": "96/96",
+        "smokeOk": [
+          true,
+          true,
+          true,
+          true
+        ]
+      }
+    }
+  ]
+}

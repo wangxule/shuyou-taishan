@@ -1,0 +1,480 @@
+{
+  "schemaVersion": "b1-g2-t4-fillet-1",
+  "generatedAt": "2026-12-19T10:29:14.787Z",
+  "author": "b1-t4-fixer",
+  "task": "task-24",
+  "status": "SUCCESS (T4 cleared): 14 -> 0 eligible steps >30deg; G2 stepAngle FAIL -> PASS. after-bypass 0/0; bidirectional probe PASS; stairs QA 7/7; validate PASS; audit-g2-corners --check 21/21 (S3 golden). minTurnRadius still FAIL (1.26 m @ arc 7362, 22 resampled steps >30deg) - not a T4-only issue. B1 gate still NOT passed: 10 PASS / 5 FAIL / 13 NOT_DONE / 1 advisory.",
+  "outcome": "attempt succeeded; NOT rolled back; waiver request not needed for T4 (docs/gates/B1-waiver-request.md NOT written)",
+  "baselineS2": {
+    "fullProfileSha256": "5c771414a5ae006e7e1aeb77776d9bd0570a05aeeef50269b1cdab17e3607f75",
+    "worldV2Sha256": "0fde3874defee2bd2403c1cf49825d5f20db23abad582323df945dd7a3e774c1",
+    "worldContentHash": "2fc64878f3402750",
+    "decisionsSha256": "5331c7863887843a27f10afe73f522a1c6c1e6c6d37163fdaf6fdddc2ba6328d",
+    "rows": 13042,
+    "sMax": 8880.762113218037,
+    "over30": 14,
+    "clusters": 3,
+    "maxStepDeg": 88.86,
+    "maxStepAt": {
+      "i": 7468,
+      "arcS": 6583.437,
+      "sourceS": 7468
+    },
+    "minTurnRadiusM": 0.73,
+    "minTurnRadiusAtArcS": 6542,
+    "resampledStepsOver30": 36,
+    "resampledRadiusUnder4": 187,
+    "afterBypass": {
+      "flaggedPoints": 0,
+      "zones": 0
+    },
+    "probe": {
+      "forwardTicks": 242385,
+      "reverseTicks": 230335
+    },
+    "stairsQa": "7/7 PASS",
+    "validation": "PASS (0 errors / 320 warnings)",
+    "gateSummary": {
+      "total": 29,
+      "pass": 9,
+      "fail": 6,
+      "notDone": 13,
+      "advisory": 1,
+      "blocking": 28,
+      "blockingPass": 9,
+      "blockers": 19,
+      "core": {
+        "total": 13,
+        "pass": 8,
+        "fail": 5,
+        "notDone": 0,
+        "advisory": 0
+      },
+      "extended": {
+        "total": 16,
+        "pass": 1,
+        "fail": 1,
+        "notDone": 13,
+        "advisory": 1
+      },
+      "byGate": {
+        "G7": {
+          "total": 3,
+          "pass": 1,
+          "fail": 1,
+          "notDone": 1,
+          "advisory": 0
+        },
+        "G3": {
+          "total": 4,
+          "pass": 1,
+          "fail": 1,
+          "notDone": 2,
+          "advisory": 0
+        },
+        "G6": {
+          "total": 7,
+          "pass": 2,
+          "fail": 1,
+          "notDone": 4,
+          "advisory": 0
+        },
+        "G2": {
+          "total": 7,
+          "pass": 3,
+          "fail": 2,
+          "notDone": 2,
+          "advisory": 0
+        },
+        "G5": {
+          "total": 5,
+          "pass": 1,
+          "fail": 1,
+          "notDone": 2,
+          "advisory": 1
+        },
+        "G1": {
+          "total": 2,
+          "pass": 1,
+          "fail": 0,
+          "notDone": 1,
+          "advisory": 0
+        },
+        "G4": {
+          "total": 1,
+          "pass": 0,
+          "fail": 0,
+          "notDone": 1,
+          "advisory": 0
+        }
+      }
+    }
+  },
+  "candidateSearch": {
+    "method": "in-memory Hermite fillet identical to build-world fullCurves(tangentMode:\"geometric\") on S2 arrays; source-s reconstructed by replaying the 33 existing prescreenFix fullCurves (13043 -> 13042 rows, matched)",
+    "chosen": "wide-window T4 candidates from docs/plans/B1-g2-corners.md 5.4 (unchanged geometry near T4 after T1-T3)",
+    "grid": {
+      "C01": {
+        "fromS": [
+          7128,
+          7147
+        ],
+        "toS": [
+          7164,
+          7180
+        ],
+        "pulls": "3..20",
+        "tried": 5100,
+        "clearAll": 4710
+      },
+      "C02": {
+        "fromS": [
+          7405,
+          7425
+        ],
+        "toS": [
+          7468,
+          7488
+        ],
+        "pulls": "3..20",
+        "tried": 6615,
+        "clearAll": 6296
+      },
+      "C03": {
+        "fromS": [
+          10365,
+          10386.1
+        ],
+        "toS": [
+          10404.1,
+          10412.2
+        ],
+        "pulls": "3..20",
+        "tried": 3300,
+        "clearAll": 3127
+      }
+    },
+    "selectedBy": "lowest max deviation among candidates that clear all corners of the cluster (then verified tied by step length / slope / local radius)",
+    "combinedInMemory": {
+      "rows": 13042,
+      "sMax": 8857.009,
+      "over30": 0,
+      "maxStepDeg": 29.59,
+      "maxStepAtSourceS": 9061.1,
+      "maxStep": 1.496,
+      "maxSlopeDeg": 36.49,
+      "minRadiusM": 1.26,
+      "resampledRadiusUnder4": 170,
+      "resampledStepsOver30": 22
+    },
+    "note": "the symmetric wide candidates also have the smallest displacement (3.09-4.28 m); narrower windows tried in the same grid did not clear the whole cluster under 30deg"
+  },
+  "fillets": [
+    {
+      "id": "b1-g2-fillet-t4-f34-c01",
+      "cluster": "C01",
+      "formerT4": "C21",
+      "fromS": 7138,
+      "toS": 7165,
+      "pull0": 10,
+      "pull1": 10,
+      "prescreenFix": "F34",
+      "covers": "#43..#46",
+      "coversDeg": [
+        57.88,
+        68.69,
+        43.12,
+        43.28
+      ],
+      "postMaxDeg": 16.19,
+      "postMaxAtArcS": 6294.846,
+      "postMaxAfterSourceS": 7165,
+      "postMaxSlopeDeg": 10.43,
+      "maxStepM": 1.071,
+      "maxStepAtSourceS": 7139,
+      "maxDeviationM": 3.55,
+      "localMinRadiusM": 3.45,
+      "n": 27,
+      "rows": 28
+    },
+    {
+      "id": "b1-g2-fillet-t4-f35-c02",
+      "cluster": "C02",
+      "formerT4": "C24",
+      "fromS": 7417,
+      "toS": 7475,
+      "pull0": 12,
+      "pull1": 12,
+      "prescreenFix": "F35",
+      "covers": "#52..#57",
+      "coversDeg": [
+        83.68,
+        63.39,
+        44.72,
+        42.05,
+        41.08,
+        88.86
+      ],
+      "postMaxDeg": 7.56,
+      "postMaxAtArcS": 6570.677,
+      "postMaxAfterSourceS": 7470,
+      "postMaxSlopeDeg": 22.81,
+      "maxStepM": 1.025,
+      "maxStepAtSourceS": 7442,
+      "maxDeviationM": 4.28,
+      "localMinRadiusM": 3.78,
+      "n": 58,
+      "rows": 59
+    },
+    {
+      "id": "b1-g2-fillet-t4-f36-c03",
+      "cluster": "C03",
+      "formerT4": "C34",
+      "fromS": 10381.1,
+      "toS": 10404.1,
+      "pull0": 10,
+      "pull1": 10,
+      "prescreenFix": "F36",
+      "covers": "#74..#77",
+      "coversDeg": [
+        83.53,
+        78.97,
+        70.46,
+        40.25
+      ],
+      "postMaxDeg": 25.06,
+      "postMaxAtArcS": 8848.974,
+      "postMaxAfterSourceS": 13032,
+      "postMaxSlopeDeg": 0.85,
+      "maxStepM": 1.23,
+      "maxStepAtSourceS": 10382.1,
+      "maxDeviationM": 3.09,
+      "localMinRadiusM": 2.16,
+      "n": 23,
+      "rows": 24
+    }
+  ],
+  "postS3": {
+    "fullProfileSha256": "8bf1613c7a7286c0cabbf1d0a819bcd1021eda629ced7d96128fab63ec3d41e0",
+    "worldV2Sha256": "dbb790ce0438e9bcbde85402e82db8b323bc220dc4f9008aa4bccaf383a88f94",
+    "worldContentHash": "53e67fd5acc0c8bf",
+    "decisionsSha256": "07e0a6cfa62d33c126a56779005b6cd8a4f67dd8ff4a2e90e082eb0439d790c3",
+    "afterBypassAuditSha256": "a7dd9fdeaf4894011864ce1b11aeda37de0cf7ff825897359afcf324f86120e2",
+    "validationSha256": "ec2ef10ca9119d54d1f0f58d5bceefbd42a8f0bd06c0418a4963ea7b401fe1f8",
+    "probeSha256": "ccc5218d97b55bb5cfde1386177ad7f653f9651c91575df17f6cfcc39d79b67b",
+    "probeEvidenceSha256": "ccc5218d97b55bb5cfde1386177ad7f653f9651c91575df17f6cfcc39d79b67b",
+    "stairsQaSha256": "e836a7a67bfb0dd4bc7da2e6ef70a1e31860f61374305983a999d72bd74524b4",
+    "g2CornersSha256": "fa6d79f47498e0774bbff0679835589fa1af86c6182d8504031facbb3670c597",
+    "gateReportSha256": "6fa630d994650db4af0a94b4e6bc6fff5ed80c2d75737d49347014cecffc6dba",
+    "rows": 13042,
+    "sMax": 8857.009334686632,
+    "fullCurvesTotal": 54,
+    "newFillets": 3,
+    "activefilletReplay": 36,
+    "over30": 0,
+    "clusters": 0,
+    "seam": 0,
+    "maxStepDeg": 29.59,
+    "maxStepAt": {
+      "i": 11689,
+      "arcS": 8015.75,
+      "sourceS": 9061.1
+    },
+    "maxSlopeDeg": 36.49,
+    "maxStepM": 1.496,
+    "minTurnRadiusM": 1.26,
+    "minTurnRadiusAtArcS": 7362,
+    "resampledStepsOver30": 22,
+    "resampledRadiusUnder4": 170,
+    "afterBypass": {
+      "flaggedPoints": 0,
+      "flagged": 0,
+      "zones": 0,
+      "probes": [
+        -0.75,
+        -0.32,
+        0,
+        0.32,
+        0.75
+      ]
+    },
+    "probe": {
+      "forwardTicks": 241939,
+      "reverseTicks": 229768,
+      "forwardReached": true,
+      "reverseReached": true,
+      "forwardStuck": false,
+      "reverseStuck": false,
+      "fallRespawns": 0,
+      "consoleErrors": 0,
+      "pageErrors": 0,
+      "stopAt": {
+        "forward": 8856.309334686632,
+        "reverse": 1,
+        "forwardBackoffS": 0.7
+      }
+    },
+    "stairsQa": {
+      "verdict": "PASS",
+      "rawSteps": 1633,
+      "fullSteps": 1633,
+      "lostSteps": 0,
+      "partialSteps": 0,
+      "afterBypassFlagged": 0
+    },
+    "validation": {
+      "errors": 0,
+      "warnings": 320,
+      "contentHash": "53e67fd5acc0c8bf",
+      "arcLength": "g2-arc-length-1"
+    },
+    "g2Check": {
+      "snapshot": "S3-post-g2-t4-fillet-8bf1613c",
+      "registered": true,
+      "passed": 21,
+      "total": 21,
+      "note": "--check 21/21 PASS (S3); S0/S1/S2 goldens re-verified 21/21 (--full/--decisions point at saved snapshots)"
+    },
+    "gateSummary": {
+      "total": 29,
+      "pass": 10,
+      "fail": 5,
+      "notDone": 13,
+      "advisory": 1,
+      "blocking": 28,
+      "blockingPass": 10,
+      "blockers": 18,
+      "core": {
+        "total": 13,
+        "pass": 9,
+        "fail": 4,
+        "notDone": 0,
+        "advisory": 0
+      },
+      "extended": {
+        "total": 16,
+        "pass": 1,
+        "fail": 1,
+        "notDone": 13,
+        "advisory": 1
+      },
+      "byGate": {
+        "G7": {
+          "total": 3,
+          "pass": 1,
+          "fail": 1,
+          "notDone": 1,
+          "advisory": 0
+        },
+        "G3": {
+          "total": 4,
+          "pass": 1,
+          "fail": 1,
+          "notDone": 2,
+          "advisory": 0
+        },
+        "G6": {
+          "total": 7,
+          "pass": 2,
+          "fail": 1,
+          "notDone": 4,
+          "advisory": 0
+        },
+        "G2": {
+          "total": 7,
+          "pass": 4,
+          "fail": 1,
+          "notDone": 2,
+          "advisory": 0
+        },
+        "G5": {
+          "total": 5,
+          "pass": 1,
+          "fail": 1,
+          "notDone": 2,
+          "advisory": 1
+        },
+        "G1": {
+          "total": 2,
+          "pass": 1,
+          "fail": 0,
+          "notDone": 1,
+          "advisory": 0
+        },
+        "G4": {
+          "total": 1,
+          "pass": 0,
+          "fail": 0,
+          "notDone": 1,
+          "advisory": 0
+        }
+      }
+    },
+    "gateDelta": [
+      {
+        "id": "g2.stepAngle",
+        "before": "FAIL",
+        "after": "PASS"
+      }
+    ],
+    "g2CheckSha256": "305a89f28e6a3591390412296a07b037b23f562cdcc609cf2f02a62a03ce8e69"
+  },
+  "residual": {
+    "g2StepAngle": "PASS (provisional 30deg threshold; not owner-signed)",
+    "g2MinTurnRadius": {
+      "status": "FAIL",
+      "minRadiusM": 1.26,
+      "arcS": 7362,
+      "turnDeg": 44.8,
+      "resampledStepsOver30": 22,
+      "samples": 8858,
+      "thresholdM": 4,
+      "explanation": "min-radius hotspots after T4 are outside the T4 windows: top offenders arc 7362 (src 7362, R1.26), 8560(src 8337.63,1.31), 1867(1.32), 8589(8345.46,1.32), 5646(1.36). T4 fillet local min radii are 3.45/3.78/2.16 m; 170 of 8858 resampled samples <4 m remain."
+    },
+    "otherGateFailures": [
+      "evidence.snapshotChain",
+      "afterbypass.binding",
+      "walk.repeatability",
+      "g2.minTurnRadius",
+      "stations.reachability"
+    ],
+    "note": "evidence.snapshotChain, afterbypass.binding, walk.repeatability, stations.reachability were already FAIL at S2 baseline; prefixed old debt, not addressed. g2.thresholdsSigned NOT_DONE (no owner signature). g2.selfIntersectionEndpoints NOT_DONE."
+  },
+  "changedFiles": [
+    "world-src/decisions/data-repairs.json (3 fullCurves appended: F34/F35/F36)",
+    "public/data/generated/full-profile.json + generated/full/*.collision.json (build-world)",
+    "public/data/world.v2.json",
+    "world-src/route-audit/after-bypass-audit.json",
+    "test-results/world-v2-validation.json",
+    "test-results/b-full-route-probe.json",
+    "evidence/b-full-route-probe.json",
+    "world-src/route-stations.json",
+    "docs/plans/B1-stations.md (update-route-stations.mjs)",
+    "scripts/audit-g2-corners.mjs (S3 golden; stepStats maxEligibleDeg -> true max eligible step in summary)",
+    "docs/plans/B1-g2-corners.md (10)",
+    "docs/plans/B1-route-cleanup.md (T4 addendum)",
+    "evidence/b1-g2-t4-fillet*.json"
+  ],
+  "rollback": {
+    "baselineSnapshot": ".tmp/b1-t4-fillet/baseline",
+    "manifest": ".tmp/b1-t4-fillet/baseline/MANIFEST.sha256.txt",
+    "restore": "pwsh .tmp/b1-t4-fillet/restore-state.ps1 baseline"
+  },
+  "artifacts": {
+    "baselineG2Corners": "evidence/b1-g2-t4-fillet-baseline-g2-corners.json",
+    "g2Corners": "evidence/b1-g2-t4-fillet-g2-corners.json",
+    "afterBypass": "evidence/b1-g2-t4-fillet-after-bypass-audit.json",
+    "validation": "evidence/b1-g2-t4-fillet-validation.json",
+    "probe": "evidence/b1-g2-t4-fillet-probe.json",
+    "stairsQa": "evidence/b1-g2-t4-fillet-stairs-qa.json",
+    "gateReport": "evidence/b1-g2-t4-fillet-gate-report.json",
+    "g2Check": "evidence/b1-g2-t4-fillet-g2-check.json"
+  },
+  "notes": [
+    "S3 golden added to scripts/audit-g2-corners.mjs: S3-post-g2-t4-fillet-8bf1613c, rows 13042, sMax 8857.009334686632, over30 0, maxStep 29.59 @ i11689/arc8015.75/src9061.1.",
+    "stepStats now tracks the true maximum over all eligible steps (maxEligibleDeg/maxEligibleI); summary.maxStepDeg is 29.59 (was 0 when no corner exceeded threshold). S0/S1/S2 goldens re-verified 21/21 after the change.",
+    "world-src/route-stations.json + docs/plans/B1-stations.md were regenerated by scripts/update-route-stations.mjs (fillet replay handles all 36 prescreenFix fillets); --check exit 0, 14/14 hard PASS, stations.mapping PASS restored.",
+    "No git used. No owner waiver requested: T4 no longer needs one. docs/gates/B1-waiver-request.md was NOT created.",
+    "Remaining G2 blockers: g2.minTurnRadius FAIL, g2.thresholdsSigned NOT_DONE, g2.selfIntersectionEndpoints NOT_DONE."
+  ]
+}

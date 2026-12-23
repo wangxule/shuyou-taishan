@@ -1,0 +1,400 @@
+{
+  "schemaVersion": "b1-g2-corners-1",
+  "generatedAt": "2026-12-19T10:40:03.453Z",
+  "readOnly": true,
+  "scope": "B1 G2 residue: single-step heading change >30 deg in the current full-profile (arc-length s), attributed to raw vs candidate windows; read-only audit (task-21)",
+  "inputs": {
+    "fullProfile": {
+      "path": "public/data/generated/full-profile.json",
+      "bytes": 1925013,
+      "sha256": "4e013c96c7c8668b518e7b4f55b1d2116587d8eaa3a62770abbf1ad302797896"
+    },
+    "decisions": {
+      "path": "world-src/decisions/data-repairs.json",
+      "bytes": 67476,
+      "sha256": "dbc7022259bb4bce3dcf8a8d90d243c47c7aed2acbbe6b0e237ddbca0bf5ed64"
+    },
+    "rawProfile": {
+      "path": "public/data/corridor/profile.json",
+      "bytes": 674343,
+      "sha256": "e3e1d6fdafa69f9e41789a08d5f1921c507648aa45709f08eeeca517564d220f"
+    },
+    "sourceMap": {
+      "path": ".tmp/b1-arc-reparam/baseline/public/data/generated/full-profile.json",
+      "bytes": 1504703,
+      "sha256": "163a0a6928c9ec45f6c255f6c007d604939036539a43fbb013c10fad512e5c71",
+      "rows": 11700,
+      "valid": true,
+      "note": "pre-arc-reparam full-profile: arrays.s = source-s; x/y/z must equal current rows (checked) | RECONSTRUCTED after fullStairBypasses: rows changed; source-s rebuilt from raw slices | fillet replay: 45 prescreenFix fullCurves replace their window source-s with n+1 uniform samples",
+      "reconstructed": true,
+      "reconstruction": {
+        "method": "pre-arc source-s with active fullStairBypasses windows replaced by the raw-profile s slice (those windows keep the raw rows; only x/z move)",
+        "windows": [
+          {
+            "id": "b1-8588-stairs-redrape",
+            "fromS": 8573.6,
+            "toS": 8658.4,
+            "oldRows": 86,
+            "rawRows": 492
+          },
+          {
+            "id": "b1-8682-stairs-requantize",
+            "fromS": 8660.8,
+            "toS": 8774.8,
+            "oldRows": 115,
+            "rawRows": 676
+          },
+          {
+            "id": "b1-8871-stairs-requantize",
+            "fromS": 8816.5,
+            "toS": 8939.1,
+            "oldRows": 124,
+            "rawRows": 500
+          }
+        ],
+        "filletReplay": [
+          {
+            "id": "b1-g2-fillet-t1-f01-c06-1875",
+            "fromS": 1874,
+            "toS": 1878.6,
+            "prescreenFix": "F01"
+          },
+          {
+            "id": "b1-g2-fillet-t1-f02-c06-1915",
+            "fromS": 1913.6,
+            "toS": 1916,
+            "prescreenFix": "F02"
+          },
+          {
+            "id": "b1-g2-fillet-t1-f03-c09-5625",
+            "fromS": 5604,
+            "toS": 5626,
+            "prescreenFix": "F03"
+          },
+          {
+            "id": "b1-g2-fillet-t1-f04-c12-6297",
+            "fromS": 6294,
+            "toS": 6302,
+            "prescreenFix": "F04"
+          },
+          {
+            "id": "b1-g2-fillet-t1-f05-c28-9095",
+            "fromS": 9093.1,
+            "toS": 9104.1,
+            "prescreenFix": "F05"
+          },
+          {
+            "id": "b1-g2-fillet-t1-f06-c30-9582",
+            "fromS": 9577.1,
+            "toS": 9583.1,
+            "prescreenFix": "F06"
+          },
+          {
+            "id": "b1-g2-fillet-t1-f07-c31-9758",
+            "fromS": 9757.1,
+            "toS": 9760.1,
+            "prescreenFix": "F07"
+          },
+          {
+            "id": "b1-g2-fillet-t1-f08-c32-9861",
+            "fromS": 9856.1,
+            "toS": 9865.1,
+            "prescreenFix": "F08"
+          },
+          {
+            "id": "b1-g2-fillet-t1-f09-c32-9895",
+            "fromS": 9894.1,
+            "toS": 9899.1,
+            "prescreenFix": "F09"
+          },
+          {
+            "id": "b1-g2-fillet-t2-f10-c01",
+            "fromS": 28,
+            "toS": 43,
+            "prescreenFix": "F10"
+          },
+          {
+            "id": "b1-g2-fillet-t2-f11-c02",
+            "fromS": 92,
+            "toS": 99,
+            "prescreenFix": "F11"
+          },
+          {
+            "id": "b1-g2-fillet-t2-f12-c03",
+            "fromS": 126,
+            "toS": 134,
+            "prescreenFix": "F12"
+          },
+          {
+            "id": "b1-g2-fillet-t2-f13-c04",
+            "fromS": 1428,
+            "toS": 1440,
+            "prescreenFix": "F13"
+          },
+          {
+            "id": "b1-g2-fillet-t2-f14-c07",
+            "fromS": 4444,
+            "toS": 4472,
+            "prescreenFix": "F14"
+          },
+          {
+            "id": "b1-g2-fillet-t2-f15-c10",
+            "fromS": 5771,
+            "toS": 5783,
+            "prescreenFix": "F15"
+          },
+          {
+            "id": "b1-g2-fillet-t2-f16-c11",
+            "fromS": 6075,
+            "toS": 6078,
+            "prescreenFix": "F16"
+          },
+          {
+            "id": "b1-g2-fillet-t2-f17-c13",
+            "fromS": 6338,
+            "toS": 6340,
+            "prescreenFix": "F17"
+          },
+          {
+            "id": "b1-g2-fillet-t2-f18-c14",
+            "fromS": 6461,
+            "toS": 6474,
+            "prescreenFix": "F18"
+          },
+          {
+            "id": "b1-g2-fillet-t2-f19-c16",
+            "fromS": 6619,
+            "toS": 6625,
+            "prescreenFix": "F19"
+          },
+          {
+            "id": "b1-g2-fillet-t2-f20-c17",
+            "fromS": 6733,
+            "toS": 6741,
+            "prescreenFix": "F20"
+          },
+          {
+            "id": "b1-g2-fillet-t2-f21-c18",
+            "fromS": 6801,
+            "toS": 6805,
+            "prescreenFix": "F21"
+          },
+          {
+            "id": "b1-g2-fillet-t2-f22-c19",
+            "fromS": 6836,
+            "toS": 6847,
+            "prescreenFix": "F22"
+          },
+          {
+            "id": "b1-g2-fillet-t2-f23-c22",
+            "fromS": 7272,
+            "toS": 7275,
+            "prescreenFix": "F23"
+          },
+          {
+            "id": "b1-g2-fillet-t2-f24-c23",
+            "fromS": 7305,
+            "toS": 7311,
+            "prescreenFix": "F24"
+          },
+          {
+            "id": "b1-g2-fillet-t2-f25-c25",
+            "fromS": 8121,
+            "toS": 8123,
+            "prescreenFix": "F25"
+          },
+          {
+            "id": "b1-g2-fillet-t2-f26-c26",
+            "fromS": 8945.1,
+            "toS": 8957.1,
+            "prescreenFix": "F26"
+          },
+          {
+            "id": "b1-g2-fillet-t2-f27-c27",
+            "fromS": 9015.1,
+            "toS": 9021.1,
+            "prescreenFix": "F27"
+          },
+          {
+            "id": "b1-g2-fillet-t2-f28-c29",
+            "fromS": 9510.1,
+            "toS": 9515.1,
+            "prescreenFix": "F28"
+          },
+          {
+            "id": "b1-g2-fillet-t2-f29-c33",
+            "fromS": 10271.1,
+            "toS": 10282.1,
+            "prescreenFix": "F29"
+          },
+          {
+            "id": "b1-g2-fillet-t3-f30-c05",
+            "fromS": 1796,
+            "toS": 1814,
+            "prescreenFix": "F30"
+          },
+          {
+            "id": "b1-g2-fillet-t3-f31-c15",
+            "fromS": 6534,
+            "toS": 6561,
+            "prescreenFix": "F31"
+          },
+          {
+            "id": "b1-g2-fillet-t3-f32-c20",
+            "fromS": 6983,
+            "toS": 7016,
+            "prescreenFix": "F32"
+          },
+          {
+            "id": "b1-g2-fillet-t3-f33-c08-rev2",
+            "fromS": 4649,
+            "toS": 4688,
+            "prescreenFix": "F33"
+          },
+          {
+            "id": "b1-g2-fillet-t4-f34-c01",
+            "fromS": 7138,
+            "toS": 7165,
+            "prescreenFix": "F34"
+          },
+          {
+            "id": "b1-g2-fillet-t4-f35-c02",
+            "fromS": 7417,
+            "toS": 7475,
+            "prescreenFix": "F35"
+          },
+          {
+            "id": "b1-g2-fillet-t4-f36-c03",
+            "fromS": 10381.1,
+            "toS": 10404.1,
+            "prescreenFix": "F36"
+          },
+          {
+            "id": "b1-g2-radius-01",
+            "fromS": 9850.1,
+            "toS": 9873.1,
+            "prescreenFix": "R01"
+          },
+          {
+            "id": "b1-g2-radius-02",
+            "fromS": 1873,
+            "toS": 1914.8,
+            "prescreenFix": "R02"
+          },
+          {
+            "id": "b1-g2-radius-03",
+            "fromS": 9887.1,
+            "toS": 9901.1,
+            "prescreenFix": "R03"
+          },
+          {
+            "id": "b1-g2-radius-04",
+            "fromS": 7281,
+            "toS": 7325,
+            "prescreenFix": "R04"
+          },
+          {
+            "id": "b1-g2-radius-05",
+            "fromS": 6547,
+            "toS": 6570,
+            "prescreenFix": "R05"
+          },
+          {
+            "id": "b1-g2-radius-06",
+            "fromS": 7004,
+            "toS": 7019,
+            "prescreenFix": "R06"
+          },
+          {
+            "id": "b1-g2-radius-07",
+            "fromS": 9012.1,
+            "toS": 9025.1,
+            "prescreenFix": "R07"
+          },
+          {
+            "id": "b1-g2-radius-08",
+            "fromS": 5584,
+            "toS": 5630,
+            "prescreenFix": "R08"
+          },
+          {
+            "id": "b1-g2-radius-09",
+            "fromS": 6443,
+            "toS": 6487,
+            "prescreenFix": "R09"
+          }
+        ]
+      }
+    }
+  },
+  "snapshot": {
+    "rows": 13042,
+    "sMax": 8821.601575,
+    "lengthM": 8821.601574565528,
+    "arcLength": {
+      "schemaVersion": "arc-length-1",
+      "definition": "s = cumulative horizontal (x,z) distance along the candidate centreline",
+      "sMax": 8821.601574565528,
+      "sourceSMax": 10412.2,
+      "zeroLengthSteps": 1633,
+      "rows": 13042,
+      "note": "candidate decision windows (fullBypasses/fullCurves/fullStairSmooths/fullStairBypasses fromS/toS) and stairSections source values are in the source-s domain; arrays.s / stairSections.fromM/toM in this file are arc length"
+    },
+    "sourceSMax": 10412.2
+  },
+  "definition": {
+    "stepAngle": "angle at row i between horizontal vectors (i-1 -> i) and (i -> i+1); same formula as scripts/audit-after-bypass.mjs badAngles",
+    "eligibleStep": "hPrev >= hmin && hNext >= hmin (0.05 m); excludes the 824 zero-length stair-riser repeats and their 90 deg artifacts",
+    "thresholdDeg": 30,
+    "hminM": 0.05,
+    "clusterGapM": 30,
+    "origin": "candidate-seam = row i-1, i or i+1 is inside an active decision window (source-s); candidate-interior = all three strictly inside one window; raw = none; source-s from pre-arc snapshot",
+    "rawRelation": "nearest raw-profile corner >threshold within +-3 source-s: same-as-raw (|d|<=0.5 deg) | reduced-from-raw (raw angle higher) | new"
+  },
+  "summary": {
+    "steps": 13041,
+    "hLt1e6": 1633,
+    "hLtHmin": 1633,
+    "eligibleSteps": 9774,
+    "overThreshold": 0,
+    "unfilteredOverThreshold": 3266,
+    "maxStepDeg": 29.59,
+    "maxStepAt": {
+      "i": 11689,
+      "arcS": 7985.399,
+      "sourceS": 9061.1
+    },
+    "byThreshold": {
+      ">30": 0,
+      ">40": 0,
+      ">45": 0,
+      ">50": 0,
+      ">60": 0,
+      ">70": 0,
+      ">80": 0
+    },
+    "origin": {
+      "raw": 0,
+      "candidate-seam": 0,
+      "candidate-interior": 0
+    },
+    "rawRelation": {
+      "same-as-raw": 0,
+      "reduced-from-raw": 0,
+      "new": 0,
+      "unknown": 0
+    },
+    "clusters": 0,
+    "seamClusters": [],
+    "rawProfile": {
+      "rows": 13042,
+      "sMax": 10412.2,
+      "overThreshold": 239,
+      "maxStepDeg": 179.43,
+      "maxAtSourceS": 10118.1
+    },
+    "windowsActive": 69
+  },
+  "clusters": [],
+  "corners": []
+}

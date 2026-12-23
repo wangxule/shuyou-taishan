@@ -1,0 +1,330 @@
+{
+  "schemaVersion": "b1-clear06-fix-1",
+  "generatedAt": "2026-12-19T09:12:15.837Z",
+  "author": "b1-fixer-high",
+  "task": "task-12",
+  "status": "candidate-only verification; B1 NOT passed; clear-06 cleared (312->0), 1 zone remains: clear-02 25 pts / 62.98 m (unchanged, NOT signed, untouched)",
+  "inputs": {
+    "baseline": {
+      "fullProfileSha256": "bfe802656399754f9caa3b4d21cd61fed8cba5ca1f5a9c7aa5fcd3d86d057cf0",
+      "dataRepairsSha256": "0055926819cb8f8de432664a9b9794870dbaf568712b0161e4a7e2cc2119cbcb",
+      "afterBypassAuditSha256": "1592909d6677285a5af9d4aadf7686954d37b6106bfba915a8f4d3f666b1ea22",
+      "worldV2Sha256": "1bf5362f027b97d71b4b552cf82f283c8bba01e234185f3241dd7f77c03f8878",
+      "worldV2ContentHash": "6f27c5137ccab1ed",
+      "probeFileSha256": "687f3db729edbc9db181a7354f1d616ec9bec719e1a14a63e6057ee2391c67fc",
+      "buildWorldSha256": "53879f4241708d39534261f9fd5210727046d86b1755c368d5f1cc110cb141c5"
+    },
+    "final": {
+      "fullProfileSha256": "269811809ac00c9a885a7f52d6c0ecdd73bf26b570bbd28f10da7b2b20960761",
+      "dataRepairsSha256": "da2b798169f6b52f5f45195abdc96084f94bf24bd59f6feb5cfccff8294760b1",
+      "afterBypassAuditSha256": "29a1d984663b4988ed18407c11a5248aac2d734ed6dfe526c1903fa408bd964b",
+      "worldV2Sha256": "52edce6f09e06b145a0103aa1ed1337bd55dd22ee5ec98acbfa2a15308436f03",
+      "worldV2ContentHash": "13b2de90e1084d6c",
+      "probeFileSha256": "9e49631875fa6b334db6b6019b50bbea65227ef820bc471eae42e51196a3158a",
+      "buildWorldSha256": "53879f4241708d39534261f9fd5210727046d86b1755c368d5f1cc110cb141c5"
+    }
+  },
+  "change": {
+    "candidateId": "b1-z18-v2-bezier-9931.1-10240.1-p24.1",
+    "fromS": 9931.1,
+    "toS": 10240.1,
+    "pull0": 24.1,
+    "pull1": 24.1,
+    "tangentMode": "geometric",
+    "type": "hermite-bezier",
+    "status": "candidate-pending-field-validation",
+    "confidence": "designed",
+    "supersededSpans": [
+      "b1-10022-hermite",
+      "b1-10117-arc5",
+      "b1-9974-zone17-18-bypass",
+      "b1-10076-zone18-bypass"
+    ],
+    "supersededSpanCount": 4,
+    "replacedWindow": "9931.1-10240.1 (310 rows before, 310 rows after; s array unchanged)",
+    "dataRepairsChangedOnly": true
+  },
+  "afterBypass": {
+    "baseline": {
+      "flagged": 337,
+      "zones": [
+        {
+          "s0": 3472,
+          "s1": 3476,
+          "rows": 25,
+          "maxExcessM": 62.98
+        },
+        {
+          "s0": 10016.1,
+          "s1": 10095.1,
+          "rows": 312,
+          "maxExcessM": 25.48
+        }
+      ]
+    },
+    "final": {
+      "flagged": 25,
+      "zones": [
+        {
+          "s0": 3472,
+          "s1": 3476,
+          "rows": 25,
+          "maxExcessM": 62.98
+        }
+      ]
+    },
+    "removedPointCount": 312,
+    "addedPointCount": 0,
+    "removedSRange": [
+      10016.1,
+      10095.1
+    ],
+    "clear06": {
+      "before": 312,
+      "after": 0
+    },
+    "clear01_03_04_05After": 0,
+    "remainingPointsIdenticalToBaseline": true,
+    "noNewZones": true,
+    "profileOutsideWindow": {
+      "comparedRows": 11390,
+      "changedRows": 0,
+      "candidateWindowRows": 310
+    }
+  },
+  "geometryG2": {
+    "fullProfile": {
+      "rows": 11700,
+      "sMax": 10412.2,
+      "candidateWindowRows": 310,
+      "candidateHorizontalLengthM": 74.5
+    },
+    "globalBefore": {
+      "maxStepDeg": 88.86,
+      "maxStepAtS": 7469,
+      "maxSlopeDeg": 36.49,
+      "maxSlopeAtS": 5803,
+      "stepsOver30": 85,
+      "stepsOver50": 0,
+      "zeroLengthSteps": 824
+    },
+    "globalAfter": {
+      "maxStepDeg": 88.86,
+      "maxStepAtS": 7469,
+      "maxSlopeDeg": 36.49,
+      "maxSlopeAtS": 5803,
+      "stepsOver30": 80,
+      "stepsOver50": 0,
+      "zeroLengthSteps": 824
+    },
+    "candidateWindowBefore": {
+      "maxStepDeg": 79.76,
+      "maxStepAtS": 10149.1,
+      "maxSlopeDeg": 20.02,
+      "maxSlopeAtS": 10038.1,
+      "stepsOver30": 5,
+      "stepsOver50": 0,
+      "zeroLengthSteps": 0
+    },
+    "candidateWindowAfter": {
+      "maxStepDeg": 0.3,
+      "maxStepAtS": 9933.1,
+      "maxSlopeDeg": 26.59,
+      "maxSlopeAtS": 9961.1,
+      "stepsOver30": 0,
+      "stepsOver50": 0,
+      "zeroLengthSteps": 0
+    },
+    "localWindow9900_10300Before": {
+      "maxStepDeg": 79.76,
+      "maxStepAtS": 10149.1,
+      "maxSlopeDeg": 20.02,
+      "maxSlopeAtS": 10038.1,
+      "stepsOver30": 7,
+      "stepsOver50": 0,
+      "zeroLengthSteps": 0
+    },
+    "localWindow9900_10300After": {
+      "maxStepDeg": 55.86,
+      "maxStepAtS": 10281.1,
+      "maxSlopeDeg": 26.59,
+      "maxSlopeAtS": 9961.1,
+      "stepsOver30": 2,
+      "stepsOver50": 0,
+      "zeroLengthSteps": 0
+    },
+    "boundaryAnglesDeg": {
+      "in": 0.15,
+      "out": 0.02
+    },
+    "arcLengthResample": {
+      "at1m": {
+        "stepM": 1,
+        "samples": 75,
+        "totalArcM": 74.5,
+        "maxStepDeg": 1.26,
+        "maxSlopeDeg": 26.59,
+        "minRadiusM": 45.4
+      },
+      "at05m": {
+        "stepM": 0.5,
+        "samples": 150,
+        "totalArcM": 74.5,
+        "maxStepDeg": 0.63,
+        "maxSlopeDeg": 26.59,
+        "minRadiusM": 45.2
+      }
+    },
+    "notes": [
+      "step-angle/slope metrics exclude zero-length (duplicated riser) steps; nzero=824 in full profile unchanged (same as baseline)",
+      "s is still not arc length (pre-existing F4 debt): candidate 9931.1->10240.1 = 309 s units but 74.5 m horizontal; not newly caused, noted in G2",
+      "local 9900-10300 after: maxStep 55.86deg at s10281.1 is pre-existing raw geometry outside the replaced window (candidate boundary is 10240.1)",
+      "candidate window before: maxStep 79.76deg at 10149.1 (from old arc5 chain); after: 0.3deg"
+    ]
+  },
+  "probe": {
+    "forward": {
+      "startS": 1,
+      "endS": 10412.1,
+      "reachedStopAt": true,
+      "stuck": false,
+      "stuckAtS": null,
+      "simulatedTicks": 250902,
+      "groundedTicks": 248521,
+      "ungroundedTicks": 2381,
+      "fallRespawns": 0
+    },
+    "reverse": {
+      "startS": 10412.1,
+      "endS": 1,
+      "reachedStopAt": true,
+      "stuck": false,
+      "stuckAtS": null,
+      "simulatedTicks": 239984,
+      "groundedTicks": 94027,
+      "ungroundedTicks": 145957,
+      "fallRespawns": 0
+    },
+    "consoleErrors": 0,
+    "pageErrors": 0,
+    "elapsedMs": 46048,
+    "ready": true,
+    "baselineProbe": {
+      "forward": {
+        "startS": 1,
+        "endS": 10412.1,
+        "reachedStopAt": true,
+        "stuck": false,
+        "stuckAtS": null,
+        "simulatedTicks": 255332,
+        "groundedTicks": 252907,
+        "ungroundedTicks": 2425,
+        "fallRespawns": 0
+      },
+      "reverse": {
+        "startS": 10412.1,
+        "endS": 1,
+        "reachedStopAt": true,
+        "stuck": false,
+        "stuckAtS": null,
+        "simulatedTicks": 244660,
+        "groundedTicks": 97220,
+        "ungroundedTicks": 147440,
+        "fallRespawns": 0
+      }
+    },
+    "repeat": {
+      "runs": 2,
+      "firstRunElapsedMs": 47918,
+      "secondRunElapsedMs": 46048,
+      "identicalMetrics": true,
+      "firstRunStartedAt": "2026-12-19T09:07:40.680Z",
+      "secondRunStartedAt": "2026-12-19T09:11:21.517Z"
+    }
+  },
+  "validator": {
+    "command": "npm run world:validate",
+    "pass": true,
+    "errors": 0,
+    "warnings": 320,
+    "contentHash": "13b2de90e1084d6c",
+    "routes": 3,
+    "cells": 80
+  },
+  "typecheck": {
+    "command": "npm run typecheck",
+    "pass": true,
+    "exitCode": 0
+  },
+  "checkE2e": {
+    "command": "npm run check:e2e",
+    "pass": true,
+    "exited": "CHECK-E2E: PASS"
+  },
+  "auditCulprits": {
+    "rerun": true,
+    "rerunSummary": {
+      "flagged": 25,
+      "zones": 1,
+      "distinctTopTriangles": 18
+    },
+    "attributionMatchesBaselineClear02": true,
+    "note": "Rerun confirmed the remaining 25 flags have exactly the same culprit attribution as baseline clear-02 (18 triangles, full-020, culprit s 4061-4070, deltaS 585.67-597.33, candidate ids unchanged). The script assigns zone ids positionally, so after clearing 4 zones it names the remaining 3472-3476 zone clear-01 and its hard-coded narrative template is stale; canonical after-bypass-culprits.json was therefore restored to the baseline 356 snapshot (sha d0af...), whose clear-02 block is the authoritative attribution. Rerun output kept at .tmp/fixer-high/after-bypass-culprits-rerun.json (do not cite its narrative fields).",
+    "rerunFile": ".tmp/fixer-high/after-bypass-culprits-rerun.json",
+    "canonicalFile": "world-src/route-audit/after-bypass-culprits.json",
+    "canonicalSha256": "d0afbdf96682a300da24923bf7ab92d8e7a29434aae30fee6e3fb8a92d3b1bae"
+  },
+  "assertions": {
+    "clear06Zero": true,
+    "afterBypass25Flagged1Zone": true,
+    "noNewFlags": true,
+    "removedExactly312Clear06Points": true,
+    "remaining25IdenticalToBaselineClear02": true,
+    "clear01_03_04_05Unaffected": true,
+    "profileOutsideWindowUnchanged": true,
+    "rowCountUnchanged": 11700,
+    "sMaxUnchanged": true,
+    "candidateWindowMaxStepAngleDeg": 0.3,
+    "candidateWindowMaxSlopeDeg": 26.59,
+    "boundaryAnglesDeg": {
+      "in": 0.15,
+      "out": 0.02
+    },
+    "globalMaxStepAngleUnchangedAt88_86": true,
+    "globalMaxSlopeUnchangedAt36_49": true,
+    "noStepOver50Deg": true,
+    "forwardReached": true,
+    "reverseReached": true,
+    "stuckFalse": true,
+    "fallRespawnsZero": true,
+    "consoleErrorsZero": true,
+    "pageErrorsZero": true,
+    "validatorPass": true,
+    "typecheckPass": true,
+    "checkE2ePass": true
+  },
+  "notes": [
+    "tangentMode geometric: after superseding the 4 old spans the 9931.1 and 10240.1 rows are raw rows. geometric uses curAt endpoints + adjacent current-profile row direction (0.65493,-0.75569)/(0.99980,-0.02000), giving boundary angles 0.15/0.02 deg. This beats tangentMode current stored tx/tz (boundary 0.26/0.02) and the analyst baseline-with-bypass tangent (0.56/0.02). It is the \"current endpoints tangent recompute\" the disposition doc asks for.",
+    "All four superseded ids now carry status \"superseded-by-b1-z18-v2-bezier-9931.1-10240.1-p24.1\" and supersededBy; only the new curve remains candidate-pending-field-validation in 9931.1-10240.1. Build-world itself was not modified for this task (b1-fixer-low geometric support already present).",
+    "G2 step angles/slopes exclude zero-length (duplicated riser) steps. Full-profile zero-length steps: 824 unchanged. Global nonzero max step 88.86 deg (at 7469) unchanged; >30deg 85->80; >50deg 0; max slope 36.49 deg unchanged. Candidate window 9931.1-10240.1: max step 79.76 -> 0.30 deg, max slope 20.02 -> 26.59 deg, boundary 0.15/0.02 deg. Arc-length resample at 1 m: max step 1.26 deg, min radius 45.4 m, max slope 26.59 deg (0.5 m: 0.63 deg, R 45.2 m).",
+    "Local 9900-10300 after: max step 55.86 deg at 10281.1 is pre-existing raw geometry outside the replaced window (candidate boundary is 10240.1; boundary out angle 0.02 deg). Before the change the same local window had max 79.76 deg at 10149.1 inside the replaced span.",
+    "s is still not arc length (pre-existing F4 debt): candidate 9931.1->10240.1 = 309 s units but 74.5 m horizontal. Not newly introduced; flagged in G2. s key/rows unchanged (11700 rows, sMax 10412.2).",
+    "clear-02 NOT touched: remaining 25 flags are exactly baseline clear-02 (s 3472-3476, max 62.98 m), identical fields. clear-01/03/04/05 remain absent (after-bypass 25 flagged / 1 zone). Only 310 rows in 9931.1-10240.1 changed; all other full-profile rows are identical.",
+    "audit-culprits rerun confirmed the remaining attribution numerically equals baseline clear-02, but its positional zone ids / narrative templates are not safe after zone count changes; canonical culprits file restored to baseline 356 snapshot (d0af...). See auditCulprits.note.",
+    "Probe was run twice against the rebuilt state (node tests/probe-full-route.mjs; elapsedMs 47918 then 46048, ~49 s wall each); both runs gave identical tick metrics: forward reached 10412.1 (250902 ticks), reverse reached 1 (239984 ticks), stuck=false, fallRespawns=0 both ways, consoleErrors=0, pageErrors=0. Baseline reverse was also mostly ungrounded (97220 grounded / 147440 ungrounded); after: 94027/145957 - same pre-existing reverse pattern, 0 falls.",
+    "candidate-pending-field-validation, confidence designed. B1 gate NOT passed. clear-02 still unresolved (see B1-overpass-disposition.md); no bridge/overpass signature claimed.",
+    "No git commands were used."
+  ],
+  "artifacts": [
+    "world-src/decisions/data-repairs.json",
+    "public/data/generated/full-profile.json",
+    "public/data/world.v2.json",
+    "world-src/route-audit/after-bypass-audit.json",
+    "evidence/b1-clear06-fix.json",
+    "evidence/b1-after-bypass-audit-clear06.json",
+    "evidence/b-full-route-probe-clear06.json",
+    "evidence/b-full-route-probe-clear06-bi.json",
+    "test-results/b-full-route-probe.json",
+    "test-results/world-v2-validation.json"
+  ]
+}

@@ -1,0 +1,365 @@
+{
+  "schemaVersion": "w10-research-sources-1",
+  "task": "task-120 · W10 泰山台阶数据联网研究",
+  "collectedAt": "2026-12-20",
+  "method": "web_search + web_fetch（2026-12-20，Asia/Shanghai）。摘录为原文片段（省略号表示截断）。部分页面为 JS 渲染/仅搜索索引可见（xuexi.cn），已在 access 标注；不能确认的数值不进入设计硬约束。",
+  "chosenDesignBasis": {
+    "eighteenPan": "1633 阶 = 慢十八 393 + 不紧不慢又十八 767 + 紧十八 473（泰山区志 + 景区管委会 + 多家媒体一致）",
+    "legTotals": "红门宫→中天门 2271 阶；中天门→南天门 3296 阶（含十八盘 1633）；南天门→玉皇顶 671 阶；三者合计 6238 阶（红门宫→玉皇顶，不含关帝庙→红门宫 128 阶）；含 128 阶时 6366 阶 = 岱庙→玉皇顶",
+    "rationale": "6366 有逐段台阶账单（学习强国/泰山景区通讯站 + 景区里程表）且 18 盘 1633 与方志精确一致；7683/7000余/7300余/6331/6666 等为无分段总述或不同起点/口径，仅作为总量边界参考。"
+  },
+  "sources": [
+    {
+      "id": "shandong-chorography-18pan",
+      "title": "十八盘｜泰山区志（1985—2000）｜泰山区地情库｜山东地情档案",
+      "publisher": "山东省情资料库（山东地情档案）",
+      "date": null,
+      "url": "https://shandong-chorography.org/database/c91/section/1/article/926/",
+      "access": "web_fetch 200, 全文可读",
+      "confidence": "high",
+      "facts": [
+        "十八盘自开山始至南天门止，又分称三个十八盘：自开山至龙门坊一段称“慢十八盘”，台阶393级；自龙门坊到升仙坊称“不紧不慢十八盘”，台阶767级；自升仙坊至南天门一段为“紧十八盘”，台阶473级；共石阶1633级，约0.8公里。"
+      ],
+      "usedFor": [
+        "十八盘 3 区阶数（393/767/473/1633）",
+        "十八盘约 0.8 km",
+        "当前 full-profile 十八盘 609.4m 的偏差对照"
+      ]
+    },
+    {
+      "id": "tsgw-2021-tiaoshangong",
+      "title": "中国之声：听见，最后的挑山工｜泰山风景名胜区管理委员会转载",
+      "publisher": "泰山风景名胜区管理委员会",
+      "date": "2021-12-28",
+      "url": "http://tsgw.taian.gov.cn/art/2021/12/28/art_198376_10290515.html",
+      "access": "web_fetch 200, 全文可读",
+      "confidence": "high",
+      "facts": [
+        "五松亭是王荣泉挑山途中第一次歇脚的地方，再启程，就是十八盘。虽然路程只有800米，1633个台阶，却需要耗费一个半小时才能登顶。"
+      ],
+      "usedFor": [
+        "官方站 1633 阶 / 800 m 口径",
+        "十八盘段阶数依据"
+      ]
+    },
+    {
+      "id": "tsgw-2019-hongmen-route",
+      "title": "红门游览路：最经典的登山线路",
+      "publisher": "泰山风景名胜区管理委员会（旅游线路）",
+      "date": "2019-04-28",
+      "url": "https://tsgw.taian.gov.cn/art/2019/4/28/art_198322_5665476.html",
+      "access": "web_fetch 200, 全文可读",
+      "confidence": "high",
+      "facts": [
+        "泰山中路游览线…全程9.5公里，盘道7000余级，其间几无平路。",
+        "主要景点：（岱庙——岱宗坊——）红门宫——万仙楼（进山购票处）——斗母宫——经石峪——壶天阁——回马岭——中天门——快活三里——云步桥——五大夫松——十八盘——南天门——天街——碧霞祠——唐摩崖——五岳独尊——玉皇顶——拱北石",
+        "由红门步行至岱顶，约需4--6小时；也可把岱庙作为登山的起点"
+      ],
+      "usedFor": [
+        "官方路线顺序 ↔ current 26 station s 序",
+        "全程 9.5 km（current 0→玉皇顶 9521.7 m = 9.52 km ✓）",
+        "“7000余级/几无平路”官方总述口径"
+      ]
+    },
+    {
+      "id": "tsgw-2026-en-hongmen",
+      "title": "Hongmen Route: The Most Classic Climbing Route",
+      "publisher": "泰山风景名胜区管理委员会 / Taishan UNESCO Global Geopark",
+      "date": "2026-03-25",
+      "url": "https://tsgw.taian.gov.cn/art/2026/3/25/art_366040_10321190.html",
+      "access": "web_fetch 200, 全文可读",
+      "confidence": "high",
+      "facts": [
+        "Stretching 9.5 kilometers, the route features more than 7,000 stone steps with almost no flat sections along the way."
+      ],
+      "usedFor": [
+        "官方英文站同口径 9.5 km / 7000+ steps",
+        "总量上界参考"
+      ]
+    },
+    {
+      "id": "xuexi-taishan-stairs-2021",
+      "title": "百科知识｜从泰山红门到岱顶有多少台阶",
+      "publisher": "学习强国 山东学习平台（来源：泰安市泰山景区通讯站；作者 史逸新，泰安市泰山景区管委会彩石溪管理区）",
+      "date": "2021-12-29",
+      "url": "https://article.xuexi.cn/articles/index.html?art_id=15009364934932869604&cdn=https%3A%2F%2Fregion-shandong-resource",
+      "access": "页面正文 JS 渲染，web_fetch 仅得壳；下列事实取自 web_search 返回的正文摘录（含 URL #1），未逐字二次核对页面",
+      "confidence": "high (署名泰山景区通讯站)",
+      "facts": [
+        "我们可以将整个路程大致分为三段：分别是红门到中天门，中天门到南天门，南天门到岱顶。",
+        "从红门到经石峪共有台阶673阶，从经石峪到壶天阁有台阶748阶，从壶天阁到中天门有台阶978阶，第一段路程总共有台阶2399阶。",
+        "从南天门到碧霞祠有台阶324阶，碧霞祠到唐摩崖有台阶96阶，唐摩崖到玉皇顶有台阶251阶，第三段路程总共有台阶671阶。",
+        "综上所述，所以从红门到岱顶总共有台阶6366阶。"
+      ],
+      "usedFor": [
+        "红门→中天门 2399（含 关帝庙→红门宫 128: 2399−128=2271）",
+        "经石峪→壶天阁 748、壶天阁→中天门 978",
+        "南天门→碧霞祠 324、碧霞祠→唐摩崖 96、唐摩崖→玉皇顶 251 → 671",
+        "总 6366"
+      ]
+    },
+    {
+      "id": "ql1d-2024-stairs",
+      "title": "登泰山，有多少个台阶，说法不一",
+      "publisher": "齐鲁晚报·齐鲁壹点",
+      "date": "2024-10-19",
+      "author": "戚中仁",
+      "url": "https://ql1d.com/general/24943251.html",
+      "access": "web_fetch 200, 正文可读",
+      "confidence": "medium",
+      "facts": [
+        "1.按红门游览路这条最经典的登山线路来算，全程盘道有7863级台阶。",
+        "2.从岱庙至中天门是2399个台阶，从中天门至玉皇顶是3967个台阶，所以从岱庙至玉皇顶总共是6366个台阶。",
+        "另外，从中天门到南天门的台阶数也有单独的统计，大约有3296个台阶。而从南天门到玉皇顶大约有740个台阶。",
+        "泰山台阶数虽说法不一…"
+      ],
+      "usedFor": [
+        "“说法不一”的直接证据",
+        "中天门→南天门 3296 的独立佐证",
+        "7863 总量变体",
+        "6366 总量变体"
+      ]
+    },
+    {
+      "id": "intotaishan-mileage",
+      "title": "泰山登山里程、登山台阶、海拔高度一览表",
+      "publisher": "intotaishan.com（泰山旅游资讯站）",
+      "date": null,
+      "url": "http://www.intotaishan.com/html/2006/1008/201.html",
+      "access": "web_fetch（GBK 页面，后用 PowerShell GBK 解码 + 正则抽表）；全文表格可读",
+      "confidence": "medium (第三方转录，内部有矛盾)",
+      "facts": [
+        "第一段（岱庙后载门→中天门）小计 2399 阶 / 5484.4 m：关帝庙至红门宫 128；红门宫至万仙楼 61；万仙楼至烈士碑 40；烈士碑至斗母宫 236；斗母宫至经石峪路口 208；经石峪路口至东西桥 163；东西桥至泰安纪念碑 273；泰安纪念碑至四槐树 91；四槐树至壶天阁 221；壶天阁至药王殿 283；药王殿至步天桥 35；步天桥至中天门 660。",
+        "第二段（中天门→玉皇顶）小计 3967 阶 / 3454.3 m：中天门至公路南首 65；公路南首至北首 0（264 m）；公路北首至斩云剑 207；斩云剑至云步桥 263；云步桥至五松亭 154；五松亭至朝阳洞 385；朝阳洞至对松亭 579；对松亭至龙门坊 462；龙门坊至昇仙坊 701；昇仙坊至南天门 480；南天门至碧霞祠 324；碧霞祠至唐摩崖 96；唐摩崖至青帝宫 82；青帝宫至玉皇顶 169。",
+        "合计 6366 阶 / 8938.7 m。"
+      ],
+      "usedFor": [
+        "分段阶数/距离/海拔的唯一下钻表（设计参照）",
+        "红门宫→中天门 2271 的组成",
+        "证明 3296 = 中天门→南天门（65+207+263+154+385+579+462+701+480）"
+      ],
+      "caveats": [
+        "“十八盘”三段表值 462+701+480=1643，与方志 1633 不一致（差 10 阶）；采用方志 1633。",
+        "“龙门坊至昇仙坊 701 阶 / 150 m” 的 run 仅 0.21 m，不可作为几何依据。",
+        "“中天门→玉皇顶 3967” 里 671 属南天门之后；其余 3296 = 中天门→南天门。"
+      ]
+    },
+    {
+      "id": "zhihu-2021-nantianmen",
+      "title": "泰山冷知识：南天门到玉皇顶距离多少米？多少台阶？你都知道吗？",
+      "publisher": "知乎专栏（乐淘淘6789）",
+      "date": null,
+      "url": "https://zhuanlan.zhihu.com/p/381346112",
+      "access": "web_search 摘要（页面可能需要登录）",
+      "confidence": "medium",
+      "facts": [
+        "从南天门到玉皇顶有台阶671个，总计距离为870米，其中南天门到碧霞祠540米，碧霞祠到玉皇顶330米。",
+        "从南天门到碧霞祠需要攀爬324个台阶。"
+      ],
+      "usedFor": [
+        "南天门→玉皇顶 671 / 870m 的独立复核",
+        "南天门→碧霞祠 324"
+      ]
+    },
+    {
+      "id": "targ-2025-7863",
+      "title": "6条进山线路为游客提供多样化选择（泰安日报多媒体数字报刊，2025-01-24）",
+      "publisher": "泰安日报",
+      "date": "2025-01-24",
+      "url": "http://222.132.157.151:9988/html/2025-01/24/content_3824450.htm",
+      "access": "web_search 摘要",
+      "confidence": "medium",
+      "facts": [
+        "从红门游客中心徒步登山最经典。该线路全程9.5公里，有7863级台阶，是泰山人文自然景观最集中的线路…"
+      ],
+      "usedFor": [
+        "7863 总量变体（2025 年报道）",
+        "说明总量仍在 7000+ 量级"
+      ]
+    },
+    {
+      "id": "cnr-2017-marathon",
+      "title": "58分10秒! 第31届泰山国际登山比赛冠军产生",
+      "publisher": "央广网山东频道",
+      "date": "2017-09-07",
+      "url": "http://www.cnr.cn/sd/gd/20170907/t20170907_523939463.shtml",
+      "access": "web_search 摘要",
+      "confidence": "medium",
+      "facts": [
+        "这次国际登山比赛以泰山岱庙北门为起点，经红门上山，终点为玉皇顶，全程约8.9公里，共7300多个台阶。"
+      ],
+      "usedFor": [
+        "7300+ 总量变体 / 8.9km 线路",
+        "说明“不同起止点/计价口径”会差 10% 左右"
+      ]
+    },
+    {
+      "id": "dzwww-2026-robot",
+      "title": "前半程地势平缓 后半程海拔抬升明显 机器人登泰山考验“耐力与节奏”",
+      "publisher": "大众网 / 齐鲁晚报",
+      "date": "2026-09-10",
+      "url": "https://hb.dzwww.com/p/p7uqBzYFia.html",
+      "access": "web_search 摘要",
+      "confidence": "medium",
+      "facts": [
+        "挑战赛段（壶天阁至中天门）全长约0.6公里、台阶1000余级，海拔从约660米攀升至840米，山势起伏加剧、盘道回环曲折，整体难度显著提升。",
+        "其中回马岭区段相传为宋真宗回马处，至此峰回路转、山势陡峭…"
+      ],
+      "usedFor": [
+        "壶天阁→中天门 0.6km / 1000余级 / 660→840m",
+        "校验 current 壶天阁 5447.9→中天门 6016.7 = 568.8m / 664.97→838.81m ✓"
+      ]
+    },
+    {
+      "id": "sohu-kuaihuo-sanli",
+      "title": "这里，是泰山登山盘道上的一段平坦土路",
+      "publisher": "搜狐（泰山晚报/泰安日报社）",
+      "date": null,
+      "url": "https://www.sohu.com/a/258890752_729426",
+      "access": "web_search 摘要",
+      "confidence": "medium",
+      "facts": [
+        "快活三里是一段平坦的土路，位于中天门区域…过了石坊是一处平坦的土路，这处路段就是快活三里。",
+        "而快活三里说是有三里，但大约有180米左右的长度。"
+      ],
+      "usedFor": [
+        "快活三里 平路存在 + 约 180 m 的量级（current 中天门→快活三里 555.9m @0.22% 偏长）",
+        "平路保留依据"
+      ]
+    },
+    {
+      "id": "ctrip-tianjie",
+      "title": "泰安天街景点介绍（携程攻略）",
+      "publisher": "携程",
+      "date": null,
+      "url": "https://you.ctrip.com/sight/taishan6/5148-dianping156102407.html",
+      "access": "web_search 摘要",
+      "confidence": "medium",
+      "facts": [
+        "天街，顾名思义就是天上的街市。天街位于岱顶，西起南天门，东止碧霞祠，全长0.6公里。"
+      ],
+      "usedFor": [
+        "天街 0.6 km → current 南天门→碧霞祠 656m ✓",
+        "天街平路/缓坡定位"
+      ]
+    },
+    {
+      "id": "guancha-6331",
+      "title": "泰山全程有6331级台阶，52层楼大约1144级台阶，这样算1.5小时能上下一趟",
+      "publisher": "观察者网用户（user.guancha.cn）",
+      "date": null,
+      "url": "https://user.guancha.cn/main/content?id=569988",
+      "access": "web_search 摘要",
+      "confidence": "low",
+      "facts": [
+        "全山从红门开始计算至玉皇顶共有约6331级台阶。"
+      ],
+      "usedFor": [
+        "6331 总量变体（列入 conflicting counts，不作为设计依据）"
+      ]
+    },
+    {
+      "id": "baike-taishanyouqu",
+      "title": "泰山幽区（百度百科）",
+      "publisher": "百度百科",
+      "date": null,
+      "url": "https://baike.baidu.com/item/泰山幽区",
+      "access": "web_search 摘要",
+      "confidence": "low",
+      "facts": [
+        "该区域自登山盘路起始点一天门经中天门至南天门，全长5.5公里，几乎全部为盘路，共有6290级台阶。",
+        "十八盘是登山盘路中最陡峭最险要的一段，共有1827级石阶。",
+        "关于线路全长和台阶数，存在多种说法，主要有全长5.5公里、盘道6290级；…以及全长9.5公里、盘道7000余级等不同记载。"
+      ],
+      "usedFor": [
+        "“说法不一”的百科综述证据",
+        "6290/1827 低置信变体，不采用"
+      ]
+    },
+    {
+      "id": "el-wikipedia-taishan",
+      "title": "Όρος Τάι — Βικιπαίδεια（Mount Tai — Greek Wikipedia）",
+      "publisher": "Greek Wikipedia",
+      "date": null,
+      "url": "https://el.wikipedia.org/wiki/%CE%8C%CF%81%CE%BF%CF%82_%CE%A4%CE%AC%CE%B9",
+      "access": "web_search 摘要",
+      "confidence": "low",
+      "facts": [
+        "Από την κόκκινη πύλη στους πρόποδες του βουνού ως τη Νότια Πύλη του Ουρανού στην κορυφή υπάρχουν περίπου 6.660 πέτρινα σκαλοπάτια…（红门→南天门 约 6660 级石阶）"
+      ],
+      "usedFor": [
+        "6666/6660 旧说变体（未采纳为设计依据）"
+      ]
+    }
+  ],
+  "countVariants": [
+    {
+      "value": 6366,
+      "scope": "岱庙→玉皇顶（分段合计 2399+3967 / 红门宫→玉皇顶 6238）",
+      "sources": [
+        "xuexi-taishan-stairs-2021",
+        "ql1d-2024-stairs",
+        "intotaishan-mileage"
+      ],
+      "confidence": "chosen-design-basis"
+    },
+    {
+      "value": 7863,
+      "scope": "红门游览路全程（起点未细分，现代媒体）",
+      "sources": [
+        "ql1d-2024-stairs",
+        "targ-2025-7863"
+      ],
+      "confidence": "aggregate-only"
+    },
+    {
+      "value": "7000+",
+      "scope": "官方总述（2019 中文 / 2026 英文，9.5km）",
+      "sources": [
+        "tsgw-2019-hongmen-route",
+        "tsgw-2026-en-hongmen"
+      ],
+      "confidence": "official-aggregate"
+    },
+    {
+      "value": "7300+",
+      "scope": "岱庙北门→红门→玉皇顶 约8.9km（登山比赛）",
+      "sources": [
+        "cnr-2017-marathon"
+      ],
+      "confidence": "event-route"
+    },
+    {
+      "value": 6331,
+      "scope": "红门→玉皇顶",
+      "sources": [
+        "guancha-6331"
+      ],
+      "confidence": "low-user-content"
+    },
+    {
+      "value": 6290,
+      "scope": "一天门→中天门→南天门 5.5km",
+      "sources": [
+        "baike-taishanyouqu"
+      ],
+      "confidence": "low"
+    },
+    {
+      "value": 6666,
+      "scope": "常见旧说 / 外语维基 6660（红门→南天门）",
+      "sources": [
+        "el-wikipedia-taishan"
+      ],
+      "confidence": "legacy-lore"
+    }
+  ],
+  "conflicts": [
+    "总量从 6290 到 7863 不等：起点（红门/红门宫/岱庙/红门游客中心）、是否含岱庙段与支线、是否计入下山/复算台阶、不同年份修缮改线都会改变数字。",
+    "同一篇齐鲁晚报文章同时写 7863 与 6366，自证“说法不一”。",
+    "里程表的十八盘三段合计 1643（462+701+480）≠ 方志 1633；以方志 1633 为准。",
+    "里程表 elevation 与当前 full-profile 不完全一致：中天门 840≈838.8 ✓；南天门 1420 vs 1407（−13 m）；玉皇顶 1524 vs 1532.6（+8.6 m）；红门宫 250 vs 243.5（−6.5 m）；万仙楼 270 vs 295（+25 m）。只把“阶数分布 + 大段总量”当设计依据，不把表里的海拔当测绘值。",
+    "“十八盘近 400 m 垂直高差” 的说法 > 当前实测 十八盘段 Δy 241.7 m（对松山 1120→南天门 1407 = 287 m）；不据此改高程。",
+    "当前十八盘 arc 长 609.4 m < 方志/官微 “约 800 m”（−24%）：current 十八盘在历史 fullStairBypasses 重排后压短；若按“800m”反推 run 会失真，验收以 current s 为基准。"
+  ]
+}

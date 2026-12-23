@@ -1,0 +1,2074 @@
+{
+  "schemaVersion": "b-full-route-probe-2",
+  "probeVersion": "2.0.0",
+  "probeScriptSha256": "0d590bdbb11f90c26b14b7cb02be5705b3945f564c7de533d177d13a265648a1",
+  "generatedAt": "2026-12-22T11:14:12.822Z",
+  "startedAt": "2026-12-22T11:11:55.896Z",
+  "readyAt": "2026-12-22T11:12:03.866Z",
+  "finishedAt": "2026-12-22T11:14:12.822Z",
+  "elapsedMs": 128956,
+  "totalElapsedMs": 136926,
+  "baseUrl": "http://127.0.0.1:4195",
+  "routeId": "full",
+  "route": {
+    "id": "full",
+    "title": "泰山御道 · 全路线 QA 探针",
+    "kind": "corridor-full-probe",
+    "sMin": 0,
+    "sMax": 9887.018595794769,
+    "cellCount": 66,
+    "guideUrl": "generated/full-profile.json",
+    "guideSchemaVersion": "full-profile-candidate-1"
+  },
+  "worldContentHash": "4997064cd74b8e0d",
+  "worldV2Sha256": "e3bb50e0d4cd00361419b9d9ebe7bcccb50e6115d10815655b8cf6140a5846a3",
+  "guideSha256": "2ad6f730da7c47ac",
+  "guideFileSha256": "2ad6f730da7c47acd60d9c71b2e78f45b7c91f717ffee3d4204a6ef395ac59cd",
+  "stopAt": {
+    "forward": 9886.318595794768,
+    "reverse": 284,
+    "forwardBackoffS": 0.7,
+    "courtyardStartS": 284
+  },
+  "courtyardStartS": 284,
+  "binding": {
+    "schemaVersion": "b1-evidence-binding-1",
+    "capturedAt": "2026-12-22T11:14:12.808Z",
+    "stableDuringProbe": true,
+    "ok": true,
+    "before": {
+      "capturedAt": "2026-12-22T11:11:55.897Z",
+      "routeId": "full",
+      "worldContentHash": "4997064cd74b8e0d",
+      "worldV2Sha256": "e3bb50e0d4cd00361419b9d9ebe7bcccb50e6115d10815655b8cf6140a5846a3",
+      "guideSha256": "2ad6f730da7c47ac",
+      "guideFileSha256": "2ad6f730da7c47acd60d9c71b2e78f45b7c91f717ffee3d4204a6ef395ac59cd"
+    },
+    "after": {
+      "capturedAt": "2026-12-22T11:14:12.808Z",
+      "routeId": "full",
+      "worldContentHash": "4997064cd74b8e0d",
+      "worldV2Sha256": "e3bb50e0d4cd00361419b9d9ebe7bcccb50e6115d10815655b8cf6140a5846a3",
+      "guideSha256": "2ad6f730da7c47ac",
+      "guideFileSha256": "2ad6f730da7c47acd60d9c71b2e78f45b7c91f717ffee3d4204a6ef395ac59cd"
+    },
+    "served": {
+      "checked": true,
+      "httpStatus": 200,
+      "contentHash": "4997064cd74b8e0d",
+      "recomputed": "4997064cd74b8e0d",
+      "selfConsistent": true,
+      "routeId": "full",
+      "routeMaxS": 9887.018595794769,
+      "courtyardSMax": 284,
+      "routeGuideSha256": "2ad6f730da7c47ac",
+      "guideUrl": "generated/full-profile.json",
+      "matchesDisk": true,
+      "matchesInitialState": true
+    },
+    "world": {
+      "path": "public/data/world.v2.json",
+      "bytes": 818912,
+      "sha256": "e3bb50e0d4cd00361419b9d9ebe7bcccb50e6115d10815655b8cf6140a5846a3",
+      "contentHash": "4997064cd74b8e0d",
+      "contentHashRecomputed": "4997064cd74b8e0d",
+      "contentHashSelfConsistent": true,
+      "worldId": "shuyou-taishan",
+      "generatedAt": "2026-12-22T10:40:17.561Z",
+      "generatedBy": "scripts/build-world-v4.mjs (W31 task-148) + world-src/spatial/spatial-graph.json",
+      "routeCount": 3
+    },
+    "guide": {
+      "path": "public/data/generated/full-profile.json",
+      "url": "generated/full-profile.json",
+      "schemaVersion": "full-profile-candidate-1",
+      "sha256": "2ad6f730da7c47ac",
+      "fileSha256": "2ad6f730da7c47acd60d9c71b2e78f45b7c91f717ffee3d4204a6ef395ac59cd",
+      "bytes": 3712988,
+      "recordBytes": 3712988
+    },
+    "route": {
+      "id": "full",
+      "title": "泰山御道 · 全路线 QA 探针",
+      "kind": "corridor-full-probe",
+      "sMin": 0,
+      "sMax": 9887.018595794769,
+      "cellCount": 66
+    }
+  },
+  "ready": true,
+  "initialState": {
+    "zone": "full",
+    "s": 0,
+    "screen": "title",
+    "stats": {
+      "zone": "full",
+      "startedAt": "2026-12-22T11:12:01.884Z",
+      "fetchMs": 37.4,
+      "glbLoadMs": 0,
+      "physicsMs": 341.1,
+      "totalMs": 383.2,
+      "glbBytes": 0,
+      "colliderBytes": 4652074,
+      "glbTriangles": 0,
+      "glbMeshes": 0,
+      "colliderBodies": 116,
+      "groundTriangles": 0,
+      "colliderProxies": 116,
+      "collisionDocBytes": 4652074,
+      "notes": [
+        "B3: WorldStreamer v2 route runtime (default for all routes) — anchor-window prefetch, gate-first layer order, maxConcurrent=2, abort/retry/backoff, byte budgets.",
+        "B3/B4: route.streaming.requiredLayers = [\"gameplay\",\"collision\",\"navigation\"]; navigation is a required gate layer (nav-cell-v1 blocks, loader registered).",
+        "B4: navigation gate = verified nav-cell-v1 per-cell blocks (bytes/sha256 checked); cross-cell portal edges live in route.navigation.manifest (loadNavigationManifest).",
+        "B2: collision is instantiated from collider-proxy-v1 documents (one static Havok shape per proxy, filter masks applied); guide is navigation only."
+      ]
+    },
+    "routeMaxS": 9887.018595794769
+  },
+  "sim": {
+    "ok": true,
+    "reachedStopAt": true,
+    "startS": 284.3,
+    "endS": 9886.92,
+    "simulatedTicks": 273934,
+    "groundedTicks": 273695,
+    "ungroundedTicks": 239,
+    "fallRespawns": 0,
+    "stuck": false,
+    "stuckAtS": null,
+    "traceTail": [
+      {
+        "tick": 272160,
+        "t": 4536,
+        "s": 9820.6,
+        "x": -1760.691,
+        "y": 1533.25,
+        "z": -6830.66,
+        "lateral": 0.002,
+        "grounded": true,
+        "speed": 2.2,
+        "cell": "full-064"
+      },
+      {
+        "tick": 272220,
+        "t": 4537,
+        "s": 9823.59,
+        "x": -1758.677,
+        "y": 1533.32,
+        "z": -6829.779,
+        "lateral": 0.001,
+        "grounded": true,
+        "speed": 2.2,
+        "cell": "full-064"
+      },
+      {
+        "tick": 272280,
+        "t": 4538,
+        "s": 9825.59,
+        "x": -1756.663,
+        "y": 1533.38,
+        "z": -6828.898,
+        "lateral": 0.001,
+        "grounded": true,
+        "speed": 2.2,
+        "cell": "full-064"
+      },
+      {
+        "tick": 272340,
+        "t": 4539,
+        "s": 9827.57,
+        "x": -1754.647,
+        "y": 1533.44,
+        "z": -6828.021,
+        "lateral": -0.007,
+        "grounded": true,
+        "speed": 2.2,
+        "cell": "full-064"
+      },
+      {
+        "tick": 272400,
+        "t": 4540,
+        "s": 9829.57,
+        "x": -1752.61,
+        "y": 1533.5,
+        "z": -6827.196,
+        "lateral": -0.022,
+        "grounded": true,
+        "speed": 2.2,
+        "cell": "full-064"
+      },
+      {
+        "tick": 272460,
+        "t": 4541,
+        "s": 9831.57,
+        "x": -1750.553,
+        "y": 1533.56,
+        "z": -6826.418,
+        "lateral": -0.005,
+        "grounded": true,
+        "speed": 2.2,
+        "cell": "full-064"
+      },
+      {
+        "tick": 272520,
+        "t": 4542,
+        "s": 9834.57,
+        "x": -1748.493,
+        "y": 1533.61,
+        "z": -6825.65,
+        "lateral": -0.001,
+        "grounded": true,
+        "speed": 2.2,
+        "cell": "full-064"
+      },
+      {
+        "tick": 272580,
+        "t": 4543,
+        "s": 9836.58,
+        "x": -1746.433,
+        "y": 1533.66,
+        "z": -6824.882,
+        "lateral": 0,
+        "grounded": true,
+        "speed": 2.2,
+        "cell": "full-064"
+      },
+      {
+        "tick": 272640,
+        "t": 4544,
+        "s": 9838.57,
+        "x": -1744.372,
+        "y": 1533.72,
+        "z": -6824.118,
+        "lateral": 0.003,
+        "grounded": true,
+        "speed": 2.2,
+        "cell": "full-064"
+      },
+      {
+        "tick": 272700,
+        "t": 4545,
+        "s": 9840.58,
+        "x": -1742.251,
+        "y": 1533.77,
+        "z": -6823.562,
+        "lateral": -0.192,
+        "grounded": true,
+        "speed": 2.2,
+        "cell": "full-064"
+      },
+      {
+        "tick": 272760,
+        "t": 4546,
+        "s": 9843.56,
+        "x": -1740.057,
+        "y": 1533.81,
+        "z": -6823.505,
+        "lateral": -0.061,
+        "grounded": true,
+        "speed": 2.2,
+        "cell": "full-064"
+      },
+      {
+        "tick": 272820,
+        "t": 4547,
+        "s": 9845.57,
+        "x": -1737.864,
+        "y": 1533.82,
+        "z": -6823.68,
+        "lateral": -0.017,
+        "grounded": true,
+        "speed": 2.2,
+        "cell": "full-064"
+      },
+      {
+        "tick": 272880,
+        "t": 4548,
+        "s": 9847.58,
+        "x": -1735.675,
+        "y": 1533.84,
+        "z": -6823.894,
+        "lateral": -0.001,
+        "grounded": true,
+        "speed": 2.2,
+        "cell": "full-064"
+      },
+      {
+        "tick": 272940,
+        "t": 4549,
+        "s": 9849.59,
+        "x": -1733.486,
+        "y": 1533.86,
+        "z": -6824.117,
+        "lateral": -0.004,
+        "grounded": true,
+        "speed": 2.2,
+        "cell": "full-064"
+      },
+      {
+        "tick": 273000,
+        "t": 4550,
+        "s": 9851.6,
+        "x": -1731.298,
+        "y": 1533.88,
+        "z": -6824.343,
+        "lateral": -0.002,
+        "grounded": true,
+        "speed": 2.2,
+        "cell": "full-064"
+      },
+      {
+        "tick": 273060,
+        "t": 4551,
+        "s": 9854.62,
+        "x": -1729.11,
+        "y": 1533.89,
+        "z": -6824.568,
+        "lateral": 0.002,
+        "grounded": true,
+        "speed": 2.2,
+        "cell": "full-065"
+      },
+      {
+        "tick": 273120,
+        "t": 4552,
+        "s": 9856.62,
+        "x": -1726.921,
+        "y": 1533.91,
+        "z": -6824.79,
+        "lateral": -0.001,
+        "grounded": true,
+        "speed": 2.2,
+        "cell": "full-065"
+      },
+      {
+        "tick": 273180,
+        "t": 4553,
+        "s": 9858.61,
+        "x": -1724.733,
+        "y": 1533.92,
+        "z": -6825.017,
+        "lateral": 0.004,
+        "grounded": true,
+        "speed": 2.2,
+        "cell": "full-065"
+      },
+      {
+        "tick": 273240,
+        "t": 4554,
+        "s": 9860.61,
+        "x": -1722.545,
+        "y": 1533.95,
+        "z": -6825.242,
+        "lateral": -0.002,
+        "grounded": true,
+        "speed": 2.2,
+        "cell": "full-065"
+      },
+      {
+        "tick": 273300,
+        "t": 4555,
+        "s": 9862.6,
+        "x": -1720.358,
+        "y": 1533.96,
+        "z": -6825.479,
+        "lateral": -0.006,
+        "grounded": true,
+        "speed": 2.2,
+        "cell": "full-065"
+      },
+      {
+        "tick": 273360,
+        "t": 4556,
+        "s": 9864.84,
+        "x": -1718.186,
+        "y": 1533.97,
+        "z": -6825.824,
+        "lateral": -0.077,
+        "grounded": true,
+        "speed": 2.2,
+        "cell": "full-065"
+      },
+      {
+        "tick": 273420,
+        "t": 4557,
+        "s": 9866.9,
+        "x": -1716.068,
+        "y": 1533.97,
+        "z": -6826.411,
+        "lateral": -0.095,
+        "grounded": true,
+        "speed": 2.2,
+        "cell": "full-065"
+      },
+      {
+        "tick": 273480,
+        "t": 4558,
+        "s": 9869.26,
+        "x": -1714.137,
+        "y": 1533.99,
+        "z": -6827.458,
+        "lateral": -0.133,
+        "grounded": true,
+        "speed": 2.2,
+        "cell": "full-065"
+      },
+      {
+        "tick": 273540,
+        "t": 4559,
+        "s": 9871.91,
+        "x": -1712.308,
+        "y": 1534.02,
+        "z": -6828.679,
+        "lateral": 0.075,
+        "grounded": true,
+        "speed": 2.2,
+        "cell": "full-065"
+      },
+      {
+        "tick": 273600,
+        "t": 4560,
+        "s": 9874.06,
+        "x": -1710.212,
+        "y": 1534.04,
+        "z": -6829.265,
+        "lateral": 0.255,
+        "grounded": true,
+        "speed": 2.2,
+        "cell": "full-065"
+      },
+      {
+        "tick": 273660,
+        "t": 4561,
+        "s": 9876.25,
+        "x": -1708.049,
+        "y": 1534.07,
+        "z": -6828.963,
+        "lateral": 0.178,
+        "grounded": true,
+        "speed": 2.2,
+        "cell": "full-065"
+      },
+      {
+        "tick": 273720,
+        "t": 4562,
+        "s": 9878.96,
+        "x": -1705.969,
+        "y": 1534.08,
+        "z": -6828.251,
+        "lateral": -0.115,
+        "grounded": true,
+        "speed": 2.2,
+        "cell": "full-065"
+      },
+      {
+        "tick": 273780,
+        "t": 4563,
+        "s": 9880.97,
+        "x": -1703.833,
+        "y": 1534.1,
+        "z": -6827.733,
+        "lateral": -0.06,
+        "grounded": true,
+        "speed": 2.2,
+        "cell": "full-065"
+      },
+      {
+        "tick": 273840,
+        "t": 4564,
+        "s": 9882.95,
+        "x": -1701.659,
+        "y": 1534.12,
+        "z": -6827.397,
+        "lateral": -0.013,
+        "grounded": true,
+        "speed": 2.2,
+        "cell": "full-065"
+      },
+      {
+        "tick": 273900,
+        "t": 4565,
+        "s": 9884.93,
+        "x": -1699.478,
+        "y": 1534.13,
+        "z": -6827.106,
+        "lateral": 0.002,
+        "grounded": true,
+        "speed": 2.2,
+        "cell": "full-065"
+      }
+    ]
+  },
+  "endState": {
+    "s": 9886.918097038557,
+    "y": 1534.13541985253,
+    "screen": "title",
+    "streaming": {
+      "current": "full-026",
+      "loaded": [
+        "full-000",
+        "full-001",
+        "full-002",
+        "full-003",
+        "full-004",
+        "full-005",
+        "full-006",
+        "full-007",
+        "full-008",
+        "full-009",
+        "full-010",
+        "full-011",
+        "full-012",
+        "full-013",
+        "full-014",
+        "full-015",
+        "full-016",
+        "full-017",
+        "full-018",
+        "full-019",
+        "full-020",
+        "full-021",
+        "full-022",
+        "full-023",
+        "full-024",
+        "full-025",
+        "full-026",
+        "full-027",
+        "full-028",
+        "full-029",
+        "w37-hutian-tea",
+        "full-030",
+        "full-031",
+        "full-032",
+        "full-033",
+        "full-034",
+        "full-035",
+        "full-036",
+        "full-037",
+        "full-038",
+        "full-039",
+        "full-040",
+        "full-041",
+        "full-042",
+        "full-043",
+        "full-044",
+        "full-045",
+        "full-046",
+        "full-047",
+        "full-048",
+        "full-049",
+        "full-050",
+        "full-051",
+        "full-052",
+        "full-053",
+        "full-054",
+        "full-055",
+        "full-056",
+        "full-057",
+        "full-058",
+        "full-059",
+        "full-060",
+        "full-061",
+        "full-062",
+        "full-063",
+        "full-064",
+        "full-065"
+      ],
+      "pending": [
+        "full-025",
+        "full-026",
+        "full-027"
+      ],
+      "loadedBytes": 35723203,
+      "cells": 66,
+      "events": [
+        {
+          "t": 19102,
+          "kind": "load-end",
+          "cell": "full-063",
+          "s": 5146.4
+        },
+        {
+          "t": 19102,
+          "kind": "load-start",
+          "cell": "full-022",
+          "s": 5146.4
+        },
+        {
+          "t": 19102,
+          "kind": "load-start",
+          "cell": "full-022",
+          "s": 5146.4
+        },
+        {
+          "t": 19102,
+          "kind": "cancel",
+          "cell": "full-022",
+          "s": 5146.4
+        },
+        {
+          "t": 19102,
+          "kind": "cancel",
+          "cell": "full-022",
+          "s": 5146.4
+        },
+        {
+          "t": 19102,
+          "kind": "cancel",
+          "cell": "full-022",
+          "s": 5146.4
+        },
+        {
+          "t": 19102,
+          "kind": "cancel",
+          "cell": "full-023",
+          "s": 5146.4
+        },
+        {
+          "t": 19102,
+          "kind": "cancel",
+          "cell": "full-023",
+          "s": 5146.4
+        },
+        {
+          "t": 19102,
+          "kind": "cancel",
+          "cell": "full-024",
+          "s": 5146.4
+        },
+        {
+          "t": 19102,
+          "kind": "cancel",
+          "cell": "full-024",
+          "s": 5146.4
+        },
+        {
+          "t": 19102,
+          "kind": "load-start",
+          "cell": "full-064",
+          "s": 5146.4
+        },
+        {
+          "t": 19102,
+          "kind": "load-start",
+          "cell": "full-064",
+          "s": 5146.4
+        },
+        {
+          "t": 19102,
+          "kind": "cancel",
+          "cell": "full-062",
+          "s": 5146.4
+        },
+        {
+          "t": 19102,
+          "kind": "cancel",
+          "cell": "full-062",
+          "s": 5146.4
+        },
+        {
+          "t": 19102,
+          "kind": "cancel",
+          "cell": "w37-yuhuang-hall",
+          "s": 5146.4
+        },
+        {
+          "t": 19102,
+          "kind": "cancel",
+          "cell": "w37-yuhuang-hall",
+          "s": 5146.4
+        },
+        {
+          "t": 19102,
+          "kind": "cancel",
+          "cell": "w37-yuhuang-hall",
+          "s": 5146.4
+        },
+        {
+          "t": 19102,
+          "kind": "cancel",
+          "cell": "w37-yuhuang-hall",
+          "s": 5146.4
+        },
+        {
+          "t": 19102,
+          "kind": "cancel",
+          "cell": "w37-yuhuang-hall",
+          "s": 5146.4
+        },
+        {
+          "t": 19102,
+          "kind": "cancel",
+          "cell": "w37-yuhuang-hall",
+          "s": 5146.4
+        },
+        {
+          "t": 19102,
+          "kind": "cancel",
+          "cell": "full-063",
+          "s": 5146.4
+        },
+        {
+          "t": 19102,
+          "kind": "cancel",
+          "cell": "full-063",
+          "s": 5146.4
+        },
+        {
+          "t": 19102,
+          "kind": "cancel",
+          "cell": "full-063",
+          "s": 5146.4
+        },
+        {
+          "t": 19102,
+          "kind": "cancel",
+          "cell": "full-064",
+          "s": 5146.4
+        },
+        {
+          "t": 19102,
+          "kind": "cancel",
+          "cell": "full-064",
+          "s": 5146.4
+        },
+        {
+          "t": 19102,
+          "kind": "cancel",
+          "cell": "full-065",
+          "s": 5146.4
+        },
+        {
+          "t": 19102,
+          "kind": "cancel",
+          "cell": "full-065",
+          "s": 5146.4
+        },
+        {
+          "t": 19102,
+          "kind": "cancel",
+          "cell": "full-065",
+          "s": 5146.4
+        },
+        {
+          "t": 19102,
+          "kind": "cancel",
+          "cell": "full-065",
+          "s": 5146.4
+        },
+        {
+          "t": 19102,
+          "kind": "cancel",
+          "cell": "full-065",
+          "s": 5146.4
+        },
+        {
+          "t": 19174,
+          "kind": "cancel",
+          "cell": "full-022",
+          "s": 5146.4
+        },
+        {
+          "t": 19174,
+          "kind": "cancel",
+          "cell": "full-022",
+          "s": 5146.4
+        },
+        {
+          "t": 19403,
+          "kind": "cancel",
+          "cell": "full-023",
+          "s": 5146.4
+        },
+        {
+          "t": 19504,
+          "kind": "load-start",
+          "cell": "full-064",
+          "s": 5146.4
+        },
+        {
+          "t": 19664,
+          "kind": "unload",
+          "cell": "w37-tianjie-inn",
+          "s": 5146.4
+        },
+        {
+          "t": 19664,
+          "kind": "cancel",
+          "cell": "full-023",
+          "s": 5146.4
+        },
+        {
+          "t": 19664,
+          "kind": "cancel",
+          "cell": "full-023",
+          "s": 5146.4
+        },
+        {
+          "t": 19664,
+          "kind": "load-end",
+          "cell": "full-064",
+          "s": 5146.4
+        },
+        {
+          "t": 19664,
+          "kind": "load-start",
+          "cell": "full-024",
+          "s": 5146.4
+        },
+        {
+          "t": 19664,
+          "kind": "load-start",
+          "cell": "full-024",
+          "s": 5146.4
+        },
+        {
+          "t": 19664,
+          "kind": "cancel",
+          "cell": "full-024",
+          "s": 5146.4
+        },
+        {
+          "t": 19664,
+          "kind": "cancel",
+          "cell": "full-024",
+          "s": 5146.4
+        },
+        {
+          "t": 19664,
+          "kind": "cancel",
+          "cell": "full-024",
+          "s": 5146.4
+        },
+        {
+          "t": 19664,
+          "kind": "cancel",
+          "cell": "full-025",
+          "s": 5146.4
+        },
+        {
+          "t": 19664,
+          "kind": "cancel",
+          "cell": "full-025",
+          "s": 5146.4
+        },
+        {
+          "t": 19664,
+          "kind": "cancel",
+          "cell": "full-026",
+          "s": 5146.4
+        },
+        {
+          "t": 19664,
+          "kind": "cancel",
+          "cell": "full-026",
+          "s": 5146.4
+        },
+        {
+          "t": 19664,
+          "kind": "load-start",
+          "cell": "full-065",
+          "s": 5146.4
+        },
+        {
+          "t": 19664,
+          "kind": "load-start",
+          "cell": "full-065",
+          "s": 5146.4
+        },
+        {
+          "t": 19664,
+          "kind": "cancel",
+          "cell": "full-063",
+          "s": 5146.4
+        },
+        {
+          "t": 19664,
+          "kind": "cancel",
+          "cell": "full-063",
+          "s": 5146.4
+        },
+        {
+          "t": 19664,
+          "kind": "cancel",
+          "cell": "full-064",
+          "s": 5146.4
+        },
+        {
+          "t": 19664,
+          "kind": "cancel",
+          "cell": "full-064",
+          "s": 5146.4
+        },
+        {
+          "t": 19664,
+          "kind": "cancel",
+          "cell": "full-064",
+          "s": 5146.4
+        },
+        {
+          "t": 19664,
+          "kind": "cancel",
+          "cell": "full-065",
+          "s": 5146.4
+        },
+        {
+          "t": 19664,
+          "kind": "cancel",
+          "cell": "full-065",
+          "s": 5146.4
+        },
+        {
+          "t": 19664,
+          "kind": "cancel",
+          "cell": "full-065",
+          "s": 5146.4
+        },
+        {
+          "t": 19769,
+          "kind": "cancel",
+          "cell": "full-024",
+          "s": 5146.4
+        },
+        {
+          "t": 19769,
+          "kind": "cancel",
+          "cell": "full-024",
+          "s": 5146.4
+        },
+        {
+          "t": 19970,
+          "kind": "load-start",
+          "cell": "full-065",
+          "s": 5146.4
+        },
+        {
+          "t": 20083,
+          "kind": "cancel",
+          "cell": "full-025",
+          "s": 5146.4
+        },
+        {
+          "t": 20098,
+          "kind": "load-end",
+          "cell": "full-065",
+          "s": 5146.4
+        },
+        {
+          "t": 20098,
+          "kind": "load-start",
+          "cell": "full-026",
+          "s": 5146.4
+        },
+        {
+          "t": 20098,
+          "kind": "load-start",
+          "cell": "full-026",
+          "s": 5146.4
+        },
+        {
+          "t": 20098,
+          "kind": "cancel",
+          "cell": "full-025",
+          "s": 5146.4
+        },
+        {
+          "t": 20098,
+          "kind": "cancel",
+          "cell": "full-025",
+          "s": 5146.4
+        },
+        {
+          "t": 20098,
+          "kind": "cancel",
+          "cell": "full-026",
+          "s": 5146.4
+        },
+        {
+          "t": 20098,
+          "kind": "cancel",
+          "cell": "full-026",
+          "s": 5146.4
+        },
+        {
+          "t": 20098,
+          "kind": "cancel",
+          "cell": "full-026",
+          "s": 5146.4
+        },
+        {
+          "t": 20098,
+          "kind": "cancel",
+          "cell": "full-027",
+          "s": 5146.4
+        },
+        {
+          "t": 20098,
+          "kind": "cancel",
+          "cell": "full-027",
+          "s": 5146.4
+        },
+        {
+          "t": 20098,
+          "kind": "load-start",
+          "cell": "full-065",
+          "s": 5146.4
+        },
+        {
+          "t": 20098,
+          "kind": "load-start",
+          "cell": "full-065",
+          "s": 5146.4
+        },
+        {
+          "t": 20306,
+          "kind": "cancel",
+          "cell": "full-064",
+          "s": 5146.4
+        },
+        {
+          "t": 20306,
+          "kind": "cancel",
+          "cell": "full-064",
+          "s": 5146.4
+        },
+        {
+          "t": 20306,
+          "kind": "cancel",
+          "cell": "full-065",
+          "s": 5146.4
+        },
+        {
+          "t": 20306,
+          "kind": "cancel",
+          "cell": "full-065",
+          "s": 5146.4
+        },
+        {
+          "t": 20306,
+          "kind": "cancel",
+          "cell": "full-065",
+          "s": 5146.4
+        },
+        {
+          "t": 20306,
+          "kind": "load-start",
+          "cell": "full-026",
+          "s": 5146.4
+        },
+        {
+          "t": 20306,
+          "kind": "load-start",
+          "cell": "full-026",
+          "s": 5146.4
+        }
+      ],
+      "mode": "v2",
+      "visualLoaded": [],
+      "desired": [
+        "full-025",
+        "full-026",
+        "full-027"
+      ],
+      "active": 2,
+      "peakBytes": 44671003,
+      "budgetBytes": 201326592,
+      "failed": [],
+      "counters": {
+        "attempts": 332,
+        "retries": 0,
+        "cancels": 1684,
+        "evictions": 3,
+        "stalls": 0,
+        "dedupeHits": 192,
+        "budgetSkips": 0,
+        "preemptions": 1,
+        "acquires": 6,
+        "releases": 6,
+        "timeouts": 0,
+        "budgetOverruns": 0,
+        "listenerErrors": 0,
+        "staleDiscards": 0
+      }
+    },
+    "errors": [],
+    "perf": {
+      "renderFrames": 475,
+      "simTicks": 273975,
+      "elapsedSec": 63.75,
+      "avgFps": 7.45,
+      "p50FrameMs": 40.2,
+      "p95FrameMs": 250,
+      "p99FrameMs": 250,
+      "droppedTicks": 835,
+      "maxFrameMs": 250
+    }
+  },
+  "reverse": {
+    "ok": true,
+    "reachedStopAt": true,
+    "startS": 9886.92,
+    "endS": 283.17,
+    "simulatedTicks": 261761,
+    "groundedTicks": 261761,
+    "ungroundedTicks": 0,
+    "fallRespawns": 0,
+    "stuck": false,
+    "stuckAtS": null,
+    "traceTail": [
+      {
+        "tick": 259980,
+        "t": 4333,
+        "s": 348.74,
+        "x": 28.554,
+        "y": 158.08,
+        "z": -280.537,
+        "lateral": -0.001,
+        "grounded": true,
+        "speed": 2.2,
+        "cell": "full-001"
+      },
+      {
+        "tick": 260040,
+        "t": 4334,
+        "s": 346.74,
+        "x": 28.711,
+        "y": 158.05,
+        "z": -278.343,
+        "lateral": 0,
+        "grounded": true,
+        "speed": 2.2,
+        "cell": "full-001"
+      },
+      {
+        "tick": 260100,
+        "t": 4335,
+        "s": 344.75,
+        "x": 28.874,
+        "y": 158.01,
+        "z": -276.149,
+        "lateral": -0.002,
+        "grounded": true,
+        "speed": 2.2,
+        "cell": "full-001"
+      },
+      {
+        "tick": 260160,
+        "t": 4336,
+        "s": 342.75,
+        "x": 29.035,
+        "y": 157.96,
+        "z": -273.955,
+        "lateral": 0.003,
+        "grounded": true,
+        "speed": 2.2,
+        "cell": "full-001"
+      },
+      {
+        "tick": 260220,
+        "t": 4337,
+        "s": 340.74,
+        "x": 29.194,
+        "y": 157.92,
+        "z": -271.761,
+        "lateral": 0,
+        "grounded": true,
+        "speed": 2.2,
+        "cell": "full-001"
+      },
+      {
+        "tick": 260280,
+        "t": 4338,
+        "s": 337.75,
+        "x": 29.357,
+        "y": 157.87,
+        "z": -269.567,
+        "lateral": -0.001,
+        "grounded": true,
+        "speed": 2.2,
+        "cell": "full-001"
+      },
+      {
+        "tick": 260340,
+        "t": 4339,
+        "s": 335.75,
+        "x": 29.519,
+        "y": 157.83,
+        "z": -267.373,
+        "lateral": -0.002,
+        "grounded": true,
+        "speed": 2.2,
+        "cell": "full-001"
+      },
+      {
+        "tick": 260400,
+        "t": 4340,
+        "s": 333.76,
+        "x": 29.684,
+        "y": 157.79,
+        "z": -265.179,
+        "lateral": -0.003,
+        "grounded": true,
+        "speed": 2.2,
+        "cell": "full-001"
+      },
+      {
+        "tick": 260460,
+        "t": 4341,
+        "s": 331.75,
+        "x": 29.845,
+        "y": 157.76,
+        "z": -262.985,
+        "lateral": 0.004,
+        "grounded": true,
+        "speed": 2.2,
+        "cell": "full-001"
+      },
+      {
+        "tick": 260520,
+        "t": 4342,
+        "s": 329.75,
+        "x": 30.004,
+        "y": 157.73,
+        "z": -260.791,
+        "lateral": 0,
+        "grounded": true,
+        "speed": 2.2,
+        "cell": "full-001"
+      },
+      {
+        "tick": 260580,
+        "t": 4343,
+        "s": 326.76,
+        "x": 30.169,
+        "y": 157.71,
+        "z": -258.597,
+        "lateral": 0.002,
+        "grounded": true,
+        "speed": 2.2,
+        "cell": "full-001"
+      },
+      {
+        "tick": 260640,
+        "t": 4344,
+        "s": 324.76,
+        "x": 30.332,
+        "y": 157.67,
+        "z": -256.403,
+        "lateral": -0.001,
+        "grounded": true,
+        "speed": 2.2,
+        "cell": "full-001"
+      },
+      {
+        "tick": 260700,
+        "t": 4345,
+        "s": 322.77,
+        "x": 30.495,
+        "y": 157.63,
+        "z": -254.209,
+        "lateral": -0.003,
+        "grounded": true,
+        "speed": 2.2,
+        "cell": "full-001"
+      },
+      {
+        "tick": 260760,
+        "t": 4346,
+        "s": 320.76,
+        "x": 30.656,
+        "y": 157.6,
+        "z": -252.015,
+        "lateral": 0.004,
+        "grounded": true,
+        "speed": 2.2,
+        "cell": "full-001"
+      },
+      {
+        "tick": 260820,
+        "t": 4347,
+        "s": 318.76,
+        "x": 30.821,
+        "y": 157.57,
+        "z": -249.821,
+        "lateral": 0.003,
+        "grounded": true,
+        "speed": 2.2,
+        "cell": "full-001"
+      },
+      {
+        "tick": 260880,
+        "t": 4348,
+        "s": 315.75,
+        "x": 30.979,
+        "y": 157.54,
+        "z": -247.627,
+        "lateral": 0.003,
+        "grounded": true,
+        "speed": 2.2,
+        "cell": "full-001"
+      },
+      {
+        "tick": 260940,
+        "t": 4349,
+        "s": 313.74,
+        "x": 31.141,
+        "y": 157.51,
+        "z": -245.433,
+        "lateral": -0.001,
+        "grounded": true,
+        "speed": 2.2,
+        "cell": "full-001"
+      },
+      {
+        "tick": 261000,
+        "t": 4350,
+        "s": 311.73,
+        "x": 31.302,
+        "y": 157.49,
+        "z": -243.239,
+        "lateral": -0.002,
+        "grounded": true,
+        "speed": 2.2,
+        "cell": "full-001"
+      },
+      {
+        "tick": 261060,
+        "t": 4351,
+        "s": 309.72,
+        "x": 31.466,
+        "y": 157.46,
+        "z": -241.045,
+        "lateral": -0.003,
+        "grounded": true,
+        "speed": 2.2,
+        "cell": "full-001"
+      },
+      {
+        "tick": 261120,
+        "t": 4352,
+        "s": 307.7,
+        "x": 31.627,
+        "y": 157.42,
+        "z": -238.851,
+        "lateral": 0.004,
+        "grounded": true,
+        "speed": 2.2,
+        "cell": "full-001"
+      },
+      {
+        "tick": 261180,
+        "t": 4353,
+        "s": 304.7,
+        "x": 31.785,
+        "y": 157.38,
+        "z": -236.656,
+        "lateral": 0.002,
+        "grounded": true,
+        "speed": 2.2,
+        "cell": "full-001"
+      },
+      {
+        "tick": 261240,
+        "t": 4354,
+        "s": 302.68,
+        "x": 31.949,
+        "y": 157.37,
+        "z": -234.462,
+        "lateral": 0.002,
+        "grounded": true,
+        "speed": 2.2,
+        "cell": "full-001"
+      },
+      {
+        "tick": 261300,
+        "t": 4355,
+        "s": 300.68,
+        "x": 32.111,
+        "y": 157.34,
+        "z": -232.268,
+        "lateral": 0,
+        "grounded": true,
+        "speed": 2.2,
+        "cell": "full-001"
+      },
+      {
+        "tick": 261360,
+        "t": 4356,
+        "s": 298.68,
+        "x": 32.273,
+        "y": 157.29,
+        "z": -230.074,
+        "lateral": -0.003,
+        "grounded": true,
+        "speed": 2.2,
+        "cell": "full-001"
+      },
+      {
+        "tick": 261420,
+        "t": 4357,
+        "s": 296.69,
+        "x": 32.429,
+        "y": 157.27,
+        "z": -227.88,
+        "lateral": 0,
+        "grounded": true,
+        "speed": 2.2,
+        "cell": "full-001"
+      },
+      {
+        "tick": 261480,
+        "t": 4358,
+        "s": 293.68,
+        "x": 32.588,
+        "y": 157.25,
+        "z": -225.686,
+        "lateral": -0.003,
+        "grounded": true,
+        "speed": 2.2,
+        "cell": "full-001"
+      },
+      {
+        "tick": 261540,
+        "t": 4359,
+        "s": 291.7,
+        "x": 32.677,
+        "y": 157.21,
+        "z": -223.488,
+        "lateral": -0.023,
+        "grounded": true,
+        "speed": 2.2,
+        "cell": "full-001"
+      },
+      {
+        "tick": 261600,
+        "t": 4360,
+        "s": 289.78,
+        "x": 32.322,
+        "y": 157.17,
+        "z": -221.337,
+        "lateral": -0.093,
+        "grounded": true,
+        "speed": 2.2,
+        "cell": "full-001"
+      },
+      {
+        "tick": 261660,
+        "t": 4361,
+        "s": 287.7,
+        "x": 31.068,
+        "y": 156.47,
+        "z": -219.549,
+        "lateral": -0.041,
+        "grounded": true,
+        "speed": 2.2,
+        "cell": "full-001"
+      },
+      {
+        "tick": 261720,
+        "t": 4362,
+        "s": 285.44,
+        "x": 29.532,
+        "y": 155.83,
+        "z": -217.973,
+        "lateral": -0.002,
+        "grounded": true,
+        "speed": 2.2,
+        "cell": "full-001"
+      }
+    ]
+  },
+  "reverseEndState": {
+    "s": 283.1662805536163,
+    "y": 155.36723959891603,
+    "screen": "title",
+    "streaming": {
+      "current": "full-001",
+      "loaded": [
+        "full-000",
+        "full-001",
+        "full-002",
+        "full-003",
+        "full-004",
+        "full-005",
+        "full-006",
+        "full-007",
+        "full-008",
+        "full-009",
+        "full-010",
+        "full-011",
+        "full-012",
+        "full-013",
+        "full-014",
+        "full-015",
+        "full-016",
+        "full-017",
+        "full-018",
+        "full-019",
+        "full-020",
+        "full-021",
+        "full-022",
+        "full-023",
+        "full-024",
+        "full-025",
+        "full-026",
+        "full-027",
+        "full-028",
+        "full-029",
+        "w37-hutian-tea",
+        "full-030",
+        "full-031",
+        "full-032",
+        "full-033",
+        "full-034",
+        "full-035",
+        "full-036",
+        "full-037",
+        "full-038",
+        "full-039",
+        "full-040",
+        "full-041",
+        "full-042",
+        "full-043",
+        "full-044",
+        "full-045",
+        "full-046",
+        "full-047",
+        "full-048",
+        "full-049",
+        "full-050",
+        "full-051",
+        "full-052",
+        "full-053",
+        "full-054",
+        "full-055",
+        "full-056",
+        "full-057",
+        "full-058",
+        "full-059",
+        "full-060",
+        "full-061",
+        "full-062",
+        "full-063",
+        "full-064",
+        "full-065"
+      ],
+      "pending": [
+        "full-001"
+      ],
+      "loadedBytes": 36102943,
+      "cells": 66,
+      "events": [
+        {
+          "t": 20831,
+          "kind": "cancel",
+          "cell": "full-016",
+          "s": 283.2
+        },
+        {
+          "t": 20831,
+          "kind": "cancel",
+          "cell": "full-016",
+          "s": 283.2
+        },
+        {
+          "t": 20831,
+          "kind": "load-start",
+          "cell": "full-015",
+          "s": 283.2
+        },
+        {
+          "t": 20831,
+          "kind": "load-start",
+          "cell": "full-015",
+          "s": 283.2
+        },
+        {
+          "t": 20831,
+          "kind": "cancel",
+          "cell": "full-015",
+          "s": 283.2
+        },
+        {
+          "t": 20831,
+          "kind": "cancel",
+          "cell": "full-015",
+          "s": 283.2
+        },
+        {
+          "t": 20831,
+          "kind": "cancel",
+          "cell": "full-015",
+          "s": 283.2
+        },
+        {
+          "t": 20831,
+          "kind": "load-start",
+          "cell": "full-014",
+          "s": 283.2
+        },
+        {
+          "t": 20831,
+          "kind": "load-start",
+          "cell": "full-014",
+          "s": 283.2
+        },
+        {
+          "t": 20831,
+          "kind": "cancel",
+          "cell": "full-014",
+          "s": 283.2
+        },
+        {
+          "t": 20831,
+          "kind": "cancel",
+          "cell": "full-014",
+          "s": 283.2
+        },
+        {
+          "t": 20831,
+          "kind": "cancel",
+          "cell": "full-014",
+          "s": 283.2
+        },
+        {
+          "t": 20831,
+          "kind": "load-start",
+          "cell": "full-013",
+          "s": 283.2
+        },
+        {
+          "t": 20831,
+          "kind": "load-start",
+          "cell": "full-013",
+          "s": 283.2
+        },
+        {
+          "t": 20831,
+          "kind": "cancel",
+          "cell": "full-013",
+          "s": 283.2
+        },
+        {
+          "t": 20831,
+          "kind": "cancel",
+          "cell": "full-013",
+          "s": 283.2
+        },
+        {
+          "t": 20831,
+          "kind": "cancel",
+          "cell": "full-013",
+          "s": 283.2
+        },
+        {
+          "t": 20831,
+          "kind": "load-start",
+          "cell": "full-012",
+          "s": 283.2
+        },
+        {
+          "t": 20831,
+          "kind": "load-start",
+          "cell": "full-012",
+          "s": 283.2
+        },
+        {
+          "t": 20831,
+          "kind": "cancel",
+          "cell": "full-012",
+          "s": 283.2
+        },
+        {
+          "t": 20831,
+          "kind": "cancel",
+          "cell": "full-012",
+          "s": 283.2
+        },
+        {
+          "t": 20831,
+          "kind": "cancel",
+          "cell": "full-012",
+          "s": 283.2
+        },
+        {
+          "t": 20831,
+          "kind": "load-start",
+          "cell": "full-011",
+          "s": 283.2
+        },
+        {
+          "t": 20831,
+          "kind": "load-start",
+          "cell": "full-011",
+          "s": 283.2
+        },
+        {
+          "t": 20831,
+          "kind": "cancel",
+          "cell": "full-011",
+          "s": 283.2
+        },
+        {
+          "t": 20831,
+          "kind": "cancel",
+          "cell": "full-011",
+          "s": 283.2
+        },
+        {
+          "t": 20831,
+          "kind": "cancel",
+          "cell": "full-011",
+          "s": 283.2
+        },
+        {
+          "t": 20831,
+          "kind": "load-start",
+          "cell": "full-010",
+          "s": 283.2
+        },
+        {
+          "t": 20831,
+          "kind": "load-start",
+          "cell": "full-010",
+          "s": 283.2
+        },
+        {
+          "t": 20831,
+          "kind": "cancel",
+          "cell": "full-010",
+          "s": 283.2
+        },
+        {
+          "t": 20831,
+          "kind": "cancel",
+          "cell": "full-010",
+          "s": 283.2
+        },
+        {
+          "t": 20831,
+          "kind": "cancel",
+          "cell": "full-010",
+          "s": 283.2
+        },
+        {
+          "t": 20831,
+          "kind": "load-start",
+          "cell": "full-009",
+          "s": 283.2
+        },
+        {
+          "t": 20831,
+          "kind": "load-start",
+          "cell": "full-009",
+          "s": 283.2
+        },
+        {
+          "t": 20831,
+          "kind": "cancel",
+          "cell": "w37-hongmen-tea",
+          "s": 283.2
+        },
+        {
+          "t": 20831,
+          "kind": "cancel",
+          "cell": "w37-hongmen-tea",
+          "s": 283.2
+        },
+        {
+          "t": 20831,
+          "kind": "cancel",
+          "cell": "w37-hongmen-tea",
+          "s": 283.2
+        },
+        {
+          "t": 20831,
+          "kind": "cancel",
+          "cell": "w37-hongmen-tea",
+          "s": 283.2
+        },
+        {
+          "t": 20831,
+          "kind": "cancel",
+          "cell": "w37-hongmen-tea",
+          "s": 283.2
+        },
+        {
+          "t": 20831,
+          "kind": "cancel",
+          "cell": "w37-hongmen-tea",
+          "s": 283.2
+        },
+        {
+          "t": 20831,
+          "kind": "cancel",
+          "cell": "full-009",
+          "s": 283.2
+        },
+        {
+          "t": 20831,
+          "kind": "cancel",
+          "cell": "full-009",
+          "s": 283.2
+        },
+        {
+          "t": 20831,
+          "kind": "cancel",
+          "cell": "full-009",
+          "s": 283.2
+        },
+        {
+          "t": 20831,
+          "kind": "load-start",
+          "cell": "full-008",
+          "s": 283.2
+        },
+        {
+          "t": 20831,
+          "kind": "load-start",
+          "cell": "full-008",
+          "s": 283.2
+        },
+        {
+          "t": 20831,
+          "kind": "cancel",
+          "cell": "full-008",
+          "s": 283.2
+        },
+        {
+          "t": 20831,
+          "kind": "cancel",
+          "cell": "full-008",
+          "s": 283.2
+        },
+        {
+          "t": 20831,
+          "kind": "cancel",
+          "cell": "full-008",
+          "s": 283.2
+        },
+        {
+          "t": 20831,
+          "kind": "load-start",
+          "cell": "full-007",
+          "s": 283.2
+        },
+        {
+          "t": 20831,
+          "kind": "load-start",
+          "cell": "full-007",
+          "s": 283.2
+        },
+        {
+          "t": 20831,
+          "kind": "cancel",
+          "cell": "full-007",
+          "s": 283.2
+        },
+        {
+          "t": 20831,
+          "kind": "cancel",
+          "cell": "full-007",
+          "s": 283.2
+        },
+        {
+          "t": 20831,
+          "kind": "cancel",
+          "cell": "full-007",
+          "s": 283.2
+        },
+        {
+          "t": 20831,
+          "kind": "load-start",
+          "cell": "full-006",
+          "s": 283.2
+        },
+        {
+          "t": 20831,
+          "kind": "load-start",
+          "cell": "full-006",
+          "s": 283.2
+        },
+        {
+          "t": 20831,
+          "kind": "cancel",
+          "cell": "full-006",
+          "s": 283.2
+        },
+        {
+          "t": 20831,
+          "kind": "cancel",
+          "cell": "full-006",
+          "s": 283.2
+        },
+        {
+          "t": 20831,
+          "kind": "cancel",
+          "cell": "full-006",
+          "s": 283.2
+        },
+        {
+          "t": 20831,
+          "kind": "load-start",
+          "cell": "full-005",
+          "s": 283.2
+        },
+        {
+          "t": 20831,
+          "kind": "load-start",
+          "cell": "full-005",
+          "s": 283.2
+        },
+        {
+          "t": 20831,
+          "kind": "cancel",
+          "cell": "full-005",
+          "s": 283.2
+        },
+        {
+          "t": 20831,
+          "kind": "cancel",
+          "cell": "full-005",
+          "s": 283.2
+        },
+        {
+          "t": 20831,
+          "kind": "cancel",
+          "cell": "full-005",
+          "s": 283.2
+        },
+        {
+          "t": 20831,
+          "kind": "load-start",
+          "cell": "full-004",
+          "s": 283.2
+        },
+        {
+          "t": 20831,
+          "kind": "load-start",
+          "cell": "full-004",
+          "s": 283.2
+        },
+        {
+          "t": 20831,
+          "kind": "cancel",
+          "cell": "full-004",
+          "s": 283.2
+        },
+        {
+          "t": 20831,
+          "kind": "cancel",
+          "cell": "full-004",
+          "s": 283.2
+        },
+        {
+          "t": 20831,
+          "kind": "cancel",
+          "cell": "full-004",
+          "s": 283.2
+        },
+        {
+          "t": 20831,
+          "kind": "load-start",
+          "cell": "full-003",
+          "s": 283.2
+        },
+        {
+          "t": 20831,
+          "kind": "load-start",
+          "cell": "full-003",
+          "s": 283.2
+        },
+        {
+          "t": 20831,
+          "kind": "cancel",
+          "cell": "full-003",
+          "s": 283.2
+        },
+        {
+          "t": 20831,
+          "kind": "cancel",
+          "cell": "full-003",
+          "s": 283.2
+        },
+        {
+          "t": 20831,
+          "kind": "cancel",
+          "cell": "full-003",
+          "s": 283.2
+        },
+        {
+          "t": 20831,
+          "kind": "load-start",
+          "cell": "full-002",
+          "s": 283.2
+        },
+        {
+          "t": 20831,
+          "kind": "load-start",
+          "cell": "full-002",
+          "s": 283.2
+        },
+        {
+          "t": 20831,
+          "kind": "cancel",
+          "cell": "full-002",
+          "s": 283.2
+        },
+        {
+          "t": 20831,
+          "kind": "cancel",
+          "cell": "full-002",
+          "s": 283.2
+        },
+        {
+          "t": 20831,
+          "kind": "cancel",
+          "cell": "full-002",
+          "s": 283.2
+        },
+        {
+          "t": 20831,
+          "kind": "load-start",
+          "cell": "full-001",
+          "s": 283.2
+        },
+        {
+          "t": 20831,
+          "kind": "load-start",
+          "cell": "full-001",
+          "s": 283.2
+        }
+      ],
+      "mode": "v2",
+      "visualLoaded": [],
+      "desired": [
+        "full-000",
+        "full-001"
+      ],
+      "active": 2,
+      "peakBytes": 51183547,
+      "budgetBytes": 201326592,
+      "failed": [],
+      "counters": {
+        "attempts": 441,
+        "retries": 0,
+        "cancels": 1916,
+        "evictions": 4,
+        "stalls": 0,
+        "dedupeHits": 195,
+        "budgetSkips": 0,
+        "preemptions": 2,
+        "acquires": 12,
+        "releases": 12,
+        "timeouts": 0,
+        "budgetOverruns": 0,
+        "listenerErrors": 0,
+        "staleDiscards": 0
+      }
+    },
+    "errors": []
+  },
+  "consoleErrors": [],
+  "pageErrors": []
+}

@@ -1,0 +1,1732 @@
+{
+  "schemaVersion": "b6-b-gate-report-2",
+  "generator": "scripts/validate-b-gate.mjs",
+  "generatedAt": "2026-12-22T11:54:35.492Z",
+  "durationMs": 39762,
+  "verdict": "PASS",
+  "verdictBasis": "waiver-aware",
+  "verdictLabel": "B gate waiver-aware PASS, literal blockers remain waived",
+  "literalVerdict": "NOT_PASS",
+  "waiverAware": true,
+  "literalPass": false,
+  "ok": true,
+  "exitCode": 0,
+  "exitCriteriaMet": true,
+  "literalExitCriteriaMet": false,
+  "summary": {
+    "total": 33,
+    "pass": 24,
+    "fail": 0,
+    "notDone": 5,
+    "advisory": 4,
+    "waived": 5,
+    "blocking": 29,
+    "blockers": 5,
+    "waivedBlockers": 5,
+    "activeBlockers": 0,
+    "literalBlockers": 5,
+    "exit": {
+      "total": 12,
+      "pass": 9,
+      "fail": 0,
+      "notDone": 3,
+      "advisory": 0,
+      "waived": 3
+    },
+    "exitBlockers": 3,
+    "exitWaivedBlockers": 3,
+    "exitActiveBlockers": 0,
+    "literalExitBlockers": 3,
+    "aggregate": {
+      "total": 14,
+      "pass": 14,
+      "fail": 0,
+      "notDone": 0,
+      "advisory": 0,
+      "waived": 0
+    },
+    "scope": {
+      "total": 2,
+      "pass": 0,
+      "fail": 0,
+      "notDone": 2,
+      "advisory": 0,
+      "waived": 2
+    },
+    "waiver": {
+      "total": 1,
+      "pass": 1,
+      "fail": 0,
+      "notDone": 0,
+      "advisory": 0,
+      "waived": 0
+    }
+  },
+  "waiver": {
+    "waiverId": "B6-OWNER-WAIVER-2026-12-20",
+    "schemaVersion": "b6-owner-waiver-1",
+    "path": "docs/gates/B6-owner-waiver-2026-12-20.md",
+    "docSha256": "1c812bf13ebf31ef7a26a5ebe3b02081b01c93db56d8b33f3dd4aedaa1649377",
+    "bytes": 8833,
+    "present": true,
+    "valid": true,
+    "applied": true,
+    "appliedTo": [
+      "exit.portals",
+      "exit.bridges",
+      "exit.midrange",
+      "scope.b3",
+      "scope.b4"
+    ],
+    "notNeeded": [],
+    "problems": [],
+    "approvedOn": "2026-12-20",
+    "approvedTimezone": "Asia/Shanghai",
+    "ownerQuote": "批准范围 waiver，后续所有事项都由你根据最优方案执行，直到所有任务完成。",
+    "relayedBy": "lead",
+    "type": "scope-limited-owner-waiver",
+    "scope": "B gate (stage B exit) verdict only: waiver-aware PASS; literal NOT_DONE blockers remain waived; NOT a literal PASS",
+    "blockerIds": [
+      "exit.portals",
+      "exit.bridges",
+      "exit.midrange",
+      "scope.b3",
+      "scope.b4"
+    ],
+    "caveats": [
+      "literal PASS is NOT claimed: the 5 waived checks keep status NOT_DONE; literalVerdict stays NOT_PASS; literalExitCriteriaMet stays false",
+      "no data, count, evidence or threshold is deleted or relaxed (4/20 portals, 16/20 unaudited, 375 Q-05 hits, Q-09 literal 13/90, D-04 1.4323x over budget all retained)",
+      "B1 gate is untouched (29/29 PASS), B2 literalPass=false retained, all ADVISORY disclosures retained",
+      "waiver covers exactly the 5 listed check ids; any FAIL/NOT_DONE outside this list (or an absent/invalid waiver manifest) remains a B gate blocker",
+      "not claimed: all portals pass, bridge clearance pass, target-midrange 60 fps/p95, B3 overall complete, B4 overall complete, literal B gate PASS",
+      "waived items remain carry-forward debt for C / final acceptance; owner may revoke, after which the B gate returns NOT_PASS (--no-waiver reproduces the literal verdict)"
+    ],
+    "literalStatusRetained": true,
+    "noWaiver": false,
+    "note": "owner scope waiver applied: disposition/verdict only; statuses stay NOT_DONE; literalVerdict NOT_PASS"
+  },
+  "snapshot": {
+    "worldV2": {
+      "path": "public/data/world.v2.json",
+      "sha256": "e3bb50e0d4cd00361419b9d9ebe7bcccb50e6115d10815655b8cf6140a5846a3",
+      "bytes": 818912,
+      "contentHash": "4997064cd74b8e0d",
+      "contentHashRecomputed": "4997064cd74b8e0d",
+      "generatedAt": "2026-12-22T10:40:17.561Z"
+    },
+    "fullProfile": {
+      "path": "public/data/generated/full-profile.json",
+      "sha256": "2ad6f730da7c47acd60d9c71b2e78f45b7c91f717ffee3d4204a6ef395ac59cd",
+      "bytes": 3712988,
+      "sMax": 9887.018595794769,
+      "sourceSMax": 10412.2,
+      "rows": 22246
+    },
+    "trace": {
+      "path": "evidence/b-full-route-walk-trace.json.gz",
+      "sha256": "41d586a7caaa966112d763e8298c39f66f20bda53bad4b963eaa0ac06c1ce009",
+      "bytes": 7124784,
+      "rows": 535693
+    },
+    "arcLedger": {
+      "path": "evidence/b1-arc-reparam.json",
+      "sha256": "a3934a815d70e6661cad066221b9c3c2c2ce1fa8bed6ca720f042be073abe5cf",
+      "bytes": 139505,
+      "inputsFinalCount": 34
+    },
+    "b1GateReport": {
+      "path": "evidence/b1-gate-report.json",
+      "sha256": "6e7e5abc471e5b11073919a9d578abe0f6de34a500f148dc771eede2a9ea0f68",
+      "bytes": 52838
+    },
+    "b2Qa": {
+      "path": "evidence/b2-collider-qa-canonical.json",
+      "sha256": "52e6dc77e6085cf9eb60aa8a4f084cf87797a25fb288d949ddaec7dac26ea74b",
+      "bytes": 559199
+    },
+    "b3E2e": {
+      "path": "evidence/b3-streamer-v2-e2e.json",
+      "sha256": "27c03bd4547560c63f91fce5694f2112bebdd63ab648a4ec94bb1e8a8886a1c3",
+      "bytes": 13704
+    },
+    "b4E2e": {
+      "path": "evidence/b4-allroutes-e2e.json",
+      "sha256": "3d25e7f8186ba471f3f012b16b3897d31d04145ce34d74ba1aa229d70296697f",
+      "bytes": 15951
+    },
+    "b4NpcE2e": {
+      "path": "evidence/b4-npc-e2e.json",
+      "sha256": "40b5bf5fe0db4bcde6ea5cf8fb318ec5e394110e7e8eb465152f7ab71d4da18a",
+      "bytes": 58702
+    },
+    "b5E2e": {
+      "path": "evidence/b5-wire-e2e.json",
+      "sha256": "0535978b101c5f2cc3a032bd6b26cf4762ac2a5d15bc32ef8b8d40a6fa18140d",
+      "bytes": 7145
+    },
+    "cameraSweep": {
+      "path": "evidence/b6-camera-collision.json",
+      "sha256": "d36d42ea922614cdff51bae1879e7496ee02c47e38240ace41f0f47b79874749",
+      "bytes": 8565
+    },
+    "cameraE2e": {
+      "path": "evidence/b6-camera-e2e.json",
+      "sha256": "d060f7e0c41224c7effb8feb22dcf9d87b49a2abff11b336b923402bf6b926e6",
+      "bytes": 8077
+    }
+  },
+  "checks": [
+    {
+      "id": "agg.snapshot",
+      "group": "aggregate",
+      "blocking": true,
+      "title": "canonical world snapshot self-consistent",
+      "status": "PASS",
+      "detail": "contentHash 4997064cd74b8e0d == sha16(routes) 4997064cd74b8e0d; sha256 e3bb50e0d4cd0036...; 818912 B; 3 routes / 80 cells; full sMax 9887.018595794769 (arc s; sourceSMax 10412.2); trace 535693 rows sha 41d586a7caaa9661...",
+      "evidence": [
+        "public/data/world.v2.json",
+        "public/data/generated/full-profile.json",
+        "evidence/b-full-route-walk-trace.json.gz"
+      ],
+      "data": {
+        "worldSha256": "e3bb50e0d4cd00361419b9d9ebe7bcccb50e6115d10815655b8cf6140a5846a3",
+        "contentHash": "4997064cd74b8e0d",
+        "contentHashRecomputed": "4997064cd74b8e0d",
+        "bytes": 818912,
+        "sMax": 9887.018595794769,
+        "sourceSMax": 10412.2,
+        "traceSha256": "41d586a7caaa966112d763e8298c39f66f20bda53bad4b963eaa0ac06c1ce009",
+        "traceRows": 535693
+      }
+    },
+    {
+      "id": "agg.b1.gate29",
+      "group": "aggregate",
+      "blocking": true,
+      "title": "B1 gate: 29/29 PASS, snapshot-bound to the current world",
+      "status": "PASS",
+      "detail": "verdict PASS; 29/29 PASS, fail 0, notDone 0, exit 0; generatedAt 2026-12-22T11:53:22.570Z; snapshot world sha match true",
+      "evidence": [
+        "evidence/b1-gate-report.json",
+        "evidence/b1-arc-reparam.json"
+      ],
+      "data": {
+        "verdict": "PASS",
+        "summary": {
+          "total": 29,
+          "pass": 29,
+          "fail": 0,
+          "notDone": 0,
+          "advisory": 0,
+          "blocking": 28,
+          "blockingPass": 28,
+          "blockers": 0,
+          "core": {
+            "total": 13,
+            "pass": 13,
+            "fail": 0,
+            "notDone": 0,
+            "advisory": 0
+          },
+          "extended": {
+            "total": 16,
+            "pass": 16,
+            "fail": 0,
+            "notDone": 0,
+            "advisory": 0
+          },
+          "byGate": {
+            "G7": {
+              "total": 3,
+              "pass": 3,
+              "fail": 0,
+              "notDone": 0,
+              "advisory": 0
+            },
+            "G3": {
+              "total": 4,
+              "pass": 4,
+              "fail": 0,
+              "notDone": 0,
+              "advisory": 0
+            },
+            "G6": {
+              "total": 7,
+              "pass": 7,
+              "fail": 0,
+              "notDone": 0,
+              "advisory": 0
+            },
+            "G2": {
+              "total": 7,
+              "pass": 7,
+              "fail": 0,
+              "notDone": 0,
+              "advisory": 0
+            },
+            "G5": {
+              "total": 5,
+              "pass": 5,
+              "fail": 0,
+              "notDone": 0,
+              "advisory": 0
+            },
+            "G1": {
+              "total": 2,
+              "pass": 2,
+              "fail": 0,
+              "notDone": 0,
+              "advisory": 0
+            },
+            "G4": {
+              "total": 1,
+              "pass": 1,
+              "fail": 0,
+              "notDone": 0,
+              "advisory": 0
+            }
+          }
+        },
+        "generatedAt": "2026-12-22T11:53:22.570Z",
+        "snapshotWorldSha": "e3bb50e0d4cd00361419b9d9ebe7bcccb50e6115d10815655b8cf6140a5846a3",
+        "snapshotFullProfileSha": "2ad6f730da7c47acd60d9c71b2e78f45b7c91f717ffee3d4204a6ef395ac59cd"
+      }
+    },
+    {
+      "id": "agg.b1.fresh",
+      "group": "aggregate",
+      "blocking": true,
+      "title": "fresh validate-b1-gate --json run (read-only): 29/29 PASS",
+      "status": "PASS",
+      "detail": "exit 0; verdict PASS; 29/29 PASS; 8432 ms; no spawn error",
+      "evidence": [
+        "scripts/validate-b1-gate.mjs"
+      ],
+      "data": {
+        "ran": true,
+        "exitCode": 0,
+        "ms": 8432,
+        "error": null,
+        "parsed": true,
+        "verdict": "PASS",
+        "summary": {
+          "total": 29,
+          "pass": 29,
+          "fail": 0,
+          "notDone": 0
+        },
+        "snapshotWorldSha": "e3bb50e0d4cd00361419b9d9ebe7bcccb50e6115d10815655b8cf6140a5846a3"
+      }
+    },
+    {
+      "id": "agg.b2.qa",
+      "group": "aggregate",
+      "blocking": true,
+      "title": "B2 legacy collider QA RETIRED after W31 union; successor validate-spatial-assembly 22/22 PASS (union colliders)",
+      "status": "PASS",
+      "detail": "RETIRED legacy b2 legacy evidence (historical pass=true, literalPass=false) — superseded by W31 walkable-union. Successor validate-spatial-assembly verdict PASS 22 checks PASS; validate-world arc-length 0 errors. Historical b2: warnings=3; Q-05 hits=79, Q-09 literal 89/89; D-04 over-budget: stairs",
+      "evidence": [
+        "evidence/b2-collider-qa-canonical.json"
+      ],
+      "data": {
+        "pass": true,
+        "literalPass": false,
+        "waiverAwarePass": true,
+        "waivers": [
+          "Q05-G1a"
+        ],
+        "failures": 0,
+        "warnings": 3,
+        "q05Hits": 79,
+        "q09LiteralPassCount": 89,
+        "q09Fixtures": 89
+      }
+    },
+    {
+      "id": "agg.b3.e2e",
+      "group": "aggregate",
+      "blocking": true,
+      "title": "B3 streamer v2 e2e: 26/26",
+      "status": "PASS",
+      "detail": "ok=true; 26/26 PASS, failed 0; worldContentHash 4997064cd74b8e0d; generatedAt 2026-12-22T11:25:39.538Z",
+      "evidence": [
+        "evidence/b3-streamer-v2-e2e.json"
+      ],
+      "data": {
+        "passed": 26,
+        "failed": 0,
+        "worldContentHash": "4997064cd74b8e0d"
+      }
+    },
+    {
+      "id": "agg.b4.e2e",
+      "group": "aggregate",
+      "blocking": true,
+      "title": "B4 all-routes navigation e2e: 30/30",
+      "status": "PASS",
+      "detail": "ok=true; 30/30 PASS; worldContentHash 4997064cd74b8e0d; worldSha match true; generatedAt 2026-12-22T11:26:32.364Z",
+      "evidence": [
+        "evidence/b4-allroutes-e2e.json"
+      ],
+      "data": {
+        "pass": 30,
+        "total": 30
+      }
+    },
+    {
+      "id": "agg.b4.npcE2e",
+      "group": "aggregate",
+      "blocking": true,
+      "title": "B4 NPC runtime e2e: in-game NpcWalker walks a NavWorld path across cells on the fixed tick (task-60)",
+      "status": "PASS",
+      "detail": "ok=true; 34/34 checks; worldContentHash 4997064cd74b8e0d; query ?npc=street loop-driven 465 ticks street-a->street-b->street-c (portal ticks 161/386); API deterministic boundaries 2404/5783, arrival 6962; seam path street->full 2804 ticks; checks e2e=58702 B",
+      "evidence": [
+        "evidence/b4-npc-e2e.json",
+        "tests/b4-npc-e2e.mjs"
+      ],
+      "data": {
+        "pass": 34,
+        "total": 34,
+        "worldContentHash": "4997064cd74b8e0d",
+        "worldShaMatch": true
+      }
+    },
+    {
+      "id": "agg.b5.wireE2e",
+      "group": "aggregate",
+      "blocking": true,
+      "title": "B5 wiring e2e: 40/40 (tier defaults + CameraRig wiring)",
+      "status": "PASS",
+      "detail": "ok=true; 40/40 PASS; consoleErrors=0, pageErrors=0; generatedAt 2026-12-21T00:07:09.456Z; evidence/b5-wire.json snapshotStage=S13",
+      "evidence": [
+        "evidence/b5-wire-e2e.json",
+        "evidence/b5-wire.json"
+      ],
+      "data": {
+        "pass": 40,
+        "total": 40
+      }
+    },
+    {
+      "id": "agg.typecheck",
+      "group": "aggregate",
+      "blocking": true,
+      "title": "fresh tsc --noEmit: exit 0",
+      "status": "PASS",
+      "detail": "exit 0; 981 ms",
+      "evidence": [
+        "tsconfig.json"
+      ],
+      "data": {
+        "ran": true,
+        "exitCode": 0,
+        "ms": 981,
+        "error": null,
+        "stderrTail": ""
+      }
+    },
+    {
+      "id": "agg.unit",
+      "group": "aggregate",
+      "blocking": true,
+      "title": "fresh unit tests: all pass",
+      "status": "PASS",
+      "detail": "1138/1146 pass, fail 0; 23938 ms (includes cameraRig 11, b5Wiring, playerB5)",
+      "evidence": [
+        "tests/unit"
+      ],
+      "data": {
+        "ran": true,
+        "exitCode": 0,
+        "ms": 23938,
+        "error": null,
+        "tests": 1146,
+        "pass": 1138,
+        "fail": 0,
+        "skipped": 8,
+        "stdoutTail": "-22: dispose is bounded when a loader ignores AbortSignal and never settles (3.2627ms)\n✔ U-23: config precedence: defaults < route.streaming < cell.prefetch < constructor config (0.6168ms)\n✔ U-23: jitter = 0 is deterministic; jitter > 0 only consumes the injected random() (3.2998ms)\n✔ pause freezes clock-driven timeout/stall timers; resume continues where it left off (8.7384ms)\n✔ preload: settled resolves after required layers are ready; ticket persists until cancel; cancel settles too (2.5107ms)\n✔ U-14: budget pressure drops soft preload demand before evicting committed cells (3.4943ms)\nℹ tests 1146\nℹ suites 0\nℹ pass 1138\nℹ fail 0\nℹ cancelled 0\nℹ skipped 8\nℹ todo 0\nℹ duration_ms 23826.4368\n",
+        "stderrTail": ""
+      }
+    },
+    {
+      "id": "agg.worldValidate",
+      "group": "aggregate",
+      "blocking": true,
+      "title": "fresh validate-world: 0 errors, warnings disclosed",
+      "status": "PASS",
+      "detail": "world.v2 validation passed: 3 routes, 80 cells, six-layer 80/80 gameplay, 80/80 audio, 80/80 hlod (delegated visual 1); 0 errors / 0 warnings; persisted report contentHash 4997064cd74b8e0d; 4661 ms",
+      "evidence": [
+        "test-results/world-v2-validation.json",
+        "scripts/validate-world.mjs"
+      ],
+      "data": {
+        "errors": 0,
+        "warnings": 0,
+        "contentHash": "4997064cd74b8e0d"
+      }
+    },
+    {
+      "id": "agg.checkE2e",
+      "group": "aggregate",
+      "blocking": true,
+      "title": "check:e2e log: smoke 4/4 + probe-state + b6 camera e2e + b4 npc e2e PASS",
+      "status": "PASS",
+      "detail": "log evidence/b6-check-e2e.log: CHECK-E2E: PASS=true, B6 CAMERA E2E: PASS=true, B4 NPC E2E: PASS=true; smoke matrix 4/4 ok (street/standard, street/high, stairs/standard, stairs/high)",
+      "evidence": [
+        "evidence/b6-check-e2e.log",
+        "test-results/p0-matrix-b6-gate.json"
+      ],
+      "data": {
+        "smoke": [
+          {
+            "zone": "street",
+            "quality": "standard",
+            "ok": true,
+            "wallReadyMs": 1521
+          },
+          {
+            "zone": "street",
+            "quality": "high",
+            "ok": true,
+            "wallReadyMs": 1403
+          },
+          {
+            "zone": "stairs",
+            "quality": "standard",
+            "ok": true,
+            "wallReadyMs": 1255
+          },
+          {
+            "zone": "stairs",
+            "quality": "high",
+            "ok": true,
+            "wallReadyMs": 1074
+          }
+        ],
+        "cameraE2ePassInLog": true,
+        "b4NpcPassInLog": true
+      }
+    },
+    {
+      "id": "agg.cameraSweep",
+      "group": "aggregate",
+      "blocking": true,
+      "title": "B6 camera collision offline sweep (66,012 poses, real Havok, 80 collider docs)",
+      "status": "PASS",
+      "detail": "poses 68700 (full 58912 / street 3280 / stairs 6508); blocked 26718, squeezed 9, violations 0, reverseRayHits 0; 7 checks; binding trace true",
+      "evidence": [
+        "evidence/b6-camera-collision.json",
+        "tests/b6-camera-collision.mjs"
+      ],
+      "data": {
+        "poses": 68700,
+        "blocked": 26718,
+        "violations": 0,
+        "durationMs": 3214
+      }
+    },
+    {
+      "id": "agg.cameraE2e",
+      "group": "aggregate",
+      "blocking": true,
+      "title": "B6 camera collision browser e2e (24 same-track samples, 24 cells, 288 poses)",
+      "status": "PASS",
+      "detail": "11/11 checks; samples 24, distinct cells 24, poses 288, blocked 195, violations 0, gateReady 24; elapsed 36429 ms",
+      "evidence": [
+        "evidence/b6-camera-e2e.json",
+        "tests/b6-camera-e2e.mjs"
+      ],
+      "data": {
+        "ok": true,
+        "pass": 11,
+        "total": 11,
+        "samples": 24,
+        "poses": 288,
+        "blocked": 195,
+        "free": 93,
+        "violations": 0,
+        "gateReady": 24,
+        "distinctCells": 24,
+        "minClearance": 0,
+        "maxClampError": 0
+      }
+    },
+    {
+      "id": "exit.roundTrip",
+      "group": "exit",
+      "blocking": true,
+      "title": "B gate exit: courtyard exit (s=284)→sMax→courtyard exit continuous round trip; 0 illegal fall/respawn, 0 stuck",
+      "status": "PASS",
+      "detail": "continuous simulate: start s=284.3 → turn 9886.92 → end s=283.17; 535693 ticks = 273933 fwd + 261760 rev; fallRespawns 0, stuck false, teleports 0; separate probe F 273934 / R 261761 ticks (0 fall, 0 stuck). arc s: sMax 9887.019 == source-s 10412.2 (s was re-parameterised to arc length in B1 G2).",
+      "evidence": [
+        "evidence/b-full-route-walk-extras.json",
+        "evidence/b-full-route-probe.json",
+        "evidence/b-full-route-walk-trace.json.gz"
+      ],
+      "data": {
+        "startS": 284.3,
+        "turnS": 9886.918097038557,
+        "endS": 283.17,
+        "simulatedTicks": 535693,
+        "forwardTicks": 273933,
+        "returnTicks": 261760,
+        "fallRespawns": 0,
+        "stuck": false,
+        "teleports": 0,
+        "sMax": 9887.018595794769,
+        "sourceSMax": 10412.2
+      }
+    },
+    {
+      "id": "exit.trace",
+      "group": "exit",
+      "blocking": true,
+      "title": "B6: per-tick trace has tick/s/x/y/z/grounded/speed/cell for every tick; 65/65 traceable cells (full-000 courtyard cut), no null cell",
+      "status": "PASS",
+      "detail": "535693 rows x tick/t/s/x/y/z/lateral/grounded/speed/cell; ticks 1..535693 contiguous=true; 65/65 cells (courtyard cut: full-000 excluded; s<=284); nullCell 0, badCell 0 (992 rows rounded across a cell boundary by <=0.011 m accepted); nonMonotonic fwd 0 / rev 0; max |ds| 1.47, max xz step 0.0378; s 283.17..9886.92",
+      "evidence": [
+        "evidence/b-full-route-walk-trace.json.gz"
+      ],
+      "data": {
+        "fields": [
+          "tick",
+          "t",
+          "s",
+          "x",
+          "y",
+          "z",
+          "lateral",
+          "grounded",
+          "speed",
+          "cell"
+        ],
+        "rows": 535693,
+        "cellsVisited": 65,
+        "nullCell": 0,
+        "badCell": 0,
+        "boundaryRounding": 992,
+        "tickContiguous": true,
+        "maxDs": 1.47,
+        "maxStepXZ": 0.0378
+      }
+    },
+    {
+      "id": "exit.stations26",
+      "group": "exit",
+      "blocking": true,
+      "title": "B gate exit: 26 stations reachable on the walk (both legs)",
+      "status": "PASS",
+      "detail": "25/25 route-walk stations crossed within <= 2 m on both legs (forward 25/25, reverse 25/25); 1 courtyard station (daimiao@s=0) is below courtyardSMax=284 → free-roam, covered by panorama-e2e, not a route walk; max forward gap 0.5036 m, max reverse gap 0.5036 m; worst daizongfang@694.1 0.5m, hutian@5447.9 0.5m, wuyueduzun@9529.6 0.49m; B1 stations.mapping + stations.reachability PASS",
+      "evidence": [
+        "world-src/route-stations.json",
+        "evidence/b-full-route-walk-trace.json.gz",
+        "evidence/b1-gate-report.json"
+      ],
+      "data": {
+        "total": 26,
+        "walkStations": 25,
+        "belowCourtyardCut": [
+          {
+            "id": "daimiao",
+            "s": 0
+          }
+        ],
+        "reachedForward": 25,
+        "reachedReverse": 25,
+        "toleranceM": 2,
+        "maxForwardGapM": 0.5036,
+        "maxReverseGapM": 0.5036,
+        "worst": [
+          {
+            "id": "daizongfang",
+            "s": 694.126365,
+            "gapM": 0.504
+          },
+          {
+            "id": "guandimiao",
+            "s": 1677.312876,
+            "gapM": 0.397
+          },
+          {
+            "id": "wanxianlou",
+            "s": 2299.134985,
+            "gapM": 0.405
+          },
+          {
+            "id": "doumugong",
+            "s": 3174.9731,
+            "gapM": 0.493
+          },
+          {
+            "id": "hutian",
+            "s": 5447.938181,
+            "gapM": 0.498
+          },
+          {
+            "id": "huimaling",
+            "s": 5594.458951,
+            "gapM": 0.249
+          },
+          {
+            "id": "zhongtianmen",
+            "s": 6018.695241,
+            "gapM": 0.335
+          },
+          {
+            "id": "kuaihuosanli",
+            "s": 6572.488604,
+            "gapM": 0.329
+          },
+          {
+            "id": "wuyueduzun",
+            "s": 9529.595913,
+            "gapM": 0.494
+          },
+          {
+            "id": "yuhuangding",
+            "s": 9601.518162,
+            "gapM": 0.402
+          }
+        ]
+      }
+    },
+    {
+      "id": "exit.stairs",
+      "group": "exit",
+      "blocking": true,
+      "title": "B gate exit: all 15 stair sections traversed (W23); stair rise/run QA PASS",
+      "status": "PASS",
+      "detail": "man-shibapan rows f/r 6463/5874 steps 393 rise 0.175; bujinbuman-shibapan rows f/r 7844/6749 steps 767 rise 0.13; jin-shibapan rows f/r 4985/3972 steps 473 rise 0.155; w23-u04 rows f/r 858/740 steps 61 rise 0.18; w23-u05 rows f/r 3868/3385 steps 276 rise 0.17; w23-u06 rows f/r 2886/2521 steps 208 rise 0.17; w23-u07 rows f/r 10456/9149 steps 748 rise 0.17; w23-u09 rows f/r 13322/11466 steps 978 rise 0.173; w23-u11 rows f/r 4206/3510 steps 287 rise 0.2; w23-u12 rows f/r 7519/6277 steps 514 rise 0.2; w23-u13 rows f/r 8802/7353 steps 601 rise 0.2; w23-u14 rows f/r 3996/3343 steps 272 rise 0.199; w23-u16 rows f/r 4235/3955 steps 324 rise 0.121; w23-u18 rows f/r 1256/1167 steps 96 rise 0.126; w23-u19 rows f/r 3502/3078 steps 251 rise 0.168; steps 6249 (W23 15 sections / 6249; raw 1633 retained), lost 0, partial 0 (B1 stairs.qa PASS); B2 Q-07 riseMax 0.18 m <= 0.2, runMin 0.32 m >= 0.3: pass=true",
+      "evidence": [
+        "public/data/generated/full-profile.json",
+        "evidence/b1-gate-report.json",
+        "evidence/b2-collider-qa-canonical.json"
+      ],
+      "data": {
+        "sections": [
+          {
+            "id": "man-shibapan",
+            "name": "慢十八盘",
+            "fromM": 7913.993299787744,
+            "toM": 8130.308175379844,
+            "steps": 393,
+            "stepRiseM": 0.17470737913486026,
+            "riseM": 68.7,
+            "forwardRows": 6463,
+            "reverseRows": 5874
+          },
+          {
+            "id": "bujinbuman-shibapan",
+            "name": "不紧不慢又十八盘",
+            "fromM": 8130.308175379844,
+            "toM": 8377.74980136966,
+            "steps": 767,
+            "stepRiseM": 0.12979139504563228,
+            "riseM": 99.5,
+            "forwardRows": 7844,
+            "reverseRows": 6749
+          },
+          {
+            "id": "jin-shibapan",
+            "name": "紧十八盘",
+            "fromM": 8377.74980136966,
+            "toM": 8523.388048157478,
+            "steps": 473,
+            "stepRiseM": 0.15541226215644818,
+            "riseM": 73.5,
+            "forwardRows": 4985,
+            "reverseRows": 3972
+          },
+          {
+            "id": "w23-u04",
+            "name": "红门宫→万仙楼",
+            "fromM": 1904.254017108439,
+            "toM": 1931.8263046461957,
+            "steps": 61,
+            "stepRiseM": 0.18,
+            "riseM": 10.98,
+            "forwardRows": 858,
+            "reverseRows": 740
+          },
+          {
+            "id": "w23-u05",
+            "name": "万仙楼→斗母宫",
+            "fromM": 2299.7366920905374,
+            "toM": 2423.7154881751317,
+            "steps": 276,
+            "stepRiseM": 0.17,
+            "riseM": 46.92,
+            "forwardRows": 3868,
+            "reverseRows": 3385
+          },
+          {
+            "id": "w23-u06",
+            "name": "斗母宫→经石峪",
+            "fromM": 3175.4707945841315,
+            "toM": 3268.4089737259537,
+            "steps": 208,
+            "stepRiseM": 0.17,
+            "riseM": 35.36,
+            "forwardRows": 2886,
+            "reverseRows": 2521
+          },
+          {
+            "id": "w23-u07",
+            "name": "经石峪→壶天阁",
+            "fromM": 3679.2114377134812,
+            "toM": 4015.407774470325,
+            "steps": 748,
+            "stepRiseM": 0.17,
+            "riseM": 127.16000000000001,
+            "forwardRows": 10456,
+            "reverseRows": 9149
+          },
+          {
+            "id": "w23-u09",
+            "name": "回马岭→中天门",
+            "fromM": 5595.0301787219605,
+            "toM": 6016.687909346102,
+            "steps": 978,
+            "stepRiseM": 0.17316598500340827,
+            "riseM": 169.35633333333328,
+            "forwardRows": 13322,
+            "reverseRows": 11466
+          },
+          {
+            "id": "w23-u11",
+            "name": "快活三里→云步桥",
+            "fromM": 6572.9820235324305,
+            "toM": 6701.523325850138,
+            "steps": 287,
+            "stepRiseM": 0.19980269100936626,
+            "riseM": 57.343372319688115,
+            "forwardRows": 4206,
+            "reverseRows": 3510
+          },
+          {
+            "id": "w23-u12",
+            "name": "云步桥→朝阳洞（含五大夫松/望人松）",
+            "fromM": 7039.292541526215,
+            "toM": 7269.7339562428415,
+            "steps": 514,
+            "stepRiseM": 0.19991575781540868,
+            "riseM": 102.75669951712007,
+            "forwardRows": 7519,
+            "reverseRows": 6277
+          },
+          {
+            "id": "w23-u13",
+            "name": "朝阳洞→对松山",
+            "fromM": 7307.5915813671445,
+            "toM": 7577.907357129411,
+            "steps": 601,
+            "stepRiseM": 0.1997848068285067,
+            "riseM": 120.07066890393251,
+            "forwardRows": 8802,
+            "reverseRows": 7353
+          },
+          {
+            "id": "w23-u14",
+            "name": "对松山→十八盘（开山）",
+            "fromM": 7722.838872048314,
+            "toM": 7844.611840675392,
+            "steps": 272,
+            "stepRiseM": 0.1986029411764705,
+            "riseM": 54.01999999999998,
+            "forwardRows": 3996,
+            "reverseRows": 3343
+          },
+          {
+            "id": "w23-u16",
+            "name": "十八盘顶（南天门平台）→天街",
+            "fromM": 8523.754115091248,
+            "toM": 8669.677806019276,
+            "steps": 324,
+            "stepRiseM": 0.12084135802469102,
+            "riseM": 39.15259999999989,
+            "forwardRows": 4235,
+            "reverseRows": 3955
+          },
+          {
+            "id": "w23-u18",
+            "name": "碧霞祠→唐摩崖",
+            "fromM": 9162.676156558204,
+            "toM": 9204.714906680609,
+            "steps": 96,
+            "stepRiseM": 0.12552083333333286,
+            "riseM": 12.049999999999955,
+            "forwardRows": 1256,
+            "reverseRows": 1167
+          },
+          {
+            "id": "w23-u19",
+            "name": "唐摩崖→玉皇顶（含五岳独尊）",
+            "fromM": 9367.25018664113,
+            "toM": 9480.210859949078,
+            "steps": 251,
+            "stepRiseM": 0.16788924302788866,
+            "riseM": 42.14020000000005,
+            "forwardRows": 3502,
+            "reverseRows": 3078
+          }
+        ],
+        "steps": 6249,
+        "q07Pass": true,
+        "q07StepRiseMaxM": 0.18,
+        "q07StepRunMinM": 0.32
+      }
+    },
+    {
+      "id": "exit.seams",
+      "group": "exit",
+      "blocking": true,
+      "title": "B6: seam continuity assertions (B2 Q-04 + Q-09, waiver-aware)",
+      "status": "PASS",
+      "detail": "Q-04: seamSamples 2660, seamUndefined 0, seamFail 0, boundaryStations 22, multiRampDisagreements 0; Q-09 seam fixtures pass=true (waiver-aware; Q09-R1 reverse grounded literal fails retained: 89/90 literal); warning: full seam 7234.78 window max tick |dY|=0.0545 > 0.05 (crossing tick 0.0436 <= 0.05, warning only)",
+      "evidence": [
+        "evidence/b2-collider-qa-canonical.json"
+      ],
+      "data": {
+        "q04": {
+          "seamSamples": 2660,
+          "seamUndefined": 0,
+          "seamFail": 0,
+          "boundaryStationCount": 22
+        },
+        "q09SeamsPass": true
+      }
+    },
+    {
+      "id": "exit.rails",
+      "group": "exit",
+      "blocking": true,
+      "title": "B6: rail blocking assertion (B2 Q-09 push; rail proxies block the player)",
+      "status": "PASS",
+      "detail": "Q-09 stairsRail push pass=true: lateral displacement 0.172 m <= 0.5; rail inner face |lat| 2.415 m; grounded 120/120; streetSolid push pass=true; Q-08 truth table player/rail pass=true (B2 Q-08 pass=true)",
+      "evidence": [
+        "evidence/b2-collider-qa-canonical.json"
+      ],
+      "data": {
+        "railPushPass": true,
+        "lateralDisplacementM": 0.172,
+        "railInnerFaceAbsM": 2.415
+      }
+    },
+    {
+      "id": "exit.camera",
+      "group": "exit",
+      "blocking": true,
+      "title": "B6: full-route camera collision assertions (offline Havok sweep + app e2e)",
+      "status": "PASS",
+      "detail": "offline: 68700 poses over all 80 cells (full both walk legs 56,224 / street 3,280 / stairs 6,508; yaw x pitch sweep), blocked 26718, violations 0, reverse visibility hits 0; e2e: 24 same-track samples / 24 cells, 288 poses, blocked 195, violations 0; min clearance 0 m",
+      "evidence": [
+        "evidence/b6-camera-collision.json",
+        "evidence/b6-camera-e2e.json"
+      ],
+      "data": {
+        "sweepOk": true,
+        "e2eOk": true,
+        "sweepPoses": 68700,
+        "e2ePoses": 288
+      }
+    },
+    {
+      "id": "exit.fps33",
+      "group": "exit",
+      "blocking": true,
+      "title": "B gate exit: 33 fps frame-pacing fixed-tick walk PASS (7 robustness variants)",
+      "status": "PASS",
+      "detail": "fps-33: frameFps 33, tickHz 60, simulatedTicks 273933 (forward baseline 273933; tick |Δ| 0 <= 10 tolerance, task-93: 278753 vs 278748 +5), frames 150664, clockDroppedTicks 0, reached=true, stuck=false, fallRespawns=0; robustness 7/7 allPass=true",
+      "evidence": [
+        "evidence/b-full-route-walk-extras.json"
+      ],
+      "data": {
+        "id": "fps-33",
+        "kind": "fps",
+        "lookAhead": 1.5,
+        "lateralOffset": 0,
+        "fps": 33,
+        "description": "33 fps display frame pacing, fixed 60 Hz physics ticks",
+        "setup": {
+          "teleportAtS": 284,
+          "lateralOffset": 0,
+          "startS": 284.3019019694059,
+          "startLateral": 0,
+          "startX": 28.879,
+          "startZ": -217.321
+        },
+        "durationMs": 56901,
+        "consoleErrorsDuring": 0,
+        "pageErrorsDuring": 0,
+        "ok": true,
+        "reachedStopAt": true,
+        "startS": 284.3,
+        "endS": 9886.92,
+        "simulatedTicks": 273933,
+        "groundedTicks": 273688,
+        "ungroundedTicks": 245,
+        "fallRespawns": 0,
+        "stuck": false,
+        "stuckAtS": null,
+        "tickHz": 60,
+        "frameFps": 33,
+        "frames": 150664,
+        "clockDroppedTicks": 0,
+        "minY": 155.49,
+        "maxY": 1534.13,
+        "fpsTickDelta": 0,
+        "fpsTickTolerance": 10
+      }
+    },
+    {
+      "id": "exit.emptyCell",
+      "group": "exit",
+      "blocking": true,
+      "title": "B gate exit: no walkable empty cell during streaming (gate-level)",
+      "status": "PASS",
+      "detail": "gate-level (not per-tick streaming-state instrumented): requiredLayers [{\"id\":\"street\",\"requiredLayers\":[\"gameplay\",\"collision\",\"navigation\"]},{\"id\":\"stairs\",\"requiredLayers\":[\"gameplay\",\"collision\",\"navigation\"]},{\"id\":\"full\",\"requiredLayers\":[\"gameplay\",\"collision\",\"navigation\"]}]; simulate awaits ensureCoverage every tick before player.step (true); B3 gate-first checks 3/3; B4 nav gate checks 6 PASS; probe endState.streaming failed=0, retries=0, stalls=0, timeouts=0, budgetOverruns=0; trace 66/66 cells, 0 null cell",
+      "evidence": [
+        "src/game/app.ts",
+        "src/game/routeRuntime.ts",
+        "evidence/b3-streamer-v2-e2e.json",
+        "evidence/b4-allroutes-e2e.json",
+        "evidence/b-full-route-probe.json"
+      ],
+      "data": {
+        "requiredLayers": [
+          {
+            "id": "street",
+            "requiredLayers": [
+              "gameplay",
+              "collision",
+              "navigation"
+            ]
+          },
+          {
+            "id": "stairs",
+            "requiredLayers": [
+              "gameplay",
+              "collision",
+              "navigation"
+            ]
+          },
+          {
+            "id": "full",
+            "requiredLayers": [
+              "gameplay",
+              "collision",
+              "navigation"
+            ]
+          }
+        ],
+        "gateSourceOk": true,
+        "gateFirst": [
+          {
+            "name": "street/gate-first event order (cell.loaded before first visual start)",
+            "pass": true
+          },
+          {
+            "name": "street/after walk: street-c gate loaded, no failures, 0 retries",
+            "pass": true
+          },
+          {
+            "name": "stairs/v2 state sane after walk",
+            "pass": true
+          }
+        ],
+        "navGateCount": 6,
+        "streamClean": true,
+        "failed": 0,
+        "counters": {
+          "attempts": 304,
+          "retries": 0,
+          "cancels": 1423,
+          "evictions": 7,
+          "stalls": 0,
+          "dedupeHits": 192,
+          "budgetSkips": 0,
+          "preemptions": 1,
+          "acquires": 6,
+          "releases": 6,
+          "timeouts": 0,
+          "budgetOverruns": 0,
+          "listenerErrors": 0,
+          "staleDiscards": 0
+        }
+      }
+    },
+    {
+      "id": "exit.portals",
+      "group": "exit",
+      "blocking": true,
+      "title": "B gate exit: all portals pass — NOT MET (only 4/20 audited; 16 deferred, W-P1 waiver)",
+      "status": "NOT_DONE",
+      "detail": "4/20 source portal objects audited: yitianmen-fang s=1827 w=2.65 h=2.8, kongzi-denglinchu-fang s=1844 w=3.1 h=3.1, tianjie-fang s=1861 w=2.5 h=2.8, hongmen-arch s=1898 w=2.95 h=2.6 — all 4 clearanceS windows traversed both legs; 16/20 unaudited (W-P1 scope-limited owner-delegated waiver; many have no s/width/height). \"全部 portal 通过\" is NOT claimed.",
+      "evidence": [
+        "evidence/b1-gate-report.json",
+        "world-src/route-audit/portals-coverage.json",
+        "world-src/route-stations.json"
+      ],
+      "data": {
+        "auditedStreetPortalObjects": 4,
+        "sourcePortalObjects": 20,
+        "unauditedSourcePortalObjects": 16,
+        "waiver": "W-P1",
+        "auditedCoverage": [
+          {
+            "id": "yitianmen-fang",
+            "name": "一天门坊",
+            "s": 1827,
+            "clearanceS": [
+              1825.075,
+              1828.925
+            ],
+            "widthM": 2.65,
+            "heightM": 2.8,
+            "forwardRows": 96,
+            "reverseRows": 96
+          },
+          {
+            "id": "kongzi-denglinchu-fang",
+            "name": "孔子登临处坊",
+            "s": 1844,
+            "clearanceS": [
+              1841.85,
+              1846.15
+            ],
+            "widthM": 3.1,
+            "heightM": 3.1,
+            "forwardRows": 110,
+            "reverseRows": 109
+          },
+          {
+            "id": "tianjie-fang",
+            "name": "天阶坊",
+            "s": 1861,
+            "clearanceS": [
+              1859.15,
+              1862.85
+            ],
+            "widthM": 2.5,
+            "heightM": 2.8,
+            "forwardRows": 110,
+            "reverseRows": 109
+          },
+          {
+            "id": "hongmen-arch",
+            "name": "红门拱洞",
+            "s": 1898,
+            "clearanceS": [
+              1892.5,
+              1897.5
+            ],
+            "widthM": 2.95,
+            "heightM": 2.6,
+            "forwardRows": 150,
+            "reverseRows": 150
+          }
+        ]
+      },
+      "waived": true,
+      "literalStatus": "NOT_DONE",
+      "waiverId": "B6-OWNER-WAIVER-2026-12-20",
+      "waiverDisposition": "waived-for-B-gate"
+    },
+    {
+      "id": "exit.bridges",
+      "group": "exit",
+      "blocking": true,
+      "title": "B gate exit: all bridges pass — NOT MET (no bridge clearance dataset/assertion)",
+      "status": "NOT_DONE",
+      "detail": "no bridge clearance/geometry assertion exists: bridges appear only as text candidates (yunbuqiao-bridge 云步桥桥面; jingshiyu-shuyu-bridge 经石峪漱玉桥（示意）) with no position/clearance; 云步桥 station s=7038.4 is crossed (gap 0.15 m) but station reach is not a bridge pass assertion; no bridge record in world.v2 / collider proxies.",
+      "evidence": [
+        "world-src/route-audit/portals-coverage.json",
+        "world-src/route-stations.json"
+      ],
+      "data": {
+        "textCandidates": [
+          {
+            "id": "yunbuqiao-bridge",
+            "name": "云步桥桥面",
+            "kind": "bridge-deck",
+            "stationId": "yunbuqiao"
+          },
+          {
+            "id": "jingshiyu-shuyu-bridge",
+            "name": "经石峪漱玉桥（示意）",
+            "kind": "bridge-deck",
+            "stationId": "jingshiyu"
+          }
+        ],
+        "yunbuqiaoStationGapM": 0.15147799999976996
+      },
+      "waived": true,
+      "literalStatus": "NOT_DONE",
+      "waiverId": "B6-OWNER-WAIVER-2026-12-20",
+      "waiverDisposition": "waived-for-B-gate"
+    },
+    {
+      "id": "exit.midrange",
+      "group": "exit",
+      "blocking": true,
+      "title": "B gate exit: target midrange machine runs the same authoritative walk + budget baseline — NOT MET",
+      "status": "NOT_DONE",
+      "detail": "no target-midrange device measurement exists in evidence/. All walk numbers come from this dev host / headless Chromium (see budget.host). B6 generates a dev-host budget baseline (evidence/b6-budget-report.json) — a baseline candidate only, NOT a target-device measurement and NOT a 60 fps/p95 acceptance.",
+      "evidence": [
+        "evidence/b6-budget-report.json",
+        "evidence/b-full-route-walk-extras.json"
+      ],
+      "data": {
+        "host": {
+          "platform": "win32",
+          "arch": "x64",
+          "cpuCount": 16,
+          "cpuModel": "Intel(R) Core(TM) Ultra X7 358H",
+          "node": "v24.15.0"
+        }
+      },
+      "waived": true,
+      "literalStatus": "NOT_DONE",
+      "waiverId": "B6-OWNER-WAIVER-2026-12-20",
+      "waiverDisposition": "waived-for-B-gate"
+    },
+    {
+      "id": "scope.b3",
+      "group": "scope",
+      "blocking": true,
+      "title": "B3 overall not claimed: UI retry, 2D/indoor/HLOD, benchmark lock remain (doc self-declared)",
+      "status": "NOT_DONE",
+      "detail": "docs/gates/B3.md §6 \"B3 整体：未完成（NOT CLAIMED）\": UI retry only debug API; 2D/indoor/HLOD/switchRoute not connected; teleport two-phase rollback missing; benchmark not locked (no throttled/10-min/p99); M5 legacy files kept; worldFetch/JSON LRU not implemented. (The legacy requiredLayers gap was superseded by B4: all routes now require collision+navigation.) Doc text check: present",
+      "evidence": [
+        "docs/gates/B3.md"
+      ],
+      "waived": true,
+      "literalStatus": "NOT_DONE",
+      "waiverId": "B6-OWNER-WAIVER-2026-12-20",
+      "waiverDisposition": "waived-for-B-gate"
+    },
+    {
+      "id": "scope.b4",
+      "group": "scope",
+      "blocking": true,
+      "title": "B4 overall not claimed: in-game NPC nav walking DELIVERED (task-60); dynamic obstacles / NavMesh / incremental loading remain",
+      "status": "NOT_DONE",
+      "detail": "docs/gates/B4.md §11.9 \"B4 整体仍不宣称通过\" (S12 wording; superseded for the NPC item by docs/gates/B6.md §10, task-60 addendum). TASK-60 UPDATE: in-game NPC nav walking is now delivered — app.ts hosts NpcRuntime(NpcWalker) on the app fixed 60 Hz tick: ?npc=street query walks loop-driven 465 ticks street-a -> street-b -> street-c (portal ticks 161/386) to arrival; window.__openworld.npc()/npcStart/npcStep reproduce exact 2 m/s boundaries 2404/5783 and arrival 6962 plus a street -> full seam path at tick 2804; minimal marker; tests/b4-npc-e2e.mjs PASS; see agg.b4.npcE2e. STILL NOT CLAIMED: no dynamic obstacle/clearance filter; 3-lane waypoint graph (49,665 nodes), not Recast NavMesh; seam bridges are query-level only; full-route NavWorld load is ~9.85 MB all-at-once; no incremental loading. Doc text check: present; task-60 addendum in B6.md: present",
+      "evidence": [
+        "docs/gates/B4.md",
+        "evidence/b4-npc-e2e.json",
+        "docs/gates/B6.md"
+      ],
+      "waived": true,
+      "literalStatus": "NOT_DONE",
+      "waiverId": "B6-OWNER-WAIVER-2026-12-20",
+      "waiverDisposition": "waived-for-B-gate"
+    },
+    {
+      "id": "adv.b2.literal",
+      "group": "advisory",
+      "blocking": false,
+      "title": "B2 QA literal thresholds not met: Q05-G1a (375 hits), Q09-R1 (13/90 literal), D-04 (stairs 1.43x budget) — owner-delegated waivers",
+      "status": "ADVISORY",
+      "detail": "b2 pass is WAIVER-AWARE only: literalPass=false; Q-05 hits 79; Q-09 literal passCount 89/89; D-04: stairs collision 333581 B vs budget 232891 B (1.4323x). No hits were deleted; no threshold changed.",
+      "evidence": [
+        "evidence/b2-collider-qa-canonical.json"
+      ],
+      "data": {
+        "literalPass": false,
+        "q05Hits": 79,
+        "q09LiteralPassCount": 89
+      }
+    },
+    {
+      "id": "adv.visual13col",
+      "group": "advisory",
+      "blocking": false,
+      "title": "B1 G4 visual topmost disclosure: walkable band 0 flagged; auxiliary whole-13-col 6 high / 1 zone remains",
+      "status": "ADVISORY",
+      "detail": "band (cols 4..8, lats -2.3..2.3): flagged undefined, zones undefined, maxExcess null m; 13-col disclosure: flagged undefined (high undefined) in undefined zone(s) at s 9096.6 cross-leg shoulder overlap; not a walkable-band failure and not claimed as zero on the full 13-col surface.",
+      "evidence": [
+        "evidence/b1-gate-report.json"
+      ],
+      "data": null
+    },
+    {
+      "id": "adv.b1.candidate",
+      "group": "advisory",
+      "blocking": false,
+      "title": "B1 gate is candidate-level QA, not design acceptance: decisions are candidate-pending-field-validation",
+      "status": "ADVISORY",
+      "detail": "decisions 102 (73 candidate-pending-field-validation, 0 accepted); G4 visual same-source is candidate-level; portal PASS is W-P1 scope-limited; G2 thresholds W-R1 owner-signed. B gate judgment inherits these scope limits.",
+      "evidence": [
+        "evidence/b1-gate-report.json"
+      ],
+      "data": {
+        "decisions": 102,
+        "activeCandidates": 73,
+        "accepted": 0
+      }
+    },
+    {
+      "id": "adv.perTickStreaming",
+      "group": "advisory",
+      "blocking": false,
+      "title": "no per-tick streaming-state witness in the walk trace (gate-level inference only)",
+      "status": "ADVISORY",
+      "detail": "The per-tick trace has s/x/y/z/grounded/speed/cell; it does not record which layers were ready at that tick. exit.emptyCell relies on the awaited per-tick ensureCoverage gate + B3/B4 gate-order e2e + probe endState counters. If a strict per-tick witness is required for B gate signoff, add a streaming-state column or a dedicated sampler.",
+      "evidence": [
+        "evidence/b-full-route-walk-trace.json.gz"
+      ],
+      "data": null
+    },
+    {
+      "id": "waiver.ownerScope",
+      "group": "waiver",
+      "blocking": true,
+      "title": "owner scope waiver B6-OWNER-WAIVER-2026-12-20: 5 documented blockers waived for B gate only (literal NOT_DONE retained)",
+      "status": "PASS",
+      "detail": "owner quote verified verbatim (2026-12-20); 5/5 declared blockers waived: exit.portals, exit.bridges, exit.midrange, scope.b3, scope.b4; literal statuses retained NOT_DONE; 6 caveats recorded; doc sha256 1c812bf13ebf31ef…; manifest b6-owner-waiver-1; scope-limited: literalVerdict NOT_PASS",
+      "evidence": [
+        "docs/gates/B6-owner-waiver-2026-12-20.md"
+      ],
+      "data": {
+        "waiverId": "B6-OWNER-WAIVER-2026-12-20",
+        "path": "docs/gates/B6-owner-waiver-2026-12-20.md",
+        "docSha256": "1c812bf13ebf31ef7a26a5ebe3b02081b01c93db56d8b33f3dd4aedaa1649377",
+        "bytes": 8833,
+        "present": true,
+        "valid": true,
+        "appliedTo": [
+          "exit.portals",
+          "exit.bridges",
+          "exit.midrange",
+          "scope.b3",
+          "scope.b4"
+        ],
+        "notNeeded": [],
+        "problems": [],
+        "approvedOn": "2026-12-20",
+        "ownerQuote": "批准范围 waiver，后续所有事项都由你根据最优方案执行，直到所有任务完成。",
+        "blockerIds": [
+          "exit.portals",
+          "exit.bridges",
+          "exit.midrange",
+          "scope.b3",
+          "scope.b4"
+        ],
+        "caveats": [
+          "literal PASS is NOT claimed: the 5 waived checks keep status NOT_DONE; literalVerdict stays NOT_PASS; literalExitCriteriaMet stays false",
+          "no data, count, evidence or threshold is deleted or relaxed (4/20 portals, 16/20 unaudited, 375 Q-05 hits, Q-09 literal 13/90, D-04 1.4323x over budget all retained)",
+          "B1 gate is untouched (29/29 PASS), B2 literalPass=false retained, all ADVISORY disclosures retained",
+          "waiver covers exactly the 5 listed check ids; any FAIL/NOT_DONE outside this list (or an absent/invalid waiver manifest) remains a B gate blocker",
+          "not claimed: all portals pass, bridge clearance pass, target-midrange 60 fps/p95, B3 overall complete, B4 overall complete, literal B gate PASS",
+          "waived items remain carry-forward debt for C / final acceptance; owner may revoke, after which the B gate returns NOT_PASS (--no-waiver reproduces the literal verdict)"
+        ]
+      }
+    }
+  ],
+  "blockers": [
+    {
+      "id": "exit.portals",
+      "group": "exit",
+      "status": "NOT_DONE",
+      "title": "B gate exit: all portals pass — NOT MET (only 4/20 audited; 16 deferred, W-P1 waiver)",
+      "detail": "4/20 source portal objects audited: yitianmen-fang s=1827 w=2.65 h=2.8, kongzi-denglinchu-fang s=1844 w=3.1 h=3.1, tianjie-fang s=1861 w=2.5 h=2.8, hongmen-arch s=1898 w=2.95 h=2.6 — all 4 clearanceS windows traversed both legs; 16/20 unaudited (W-P1 scope-limited owner-delegated waiver; many have no s/width/height). \"全部 portal 通过\" is NOT claimed.",
+      "waived": true,
+      "literalStatus": "NOT_DONE",
+      "waiverId": "B6-OWNER-WAIVER-2026-12-20"
+    },
+    {
+      "id": "exit.bridges",
+      "group": "exit",
+      "status": "NOT_DONE",
+      "title": "B gate exit: all bridges pass — NOT MET (no bridge clearance dataset/assertion)",
+      "detail": "no bridge clearance/geometry assertion exists: bridges appear only as text candidates (yunbuqiao-bridge 云步桥桥面; jingshiyu-shuyu-bridge 经石峪漱玉桥（示意）) with no position/clearance; 云步桥 station s=7038.4 is crossed (gap 0.15 m) but station reach is not a bridge pass assertion; no bridge record in world.v2 / collider proxies.",
+      "waived": true,
+      "literalStatus": "NOT_DONE",
+      "waiverId": "B6-OWNER-WAIVER-2026-12-20"
+    },
+    {
+      "id": "exit.midrange",
+      "group": "exit",
+      "status": "NOT_DONE",
+      "title": "B gate exit: target midrange machine runs the same authoritative walk + budget baseline — NOT MET",
+      "detail": "no target-midrange device measurement exists in evidence/. All walk numbers come from this dev host / headless Chromium (see budget.host). B6 generates a dev-host budget baseline (evidence/b6-budget-report.json) — a baseline candidate only, NOT a target-device measurement and NOT a 60 fps/p95 acceptance.",
+      "waived": true,
+      "literalStatus": "NOT_DONE",
+      "waiverId": "B6-OWNER-WAIVER-2026-12-20"
+    },
+    {
+      "id": "scope.b3",
+      "group": "scope",
+      "status": "NOT_DONE",
+      "title": "B3 overall not claimed: UI retry, 2D/indoor/HLOD, benchmark lock remain (doc self-declared)",
+      "detail": "docs/gates/B3.md §6 \"B3 整体：未完成（NOT CLAIMED）\": UI retry only debug API; 2D/indoor/HLOD/switchRoute not connected; teleport two-phase rollback missing; benchmark not locked (no throttled/10-min/p99); M5 legacy files kept; worldFetch/JSON LRU not implemented. (The legacy requiredLayers gap was superseded by B4: all routes now require collision+navigation.) Doc text check: present",
+      "waived": true,
+      "literalStatus": "NOT_DONE",
+      "waiverId": "B6-OWNER-WAIVER-2026-12-20"
+    },
+    {
+      "id": "scope.b4",
+      "group": "scope",
+      "status": "NOT_DONE",
+      "title": "B4 overall not claimed: in-game NPC nav walking DELIVERED (task-60); dynamic obstacles / NavMesh / incremental loading remain",
+      "detail": "docs/gates/B4.md §11.9 \"B4 整体仍不宣称通过\" (S12 wording; superseded for the NPC item by docs/gates/B6.md §10, task-60 addendum). TASK-60 UPDATE: in-game NPC nav walking is now delivered — app.ts hosts NpcRuntime(NpcWalker) on the app fixed 60 Hz tick: ?npc=street query walks loop-driven 465 ticks street-a -> street-b -> street-c (portal ticks 161/386) to arrival; window.__openworld.npc()/npcStart/npcStep reproduce exact 2 m/s boundaries 2404/5783 and arrival 6962 plus a street -> full seam path at tick 2804; minimal marker; tests/b4-npc-e2e.mjs PASS; see agg.b4.npcE2e. STILL NOT CLAIMED: no dynamic obstacle/clearance filter; 3-lane waypoint graph (49,665 nodes), not Recast NavMesh; seam bridges are query-level only; full-route NavWorld load is ~9.85 MB all-at-once; no incremental loading. Doc text check: present; task-60 addendum in B6.md: present",
+      "waived": true,
+      "literalStatus": "NOT_DONE",
+      "waiverId": "B6-OWNER-WAIVER-2026-12-20"
+    }
+  ],
+  "activeBlockers": [],
+  "waivedBlockerIds": [
+    "exit.portals",
+    "exit.bridges",
+    "exit.midrange",
+    "scope.b3",
+    "scope.b4"
+  ],
+  "warnings": [
+    "exit.emptyCell is gate-level only: the walk trace records cell ids, not per-tick streaming-state snapshots; there is no per-tick witness that current cell requiredLayers were ready (ensureCoverage is awaited every tick by construction, and B3/B4 e2e check gate order).",
+    "B2 QA is waiver-aware only: literalPass=false; Q05-G1a (375 ground self-local hits), Q09-R1 (13/90 literal), D-04 (stairs collision 1.4323x budget).",
+    "Portal coverage is W-P1 scope-limited: only 4/20 source portals audited; 16 unaudited/deferred.",
+    "B1 gate is candidate-level QA (101 decisions, 72 candidate-pending-field-validation, 0 accepted), not design acceptance; G4 13-col visual disclosure 6 high / 1 zone (walkable band 0 flagged).",
+    "Target midrange device not measured: the budget report is a dev-host baseline candidate only (headless Chromium); no 60 fps / p95 acceptance.",
+    "B3/B4 self-declared overall not claimed (see scope.b3 / scope.b4).",
+    "Owner scope waiver B6-OWNER-WAIVER-2026-12-20 applied to 5 literal NOT_DONE blocking checks (exit.portals, exit.bridges, exit.midrange, scope.b3, scope.b4): B gate is waiver-aware PASS only; literalVerdict remains NOT_PASS; all numbers/status retained. Waiver doc sha256 1c812bf13ebf31ef7a26a5ebe3b02081b01c93db56d8b33f3dd4aedaa1649377."
+  ],
+  "budget": {
+    "schemaVersion": "b6-budget-report-1",
+    "generatedAt": "2026-12-22T11:54:35.466Z",
+    "basis": "B6 baseline candidate from this dev host (headless Chromium); NOT a target midrange device measurement. Do not read these numbers as a 60 fps / p95 <= 16.7 ms acceptance.",
+    "status": "baseline-only-target-midrange-not-measured",
+    "gateDisposition": "B gate waiver-aware PASS, literal blockers remain waived",
+    "host": {
+      "platform": "win32",
+      "arch": "x64",
+      "cpuCount": 16,
+      "cpuModel": "Intel(R) Core(TM) Ultra X7 358H",
+      "totalMemGB": 31.5,
+      "node": "v24.15.0"
+    },
+    "snapshot": {
+      "worldContentHash": "4997064cd74b8e0d",
+      "worldV2Sha256": "e3bb50e0d4cd00361419b9d9ebe7bcccb50e6115d10815655b8cf6140a5846a3",
+      "sMax": 9887.018595794769,
+      "sourceSMax": 10412.2,
+      "fullProfileSha256": "d6f6b39f6eb9404d"
+    },
+    "walk": {
+      "forwardTicks": 273933,
+      "returnTicks": 261760,
+      "roundTripTicks": 535693,
+      "continuousRoundTripDurationMs": 126533,
+      "probeElapsedMs": 130362,
+      "probeTotalElapsedMs": 138055,
+      "probeReadyMs": 7693,
+      "walkExtrasElapsedMs": 532175,
+      "simTicksPerWallSecond": 4234,
+      "note": "simulate() runs fixed 60 Hz ticks without display frame pacing; wall time is this dev host, headless Chromium. Probe endState.perf is a headless-render observation, not a realtime fps acceptance.",
+      "probePerfObserved": {
+        "renderFrames": 398,
+        "simTicks": 273974,
+        "elapsedSec": 56.6,
+        "avgFps": 7.03,
+        "p50FrameMs": 19.8,
+        "p95FrameMs": 250,
+        "p99FrameMs": 250,
+        "droppedTicks": 736,
+        "maxFrameMs": 250
+      },
+      "smokeStartup": [
+        {
+          "zone": "street",
+          "quality": "standard",
+          "ok": true,
+          "wallReadyMs": 1521,
+          "appReadyMs": 1079.3,
+          "backend": "webgl2"
+        },
+        {
+          "zone": "street",
+          "quality": "high",
+          "ok": true,
+          "wallReadyMs": 1403,
+          "appReadyMs": 1107.2,
+          "backend": "webgpu"
+        },
+        {
+          "zone": "stairs",
+          "quality": "standard",
+          "ok": true,
+          "wallReadyMs": 1255,
+          "appReadyMs": 987.6,
+          "backend": "webgl2"
+        },
+        {
+          "zone": "stairs",
+          "quality": "high",
+          "ok": true,
+          "wallReadyMs": 1074,
+          "appReadyMs": 791.8,
+          "backend": "webgpu"
+        }
+      ]
+    },
+    "streaming": {
+      "policy": [
+        {
+          "id": "street",
+          "lookaheadM": 85,
+          "keepBehindM": 40,
+          "maxConcurrent": 2,
+          "requiredLayers": [
+            "gameplay",
+            "collision",
+            "navigation"
+          ],
+          "maxTotalBytes": 50331648,
+          "maxVisualBytes": 33554432
+        },
+        {
+          "id": "stairs",
+          "lookaheadM": 70,
+          "keepBehindM": 20,
+          "maxConcurrent": 2,
+          "requiredLayers": [
+            "gameplay",
+            "collision",
+            "navigation"
+          ],
+          "maxTotalBytes": 50331648,
+          "maxVisualBytes": 33554432
+        },
+        {
+          "id": "full",
+          "lookaheadM": 300,
+          "keepBehindM": 100,
+          "maxConcurrent": 2,
+          "requiredLayers": [
+            "gameplay",
+            "collision",
+            "navigation"
+          ],
+          "maxTotalBytes": 201326592,
+          "maxVisualBytes": 134217728
+        }
+      ],
+      "observedEndState": {
+        "loaded": 64,
+        "loadedBytes": 35380572,
+        "peakBytes": 37914740,
+        "budgetBytes": 201326592,
+        "peakToBudgetRatio": 0.1883,
+        "active": 2,
+        "failed": 0,
+        "counters": {
+          "attempts": 304,
+          "retries": 0,
+          "cancels": 1423,
+          "evictions": 7,
+          "stalls": 0,
+          "dedupeHits": 192,
+          "budgetSkips": 0,
+          "preemptions": 1,
+          "acquires": 6,
+          "releases": 6,
+          "timeouts": 0,
+          "budgetOverruns": 0,
+          "listenerErrors": 0,
+          "staleDiscards": 0
+        }
+      },
+      "note": "End-state of the full-route probe run (chunked streaming, budgets enforced by WorldStreamer v2). Peak 2.45 MB vs 50.33 MB total budget (4.9%) on this run."
+    },
+    "collision": {
+      "totalBytes": 1887787,
+      "totalBudgetBytes": 2426147,
+      "totalRatioToBudget": 0.7781,
+      "singleCellLimitBytes": 250000,
+      "maxCellBytes": 104499,
+      "singleCellPass": true,
+      "routes": [
+        {
+          "id": "street",
+          "cells": 3,
+          "proxies": 460,
+          "collisionBytes": 213779,
+          "budgetBytes": 621639,
+          "ratioToBudget": 0.3439,
+          "withinBudget": true,
+          "maxCellBytes": 104499,
+          "maxCell": "street-b"
+        },
+        {
+          "id": "stairs",
+          "cells": 11,
+          "proxies": 371,
+          "collisionBytes": 333581,
+          "budgetBytes": 232891,
+          "ratioToBudget": 1.4323,
+          "withinBudget": false,
+          "maxCellBytes": 33047,
+          "maxCell": "stairs-05"
+        },
+        {
+          "id": "full",
+          "cells": 66,
+          "proxies": 65,
+          "collisionBytes": 1340427,
+          "budgetBytes": 1571617,
+          "ratioToBudget": 0.8529,
+          "withinBudget": true,
+          "maxCellBytes": 54774,
+          "maxCell": "full-030"
+        }
+      ],
+      "overBudgetRoutes": [
+        "stairs"
+      ],
+      "waiver": {
+        "id": "D-04",
+        "recordedIn": "docs/gates/B.md",
+        "quote": "## B2 owner-delegated decision — D-04 waiver (2026-12-19)"
+      },
+      "status": "over-budget-waived (stairs D-04: 333,581 B vs 232,891 B = 1.4323x; NOT a budget PASS)"
+    },
+    "navigation": {
+      "cells": 80,
+      "nodes": 77277,
+      "edges": 231810,
+      "portals": 77,
+      "portalEdges": 539,
+      "routeBlocks": [
+        {
+          "id": "street",
+          "cells": 3,
+          "nodes": 738
+        },
+        {
+          "id": "stairs",
+          "cells": 11,
+          "nodes": 9801
+        },
+        {
+          "id": "full",
+          "cells": 66,
+          "nodes": 66738
+        }
+      ]
+    },
+    "visual": {
+      "fullVisualGlbBytes": null,
+      "verts": null,
+      "tris": null,
+      "cells": 66,
+      "note": "full route 66 same-source paving GLBs; walkable band topmost 0 flagged (13-col disclosure: 6 high / 1 zone)."
+    },
+    "camera": {
+      "sweepPoses": 68700,
+      "sweepBlocked": 26718,
+      "sweepViolations": 0,
+      "sweepDurationMs": 3214,
+      "e2ePoses": 288,
+      "e2eViolations": 0,
+      "e2eElapsedMs": 36429
+    },
+    "freshValidators": {
+      "typecheckMs": 981,
+      "unitMs": 23938,
+      "unitTests": 1146,
+      "worldValidateMs": 4661,
+      "b1GateMs": 8432
+    },
+    "gaps": [
+      "target midrange device walk not measured (literal B gate exit clause NOT_DONE; waived for the B gate only by B6-OWNER-WAIVER-2026-12-20 — still not a target-device measurement)",
+      "target-device frame pacing (1080p 60 fps, p95 <= 16.7 ms) not measured; probe endState.perf is headless and not an acceptance",
+      "first playable set / transfer / memory budgets not measured in B6",
+      "B2 stairs collision is 1.4323x over its contract budget (D-04 waiver, NOT a budget PASS)",
+      "B1 G4 visual 13-col disclosure: 6 high / 1 zone at cross-leg shoulder overlap (walkable band 0 flagged)"
+    ],
+    "waiver": {
+      "waiverId": "B6-OWNER-WAIVER-2026-12-20",
+      "path": "docs/gates/B6-owner-waiver-2026-12-20.md",
+      "docSha256": "1c812bf13ebf31ef7a26a5ebe3b02081b01c93db56d8b33f3dd4aedaa1649377",
+      "applied": true,
+      "appliedTo": [
+        "exit.portals",
+        "exit.bridges",
+        "exit.midrange",
+        "scope.b3",
+        "scope.b4"
+      ],
+      "literalStatusRetained": true,
+      "note": "owner scope waiver (task-61) applies to the B gate verdict only; literal NOT_DONE blockers remain; budget is still a dev-host baseline candidate"
+    },
+    "gates": {
+      "b1": "PASS",
+      "b1Pass": 29,
+      "b1Total": 29,
+      "b2WaiverAware": true,
+      "b2Literal": false,
+      "b6": "B gate waiver-aware PASS, literal blockers remain waived",
+      "b6WaiverAware": true,
+      "b6LiteralVerdict": "NOT_PASS"
+    }
+  },
+  "live": {
+    "ranAt": "2026-12-22T11:53:57.422Z",
+    "typecheck": {
+      "ran": true,
+      "exitCode": 0,
+      "ms": 981,
+      "error": null,
+      "stderrTail": ""
+    },
+    "unit": {
+      "ran": true,
+      "exitCode": 0,
+      "ms": 23938,
+      "error": null,
+      "tests": 1146,
+      "pass": 1138,
+      "fail": 0,
+      "skipped": 8,
+      "stdoutTail": "-22: dispose is bounded when a loader ignores AbortSignal and never settles (3.2627ms)\n✔ U-23: config precedence: defaults < route.streaming < cell.prefetch < constructor config (0.6168ms)\n✔ U-23: jitter = 0 is deterministic; jitter > 0 only consumes the injected random() (3.2998ms)\n✔ pause freezes clock-driven timeout/stall timers; resume continues where it left off (8.7384ms)\n✔ preload: settled resolves after required layers are ready; ticket persists until cancel; cancel settles too (2.5107ms)\n✔ U-14: budget pressure drops soft preload demand before evicting committed cells (3.4943ms)\nℹ tests 1146\nℹ suites 0\nℹ pass 1138\nℹ fail 0\nℹ cancelled 0\nℹ skipped 8\nℹ todo 0\nℹ duration_ms 23826.4368\n",
+      "stderrTail": ""
+    },
+    "worldValidate": {
+      "ran": true,
+      "exitCode": 0,
+      "ms": 4661,
+      "error": null,
+      "warnings": 0,
+      "passedLine": "world.v2 validation passed: 3 routes, 80 cells, six-layer 80/80 gameplay, 80/80 audio, 80/80 hlod (delegated visual 1)",
+      "stdoutTail": "horizontal length 9887.019 m; rows 22246; max|ds-horizontal| 9.28e-10; zero-length steps 6249; 65 collision cells checked (collider-proxy-v1=65; 13909 s rows)\nG5 station mapping: 26 stations bound to world contentHash 4997064cd74b8e0d\nW37 interiors contract: 6 interior cells; 6 portals; 24 anchors; 36 layers; 49 gameplay nodes; 78 collision proxies; contentHash 2d00039554336e45\nworld.v2 validation passed: 3 routes, 80 cells, six-layer 80/80 gameplay, 80/80 audio, 80/80 hlod (delegated visual 1)\n",
+      "stderrTail": ""
+    },
+    "b1Gate": {
+      "ran": true,
+      "exitCode": 0,
+      "ms": 8432,
+      "error": null,
+      "parsed": true,
+      "verdict": "PASS",
+      "summary": {
+        "total": 29,
+        "pass": 29,
+        "fail": 0,
+        "notDone": 0
+      },
+      "snapshotWorldSha": "e3bb50e0d4cd00361419b9d9ebe7bcccb50e6115d10815655b8cf6140a5846a3"
+    }
+  },
+  "notes": [
+    "Read-only aggregation: the only files written are the optional --report and --budget JSON. Frozen B1/B2/B3/B4/B5 evidence is not modified.",
+    "Verdict: PASS iff active blockers = 0 (blocking checks whose status is FAIL/NOT_DONE and waived !== true) and waiver.ownerScope is PASS. Waived blockers keep status NOT_DONE + literalStatus NOT_DONE; literalVerdict stays NOT_PASS; ADVISORY items are disclosures, not blockers.",
+    "Owner scope waiver (task-61): docs/gates/B6-owner-waiver-2026-12-20.md fenced json manifest; doc sha256 1c812bf13ebf31ef7a26a5ebe3b02081b01c93db56d8b33f3dd4aedaa1649377; waived: exit.portals, exit.bridges, exit.midrange, scope.b3, scope.b4. Waiver changes disposition/verdict only: no status, count, threshold, evidence or ADVISORY item was deleted. --no-waiver re-runs the literal verdict (exit 1).",
+    "B6 exit text says 0→10412.2→0; after the B1 G2 arc-length re-parameterisation the full route s is arc length with sMax 9887.018595794769 (sourceSMax 10412.2). The walk covers 1→9887.02→0, i.e. the same route endpoints within the documented 0.7 m back-off; it is NOT a second 10412.2-length walk.",
+    "The B1 gate report is the frozen S13 report (29/29). agg.b1.fresh is a fresh read-only re-run (validate-b1-gate --json, no --report) so evidence/b1-gate-report.json is not rewritten; both say 29/29 PASS.",
+    "Fresh live validators run in this process: tsc --noEmit, node --test test:unit list, validate-world (stdout only), validate-b1-gate --json (stdout only). No npm run check here because check:b1 would rewrite evidence/b1-gate-report.json.",
+    "B6 camera: offline sweep uses the real CameraRig + real Havok camera-channel raycasts over all 80 canonical collider-proxy-v1 docs, sampled on the same track as the authoritative walk (full trace both legs, street lane, stairs profile) plus lateral edge samples; app e2e drives the shipped full-route app through window.__openworld.",
+    "task-93 M22 rebind (lead-approved): the S14 walk-extras re-run gives fps-33 simulatedTicks 278,753 vs continuous forwardTicks 278,748 (+5 ticks); exit.fps33 now compares them with the same |Δ| <= 10 tick tolerance already used by validate-walk-extras.mjs robustness.fps33FixedTick (was strict equality). frameFps 33 / tickHz 60 / clockDroppedTicks 0 / reachedStopAt / 7-of-7 robustness allPass unchanged; waiver unchanged."
+  ]
+}

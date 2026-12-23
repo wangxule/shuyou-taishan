@@ -1,0 +1,759 @@
+{
+ "generatedAt": "2026-12-21T02:17:44.923Z",
+ "base": "http://127.0.0.1:4180",
+ "ok": true,
+ "summary": {
+  "total": 48,
+  "pass": 48,
+  "fail": 0
+ },
+ "checks": [
+  {
+   "id": "A.ready",
+   "ok": true,
+   "detail": "street standard boot in 1326 ms"
+  },
+  {
+   "id": "A.landscapeOff",
+   "ok": true,
+   "detail": "{\"enabled\":false,\"active\":false,\"vegetation\":null,\"ancientPineMeshes\":0,\"pinesApi\":null}"
+  },
+  {
+   "id": "A.noErrors",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "id": "B.ready",
+   "ok": true,
+   "detail": "full+mainline high boot in 2353 ms"
+  },
+  {
+   "id": "B.attachedToVegetation",
+   "ok": true,
+   "detail": "{\"landscapeEnabled\":true,\"ancientPines\":{\"activePlacements\":[],\"loadedAssets\":[],\"visibleTriangles\":0,\"meshCount\":0,\"placementCount\":15,\"exclusionCount\":15,\"lowPolyExcluded\":{\"pine\":9,\"broadleaf\":2}}}"
+  },
+  {
+   "id": "B.idleAtSpawn",
+   "ok": true,
+   "detail": "{\"active\":[],\"visTri\":0,\"mesh\":0}"
+  },
+  {
+   "id": "B.lowPolyExclusionInfo",
+   "ok": true,
+   "detail": "{\"pine\":9,\"broadleaf\":2}"
+  },
+  {
+   "id": "B.wudaifu.window",
+   "ok": true,
+   "detail": "[\"wudafusong-south\",\"wudafusong-north\",\"wudafusong-old\",\"wangrensong-old\"]"
+  },
+  {
+   "id": "B.wudaifu.triangleSum",
+   "ok": true,
+   "detail": "{\"vis\":214300,\"expect\":214300,\"inst\":4,\"vm\":6,\"m\":6,\"wdAssets\":[\"ancient-pine\",\"wudaifu-song-a\",\"wudaifu-song-b\"]}"
+  },
+  {
+   "id": "B.wudaifu.assets",
+   "ok": true,
+   "detail": "{\"loaded\":[\"wudaifu-song-a\",\"wudaifu-song-b\",\"ancient-pine\"],\"wdAssets\":[\"ancient-pine\",\"wudaifu-song-a\",\"wudaifu-song-b\"]}"
+  },
+  {
+   "id": "B.visualOnly",
+   "ok": true,
+   "detail": "{\"total\":6,\"enabled\":6,\"expect\":6,\"pickable\":0,\"collides\":0,\"bodies\":0,\"roles\":[\"ancient-pine\"]}"
+  },
+  {
+   "id": "B.thinInstances",
+   "ok": true,
+   "detail": "{\"got\":[[\"ancient-pine\",2],[\"wudaifu-song-a\",1],[\"wudaifu-song-b\",1]],\"expect\":[[\"ancient-pine\",2],[\"wudaifu-song-a\",1],[\"wudaifu-song-b\",1]]}"
+  },
+  {
+   "id": "B.loadBudget",
+   "ok": true,
+   "detail": "{\"loadMs\":479.8,\"fetchCount\":3,\"fetchBytes\":8084968,\"wdAssets\":[\"ancient-pine\",\"wudaifu-song-a\",\"wudaifu-song-b\"]}"
+  },
+  {
+   "id": "B.wudaifu.viewFromApproach",
+   "ok": true,
+   "detail": "{\"n\":5,\"tri\":298220}"
+  },
+  {
+   "id": "B.wangren.window",
+   "ok": true,
+   "detail": "[\"wudafusong-south\",\"wudafusong-north\",\"wudafusong-old\",\"wangrensong-hero\",\"wangrensong-old\"]"
+  },
+  {
+   "id": "B.wangren.triangleSum",
+   "ok": true,
+   "detail": "{\"vis\":298220,\"expect\":298220}"
+  },
+  {
+   "id": "B.pinesToggleOff",
+   "ok": true,
+   "detail": "{\"visibleTriangles\":0,\"visibleMeshCount\":0,\"visibleInstances\":0,\"enabledMeshes\":0,\"fpsOff\":{\"frames\":109,\"spanMs\":908.4,\"avgFps\":120,\"p50FrameMs\":8.3,\"p95FrameMs\":8.4,\"maxFrameMs\":8.5},\"expectInst\":4}"
+  },
+  {
+   "id": "B.pinesPixelDiff",
+   "ok": true,
+   "detail": "{\"meanAbs\":2.264,\"changedRatio\":0.0634,\"pixels\":1024000}"
+  },
+  {
+   "id": "B.pinesToggleRestore",
+   "ok": true,
+   "detail": "{\"tri\":239466}"
+  },
+  {
+   "id": "B.perfGameplayHeadroom",
+   "ok": true,
+   "detail": "{\"on\":{\"frames\":119,\"spanMs\":991.7,\"avgFps\":120,\"p50FrameMs\":8.3,\"p95FrameMs\":8.4,\"maxFrameMs\":8.9},\"off\":{\"frames\":119,\"spanMs\":991.8,\"avgFps\":120,\"p50FrameMs\":8.3,\"p95FrameMs\":8.4,\"maxFrameMs\":8.5},\"ratio\":1,\"visibleTriangles\":239466}"
+  },
+  {
+   "id": "B.duisong.window7695",
+   "ok": true,
+   "detail": "{\"n\":6,\"tri\":279924}"
+  },
+  {
+   "id": "B.duisong.window",
+   "ok": true,
+   "detail": "{\"vis\":279924,\"expect\":279924,\"vm\":4}"
+  },
+  {
+   "id": "B.duisong.streamedAssets",
+   "ok": true,
+   "detail": "{\"loaded\":[\"wangren-song\",\"wudaifu-song-a\",\"wudaifu-song-b\",\"duisong-song-tall\",\"duisong-song-spread\",\"ancient-pine\"],\"fetch\":6}"
+  },
+  {
+   "id": "B.duisong.activeOnlyDuisong",
+   "ok": true,
+   "detail": "[[\"duisong-song-spread\",3],[\"duisong-song-tall\",3]]"
+  },
+  {
+   "id": "B.walkUnaffected",
+   "ok": true,
+   "detail": "{\"with\":{\"ok\":true,\"endS\":7724.18,\"ticks\":72},\"without\":{\"ok\":true,\"endS\":7724.18,\"ticks\":72}}"
+  },
+  {
+   "id": "B.roadside.kuaihuosanli-pine",
+   "ok": true,
+   "detail": "{\"active\":[\"kuaihuosanli-pine\"],\"tri\":50676}"
+  },
+  {
+   "id": "B.roadside.zhongtianmen-pine",
+   "ok": true,
+   "detail": "{\"active\":[\"zhongtianmen-pine\"],\"tri\":42632}"
+  },
+  {
+   "id": "B.roadside.yunbuqiao-pine",
+   "ok": true,
+   "detail": "{\"active\":[\"yunbuqiao-pine\"],\"tri\":54510}"
+  },
+  {
+   "id": "B.roadside.shibapan-pine",
+   "ok": true,
+   "detail": "{\"active\":[\"shibapan-pine\"],\"tri\":54510}"
+  },
+  {
+   "id": "B.landscapeSetHidesPines",
+   "ok": true,
+   "detail": "{\"tri\":0,\"enabled\":0}"
+  },
+  {
+   "id": "B.landscapeSetRestoresPines",
+   "ok": true,
+   "detail": "{\"tri\":298220}"
+  },
+  {
+   "id": "B.windowEmptiesAt0",
+   "ok": true,
+   "detail": "{\"active\":0,\"tri\":0,\"enabled\":0,\"fetch\":6}"
+  },
+  {
+   "id": "B.perfHeadroom",
+   "ok": true,
+   "detail": "{\"on\":{\"frames\":109,\"spanMs\":908.4,\"avgFps\":120,\"p50FrameMs\":8.3,\"p95FrameMs\":8.4,\"maxFrameMs\":8.5},\"off\":{\"frames\":109,\"spanMs\":908.4,\"avgFps\":120,\"p50FrameMs\":8.3,\"p95FrameMs\":8.4,\"maxFrameMs\":8.5}}"
+  },
+  {
+   "id": "B.simTicksStable",
+   "ok": true,
+   "detail": "n/a"
+  },
+  {
+   "id": "B.noErrors",
+   "ok": true,
+   "detail": "{\"console\":[],\"page\":[],\"api\":[]}"
+  },
+  {
+   "id": "C.ready",
+   "ok": true,
+   "detail": "full+mainline high (pines=0) boot in 2378 ms"
+  },
+  {
+   "id": "C.pinesDisabled",
+   "ok": true,
+   "detail": "{\"a\":null,\"count\":0}"
+  },
+  {
+   "id": "C.noAncientMeshes",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "C.pixelDiffBeforeAfter",
+   "ok": true,
+   "detail": "{\"meanAbs\":7.014,\"changedRatio\":0.213,\"pixels\":1024000}"
+  },
+  {
+   "id": "C.wudaifuBeforeDiff",
+   "ok": true,
+   "detail": "{\"meanAbs\":3.957,\"changedRatio\":0.1189,\"pixels\":1024000}"
+  },
+  {
+   "id": "C.noErrors",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "id": "D.ready",
+   "ok": true,
+   "detail": "full+mainline standard boot in 2557 ms"
+  },
+  {
+   "id": "D.standardTier",
+   "ok": true,
+   "detail": "{\"tier\":\"standard\",\"active\":[\"wudafusong-south\",\"wudafusong-north\",\"wudafusong-old\",\"wangrensong-hero\",\"wangrensong-old\"],\"visibleTriangles\":50065,\"expectStandard\":50065,\"expectHigh\":298220,\"meshCount\":8,\"visualOnly\":{\"visibleMeshCount\":8}}"
+  },
+  {
+   "id": "D.standardDuisong",
+   "ok": true,
+   "detail": "{\"tri\":48030,\"expect\":48030}"
+  },
+  {
+   "id": "D.noErrors",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "id": "E.ready",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "E.nothingLoaded",
+   "ok": true,
+   "detail": "{\"enabled\":false,\"vegetation\":null,\"ancientPineMeshes\":0}"
+  },
+  {
+   "id": "E.noErrors",
+   "ok": true,
+   "detail": "[]"
+  }
+ ],
+ "samples": {
+  "inputs": {
+   "fullProfileSha256": "e73bd7d488dae4cc200446cfc3368d7e56a1b47891fa09f836c2aad1f4504cef",
+   "terrainHighSha256": "b5ae555d9cd7042d0c628ce9a4a2b320d1a194d1522d5fceb4367c9ec64ba212",
+   "worldV3Sha256": "544f88cb75d8efe658b33b4932924402a1006d9d7da88b6293990dce8e44d197",
+   "treesManifestSha256": "99aaf466cf3c43b5833f57afa2a64bd7e2e11915df60b6db18c0da58d64296e3",
+   "pinesBuildGeneratedAt": "2026-12-21T01:12:42.788Z"
+  },
+  "expected": {
+   "high": {
+    "wangren-song": 83920,
+    "wudaifu-song-a": 58754,
+    "wudaifu-song-b": 46526,
+    "duisong-song-tall": 50676,
+    "duisong-song-spread": 42632,
+    "ancient-pine": 54510
+   },
+   "standard": {
+    "wangren-song": 14013,
+    "wudaifu-song-a": 9824,
+    "wudaifu-song-b": 7820,
+    "duisong-song-tall": 8790,
+    "duisong-song-spread": 7220,
+    "ancient-pine": 9204
+   },
+   "placements": 15
+  },
+  "runs": {
+   "A-street-default": {
+    "url": "?zone=street&quality=standard",
+    "ready": true,
+    "bootMs": 1326,
+    "consoleErrors": [],
+    "pageErrors": []
+   },
+   "B-full-mainline-high": {
+    "url": "?zone=full&mainline=1&quality=high",
+    "ready": true,
+    "bootMs": 2353,
+    "consoleErrors": [],
+    "pageErrors": []
+   },
+   "C-pines0-high": {
+    "url": "?zone=full&mainline=1&quality=high&pines=0",
+    "ready": true,
+    "bootMs": 2378,
+    "consoleErrors": [],
+    "pageErrors": []
+   },
+   "D-full-standard": {
+    "url": "?zone=full&mainline=1&quality=standard",
+    "ready": true,
+    "bootMs": 2557,
+    "consoleErrors": [],
+    "pageErrors": []
+   },
+   "E-landscape0": {
+    "url": "?zone=full&mainline=1&quality=high&landscape=0",
+    "ready": true,
+    "bootMs": 2088,
+    "consoleErrors": [],
+    "pageErrors": []
+   }
+  },
+  "shots": [
+   "evidence/pano-w11/shots/04-wudaifusong-pair-high.png",
+   "evidence/pano-w11/shots/05-wudaifusong-closeup-high.png",
+   "evidence/pano-w11/shots/14-wudaifusong-walk-high.png",
+   "evidence/pano-w11/shots/13-ancient-pine-closeup.png",
+   "evidence/pano-w11/shots/01-wangrensong-high.png",
+   "evidence/pano-w11/shots/02-wangrensong-high-pines-off.png",
+   "evidence/pano-w11/shots/06-duisongshan-walk-high.png",
+   "evidence/pano-w11/shots/07-duisongshan-grove-high.png",
+   "evidence/pano-w11/shots/08-kuaihuosanli-high.png",
+   "evidence/pano-w11/shots/09-zhongtianmen-high.png",
+   "evidence/pano-w11/shots/10-yunbuqiao-high.png",
+   "evidence/pano-w11/shots/11-shibapan-high.png",
+   "evidence/pano-w11/shots/03-wangrensong-lowpoly-before.png",
+   "evidence/pano-w11/shots/03b-wudaifusong-lowpoly-before.png",
+   "evidence/pano-w11/shots/12-wangrensong-standard.png"
+  ],
+  "checks": {},
+  "A": {
+   "enabled": false,
+   "active": false,
+   "vegetation": null,
+   "ancientPineMeshes": 0,
+   "pinesApi": null
+  },
+  "B0": {
+   "landscapeEnabled": true,
+   "ancientPines": {
+    "activePlacements": [],
+    "loadedAssets": [],
+    "visibleTriangles": 0,
+    "meshCount": 0,
+    "placementCount": 15,
+    "exclusionCount": 15,
+    "lowPolyExcluded": {
+     "pine": 9,
+     "broadleaf": 2
+    }
+   }
+  },
+  "Bwudaifu": {
+   "active": [
+    "wudafusong-south",
+    "wudafusong-north",
+    "wudafusong-old",
+    "wangrensong-old"
+   ],
+   "visibleTriangles": 214300,
+   "visibleMeshCount": 6,
+   "meshCount": 6,
+   "loadedAssets": [
+    "wudaifu-song-a",
+    "wudaifu-song-b",
+    "ancient-pine"
+   ],
+   "loadMs": 479.8,
+   "fetchCount": 3,
+   "fetchBytes": 8084968,
+   "trianglesByAsset": {
+    "wangren-song": 83920,
+    "wudaifu-song-a": 58754,
+    "wudaifu-song-b": 46526,
+    "duisong-song-tall": 50676,
+    "duisong-song-spread": 42632,
+    "ancient-pine": 54510
+   },
+   "census": {
+    "total": 6,
+    "enabled": 6,
+    "pickable": 0,
+    "collides": 0,
+    "bodies": 0,
+    "alwaysSelect": 6,
+    "thin": 8,
+    "names": [
+     "ancientPine:wudaifu-song-a:bark",
+     "ancientPine:wudaifu-song-a:needles",
+     "ancientPine:wudaifu-song-b:bark",
+     "ancientPine:wudaifu-song-b:needles",
+     "ancientPine:ancient-pine:bark",
+     "ancientPine:ancient-pine:needles"
+    ],
+    "metadataRoles": [
+     "ancient-pine"
+    ],
+    "byAsset": {
+     "wudaifu-song-a": {
+      "meshes": 2,
+      "thin": 2,
+      "enabled": 2
+     },
+     "wudaifu-song-b": {
+      "meshes": 2,
+      "thin": 2,
+      "enabled": 2
+     },
+     "ancient-pine": {
+      "meshes": 2,
+      "thin": 4,
+      "enabled": 2
+     }
+    },
+    "tileInstances": [
+     [
+      "ancient-pine",
+      2
+     ],
+     [
+      "wudaifu-song-a",
+      1
+     ],
+     [
+      "wudaifu-song-b",
+      1
+     ]
+    ],
+    "enabledTileInstances": [
+     [
+      "ancient-pine",
+      2
+     ],
+     [
+      "wudaifu-song-a",
+      1
+     ],
+     [
+      "wudaifu-song-b",
+      1
+     ]
+    ],
+    "sceneMeshTotal": 225
+   },
+   "view7120": {
+    "active": [
+     "wudafusong-south",
+     "wudafusong-north",
+     "wudafusong-old",
+     "wangrensong-hero",
+     "wangrensong-old"
+    ],
+    "visTri": 298220
+   }
+  },
+  "Bwangren": {
+   "active": [
+    "wudafusong-south",
+    "wudafusong-north",
+    "wudafusong-old",
+    "wangrensong-hero",
+    "wangrensong-old"
+   ],
+   "visibleTriangles": 298220,
+   "loadedAssets": [
+    "wangren-song",
+    "wudaifu-song-a",
+    "wudaifu-song-b",
+    "ancient-pine"
+   ],
+   "fetchCount": 4,
+   "loadMs": 738.2,
+   "activeSpots": [
+    "wudafusong",
+    "wangrensong"
+   ],
+   "lowPolyPineVisible": 424,
+   "lowPolyVisibleInstances": 2921,
+   "lowPolyVisibleTriangles": 86608,
+   "baseMeshes": 21
+  },
+  "Bperf": {
+   "on": {
+    "frames": 109,
+    "spanMs": 908.4,
+    "avgFps": 120,
+    "p50FrameMs": 8.3,
+    "p95FrameMs": 8.4,
+    "maxFrameMs": 8.5
+   },
+   "perfOn": {
+    "renderFrames": 700,
+    "simTicks": 426,
+    "elapsedSec": 8.09,
+    "avgFps": 86.54,
+    "p50FrameMs": 8.3,
+    "p95FrameMs": 22.3,
+    "p99FrameMs": 70.4,
+    "droppedTicks": 31,
+    "maxFrameMs": 250
+   },
+   "gameplay": {
+    "on": {
+     "frames": 119,
+     "spanMs": 991.7,
+     "avgFps": 120,
+     "p50FrameMs": 8.3,
+     "p95FrameMs": 8.4,
+     "maxFrameMs": 8.9
+    },
+    "off": {
+     "frames": 119,
+     "spanMs": 991.8,
+     "avgFps": 120,
+     "p50FrameMs": 8.3,
+     "p95FrameMs": 8.4,
+     "maxFrameMs": 8.5
+    },
+    "ratio": 1,
+    "visibleTriangles": 239466
+   },
+   "off": {
+    "frames": 109,
+    "spanMs": 908.4,
+    "avgFps": 120,
+    "p50FrameMs": 8.3,
+    "p95FrameMs": 8.4,
+    "maxFrameMs": 8.5
+   },
+   "ratio": 1
+  },
+  "Btoggle": {
+   "visibleTriangles": 0,
+   "visibleMeshCount": 0,
+   "visibleInstances": 0,
+   "enabledMeshes": 0,
+   "fpsOff": {
+    "frames": 109,
+    "spanMs": 908.4,
+    "avgFps": 120,
+    "p50FrameMs": 8.3,
+    "p95FrameMs": 8.4,
+    "maxFrameMs": 8.5
+   }
+  },
+  "Bdiff": {
+   "pinesOnVsOff": {
+    "meanAbs": 2.264,
+    "changedRatio": 0.0634,
+    "pixels": 1024000
+   }
+  },
+  "Bduisong": {
+   "at7695": {
+    "active": [
+     "duisong-tall-01",
+     "duisong-spread-01",
+     "duisong-tall-02",
+     "duisong-spread-02",
+     "duisong-tall-03",
+     "duisong-spread-03"
+    ],
+    "visTri": 279924
+   },
+   "at7722": {
+    "active": [
+     "duisong-tall-01",
+     "duisong-spread-01",
+     "duisong-tall-02",
+     "duisong-spread-02",
+     "duisong-tall-03",
+     "duisong-spread-03"
+    ],
+    "visibleTriangles": 279924,
+    "visibleMeshCount": 4,
+    "fetchCount": 6,
+    "loadedAssets": [
+     "wangren-song",
+     "wudaifu-song-a",
+     "wudaifu-song-b",
+     "duisong-song-tall",
+     "duisong-song-spread",
+     "ancient-pine"
+    ],
+    "census": {
+     "total": 12,
+     "enabled": 4,
+     "byAsset": {
+      "wudaifu-song-a": {
+       "meshes": 2,
+       "thin": 2,
+       "enabled": 0
+      },
+      "wudaifu-song-b": {
+       "meshes": 2,
+       "thin": 2,
+       "enabled": 0
+      },
+      "ancient-pine": {
+       "meshes": 2,
+       "thin": 4,
+       "enabled": 0
+      },
+      "wangren-song": {
+       "meshes": 2,
+       "thin": 2,
+       "enabled": 0
+      },
+      "duisong-song-spread": {
+       "meshes": 2,
+       "thin": 6,
+       "enabled": 2
+      },
+      "duisong-song-tall": {
+       "meshes": 2,
+       "thin": 6,
+       "enabled": 2
+      }
+     },
+     "tileInstances": [
+      [
+       "ancient-pine",
+       2
+      ],
+      [
+       "duisong-song-spread",
+       3
+      ],
+      [
+       "duisong-song-tall",
+       3
+      ],
+      [
+       "wangren-song",
+       1
+      ],
+      [
+       "wudaifu-song-a",
+       1
+      ],
+      [
+       "wudaifu-song-b",
+       1
+      ]
+     ]
+    }
+   }
+  },
+  "Bwalk": {
+   "with": {
+    "ok": true,
+    "endS": 7724.18,
+    "ticks": 72
+   },
+   "without": {
+    "ok": true,
+    "endS": 7724.18,
+    "ticks": 72
+   }
+  },
+  "Broadside": [
+   {
+    "name": "08-kuaihuosanli-high.png",
+    "s": 6564,
+    "active": [
+     "kuaihuosanli-pine"
+    ],
+    "visTri": 50676,
+    "activeLen": 1
+   },
+   {
+    "name": "09-zhongtianmen-high.png",
+    "s": 6012,
+    "active": [
+     "zhongtianmen-pine"
+    ],
+    "visTri": 42632,
+    "activeLen": 1
+   },
+   {
+    "name": "10-yunbuqiao-high.png",
+    "s": 7003,
+    "active": [
+     "yunbuqiao-pine"
+    ],
+    "visTri": 54510,
+    "activeLen": 1
+   },
+   {
+    "name": "11-shibapan-high.png",
+    "s": 8088,
+    "active": [
+     "shibapan-pine"
+    ],
+    "visTri": 54510,
+    "activeLen": 1
+   }
+  ],
+  "Berrors": {
+   "console": [],
+   "page": [],
+   "api": []
+  },
+  "C": {
+   "ancientPines": null,
+   "ancientPineMeshes": 0,
+   "lowPolyVisible": 2932,
+   "lowPolyPines": 433,
+   "lowPolyBefore": {
+    "pineVisible": 433,
+    "instanceVisible": 2932
+   },
+   "wudaifuBefore": {
+    "lowPolyPineVisible": 433
+   }
+  },
+  "Cdiff": {
+   "afterHighVsLowPolyBefore": {
+    "meanAbs": 7.014,
+    "changedRatio": 0.213,
+    "pixels": 1024000
+   },
+   "wudaifu": {
+    "meanAbs": 3.957,
+    "changedRatio": 0.1189,
+    "pixels": 1024000
+   }
+  },
+  "D": {
+   "tier": "standard",
+   "active": [
+    "wudafusong-south",
+    "wudafusong-north",
+    "wudafusong-old",
+    "wangrensong-hero",
+    "wangrensong-old"
+   ],
+   "visibleTriangles": 50065,
+   "expectStandard": 50065,
+   "expectHigh": 298220,
+   "meshCount": 8,
+   "visualOnly": {
+    "visibleMeshCount": 8
+   }
+  },
+  "E": {
+   "enabled": false,
+   "vegetation": null,
+   "ancientPineMeshes": 0
+  },
+  "contactSheet": "evidence/pano-w11/contact-sheet.png",
+  "beforeAfter": "evidence/pano-w11/before-after.png"
+ },
+ "consoleErrors": [],
+ "pageErrors": []
+}

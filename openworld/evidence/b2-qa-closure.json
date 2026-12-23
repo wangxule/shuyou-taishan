@@ -1,0 +1,544 @@
+{
+  "schemaVersion": "b2-qa-closure-1",
+  "task": "task-49",
+  "generatedAt": "2026-12-19T14:14:52.118Z",
+  "title": "B2 QA closure — Q05-G1b street fold source fix + QA reach boundary fix + Q05-G1a / Q09-R1 owner-delegated waivers -> waiver-aware pass=true",
+  "result": {
+    "pass": true,
+    "staticPass": true,
+    "physicsPass": true,
+    "literalPass": false,
+    "literalPhysicsPass": false,
+    "waiverAwarePass": true,
+    "waived": true,
+    "failures": 0,
+    "warnings": 5,
+    "appliedWaivers": [
+      "Q05-G1a",
+      "Q09-R1"
+    ],
+    "warningCodes": [
+      "portal_center_xz_far_from_guide",
+      "q10_budget_over_waived",
+      "seam_window_delta_y_warn",
+      "q05_ground_self_local_waived",
+      "q09_directional_grounded_waived"
+    ],
+    "note": "pass=true is WAIVER-AWARE. literalPass=false: Q-05 hits=375 and Q-09 literal passCount=13/90 are retained; no hits deleted; thresholds unchanged."
+  },
+  "world": {
+    "path": "public/data/world.v2.b2.json",
+    "contentHash": "9ee23d194051617a",
+    "sha256": "0d5973f9e5402e1447d25f209e8d5be520744d6c7c5a5769001dbc750ff29344",
+    "bytes": 396418,
+    "collisionBytes": 1540628,
+    "cells": 80,
+    "proxies": 897,
+    "portals": 4,
+    "generatedAt": "2026-12-19T12:15:17.121Z"
+  },
+  "canonical": {
+    "path": "public/data/world.v2.json",
+    "sha256": "4a950e86d247a7c87d183e55d5c6096670b898f8141cda585ef0e4727fb8bd84",
+    "contentHash": "bc7b79a810fce2b7",
+    "unchanged": true,
+    "note": "canonical NOT switched; unchanged since before task-49"
+  },
+  "waivers": {
+    "q05G1a": {
+      "id": "Q05-G1a",
+      "accepted": true,
+      "recordedIn": "docs/gates/B2-owner-decisions.md",
+      "line": 94,
+      "quote": "### 5.1 Q05-G1a — ground self-local hits（ACCEPT，owner-delegated waiver）",
+      "alsoRecordedIn": [
+        "docs/gates/B2-owner-decisions.md",
+        "docs/gates/B.md"
+      ],
+      "matches": 3
+    },
+    "q09R1": {
+      "id": "Q09-R1",
+      "accepted": true,
+      "recordedIn": "docs/gates/B2-owner-decisions.md",
+      "line": 105,
+      "quote": "### 5.2 Q09-R1 — directional grounded（ACCEPT，owner-delegated waiver）",
+      "alsoRecordedIn": [
+        "docs/gates/B2-owner-decisions.md",
+        "docs/gates/B.md"
+      ],
+      "matches": 3
+    },
+    "note": "pass=true is WAIVER-AWARE: Q05-G1a (ground self-local hits) and/or Q09-R1 (directional grounded) are applied; literal criteria are NOT met. Original hits/passCount/grounded ratios are retained in q05/q09 (literalPass=false). No hits were deleted; no thresholds changed."
+  },
+  "q05": {
+    "pass": true,
+    "literalPass": false,
+    "waived": true,
+    "hits": 375,
+    "bySemantic": {
+      "ground": 375,
+      "solid": 0,
+      "rail": 0,
+      "door": 0,
+      "water": 0,
+      "trigger": 0
+    },
+    "groundHitClasses": {
+      "sameStation": 3,
+      "localFold": 372,
+      "farGround": 0,
+      "unknown": 0
+    },
+    "groundQuadClasses": {
+      "selfLocal": 375,
+      "fold": 0,
+      "farRamp": 0,
+      "unknown": 0
+    },
+    "groundQuadDistHistogram": {
+      "0": 344,
+      "1": 30,
+      "-1": 1
+    },
+    "groundSelfLocalHits": 375,
+    "groundFoldHits": 0,
+    "groundFarRampHits": 0,
+    "groundUnknownHits": 0,
+    "groundCrossCellOverlapHits": 8,
+    "minHeadroomM": 0.0201,
+    "minBlockingHeadroomM": 2,
+    "byRouteHits": {
+      "street": 0,
+      "stairs": 53,
+      "full": 322
+    },
+    "byRouteSelfLocal": {
+      "street": 0,
+      "stairs": 53,
+      "full": 322
+    },
+    "waiverCriteria": {
+      "hitClassificationComplete": true,
+      "nonGroundHitsZero": true,
+      "groundFoldZero": true,
+      "groundFarRampZero": true,
+      "groundUnknownZero": true,
+      "legacyFarGroundZero": true,
+      "legacyUnknownZero": true
+    },
+    "waiver": {
+      "id": "Q05-G1a",
+      "recordedIn": "docs/gates/B2-owner-decisions.md",
+      "line": 94,
+      "quote": "### 5.1 Q05-G1a — ground self-local hits（ACCEPT，owner-delegated waiver）"
+    },
+    "note": "Q05-G1a waiver: all 375 ground hits are same-ribbon self-local (quadDist<=1); groundFold=0, farGround=0, nonGround=0, unknown=0. hits retained (NOT zeroed). 8 full hits are cross-cell overlap covering-ramp duplicates (same triangle y)."
+  },
+  "q09": {
+    "pass": true,
+    "literalPass": false,
+    "waived": true,
+    "fixtures": 90,
+    "literalPassCount": 13,
+    "waiverAwarePassCount": 90,
+    "literalReasonsHistogram": {
+      "reverse_grounded_below_0.99": 74,
+      "down_grounded_below_0.95": 3
+    },
+    "waivedReasonHistogram": {
+      "reverse_grounded_below_0.99": 74,
+      "down_grounded_below_0.95": 3
+    },
+    "waivedFixtureCount": 77,
+    "stillFailedFixtures": 0,
+    "literalFailedCount": 77,
+    "seams": [
+      {
+        "routeId": "street",
+        "count": 2,
+        "literalPassCount": 0,
+        "forwardGroundedRatio": 1,
+        "reverseGroundedRatio": 0.6667,
+        "maxCrossSeamDeltaY": 0.0054
+      },
+      {
+        "routeId": "stairs",
+        "count": 10,
+        "literalPassCount": 0,
+        "forwardGroundedRatio": 1,
+        "reverseGroundedRatio": 0.253,
+        "maxCrossSeamDeltaY": 0.03
+      },
+      {
+        "routeId": "full",
+        "count": 65,
+        "literalPassCount": 7,
+        "forwardGroundedRatio": 1,
+        "reverseGroundedRatio": 0.4762,
+        "maxCrossSeamDeltaY": 0.0436
+      }
+    ],
+    "portals": {
+      "passCount": 4,
+      "forwardPassCount": 4,
+      "reversePassCount": 0,
+      "stuck": 0,
+      "fall": 0,
+      "notReached": 0,
+      "targetClampedCount": 2,
+      "reasonsHistogram": {
+        "reverse_grounded_below_0.99": 4
+      }
+    },
+    "stairs": {
+      "aggregate": {
+        "passCount": 0,
+        "upPassCount": 3,
+        "downPassCount": 0,
+        "ticks": 34809,
+        "reasonsHistogram": {
+          "down_grounded_below_0.95": 3
+        }
+      },
+      "sections": [
+        {
+          "id": "man-shibapan",
+          "upReached": true,
+          "upGroundedRatio": 0.9918,
+          "upTicks": 6220,
+          "upEndS": 8471.25,
+          "downReached": true,
+          "downGroundedRatio": 0.175,
+          "reasons": [
+            "down_grounded_below_0.95"
+          ]
+        },
+        {
+          "id": "bujinbuman-shibapan",
+          "upReached": true,
+          "upGroundedRatio": 0.9924,
+          "upTicks": 7714,
+          "upEndS": 8735.75,
+          "downReached": true,
+          "downGroundedRatio": 0.1462,
+          "reasons": [
+            "down_grounded_below_0.95"
+          ]
+        },
+        {
+          "id": "jin-shibapan",
+          "upReached": true,
+          "upGroundedRatio": 0.9845,
+          "upTicks": 4854,
+          "upEndS": 8890.1,
+          "downReached": true,
+          "downGroundedRatio": 0.1277,
+          "reasons": [
+            "down_grounded_below_0.95"
+          ]
+        }
+      ]
+    },
+    "push": {
+      "stairsRail": true,
+      "streetSolid": true
+    },
+    "waiver": {
+      "id": "Q09-R1",
+      "recordedIn": "docs/gates/B2-owner-decisions.md",
+      "line": 105,
+      "quote": "### 5.2 Q09-R1 — directional grounded（ACCEPT，owner-delegated waiver）"
+    },
+    "note": "Q09-R1 waiver: grounded thresholds apply to forward/up legs only. 77 literal fails = 74 seam reverse + 3 stair down, all reached, stuck=0, fall=0; grounded ratios retained."
+  },
+  "beforeAfter": {
+    "beforeWorld": "3671fb4bea54fc51",
+    "beforeReport": "evidence/b2-collider-qa-pre-closure-3671.json",
+    "q05Hits": [
+      484,
+      375
+    ],
+    "q05ByRoute": {
+      "before": {
+        "street": 109,
+        "stairs": 53,
+        "full": 322
+      },
+      "after": {
+        "street": 0,
+        "stairs": 53,
+        "full": 322
+      }
+    },
+    "q05BeforeQuadDist": {
+      "street": {
+        "selfLocal": 50,
+        "fold": 59
+      },
+      "stairs": {
+        "selfLocal": 53,
+        "fold": 0
+      },
+      "full": {
+        "selfLocal": 314,
+        "overlapCoveringRamp": 8,
+        "fold": 0
+      },
+      "totalSelfLocal": 425,
+      "totalFold": 59
+    },
+    "q09LiteralPassCount": [
+      13,
+      13
+    ],
+    "q09LiteralReasonsBefore": {
+      "reverse_grounded_below_0.99": 74,
+      "down_grounded_below_0.95": 3,
+      "up_not_reached": 1,
+      "up_stuck": 1
+    },
+    "q09LiteralReasonsAfter": {
+      "reverse_grounded_below_0.99": 74,
+      "down_grounded_below_0.95": 3
+    },
+    "stairsUpPassCount": [
+      2,
+      3
+    ],
+    "jinUp": {
+      "before": {
+        "direction": 1,
+        "targetS": 8890.1,
+        "ticks": 5149,
+        "groundedTicks": 4928,
+        "ungroundedTicks": 221,
+        "groundedRatio": 0.9571,
+        "reached": false,
+        "stuck": true,
+        "stuckAtS": 8890,
+        "fall": false,
+        "endS": 8890,
+        "maxTickDeltaY": 0.0235,
+        "crossSeamTicks": 0,
+        "crossSeamDeltaY": 0,
+        "seamWindowMaxDeltaY": 0,
+        "maxNegativeDeltaY": 0.0136,
+        "negativeDeltaTicks": 162,
+        "minY": 1342.59,
+        "maxY": 1416.17
+      },
+      "after": {
+        "direction": 1,
+        "targetS": 8890.1,
+        "ticks": 4854,
+        "groundedTicks": 4779,
+        "ungroundedTicks": 75,
+        "groundedRatio": 0.9845,
+        "reached": true,
+        "stuck": false,
+        "stuckAtS": null,
+        "fall": false,
+        "endS": 8890.1,
+        "maxTickDeltaY": 0.0235,
+        "crossSeamTicks": 0,
+        "crossSeamDeltaY": 0,
+        "seamWindowMaxDeltaY": 0,
+        "maxNegativeDeltaY": 0.0027,
+        "negativeDeltaTicks": 31,
+        "minY": 1342.59,
+        "maxY": 1416.17
+      }
+    },
+    "pass": [
+      false,
+      true
+    ],
+    "literalPass": [
+      null,
+      false
+    ]
+  },
+  "changes": {
+    "streetFold": {
+      "decisionId": "b2-street-fold-mitigation-candidate",
+      "designPath": "world-src/collision-design/street-fold-mitigation.json",
+      "revision": "Q05-G1b-street",
+      "windows": [
+        {
+          "cellId": "street-b",
+          "fromS": 1790.6,
+          "toS": 1820.6,
+          "rowCount": 31,
+          "k": 10,
+          "role": "covers street-b fold clusters 1797.85–1798.6, 1800.85–1802.6, 1804.35–1805.6, 1807.35–1808.6 (59 hits / 56 of them; max quadDist 3)"
+        },
+        {
+          "cellId": "street-c",
+          "fromS": 1864.6,
+          "toS": 1884.6,
+          "rowCount": 21,
+          "k": 10,
+          "role": "covers street-c fold cluster 1873.35–1873.6 (3 hits, quadDist 2) around the 64° hairpin entry at 1874.6"
+        }
+      ],
+      "affectedCells": [
+        "street-b",
+        "street-c"
+      ],
+      "algorithm": "local tangent-field smoothing (tx,tz only) on street lane points; x,y,z,s,lats,dys untouched",
+      "analyticBefore": {
+        "hits": 109,
+        "local": 50,
+        "fold": 59
+      },
+      "analyticAfter": {
+        "hits": 0,
+        "local": 0,
+        "fold": 0
+      },
+      "changedDocs": [
+        "street-b.collider-proxy.json",
+        "street-c.collider-proxy.json"
+      ],
+      "unchangedDocs": 78
+    },
+    "reachBoundary": {
+      "file": "src/qa/b2ColliderFixture.ts",
+      "change": "buildPath appends the route.sMax endpoint sample (one sample) so the existing reach criterion now.s >= toS - 0.05 is reachable; tolerances unchanged",
+      "stairsUpPassCount": [
+        2,
+        3
+      ]
+    },
+    "waiverAwareHarness": {
+      "files": [
+        "scripts/b2-collider-qa.mjs",
+        "tests/b2-collider-qa.mjs",
+        "src/qa/b2ColliderFixture.ts"
+      ],
+      "fixtureVersion": "b2-collider-qa-fixture-2",
+      "newQ05Fields": [
+        "groundQuadClasses",
+        "groundQuadDistHistogram",
+        "groundSelfLocalHits",
+        "groundFoldHits",
+        "groundFarRampHits",
+        "groundUnknownHits",
+        "groundCrossCellOverlapHits",
+        "groundSelfLocalWorst"
+      ],
+      "newFlags": [
+        "literalPass",
+        "waiverAwarePass",
+        "waived",
+        "waiver",
+        "waiverAware",
+        "waivedFailures",
+        "--no-waivers"
+      ]
+    }
+  },
+  "determinism": {
+    "contentHashRun1": "9ee23d194051617a",
+    "contentHashRun2": "9ee23d194051617a",
+    "contentHashEqual": true,
+    "stagedShaRun1": "0d5973f9e5402e1447d25f209e8d5be520744d6c7c5a5769001dbc750ff29344",
+    "stagedShaRun2": "0d5973f9e5402e1447d25f209e8d5be520744d6c7c5a5769001dbc750ff29344",
+    "canonicalUnchanged": true,
+    "sourceEvidence": "evidence/b2-street-fold-determinism.json"
+  },
+  "validation": {
+    "ok": true,
+    "worldContentHash": "9ee23d194051617a",
+    "errors": 0,
+    "warnings": 0,
+    "summary": {
+      "routes": 3,
+      "cells": 80,
+      "v1Cells": 80,
+      "nonV1Cells": 0,
+      "documents": 80,
+      "validDocuments": 80,
+      "proxies": 897,
+      "portals": 4,
+      "collisionBytes": 1540628,
+      "semanticCounts": {
+        "ground": 80,
+        "solid": 457,
+        "rail": 360,
+        "door": 0,
+        "water": 0,
+        "trigger": 0
+      },
+      "trimeshProxies": 0,
+      "trimeshTriangles": 0,
+      "errors": 0,
+      "warnings": 0
+    }
+  },
+  "noWaiverControl": {
+    "path": "test-results/b2-collider-qa-nowaiver-control.json",
+    "pass": false,
+    "literalPass": false,
+    "physicsPass": false,
+    "failures": [
+      "Q-05:q05_clearance_fail",
+      "Q-09:q09_walk_fail"
+    ],
+    "waived": false,
+    "waiversIgnored": true,
+    "q05Pass": false,
+    "q09Pass": false,
+    "note": "--no-waivers merge: identical data, waiver judgement disabled -> pass=false, failures=[Q-05,Q-09]"
+  },
+  "artifacts": {
+    "qa": {
+      "path": "test-results/b2-collider-qa.json",
+      "bytes": 604798,
+      "sha256": "9119311050cb346038ce5f67b446fba0aed7de7eac05e3b26cca7a5ebda8a846"
+    },
+    "physics": {
+      "path": "test-results/b2-collider-physics.json",
+      "bytes": 250820,
+      "sha256": "052ae4ed97464fc03785c65f3cdc3f9b2cd999bf5cf1e9e1c45beb94e3c12f50"
+    },
+    "validation": {
+      "path": "test-results/b2-collider-validation.json",
+      "bytes": 72217,
+      "sha256": "b5ea369a7dd8d2f9c4b81e475f498a9926552f3aff584bef127d118569902a6d"
+    },
+    "noWaiverControl": {
+      "path": "test-results/b2-collider-qa-nowaiver-control.json",
+      "bytes": 603358,
+      "sha256": "89da73a58c36a9ca616cfc5e04ed294db1667e7d0c5d2b9d03869ac43668685b"
+    },
+    "closureSelfcheck": {
+      "path": "evidence/b2-qa-closure-selfcheck.json",
+      "bytes": 4535,
+      "sha256": "46997949c376d2968a6baa19c0c99f668dbd3da0a6670799ede49a7adb061d7f"
+    },
+    "preClosureQa": {
+      "path": "evidence/b2-collider-qa-pre-closure-3671.json",
+      "bytes": 543875,
+      "sha256": "f0bfe1d5bc12b7a9ab6af148f3369e4ca5c0b33c6e66b6e6e94987a969d567f9"
+    },
+    "world": {
+      "path": "public/data/world.v2.b2.json",
+      "bytes": 396418,
+      "sha256": "0d5973f9e5402e1447d25f209e8d5be520744d6c7c5a5769001dbc750ff29344"
+    },
+    "worldBefore": {
+      "path": "evidence/b2-collider-qa-pre-closure-3671.json",
+      "bytes": 543875,
+      "sha256": "f0bfe1d5bc12b7a9ab6af148f3369e4ca5c0b33c6e66b6e6e94987a969d567f9"
+    }
+  },
+  "caveats": [
+    "waiver-aware pass, NOT a literal pass: literalPass=false; Q05 hits=375 and Q09 literal passCount=13/90 retained.",
+    "Not a B-gate pass; 10.4 km walk is B6/B gate scope.",
+    "Canonical world.v2.json untouched (sha 4a950e86...).",
+    "Shifts: only street-b/street-c collider docs changed (+729 collision bytes total, notes included); 78/80 docs byte-identical to 3671."
+  ],
+  "sees": "docs/gates/B2-owner-decisions.md §5; docs/gates/B.md B2 closure; docs/plans/B2-qa-status.md §11"
+}

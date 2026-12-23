@@ -1,0 +1,270 @@
+{
+  "schemaVersion": "pano-w42-layer-consumer-e2e-1",
+  "generatedAt": "2026-12-22T11:06:59.025Z",
+  "worldContentHash": "4997064cd74b8e0d",
+  "worldV2Sha16": "e3bb50e0d4cd0036",
+  "appTsSha256": "b1f8af930114bc6b3b0331a4595c7a669e8ef93a1cee0256f0c82fe303924f76",
+  "appTsLen": 342888,
+  "sections": {
+    "normalFlowSweep": {
+      "cells": 80,
+      "gameplay": 80,
+      "audio": 80,
+      "hlod": 80,
+      "byZone": {
+        "full": {
+          "cells": 66,
+          "gameplay": 66,
+          "audio": 66,
+          "hlod": 66,
+          "ms": 250557,
+          "failures": []
+        },
+        "street": {
+          "cells": 3,
+          "gameplay": 3,
+          "audio": 3,
+          "hlod": 3,
+          "ms": 3460,
+          "failures": []
+        },
+        "stairs": {
+          "cells": 11,
+          "gameplay": 11,
+          "audio": 11,
+          "hlod": 11,
+          "ms": 25599,
+          "failures": []
+        }
+      },
+      "cellsFailed": [],
+      "maxWaitMs": 11790
+    },
+    "promptGating": {
+      "teleportElapsedMs": 12475,
+      "before": {
+        "loaded": false,
+        "nearby": []
+      },
+      "after": {
+        "loaded": true,
+        "nearby": [
+          "int.w36.side.songshi.gaoshan",
+          "int.w36.side.songshi.jingang",
+          "int.w36.side.songshi.take",
+          "int.d.jingshiyu.seal",
+          "int.d.jingshiyu.stop",
+          "int.d.jingshiyu.talk"
+        ]
+      },
+      "layerNodes": 34
+    },
+    "hlodFallback": {
+      "hlodLoaded": true,
+      "autoShown": true,
+      "hlodAutoVisible": [
+        "full-020"
+      ],
+      "runtime": {
+        "hlodVisible": false,
+        "hlodAutoVisible": [
+          "full-020"
+        ],
+        "enabledMeshes": 2
+      },
+      "visualLoadedFullCells": [
+        "full-001"
+      ]
+    }
+  },
+  "checks": [
+    {
+      "id": "world.requiredLayersTriad",
+      "ok": true,
+      "detail": "[{\"id\":\"street\",\"requiredLayers\":[\"gameplay\",\"collision\",\"navigation\"]},{\"id\":\"stairs\",\"requiredLayers\":[\"gameplay\",\"collision\",\"navigation\"]},{\"id\":\"full\",\"requiredLayers\":[\"gameplay\",\"collision\",\"navigation\"]}]"
+    },
+    {
+      "id": "world.requiredLayersNoLegacy",
+      "ok": true,
+      "detail": "[null,null,null]"
+    },
+    {
+      "id": "sweep.full.bootReady",
+      "ok": true,
+      "detail": "boot 19397 ms"
+    },
+    {
+      "id": "sweep.full.allNormalFlowLayers",
+      "ok": true,
+      "detail": "{\"cells\":66,\"gameplay\":66,\"audio\":66,\"hlod\":66,\"ms\":250557,\"failures\":[]}"
+    },
+    {
+      "id": "sweep.full.promptGatingOn",
+      "ok": true,
+      "detail": "promptGating=true"
+    },
+    {
+      "id": "sweep.full.consumerIngested",
+      "ok": true,
+      "detail": "{\"g\":66,\"a\":66,\"h\":66,\"events\":198}"
+    },
+    {
+      "id": "consumer.full.nodesLoadedEqualsDocs",
+      "ok": true,
+      "detail": "133 == 133 over 7 loaded cells"
+    },
+    {
+      "id": "consumer.full.gameplayPromptsAlive",
+      "ok": true,
+      "detail": "nearby 0"
+    },
+    {
+      "id": "consumer.full.audioPlanConsumed",
+      "ok": true,
+      "detail": "{\"cellId\":\"full-065\",\"sectionId\":\"riguan\",\"applied\":true} expected riguan @ full-065"
+    },
+    {
+      "id": "consumer.full.layerContentAudioPlan",
+      "ok": true,
+      "detail": "{\"cellId\":\"full-065\",\"sectionId\":\"riguan\",\"sectionTitle\":\"旭日东升\",\"activeAmbience\":[\"wind\",\"birds\"],\"guideStations\":[\"riguanfeng\"],\"guidePois\":[\"poi.riguanfeng.gongbeishi\"]}"
+    },
+    {
+      "id": "sweep.full.noConsoleErrors",
+      "ok": true,
+      "detail": "{\"console\":[],\"page\":[]}"
+    },
+    {
+      "id": "sweep.full.noApiErrors",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "id": "sweep.street.bootReady",
+      "ok": true,
+      "detail": "boot 5559 ms"
+    },
+    {
+      "id": "sweep.street.allNormalFlowLayers",
+      "ok": true,
+      "detail": "{\"cells\":3,\"gameplay\":3,\"audio\":3,\"hlod\":3,\"ms\":3460,\"failures\":[]}"
+    },
+    {
+      "id": "sweep.street.promptGatingOn",
+      "ok": true,
+      "detail": "promptGating=true"
+    },
+    {
+      "id": "sweep.street.consumerIngested",
+      "ok": true,
+      "detail": "{\"g\":3,\"a\":3,\"h\":3,\"events\":9}"
+    },
+    {
+      "id": "sweep.stairs.bootReady",
+      "ok": true,
+      "detail": "boot 5905 ms"
+    },
+    {
+      "id": "sweep.stairs.allNormalFlowLayers",
+      "ok": true,
+      "detail": "{\"cells\":11,\"gameplay\":11,\"audio\":11,\"hlod\":11,\"ms\":25599,\"failures\":[]}"
+    },
+    {
+      "id": "sweep.stairs.promptGatingOn",
+      "ok": true,
+      "detail": "promptGating=true"
+    },
+    {
+      "id": "sweep.stairs.consumerIngested",
+      "ok": true,
+      "detail": "{\"g\":11,\"a\":11,\"h\":11,\"events\":33}"
+    },
+    {
+      "id": "sweep.total80",
+      "ok": true,
+      "detail": "{\"cells\":80,\"gameplay\":80,\"audio\":80,\"hlod\":80}"
+    },
+    {
+      "id": "gating.bootReady",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "gating.baseLayerLoaded",
+      "ok": true,
+      "detail": "full-000 gameplay layer loaded normally before the delayed cell"
+    },
+    {
+      "id": "gating.beforeLayerLoadedGameplayHidden",
+      "ok": true,
+      "detail": "loaded=false nearby=[] elapsed=34 ms"
+    },
+    {
+      "id": "gating.beforeGatePendingUntilGameplayLayer",
+      "ok": true,
+      "detail": "zone.isCovered=false while full-019 gameplay layer is delayed"
+    },
+    {
+      "id": "gating.afterLayerLoadedPromptsAppear",
+      "ok": true,
+      "detail": "[\"int.w36.side.songshi.gaoshan\",\"int.w36.side.songshi.jingang\",\"int.w36.side.songshi.take\",\"int.d.jingshiyu.seal\",\"int.d.jingshiyu.stop\",\"int.d.jingshiyu.talk\"]"
+    },
+    {
+      "id": "gating.afterGateCovered",
+      "ok": true,
+      "detail": "zone.isCovered=true"
+    },
+    {
+      "id": "gating.noApiErrors",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "id": "hlodfallback.bootReady",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "hlodfallback.visualFailedNotLoaded",
+      "ok": true,
+      "detail": "visualLoaded=[\"full-001\"]"
+    },
+    {
+      "id": "hlodfallback.autoVisibleConsumesHlod",
+      "ok": true,
+      "detail": "{\"auto\":[\"full-020\"],\"rtAuto\":[\"full-020\"],\"enabled\":2}"
+    },
+    {
+      "id": "hlodfallback.gameplayGateStillOpened",
+      "ok": true,
+      "detail": "gameplay loaded=true"
+    }
+  ],
+  "pass": true,
+  "checksPassed": 32,
+  "checksTotal": 32,
+  "errorsByPage": {
+    "sweep-full": {
+      "console": [],
+      "page": []
+    },
+    "sweep-street": {
+      "console": [],
+      "page": []
+    },
+    "sweep-stairs": {
+      "console": [],
+      "page": []
+    },
+    "gating": {
+      "console": [],
+      "page": []
+    },
+    "hlodfallback": {
+      "console": [
+        "Failed to load resource: net::ERR_FAILED"
+      ],
+      "page": []
+    }
+  },
+  "cacheWriteErrors": []
+}

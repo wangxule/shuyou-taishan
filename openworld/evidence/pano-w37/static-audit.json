@@ -1,0 +1,1439 @@
+{
+  "schemaVersion": "w37-interiors-static-audit-1",
+  "generatedAt": "2026-12-22T10:46:22.772Z",
+  "generator": "scripts/audit-w37-interiors.mjs (W37 task-154)",
+  "passed": 182,
+  "failed": 0,
+  "checks": [
+    {
+      "id": "A.interiorsCount5to8",
+      "ok": true,
+      "detail": "cells=6"
+    },
+    {
+      "id": "A.v2v3v4Registered",
+      "ok": true,
+      "detail": "same interiors contentHash in v2/v3/v4"
+    },
+    {
+      "id": "A.contentHashChain",
+      "ok": true,
+      "detail": "2d00039554336e45 == sha16(JSON.stringify(cells))"
+    },
+    {
+      "id": "A.worldContentHashUnchanged",
+      "ok": true,
+      "detail": "4997064cd74b8e0d"
+    },
+    {
+      "id": "A.unionMatchesManifest",
+      "ok": true,
+      "detail": "0a86a610cf984450 (W43/W44 final; W37 does not touch union)"
+    },
+    {
+      "id": "A.portalsAnchors",
+      "ok": true,
+      "detail": "portals 6 anchors 24"
+    },
+    {
+      "id": "w37-hongmen-tea.doorClearWidth",
+      "ok": true,
+      "detail": "clearWidth 1.35 vs declared 1.4"
+    },
+    {
+      "id": "w37-hongmen-tea.doorClearHeight",
+      "ok": true,
+      "detail": "clearHeight 2.3 vs declared 2.3"
+    },
+    {
+      "id": "w37-hongmen-tea.doorCentreFree",
+      "ok": true,
+      "detail": "centre at 0.9 m clear"
+    },
+    {
+      "id": "w37-hongmen-tea.doorDepthPathClear",
+      "ok": true,
+      "detail": "0/108 blocked samples"
+    },
+    {
+      "id": "w37-hongmen-tea.approachGroundContinuous",
+      "ok": true,
+      "detail": "gaps 0 maxStep 0.066"
+    },
+    {
+      "id": "w37-hongmen-tea.floorAtOrAboveGround",
+      "ok": true,
+      "detail": "insideG 240.45 floorY 240.45 (floor must not sit below the ground)"
+    },
+    {
+      "id": "w37-hongmen-tea.wallBlocks.frontLeftInner",
+      "ok": true,
+      "detail": "expected merged solid at frontLeftInner"
+    },
+    {
+      "id": "w37-hongmen-tea.wallBlocks.frontLeftOuter",
+      "ok": true,
+      "detail": "expected merged solid at frontLeftOuter"
+    },
+    {
+      "id": "w37-hongmen-tea.wallBlocks.frontRightInner",
+      "ok": true,
+      "detail": "expected merged solid at frontRightInner"
+    },
+    {
+      "id": "w37-hongmen-tea.wallBlocks.frontRightOuter",
+      "ok": true,
+      "detail": "expected merged solid at frontRightOuter"
+    },
+    {
+      "id": "w37-hongmen-tea.wallBlocks.lintelAboveDoorInner",
+      "ok": true,
+      "detail": "expected merged solid at lintelAboveDoorInner"
+    },
+    {
+      "id": "w37-hongmen-tea.wallBlocks.lintelAboveDoorOuter",
+      "ok": true,
+      "detail": "expected merged solid at lintelAboveDoorOuter"
+    },
+    {
+      "id": "w37-hongmen-tea.wallBlocks.sideLeftInner",
+      "ok": true,
+      "detail": "expected merged solid at sideLeftInner"
+    },
+    {
+      "id": "w37-hongmen-tea.wallBlocks.sideLeftOuter",
+      "ok": true,
+      "detail": "expected merged solid at sideLeftOuter"
+    },
+    {
+      "id": "w37-hongmen-tea.wallBlocks.sideRightInner",
+      "ok": true,
+      "detail": "expected merged solid at sideRightInner"
+    },
+    {
+      "id": "w37-hongmen-tea.wallBlocks.sideRightOuter",
+      "ok": true,
+      "detail": "expected merged solid at sideRightOuter"
+    },
+    {
+      "id": "w37-hongmen-tea.wallBlocks.backInner",
+      "ok": true,
+      "detail": "expected merged solid at backInner"
+    },
+    {
+      "id": "w37-hongmen-tea.wallBlocks.backOuter",
+      "ok": true,
+      "detail": "expected merged solid at backOuter"
+    },
+    {
+      "id": "w37-hongmen-tea.wallBlocks.ceilingBottom",
+      "ok": true,
+      "detail": "expected merged solid at ceilingBottom"
+    },
+    {
+      "id": "w37-hongmen-tea.wallBlocks.cornerFL",
+      "ok": true,
+      "detail": "expected merged solid at cornerFL"
+    },
+    {
+      "id": "w37-hongmen-tea.wallBlocks.cornerBR",
+      "ok": true,
+      "detail": "expected merged solid at cornerBR"
+    },
+    {
+      "id": "w37-hongmen-tea.roomBodyFreeOfUnionSolids",
+      "ok": true,
+      "detail": "0/6720 union-solid hits inside room body"
+    },
+    {
+      "id": "w37-hongmen-tea.approachBandClearOfUnion",
+      "ok": true,
+      "detail": "0/63 union blockers on approach (a +-0.45)"
+    },
+    {
+      "id": "w37-hongmen-tea.apronClearOfUnion",
+      "ok": true,
+      "detail": "0/561 union blockers over apron/steps"
+    },
+    {
+      "id": "w37-hongmen-tea.furnitureSolids",
+      "ok": true,
+      "detail": "all furniture solid at 0.25 m"
+    },
+    {
+      "id": "w37-hongmen-tea.sixLayers",
+      "ok": true,
+      "detail": "{\"visual\":true,\"collision\":true,\"navigation\":true,\"gameplay\":true,\"audio\":true,\"hlod\":true}"
+    },
+    {
+      "id": "w37-hongmen-tea.roomLocalValid",
+      "ok": true,
+      "detail": "{\"aMin\":-1.86,\"aMax\":1.86,\"bMin\":0.34,\"bMax\":5.26,\"floorY\":240.45}"
+    },
+    {
+      "id": "w37-hutian-tea.doorClearWidth",
+      "ok": true,
+      "detail": "clearWidth 1.35 vs declared 1.4"
+    },
+    {
+      "id": "w37-hutian-tea.doorClearHeight",
+      "ok": true,
+      "detail": "clearHeight 2.3 vs declared 2.3"
+    },
+    {
+      "id": "w37-hutian-tea.doorCentreFree",
+      "ok": true,
+      "detail": "centre at 0.9 m clear"
+    },
+    {
+      "id": "w37-hutian-tea.doorDepthPathClear",
+      "ok": true,
+      "detail": "0/108 blocked samples"
+    },
+    {
+      "id": "w37-hutian-tea.approachGroundContinuous",
+      "ok": true,
+      "detail": "gaps 0 maxStep 0.003"
+    },
+    {
+      "id": "w37-hutian-tea.floorAtOrAboveGround",
+      "ok": true,
+      "detail": "insideG 665.77 floorY 665.77 (floor must not sit below the ground)"
+    },
+    {
+      "id": "w37-hutian-tea.wallBlocks.frontLeftInner",
+      "ok": true,
+      "detail": "expected merged solid at frontLeftInner"
+    },
+    {
+      "id": "w37-hutian-tea.wallBlocks.frontLeftOuter",
+      "ok": true,
+      "detail": "expected merged solid at frontLeftOuter"
+    },
+    {
+      "id": "w37-hutian-tea.wallBlocks.frontRightInner",
+      "ok": true,
+      "detail": "expected merged solid at frontRightInner"
+    },
+    {
+      "id": "w37-hutian-tea.wallBlocks.frontRightOuter",
+      "ok": true,
+      "detail": "expected merged solid at frontRightOuter"
+    },
+    {
+      "id": "w37-hutian-tea.wallBlocks.lintelAboveDoorInner",
+      "ok": true,
+      "detail": "expected merged solid at lintelAboveDoorInner"
+    },
+    {
+      "id": "w37-hutian-tea.wallBlocks.lintelAboveDoorOuter",
+      "ok": true,
+      "detail": "expected merged solid at lintelAboveDoorOuter"
+    },
+    {
+      "id": "w37-hutian-tea.wallBlocks.sideLeftInner",
+      "ok": true,
+      "detail": "expected merged solid at sideLeftInner"
+    },
+    {
+      "id": "w37-hutian-tea.wallBlocks.sideLeftOuter",
+      "ok": true,
+      "detail": "expected merged solid at sideLeftOuter"
+    },
+    {
+      "id": "w37-hutian-tea.wallBlocks.sideRightInner",
+      "ok": true,
+      "detail": "expected merged solid at sideRightInner"
+    },
+    {
+      "id": "w37-hutian-tea.wallBlocks.sideRightOuter",
+      "ok": true,
+      "detail": "expected merged solid at sideRightOuter"
+    },
+    {
+      "id": "w37-hutian-tea.wallBlocks.backInner",
+      "ok": true,
+      "detail": "expected merged solid at backInner"
+    },
+    {
+      "id": "w37-hutian-tea.wallBlocks.backOuter",
+      "ok": true,
+      "detail": "expected merged solid at backOuter"
+    },
+    {
+      "id": "w37-hutian-tea.wallBlocks.ceilingBottom",
+      "ok": true,
+      "detail": "expected merged solid at ceilingBottom"
+    },
+    {
+      "id": "w37-hutian-tea.wallBlocks.cornerFL",
+      "ok": true,
+      "detail": "expected merged solid at cornerFL"
+    },
+    {
+      "id": "w37-hutian-tea.wallBlocks.cornerBR",
+      "ok": true,
+      "detail": "expected merged solid at cornerBR"
+    },
+    {
+      "id": "w37-hutian-tea.roomBodyFreeOfUnionSolids",
+      "ok": true,
+      "detail": "0/6720 union-solid hits inside room body"
+    },
+    {
+      "id": "w37-hutian-tea.approachBandClearOfUnion",
+      "ok": true,
+      "detail": "0/63 union blockers on approach (a +-0.45)"
+    },
+    {
+      "id": "w37-hutian-tea.apronClearOfUnion",
+      "ok": true,
+      "detail": "0/561 union blockers over apron/steps"
+    },
+    {
+      "id": "w37-hutian-tea.furnitureSolids",
+      "ok": true,
+      "detail": "all furniture solid at 0.25 m"
+    },
+    {
+      "id": "w37-hutian-tea.sixLayers",
+      "ok": true,
+      "detail": "{\"visual\":true,\"collision\":true,\"navigation\":true,\"gameplay\":true,\"audio\":true,\"hlod\":true}"
+    },
+    {
+      "id": "w37-hutian-tea.roomLocalValid",
+      "ok": true,
+      "detail": "{\"aMin\":-1.86,\"aMax\":1.86,\"bMin\":0.34,\"bMax\":5.26,\"floorY\":665.77}"
+    },
+    {
+      "id": "w37-yunbu-tea.doorClearWidth",
+      "ok": true,
+      "detail": "clearWidth 1.35 vs declared 1.4"
+    },
+    {
+      "id": "w37-yunbu-tea.doorClearHeight",
+      "ok": true,
+      "detail": "clearHeight 2.3 vs declared 2.3"
+    },
+    {
+      "id": "w37-yunbu-tea.doorCentreFree",
+      "ok": true,
+      "detail": "centre at 0.9 m clear"
+    },
+    {
+      "id": "w37-yunbu-tea.doorDepthPathClear",
+      "ok": true,
+      "detail": "0/108 blocked samples"
+    },
+    {
+      "id": "w37-yunbu-tea.approachGroundContinuous",
+      "ok": true,
+      "detail": "gaps 0 maxStep 0.002"
+    },
+    {
+      "id": "w37-yunbu-tea.floorAtOrAboveGround",
+      "ok": true,
+      "detail": "insideG 897.45 floorY 897.45 (floor must not sit below the ground)"
+    },
+    {
+      "id": "w37-yunbu-tea.wallBlocks.frontLeftInner",
+      "ok": true,
+      "detail": "expected merged solid at frontLeftInner"
+    },
+    {
+      "id": "w37-yunbu-tea.wallBlocks.frontLeftOuter",
+      "ok": true,
+      "detail": "expected merged solid at frontLeftOuter"
+    },
+    {
+      "id": "w37-yunbu-tea.wallBlocks.frontRightInner",
+      "ok": true,
+      "detail": "expected merged solid at frontRightInner"
+    },
+    {
+      "id": "w37-yunbu-tea.wallBlocks.frontRightOuter",
+      "ok": true,
+      "detail": "expected merged solid at frontRightOuter"
+    },
+    {
+      "id": "w37-yunbu-tea.wallBlocks.lintelAboveDoorInner",
+      "ok": true,
+      "detail": "expected merged solid at lintelAboveDoorInner"
+    },
+    {
+      "id": "w37-yunbu-tea.wallBlocks.lintelAboveDoorOuter",
+      "ok": true,
+      "detail": "expected merged solid at lintelAboveDoorOuter"
+    },
+    {
+      "id": "w37-yunbu-tea.wallBlocks.sideLeftInner",
+      "ok": true,
+      "detail": "expected merged solid at sideLeftInner"
+    },
+    {
+      "id": "w37-yunbu-tea.wallBlocks.sideLeftOuter",
+      "ok": true,
+      "detail": "expected merged solid at sideLeftOuter"
+    },
+    {
+      "id": "w37-yunbu-tea.wallBlocks.sideRightInner",
+      "ok": true,
+      "detail": "expected merged solid at sideRightInner"
+    },
+    {
+      "id": "w37-yunbu-tea.wallBlocks.sideRightOuter",
+      "ok": true,
+      "detail": "expected merged solid at sideRightOuter"
+    },
+    {
+      "id": "w37-yunbu-tea.wallBlocks.backInner",
+      "ok": true,
+      "detail": "expected merged solid at backInner"
+    },
+    {
+      "id": "w37-yunbu-tea.wallBlocks.backOuter",
+      "ok": true,
+      "detail": "expected merged solid at backOuter"
+    },
+    {
+      "id": "w37-yunbu-tea.wallBlocks.ceilingBottom",
+      "ok": true,
+      "detail": "expected merged solid at ceilingBottom"
+    },
+    {
+      "id": "w37-yunbu-tea.wallBlocks.cornerFL",
+      "ok": true,
+      "detail": "expected merged solid at cornerFL"
+    },
+    {
+      "id": "w37-yunbu-tea.wallBlocks.cornerBR",
+      "ok": true,
+      "detail": "expected merged solid at cornerBR"
+    },
+    {
+      "id": "w37-yunbu-tea.roomBodyFreeOfUnionSolids",
+      "ok": true,
+      "detail": "0/6720 union-solid hits inside room body"
+    },
+    {
+      "id": "w37-yunbu-tea.approachBandClearOfUnion",
+      "ok": true,
+      "detail": "0/63 union blockers on approach (a +-0.45)"
+    },
+    {
+      "id": "w37-yunbu-tea.apronClearOfUnion",
+      "ok": true,
+      "detail": "0/561 union blockers over apron/steps"
+    },
+    {
+      "id": "w37-yunbu-tea.furnitureSolids",
+      "ok": true,
+      "detail": "all furniture solid at 0.25 m"
+    },
+    {
+      "id": "w37-yunbu-tea.sixLayers",
+      "ok": true,
+      "detail": "{\"visual\":true,\"collision\":true,\"navigation\":true,\"gameplay\":true,\"audio\":true,\"hlod\":true}"
+    },
+    {
+      "id": "w37-yunbu-tea.roomLocalValid",
+      "ok": true,
+      "detail": "{\"aMin\":-1.86,\"aMax\":1.86,\"bMin\":0.34,\"bMax\":5.26,\"floorY\":897.45}"
+    },
+    {
+      "id": "w37-tianjie-inn.doorClearWidth",
+      "ok": true,
+      "detail": "clearWidth 1.35 vs declared 1.4"
+    },
+    {
+      "id": "w37-tianjie-inn.doorClearHeight",
+      "ok": true,
+      "detail": "clearHeight 2.3 vs declared 2.3"
+    },
+    {
+      "id": "w37-tianjie-inn.doorCentreFree",
+      "ok": true,
+      "detail": "centre at 0.9 m clear"
+    },
+    {
+      "id": "w37-tianjie-inn.doorDepthPathClear",
+      "ok": true,
+      "detail": "0/108 blocked samples"
+    },
+    {
+      "id": "w37-tianjie-inn.approachGroundContinuous",
+      "ok": true,
+      "detail": "gaps 0 maxStep 0.022"
+    },
+    {
+      "id": "w37-tianjie-inn.floorAtOrAboveGround",
+      "ok": true,
+      "detail": "insideG 1457.5199999999998 floorY 1457.52 (floor must not sit below the ground)"
+    },
+    {
+      "id": "w37-tianjie-inn.wallBlocks.frontLeftInner",
+      "ok": true,
+      "detail": "expected merged solid at frontLeftInner"
+    },
+    {
+      "id": "w37-tianjie-inn.wallBlocks.frontLeftOuter",
+      "ok": true,
+      "detail": "expected merged solid at frontLeftOuter"
+    },
+    {
+      "id": "w37-tianjie-inn.wallBlocks.frontRightInner",
+      "ok": true,
+      "detail": "expected merged solid at frontRightInner"
+    },
+    {
+      "id": "w37-tianjie-inn.wallBlocks.frontRightOuter",
+      "ok": true,
+      "detail": "expected merged solid at frontRightOuter"
+    },
+    {
+      "id": "w37-tianjie-inn.wallBlocks.lintelAboveDoorInner",
+      "ok": true,
+      "detail": "expected merged solid at lintelAboveDoorInner"
+    },
+    {
+      "id": "w37-tianjie-inn.wallBlocks.lintelAboveDoorOuter",
+      "ok": true,
+      "detail": "expected merged solid at lintelAboveDoorOuter"
+    },
+    {
+      "id": "w37-tianjie-inn.wallBlocks.sideLeftInner",
+      "ok": true,
+      "detail": "expected merged solid at sideLeftInner"
+    },
+    {
+      "id": "w37-tianjie-inn.wallBlocks.sideLeftOuter",
+      "ok": true,
+      "detail": "expected merged solid at sideLeftOuter"
+    },
+    {
+      "id": "w37-tianjie-inn.wallBlocks.sideRightInner",
+      "ok": true,
+      "detail": "expected merged solid at sideRightInner"
+    },
+    {
+      "id": "w37-tianjie-inn.wallBlocks.sideRightOuter",
+      "ok": true,
+      "detail": "expected merged solid at sideRightOuter"
+    },
+    {
+      "id": "w37-tianjie-inn.wallBlocks.backInner",
+      "ok": true,
+      "detail": "expected merged solid at backInner"
+    },
+    {
+      "id": "w37-tianjie-inn.wallBlocks.backOuter",
+      "ok": true,
+      "detail": "expected merged solid at backOuter"
+    },
+    {
+      "id": "w37-tianjie-inn.wallBlocks.ceilingBottom",
+      "ok": true,
+      "detail": "expected merged solid at ceilingBottom"
+    },
+    {
+      "id": "w37-tianjie-inn.wallBlocks.cornerFL",
+      "ok": true,
+      "detail": "expected merged solid at cornerFL"
+    },
+    {
+      "id": "w37-tianjie-inn.wallBlocks.cornerBR",
+      "ok": true,
+      "detail": "expected merged solid at cornerBR"
+    },
+    {
+      "id": "w37-tianjie-inn.roomBodyFreeOfUnionSolids",
+      "ok": true,
+      "detail": "0/6720 union-solid hits inside room body"
+    },
+    {
+      "id": "w37-tianjie-inn.approachBandClearOfUnion",
+      "ok": true,
+      "detail": "0/63 union blockers on approach (a +-0.45)"
+    },
+    {
+      "id": "w37-tianjie-inn.apronClearOfUnion",
+      "ok": true,
+      "detail": "0/561 union blockers over apron/steps"
+    },
+    {
+      "id": "w37-tianjie-inn.furnitureSolids",
+      "ok": true,
+      "detail": "all furniture solid at 0.25 m"
+    },
+    {
+      "id": "w37-tianjie-inn.sixLayers",
+      "ok": true,
+      "detail": "{\"visual\":true,\"collision\":true,\"navigation\":true,\"gameplay\":true,\"audio\":true,\"hlod\":true}"
+    },
+    {
+      "id": "w37-tianjie-inn.roomLocalValid",
+      "ok": true,
+      "detail": "{\"aMin\":-1.86,\"aMax\":1.86,\"bMin\":0.34,\"bMax\":5.26,\"floorY\":1457.52}"
+    },
+    {
+      "id": "w37-yuhuang-hall.doorClearWidth",
+      "ok": true,
+      "detail": "clearWidth 1.35 vs declared 1.4"
+    },
+    {
+      "id": "w37-yuhuang-hall.doorClearHeight",
+      "ok": true,
+      "detail": "clearHeight 2.3 vs declared 2.3"
+    },
+    {
+      "id": "w37-yuhuang-hall.doorCentreFree",
+      "ok": true,
+      "detail": "centre at 0.9 m clear"
+    },
+    {
+      "id": "w37-yuhuang-hall.doorDepthPathClear",
+      "ok": true,
+      "detail": "0/108 blocked samples"
+    },
+    {
+      "id": "w37-yuhuang-hall.approachGroundContinuous",
+      "ok": true,
+      "detail": "gaps 0 maxStep 0.004"
+    },
+    {
+      "id": "w37-yuhuang-hall.floorAtOrAboveGround",
+      "ok": true,
+      "detail": "insideG 1532.77 floorY 1532.77 (floor must not sit below the ground)"
+    },
+    {
+      "id": "w37-yuhuang-hall.wallBlocks.frontLeftInner",
+      "ok": true,
+      "detail": "expected merged solid at frontLeftInner"
+    },
+    {
+      "id": "w37-yuhuang-hall.wallBlocks.frontLeftOuter",
+      "ok": true,
+      "detail": "expected merged solid at frontLeftOuter"
+    },
+    {
+      "id": "w37-yuhuang-hall.wallBlocks.frontRightInner",
+      "ok": true,
+      "detail": "expected merged solid at frontRightInner"
+    },
+    {
+      "id": "w37-yuhuang-hall.wallBlocks.frontRightOuter",
+      "ok": true,
+      "detail": "expected merged solid at frontRightOuter"
+    },
+    {
+      "id": "w37-yuhuang-hall.wallBlocks.lintelAboveDoorInner",
+      "ok": true,
+      "detail": "expected merged solid at lintelAboveDoorInner"
+    },
+    {
+      "id": "w37-yuhuang-hall.wallBlocks.lintelAboveDoorOuter",
+      "ok": true,
+      "detail": "expected merged solid at lintelAboveDoorOuter"
+    },
+    {
+      "id": "w37-yuhuang-hall.wallBlocks.sideLeftInner",
+      "ok": true,
+      "detail": "expected merged solid at sideLeftInner"
+    },
+    {
+      "id": "w37-yuhuang-hall.wallBlocks.sideLeftOuter",
+      "ok": true,
+      "detail": "expected merged solid at sideLeftOuter"
+    },
+    {
+      "id": "w37-yuhuang-hall.wallBlocks.sideRightInner",
+      "ok": true,
+      "detail": "expected merged solid at sideRightInner"
+    },
+    {
+      "id": "w37-yuhuang-hall.wallBlocks.sideRightOuter",
+      "ok": true,
+      "detail": "expected merged solid at sideRightOuter"
+    },
+    {
+      "id": "w37-yuhuang-hall.wallBlocks.backInner",
+      "ok": true,
+      "detail": "expected merged solid at backInner"
+    },
+    {
+      "id": "w37-yuhuang-hall.wallBlocks.backOuter",
+      "ok": true,
+      "detail": "expected merged solid at backOuter"
+    },
+    {
+      "id": "w37-yuhuang-hall.wallBlocks.ceilingBottom",
+      "ok": true,
+      "detail": "expected merged solid at ceilingBottom"
+    },
+    {
+      "id": "w37-yuhuang-hall.wallBlocks.cornerFL",
+      "ok": true,
+      "detail": "expected merged solid at cornerFL"
+    },
+    {
+      "id": "w37-yuhuang-hall.wallBlocks.cornerBR",
+      "ok": true,
+      "detail": "expected merged solid at cornerBR"
+    },
+    {
+      "id": "w37-yuhuang-hall.roomBodyFreeOfUnionSolids",
+      "ok": true,
+      "detail": "0/6720 union-solid hits inside room body"
+    },
+    {
+      "id": "w37-yuhuang-hall.approachBandClearOfUnion",
+      "ok": true,
+      "detail": "0/63 union blockers on approach (a +-0.45)"
+    },
+    {
+      "id": "w37-yuhuang-hall.apronClearOfUnion",
+      "ok": true,
+      "detail": "0/561 union blockers over apron/steps"
+    },
+    {
+      "id": "w37-yuhuang-hall.furnitureSolids",
+      "ok": true,
+      "detail": "all furniture solid at 0.25 m"
+    },
+    {
+      "id": "w37-yuhuang-hall.sixLayers",
+      "ok": true,
+      "detail": "{\"visual\":true,\"collision\":true,\"navigation\":true,\"gameplay\":true,\"audio\":true,\"hlod\":true}"
+    },
+    {
+      "id": "w37-yuhuang-hall.roomLocalValid",
+      "ok": true,
+      "detail": "{\"aMin\":-1.86,\"aMax\":1.86,\"bMin\":0.34,\"bMax\":5.26,\"floorY\":1532.77}"
+    },
+    {
+      "id": "w37-tangmoya-study.doorClearWidth",
+      "ok": true,
+      "detail": "clearWidth 1.35 vs declared 1.4"
+    },
+    {
+      "id": "w37-tangmoya-study.doorClearHeight",
+      "ok": true,
+      "detail": "clearHeight 2.3 vs declared 2.3"
+    },
+    {
+      "id": "w37-tangmoya-study.doorCentreFree",
+      "ok": true,
+      "detail": "centre at 0.9 m clear"
+    },
+    {
+      "id": "w37-tangmoya-study.doorDepthPathClear",
+      "ok": true,
+      "detail": "0/108 blocked samples"
+    },
+    {
+      "id": "w37-tangmoya-study.approachGroundContinuous",
+      "ok": true,
+      "detail": "gaps 0 maxStep 0.003"
+    },
+    {
+      "id": "w37-tangmoya-study.floorAtOrAboveGround",
+      "ok": true,
+      "detail": "insideG 1490.57 floorY 1490.57 (floor must not sit below the ground)"
+    },
+    {
+      "id": "w37-tangmoya-study.wallBlocks.frontLeftInner",
+      "ok": true,
+      "detail": "expected merged solid at frontLeftInner"
+    },
+    {
+      "id": "w37-tangmoya-study.wallBlocks.frontLeftOuter",
+      "ok": true,
+      "detail": "expected merged solid at frontLeftOuter"
+    },
+    {
+      "id": "w37-tangmoya-study.wallBlocks.frontRightInner",
+      "ok": true,
+      "detail": "expected merged solid at frontRightInner"
+    },
+    {
+      "id": "w37-tangmoya-study.wallBlocks.frontRightOuter",
+      "ok": true,
+      "detail": "expected merged solid at frontRightOuter"
+    },
+    {
+      "id": "w37-tangmoya-study.wallBlocks.lintelAboveDoorInner",
+      "ok": true,
+      "detail": "expected merged solid at lintelAboveDoorInner"
+    },
+    {
+      "id": "w37-tangmoya-study.wallBlocks.lintelAboveDoorOuter",
+      "ok": true,
+      "detail": "expected merged solid at lintelAboveDoorOuter"
+    },
+    {
+      "id": "w37-tangmoya-study.wallBlocks.sideLeftInner",
+      "ok": true,
+      "detail": "expected merged solid at sideLeftInner"
+    },
+    {
+      "id": "w37-tangmoya-study.wallBlocks.sideLeftOuter",
+      "ok": true,
+      "detail": "expected merged solid at sideLeftOuter"
+    },
+    {
+      "id": "w37-tangmoya-study.wallBlocks.sideRightInner",
+      "ok": true,
+      "detail": "expected merged solid at sideRightInner"
+    },
+    {
+      "id": "w37-tangmoya-study.wallBlocks.sideRightOuter",
+      "ok": true,
+      "detail": "expected merged solid at sideRightOuter"
+    },
+    {
+      "id": "w37-tangmoya-study.wallBlocks.backInner",
+      "ok": true,
+      "detail": "expected merged solid at backInner"
+    },
+    {
+      "id": "w37-tangmoya-study.wallBlocks.backOuter",
+      "ok": true,
+      "detail": "expected merged solid at backOuter"
+    },
+    {
+      "id": "w37-tangmoya-study.wallBlocks.ceilingBottom",
+      "ok": true,
+      "detail": "expected merged solid at ceilingBottom"
+    },
+    {
+      "id": "w37-tangmoya-study.wallBlocks.cornerFL",
+      "ok": true,
+      "detail": "expected merged solid at cornerFL"
+    },
+    {
+      "id": "w37-tangmoya-study.wallBlocks.cornerBR",
+      "ok": true,
+      "detail": "expected merged solid at cornerBR"
+    },
+    {
+      "id": "w37-tangmoya-study.roomBodyFreeOfUnionSolids",
+      "ok": true,
+      "detail": "0/6720 union-solid hits inside room body"
+    },
+    {
+      "id": "w37-tangmoya-study.approachBandClearOfUnion",
+      "ok": true,
+      "detail": "0/63 union blockers on approach (a +-0.45)"
+    },
+    {
+      "id": "w37-tangmoya-study.apronClearOfUnion",
+      "ok": true,
+      "detail": "0/561 union blockers over apron/steps"
+    },
+    {
+      "id": "w37-tangmoya-study.furnitureSolids",
+      "ok": true,
+      "detail": "all furniture solid at 0.25 m"
+    },
+    {
+      "id": "w37-tangmoya-study.sixLayers",
+      "ok": true,
+      "detail": "{\"visual\":true,\"collision\":true,\"navigation\":true,\"gameplay\":true,\"audio\":true,\"hlod\":true}"
+    },
+    {
+      "id": "w37-tangmoya-study.roomLocalValid",
+      "ok": true,
+      "detail": "{\"aMin\":-1.86,\"aMax\":1.86,\"bMin\":0.34,\"bMax\":5.26,\"floorY\":1490.57}"
+    },
+    {
+      "id": "C.contentValid",
+      "ok": true,
+      "detail": "validateGameplayContent 0 errors"
+    },
+    {
+      "id": "C.questAdded",
+      "ok": true,
+      "detail": "quest w37.side.inners"
+    },
+    {
+      "id": "C.interactionCounts",
+      "ok": true,
+      "detail": "interactions=25"
+    },
+    {
+      "id": "C.visitInteractions",
+      "ok": true,
+      "detail": "5 visit interactions"
+    },
+    {
+      "id": "C.takeTurnin",
+      "ok": true,
+      "detail": "take+turnin"
+    },
+    {
+      "id": "C.codex18",
+      "ok": true,
+      "detail": "codex=18"
+    },
+    {
+      "id": "C.items7",
+      "ok": true,
+      "detail": "items=7"
+    },
+    {
+      "id": "C.gameplayNodes49",
+      "ok": true,
+      "detail": "nodes=49"
+    },
+    {
+      "id": "C.contentRefsResolve",
+      "ok": true,
+      "detail": "31 refs, unresolved 0"
+    },
+    {
+      "id": "D.densityAdded49",
+      "ok": true,
+      "detail": "{\"points\":818,\"meanPer100m\":8.27,\"below3Windows\":0,\"minWindowCount\":3,\"added\":49,\"addedByCategory\":{\"see\":24,\"hear\":6,\"do\":13,\"keep\":6},\"addedByInterior\":{\"w37-hongmen-tea\":9,\"w37-hutian-tea\":8,\"w37-yunbu-tea\":8,\"w37-tianjie-inn\":8,\"w37-yuhuang-hall\":9,\"w37-tangmoya-study\":7}}"
+    },
+    {
+      "id": "D.densityWindowsPass",
+      "ok": true,
+      "detail": "before {\"points\":769,\"meanPer100m\":7.78,\"below3Windows\":0,\"minWindowCount\":3} after {\"points\":818,\"meanPer100m\":8.27,\"below3Windows\":0,\"minWindowCount\":3,\"added\":49,\"addedByCategory\":{\"see\":24,\"hear\":6,\"do\":13,\"keep\":6},\"addedByInterior\":{\"w37-hongmen-tea\":9,\"w37-hutian-tea\":8,\"w37-yunbu-tea\":8,\"w37-tianjie-inn\":8,\"w37-yuhuang-hall\":9,\"w37-tangmoya-study\":7}}"
+    },
+    {
+      "id": "D.densityPerInterior3plus",
+      "ok": true,
+      "detail": "{\"w37-hongmen-tea\":9,\"w37-hutian-tea\":8,\"w37-yunbu-tea\":8,\"w37-tianjie-inn\":8,\"w37-yuhuang-hall\":9,\"w37-tangmoya-study\":7}"
+    },
+    {
+      "id": "E.hlodReadback",
+      "ok": true,
+      "detail": "all 6 HLOD GLB triangle counts match manifest"
+    },
+    {
+      "id": "E.navBlocks",
+      "ok": true,
+      "detail": "all 6 nav-cell blocks match layer counts"
+    }
+  ],
+  "summary": {
+    "interiors": {
+      "w37-hongmen-tea": {
+        "id": "w37-hongmen-tea",
+        "floorY": 240.45,
+        "host": {
+          "routeId": "full",
+          "s": 1874.611,
+          "chunkId": "full-009",
+          "stationId": "yitianmen",
+          "stationName": "一天门·孔子登临处",
+          "heroArea": "红门街市",
+          "side": -1,
+          "lateralM": 2.2,
+          "rowIndex": 1854
+        },
+        "door": {
+          "clearWidth": 1.35,
+          "clearHeight": 2.3,
+          "centreFree": true,
+          "declaredWidth": 1.4,
+          "declaredHeight": 2.3
+        },
+        "path": {
+          "depthBlocked": 0,
+          "depthN": 108,
+          "gaps": 0,
+          "maxStep": 0.066,
+          "startG": 240.26922725343906,
+          "insideG": 240.45,
+          "floorY": 240.45
+        },
+        "walls": {
+          "frontLeftInner": "w37-interior-solid",
+          "frontLeftOuter": "w37-interior-solid",
+          "frontRightInner": "w37-interior-solid",
+          "frontRightOuter": "w37-interior-solid",
+          "lintelAboveDoorInner": "w37-interior-solid",
+          "lintelAboveDoorOuter": "w37-interior-solid",
+          "sideLeftInner": "w37-interior-solid",
+          "sideLeftOuter": "w37-interior-solid",
+          "sideRightInner": "w37-interior-solid",
+          "sideRightOuter": "w37-interior-solid",
+          "backInner": "w37-interior-solid",
+          "backOuter": "w37-interior-solid",
+          "ceilingBottom": "w37-interior-solid",
+          "cornerFL": "w37-interior-solid",
+          "cornerBR": "w37-interior-solid"
+        },
+        "unionBodyHits": 0,
+        "approach": {
+          "approachHits": 0,
+          "approachN": 63,
+          "apronHits": 0
+        },
+        "apron": {
+          "apronHits": 0,
+          "apronN": 561
+        },
+        "furniture": [
+          {
+            "id": "counter",
+            "hit": true
+          },
+          {
+            "id": "backshelf",
+            "hit": true
+          },
+          {
+            "id": "teatable",
+            "hit": true
+          },
+          {
+            "id": "stoolL",
+            "hit": true
+          },
+          {
+            "id": "stoolR",
+            "hit": true
+          },
+          {
+            "id": "sidebench",
+            "hit": true
+          }
+        ]
+      },
+      "w37-hutian-tea": {
+        "id": "w37-hutian-tea",
+        "floorY": 665.77,
+        "host": {
+          "routeId": "full",
+          "s": 5457.435,
+          "chunkId": "full-027",
+          "stationId": "hutian",
+          "stationName": "壶天阁",
+          "heroArea": "松石溪桥",
+          "side": -1,
+          "lateralM": 2.2,
+          "rowIndex": 8154
+        },
+        "door": {
+          "clearWidth": 1.35,
+          "clearHeight": 2.3,
+          "centreFree": true,
+          "declaredWidth": 1.4,
+          "declaredHeight": 2.3
+        },
+        "path": {
+          "depthBlocked": 0,
+          "depthN": 108,
+          "gaps": 0,
+          "maxStep": 0.003,
+          "startG": 665.784998005915,
+          "insideG": 665.77,
+          "floorY": 665.77
+        },
+        "walls": {
+          "frontLeftInner": "w37-interior-solid",
+          "frontLeftOuter": "w37-interior-solid",
+          "frontRightInner": "w37-interior-solid",
+          "frontRightOuter": "w37-interior-solid",
+          "lintelAboveDoorInner": "w37-interior-solid",
+          "lintelAboveDoorOuter": "w37-interior-solid",
+          "sideLeftInner": "w37-interior-solid",
+          "sideLeftOuter": "w37-interior-solid",
+          "sideRightInner": "w37-interior-solid",
+          "sideRightOuter": "w37-interior-solid",
+          "backInner": "w37-interior-solid",
+          "backOuter": "w37-interior-solid",
+          "ceilingBottom": "w37-interior-solid",
+          "cornerFL": "w37-interior-solid",
+          "cornerBR": "w37-interior-solid"
+        },
+        "unionBodyHits": 0,
+        "approach": {
+          "approachHits": 0,
+          "approachN": 63,
+          "apronHits": 0
+        },
+        "apron": {
+          "apronHits": 0,
+          "apronN": 561
+        },
+        "furniture": [
+          {
+            "id": "counter",
+            "hit": true
+          },
+          {
+            "id": "backshelf",
+            "hit": true
+          },
+          {
+            "id": "teatable",
+            "hit": true
+          },
+          {
+            "id": "stool1",
+            "hit": true
+          },
+          {
+            "id": "stove",
+            "hit": true
+          }
+        ]
+      },
+      "w37-yunbu-tea": {
+        "id": "w37-yunbu-tea",
+        "floorY": 897.45,
+        "host": {
+          "routeId": "full",
+          "s": 7026.337,
+          "chunkId": "full-036",
+          "stationId": "yunbuqiao",
+          "stationName": "云步桥",
+          "heroArea": "松石溪桥",
+          "side": 1,
+          "lateralM": 2.2,
+          "rowIndex": 12452
+        },
+        "door": {
+          "clearWidth": 1.35,
+          "clearHeight": 2.3,
+          "centreFree": true,
+          "declaredWidth": 1.4,
+          "declaredHeight": 2.3
+        },
+        "path": {
+          "depthBlocked": 0,
+          "depthN": 108,
+          "gaps": 0,
+          "maxStep": 0.002,
+          "startG": 897.4676309522761,
+          "insideG": 897.45,
+          "floorY": 897.45
+        },
+        "walls": {
+          "frontLeftInner": "w37-interior-solid",
+          "frontLeftOuter": "w37-interior-solid",
+          "frontRightInner": "w37-interior-solid",
+          "frontRightOuter": "w37-interior-solid",
+          "lintelAboveDoorInner": "w37-interior-solid",
+          "lintelAboveDoorOuter": "w37-interior-solid",
+          "sideLeftInner": "w37-interior-solid",
+          "sideLeftOuter": "w37-interior-solid",
+          "sideRightInner": "w37-interior-solid",
+          "sideRightOuter": "w37-interior-solid",
+          "backInner": "w37-interior-solid",
+          "backOuter": "w37-interior-solid",
+          "ceilingBottom": "w37-interior-solid",
+          "cornerFL": "w37-interior-solid",
+          "cornerBR": "w37-interior-solid"
+        },
+        "unionBodyHits": 0,
+        "approach": {
+          "approachHits": 0,
+          "approachN": 63,
+          "apronHits": 0
+        },
+        "apron": {
+          "apronHits": 0,
+          "apronN": 561
+        },
+        "furniture": [
+          {
+            "id": "counter",
+            "hit": true
+          },
+          {
+            "id": "benches",
+            "hit": true
+          },
+          {
+            "id": "teatable",
+            "hit": true
+          },
+          {
+            "id": "stool",
+            "hit": true
+          }
+        ]
+      },
+      "w37-tianjie-inn": {
+        "id": "w37-tianjie-inn",
+        "floorY": 1457.52,
+        "host": {
+          "routeId": "full",
+          "s": 8849.662,
+          "chunkId": "full-059",
+          "stationId": "tianjie",
+          "stationName": "天街",
+          "heroArea": "天门天街",
+          "side": -1,
+          "lateralM": 2.2,
+          "rowIndex": 20437
+        },
+        "door": {
+          "clearWidth": 1.35,
+          "clearHeight": 2.3,
+          "centreFree": true,
+          "declaredWidth": 1.4,
+          "declaredHeight": 2.3
+        },
+        "path": {
+          "depthBlocked": 0,
+          "depthN": 108,
+          "gaps": 0,
+          "maxStep": 0.022,
+          "startG": 1457.517596225286,
+          "insideG": 1457.5199999999998,
+          "floorY": 1457.52
+        },
+        "walls": {
+          "frontLeftInner": "w37-interior-solid",
+          "frontLeftOuter": "w37-interior-solid",
+          "frontRightInner": "w37-interior-solid",
+          "frontRightOuter": "w37-interior-solid",
+          "lintelAboveDoorInner": "w37-interior-solid",
+          "lintelAboveDoorOuter": "w37-interior-solid",
+          "sideLeftInner": "w37-interior-solid",
+          "sideLeftOuter": "w37-interior-solid",
+          "sideRightInner": "w37-interior-solid",
+          "sideRightOuter": "w37-interior-solid",
+          "backInner": "w37-interior-solid",
+          "backOuter": "w37-interior-solid",
+          "ceilingBottom": "w37-interior-solid",
+          "cornerFL": "w37-interior-solid",
+          "cornerBR": "w37-interior-solid"
+        },
+        "unionBodyHits": 0,
+        "approach": {
+          "approachHits": 0,
+          "approachN": 63,
+          "apronHits": 0
+        },
+        "apron": {
+          "apronHits": 0,
+          "apronN": 561
+        },
+        "furniture": [
+          {
+            "id": "bed",
+            "hit": true
+          },
+          {
+            "id": "table",
+            "hit": true
+          },
+          {
+            "id": "chest",
+            "hit": true
+          },
+          {
+            "id": "shelf",
+            "hit": true
+          },
+          {
+            "id": "stove",
+            "hit": true
+          }
+        ]
+      },
+      "w37-yuhuang-hall": {
+        "id": "w37-yuhuang-hall",
+        "floorY": 1532.77,
+        "host": {
+          "routeId": "full",
+          "s": 9594.935,
+          "chunkId": "full-063",
+          "stationId": "yuhuangding",
+          "stationName": "玉皇顶",
+          "heroArea": "岱顶",
+          "side": -1,
+          "lateralM": 2.2,
+          "rowIndex": 21943
+        },
+        "door": {
+          "clearWidth": 1.35,
+          "clearHeight": 2.3,
+          "centreFree": true,
+          "declaredWidth": 1.4,
+          "declaredHeight": 2.3
+        },
+        "path": {
+          "depthBlocked": 0,
+          "depthN": 108,
+          "gaps": 0,
+          "maxStep": 0.004,
+          "startG": 1532.7857244904144,
+          "insideG": 1532.77,
+          "floorY": 1532.77
+        },
+        "walls": {
+          "frontLeftInner": "w37-interior-solid",
+          "frontLeftOuter": "w37-interior-solid",
+          "frontRightInner": "w37-interior-solid",
+          "frontRightOuter": "w37-interior-solid",
+          "lintelAboveDoorInner": "w37-interior-solid",
+          "lintelAboveDoorOuter": "w37-interior-solid",
+          "sideLeftInner": "w37-interior-solid",
+          "sideLeftOuter": "w37-interior-solid",
+          "sideRightInner": "w37-interior-solid",
+          "sideRightOuter": "w37-interior-solid",
+          "backInner": "w37-interior-solid",
+          "backOuter": "w37-interior-solid",
+          "ceilingBottom": "w37-interior-solid",
+          "cornerFL": "w37-interior-solid",
+          "cornerBR": "w37-interior-solid"
+        },
+        "unionBodyHits": 0,
+        "approach": {
+          "approachHits": 0,
+          "approachN": 63,
+          "apronHits": 0
+        },
+        "apron": {
+          "apronHits": 0,
+          "apronN": 561
+        },
+        "furniture": [
+          {
+            "id": "altar",
+            "hit": true
+          },
+          {
+            "id": "statue",
+            "hit": true
+          },
+          {
+            "id": "censer",
+            "hit": true
+          },
+          {
+            "id": "pillarL",
+            "hit": true
+          },
+          {
+            "id": "pillarR",
+            "hit": true
+          }
+        ]
+      },
+      "w37-tangmoya-study": {
+        "id": "w37-tangmoya-study",
+        "floorY": 1490.57,
+        "host": {
+          "routeId": "full",
+          "s": 9342.978,
+          "chunkId": "full-062",
+          "stationId": "tangmoya",
+          "stationName": "唐摩崖",
+          "heroArea": "岱顶",
+          "side": 1,
+          "lateralM": 2.2,
+          "rowIndex": 21170
+        },
+        "door": {
+          "clearWidth": 1.35,
+          "clearHeight": 2.3,
+          "centreFree": true,
+          "declaredWidth": 1.4,
+          "declaredHeight": 2.3
+        },
+        "path": {
+          "depthBlocked": 0,
+          "depthN": 108,
+          "gaps": 0,
+          "maxStep": 0.003,
+          "startG": 1490.5849961554666,
+          "insideG": 1490.57,
+          "floorY": 1490.57
+        },
+        "walls": {
+          "frontLeftInner": "w37-interior-solid",
+          "frontLeftOuter": "w37-interior-solid",
+          "frontRightInner": "w37-interior-solid",
+          "frontRightOuter": "w37-interior-solid",
+          "lintelAboveDoorInner": "w37-interior-solid",
+          "lintelAboveDoorOuter": "w37-interior-solid",
+          "sideLeftInner": "w37-interior-solid",
+          "sideLeftOuter": "w37-interior-solid",
+          "sideRightInner": "w37-interior-solid",
+          "sideRightOuter": "w37-interior-solid",
+          "backInner": "w37-interior-solid",
+          "backOuter": "w37-interior-solid",
+          "ceilingBottom": "w37-interior-solid",
+          "cornerFL": "w37-interior-solid",
+          "cornerBR": "w37-interior-solid"
+        },
+        "unionBodyHits": 0,
+        "approach": {
+          "approachHits": 0,
+          "approachN": 63,
+          "apronHits": 0
+        },
+        "apron": {
+          "apronHits": 0,
+          "apronN": 561
+        },
+        "furniture": [
+          {
+            "id": "desk",
+            "hit": true
+          },
+          {
+            "id": "rubbingtable",
+            "hit": true
+          },
+          {
+            "id": "rack",
+            "hit": true
+          },
+          {
+            "id": "inkstone",
+            "hit": true
+          }
+        ]
+      }
+    },
+    "doors": {},
+    "walls": {},
+    "approach": {},
+    "content": {
+      "interactions": 25,
+      "codex": 18,
+      "items": 7,
+      "quests": 1,
+      "nodes": 49,
+      "contentRefs": 31
+    },
+    "density": {
+      "points": 818,
+      "meanPer100m": 8.27,
+      "below3Windows": 0,
+      "minWindowCount": 3,
+      "added": 49,
+      "addedByCategory": {
+        "see": 24,
+        "hear": 6,
+        "do": 13,
+        "keep": 6
+      },
+      "addedByInterior": {
+        "w37-hongmen-tea": 9,
+        "w37-hutian-tea": 8,
+        "w37-yunbu-tea": 8,
+        "w37-tianjie-inn": 8,
+        "w37-yuhuang-hall": 9,
+        "w37-tangmoya-study": 7
+      }
+    },
+    "world": {
+      "contentHash": "4997064cd74b8e0d",
+      "interiorsContentHash": "2d00039554336e45",
+      "unionContentHash": "0a86a610cf984450",
+      "v2Sha16": "e3bb50e0d4cd0036",
+      "v4Sha16": "01b2e7c389b3f044"
+    },
+    "interiorsOk": 182
+  }
+}

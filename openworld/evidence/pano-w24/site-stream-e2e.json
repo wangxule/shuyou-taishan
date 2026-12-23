@@ -1,0 +1,931 @@
+{
+  "schemaVersion": "pano-w24-site-stream-e2e",
+  "generatedAt": "2026-12-22T11:08:40.787Z",
+  "base": "http://127.0.0.1:4180",
+  "ok": true,
+  "summary": {
+    "total": 74,
+    "pass": 74,
+    "fail": 0
+  },
+  "checks": [
+    {
+      "id": "boot.ready",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "boot.siteStreamApi",
+      "ok": true,
+      "detail": "{\"loadWindowS\":260,\"unloadWindowS\":420,\"maxResident\":4}"
+    },
+    {
+      "id": "boot.notAllCollisionsLoaded",
+      "ok": true,
+      "detail": "loaded=1/26 loadedCollision=[\"daimiao\"]"
+    },
+    {
+      "id": "boot.daimiaoWindowResident",
+      "ok": true,
+      "detail": "{\"visual\":[\"daimiao\"],\"collision\":[\"daimiao\"]}"
+    },
+    {
+      "id": "boot.noFarStationsResident",
+      "ok": true,
+      "detail": "[\"daimiao\"]"
+    },
+    {
+      "id": "terrain.physicalRoamMode",
+      "ok": true,
+      "detail": "{\"guardEnabled\":true,\"physicalRoam\":true}"
+    },
+    {
+      "id": "terrain.corridorCollisionLoaded",
+      "ok": true,
+      "detail": "{\"ready\":true,\"docs\":15,\"proxies\":0,\"triangles\":0,\"bytes\":1908512,\"error\":null}"
+    },
+    {
+      "id": "stream.s440.autoLoadedNoClick",
+      "ok": true,
+      "detail": "{\"stationId\":\"daizongfang\",\"status\":\"ready\",\"activeLod\":\"hlod\",\"distanceM\":248.316,\"lod0DistanceM\":60,\"lod1DistanceM\":120,\"lods\":{\"lod0\":\"ready\",\"lod1\":\"ready\",\"hlod\":\"ready\"},\"loadedTriangles\":36960,\"meshes\":31}"
+    },
+    {
+      "id": "stream.s440.hlodFarTier",
+      "ok": true,
+      "detail": "{\"d\":248.316,\"t1\":120,\"lod\":\"hlod\"}"
+    },
+    {
+      "id": "stream.s440.daimiaoDisposed",
+      "ok": true,
+      "detail": "loaded=[\"daizongfang\"]"
+    },
+    {
+      "id": "stream.s440.collisionLoaded",
+      "ok": true,
+      "detail": "{\"loadedStations\":1,\"loaded\":true,\"q\":{\"loaded\":true,\"proxies\":59,\"error\":null}}"
+    },
+    {
+      "id": "stream.s580.lod1MidTier",
+      "ok": true,
+      "detail": "{\"d\":108.381,\"t0\":60,\"t1\":120,\"lod\":\"lod1\"}"
+    },
+    {
+      "id": "stream.s663.lod0NearTier",
+      "ok": true,
+      "detail": "{\"d\":26.512,\"t0\":60,\"lod\":\"lod0\"}"
+    },
+    {
+      "id": "stream.s1902.clusterLoaded",
+      "ok": true,
+      "detail": "{\"loadedVisual\":[\"guandimiao\",\"hongmengong\",\"yitianmen\"],\"loadedCollision\":[\"guandimiao\",\"hongmengong\",\"yitianmen\"],\"desired\":[\"hongmengong\",\"yitianmen\",\"guandimiao\"],\"collisionLoadedStations\":3,\"landmarkCount\":3}"
+    },
+    {
+      "id": "stream.s1902.clusterExactWindow",
+      "ok": true,
+      "detail": "{\"v\":[\"guandimiao\",\"hongmengong\",\"yitianmen\"],\"n\":3}"
+    },
+    {
+      "id": "stream.s1902.oldWindowDisposed",
+      "ok": true,
+      "detail": "[\"guandimiao\",\"hongmengong\",\"yitianmen\"]"
+    },
+    {
+      "id": "terrain.boundaryWallsSkippedUnderPhysicalRoam",
+      "ok": true,
+      "detail": "{\"guandimiao\":{\"declared\":52,\"loadedProxies\":10,\"wallProxies\":0},\"yitianmen\":{\"declared\":81,\"loadedProxies\":9,\"wallProxies\":0},\"hongmengong\":{\"declared\":101,\"loadedProxies\":29,\"wallProxies\":0}}"
+    },
+    {
+      "id": "stream.s7110.fourSiteCluster",
+      "ok": true,
+      "detail": "{\"loadedVisual\":[\"chaoyangdong\",\"wangrensong\",\"wudafusong\",\"yunbuqiao\"],\"loadedCollision\":[\"chaoyangdong\",\"wangrensong\",\"wudafusong\",\"yunbuqiao\"],\"desired\":[\"wudafusong\",\"yunbuqiao\",\"wangrensong\",\"chaoyangdong\"],\"collisionLoadedStations\":4,\"landmarkCount\":4}"
+    },
+    {
+      "id": "stream.s7110.maxResident4",
+      "ok": true,
+      "detail": "n=4"
+    },
+    {
+      "id": "stream.s7110.prevClusterDisposed",
+      "ok": true,
+      "detail": "[\"chaoyangdong\",\"wangrensong\",\"wudafusong\",\"yunbuqiao\"]"
+    },
+    {
+      "id": "stream.s9000.loadedNextWindow",
+      "ok": true,
+      "detail": "[\"bixiaci\",\"tianjie\"]"
+    },
+    {
+      "id": "stream.s9000.prevWindowDisposed",
+      "ok": true,
+      "detail": "[\"bixiaci\",\"tianjie\"]"
+    },
+    {
+      "id": "stream.noErrors",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "id": "map.opens",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "landing.mapClickArrivesThirdPerson",
+      "ok": true,
+      "detail": "{\"s\":5993.84,\"wantS\":5993.837337032115,\"dx\":0,\"dz\":0,\"yawErr\":0,\"pitchErr\":0,\"grounded\":true,\"fall\":0,\"screen\":\"playing\",\"cameraMode\":\"third\",\"tourMode\":\"walk\",\"dAnchorM\":24.9,\"clearanceM\":null,\"los\":{\"al\":true,\"hl\":true,\"bc\":true,\"bt\":true,\"at\":true},\"loaded\":[\"zhongtianmen\"]}"
+    },
+    {
+      "id": "landing.zhongtianmen.atNewViewpoint",
+      "ok": true,
+      "detail": "{\"s\":5993.837337032115,\"want\":5993.837337032115,\"dx\":-0.002492890722805896,\"dz\":0.0046445361394944484}"
+    },
+    {
+      "id": "landing.zhongtianmen.facesSite",
+      "ok": true,
+      "detail": "{\"yawErr\":0,\"pitchErr\":0}"
+    },
+    {
+      "id": "landing.zhongtianmen.outsideGateAndVisible",
+      "ok": true,
+      "detail": "{\"d\":24.9,\"c\":null,\"los\":{\"al\":true,\"hl\":true,\"bc\":true,\"bt\":true,\"at\":true},\"target\":\"al\"}"
+    },
+    {
+      "id": "landing.zhongtianmen.groundedAndSiteResident",
+      "ok": true,
+      "detail": "{\"grounded\":true,\"loaded\":[\"zhongtianmen\"]}"
+    },
+    {
+      "id": "landing.walkableAfterArrival",
+      "ok": true,
+      "detail": "{\"moved\":3.71,\"ok\":true,\"stuck\":false,\"fall\":0}"
+    },
+    {
+      "id": "landing.walkFromViewpointToGate",
+      "ok": true,
+      "detail": "{\"endS\":6019.2,\"requested\":6018.695241,\"ok\":true,\"stuck\":false,\"fall\":0,\"grounded\":true}"
+    },
+    {
+      "id": "courtyard.enterFromNewLanding",
+      "ok": true,
+      "detail": "{\"ticks\":830,\"wi\":66,\"grounded\":1,\"fallDelta\":0,\"maxStall\":1,\"end\":{\"x\":-1430.31,\"z\":-4906.59},\"endS\":6019.2,\"courtyardDist\":0.23}"
+    },
+    {
+      "id": "courtyard.leaveAgain",
+      "ok": true,
+      "detail": "{\"ticks\":845,\"wi\":66,\"total\":66,\"grounded\":1,\"fallDelta\":0,\"maxStall\":1,\"end\":{\"x\":-1444.31,\"z\":-4888.77},\"endS\":6019.2,\"anchorDist\":0.35}"
+    },
+    {
+      "id": "sample.daimiao.landingMatchesDataset",
+      "ok": true,
+      "detail": "{\"stationId\":\"daimiao\",\"s\":0,\"wantS\":0,\"dx\":0,\"dz\":0,\"yawErr\":0,\"grounded\":true,\"fall\":0,\"screen\":\"playing\",\"cameraMode\":\"third\",\"tourMode\":\"walk\",\"ok\":true}"
+    },
+    {
+      "id": "sample.daimiao.groundedThirdPerson",
+      "ok": true,
+      "detail": "{\"stationId\":\"daimiao\",\"s\":0,\"wantS\":0,\"dx\":0,\"dz\":0,\"yawErr\":0,\"grounded\":true,\"fall\":0,\"screen\":\"playing\",\"cameraMode\":\"third\",\"tourMode\":\"walk\",\"ok\":true}"
+    },
+    {
+      "id": "sample.daimiao.siteResidentAfterLanding",
+      "ok": true,
+      "detail": "{\"v\":[\"daimiao\"],\"c\":[\"daimiao\"]}"
+    },
+    {
+      "id": "sample.wanxianlou.landingMatchesDataset",
+      "ok": true,
+      "detail": "{\"stationId\":\"wanxianlou\",\"s\":2268.74,\"wantS\":2268.738129107588,\"dx\":0,\"dz\":0,\"yawErr\":0,\"grounded\":true,\"fall\":0,\"screen\":\"playing\",\"cameraMode\":\"third\",\"tourMode\":\"walk\",\"ok\":true}"
+    },
+    {
+      "id": "sample.wanxianlou.groundedThirdPerson",
+      "ok": true,
+      "detail": "{\"stationId\":\"wanxianlou\",\"s\":2268.74,\"wantS\":2268.738129107588,\"dx\":0,\"dz\":0,\"yawErr\":0,\"grounded\":true,\"fall\":0,\"screen\":\"playing\",\"cameraMode\":\"third\",\"tourMode\":\"walk\",\"ok\":true}"
+    },
+    {
+      "id": "sample.wanxianlou.siteResidentAfterLanding",
+      "ok": true,
+      "detail": "{\"v\":[\"wanxianlou\"],\"c\":[\"wanxianlou\"]}"
+    },
+    {
+      "id": "sample.shibapan.landingMatchesDataset",
+      "ok": true,
+      "detail": "{\"stationId\":\"shibapan\",\"s\":8056.61,\"wantS\":8056.613945351792,\"dx\":0,\"dz\":0,\"yawErr\":0,\"grounded\":true,\"fall\":0,\"screen\":\"playing\",\"cameraMode\":\"third\",\"tourMode\":\"walk\",\"ok\":true}"
+    },
+    {
+      "id": "sample.shibapan.groundedThirdPerson",
+      "ok": true,
+      "detail": "{\"stationId\":\"shibapan\",\"s\":8056.61,\"wantS\":8056.613945351792,\"dx\":0,\"dz\":0,\"yawErr\":0,\"grounded\":true,\"fall\":0,\"screen\":\"playing\",\"cameraMode\":\"third\",\"tourMode\":\"walk\",\"ok\":true}"
+    },
+    {
+      "id": "sample.shibapan.siteResidentAfterLanding",
+      "ok": true,
+      "detail": "{\"v\":[\"shibapan\"],\"c\":[\"shibapan\"]}"
+    },
+    {
+      "id": "sample.doumugong.landingMatchesDataset",
+      "ok": true,
+      "detail": "{\"stationId\":\"doumugong\",\"s\":3159.44,\"wantS\":3159.440085400434,\"dx\":0,\"dz\":0,\"yawErr\":0,\"grounded\":true,\"fall\":0,\"screen\":\"playing\",\"cameraMode\":\"third\",\"tourMode\":\"walk\",\"ok\":true}"
+    },
+    {
+      "id": "sample.doumugong.groundedThirdPerson",
+      "ok": true,
+      "detail": "{\"stationId\":\"doumugong\",\"s\":3159.44,\"wantS\":3159.440085400434,\"dx\":0,\"dz\":0,\"yawErr\":0,\"grounded\":true,\"fall\":0,\"screen\":\"playing\",\"cameraMode\":\"third\",\"tourMode\":\"walk\",\"ok\":true}"
+    },
+    {
+      "id": "sample.doumugong.siteResidentAfterLanding",
+      "ok": true,
+      "detail": "{\"v\":[\"doumugong\"],\"c\":[\"doumugong\"]}"
+    },
+    {
+      "id": "sample.tianjie.landingMatchesDataset",
+      "ok": true,
+      "detail": "{\"stationId\":\"tianjie\",\"s\":8749.26,\"wantS\":8749.258756024963,\"dx\":0,\"dz\":0,\"yawErr\":0,\"grounded\":true,\"fall\":0,\"screen\":\"playing\",\"cameraMode\":\"third\",\"tourMode\":\"walk\",\"ok\":true}"
+    },
+    {
+      "id": "sample.tianjie.groundedThirdPerson",
+      "ok": true,
+      "detail": "{\"stationId\":\"tianjie\",\"s\":8749.26,\"wantS\":8749.258756024963,\"dx\":0,\"dz\":0,\"yawErr\":0,\"grounded\":true,\"fall\":0,\"screen\":\"playing\",\"cameraMode\":\"third\",\"tourMode\":\"walk\",\"ok\":true}"
+    },
+    {
+      "id": "sample.tianjie.siteResidentAfterLanding",
+      "ok": true,
+      "detail": "{\"v\":[\"tianjie\"],\"c\":[\"nantianmen\",\"tianjie\"]}"
+    },
+    {
+      "id": "sample.bixiaci.landingMatchesDataset",
+      "ok": true,
+      "detail": "{\"stationId\":\"bixiaci\",\"s\":9044.56,\"wantS\":9044.563181495661,\"dx\":0,\"dz\":0,\"yawErr\":0,\"grounded\":true,\"fall\":0,\"screen\":\"playing\",\"cameraMode\":\"third\",\"tourMode\":\"walk\",\"ok\":true}"
+    },
+    {
+      "id": "sample.bixiaci.groundedThirdPerson",
+      "ok": true,
+      "detail": "{\"stationId\":\"bixiaci\",\"s\":9044.56,\"wantS\":9044.563181495661,\"dx\":0,\"dz\":0,\"yawErr\":0,\"grounded\":true,\"fall\":0,\"screen\":\"playing\",\"cameraMode\":\"third\",\"tourMode\":\"walk\",\"ok\":true}"
+    },
+    {
+      "id": "sample.bixiaci.siteResidentAfterLanding",
+      "ok": true,
+      "detail": "{\"v\":[\"bixiaci\",\"tianjie\"],\"c\":[\"bixiaci\",\"tianjie\"]}"
+    },
+    {
+      "id": "sample.nantianmen.landingMatchesDataset",
+      "ok": true,
+      "detail": "{\"stationId\":\"nantianmen\",\"s\":8495.39,\"wantS\":8495.394934334108,\"dx\":0,\"dz\":0,\"yawErr\":0,\"grounded\":true,\"fall\":0,\"screen\":\"playing\",\"cameraMode\":\"third\",\"tourMode\":\"walk\",\"ok\":true}"
+    },
+    {
+      "id": "sample.nantianmen.groundedThirdPerson",
+      "ok": true,
+      "detail": "{\"stationId\":\"nantianmen\",\"s\":8495.39,\"wantS\":8495.394934334108,\"dx\":0,\"dz\":0,\"yawErr\":0,\"grounded\":true,\"fall\":0,\"screen\":\"playing\",\"cameraMode\":\"third\",\"tourMode\":\"walk\",\"ok\":true}"
+    },
+    {
+      "id": "sample.nantianmen.siteResidentAfterLanding",
+      "ok": true,
+      "detail": "{\"v\":[\"nantianmen\",\"tianjie\"],\"c\":[\"nantianmen\",\"shengxianfang\",\"tianjie\"]}"
+    },
+    {
+      "id": "sample.duisongshan.landingMatchesDataset",
+      "ok": true,
+      "detail": "{\"stationId\":\"duisongshan\",\"s\":7715.82,\"wantS\":7715.81770851835,\"dx\":0,\"dz\":0,\"yawErr\":0,\"grounded\":true,\"fall\":0,\"screen\":\"playing\",\"cameraMode\":\"third\",\"tourMode\":\"walk\",\"ok\":true}"
+    },
+    {
+      "id": "sample.duisongshan.groundedThirdPerson",
+      "ok": true,
+      "detail": "{\"stationId\":\"duisongshan\",\"s\":7715.82,\"wantS\":7715.81770851835,\"dx\":0,\"dz\":0,\"yawErr\":0,\"grounded\":true,\"fall\":0,\"screen\":\"playing\",\"cameraMode\":\"third\",\"tourMode\":\"walk\",\"ok\":true}"
+    },
+    {
+      "id": "sample.duisongshan.siteResidentAfterLanding",
+      "ok": true,
+      "detail": "{\"v\":[\"duisongshan\"],\"c\":[\"duisongshan\"]}"
+    },
+    {
+      "id": "sample.huimaling.landingMatchesDataset",
+      "ok": true,
+      "detail": "{\"stationId\":\"huimaling\",\"s\":5587.56,\"wantS\":5587.558950300311,\"dx\":0,\"dz\":0,\"yawErr\":0,\"grounded\":true,\"fall\":0,\"screen\":\"playing\",\"cameraMode\":\"third\",\"tourMode\":\"walk\",\"ok\":true}"
+    },
+    {
+      "id": "sample.huimaling.groundedThirdPerson",
+      "ok": true,
+      "detail": "{\"stationId\":\"huimaling\",\"s\":5587.56,\"wantS\":5587.558950300311,\"dx\":0,\"dz\":0,\"yawErr\":0,\"grounded\":true,\"fall\":0,\"screen\":\"playing\",\"cameraMode\":\"third\",\"tourMode\":\"walk\",\"ok\":true}"
+    },
+    {
+      "id": "sample.huimaling.siteResidentAfterLanding",
+      "ok": true,
+      "detail": "{\"v\":[\"huimaling\"],\"c\":[\"huimaling\",\"hutian\"]}"
+    },
+    {
+      "id": "sample.kuaihuosanli.landingMatchesDataset",
+      "ok": true,
+      "detail": "{\"stationId\":\"kuaihuosanli\",\"s\":6565.52,\"wantS\":6565.520042868592,\"dx\":0,\"dz\":0,\"yawErr\":0,\"grounded\":true,\"fall\":0,\"screen\":\"playing\",\"cameraMode\":\"third\",\"tourMode\":\"walk\",\"ok\":true}"
+    },
+    {
+      "id": "sample.kuaihuosanli.groundedThirdPerson",
+      "ok": true,
+      "detail": "{\"stationId\":\"kuaihuosanli\",\"s\":6565.52,\"wantS\":6565.520042868592,\"dx\":0,\"dz\":0,\"yawErr\":0,\"grounded\":true,\"fall\":0,\"screen\":\"playing\",\"cameraMode\":\"third\",\"tourMode\":\"walk\",\"ok\":true}"
+    },
+    {
+      "id": "sample.kuaihuosanli.siteResidentAfterLanding",
+      "ok": true,
+      "detail": "{\"v\":[\"kuaihuosanli\"],\"c\":[\"kuaihuosanli\"]}"
+    },
+    {
+      "id": "sample.riguanfeng.landingMatchesDataset",
+      "ok": true,
+      "detail": "{\"stationId\":\"riguanfeng\",\"s\":9868.55,\"wantS\":9868.55476465476,\"dx\":0,\"dz\":0,\"yawErr\":0,\"grounded\":true,\"fall\":0,\"screen\":\"playing\",\"cameraMode\":\"third\",\"tourMode\":\"walk\",\"ok\":true}"
+    },
+    {
+      "id": "sample.riguanfeng.groundedThirdPerson",
+      "ok": true,
+      "detail": "{\"stationId\":\"riguanfeng\",\"s\":9868.55,\"wantS\":9868.55476465476,\"dx\":0,\"dz\":0,\"yawErr\":0,\"grounded\":true,\"fall\":0,\"screen\":\"playing\",\"cameraMode\":\"third\",\"tourMode\":\"walk\",\"ok\":true}"
+    },
+    {
+      "id": "sample.riguanfeng.siteResidentAfterLanding",
+      "ok": true,
+      "detail": "{\"v\":[\"riguanfeng\"],\"c\":[\"riguanfeng\"]}"
+    },
+    {
+      "id": "pines.wangrensong.ancientPinesActive",
+      "ok": true,
+      "detail": "{\"spots\":[\"wudafusong\",\"wangrensong\"],\"vis\":5}"
+    },
+    {
+      "id": "pines.wangrensong.legacyPineMeshesHidden",
+      "ok": true,
+      "detail": "[{\"name\":\"Foliage_Cards_primitive0\",\"enabled\":false},{\"name\":\"Foliage_Cards_primitive1\",\"enabled\":false},{\"name\":\"Foliage_Cards.001_primitive0\",\"enabled\":false},{\"name\":\"Foliage_Cards.001_primitive1\",\"enabled\":false},{\"name\":\"Foliage_Cards.001_primitive2\",\"enabled\":false},{\"name\":\"Foliage_Cards.001_primitive3\",\"enabled\":false},{\"name\":\"Foliage_Cards.001_primitive4\",\"enabled\":false},{\"name\":\"Vegetation_Trunks\",\"enabled\":false}]"
+    },
+    {
+      "id": "pines.duisongshan.ancientPinesActive",
+      "ok": true,
+      "detail": "{\"spots\":[\"duisongshan\"],\"vis\":6}"
+    },
+    {
+      "id": "pines.duisongshan.legacyPineMeshesHidden",
+      "ok": true,
+      "detail": "[{\"name\":\"Duisongshan_Pines\",\"enabled\":false},{\"name\":\"Vegetation_Needles_primitive0\",\"enabled\":false},{\"name\":\"Vegetation_Needles_primitive1\",\"enabled\":false}]"
+    },
+    {
+      "id": "errors.console",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "id": "errors.page",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "id": "errors.api",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "id": "fall.totalZero",
+      "ok": true,
+      "detail": "fallRespawns=0"
+    }
+  ],
+  "samples": {
+    "shots": [
+      "evidence/pano-w24/shots/01-stream-s440-daizongfang-hlod.png",
+      "evidence/pano-w24/shots/02-stream-s580-daizongfang-lod1.png",
+      "evidence/pano-w24/shots/03-stream-s663-daizongfang-lod0.png",
+      "evidence/pano-w24/shots/04-map-landing-zhongtianmen-outside.png",
+      "evidence/pano-w24/shots/05-walked-to-zhongtianmen-gate.png",
+      "evidence/pano-w24/shots/06-zhongtianmen-courtyard-reached.png",
+      "evidence/pano-w24/shots/07-zhongtianmen-left-courtyard.png",
+      "evidence/pano-w24/shots/08-sample-landed-riguanfeng.png"
+    ],
+    "stream": {
+      "boot": {
+        "stream": {
+          "enabled": true,
+          "currentS": 0,
+          "window": {
+            "loadWindowS": 260,
+            "unloadWindowS": 420,
+            "maxResident": 4
+          },
+          "resident": [
+            "daimiao"
+          ],
+          "loading": [],
+          "loadedVisual": [
+            "daimiao"
+          ],
+          "loadedCollision": [
+            "daimiao"
+          ],
+          "desired": [
+            "daimiao"
+          ],
+          "mergedStations": [],
+          "lastDecision": {
+            "currentS": 0,
+            "desiredCount": 1,
+            "missingCount": 0,
+            "unloadCount": 0,
+            "keepCount": 1,
+            "desired": [
+              "daimiao"
+            ],
+            "missing": [],
+            "unload": [],
+            "pinned": []
+          },
+          "failed": {},
+          "ticks": 9,
+          "loads": 1,
+          "unloads": 0,
+          "lastActionAt": 17580.900000035763
+        },
+        "state": {
+          "screen": "playing",
+          "s": 0,
+          "grounded": true
+        },
+        "landmarkCount": 1,
+        "collisionLoadedStations": 1
+      },
+      "at440": {
+        "lod": {
+          "stationId": "daizongfang",
+          "status": "ready",
+          "activeLod": "hlod",
+          "distanceM": 248.316,
+          "lod0DistanceM": 60,
+          "lod1DistanceM": 120,
+          "lods": {
+            "lod0": "ready",
+            "lod1": "ready",
+            "hlod": "ready"
+          },
+          "loadedTriangles": 36960,
+          "meshes": 31
+        },
+        "collision": {
+          "loadedStations": 1,
+          "loaded": true,
+          "q": {
+            "loaded": true,
+            "proxies": 59,
+            "error": null
+          }
+        },
+        "stream": {
+          "loadedVisual": [
+            "daizongfang"
+          ],
+          "loadedCollision": [
+            "daizongfang"
+          ],
+          "desired": [
+            "daizongfang"
+          ]
+        }
+      },
+      "at580": {
+        "stationId": "daizongfang",
+        "status": "ready",
+        "activeLod": "lod1",
+        "distanceM": 108.381,
+        "lod0DistanceM": 60,
+        "lod1DistanceM": 120,
+        "lods": {
+          "lod0": "ready",
+          "lod1": "ready",
+          "hlod": "ready"
+        },
+        "loadedTriangles": 36960,
+        "meshes": 31
+      },
+      "at663": {
+        "stationId": "daizongfang",
+        "status": "ready",
+        "activeLod": "lod0",
+        "distanceM": 26.512,
+        "lod0DistanceM": 60,
+        "lod1DistanceM": 120,
+        "lods": {
+          "lod0": "ready",
+          "lod1": "ready",
+          "hlod": "ready"
+        },
+        "loadedTriangles": 36960,
+        "meshes": 31
+      },
+      "cluster1902": {
+        "loadedVisual": [
+          "guandimiao",
+          "hongmengong",
+          "yitianmen"
+        ],
+        "loadedCollision": [
+          "guandimiao",
+          "hongmengong",
+          "yitianmen"
+        ],
+        "desired": [
+          "hongmengong",
+          "yitianmen",
+          "guandimiao"
+        ],
+        "collisionLoadedStations": 3,
+        "landmarkCount": 3
+      },
+      "cluster7110": {
+        "loadedVisual": [
+          "chaoyangdong",
+          "wangrensong",
+          "wudafusong",
+          "yunbuqiao"
+        ],
+        "loadedCollision": [
+          "chaoyangdong",
+          "wangrensong",
+          "wudafusong",
+          "yunbuqiao"
+        ],
+        "desired": [
+          "wudafusong",
+          "yunbuqiao",
+          "wangrensong",
+          "chaoyangdong"
+        ],
+        "collisionLoadedStations": 4,
+        "landmarkCount": 4
+      },
+      "at9000": {
+        "loadedVisual": [
+          "bixiaci",
+          "tianjie"
+        ],
+        "loadedCollision": [
+          "bixiaci",
+          "tianjie"
+        ]
+      }
+    },
+    "landings": [
+      {
+        "stationId": "zhongtianmen",
+        "s": 5993.84,
+        "wantS": 5993.837337032115,
+        "dx": 0,
+        "dz": 0,
+        "yawErr": 0,
+        "pitchErr": 0,
+        "grounded": true,
+        "fall": 0,
+        "screen": "playing",
+        "cameraMode": "third",
+        "tourMode": "walk",
+        "dAnchorM": 24.9,
+        "clearanceM": null,
+        "los": {
+          "al": true,
+          "hl": true,
+          "bc": true,
+          "bt": true,
+          "at": true
+        },
+        "loaded": [
+          "zhongtianmen"
+        ]
+      }
+    ],
+    "sampleLandings": [
+      {
+        "stationId": "daimiao",
+        "s": 0,
+        "wantS": 0,
+        "dx": 0,
+        "dz": 0,
+        "yawErr": 0,
+        "grounded": true,
+        "fall": 0,
+        "screen": "playing",
+        "cameraMode": "third",
+        "tourMode": "walk",
+        "ok": true
+      },
+      {
+        "stationId": "wanxianlou",
+        "s": 2268.74,
+        "wantS": 2268.738129107588,
+        "dx": 0,
+        "dz": 0,
+        "yawErr": 0,
+        "grounded": true,
+        "fall": 0,
+        "screen": "playing",
+        "cameraMode": "third",
+        "tourMode": "walk",
+        "ok": true
+      },
+      {
+        "stationId": "shibapan",
+        "s": 8056.61,
+        "wantS": 8056.613945351792,
+        "dx": 0,
+        "dz": 0,
+        "yawErr": 0,
+        "grounded": true,
+        "fall": 0,
+        "screen": "playing",
+        "cameraMode": "third",
+        "tourMode": "walk",
+        "ok": true
+      },
+      {
+        "stationId": "doumugong",
+        "s": 3159.44,
+        "wantS": 3159.440085400434,
+        "dx": 0,
+        "dz": 0,
+        "yawErr": 0,
+        "grounded": true,
+        "fall": 0,
+        "screen": "playing",
+        "cameraMode": "third",
+        "tourMode": "walk",
+        "ok": true
+      },
+      {
+        "stationId": "tianjie",
+        "s": 8749.26,
+        "wantS": 8749.258756024963,
+        "dx": 0,
+        "dz": 0,
+        "yawErr": 0,
+        "grounded": true,
+        "fall": 0,
+        "screen": "playing",
+        "cameraMode": "third",
+        "tourMode": "walk",
+        "ok": true
+      },
+      {
+        "stationId": "bixiaci",
+        "s": 9044.56,
+        "wantS": 9044.563181495661,
+        "dx": 0,
+        "dz": 0,
+        "yawErr": 0,
+        "grounded": true,
+        "fall": 0,
+        "screen": "playing",
+        "cameraMode": "third",
+        "tourMode": "walk",
+        "ok": true
+      },
+      {
+        "stationId": "nantianmen",
+        "s": 8495.39,
+        "wantS": 8495.394934334108,
+        "dx": 0,
+        "dz": 0,
+        "yawErr": 0,
+        "grounded": true,
+        "fall": 0,
+        "screen": "playing",
+        "cameraMode": "third",
+        "tourMode": "walk",
+        "ok": true
+      },
+      {
+        "stationId": "duisongshan",
+        "s": 7715.82,
+        "wantS": 7715.81770851835,
+        "dx": 0,
+        "dz": 0,
+        "yawErr": 0,
+        "grounded": true,
+        "fall": 0,
+        "screen": "playing",
+        "cameraMode": "third",
+        "tourMode": "walk",
+        "ok": true
+      },
+      {
+        "stationId": "huimaling",
+        "s": 5587.56,
+        "wantS": 5587.558950300311,
+        "dx": 0,
+        "dz": 0,
+        "yawErr": 0,
+        "grounded": true,
+        "fall": 0,
+        "screen": "playing",
+        "cameraMode": "third",
+        "tourMode": "walk",
+        "ok": true
+      },
+      {
+        "stationId": "kuaihuosanli",
+        "s": 6565.52,
+        "wantS": 6565.520042868592,
+        "dx": 0,
+        "dz": 0,
+        "yawErr": 0,
+        "grounded": true,
+        "fall": 0,
+        "screen": "playing",
+        "cameraMode": "third",
+        "tourMode": "walk",
+        "ok": true
+      },
+      {
+        "stationId": "riguanfeng",
+        "s": 9868.55,
+        "wantS": 9868.55476465476,
+        "dx": 0,
+        "dz": 0,
+        "yawErr": 0,
+        "grounded": true,
+        "fall": 0,
+        "screen": "playing",
+        "cameraMode": "third",
+        "tourMode": "walk",
+        "ok": true
+      }
+    ],
+    "walk": {
+      "afterLanding": {
+        "moved": 3.71,
+        "ok": true,
+        "stuck": false,
+        "fall": 0
+      },
+      "toAnchor": {
+        "endS": 6019.2,
+        "requested": 6018.695241,
+        "ok": true,
+        "stuck": false,
+        "fall": 0,
+        "grounded": true
+      },
+      "courtyardIn": {
+        "ticks": 830,
+        "wi": 66,
+        "grounded": 1,
+        "fallDelta": 0,
+        "maxStall": 1,
+        "end": {
+          "x": -1430.31,
+          "z": -4906.59
+        },
+        "endS": 6019.2,
+        "courtyardDist": 0.23
+      },
+      "courtyardOut": {
+        "ticks": 845,
+        "wi": 66,
+        "total": 66,
+        "grounded": 1,
+        "fallDelta": 0,
+        "maxStall": 1,
+        "end": {
+          "x": -1444.31,
+          "z": -4888.77
+        },
+        "endS": 6019.2,
+        "anchorDist": 0.35
+      }
+    },
+    "terrain": {
+      "terrainCollision": {
+        "ready": true,
+        "docs": 15,
+        "proxies": 0,
+        "triangles": 0,
+        "bytes": 1908512,
+        "error": null
+      },
+      "roam": {
+        "guardEnabled": true,
+        "physicalRoam": true
+      }
+    },
+    "boundarySkip": {
+      "guandimiao": {
+        "declared": 52,
+        "loadedProxies": 10,
+        "wallProxies": 0
+      },
+      "yitianmen": {
+        "declared": 81,
+        "loadedProxies": 9,
+        "wallProxies": 0
+      },
+      "hongmengong": {
+        "declared": 101,
+        "loadedProxies": 29,
+        "wallProxies": 0
+      }
+    },
+    "ancientPineMask": {
+      "wangrensong": {
+        "active": [
+          "wudafusong-south",
+          "wudafusong-north",
+          "wudafusong-old",
+          "wangrensong-hero",
+          "wangrensong-old"
+        ],
+        "spots": [
+          "wudafusong",
+          "wangrensong"
+        ],
+        "visibleInstances": 5,
+        "legacy": [
+          {
+            "name": "Foliage_Cards_primitive0",
+            "enabled": false
+          },
+          {
+            "name": "Foliage_Cards_primitive1",
+            "enabled": false
+          },
+          {
+            "name": "Foliage_Cards.001_primitive0",
+            "enabled": false
+          },
+          {
+            "name": "Foliage_Cards.001_primitive1",
+            "enabled": false
+          },
+          {
+            "name": "Foliage_Cards.001_primitive2",
+            "enabled": false
+          },
+          {
+            "name": "Foliage_Cards.001_primitive3",
+            "enabled": false
+          },
+          {
+            "name": "Foliage_Cards.001_primitive4",
+            "enabled": false
+          },
+          {
+            "name": "Vegetation_Trunks",
+            "enabled": false
+          },
+          {
+            "name": "Wangrensong_HeroPine",
+            "enabled": false
+          },
+          {
+            "name": "Foliage_Cards_primitive0",
+            "enabled": false
+          },
+          {
+            "name": "Foliage_Cards_primitive1",
+            "enabled": false
+          },
+          {
+            "name": "Foliage_Cards_primitive2",
+            "enabled": false
+          },
+          {
+            "name": "Foliage_Cards_primitive3",
+            "enabled": false
+          },
+          {
+            "name": "Foliage_Cards_primitive4",
+            "enabled": false
+          },
+          {
+            "name": "Vegetation_Trunks",
+            "enabled": false
+          }
+        ]
+      },
+      "duisongshan": {
+        "active": [
+          "duisong-tall-01",
+          "duisong-spread-01",
+          "duisong-tall-02",
+          "duisong-spread-02",
+          "duisong-tall-03",
+          "duisong-spread-03"
+        ],
+        "spots": [
+          "duisongshan"
+        ],
+        "visibleInstances": 6,
+        "legacy": [
+          {
+            "name": "Duisongshan_Pines",
+            "enabled": false
+          },
+          {
+            "name": "Vegetation_Needles_primitive0",
+            "enabled": false
+          },
+          {
+            "name": "Vegetation_Needles_primitive1",
+            "enabled": false
+          }
+        ]
+      }
+    }
+  },
+  "consoleErrors": [],
+  "pageErrors": []
+}

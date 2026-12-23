@@ -1,0 +1,603 @@
+{
+  "schemaVersion": "b1-stairs-qa-audit-1",
+  "generatedAt": "2026-12-19T09:50:58.860Z",
+  "generatedBy": "scripts/audit-stairs-qa.mjs",
+  "snapshot": {
+    "rawProfile": {
+      "path": "public/data/corridor/profile.json",
+      "sha256": "e3e1d6fdafa69f9e41789a08d5f1921c507648aa45709f08eeeca517564d220f",
+      "bytes": 674343,
+      "rows": 13042,
+      "sMax": 10412.2,
+      "sDomain": "source-s"
+    },
+    "fullProfile": {
+      "path": "public/data/generated/full-profile.json",
+      "sha256": "4d22d47969707c9bf12b7474ad10d12214779725a51c77b453d9c397473b745f",
+      "bytes": 1726422,
+      "rows": 12106,
+      "sMax": 8902.465,
+      "sDomain": "arc-length",
+      "arcLength": {
+        "schemaVersion": "arc-length-1",
+        "definition": "s = cumulative horizontal (x,z) distance along the candidate centreline",
+        "sMax": 8902.465385492558,
+        "sourceSMax": 10412.2,
+        "zeroLengthSteps": 1070,
+        "rows": 12106,
+        "note": "candidate decision windows (fullBypasses/fullCurves/fullStairSmooths/fullStairBypasses fromS/toS) and stairSections source values are in the source-s domain; arrays.s / stairSections.fromM/toM in this file are arc length"
+      }
+    },
+    "decisions": {
+      "path": "world-src/decisions/data-repairs.json",
+      "sha256": "34661b5ea827e53d2dae9703d381074b456949a329cb177fe4e6dde89225595b",
+      "generatedAt": "2026-12-19T06:41:48.600Z"
+    },
+    "buildWorld": {
+      "path": "scripts/build-world.mjs",
+      "sha256": "6dc0eba49265c388321d725ca525273950b0ea6c94ea06ab592e8b05e98d773d",
+      "bytes": 42229
+    },
+    "worldV2": {
+      "path": "public/data/world.v2.json",
+      "sha256": "cbf6c8ec2ffa8ea8703d88709a2ad3d6a7d70de4f4681b9cf865072d52a12b86",
+      "contentHash": "10ff9503b3c52d33",
+      "generatedAt": "2026-12-19T09:50:55.036Z"
+    },
+    "afterBypassAudit": {
+      "path": "world-src/route-audit/after-bypass-audit.json",
+      "sha256": "c73d159dd2f4ee9c897917aacff5c9b7f21027fb2908412746488984b62955ca",
+      "flaggedPoints": 0,
+      "zones": 0
+    }
+  },
+  "definitions": {
+    "step": "distinct (zoneIdx, stepIdx) pair with stepIdx>=0 (step 0 is a real first step; same convention as stairSections.steps)",
+    "realStep": "full row matching a raw stair row by (zoneIdx, stepIdx, riser, y) signature (bypass rows also use 0:0)",
+    "lost": "raw step key with no signature-matched surviving full row",
+    "sDomain": "full arrays.s is arc-length (arcLength.schemaVersion=arc-length-1); decisions fromS/toS and raw arrays.s remain source-s"
+  },
+  "summary": {
+    "verdict": "FAIL",
+    "lostSteps": 562,
+    "rawSteps": 1633,
+    "fullSteps": 1071,
+    "lostPct": 34.4,
+    "stepIdxPositiveRows": {
+      "raw": 3260,
+      "full": 2135
+    },
+    "riserRows": {
+      "raw": 1634,
+      "full": 1070
+    },
+    "partialSteps": 3,
+    "contaminatedStepRows": 0,
+    "activeStairBypasses": [
+      "b1-8682-small-bypass",
+      "b1-8871-stairs-bypass"
+    ],
+    "otherActiveStairEdits": [
+      "b1-8356-stairs-centerline-smooth"
+    ],
+    "afterBypassFlagged": 0
+  },
+  "checks": [
+    {
+      "id": "raw-stair-metadata-consistent",
+      "pass": true,
+      "detail": "raw distinct steps 1633 == stairSections.steps 1633; raw anomalies 0"
+    },
+    {
+      "id": "full-stair-metadata-consistent",
+      "pass": false,
+      "detail": "full declared 1633 vs actual distinct 1071 (stale +562)"
+    },
+    {
+      "id": "no-steps-lost",
+      "pass": false,
+      "detail": "lost distinct steps 562/1633 (34.4%)"
+    },
+    {
+      "id": "no-partial-steps",
+      "pass": false,
+      "detail": "3 steps have only 1 row left: 1:549, 2:120, 2:247"
+    },
+    {
+      "id": "step-tags-clean",
+      "pass": true,
+      "detail": "0 non-stair rows carry stepIdx>=0 (all tagged zone 0 / step 0); stepIdx>=0 rows 2139, real 2139"
+    },
+    {
+      "id": "step-index-contiguous-per-zone",
+      "pass": true,
+      "detail": "man-shibapan: [[0,392]]; bujinbuman-shibapan: [[0,549]]; jin-shibapan: [[120,247]]"
+    },
+    {
+      "id": "after-bypass-zero",
+      "pass": true,
+      "detail": "after-bypass flaggedPoints=0 zones=0"
+    }
+  ],
+  "failures": [
+    "full-stair-metadata-consistent",
+    "no-steps-lost",
+    "no-partial-steps"
+  ],
+  "stageCounts": {
+    "raw": {
+      "rows": 13042,
+      "stepRows": 3266,
+      "stepIdxPositiveRows": 3260,
+      "riserRows": 1634,
+      "inStepRiserRows": 1633,
+      "distinctSteps": 1633,
+      "byZone": {
+        "man-shibapan": 393,
+        "bujinbuman-shibapan": 767,
+        "jin-shibapan": 473
+      }
+    },
+    "full": {
+      "rows": 12106,
+      "stepRows": 2139,
+      "realStepRows": 2139,
+      "contaminatedStepRows": 0,
+      "stepIdxPositiveRows": 2135,
+      "riserRows": 1070,
+      "distinctSteps": 1071,
+      "byZone": {
+        "man-shibapan": 393,
+        "bujinbuman-shibapan": 550,
+        "jin-shibapan": 128
+      }
+    }
+  },
+  "bySection": [
+    {
+      "zone": 0,
+      "id": "man-shibapan",
+      "name": "慢十八盘",
+      "fromSourceM": 8251.5,
+      "toSourceM": 8471.3,
+      "rawZoneS": {
+        "lo": 8251.5,
+        "hi": 8471.3
+      },
+      "fromArcM": 7302.05,
+      "toArcM": 7520.52,
+      "fullZoneArcS": {
+        "lo": 7302.05,
+        "hi": 7520.52
+      },
+      "declaredSteps": 393,
+      "rawSteps": 393,
+      "fullSteps": 393,
+      "lostSteps": 0,
+      "lostPct": 0,
+      "rawStepIdxRuns": [
+        [
+          0,
+          392
+        ]
+      ],
+      "fullStepIdxRuns": [
+        [
+          0,
+          392
+        ]
+      ],
+      "lostStepIdxRuns": []
+    },
+    {
+      "zone": 1,
+      "id": "bujinbuman-shibapan",
+      "name": "不紧不慢又十八盘",
+      "fromSourceM": 8471.3,
+      "toSourceM": 8735.6,
+      "rawZoneS": {
+        "lo": 8471.3,
+        "hi": 8735.6
+      },
+      "fromArcM": 7520.52,
+      "toArcM": 7769.23,
+      "fullZoneArcS": {
+        "lo": 7520.52,
+        "hi": 7702.36
+      },
+      "declaredSteps": 767,
+      "rawSteps": 767,
+      "fullSteps": 550,
+      "lostSteps": 217,
+      "lostPct": 28.3,
+      "rawStepIdxRuns": [
+        [
+          0,
+          766
+        ]
+      ],
+      "fullStepIdxRuns": [
+        [
+          0,
+          549
+        ]
+      ],
+      "lostStepIdxRuns": [
+        [
+          550,
+          766
+        ]
+      ]
+    },
+    {
+      "zone": 2,
+      "id": "jin-shibapan",
+      "name": "紧十八盘",
+      "fromSourceM": 8735.6,
+      "toSourceM": 8890.1,
+      "rawZoneS": {
+        "lo": 8735.6,
+        "hi": 8890.1
+      },
+      "fromArcM": 7769.23,
+      "toArcM": 7897.3,
+      "fullZoneArcS": {
+        "lo": 7804.44,
+        "hi": 7845.6
+      },
+      "declaredSteps": 473,
+      "rawSteps": 473,
+      "fullSteps": 128,
+      "lostSteps": 345,
+      "lostPct": 72.9,
+      "rawStepIdxRuns": [
+        [
+          0,
+          472
+        ]
+      ],
+      "fullStepIdxRuns": [
+        [
+          120,
+          247
+        ]
+      ],
+      "lostStepIdxRuns": [
+        [
+          0,
+          119
+        ],
+        [
+          248,
+          472
+        ]
+      ]
+    }
+  ],
+  "byBypass": [
+    {
+      "id": "b1-8682-small-bypass",
+      "fromS": 8660.8,
+      "toS": 8774.8,
+      "sourceSpanM": 114,
+      "status": "candidate-pending-field-validation",
+      "confidence": "designed",
+      "decision": "straight candidate bypass8660.8→8774.8 (alignment3.3°, length101.4m, slope0.46) to clear small 8681.8–8682.2 after-bypass zone and re-test 3386 bypass forward",
+      "basis": "after-bypass small zone; endpoint search",
+      "sections": [
+        "bujinbuman-shibapan",
+        "jin-shibapan"
+      ],
+      "rawRowsInWindow": 676,
+      "rawStepRowsInWindow": 676,
+      "rawRiserRowsInWindow": 338,
+      "touchedDistinctSteps": 339,
+      "fullyLostSteps": 337,
+      "partiallyDamagedSteps": [
+        "1:549",
+        "2:120"
+      ],
+      "lostStepIdxRuns": [
+        {
+          "zone": 1,
+          "from": 550,
+          "to": 766,
+          "count": 217
+        },
+        {
+          "zone": 2,
+          "from": 0,
+          "to": 119,
+          "count": 120
+        }
+      ],
+      "lostSourceS": {
+        "lo": 8660.82,
+        "hi": 8774.8
+      },
+      "rampBlock": null,
+      "netRowsRemoved": 676,
+      "rowsBefore": 676,
+      "rowsAfter": null,
+      "arcWindow": null,
+      "topmostBaselineRows": 0,
+      "topmostBaselineMaxExcessM": null,
+      "topmostBaselineMinExcessM": null
+    },
+    {
+      "id": "b1-8871-stairs-bypass",
+      "fromS": 8816.5,
+      "toS": 8939.1,
+      "sourceSpanM": 122.6,
+      "status": "candidate-pending-field-validation",
+      "confidence": "designed",
+      "decision": "straight candidate bypass 8816.5→8939.1 (alignment5.7°, length86.9m, slope0.45) across the 8871.81 turn and following stair bends; supersedes previous 8807.46→8871.81 bypass",
+      "basis": "walk stuck@8871.81; endpoint search on current full-profile",
+      "sections": [
+        "jin-shibapan"
+      ],
+      "rawRowsInWindow": 500,
+      "rawStepRowsInWindow": 451,
+      "rawRiserRowsInWindow": 226,
+      "touchedDistinctSteps": 226,
+      "fullyLostSteps": 225,
+      "partiallyDamagedSteps": [
+        "2:247"
+      ],
+      "lostStepIdxRuns": [
+        {
+          "zone": 2,
+          "from": 248,
+          "to": 472,
+          "count": 225
+        }
+      ],
+      "lostSourceS": {
+        "lo": 8816.61,
+        "hi": 8890.1
+      },
+      "rampBlock": null,
+      "netRowsRemoved": 500,
+      "rowsBefore": 500,
+      "rowsAfter": null,
+      "arcWindow": null,
+      "topmostBaselineRows": 80,
+      "topmostBaselineMaxExcessM": 8.64,
+      "topmostBaselineMinExcessM": 1.55
+    }
+  ],
+  "partialSteps": [
+    {
+      "key": "1:549",
+      "zone": 1,
+      "stepIdx": 549,
+      "remainingRows": 1,
+      "remaining": [
+        {
+          "row": 10138,
+          "arcS": 7702.36,
+          "y": 1314.33,
+          "riser": 1
+        }
+      ],
+      "missingRows": 1
+    },
+    {
+      "key": "2:120",
+      "zone": 2,
+      "stepIdx": 120,
+      "remainingRows": 1,
+      "remaining": [
+        {
+          "row": 10254,
+          "arcS": 7804.44,
+          "y": 1361.29,
+          "riser": 0
+        }
+      ],
+      "missingRows": 1
+    },
+    {
+      "key": "2:247",
+      "zone": 2,
+      "stepIdx": 247,
+      "remainingRows": 1,
+      "remaining": [
+        {
+          "row": 10507,
+          "arcS": 7845.6,
+          "y": 1381.03,
+          "riser": 1
+        }
+      ],
+      "missingRows": 1
+    }
+  ],
+  "stairIslands": [
+    {
+      "rowStart": 8254,
+      "rowEnd": 10138,
+      "rows": 1885,
+      "arcS0": 7302.05,
+      "arcS1": 7702.36,
+      "zoneIdx": [
+        0,
+        1
+      ],
+      "stepIdxFrom": 0,
+      "stepIdxTo": 549,
+      "distinctSteps": 943,
+      "riserRows": 943
+    }
+  ],
+  "rampBlocks": [],
+  "stairNeighbourhood": {
+    "rowStart": 8254,
+    "rowEnd": 10138,
+    "rows": 1885,
+    "arcS0": 7302.05,
+    "arcS1": 7702.36
+  },
+  "contamination": {
+    "stepIdxGe0Rows": 2139,
+    "realStepRows": 2139,
+    "contaminatedStepRows": 0,
+    "stepIdxZeroRows": 4,
+    "example": []
+  },
+  "metadata": {
+    "rawDeclaredSteps": 1633,
+    "rawActualSteps": 1633,
+    "rawConsistent": true,
+    "fullDeclaredSteps": 1633,
+    "fullActualSteps": 1071,
+    "fullConsistent": false,
+    "staleSteps": 562,
+    "perZone": [
+      {
+        "zone": 0,
+        "id": "man-shibapan",
+        "declared": 393,
+        "actual": 393
+      },
+      {
+        "zone": 1,
+        "id": "bujinbuman-shibapan",
+        "declared": 767,
+        "actual": 550
+      },
+      {
+        "zone": 2,
+        "id": "jin-shibapan",
+        "declared": 473,
+        "actual": 128
+      }
+    ],
+    "stairSectionsFull": [
+      {
+        "id": "man-shibapan",
+        "fromM": 7302.05,
+        "toM": 7520.52,
+        "steps": 393,
+        "riseM": 68.7,
+        "stepRiseM": 0.1747,
+        "runM": 0.5593
+      },
+      {
+        "id": "bujinbuman-shibapan",
+        "fromM": 7520.52,
+        "toM": 7769.23,
+        "steps": 767,
+        "riseM": 99.5,
+        "stepRiseM": 0.1298,
+        "runM": 0.3446
+      },
+      {
+        "id": "jin-shibapan",
+        "fromM": 7769.23,
+        "toM": 7897.3,
+        "steps": 473,
+        "riseM": 73.5,
+        "stepRiseM": 0.1554,
+        "runM": 0.3266
+      }
+    ],
+    "note": "full.stairSections.fromM/toM are arc-length (mapped by build-world) while steps/riseM/runM remain the raw declarations; fromM/toM also still span the removed stair part."
+  },
+  "geometry": {
+    "raw": {
+      "name": "raw",
+      "completeSteps": 1633,
+      "anomalies": 0,
+      "rise": {
+        "min": 0.12,
+        "max": 0.18,
+        "mean": 0.148
+      },
+      "run": {
+        "min": 0.32,
+        "max": 0.56,
+        "mean": 0.3911
+      },
+      "riseOver020": 0,
+      "runUnder030": 0
+    },
+    "fullSurvivingComplete": {
+      "name": "full-surviving-complete",
+      "completeSteps": 1068,
+      "anomalies": 0,
+      "rise": {
+        "min": 0.12,
+        "max": 0.18,
+        "mean": 0.1494
+      },
+      "run": {
+        "min": 0.31,
+        "max": 0.573,
+        "mean": 0.4134
+      },
+      "riseOver020": 0,
+      "runUnder030": 0
+    }
+  },
+  "stairSmooths": [
+    {
+      "id": "b1-8356-stairs-centerline-smooth",
+      "type": "laplacian-centerline-smooth",
+      "fromS": 8352.17,
+      "toS": 8361.12,
+      "status": "candidate-pending-field-validation",
+      "rawStairRows": 34,
+      "distinctSteps": 18,
+      "missingRows": 0,
+      "changedXZRows": 30,
+      "maxXZShiftM": 0.619,
+      "stepPreserving": true
+    }
+  ],
+  "activeStairCurves": [],
+  "repairFeasibility": [
+    {
+      "id": "b1-8682-small-bypass",
+      "chordM": 101.42,
+      "sourceSpanM": 114,
+      "stairPartSourceM": 114,
+      "chordStairM": 101.42,
+      "redrape": {
+        "treadIntervals": 337,
+        "minRunM": 0.285,
+        "maxRunM": 0.311,
+        "below030": 120,
+        "passQ07b": false
+      },
+      "requantizeMaxStepsAt030": 338,
+      "lostSteps": 337,
+      "note": "只做算术；未改 build/decisions，未重建、未 after-bypass、未走测。requantize 还需重排 stepIdx/s 并重算 stairSections。"
+    },
+    {
+      "id": "b1-8871-stairs-bypass",
+      "chordM": 85.76,
+      "sourceSpanM": 122.6,
+      "stairPartSourceM": 73.6,
+      "chordStairM": 51.48,
+      "redrape": {
+        "treadIntervals": 225,
+        "minRunM": 0.224,
+        "maxRunM": 0.231,
+        "below030": 225,
+        "passQ07b": false
+      },
+      "requantizeMaxStepsAt030": 171,
+      "lostSteps": 225,
+      "note": "只做算术；未改 build/decisions，未重建、未 after-bypass、未走测。requantize 还需重排 stepIdx/s 并重算 stairSections。"
+    }
+  ],
+  "methodology": [
+    "read raw profile + generated full-profile + decisions; no writes to inputs",
+    "step = distinct (zoneIdx, stepIdx) with stepIdx>=0; raw invariants: every step 2 rows / 1 riser",
+    "surviving full stair rows matched to raw by (zone, stepIdx, riser, y); un-matched stepIdx>=0 rows are contamination",
+    "bypass attribution: raw rows in [fromS,toS] (source-s, decision domain) whose step keys vanish from full",
+    "ramp blocks: contiguous contaminated stepIdx>=0 runs inside the full stair neighbourhood; zip with windows by order",
+    "repair feasibility: chord length from rawAt(fromS)/rawAt(toS) x source-s fraction; Q-07b run>=0.30 reference; design arithmetic only"
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "pano-w35-dev4174-1",
+  "generatedAt": "2026-12-21T04:59:59.019Z",
+  "old": {
+    "pid": 29384,
+    "command": "\"node\" \"D:\\project\\opensource\\shuyou-taishan\\node_modules\\.bin\\..\\vite\\bin\\vite.js\" --host 127.0.0.1 --port 4173 --port 4174",
+    "site": "legacy shuyou-taishan dev server",
+    "action": "Stop-Process -Id 29384 -Force (lead approved; legacy site files were not modified)",
+    "result": "port 4174 free"
+  },
+  "new": {
+    "script": "dev:4174",
+    "scriptValue": "vite --host 127.0.0.1 --port 4174 --strictPort --bypass-lock",
+    "pid": 157580,
+    "command": "\"node\" \"...\\openworld\\node_modules\\.bin\\..\\vite\\bin\\vite.js\" --host 127.0.0.1 --port 4174 --strictPort --bypass-lock",
+    "url": "http://127.0.0.1:4174/",
+    "httpStatus": 200,
+    "bytes": 712,
+    "title": "数游泰山 · 泰山御道 · 一日登顶",
+    "entry": "/src/main.ts",
+    "bypassLockReason": "Vite command-lock reported another dev process for this project at http://127.0.0.1:4180/ (PID 39476); --bypass-lock is required for the second dev port (same project)."
+  },
+  "verification": {
+    "oldServerStopped": true,
+    "newServerServesOpenworld": true,
+    "e2eBase": "http://127.0.0.1:4174",
+    "e2eResult": "evidence/pano-w35/pano-hike-merge-e2e.json (61/61 PASS at run 3; see README)"
+  },
+  "superseded": true,
+  "supersededAt": "2026-12-21T05:36:12.049Z",
+  "supersededReason": "User feedback 13:22: restore legacy site homepage on 4174; openworld dev back to 4180; only the legacy 「键盘徒步」 entry points to http://127.0.0.1:4180/#/hike. See final-routing.json."
+}

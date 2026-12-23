@@ -1,0 +1,277 @@
+{
+  "generatedAt": "2026-12-22T11:52:31.592Z",
+  "base": "http://127.0.0.1:4180",
+  "summary": {
+    "total": 32,
+    "pass": 32,
+    "fail": 0
+  },
+  "checks": [
+    {
+      "id": "migrat.boot.ready",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "migrat.boot.v1UpgradedToV2",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "migrat.boot.legacySaveId",
+      "ok": true,
+      "detail": "legacy-c4a95aa050338d48"
+    },
+    {
+      "id": "migrat.boot.legacyCreatedAtFromSavedAt",
+      "ok": true,
+      "detail": "2026-01-01T00:00:00.000Z"
+    },
+    {
+      "id": "migrat.boot.migrationRecord",
+      "ok": true,
+      "detail": "[{\"from\":1,\"to\":2,\"at\":\"2026-12-22T11:52:24.496Z\"}]"
+    },
+    {
+      "id": "migrat.boot.checksumValid",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "migrat.boot.legacyFieldsPreserved",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "migrat.boot.stateRestored",
+      "ok": true,
+      "detail": "s=1666.6"
+    },
+    {
+      "id": "migrat.boot.gameplayFlagRestored",
+      "ok": true,
+      "detail": "true"
+    },
+    {
+      "id": "migrat.boot.stampRestored",
+      "ok": true,
+      "detail": "{\"stampCount\":1,\"stampIds\":[\"stamp.cslice.guanmiao\"]}"
+    },
+    {
+      "id": "migrat.boot.backupRingFromHeal",
+      "ok": true,
+      "detail": "[1]"
+    },
+    {
+      "id": "migrat.boot.screenTitle",
+      "ok": true,
+      "detail": "title"
+    },
+    {
+      "id": "migrat.play.started",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "migrat.save.apiOk",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "migrat.save.revisionBumps",
+      "ok": true,
+      "detail": "2"
+    },
+    {
+      "id": "migrat.save.lineageKept",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "migrat.save.migrationLogKept",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "migrat.save.optionalPayloadsWritten",
+      "ok": true,
+      "detail": "{\"gameplay\":true,\"timeWeather\":true,\"npcSchedule\":true}"
+    },
+    {
+      "id": "migrat.save.reasonRecorded",
+      "ok": true,
+      "detail": "migrat-e2e"
+    },
+    {
+      "id": "migrat.save.compatFieldsShaped",
+      "ok": true,
+      "detail": "state shape stays v1-compatible for direct localStorage readers"
+    },
+    {
+      "id": "migrat.slot.saveSlot1",
+      "ok": true,
+      "detail": "{\"s\":1666.6,\"revision\":2,\"reason\":\"manual-slot\"}"
+    },
+    {
+      "id": "migrat.slot.independentFromAuto",
+      "ok": true,
+      "detail": "[{\"slotId\":\"auto\",\"isEmpty\":false,\"valid\":true,\"s\":1666.6,\"reason\":\"migrat-e2e\",\"revision\":2},{\"slotId\":\"slot-1\",\"isEmpty\":false,\"valid\":true,\"s\":1666.6,\"reason\":\"manual-slot\",\"revision\":2},{\"slotId\":\"slot-2\",\"isEmpty\":false,\"valid\":true,\"s\":1666.6,\"reason\":\"migrat-e2e\",\"revision\":2},{\"slotId\":\"slot-3\",\"isEmpty\":true,\"valid\":false,\"s\":0,\"reason\":null,\"revision\":0}]"
+    },
+    {
+      "id": "migrat.export.bundleShape",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "migrat.import.roundtripSlot2",
+      "ok": true,
+      "detail": "{\"s\":1666.6,\"revision\":2,\"reason\":\"migrat-e2e\"}"
+    },
+    {
+      "id": "migrat.import.rejectsFutureExport",
+      "ok": true,
+      "detail": "exportVersion: unsupported future export version 99 (this build supports up to 1)"
+    },
+    {
+      "id": "migrat.recover.loadedFromBackup",
+      "ok": true,
+      "detail": "{\"revision\":1,\"s\":1667}"
+    },
+    {
+      "id": "migrat.recover.warned",
+      "ok": true,
+      "detail": "[\"main save invalid (save: invalid JSON (Expected double-quoted property name in JSON at position 17 (line 1 column 18))); recovered from backup #0\"]"
+    },
+    {
+      "id": "migrat.recover.healedMain",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "migrat.recover.corruptRawPreserved",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "migrat.recover.lineageIntact",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "errors.console",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "id": "errors.page",
+      "ok": true,
+      "detail": "[]"
+    }
+  ],
+  "samples": {
+    "boot": {
+      "saveVersion": 2,
+      "stateVersion": 2,
+      "saveId": "legacy-c4a95aa050338d48",
+      "createdAt": "2026-01-01T00:00:00.000Z",
+      "revision": 1,
+      "migrations": [
+        {
+          "from": 1,
+          "to": 2,
+          "at": "2026-12-22T11:52:24.496Z"
+        }
+      ],
+      "s": 1666.6,
+      "screen": "title",
+      "journalStamps": 1
+    },
+    "afterSave": {
+      "revision": 2,
+      "saveId": "legacy-c4a95aa050338d48",
+      "reason": "migrat-e2e",
+      "migrations": [
+        {
+          "from": 1,
+          "to": 2,
+          "at": "2026-12-22T11:52:24.496Z"
+        }
+      ]
+    },
+    "slots": {
+      "slotSaveOk": true,
+      "slotSaveId": "legacy-c4a95aa050338d48",
+      "exportFormat": "shuyou-ts.save.export",
+      "exportVersion": 1,
+      "exportedSlotId": "auto",
+      "importOk": true,
+      "importFrom": 2,
+      "importMigrated": false,
+      "importSlotId": "auto",
+      "slot1": {
+        "s": 1666.6,
+        "revision": 2,
+        "reason": "manual-slot"
+      },
+      "slot2": {
+        "s": 1666.6,
+        "revision": 2,
+        "reason": "migrat-e2e"
+      },
+      "auto": {
+        "s": 1666.6,
+        "reason": "migrat-e2e",
+        "revision": 2
+      },
+      "badOk": false,
+      "badError": "exportVersion: unsupported future export version 99 (this build supports up to 1)",
+      "slots": [
+        {
+          "slotId": "auto",
+          "isEmpty": false,
+          "valid": true,
+          "s": 1666.6,
+          "reason": "migrat-e2e",
+          "revision": 2
+        },
+        {
+          "slotId": "slot-1",
+          "isEmpty": false,
+          "valid": true,
+          "s": 1666.6,
+          "reason": "manual-slot",
+          "revision": 2
+        },
+        {
+          "slotId": "slot-2",
+          "isEmpty": false,
+          "valid": true,
+          "s": 1666.6,
+          "reason": "migrat-e2e",
+          "revision": 2
+        },
+        {
+          "slotId": "slot-3",
+          "isEmpty": true,
+          "valid": false,
+          "s": 0,
+          "reason": null,
+          "revision": 0
+        }
+      ]
+    },
+    "recovery": {
+      "loaded": true,
+      "revision": 1,
+      "s": 1667,
+      "warnings": [
+        "main save invalid (save: invalid JSON (Expected double-quoted property name in JSON at position 17 (line 1 column 18))); recovered from backup #0"
+      ],
+      "healedValid": true,
+      "healedVersion": 2,
+      "corruptPreserved": true,
+      "corruptRaw": true,
+      "backups": 2
+    }
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "schemaVersion": "w49-final-1",
+  "generatedAt": "2026-12-22T01:00:36.170Z",
+  "contentHash": "5624209596a5c45c",
+  "v2": "c56941296e983ab3",
+  "v3": "f3af2dcadf187844",
+  "v4": "98b60adc36179822",
+  "attractions": "5d61152187c64a06",
+  "attrHash": "d98769c232e3c1de",
+  "union": "4c20004713c364c4",
+  "unionManifest": "fe364146292cd96e",
+  "shoulder": "c4347e4ef5896629",
+  "routeStations": "f8edb20ba73d10da",
+  "mergedPreview": "357eb370b05eadd3",
+  "validators": {
+    "worldV2": "PASS",
+    "worldV3": "PASS",
+    "worldV4": "PASS",
+    "spatialAssembly": "22/22 PASS",
+    "w44": "6/6 PASS",
+    "w48Preview": "PASS",
+    "w48E2E": "26/26 PASS"
+  },
+  "w49changes": [
+    "4 fixed courtyard stations shifted (doumugong +27.4, bixiaci banded -10.5+surgical, tianjie +17.9/+4/+1.5, yuhuangding -20.4) — corridor blocking 0",
+    "bounds updated; ground.rect extended; ground terrace+shell+tree collision rebuilt; union to shoulder to world to nav rebind chain",
+    "bixiaci terrace triangle subdivided (s9124.6 lat2) & collision.json same subdivision to keep partition",
+    "W46 merged all-66 rebuilt + preview worlds + e2e"
+  ],
+  "notes": [
+    "W47 carve rolled back via pre-W47 backups for the 4 shifted stations",
+    "W47 terrain cap at 3656 and W44 shoulder retained",
+    "only P0 4 courtyard stations shifted; P1/P2 remain as W47-carved state",
+    "no explicit pad mesh (terrain covers)"
+  ]
+}

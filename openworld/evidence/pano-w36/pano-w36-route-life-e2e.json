@@ -1,0 +1,670 @@
+{
+  "schemaVersion": "pano-w36-route-life-e2e-1",
+  "generatedAt": "2026-12-22T10:46:15.246Z",
+  "base": "http://127.0.0.1:4180",
+  "world": {
+    "contentHash": "4997064cd74b8e0d",
+    "w4sha16": "01b2e7c389b3f044"
+  },
+  "w36": {
+    "contentSha16": "1f25337c26046064"
+  },
+  "checks": [
+    {
+      "id": "boot.ready",
+      "ok": true,
+      "detail": "app ready within 180 s"
+    },
+    {
+      "id": "boot.playing",
+      "ok": true,
+      "detail": "playing"
+    },
+    {
+      "id": "boot.modeDmain",
+      "ok": true,
+      "detail": "dmain"
+    },
+    {
+      "id": "boot.questCount13",
+      "ok": true,
+      "detail": "13 quests: dmain.ch1.shanlu,dmain.ch2.hongmen,dmain.ch3.yunti,dmain.ch4.daiding,w37.side.inners,w36.side.songshi,w36.side.sunrise,w36.side.spring,w36.side.poem,w36.side.pine,w36.side.bell,w36.side.street,w36.side.photo"
+    },
+    {
+      "id": "boot.w36SideQuests8",
+      "ok": true,
+      "detail": "w36.side.songshi,w36.side.sunrise,w36.side.spring,w36.side.poem,w36.side.pine,w36.side.bell,w36.side.street,w36.side.photo"
+    },
+    {
+      "id": "boot.w36AllNotStarted",
+      "ok": true,
+      "detail": "[\"notStarted\",\"notStarted\",\"notStarted\",\"notStarted\",\"notStarted\",\"notStarted\",\"notStarted\",\"notStarted\"]"
+    },
+    {
+      "id": "boot.mainlineCh1Active",
+      "ok": true,
+      "detail": "{\"id\":\"dmain.ch1.shanlu\",\"title\":\"第一章 · 山麓晨钟\",\"status\":\"active\",\"active\":true}"
+    },
+    {
+      "id": "boot.w37SideQuestPresent",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "id": "boot.w36TakeInController",
+      "ok": true,
+      "detail": "nearby=int.d.daimiao.seal,int.d.daimiao.stop,int.d.daimiao.talk,int.w36.side.bell.morning,int.w36.side.bell.take"
+    },
+    {
+      "id": "boot.promptSeal",
+      "ok": true,
+      "detail": "{\"id\":\"int.d.daimiao.seal\",\"available\":true}"
+    },
+    {
+      "id": "boot.mainlineSideCount9",
+      "ok": true,
+      "detail": "9: w37.side.inners,w36.side.songshi,w36.side.sunrise,w36.side.spring,w36.side.poem,w36.side.pine,w36.side.bell,w36.side.street,w36.side.photo"
+    },
+    {
+      "id": "daimiao.promptSeal",
+      "ok": true,
+      "detail": "{\"id\":\"int.d.daimiao.seal\",\"available\":\"true\",\"hidden\":false}"
+    },
+    {
+      "id": "daimiao.sealUsed",
+      "ok": true,
+      "detail": "stamp.d.daimiao"
+    },
+    {
+      "id": "daimiao.promptStop",
+      "ok": true,
+      "detail": "{\"id\":\"int.d.daimiao.stop\",\"available\":\"true\",\"hidden\":false}"
+    },
+    {
+      "id": "daimiao.stopDialoguePlayed",
+      "ok": true,
+      "detail": "playing"
+    },
+    {
+      "id": "daimiao.promptTalk",
+      "ok": true,
+      "detail": "{\"id\":\"int.d.daimiao.talk\",\"available\":\"true\",\"hidden\":false}"
+    },
+    {
+      "id": "daimiao.ch1Stage1",
+      "ok": true,
+      "detail": "{\"status\":\"active\",\"stage\":1,\"objectives\":{\"o.daimiao.stop\":1,\"o.daimiao.seal\":1,\"o.daimiao.talk\":1,\"o.daizongfang.reach\":0,\"o.daizongfang.stop\":0,\"o.daizongfang.seal\":0,\"o.guandimiao.reach\":0,\"o.guandimiao.stop\":0,\"o.guandimiao.seal\":0,\"o.yitianmen.reach\":0,\"o.yitianmen.stop\":0,\"o.yitianmen.seal\":0}}"
+    },
+    {
+      "id": "bell.promptVisibleAfterCh1Stage1",
+      "ok": true,
+      "detail": "{\"id\":\"int.w36.side.bell.take\",\"available\":\"true\",\"hidden\":false}"
+    },
+    {
+      "id": "bell.acceptedStage1",
+      "ok": true,
+      "detail": "{\"status\":\"active\",\"stage\":1,\"objectives\":{\"o.w36.bell.take\":1,\"o.w36.bell.morning\":0,\"o.w36.bell.reach_guandi\":0,\"o.w36.bell.drum\":0,\"o.w36.bell.turnin\":0}}"
+    },
+    {
+      "id": "bell.morningPrompt",
+      "ok": true,
+      "detail": "{\"id\":\"int.w36.side.bell.morning\",\"available\":\"true\",\"hidden\":false}"
+    },
+    {
+      "id": "bell.morningDone",
+      "ok": true,
+      "detail": "{\"status\":\"active\",\"stage\":1,\"objectives\":{\"o.w36.bell.take\":1,\"o.w36.bell.morning\":1,\"o.w36.bell.reach_guandi\":0,\"o.w36.bell.drum\":0,\"o.w36.bell.turnin\":0}}"
+    },
+    {
+      "id": "bell.drumPrompt",
+      "ok": true,
+      "detail": "{\"id\":\"int.w36.side.bell.drum\",\"available\":\"true\",\"hidden\":false}"
+    },
+    {
+      "id": "bell.reachDone",
+      "ok": true,
+      "detail": "{\"o.w36.bell.take\":1,\"o.w36.bell.morning\":1,\"o.w36.bell.reach_guandi\":1,\"o.w36.bell.drum\":0,\"o.w36.bell.turnin\":0}"
+    },
+    {
+      "id": "bell.turninPrompt",
+      "ok": true,
+      "detail": "{\"id\":\"int.w36.side.bell.turnin\",\"available\":\"true\",\"hidden\":false}"
+    },
+    {
+      "id": "bell.completed",
+      "ok": true,
+      "detail": "{\"status\":\"completed\",\"stage\":2,\"objectives\":{\"o.w36.bell.take\":1,\"o.w36.bell.morning\":1,\"o.w36.bell.reach_guandi\":1,\"o.w36.bell.drum\":1,\"o.w36.bell.turnin\":1}}"
+    },
+    {
+      "id": "bell.rewards",
+      "ok": true,
+      "detail": "{\"quest\":{\"status\":\"completed\",\"stage\":2,\"objectives\":{\"o.w36.bell.take\":1,\"o.w36.bell.morning\":1,\"o.w36.bell.reach_guandi\":1,\"o.w36.bell.drum\":1,\"o.w36.bell.turnin\":1}},\"flag\":true,\"item\":1,\"codex\":true,\"counter\":1}"
+    },
+    {
+      "id": "take.songshi.promptShown",
+      "ok": true,
+      "detail": "{\"id\":\"int.w36.side.songshi.take\",\"available\":\"true\",\"hidden\":false}"
+    },
+    {
+      "id": "take.songshi.activeStage1",
+      "ok": true,
+      "detail": "{\"status\":\"active\",\"stage\":1,\"objects\":5}"
+    },
+    {
+      "id": "take.sunrise.promptShown",
+      "ok": true,
+      "detail": "{\"id\":\"int.w36.side.sunrise.take\",\"available\":\"true\",\"hidden\":false}"
+    },
+    {
+      "id": "take.sunrise.activeStage1",
+      "ok": true,
+      "detail": "{\"status\":\"active\",\"stage\":1,\"objects\":5}"
+    },
+    {
+      "id": "take.spring.promptShown",
+      "ok": true,
+      "detail": "{\"id\":\"int.w36.side.spring.take\",\"available\":\"true\",\"hidden\":false}"
+    },
+    {
+      "id": "take.spring.activeStage1",
+      "ok": true,
+      "detail": "{\"status\":\"active\",\"stage\":1,\"objects\":5}"
+    },
+    {
+      "id": "take.poem.promptShown",
+      "ok": true,
+      "detail": "{\"id\":\"int.w36.side.poem.take\",\"available\":\"true\",\"hidden\":false}"
+    },
+    {
+      "id": "take.poem.activeStage1",
+      "ok": true,
+      "detail": "{\"status\":\"active\",\"stage\":1,\"objects\":5}"
+    },
+    {
+      "id": "take.pine.promptShown",
+      "ok": true,
+      "detail": "{\"id\":\"int.w36.side.pine.take\",\"available\":\"true\",\"hidden\":false}"
+    },
+    {
+      "id": "take.pine.activeStage1",
+      "ok": true,
+      "detail": "{\"status\":\"active\",\"stage\":1,\"objects\":5}"
+    },
+    {
+      "id": "take.street.promptShown",
+      "ok": true,
+      "detail": "{\"id\":\"int.w36.side.street.take\",\"available\":\"true\",\"hidden\":false}"
+    },
+    {
+      "id": "take.street.activeStage1",
+      "ok": true,
+      "detail": "{\"status\":\"active\",\"stage\":1,\"objects\":5}"
+    },
+    {
+      "id": "take.photo.promptShown",
+      "ok": true,
+      "detail": "{\"id\":\"int.w36.side.photo.take\",\"available\":\"true\",\"hidden\":false}"
+    },
+    {
+      "id": "take.photo.activeStage1",
+      "ok": true,
+      "detail": "{\"status\":\"active\",\"stage\":1,\"objects\":5}"
+    },
+    {
+      "id": "takes.all8StartedOrCompleted",
+      "ok": true,
+      "detail": "{\"w36.side.bell\":\"completed:2\",\"w36.side.songshi\":\"active:1\",\"w36.side.sunrise\":\"active:1\",\"w36.side.spring\":\"active:1\",\"w36.side.poem\":\"active:1\",\"w36.side.pine\":\"active:1\",\"w36.side.street\":\"active:1\",\"w36.side.photo\":\"active:1\"}"
+    },
+    {
+      "id": "takes.7Active",
+      "ok": true,
+      "detail": "[[\"w36.side.songshi\",\"active:1\"],[\"w36.side.sunrise\",\"active:1\"],[\"w36.side.spring\",\"active:1\"],[\"w36.side.poem\",\"active:1\"],[\"w36.side.pine\",\"active:1\"],[\"w36.side.bell\",\"completed:2\"],[\"w36.side.street\",\"active:1\"],[\"w36.side.photo\",\"active:1\"]]"
+    },
+    {
+      "id": "tracker.activeW36Items7",
+      "ok": true,
+      "detail": "w36.side.songshi,w36.side.sunrise,w36.side.spring,w36.side.poem,w36.side.pine,w36.side.street,w36.side.photo"
+    },
+    {
+      "id": "tracker.w36TitlesShown",
+      "ok": true,
+      "detail": "松石铭记2/3按图索骥☐在《金刚经》摩崖前描下一个「佛」字0/1☐在「高山流水」 | 等一场日出2/3按图索骥☐走到日观峰观日台0/1☐在日观峰题刻前认一认石上的字0 | 听泉辨水2/3按图索骥☐站到云步桥瀑布前，听一听水声0/1☐在快活三里溪边辨一辨 | 寻诗摩崖2/3按图索骥☐在《纪泰山铭》唐摩崖前读一段隶书大字0/1☐在大观峰石壁 | 五松认名2/3按图索骥☐在五大夫松下认一认这株受封的古松0/1☐在望人松下看一看 | 红门街市 · 灯笼帖2/3按图索骥☐在红门街市的香铺盖一枚店印0/1☐在红门街市 | 岱顶留影2/3按图索骥☐在「五岳独尊」石刻前留一张影0/1☐在玉皇顶留一张影0/"
+    },
+    {
+      "id": "journal.opened",
+      "ok": true,
+      "detail": "screen=playing \"\""
+    },
+    {
+      "id": "journal.listsAll8W36",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "journal.listsW37",
+      "ok": true,
+      "detail": "w37 title"
+    },
+    {
+      "id": "journal.closedAgain",
+      "ok": true,
+      "detail": "true"
+    },
+    {
+      "id": "photo.wuyuePrompt",
+      "ok": true,
+      "detail": "{\"id\":\"int.w36.side.photo.wuyue\",\"available\":\"true\",\"hidden\":false}"
+    },
+    {
+      "id": "photo.yuhuangPrompt",
+      "ok": true,
+      "detail": "{\"id\":\"int.w36.side.photo.yuhuang\",\"available\":\"true\",\"hidden\":false}"
+    },
+    {
+      "id": "photo.riguanPrompt",
+      "ok": true,
+      "detail": "{\"id\":\"int.w36.side.photo.riguan\",\"available\":\"true\",\"hidden\":false}"
+    },
+    {
+      "id": "photo.turninPrompt",
+      "ok": true,
+      "detail": "{\"id\":\"int.w36.side.photo.turnin\",\"available\":\"true\",\"hidden\":false}"
+    },
+    {
+      "id": "photo.completed",
+      "ok": true,
+      "detail": "{\"status\":\"completed\",\"stage\":2,\"objectives\":{\"o.w36.photo.take\":1,\"o.w36.photo.wuyue\":1,\"o.w36.photo.yuhuang\":1,\"o.w36.photo.riguan\":1,\"o.w36.photo.turnin\":1}}"
+    },
+    {
+      "id": "photo.reward",
+      "ok": true,
+      "detail": "item.w36.photo_postcard"
+    },
+    {
+      "id": "sunrise.riguanPrompt",
+      "ok": true,
+      "detail": "{\"id\":\"int.w36.side.sunrise.riguan\",\"available\":\"true\",\"hidden\":false}"
+    },
+    {
+      "id": "sunrise.gongbeiPrompt",
+      "ok": true,
+      "detail": "{\"id\":\"int.w36.side.sunrise.gongbei\",\"available\":\"true\",\"hidden\":false}"
+    },
+    {
+      "id": "sunrise.reachAdvancesToStage2",
+      "ok": true,
+      "detail": "{\"status\":\"active\",\"stage\":2,\"objectives\":{\"o.w36.sunrise.take\":1,\"o.w36.sunrise.reach\":1,\"o.w36.sunrise.riguan\":1,\"o.w36.sunrise.gongbei\":1,\"o.w36.sunrise.turnin\":0}}"
+    },
+    {
+      "id": "sunrise.turninPrompt",
+      "ok": true,
+      "detail": "{\"id\":\"int.w36.side.sunrise.turnin\",\"available\":\"true\",\"hidden\":false}"
+    },
+    {
+      "id": "sunrise.completed",
+      "ok": true,
+      "detail": "{\"status\":\"completed\",\"stage\":2,\"objectives\":{\"o.w36.sunrise.take\":1,\"o.w36.sunrise.reach\":1,\"o.w36.sunrise.riguan\":1,\"o.w36.sunrise.gongbei\":1,\"o.w36.sunrise.turnin\":1}}"
+    },
+    {
+      "id": "sunrise.reward",
+      "ok": true,
+      "detail": "item.w36.sunrise_postcard"
+    },
+    {
+      "id": "final.3Completed5Active",
+      "ok": true,
+      "detail": "{\"w36.side.bell\":\"completed:2\",\"w36.side.songshi\":\"active:1\",\"w36.side.sunrise\":\"completed:2\",\"w36.side.spring\":\"active:1\",\"w36.side.poem\":\"active:1\",\"w36.side.pine\":\"active:1\",\"w36.side.street\":\"active:1\",\"w36.side.photo\":\"completed:2\"}"
+    },
+    {
+      "id": "final.w36Rewards3",
+      "ok": true,
+      "detail": "{\"inventory\":[\"item.w36.bell_card\",\"item.w36.photo_postcard\",\"item.w36.sunrise_postcard\"],\"codex\":3,\"w36codex\":3}"
+    },
+    {
+      "id": "poi.promptVisible",
+      "ok": true,
+      "detail": "{\"id\":\"int.w36.see.daimiao.01\",\"available\":\"true\",\"hidden\":false}"
+    },
+    {
+      "id": "poi.codexUnlocked",
+      "ok": true,
+      "detail": "codex.w36.see.daimiao.01"
+    },
+    {
+      "id": "reload.saveWritten",
+      "ok": true,
+      "detail": "true"
+    },
+    {
+      "id": "reload.ready",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "reload.w36ContentStillMerged",
+      "ok": true,
+      "detail": "{\"mode\":\"dmain\",\"journalW36\":8}"
+    },
+    {
+      "id": "reload.w36QuestStatesRestored",
+      "ok": true,
+      "detail": "{\"w36.side.bell\":\"completed:2\",\"w36.side.songshi\":\"active:1\",\"w36.side.sunrise\":\"completed:2\",\"w36.side.spring\":\"active:1\",\"w36.side.poem\":\"active:1\",\"w36.side.pine\":\"active:1\",\"w36.side.street\":\"active:1\",\"w36.side.photo\":\"completed:2\"}"
+    },
+    {
+      "id": "reload.trackerShowsW36",
+      "ok": true,
+      "detail": "[\"dmain.ch1.shanlu:active\",\"w36.side.songshi:active\",\"w36.side.spring:active\",\"w36.side.poem:active\",\"w36.side.pine:active\",\"w36.side.street:active\",\"w36.side.sunrise:completed\",\"w36.side.bell:completed\",\"w36.side.photo:completed\"]"
+    },
+    {
+      "id": "street.ready",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "street.cSliceSideQuests2",
+      "ok": true,
+      "detail": "cslice.side.tea,cslice.side.market,w37.side.inners"
+    },
+    {
+      "id": "playableSideQuests10",
+      "ok": true,
+      "detail": "11: cslice.side.market,cslice.side.tea,w36.side.bell,w36.side.photo,w36.side.pine,w36.side.poem,w36.side.songshi,w36.side.spring,w36.side.street,w36.side.sunrise,w37.side.inners"
+    },
+    {
+      "id": "playableSideQuestsBreakdown",
+      "ok": true,
+      "detail": "11 = 8 w36 + 1 w37 + 2 c-slice"
+    },
+    {
+      "id": "errors.console0",
+      "ok": true,
+      "detail": "0 "
+    },
+    {
+      "id": "errors.page0",
+      "ok": true,
+      "detail": "0 "
+    }
+  ],
+  "samples": {
+    "boot": {
+      "mode": "dmain",
+      "s": 0,
+      "questCount": 13,
+      "prompt": {
+        "id": "int.d.daimiao.seal",
+        "available": true
+      },
+      "codexTotal": 370,
+      "mainlineSide": [
+        "w37.side.inners",
+        "w36.side.songshi",
+        "w36.side.sunrise",
+        "w36.side.spring",
+        "w36.side.poem",
+        "w36.side.pine",
+        "w36.side.bell",
+        "w36.side.street",
+        "w36.side.photo"
+      ]
+    },
+    "afterDaimiao": {
+      "s": 0,
+      "stage": 1,
+      "prompt": {
+        "id": "int.w36.side.bell.take",
+        "kind": "inspect",
+        "label": "岱庙 · 守钟人",
+        "prompt": "接取「晨钟暮鼓」",
+        "available": true,
+        "s": 0,
+        "radiusM": 3.2,
+        "distanceM": 0
+      }
+    },
+    "bell": {
+      "quest": {
+        "status": "completed",
+        "stage": 2,
+        "objectives": {
+          "o.w36.bell.take": 1,
+          "o.w36.bell.morning": 1,
+          "o.w36.bell.reach_guandi": 1,
+          "o.w36.bell.drum": 1,
+          "o.w36.bell.turnin": 1
+        }
+      },
+      "flag": true,
+      "item": 1,
+      "codex": true,
+      "counter": 1
+    },
+    "takes": [
+      {
+        "key": "songshi",
+        "s": 3739,
+        "prompt": {
+          "id": "int.w36.side.songshi.take",
+          "available": "true",
+          "hidden": false
+        },
+        "quest": {
+          "status": "active",
+          "stage": 1,
+          "objectives": {
+            "o.w36.songshi.take": 1,
+            "o.w36.songshi.jingang": 0,
+            "o.w36.songshi.gaoshan": 0,
+            "o.w36.songshi.wudafu": 0,
+            "o.w36.songshi.turnin": 0
+          }
+        }
+      },
+      {
+        "key": "sunrise",
+        "s": 9800,
+        "prompt": {
+          "id": "int.w36.side.sunrise.take",
+          "available": "true",
+          "hidden": false
+        },
+        "quest": {
+          "status": "active",
+          "stage": 1,
+          "objectives": {
+            "o.w36.sunrise.take": 1,
+            "o.w36.sunrise.reach": 0,
+            "o.w36.sunrise.riguan": 0,
+            "o.w36.sunrise.gongbei": 0,
+            "o.w36.sunrise.turnin": 0
+          }
+        }
+      },
+      {
+        "key": "spring",
+        "s": 7038,
+        "prompt": {
+          "id": "int.w36.side.spring.take",
+          "available": "true",
+          "hidden": false
+        },
+        "quest": {
+          "status": "active",
+          "stage": 1,
+          "objectives": {
+            "o.w36.spring.take": 1,
+            "o.w36.spring.yunbu": 0,
+            "o.w36.spring.kuaihuo": 0,
+            "o.w36.spring.zhongtian": 0,
+            "o.w36.spring.turnin": 0
+          }
+        }
+      },
+      {
+        "key": "poem",
+        "s": 9368,
+        "prompt": {
+          "id": "int.w36.side.poem.take",
+          "available": "true",
+          "hidden": false
+        },
+        "quest": {
+          "status": "active",
+          "stage": 1,
+          "objectives": {
+            "o.w36.poem.take": 1,
+            "o.w36.poem.jitaishanming": 0,
+            "o.w36.poem.tianxiadaguan": 0,
+            "o.w36.poem.wuyueduzun": 0,
+            "o.w36.poem.turnin": 0
+          }
+        }
+      },
+      {
+        "key": "pine",
+        "s": 7077,
+        "prompt": {
+          "id": "int.w36.side.pine.take",
+          "available": "true",
+          "hidden": false
+        },
+        "quest": {
+          "status": "active",
+          "stage": 1,
+          "objectives": {
+            "o.w36.pine.take": 1,
+            "o.w36.pine.wudafu": 0,
+            "o.w36.pine.wangren": 0,
+            "o.w36.pine.duisong": 0,
+            "o.w36.pine.turnin": 0
+          }
+        }
+      },
+      {
+        "key": "street",
+        "s": 1897,
+        "prompt": {
+          "id": "int.w36.side.street.take",
+          "available": "true",
+          "hidden": false
+        },
+        "quest": {
+          "status": "active",
+          "stage": 1,
+          "objectives": {
+            "o.w36.street.take": 1,
+            "o.w36.street.xiangpu": 0,
+            "o.w36.street.chasi": 0,
+            "o.w36.street.denglong": 0,
+            "o.w36.street.turnin": 0
+          }
+        }
+      },
+      {
+        "key": "photo",
+        "s": 9530,
+        "prompt": {
+          "id": "int.w36.side.photo.take",
+          "available": "true",
+          "hidden": false
+        },
+        "quest": {
+          "status": "active",
+          "stage": 1,
+          "objectives": {
+            "o.w36.photo.take": 1,
+            "o.w36.photo.wuyue": 0,
+            "o.w36.photo.yuhuang": 0,
+            "o.w36.photo.riguan": 0,
+            "o.w36.photo.turnin": 0
+          }
+        }
+      }
+    ],
+    "afterAllTakes": {
+      "w36.side.bell": "completed:2",
+      "w36.side.songshi": "active:1",
+      "w36.side.sunrise": "active:1",
+      "w36.side.spring": "active:1",
+      "w36.side.poem": "active:1",
+      "w36.side.pine": "active:1",
+      "w36.side.street": "active:1",
+      "w36.side.photo": "active:1"
+    },
+    "tracker": [
+      "dmain.ch1.shanlu",
+      "w36.side.songshi",
+      "w36.side.sunrise",
+      "w36.side.spring",
+      "w36.side.poem",
+      "w36.side.pine",
+      "w36.side.street",
+      "w36.side.photo",
+      "w36.side.bell"
+    ],
+    "finalW36": {
+      "w36.side.bell": "completed:2",
+      "w36.side.songshi": "active:1",
+      "w36.side.sunrise": "completed:2",
+      "w36.side.spring": "active:1",
+      "w36.side.poem": "active:1",
+      "w36.side.pine": "active:1",
+      "w36.side.street": "active:1",
+      "w36.side.photo": "completed:2"
+    },
+    "finalW36State": {
+      "inventory": [
+        "item.w36.bell_card",
+        "item.w36.photo_postcard",
+        "item.w36.sunrise_postcard"
+      ],
+      "codex": 3,
+      "w36codex": 3
+    },
+    "reload": {
+      "mode": "dmain",
+      "quests": {
+        "w36.side.bell": "completed:2",
+        "w36.side.songshi": "active:1",
+        "w36.side.sunrise": "completed:2",
+        "w36.side.spring": "active:1",
+        "w36.side.poem": "active:1",
+        "w36.side.pine": "active:1",
+        "w36.side.street": "active:1",
+        "w36.side.photo": "completed:2"
+      },
+      "journalW36": 8
+    },
+    "streetQuestIds": [
+      "cslice.main.first_seal",
+      "cslice.side.tea",
+      "cslice.side.market",
+      "w37.side.inners"
+    ],
+    "streetSide": [
+      "cslice.side.tea",
+      "cslice.side.market",
+      "w37.side.inners"
+    ],
+    "distinctSideQuests": [
+      "cslice.side.market",
+      "cslice.side.tea",
+      "w36.side.bell",
+      "w36.side.photo",
+      "w36.side.pine",
+      "w36.side.poem",
+      "w36.side.songshi",
+      "w36.side.spring",
+      "w36.side.street",
+      "w36.side.sunrise",
+      "w37.side.inners"
+    ]
+  },
+  "passed": 75,
+  "failed": 0,
+  "fatal": null,
+  "consoleErrors": [],
+  "pageErrors": [],
+  "ok": true,
+  "finishedAt": "2026-12-22T10:50:45.390Z"
+}

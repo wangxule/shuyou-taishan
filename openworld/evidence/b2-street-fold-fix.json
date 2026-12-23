@@ -1,0 +1,243 @@
+{
+  "schemaVersion": "b2-street-fold-fix-1",
+  "task": "task-49",
+  "generatedAt": "2026-12-19T14:15:00.057Z",
+  "title": "Q05-G1b street ramp ground fold — source-level fix (local tangent-field smoothing, tx/tz only) before Q05-G1a / Q09-R1 waiver closure",
+  "worldBefore": {
+    "contentHash": "3671fb4bea54fc51",
+    "sha256": "36a11d663dd115fd79cc30df1f27e2d872e009063bf39937443e5d04836dfa19",
+    "bytes": 393853,
+    "collisionBytes": 1539899
+  },
+  "worldAfter": {
+    "contentHash": "9ee23d194051617a",
+    "sha256": "0d5973f9e5402e1447d25f209e8d5be520744d6c7c5a5769001dbc750ff29344",
+    "bytes": 396418,
+    "collisionBytes": 1540628
+  },
+  "controllerNote": "PlayerController keepContactTolerance 0.12 unchanged from task-48; the street fix only rewrites tx,tz inside two street lane windows.",
+  "whyItWasNeeded": "task-47 fixed only the 11 stairs docs; street docs were byte-identical 9459->3671. Independent quadDist reclassify of 3671: street 109 hits = selfLocal 50 + fold 59 (quadDist 2:43, 3:16; 5 clusters street-b 1797.85-1798.6 / 1800.85-1802.6 / 1804.35-1805.6 / 1807.35-1808.6, street-c 1873.35-1873.6; clearance 0.021-0.125 m). B2-residual-disposition §2.4 Q05-G1b = must fix, not waive. The task-47 caveat \"484 all quadDist<=1\" had only checked stairs.",
+  "change": {
+    "designPath": "world-src/collision-design/street-fold-mitigation.json",
+    "decisionId": "b2-street-fold-mitigation-candidate",
+    "revision": "Q05-G1b-street",
+    "decisionPath": "world-src/decisions/b2-collision.json",
+    "bakeFunction": "scripts/collision-proxy-bake.mjs applyStreetFoldMitigation() called from buildStreetProxyDocs() after lane.points validation, before cell ramp rows are built",
+    "inputLedger": "scripts/build-world.mjs b2InputRels includes world-src/collision-design/street-fold-mitigation.json",
+    "algorithm": "for each street lane point index i inside a window: (tx_i,tz_i)=normalize(x[i+k]-x[i-k], z[i+k]-z[i-k]), k=10, 6 dp; x,y,z,s,lats,dys,row count untouched (asserted)",
+    "windows": [
+      {
+        "cellId": "street-b",
+        "fromS": 1790.6,
+        "toS": 1820.6,
+        "rowCount": 31,
+        "k": 10,
+        "role": "covers street-b fold clusters 1797.85–1798.6, 1800.85–1802.6, 1804.35–1805.6, 1807.35–1808.6 (59 hits / 56 of them; max quadDist 3)"
+      },
+      {
+        "cellId": "street-c",
+        "fromS": 1864.6,
+        "toS": 1884.6,
+        "rowCount": 21,
+        "k": 10,
+        "role": "covers street-c fold cluster 1873.35–1873.6 (3 hits, quadDist 2) around the 64° hairpin entry at 1874.6"
+      }
+    ],
+    "affectedCells": [
+      "street-b",
+      "street-c"
+    ],
+    "decisionIds": {
+      "street-b": [
+        "b2-street-fold-mitigation-candidate"
+      ],
+      "street-c": [
+        "b2-street-fold-mitigation-candidate",
+        "b2-street-tail-extension-candidate",
+        "hairpin-chord-candidate"
+      ]
+    },
+    "tangentStats": {
+      "maxTangentChangeDeg": 72.28,
+      "maxTangentChangeAtS": 1800.6,
+      "maxAdjacentTangentTurnAfterDeg": 5.24,
+      "changedLanePoints": 52,
+      "totalLanePoints": 246
+    }
+  },
+  "analyticQ05Street": {
+    "before": {
+      "hits": 109,
+      "local": 50,
+      "fold": 59
+    },
+    "after": {
+      "hits": 0,
+      "local": 0,
+      "fold": 0
+    }
+  },
+  "havokQ05": {
+    "before": {
+      "total": 484,
+      "byRoute": {
+        "street": 109,
+        "stairs": 53,
+        "full": 322
+      },
+      "streetClassesLegacy": {
+        "sameStation": 6,
+        "localFold": 103,
+        "farGround": 0,
+        "unknown": 0
+      }
+    },
+    "after": {
+      "total": 375,
+      "byRoute": {
+        "street": 0,
+        "stairs": 53,
+        "full": 322
+      },
+      "groundQuadClasses": {
+        "selfLocal": 375,
+        "fold": 0,
+        "farRamp": 0,
+        "unknown": 0
+      },
+      "groundCrossCellOverlapHits": 8,
+      "quadDistHistogram": {
+        "0": 344,
+        "1": 30,
+        "-1": 1
+      }
+    },
+    "note": "after: street hits 0 (6,860 samples); stairs 53 + full 322 are Q05-G1a self-local (quadDist<=1), 8 full hits are cross-cell overlap covering-ramp duplicates. Q-05 literal boundaryPass=false (hits=375) -> Q05-G1a waiver."
+  },
+  "unaffected": {
+    "q04": {
+      "pass": true,
+      "seamMaxDeltaY": [
+        0,
+        0,
+        1.1254996934439987e-10
+      ]
+    },
+    "q06": {
+      "pass": true,
+      "measured": [
+        {
+          "id": "yitianmen-fang",
+          "minClearHeightM": 2.8,
+          "minUsableWidthM": 3.65
+        },
+        {
+          "id": "kongzi-denglinchu-fang",
+          "minClearHeightM": 3.1,
+          "minUsableWidthM": 4.1
+        },
+        {
+          "id": "tianjie-fang",
+          "minClearHeightM": 2.8,
+          "minUsableWidthM": 3.5
+        },
+        {
+          "id": "hongmen-arch",
+          "minClearHeightM": 2.6,
+          "minUsableWidthM": 3.95
+        }
+      ]
+    },
+    "q07": {
+      "pass": true,
+      "violations": 0
+    },
+    "q08": true,
+    "f07": true,
+    "q10": true
+  },
+  "q09Effect": {
+    "literalPassCount": [
+      13,
+      13
+    ],
+    "reasonsBefore": {
+      "reverse_grounded_below_0.99": 74,
+      "down_grounded_below_0.95": 3,
+      "up_not_reached": 1,
+      "up_stuck": 1
+    },
+    "reasonsAfter": {
+      "reverse_grounded_below_0.99": 74,
+      "down_grounded_below_0.95": 3
+    },
+    "streetReverseGroundedRatio": [
+      0.6756,
+      0.6667
+    ],
+    "streetForwardGroundedRatio": 1,
+    "streetMaxCrossSeamDeltaY": 0.0054,
+    "note": "street reverse grounded 0.6756 -> 0.6667 (ramp triangulation changed, centreline xz unchanged); still <0.99 and waived by Q09-R1. forward stays 1.0; cross-seam dY<=0.0054; stairs/full unchanged."
+  },
+  "determinism": {
+    "stagedShaRun1": "0d5973f9e5402e1447d25f209e8d5be520744d6c7c5a5769001dbc750ff29344",
+    "stagedShaRun2": "0d5973f9e5402e1447d25f209e8d5be520744d6c7c5a5769001dbc750ff29344",
+    "docsEqual": true,
+    "docDiffs": [],
+    "changedDocsVs3671": [
+      "street-b.collider-proxy.json",
+      "street-c.collider-proxy.json"
+    ],
+    "unchangedDocsVs3671": 78,
+    "canonicalUnchanged": true,
+    "canonicalSha": "4a950e86d247a7c87d183e55d5c6096670b898f8141cda585ef0e4727fb8bd84"
+  },
+  "validation": {
+    "ok": true,
+    "worldContentHash": "9ee23d194051617a",
+    "errors": 0,
+    "warnings": 0
+  },
+  "artifacts": [
+    {
+      "path": "evidence/b2-qa-closure.json",
+      "bytes": 15548,
+      "sha256": "756b226259bfb63b679ff2848f25180e46ed8afa88cd83872e22ac6422703660"
+    },
+    {
+      "path": "evidence/b2-street-fold-determinism.json",
+      "bytes": 18909,
+      "sha256": "d554fbf58fa1cd6177d75881800f89c33a709a002c4206b2274d4ac08bee1d06"
+    },
+    {
+      "path": "evidence/b2-w1-determinism.json",
+      "bytes": 1614,
+      "sha256": "a694e9292310a2175def228587ebccae6f654d05e65387e8ab2c7650cf1e1bf5"
+    },
+    {
+      "path": "evidence/b2-collider-qa.json",
+      "bytes": 604798,
+      "sha256": "9119311050cb346038ce5f67b446fba0aed7de7eac05e3b26cca7a5ebda8a846"
+    },
+    {
+      "path": "evidence/b2-collider-physics.json",
+      "bytes": 250820,
+      "sha256": "052ae4ed97464fc03785c65f3cdc3f9b2cd999bf5cf1e9e1c45beb94e3c12f50"
+    },
+    {
+      "path": "evidence/b2-collider-validation.json",
+      "bytes": 72217,
+      "sha256": "b5ea369a7dd8d2f9c4b81e475f498a9926552f3aff584bef127d118569902a6d"
+    },
+    {
+      "path": "world-src/collision-design/street-fold-mitigation.json",
+      "bytes": 3811,
+      "sha256": "96927ed353d40dee4bdfc161066289f465c16221b0ff9ddafb0a6e0c1201c8f9"
+    },
+    {
+      "path": "world-src/decisions/b2-collision.json",
+      "bytes": 10372,
+      "sha256": "3770af2ba70167a10f4b7b56865a9bb8286893e949d67540e078a90923efe315"
+    }
+  ]
+}

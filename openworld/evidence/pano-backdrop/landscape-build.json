@@ -1,0 +1,730 @@
+{
+ "generatedAt": "2026-12-21T04:49:03.539Z",
+ "manifest": "public/data/landscape/landscape.json",
+ "terrain": {
+  "high": {
+   "cols": 162,
+   "rows": 302,
+   "vertexCount": 85544,
+   "triangleCount": 165670,
+   "heightMin": 120.49,
+   "heightMax": 1532.85
+  },
+  "standard": {
+   "cols": 146,
+   "rows": 289,
+   "vertexCount": 78814,
+   "triangleCount": 152268,
+   "heightMin": 120.69,
+   "heightMax": 1532.85
+  }
+ },
+ "textures": {
+  "satellite-2048.jpg": 1140042,
+  "satellite-1024.jpg": 271004
+ },
+ "vegetation": {
+  "totals": {
+   "pine": 886,
+   "broadleaf": 458,
+   "cypress": 50,
+   "shrub": 1791,
+   "grass": 3304,
+   "rock": 499,
+   "lantern": 63
+  },
+  "perZone": [
+   {
+    "id": "vz-0",
+    "total": 412,
+    "counts": {
+     "broadleaf": 37,
+     "cypress": 2,
+     "grass": 219,
+     "lantern": 5,
+     "pine": 29,
+     "rock": 33,
+     "shrub": 87
+    }
+   },
+   {
+    "id": "vz-1",
+    "total": 1032,
+    "counts": {
+     "broadleaf": 74,
+     "cypress": 9,
+     "grass": 491,
+     "lantern": 8,
+     "pine": 99,
+     "rock": 47,
+     "shrub": 304
+    }
+   },
+   {
+    "id": "vz-2",
+    "total": 1184,
+    "counts": {
+     "broadleaf": 100,
+     "cypress": 3,
+     "grass": 548,
+     "lantern": 10,
+     "pine": 152,
+     "rock": 67,
+     "shrub": 304
+    }
+   },
+   {
+    "id": "vz-3",
+    "total": 1230,
+    "counts": {
+     "broadleaf": 71,
+     "cypress": 3,
+     "grass": 612,
+     "lantern": 11,
+     "pine": 138,
+     "rock": 84,
+     "shrub": 311
+    }
+   },
+   {
+    "id": "vz-4",
+    "total": 1148,
+    "counts": {
+     "broadleaf": 85,
+     "cypress": 7,
+     "grass": 521,
+     "lantern": 10,
+     "pine": 157,
+     "rock": 92,
+     "shrub": 276
+    }
+   },
+   {
+    "id": "vz-5",
+    "total": 1253,
+    "counts": {
+     "broadleaf": 72,
+     "cypress": 15,
+     "grass": 551,
+     "lantern": 11,
+     "pine": 192,
+     "rock": 87,
+     "shrub": 325
+    }
+   },
+   {
+    "id": "vz-6",
+    "total": 557,
+    "counts": {
+     "broadleaf": 16,
+     "cypress": 5,
+     "grass": 270,
+     "lantern": 4,
+     "pine": 84,
+     "rock": 50,
+     "shrub": 128
+    }
+   },
+   {
+    "id": "vz-7",
+    "total": 235,
+    "counts": {
+     "broadleaf": 3,
+     "cypress": 6,
+     "grass": 92,
+     "lantern": 4,
+     "pine": 35,
+     "rock": 39,
+     "shrub": 56
+    }
+   }
+  ],
+  "attempts": {
+   "pine": 5196,
+   "broadleaf": 3654,
+   "shrub": 7314,
+   "grass": 8230,
+   "rock": 3186,
+   "lantern": 88
+  },
+  "accepted": {
+   "pine": 901,
+   "broadleaf": 479,
+   "cypress": 54,
+   "shrub": 1877,
+   "grass": 3486,
+   "rock": 524,
+   "lantern": 67
+  },
+  "rules": {
+   "seed": "mulberry32(0x5a17a9c3)",
+   "corridorClearHalfWidthM": 7.4,
+   "landmarkExclusionPadM": 2.5,
+   "note": "pure visual: no collision bodies; corridor starts at |lateral| >= 7.4 m (paving edge ~7.2 m)",
+   "cityStreetExclusion": {
+    "fromS": 298,
+    "toS": 646,
+    "clearLateralM": 24,
+    "note": "build-landscape.mjs drops roadside vegetation inside |lateral|<24 m for s298–646 so shops replace grass/trees",
+    "removed": 218
+   },
+   "streetCExclusion": {
+    "fromS": 1723,
+    "toS": 1842,
+    "clearLateralM": 20,
+    "note": "W26 streetC corridor: drop roadside vegetation inside the rebuilt shop street (W23 profile; re-bake landscape with this window)",
+    "removed": 119
+   }
+  },
+  "cityStreetRemoved": 218,
+  "streetCRemoved": 119
+ },
+ "sizes": {
+  "terrainHigh": 924526,
+  "terrainStandard": 879700,
+  "vegetationZones": [
+   20448,
+   53825,
+   61815,
+   64447,
+   61005,
+   66780,
+   30222,
+   12754
+  ]
+ },
+ "sources": {
+  "heightmap": {
+   "path": "../public/v2/terrain/heightmap.bin",
+   "bytes": 524288,
+   "sha256": "f1ff560bf2db9a075e3b194c0c20c9a71ea310126bebdf734797bff9d75167dc"
+  },
+  "terrainCorners": {
+   "path": "../public/v2/data/geo/terrain-corners.json",
+   "sha256": "f822dd2c65ea48407a068c4a421fc39ca06d0cc19b7fe03d39812144e393bfeb"
+  },
+  "satelliteHd": {
+   "path": "../public/media/terrain/satellite-hd.jpg",
+   "bytes": 3477174,
+   "sha256": "61fdf952eb8750c8ff7a8d9cdb1aa1cc890ba5938906d8286c3710c7317ec6ff"
+  },
+  "fullProfile": {
+   "path": "public/data/generated/full-profile.json",
+   "bytes": 3712988,
+   "sha256": "2ad6f730da7c47acd60d9c71b2e78f45b7c91f717ffee3d4204a6ef395ac59cd"
+  },
+  "worldV3": {
+   "path": "public/data/world.v3.json",
+   "bytes": 1046123,
+   "sha256": "4439b035c9ad55bedba0529b49b4a2f5f5c3ae3f3d30304b18182fa03b573041"
+  }
+ },
+ "terrainFusion": {
+  "schemaVersion": "taishan-terrain-fusion-1",
+  "generatedAt": "2026-12-21T04:49:01.892Z",
+  "generator": "scripts/build-landscape.mjs + scripts/terrain-fusion-lib.mjs",
+  "params": {
+   "dropM": 1.15,
+   "transitionM": 24,
+   "erosionMarginM": 0.18,
+   "maxErosionIters": 18,
+   "sampleStepM": 1.6
+  },
+  "clusters": [
+   {
+    "key": "daizongfang",
+    "members": [
+     "daizongfang"
+    ],
+    "rect": [
+     -32.58,
+     14.57,
+     -663.95,
+     -577.24
+    ],
+    "grid": [
+     25,
+     45
+    ],
+    "cellM": [
+     1.965,
+     1.971
+    ]
+   },
+   {
+    "key": "guandimiao",
+    "members": [
+     "guandimiao"
+    ],
+    "rect": [
+     -221.29,
+     -178.72,
+     -1613.37,
+     -1524.6
+    ],
+    "grid": [
+     23,
+     46
+    ],
+    "cellM": [
+     1.935,
+     1.973
+    ]
+   },
+   {
+    "key": "yitianmen+hongmengong",
+    "members": [
+     "yitianmen",
+     "hongmengong"
+    ],
+    "rect": [
+     -283.916,
+     -219.46,
+     -1824.051,
+     -1735.95
+    ],
+    "grid": [
+     34,
+     46
+    ],
+    "cellM": [
+     1.953,
+     1.958
+    ]
+   },
+   {
+    "key": "wanxianlou",
+    "members": [
+     "wanxianlou"
+    ],
+    "rect": [
+     -419.33,
+     -368.73,
+     -2189.383,
+     -2101.82
+    ],
+    "grid": [
+     27,
+     45
+    ],
+    "cellM": [
+     1.946,
+     1.99
+    ]
+   },
+   {
+    "key": "doumugong",
+    "members": [
+     "doumugong"
+    ],
+    "rect": [
+     -775.156,
+     -717.81,
+     -2961.465,
+     -2875.53
+    ],
+    "grid": [
+     30,
+     44
+    ],
+    "cellM": [
+     1.977,
+     1.998
+    ]
+   },
+   {
+    "key": "jingshiyu",
+    "members": [
+     "jingshiyu"
+    ],
+    "rect": [
+     -676.422,
+     -600.218,
+     -3420.118,
+     -3354.082
+    ],
+    "grid": [
+     40,
+     35
+    ],
+    "cellM": [
+     1.954,
+     1.942
+    ]
+   },
+   {
+    "key": "hutian",
+    "members": [
+     "hutian"
+    ],
+    "rect": [
+     -1422.018,
+     -1357.49,
+     -4442.272,
+     -4359.95
+    ],
+    "grid": [
+     34,
+     43
+    ],
+    "cellM": [
+     1.955,
+     1.96
+    ]
+   },
+   {
+    "key": "huimaling",
+    "members": [
+     "huimaling"
+    ],
+    "rect": [
+     -1560.168,
+     -1449.42,
+     -4571.576,
+     -4464.074
+    ],
+    "grid": [
+     46,
+     45
+    ],
+    "cellM": [
+     2.461,
+     2.443
+    ]
+   },
+   {
+    "key": "zhongtianmen",
+    "members": [
+     "zhongtianmen"
+    ],
+    "rect": [
+     -1486.332,
+     -1407.33,
+     -4912.812,
+     -4855.275
+    ],
+    "grid": [
+     41,
+     30
+    ],
+    "cellM": [
+     1.975,
+     1.984
+    ]
+   },
+   {
+    "key": "kuaihuosanli",
+    "members": [
+     "kuaihuosanli"
+    ],
+    "rect": [
+     -1555.06,
+     -1442.486,
+     -5361.868,
+     -5204.532
+    ],
+    "grid": [
+     36,
+     50
+    ],
+    "cellM": [
+     3.216,
+     3.211
+    ]
+   },
+   {
+    "key": "yunbuqiao+wudafusong",
+    "members": [
+     "yunbuqiao",
+     "wudafusong"
+    ],
+    "rect": [
+     -1643.305,
+     -1567.12,
+     -5757.374,
+     -5639.05
+    ],
+    "grid": [
+     35,
+     54
+    ],
+    "cellM": [
+     2.241,
+     2.233
+    ]
+   },
+   {
+    "key": "wangrensong+chaoyangdong",
+    "members": [
+     "wangrensong",
+     "chaoyangdong"
+    ],
+    "rect": [
+     -1763.898,
+     -1652.42,
+     -5811.957,
+     -5719.916
+    ],
+    "grid": [
+     46,
+     38
+    ],
+    "cellM": [
+     2.477,
+     2.488
+    ]
+   },
+   {
+    "key": "duisongshan",
+    "members": [
+     "duisongshan"
+    ],
+    "rect": [
+     -1959.71,
+     -1818.614,
+     -6195.238,
+     -6074.82
+    ],
+    "grid": [
+     49,
+     42
+    ],
+    "cellM": [
+     2.94,
+     2.937
+    ]
+   },
+   {
+    "key": "shibapan",
+    "members": [
+     "shibapan"
+    ],
+    "rect": [
+     -2177.45,
+     -2113.21,
+     -6433.13,
+     -6351.75
+    ],
+    "grid": [
+     34,
+     42
+    ],
+    "cellM": [
+     1.947,
+     1.985
+    ]
+   },
+   {
+    "key": "shengxianfang",
+    "members": [
+     "shengxianfang"
+    ],
+    "rect": [
+     -2301.856,
+     -2235.138,
+     -6687.252,
+     -6605.04
+    ],
+    "grid": [
+     35,
+     43
+    ],
+    "cellM": [
+     1.962,
+     1.957
+    ]
+   },
+   {
+    "key": "nantianmen",
+    "members": [
+     "nantianmen"
+    ],
+    "rect": [
+     -2385.192,
+     -2320.122,
+     -6808.031,
+     -6726.407
+    ],
+    "grid": [
+     34,
+     42
+    ],
+    "cellM": [
+     1.972,
+     1.991
+    ]
+   },
+   {
+    "key": "tianjie",
+    "members": [
+     "tianjie"
+    ],
+    "rect": [
+     -2202.53,
+     -2122.486,
+     -6772.885,
+     -6719.04
+    ],
+    "grid": [
+     42,
+     28
+    ],
+    "cellM": [
+     1.952,
+     1.994
+    ]
+   },
+   {
+    "key": "bixiaci+tangmoya",
+    "members": [
+     "bixiaci",
+     "tangmoya"
+    ],
+    "rect": [
+     -1956.526,
+     -1859.734,
+     -6828.283,
+     -6690.712
+    ],
+    "grid": [
+     37,
+     52
+    ],
+    "cellM": [
+     2.689,
+     2.697
+    ]
+   },
+   {
+    "key": "wuyueduzun+yuhuangding",
+    "members": [
+     "wuyueduzun",
+     "yuhuangding"
+    ],
+    "rect": [
+     -1966.97,
+     -1862.911,
+     -6967.683,
+     -6884.063
+    ],
+    "grid": [
+     48,
+     39
+    ],
+    "cellM": [
+     2.214,
+     2.201
+    ]
+   },
+   {
+    "key": "riguanfeng",
+    "members": [
+     "riguanfeng"
+    ],
+    "rect": [
+     -1740.67,
+     -1677.66,
+     -6849.52,
+     -6805.44
+    ],
+    "grid": [
+     33,
+     24
+    ],
+    "cellM": [
+     1.969,
+     1.917
+    ]
+   }
+  ],
+  "high": {
+   "schemaVersion": "taishan-terrain-fusion-1",
+   "benchCount": 20,
+   "benchVertexCount": 30065,
+   "benchTriangleCount": 57046,
+   "changedMainVertices": 206,
+   "changedZoneVertices": 3108,
+   "minDeltaM": -82.683,
+   "maxDeltaM": 0,
+   "erosionIters": 1,
+   "residualViolationM": null,
+   "beforeHeightMin": 120.49,
+   "beforeHeightMax": 1532.85,
+   "heightMin": 120.49,
+   "heightMax": 1532.85,
+   "params": {
+    "dropM": 1.15,
+    "transitionM": 24,
+    "erosionMarginM": 0.18,
+    "maxErosionIters": 18,
+    "sampleStepM": 1.6
+   }
+  },
+  "standard": {
+   "schemaVersion": "taishan-terrain-fusion-1",
+   "benchCount": 20,
+   "benchVertexCount": 30065,
+   "benchTriangleCount": 57046,
+   "changedMainVertices": 206,
+   "changedZoneVertices": 3108,
+   "minDeltaM": -82.683,
+   "maxDeltaM": 0,
+   "erosionIters": 1,
+   "residualViolationM": null,
+   "beforeHeightMin": 120.69,
+   "beforeHeightMax": 1532.85,
+   "heightMin": 120.69,
+   "heightMax": 1532.85,
+   "params": {
+    "dropM": 1.15,
+    "transitionM": 24,
+    "erosionMarginM": 0.18,
+    "maxErosionIters": 18,
+    "sampleStepM": 1.6
+   }
+  },
+  "routeClearance": {
+   "note": "W23 stair profile: lower ONLY terrain triangles where samples at |lat|<=3 exceed routeY - 0.15 (surgical; no broad minY cap).",
+   "high": {
+    "samples": 77861,
+    "iters": 1,
+    "residualViolations": 0,
+    "residualWorstM": null,
+    "loweredVerts": 8,
+    "tol": -0.15,
+    "lats": [
+     0,
+     1,
+     -1,
+     2,
+     -2,
+     3,
+     -3
+    ],
+    "step": 2,
+    "heightMin": 120.49,
+    "heightMax": 1532.85
+   },
+   "standard": {
+    "samples": 77861,
+    "iters": 1,
+    "residualViolations": 0,
+    "residualWorstM": null,
+    "loweredVerts": 8,
+    "tol": -0.15,
+    "lats": [
+     0,
+     1,
+     -1,
+     2,
+     -2,
+     3,
+     -3
+    ],
+    "step": 2,
+    "heightMin": 120.69,
+    "heightMax": 1532.85
+   }
+  }
+ }
+}

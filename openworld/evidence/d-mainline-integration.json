@@ -1,0 +1,1410 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-22T11:54:35.607Z",
+  "task": "task-78",
+  "by": "d-mainline-integrate",
+  "ok": true,
+  "appWired": true,
+  "mode": "dmain-full",
+  "modeName": "D 主线 · 一日登顶（全路线，可选）",
+  "url": "?zone=full&mainline=1",
+  "urlAliases": [
+    "?zone=full&gameplay=dmain",
+    "?zone=full&mainline=true",
+    "?zone=full&mainline=dmain"
+  ],
+  "defaultOff": true,
+  "defaultBehavior": "street (default) = C vertical slice unchanged; stairs = no gameplay; plain ?zone=full = QA probe, no gameplay controller (verified by e2e optin.plainFullRouteHasNoGameplay).",
+  "designLevel": true,
+  "worldContentHash": "4997064cd74b8e0d",
+  "snapshots": {
+    "worldContentHash": "4997064cd74b8e0d",
+    "worldV2Sha256": "e3bb50e0d4cd00361419b9d9ebe7bcccb50e6115d10815655b8cf6140a5846a3",
+    "fullProfileSha256": "2ad6f730da7c47acd60d9c71b2e78f45b7c91f717ffee3d4204a6ef395ac59cd",
+    "routeStationsSha256": "aa92bee9366293ccf8a163ec72b800a8fe55f044e7da89fa262ea9c2fa645bce"
+  },
+  "sAxis": {
+    "name": "full route arc-length s",
+    "sMin": 0,
+    "sMax": 9869.632718558894,
+    "anchors": "d-mainline.content.json stamps/interactions/regions s mirror world-src/route-stations.json stations[].s (<= 0.0015 m; not sNearestCurrent)",
+    "e2eTeleport": "window.__openworld.teleportAtS(station.s) uses the real full-route guide; 26/26 station teleports landed within 1.5 m of the station s after physics settle (see e2e samples.milestones[].sAfter)"
+  },
+  "appWiring": {
+    "entry": "src/game/app.ts initGameplay(): zoneId === \"full\" && mainlineRequested -> GameplayController({ content: D_MAINLINE_CONTENT, initialS: this.lastS, npcScheduleBook: [] })",
+    "queryFlag": "mainline=1|true|dmain or gameplay=dmain (only honoured when zone=full)",
+    "debugMode": "window.__openworld.gameplay().mode === \"dmain\" (cslice for street; null when no gameplay mounted)",
+    "titleUi": "#zone-link-mainline \"一日登顶（全路线主线）\" + mainline copy in applyZoneCopy()/GameplayUi options.contentId",
+    "savedState": "same-route (routeId === \"full\") GameplayState/timeWeather/npcSchedule restored through the existing SaveService path; gameplaySave() then reload resumes at ch2 stage 0 after the ch1 boundary (e2e reload.*).",
+    "untouchedDefaults": "C street slice initGameplay branch unchanged; no new imports on the street path except the D JSON static import; simulate() unchanged; no world/route data edits.",
+    "ledgerAmendment": {
+      "field": "evidence/b1-arc-reparam.json inputs.final.appTsSha256",
+      "old": "91ba78a9ba77cce49b9833989356697f779c4f5af04bad90f07dc1165140b22c",
+      "new": "4e5b218da13a2174987d01994511429920d970a21d813bd32f1cc796d6c22de1",
+      "archive": "evidence/b1-arc-reparam.s13-dmainline-archive.json",
+      "amendment": "dMainlineIntegration",
+      "note": "app.ts-only S13 hash amendment; world/geometry/walk evidence byte-identical; evidence.snapshotChain 18/18, B1 gate 29/29 PASS restored."
+    },
+    "rebuiltAfter": "npm run b6:gate refreshed evidence/b6-b-gate-report.json snapshot (02:15Z); waiver-aware PASS unchanged (24 PASS + 5 waived NOT_DONE + 4 ADVISORY)."
+  },
+  "tests": {
+    "typecheck": {
+      "command": "npm run typecheck",
+      "exit": 0,
+      "log": "evidence/d-mainline-final-typecheck.log"
+    },
+    "unit": {
+      "command": "npm run test:unit",
+      "total": 1146,
+      "pass": 1138,
+      "fail": 0,
+      "log": "evidence/d-mainline-final-unit.log",
+      "baselineLog": "evidence/d-mainline-unit-baseline.log"
+    },
+    "cSliceE2e": {
+      "command": "node tests/c-slice-e2e.mjs (OPENWORLD_URL=http://127.0.0.1:4180)",
+      "total": 309,
+      "pass": 309,
+      "fail": 0,
+      "ok": true,
+      "generatedAt": "2026-12-22T11:50:57.096Z",
+      "json": "evidence/c-slice-e2e.json",
+      "log": "evidence/d-mainline-final-c-slice-e2e.log"
+    },
+    "b1Gate": {
+      "command": "npm run check:b1",
+      "verdict": "PASS",
+      "total": 29,
+      "pass": 29,
+      "fail": 0,
+      "notDone": 0,
+      "generatedAt": "2026-12-22T11:53:22.570Z",
+      "report": "evidence/b1-gate-report.json",
+      "log": "evidence/d-mainline-final-b1.log"
+    },
+    "b6Gate": {
+      "command": "npm run b6:gate",
+      "verdict": "PASS",
+      "waiverAware": true,
+      "literalVerdict": "NOT_PASS",
+      "total": 33,
+      "pass": 24,
+      "notDone": 5,
+      "waived": 5,
+      "advisory": 4,
+      "generatedAt": "2026-12-22T11:54:35.492Z",
+      "report": "evidence/b6-b-gate-report.json",
+      "log": "evidence/d-mainline-final-b6-gate.log",
+      "note": "run to refresh the B6 snapshot after the app.ts hash amendment; B1/B6 routes unchanged."
+    },
+    "dMainlineE2e": {
+      "command": "node tests/d-mainline-e2e.mjs (OPENWORLD_URL=http://127.0.0.1:4180)",
+      "ok": true,
+      "total": 502,
+      "pass": 502,
+      "fail": 0,
+      "generatedAt": "2026-12-22T11:52:12.549Z",
+      "json": "evidence/d-mainline-e2e.json",
+      "milestones": 26,
+      "url": "?zone=full&mainline=1&quality=standard",
+      "repeatability": {
+        "consecutivePassRuns": 5,
+        "runs": [
+          "run6",
+          "run7",
+          "run8",
+          "run9",
+          "run10"
+        ],
+        "note": "runs 1..5 (before the reading-beat fix) hit a pointerlockchange race after reload at hongmengong: screen=paused; added a 180 ms reading beat after each dialogue opens; runs 6..10 all 450/450 PASS."
+      }
+    }
+  },
+  "evidence": {
+    "e2e": "evidence/d-mainline-e2e.json",
+    "e2eScreenshots": [
+      "evidence/d-mainline-title.png",
+      "evidence/d-mainline-start.png",
+      "evidence/d-mainline-dialogue.png",
+      "evidence/d-mainline-complete.png",
+      "evidence/d-mainline-journal.png",
+      "evidence/d-mainline-map.png"
+    ],
+    "integration": "evidence/d-mainline-integration.json",
+    "doc": "docs/plans/D-mainline-integration.md"
+  },
+  "e2eCoverage": {
+    "boot": "4 quests / 26 stamps / route-stations s mirror (<=0.0015 m) / mainline copy + link / 26-station map / no audio before gesture",
+    "gate": "teleport daizongfang s at stage 0 -> prompt int.d.daizongfang.seal blocked (conditions), G -> hint toast, stamps 0, stage 0 unchanged",
+    "milestones": [
+      {
+        "order": 1,
+        "id": "daimiao",
+        "s": 0,
+        "promptIds": [
+          "int.d.daimiao.seal",
+          "int.d.daimiao.stop",
+          "int.d.daimiao.talk"
+        ],
+        "stampCount": 1,
+        "stage": 0,
+        "questStatus": "active",
+        "stageAfter": 1
+      },
+      {
+        "order": 2,
+        "id": "daizongfang",
+        "s": 665.089259,
+        "promptIds": [
+          "int.d.daizongfang.seal",
+          "int.d.daizongfang.stop"
+        ],
+        "stampCount": 2,
+        "stage": 1,
+        "questStatus": "active",
+        "stageAfter": 2
+      },
+      {
+        "order": 3,
+        "id": "guandimiao",
+        "s": 1649.246776,
+        "promptIds": [
+          "int.d.guandimiao.seal",
+          "int.d.guandimiao.stop"
+        ],
+        "stampCount": 3,
+        "stage": 2,
+        "questStatus": "active",
+        "stageAfter": 3
+      },
+      {
+        "order": 4,
+        "id": "yitianmen",
+        "s": 1868.781819,
+        "promptIds": [
+          "int.d.yitianmen.seal",
+          "int.d.yitianmen.stop"
+        ],
+        "stampCount": 4,
+        "stage": 3,
+        "questStatus": "completed",
+        "stageAfter": 3
+      },
+      {
+        "order": 5,
+        "id": "hongmengong",
+        "s": 1874.418792,
+        "promptIds": [
+          "int.d.hongmengong.seal",
+          "int.d.hongmengong.stop"
+        ],
+        "stampCount": 5,
+        "stage": 0,
+        "questStatus": "active",
+        "stageAfter": 1
+      },
+      {
+        "order": 6,
+        "id": "wanxianlou",
+        "s": 2271.097984,
+        "promptIds": [
+          "int.d.wanxianlou.seal",
+          "int.d.wanxianlou.stop"
+        ],
+        "stampCount": 6,
+        "stage": 1,
+        "questStatus": "active",
+        "stageAfter": 2
+      },
+      {
+        "order": 7,
+        "id": "doumugong",
+        "s": 3147.055721,
+        "promptIds": [
+          "int.d.doumugong.seal",
+          "int.d.doumugong.stop"
+        ],
+        "stampCount": 7,
+        "stage": 2,
+        "questStatus": "active",
+        "stageAfter": 3
+      },
+      {
+        "order": 8,
+        "id": "jingshiyu",
+        "s": 3710.840885,
+        "promptIds": [
+          "int.d.jingshiyu.seal",
+          "int.d.jingshiyu.stop",
+          "int.d.jingshiyu.talk"
+        ],
+        "stampCount": 8,
+        "stage": 3,
+        "questStatus": "active",
+        "stageAfter": 4
+      },
+      {
+        "order": 9,
+        "id": "hutian",
+        "s": 5420.274529,
+        "promptIds": [
+          "int.d.hutian.seal",
+          "int.d.hutian.stop"
+        ],
+        "stampCount": 9,
+        "stage": 4,
+        "questStatus": "active",
+        "stageAfter": 5
+      },
+      {
+        "order": 10,
+        "id": "huimaling",
+        "s": 5566.889189,
+        "promptIds": [
+          "int.d.huimaling.seal",
+          "int.d.huimaling.stop"
+        ],
+        "stampCount": 10,
+        "stage": 5,
+        "questStatus": "completed",
+        "stageAfter": 5
+      },
+      {
+        "order": 11,
+        "id": "zhongtianmen",
+        "s": 5991.865985,
+        "promptIds": [
+          "int.d.zhongtianmen.seal",
+          "int.d.zhongtianmen.stop",
+          "int.d.zhongtianmen.talk"
+        ],
+        "stampCount": 11,
+        "stage": 0,
+        "questStatus": "active",
+        "stageAfter": 1
+      },
+      {
+        "order": 12,
+        "id": "kuaihuosanli",
+        "s": 6550.709632,
+        "promptIds": [
+          "int.d.kuaihuosanli.seal",
+          "int.d.kuaihuosanli.stop"
+        ],
+        "stampCount": 12,
+        "stage": 1,
+        "questStatus": "active",
+        "stageAfter": 2
+      },
+      {
+        "order": 13,
+        "id": "yunbuqiao",
+        "s": 7017.067589,
+        "promptIds": [
+          "int.d.yunbuqiao.seal",
+          "int.d.yunbuqiao.stop"
+        ],
+        "stampCount": 13,
+        "stage": 2,
+        "questStatus": "active",
+        "stageAfter": 3
+      },
+      {
+        "order": 14,
+        "id": "wudafusong",
+        "s": 7056.164896,
+        "promptIds": [
+          "int.d.wudafusong.seal",
+          "int.d.wudafusong.stop"
+        ],
+        "stampCount": 14,
+        "stage": 3,
+        "questStatus": "active",
+        "stageAfter": 4
+      },
+      {
+        "order": 15,
+        "id": "wangrensong",
+        "s": 7176.413789,
+        "promptIds": [
+          "int.d.wangrensong.seal",
+          "int.d.wangrensong.stop"
+        ],
+        "stampCount": 15,
+        "stage": 4,
+        "questStatus": "active",
+        "stageAfter": 5
+      },
+      {
+        "order": 16,
+        "id": "chaoyangdong",
+        "s": 7254.766872,
+        "promptIds": [
+          "int.d.chaoyangdong.seal",
+          "int.d.chaoyangdong.stop"
+        ],
+        "stampCount": 16,
+        "stage": 5,
+        "questStatus": "active",
+        "stageAfter": 6
+      },
+      {
+        "order": 17,
+        "id": "duisongshan",
+        "s": 7700.720079,
+        "promptIds": [
+          "int.d.duisongshan.seal",
+          "int.d.duisongshan.stop"
+        ],
+        "stampCount": 17,
+        "stage": 6,
+        "questStatus": "active",
+        "stageAfter": 7
+      },
+      {
+        "order": 18,
+        "id": "shibapan",
+        "s": 8069.35945,
+        "promptIds": [
+          "int.d.shibapan.seal",
+          "int.d.shibapan.stop"
+        ],
+        "stampCount": 18,
+        "stage": 7,
+        "questStatus": "active",
+        "stageAfter": 8
+      },
+      {
+        "order": 19,
+        "id": "shengxianfang",
+        "s": 8354.219422,
+        "promptIds": [
+          "int.d.shengxianfang.seal",
+          "int.d.shengxianfang.stop"
+        ],
+        "stampCount": 19,
+        "stage": 8,
+        "questStatus": "active",
+        "stageAfter": 9
+      },
+      {
+        "order": 20,
+        "id": "nantianmen",
+        "s": 8502.566253,
+        "promptIds": [
+          "int.d.nantianmen.seal",
+          "int.d.nantianmen.stop"
+        ],
+        "stampCount": 20,
+        "stage": 9,
+        "questStatus": "completed",
+        "stageAfter": 9
+      },
+      {
+        "order": 21,
+        "id": "tianjie",
+        "s": 8792.819026,
+        "promptIds": [
+          "int.d.tianjie.seal",
+          "int.d.tianjie.stop"
+        ],
+        "stampCount": 21,
+        "stage": 0,
+        "questStatus": "active",
+        "stageAfter": 1
+      },
+      {
+        "order": 22,
+        "id": "bixiaci",
+        "s": 9149.167898,
+        "promptIds": [
+          "int.d.bixiaci.seal",
+          "int.d.bixiaci.stop",
+          "int.d.bixiaci.talk"
+        ],
+        "stampCount": 22,
+        "stage": 1,
+        "questStatus": "active",
+        "stageAfter": 2
+      },
+      {
+        "order": 23,
+        "id": "tangmoya",
+        "s": 9349.005082,
+        "promptIds": [
+          "int.d.tangmoya.seal",
+          "int.d.tangmoya.stop"
+        ],
+        "stampCount": 23,
+        "stage": 2,
+        "questStatus": "active",
+        "stageAfter": 3
+      },
+      {
+        "order": 24,
+        "id": "wuyueduzun",
+        "s": 9511.146939,
+        "promptIds": [
+          "int.d.wuyueduzun.seal",
+          "int.d.wuyueduzun.stop"
+        ],
+        "stampCount": 24,
+        "stage": 3,
+        "questStatus": "active",
+        "stageAfter": 4
+      },
+      {
+        "order": 25,
+        "id": "yuhuangding",
+        "s": 9583.069102,
+        "promptIds": [
+          "int.d.yuhuangding.seal",
+          "int.d.yuhuangding.stop"
+        ],
+        "stampCount": 25,
+        "stage": 4,
+        "questStatus": "active",
+        "stageAfter": 5
+      },
+      {
+        "order": 26,
+        "id": "riguanfeng",
+        "s": 9869.632719,
+        "promptIds": [
+          "int.d.riguanfeng.seal",
+          "int.d.riguanfeng.stop",
+          "int.d.riguanfeng.talk"
+        ],
+        "stampCount": 26,
+        "stage": 5,
+        "questStatus": "completed",
+        "stageAfter": 5
+      }
+    ],
+    "reload": {
+      "screen": "title",
+      "mode": "dmain",
+      "stampCount": 4,
+      "quests": [
+        [
+          "dmain.ch1.shanlu",
+          "completed",
+          3
+        ],
+        [
+          "dmain.ch2.hongmen",
+          "active",
+          0
+        ],
+        [
+          "dmain.ch3.yunti",
+          "notStarted",
+          0
+        ],
+        [
+          "dmain.ch4.daiding",
+          "notStarted",
+          0
+        ]
+      ],
+      "s": 1869.0567554104775
+    },
+    "final": {
+      "stamps": 26,
+      "codex": 83,
+      "missing": [
+        "codex.d.culture.tea",
+        "codex.d.culture.tianjie"
+      ],
+      "talked": 5,
+      "flags": {
+        "dmain.started": true,
+        "dmain.ch1.started": true,
+        "interaction.used.int.d.daimiao.seal": true,
+        "interaction.used.int.d.daimiao.stop": true,
+        "interaction.used.int.d.daizongfang.seal": true,
+        "interaction.used.int.d.daizongfang.stop": true,
+        "interaction.used.int.d.guandimiao.seal": true,
+        "interaction.used.int.d.guandimiao.stop": true,
+        "interaction.used.int.d.yitianmen.seal": true,
+        "interaction.used.int.d.yitianmen.stop": true,
+        "dmain.ch1.done": true,
+        "dmain.ch2.started": true,
+        "interaction.used.int.d.hongmengong.seal": true,
+        "interaction.used.int.d.hongmengong.stop": true,
+        "interaction.used.int.d.wanxianlou.seal": true,
+        "interaction.used.int.d.wanxianlou.stop": true,
+        "interaction.used.int.d.doumugong.seal": true,
+        "interaction.used.int.d.doumugong.stop": true,
+        "interaction.used.int.d.jingshiyu.seal": true,
+        "interaction.used.int.d.jingshiyu.stop": true,
+        "interaction.used.int.d.hutian.seal": true,
+        "interaction.used.int.d.hutian.stop": true,
+        "interaction.used.int.d.huimaling.seal": true,
+        "interaction.used.int.d.huimaling.stop": true,
+        "dmain.ch2.done": true,
+        "dmain.ch3.started": true,
+        "interaction.used.int.d.zhongtianmen.seal": true,
+        "interaction.used.int.d.zhongtianmen.stop": true,
+        "interaction.used.int.d.kuaihuosanli.seal": true,
+        "interaction.used.int.d.kuaihuosanli.stop": true,
+        "interaction.used.int.d.yunbuqiao.seal": true,
+        "interaction.used.int.d.yunbuqiao.stop": true,
+        "interaction.used.int.d.wudafusong.seal": true,
+        "interaction.used.int.d.wudafusong.stop": true,
+        "interaction.used.int.d.wangrensong.seal": true,
+        "interaction.used.int.d.wangrensong.stop": true,
+        "interaction.used.int.d.chaoyangdong.seal": true,
+        "interaction.used.int.d.chaoyangdong.stop": true,
+        "interaction.used.int.d.duisongshan.seal": true,
+        "interaction.used.int.d.duisongshan.stop": true,
+        "interaction.used.int.d.shibapan.seal": true,
+        "interaction.used.int.d.shibapan.stop": true,
+        "interaction.used.int.d.shengxianfang.seal": true,
+        "interaction.used.int.d.shengxianfang.stop": true,
+        "interaction.used.int.d.nantianmen.seal": true,
+        "interaction.used.int.d.nantianmen.stop": true,
+        "dmain.ch3.done": true,
+        "dmain.ch4.started": true,
+        "interaction.used.int.d.tianjie.seal": true,
+        "interaction.used.int.d.tianjie.stop": true,
+        "interaction.used.int.d.bixiaci.seal": true,
+        "interaction.used.int.d.bixiaci.stop": true,
+        "interaction.used.int.d.tangmoya.seal": true,
+        "interaction.used.int.d.tangmoya.stop": true,
+        "interaction.used.int.d.wuyueduzun.seal": true,
+        "interaction.used.int.d.wuyueduzun.stop": true,
+        "interaction.used.int.d.yuhuangding.seal": true,
+        "interaction.used.int.d.yuhuangding.stop": true,
+        "interaction.used.int.d.riguanfeng.seal": true,
+        "interaction.used.int.d.riguanfeng.stop": true,
+        "dmain.ch4.done": true,
+        "dmain.complete": true,
+        "dmain.sunrise": true
+      },
+      "counters": {
+        "dmain.chapters": 4,
+        "dmain.mainline.completions": 1
+      }
+    },
+    "optionalChats": "kuaihuosanli s+1.5 chat -> tea + codex.d.culture.tea; tianjie s+1.5 chat -> codex.d.culture.tianjie; codex 85/85",
+    "postgame": "repeat talk at riguanfeng is idempotent (26 unique stamps stay 26)",
+    "optin": "plain ?zone=full mounts no gameplay controller (gameplay() === null)"
+  },
+  "hashes": {
+    "src/game/app.ts": {
+      "bytes": 342888,
+      "sha256": "b1f8af930114bc6b3b0331a4595c7a669e8ef93a1cee0256f0c82fe303924f76"
+    },
+    "src/ui/gameplayUi.ts": {
+      "bytes": 52113,
+      "sha256": "381a7b28115ada438d184f524a443c74e7fef6373cb8cccb2e10161d55fe1586"
+    },
+    "src/ui/gameplayController.ts": {
+      "bytes": 28048,
+      "sha256": "af120eef2e7211f67e5d980f3a2eac7db5457bf322c08669d716985928a62f56"
+    },
+    "world-src/gameplay/d-mainline.content.json": {
+      "bytes": 137672,
+      "sha256": "c4bcd6b76d018538523333fadbc7d7a267499a52269e912e21f45a1f8c02c13f"
+    },
+    "world-src/route-stations.json": {
+      "bytes": 91802,
+      "sha256": "aa92bee9366293ccf8a163ec72b800a8fe55f044e7da89fa262ea9c2fa645bce"
+    },
+    "tests/d-mainline-e2e.mjs": {
+      "bytes": 30998,
+      "sha256": "533458eff7b1523122601647add77031f05610062e32c165dbbf79c09b0f2b94"
+    },
+    "tests/unit/dMainline.test.mjs": {
+      "bytes": 24894,
+      "sha256": "037f8b99c6e7b88f3048fbb817419256b6105735cb3ae55baec34a7f186b7d78"
+    }
+  },
+  "evidenceHashes": {
+    "evidence/d-mainline-e2e.json": {
+      "bytes": 100044,
+      "sha256": "5431b939ccbb92aa105bb8d7e0c59ba02f0ed342085c8324547d47c931a0ed46"
+    },
+    "evidence/c-slice-e2e.json": {
+      "bytes": 59026,
+      "sha256": "8777fef8f76e54ff9cb045b2118506694c67ebe9ce81f1532ed246b9fb74c767"
+    },
+    "evidence/b1-gate-report.json": {
+      "bytes": 52838,
+      "sha256": "6e7e5abc471e5b11073919a9d578abe0f6de34a500f148dc771eede2a9ea0f68"
+    },
+    "evidence/b1-arc-reparam.json": {
+      "bytes": 139505,
+      "sha256": "a3934a815d70e6661cad066221b9c3c2c2ce1fa8bed6ca720f042be073abe5cf"
+    },
+    "evidence/b1-arc-reparam.s13-dmainline-archive.json": {
+      "bytes": 89876,
+      "sha256": "b01a8805dfc14a0d6aa204f31d8bb3c8fd1da0b9691e2ae1cba507148909bc41"
+    },
+    "evidence/b6-b-gate-report.json": {
+      "bytes": 66383,
+      "sha256": "6fe3a625af0d0751ba0e10f10d241ea75d9b1f0f9acb4c85ecf664a81189c7d4"
+    },
+    "evidence/d-mainline-final-unit.log": {
+      "bytes": 116177,
+      "sha256": "6bc09078dabcfec456af58b8673df00957e19d4592c64ee6fe12390ace1d7b83"
+    },
+    "evidence/d-mainline-final-b1.log": {
+      "bytes": 9655,
+      "sha256": "dcf29ca465f17f89b782e97628b9d3c2dd20eb15c6dac9081f171f441cafbbb4"
+    },
+    "evidence/d-mainline-final-c-slice-e2e.log": {
+      "bytes": 16057,
+      "sha256": "0468606097f701c422b62255ab584d1ea56da0578e9195421bc9402d10d384d1"
+    },
+    "evidence/d-mainline-final-typecheck.log": {
+      "bytes": 64,
+      "sha256": "720e02b52b4fe92b5e6aaeaf8e439ce0854ad4b5a06e12ae4ea98227a4e8e68e"
+    },
+    "evidence/d-mainline-final-b6-gate.log": {
+      "bytes": 12342,
+      "sha256": "ea5575e0ce6d543b1ae930335d84cdf47d1ce1292d04e07a57d7a6c99f8e644d"
+    }
+  },
+  "caveats": [
+    "Design-level content only (task-75 wording): not cultural/field-validated; not a literal D gate PASS claim.",
+    "Gameplay in this mode is the same s-proximity model as the C slice (GameplayController.promptsAt / setS); no scene entities/props/NPC meshes are bound to the 26 stations. 26 stop/stamp triggers are verified via teleportAtS(route-stations s) in the real app, not by a physical walk.",
+    "Full-route physical walk evidence remains B6 (world unchanged); this task only adds D content wiring.",
+    "The pre-existing C map (mapData.ts) uses legacy sNearestCurrent station s; D mainline anchors and the e2e use route-stations.json stations[].s (current arc s). Map is only a visual check here.",
+    "e2e adds a 180 ms reading beat after each dialogue opens because fast Enter-Enter after reload can beat the async pointerlockchange and the app lock-loss handler would pause (pre-existing pointer-lock behavior, reproducible in run1/run4; fixed only in e2e pacing).",
+    "C slice e2e evidence was regenerated after the change (still 308/308); B6 gate report was re-generated to refresh its snapshot; B1 ledger had the app.ts-only hash amendment + archive.",
+    "No git operations were performed."
+  ],
+  "rebind": {
+    "task": "task-93",
+    "by": "pano-gate-rebind",
+    "at": "2026-12-22T11:53:55.133Z",
+    "reason": "M22 stairs visual + panorama P0 contract moved world contentHash 7dc11b8179f2715b -> deb17775e7544583 (sha ecd8561a -> fc28790c, route-stations -> b50c5264) and the post-P1 snapshot refreshed app.ts / tests; after that the manifest was stale: hashes 6/7, evidenceHashes 8/11, worldBound=false, snapshots=false -> D-EXIT-3/4/8 runtime FAIL.",
+    "actions": [
+      "re-ran d-mainline e2e 450/450 (evidence/d-mainline-e2e.json generatedAt 2026-12-22T11:52:12.549Z)",
+      "re-ran c-slice e2e 309/309, e-npc 72, e-save 32, check:e2e, unit 1146, typecheck",
+      "re-ran b6 gate (waiver-aware PASS 22 PASS / 5 waived / 4 advisory) -> evidence/b6-b-gate-report.json generatedAt 2026-12-22T10:40:02.853Z; sync-d-mainline-b6-hash.mjs re-bound its evidenceHash",
+      "recomputed all 7 hashes + 11 evidenceHashes from current files; updated snapshots + tests metadata"
+    ],
+    "changedHashes": [
+      "world-src/route-stations.json"
+    ],
+    "changedEvidenceHashes": [
+      "evidence/d-mainline-e2e.json",
+      "evidence/c-slice-e2e.json",
+      "evidence/b1-gate-report.json",
+      "evidence/b1-arc-reparam.json",
+      "evidence/b6-b-gate-report.json"
+    ],
+    "appTsSha256Before": "b1f8af930114bc6b3b0331a4595c7a669e8ef93a1cee0256f0c82fe303924f76",
+    "appTsSha256After": "b1f8af930114bc6b3b0331a4595c7a669e8ef93a1cee0256f0c82fe303924f76",
+    "worldContentHashBefore": "2933e1e9751910ba",
+    "worldContentHashAfter": "4997064cd74b8e0d",
+    "b1LedgerAppTsSha256": "b1f8af930114bc6b3b0331a4595c7a669e8ef93a1cee0256f0c82fe303924f76",
+    "untouched": "no source/test/threshold/waiver edits in this rebind; only evidence + manifest + gate report files regenerated"
+  },
+  "rebindHistory": [
+    {
+      "at": "2026-12-20T03:29:42.265Z",
+      "by": "scripts/sync-d-mainline-b6-hash.mjs",
+      "task": "task-88",
+      "trigger": "npm run b6:gate (validate-b-gate --report --budget && sync-d-mainline-b6-hash)",
+      "b6GeneratedAt": "2026-12-20T03:29:17.396Z",
+      "changedEvidenceHashes": [
+        "evidence/b6-b-gate-report.json"
+      ],
+      "changedTestsB6Gate": true,
+      "budgetConsistent": true,
+      "note": "rebound the manifest evidenceHash for evidence/b6-b-gate-report.json after b6:gate rewrote it; other hashes unchanged (all verified against current files)."
+    },
+    {
+      "at": "2026-12-20T03:29:59.080Z",
+      "by": "scripts/sync-d-mainline-b6-hash.mjs",
+      "task": "task-88",
+      "trigger": "npm run b6:gate (validate-b-gate --report --budget && sync-d-mainline-b6-hash)",
+      "b6GeneratedAt": "2026-12-20T03:29:59.000Z",
+      "changedEvidenceHashes": [
+        "evidence/b6-b-gate-report.json"
+      ],
+      "changedTestsB6Gate": true,
+      "budgetConsistent": true,
+      "note": "rebound the manifest evidenceHash for evidence/b6-b-gate-report.json after b6:gate rewrote it; other hashes unchanged (all verified against current files)."
+    },
+    {
+      "at": "2026-12-20T09:23:55.757Z",
+      "by": "pano-gate-rebind",
+      "task": "task-93",
+      "trigger": "M22 + panorama P0/P1 snapshot rebind",
+      "changedHashes": [
+        "src/game/app.ts",
+        "world-src/gameplay/d-mainline.content.json",
+        "world-src/route-stations.json",
+        "tests/d-mainline-e2e.mjs"
+      ],
+      "changedEvidenceHashes": [
+        "evidence/d-mainline-e2e.json",
+        "evidence/c-slice-e2e.json",
+        "evidence/b1-gate-report.json",
+        "evidence/b1-arc-reparam.json",
+        "evidence/d-mainline-final-unit.log"
+      ],
+      "worldContentHash": "a55922c3543c803e",
+      "note": "rebound D-mainline integration manifest to the post-M22 snapshot (world + refreshed app/tests evidence)."
+    },
+    {
+      "at": "2026-12-20T09:24:09.289Z",
+      "by": "scripts/sync-d-mainline-b6-hash.mjs",
+      "task": "task-88",
+      "trigger": "npm run b6:gate (validate-b-gate --report --budget && sync-d-mainline-b6-hash)",
+      "b6GeneratedAt": "2026-12-20T09:24:09.210Z",
+      "changedEvidenceHashes": [
+        "evidence/b6-b-gate-report.json"
+      ],
+      "changedTestsB6Gate": true,
+      "budgetConsistent": true,
+      "note": "rebound the manifest evidenceHash for evidence/b6-b-gate-report.json after b6:gate rewrote it; other hashes unchanged (all verified against current files)."
+    },
+    {
+      "at": "2026-12-20T09:32:38.484Z",
+      "by": "pano-gate-rebind",
+      "task": "task-93",
+      "trigger": "M22 + panorama P0/P1 snapshot rebind",
+      "changedHashes": [],
+      "changedEvidenceHashes": [
+        "evidence/d-mainline-e2e.json",
+        "evidence/c-slice-e2e.json",
+        "evidence/b1-gate-report.json",
+        "evidence/d-mainline-final-unit.log"
+      ],
+      "worldContentHash": "a55922c3543c803e",
+      "note": "rebound D-mainline integration manifest to the post-M22 snapshot (world + refreshed app/tests evidence)."
+    },
+    {
+      "at": "2026-12-20T09:32:57.083Z",
+      "by": "scripts/sync-d-mainline-b6-hash.mjs",
+      "task": "task-88",
+      "trigger": "npm run b6:gate (validate-b-gate --report --budget && sync-d-mainline-b6-hash)",
+      "b6GeneratedAt": "2026-12-20T09:32:56.934Z",
+      "changedEvidenceHashes": [
+        "evidence/b6-b-gate-report.json"
+      ],
+      "changedTestsB6Gate": true,
+      "budgetConsistent": true,
+      "note": "rebound the manifest evidenceHash for evidence/b6-b-gate-report.json after b6:gate rewrote it; other hashes unchanged (all verified against current files)."
+    },
+    {
+      "at": "2026-12-20T09:40:57.673Z",
+      "by": "pano-gate-rebind",
+      "task": "task-93",
+      "trigger": "M22 + panorama P0/P1 snapshot rebind",
+      "changedHashes": [],
+      "changedEvidenceHashes": [
+        "evidence/d-mainline-e2e.json",
+        "evidence/c-slice-e2e.json",
+        "evidence/b1-gate-report.json",
+        "evidence/d-mainline-final-unit.log"
+      ],
+      "worldContentHash": "a55922c3543c803e",
+      "note": "rebound D-mainline integration manifest to the post-M22 snapshot (world + refreshed app/tests evidence)."
+    },
+    {
+      "at": "2026-12-20T09:41:15.849Z",
+      "by": "scripts/sync-d-mainline-b6-hash.mjs",
+      "task": "task-88",
+      "trigger": "npm run b6:gate (validate-b-gate --report --budget && sync-d-mainline-b6-hash)",
+      "b6GeneratedAt": "2026-12-20T09:41:15.736Z",
+      "changedEvidenceHashes": [
+        "evidence/b6-b-gate-report.json"
+      ],
+      "changedTestsB6Gate": true,
+      "budgetConsistent": true,
+      "note": "rebound the manifest evidenceHash for evidence/b6-b-gate-report.json after b6:gate rewrote it; other hashes unchanged (all verified against current files)."
+    },
+    {
+      "at": "2026-12-20T09:44:54.079Z",
+      "by": "pano-gate-rebind",
+      "task": "task-93",
+      "trigger": "M22 + panorama P0/P1 snapshot rebind",
+      "changedHashes": [],
+      "changedEvidenceHashes": [
+        "evidence/d-mainline-e2e.json",
+        "evidence/c-slice-e2e.json",
+        "evidence/d-mainline-final-unit.log"
+      ],
+      "worldContentHash": "a55922c3543c803e",
+      "note": "rebound D-mainline integration manifest to the post-M22 snapshot (world + refreshed app/tests evidence)."
+    },
+    {
+      "at": "2026-12-20T09:45:07.828Z",
+      "by": "scripts/sync-d-mainline-b6-hash.mjs",
+      "task": "task-88",
+      "trigger": "npm run b6:gate (validate-b-gate --report --budget && sync-d-mainline-b6-hash)",
+      "b6GeneratedAt": "2026-12-20T09:45:07.739Z",
+      "changedEvidenceHashes": [
+        "evidence/b6-b-gate-report.json"
+      ],
+      "changedTestsB6Gate": true,
+      "budgetConsistent": true,
+      "note": "rebound the manifest evidenceHash for evidence/b6-b-gate-report.json after b6:gate rewrote it; other hashes unchanged (all verified against current files)."
+    },
+    {
+      "at": "2026-12-20T10:18:22.089Z",
+      "by": "pano-gate-rebind",
+      "task": "task-93",
+      "trigger": "M22 + panorama P0/P1 snapshot rebind",
+      "changedHashes": [
+        "src/game/app.ts"
+      ],
+      "changedEvidenceHashes": [
+        "evidence/d-mainline-e2e.json",
+        "evidence/c-slice-e2e.json",
+        "evidence/b1-gate-report.json",
+        "evidence/b1-arc-reparam.json",
+        "evidence/d-mainline-final-unit.log"
+      ],
+      "worldContentHash": "a55922c3543c803e",
+      "note": "rebound D-mainline integration manifest to the post-M22 snapshot (world + refreshed app/tests evidence)."
+    },
+    {
+      "at": "2026-12-20T10:18:35.818Z",
+      "by": "scripts/sync-d-mainline-b6-hash.mjs",
+      "task": "task-88",
+      "trigger": "npm run b6:gate (validate-b-gate --report --budget && sync-d-mainline-b6-hash)",
+      "b6GeneratedAt": "2026-12-20T10:18:35.737Z",
+      "changedEvidenceHashes": [
+        "evidence/b6-b-gate-report.json"
+      ],
+      "changedTestsB6Gate": true,
+      "budgetConsistent": true,
+      "note": "rebound the manifest evidenceHash for evidence/b6-b-gate-report.json after b6:gate rewrote it; other hashes unchanged (all verified against current files)."
+    },
+    {
+      "at": "2026-12-20T10:34:22.590Z",
+      "by": "pano-gate-rebind",
+      "task": "task-93",
+      "trigger": "M22 + panorama P0/P1 snapshot rebind",
+      "changedHashes": [],
+      "changedEvidenceHashes": [
+        "evidence/d-mainline-e2e.json",
+        "evidence/c-slice-e2e.json",
+        "evidence/d-mainline-final-unit.log"
+      ],
+      "worldContentHash": "a55922c3543c803e",
+      "note": "rebound D-mainline integration manifest to the post-M22 snapshot (world + refreshed app/tests evidence)."
+    },
+    {
+      "at": "2026-12-20T10:34:36.111Z",
+      "by": "scripts/sync-d-mainline-b6-hash.mjs",
+      "task": "task-88",
+      "trigger": "npm run b6:gate (validate-b-gate --report --budget && sync-d-mainline-b6-hash)",
+      "b6GeneratedAt": "2026-12-20T10:34:36.024Z",
+      "changedEvidenceHashes": [
+        "evidence/b6-b-gate-report.json"
+      ],
+      "changedTestsB6Gate": true,
+      "budgetConsistent": true,
+      "note": "rebound the manifest evidenceHash for evidence/b6-b-gate-report.json after b6:gate rewrote it; other hashes unchanged (all verified against current files)."
+    },
+    {
+      "at": "2026-12-20T12:30:38.371Z",
+      "by": "pano-gate-rebind",
+      "task": "task-93",
+      "trigger": "M22 + panorama P0/P1 snapshot rebind",
+      "changedHashes": [
+        "src/game/app.ts"
+      ],
+      "changedEvidenceHashes": [
+        "evidence/d-mainline-e2e.json",
+        "evidence/c-slice-e2e.json",
+        "evidence/b1-gate-report.json",
+        "evidence/b1-arc-reparam.json",
+        "evidence/d-mainline-final-unit.log"
+      ],
+      "worldContentHash": "a55922c3543c803e",
+      "note": "rebound D-mainline integration manifest to the post-M22 snapshot (world + refreshed app/tests evidence)."
+    },
+    {
+      "at": "2026-12-20T12:30:56.859Z",
+      "by": "scripts/sync-d-mainline-b6-hash.mjs",
+      "task": "task-88",
+      "trigger": "npm run b6:gate (validate-b-gate --report --budget && sync-d-mainline-b6-hash)",
+      "b6GeneratedAt": "2026-12-20T12:30:56.765Z",
+      "changedEvidenceHashes": [
+        "evidence/b6-b-gate-report.json"
+      ],
+      "changedTestsB6Gate": true,
+      "budgetConsistent": true,
+      "note": "rebound the manifest evidenceHash for evidence/b6-b-gate-report.json after b6:gate rewrote it; other hashes unchanged (all verified against current files)."
+    },
+    {
+      "at": "2026-12-20T14:31:12.000Z",
+      "by": "pano-gate-rebind",
+      "task": "task-93",
+      "trigger": "M22 + panorama P0/P1 snapshot rebind",
+      "changedHashes": [
+        "src/game/app.ts",
+        "src/ui/gameplayUi.ts",
+        "src/ui/gameplayController.ts",
+        "world-src/route-stations.json",
+        "tests/d-mainline-e2e.mjs"
+      ],
+      "changedEvidenceHashes": [
+        "evidence/d-mainline-e2e.json",
+        "evidence/c-slice-e2e.json",
+        "evidence/b1-gate-report.json",
+        "evidence/b1-arc-reparam.json",
+        "evidence/d-mainline-final-unit.log"
+      ],
+      "worldContentHash": "7e4c5242ed684f3a",
+      "note": "rebound D-mainline integration manifest to the post-M22 snapshot (world + refreshed app/tests evidence)."
+    },
+    {
+      "at": "2026-12-20T14:31:26.385Z",
+      "by": "scripts/sync-d-mainline-b6-hash.mjs",
+      "task": "task-88",
+      "trigger": "npm run b6:gate (validate-b-gate --report --budget && sync-d-mainline-b6-hash)",
+      "b6GeneratedAt": "2026-12-20T14:31:26.295Z",
+      "changedEvidenceHashes": [
+        "evidence/b6-b-gate-report.json"
+      ],
+      "changedTestsB6Gate": true,
+      "budgetConsistent": true,
+      "note": "rebound the manifest evidenceHash for evidence/b6-b-gate-report.json after b6:gate rewrote it; other hashes unchanged (all verified against current files)."
+    },
+    {
+      "at": "2026-12-20T14:59:10.340Z",
+      "by": "pano-gate-rebind",
+      "task": "task-93",
+      "trigger": "M22 + panorama P0/P1 snapshot rebind",
+      "changedHashes": [],
+      "changedEvidenceHashes": [
+        "evidence/b1-gate-report.json",
+        "evidence/d-mainline-final-unit.log"
+      ],
+      "worldContentHash": "7e4c5242ed684f3a",
+      "note": "rebound D-mainline integration manifest to the post-M22 snapshot (world + refreshed app/tests evidence)."
+    },
+    {
+      "at": "2026-12-20T14:59:35.853Z",
+      "by": "scripts/sync-d-mainline-b6-hash.mjs",
+      "task": "task-88",
+      "trigger": "npm run b6:gate (validate-b-gate --report --budget && sync-d-mainline-b6-hash)",
+      "b6GeneratedAt": "2026-12-20T14:59:35.770Z",
+      "changedEvidenceHashes": [
+        "evidence/b6-b-gate-report.json"
+      ],
+      "changedTestsB6Gate": true,
+      "budgetConsistent": true,
+      "note": "rebound the manifest evidenceHash for evidence/b6-b-gate-report.json after b6:gate rewrote it; other hashes unchanged (all verified against current files)."
+    },
+    {
+      "at": "2026-12-20T14:59:58.135Z",
+      "by": "scripts/sync-d-mainline-b6-hash.mjs",
+      "task": "task-88",
+      "trigger": "npm run b6:gate (validate-b-gate --report --budget && sync-d-mainline-b6-hash)",
+      "b6GeneratedAt": "2026-12-20T14:59:58.045Z",
+      "changedEvidenceHashes": [
+        "evidence/b6-b-gate-report.json"
+      ],
+      "changedTestsB6Gate": true,
+      "budgetConsistent": true,
+      "note": "rebound the manifest evidenceHash for evidence/b6-b-gate-report.json after b6:gate rewrote it; other hashes unchanged (all verified against current files)."
+    },
+    {
+      "at": "2026-12-20T16:15:36.923Z",
+      "by": "pano-gate-rebind",
+      "task": "task-93",
+      "trigger": "M22 + panorama P0/P1 snapshot rebind",
+      "changedHashes": [
+        "src/game/app.ts"
+      ],
+      "changedEvidenceHashes": [
+        "evidence/d-mainline-e2e.json",
+        "evidence/c-slice-e2e.json",
+        "evidence/b1-gate-report.json",
+        "evidence/b1-arc-reparam.json",
+        "evidence/d-mainline-final-unit.log"
+      ],
+      "worldContentHash": "7e4c5242ed684f3a",
+      "note": "rebound D-mainline integration manifest to the post-M22 snapshot (world + refreshed app/tests evidence)."
+    },
+    {
+      "at": "2026-12-20T16:15:51.102Z",
+      "by": "scripts/sync-d-mainline-b6-hash.mjs",
+      "task": "task-88",
+      "trigger": "npm run b6:gate (validate-b-gate --report --budget && sync-d-mainline-b6-hash)",
+      "b6GeneratedAt": "2026-12-20T16:15:51.023Z",
+      "changedEvidenceHashes": [
+        "evidence/b6-b-gate-report.json"
+      ],
+      "changedTestsB6Gate": true,
+      "budgetConsistent": true,
+      "note": "rebound the manifest evidenceHash for evidence/b6-b-gate-report.json after b6:gate rewrote it; other hashes unchanged (all verified against current files)."
+    },
+    {
+      "at": "2026-12-20T17:38:54.669Z",
+      "by": "pano-gate-rebind",
+      "task": "task-93",
+      "trigger": "M22 + panorama P0/P1 snapshot rebind",
+      "changedHashes": [],
+      "changedEvidenceHashes": [
+        "evidence/d-mainline-e2e.json",
+        "evidence/c-slice-e2e.json",
+        "evidence/b1-gate-report.json",
+        "evidence/d-mainline-final-unit.log"
+      ],
+      "worldContentHash": "7e4c5242ed684f3a",
+      "note": "rebound D-mainline integration manifest to the post-M22 snapshot (world + refreshed app/tests evidence)."
+    },
+    {
+      "at": "2026-12-20T17:39:08.797Z",
+      "by": "scripts/sync-d-mainline-b6-hash.mjs",
+      "task": "task-88",
+      "trigger": "npm run b6:gate (validate-b-gate --report --budget && sync-d-mainline-b6-hash)",
+      "b6GeneratedAt": "2026-12-20T17:39:08.716Z",
+      "changedEvidenceHashes": [
+        "evidence/b6-b-gate-report.json"
+      ],
+      "changedTestsB6Gate": true,
+      "budgetConsistent": true,
+      "note": "rebound the manifest evidenceHash for evidence/b6-b-gate-report.json after b6:gate rewrote it; other hashes unchanged (all verified against current files)."
+    },
+    {
+      "at": "2026-12-21T01:52:38.429Z",
+      "by": "pano-gate-rebind",
+      "task": "task-93",
+      "trigger": "M22 + panorama P0/P1 snapshot rebind",
+      "changedHashes": [
+        "src/game/app.ts",
+        "src/ui/gameplayUi.ts",
+        "src/ui/gameplayController.ts",
+        "world-src/route-stations.json"
+      ],
+      "changedEvidenceHashes": [
+        "evidence/d-mainline-e2e.json",
+        "evidence/c-slice-e2e.json",
+        "evidence/b1-gate-report.json",
+        "evidence/b1-arc-reparam.json",
+        "evidence/d-mainline-final-unit.log"
+      ],
+      "worldContentHash": "2012082d530306d1",
+      "note": "rebound D-mainline integration manifest to the post-M22 snapshot (world + refreshed app/tests evidence)."
+    },
+    {
+      "at": "2026-12-21T01:53:37.632Z",
+      "by": "scripts/sync-d-mainline-b6-hash.mjs",
+      "task": "task-88",
+      "trigger": "npm run b6:gate (validate-b-gate --report --budget && sync-d-mainline-b6-hash)",
+      "b6GeneratedAt": "2026-12-21T01:53:37.526Z",
+      "changedEvidenceHashes": [
+        "evidence/b6-b-gate-report.json"
+      ],
+      "changedTestsB6Gate": true,
+      "budgetConsistent": true,
+      "note": "rebound the manifest evidenceHash for evidence/b6-b-gate-report.json after b6:gate rewrote it; other hashes unchanged (all verified against current files)."
+    },
+    {
+      "at": "2026-12-21T01:54:14.190Z",
+      "by": "pano-gate-rebind",
+      "task": "task-93",
+      "trigger": "M22 + panorama P0/P1 snapshot rebind",
+      "changedHashes": [],
+      "changedEvidenceHashes": [
+        "evidence/d-mainline-final-unit.log"
+      ],
+      "worldContentHash": "2012082d530306d1",
+      "note": "rebound D-mainline integration manifest to the post-M22 snapshot (world + refreshed app/tests evidence)."
+    },
+    {
+      "at": "2026-12-21T01:54:35.862Z",
+      "by": "scripts/sync-d-mainline-b6-hash.mjs",
+      "task": "task-88",
+      "trigger": "npm run b6:gate (validate-b-gate --report --budget && sync-d-mainline-b6-hash)",
+      "b6GeneratedAt": "2026-12-21T01:54:35.750Z",
+      "changedEvidenceHashes": [
+        "evidence/b6-b-gate-report.json"
+      ],
+      "changedTestsB6Gate": true,
+      "budgetConsistent": true,
+      "note": "rebound the manifest evidenceHash for evidence/b6-b-gate-report.json after b6:gate rewrote it; other hashes unchanged (all verified against current files)."
+    },
+    {
+      "at": "2026-12-21T01:55:28.705Z",
+      "by": "pano-gate-rebind",
+      "task": "task-93",
+      "trigger": "M22 + panorama P0/P1 snapshot rebind",
+      "changedHashes": [],
+      "changedEvidenceHashes": [
+        "evidence/b1-gate-report.json",
+        "evidence/b1-arc-reparam.json"
+      ],
+      "worldContentHash": "2012082d530306d1",
+      "note": "rebound D-mainline integration manifest to the post-M22 snapshot (world + refreshed app/tests evidence)."
+    },
+    {
+      "at": "2026-12-21T01:55:52.981Z",
+      "by": "scripts/sync-d-mainline-b6-hash.mjs",
+      "task": "task-88",
+      "trigger": "npm run b6:gate (validate-b-gate --report --budget && sync-d-mainline-b6-hash)",
+      "b6GeneratedAt": "2026-12-21T01:55:52.823Z",
+      "changedEvidenceHashes": [
+        "evidence/b6-b-gate-report.json"
+      ],
+      "changedTestsB6Gate": true,
+      "budgetConsistent": true,
+      "note": "rebound the manifest evidenceHash for evidence/b6-b-gate-report.json after b6:gate rewrote it; other hashes unchanged (all verified against current files)."
+    },
+    {
+      "at": "2026-12-21T02:29:22.218Z",
+      "by": "pano-gate-rebind",
+      "task": "task-93",
+      "trigger": "M22 + panorama P0/P1 snapshot rebind",
+      "changedHashes": [],
+      "changedEvidenceHashes": [
+        "evidence/b1-gate-report.json",
+        "evidence/b1-arc-reparam.json"
+      ],
+      "worldContentHash": "2012082d530306d1",
+      "note": "rebound D-mainline integration manifest to the post-M22 snapshot (world + refreshed app/tests evidence)."
+    },
+    {
+      "at": "2026-12-21T02:29:45.496Z",
+      "by": "scripts/sync-d-mainline-b6-hash.mjs",
+      "task": "task-88",
+      "trigger": "npm run b6:gate (validate-b-gate --report --budget && sync-d-mainline-b6-hash)",
+      "b6GeneratedAt": "2026-12-21T02:29:45.374Z",
+      "changedEvidenceHashes": [
+        "evidence/b6-b-gate-report.json"
+      ],
+      "changedTestsB6Gate": true,
+      "budgetConsistent": true,
+      "note": "rebound the manifest evidenceHash for evidence/b6-b-gate-report.json after b6:gate rewrote it; other hashes unchanged (all verified against current files)."
+    },
+    {
+      "at": "2026-12-21T02:42:35.188Z",
+      "by": "pano-gate-rebind",
+      "task": "task-93",
+      "trigger": "M22 + panorama P0/P1 snapshot rebind",
+      "changedHashes": [],
+      "changedEvidenceHashes": [
+        "evidence/d-mainline-e2e.json",
+        "evidence/c-slice-e2e.json",
+        "evidence/b1-gate-report.json",
+        "evidence/d-mainline-final-unit.log"
+      ],
+      "worldContentHash": "2012082d530306d1",
+      "note": "rebound D-mainline integration manifest to the post-M22 snapshot (world + refreshed app/tests evidence)."
+    },
+    {
+      "at": "2026-12-21T02:42:58.347Z",
+      "by": "scripts/sync-d-mainline-b6-hash.mjs",
+      "task": "task-88",
+      "trigger": "npm run b6:gate (validate-b-gate --report --budget && sync-d-mainline-b6-hash)",
+      "b6GeneratedAt": "2026-12-21T02:42:58.239Z",
+      "changedEvidenceHashes": [
+        "evidence/b6-b-gate-report.json"
+      ],
+      "changedTestsB6Gate": true,
+      "budgetConsistent": true,
+      "note": "rebound the manifest evidenceHash for evidence/b6-b-gate-report.json after b6:gate rewrote it; other hashes unchanged (all verified against current files)."
+    },
+    {
+      "at": "2026-12-21T02:43:26.025Z",
+      "by": "pano-gate-rebind",
+      "task": "task-93",
+      "trigger": "M22 + panorama P0/P1 snapshot rebind",
+      "changedHashes": [],
+      "changedEvidenceHashes": [
+        "evidence/d-mainline-final-unit.log"
+      ],
+      "worldContentHash": "2012082d530306d1",
+      "note": "rebound D-mainline integration manifest to the post-M22 snapshot (world + refreshed app/tests evidence)."
+    },
+    {
+      "at": "2026-12-21T02:43:49.676Z",
+      "by": "scripts/sync-d-mainline-b6-hash.mjs",
+      "task": "task-88",
+      "trigger": "npm run b6:gate (validate-b-gate --report --budget && sync-d-mainline-b6-hash)",
+      "b6GeneratedAt": "2026-12-21T02:43:49.561Z",
+      "changedEvidenceHashes": [
+        "evidence/b6-b-gate-report.json"
+      ],
+      "changedTestsB6Gate": true,
+      "budgetConsistent": true,
+      "note": "rebound the manifest evidenceHash for evidence/b6-b-gate-report.json after b6:gate rewrote it; other hashes unchanged (all verified against current files)."
+    },
+    {
+      "at": "2026-12-21T03:11:48.885Z",
+      "by": "pano-gate-rebind",
+      "task": "task-93",
+      "trigger": "M22 + panorama P0/P1 snapshot rebind",
+      "changedHashes": [],
+      "changedEvidenceHashes": [
+        "evidence/d-mainline-e2e.json",
+        "evidence/c-slice-e2e.json",
+        "evidence/b1-gate-report.json",
+        "evidence/d-mainline-final-unit.log"
+      ],
+      "worldContentHash": "2012082d530306d1",
+      "note": "rebound D-mainline integration manifest to the post-M22 snapshot (world + refreshed app/tests evidence)."
+    },
+    {
+      "at": "2026-12-21T03:12:11.165Z",
+      "by": "scripts/sync-d-mainline-b6-hash.mjs",
+      "task": "task-88",
+      "trigger": "npm run b6:gate (validate-b-gate --report --budget && sync-d-mainline-b6-hash)",
+      "b6GeneratedAt": "2026-12-21T03:12:11.048Z",
+      "changedEvidenceHashes": [
+        "evidence/b6-b-gate-report.json"
+      ],
+      "changedTestsB6Gate": true,
+      "budgetConsistent": true,
+      "note": "rebound the manifest evidenceHash for evidence/b6-b-gate-report.json after b6:gate rewrote it; other hashes unchanged (all verified against current files)."
+    },
+    {
+      "at": "2026-12-21T07:35:33.783Z",
+      "by": "pano-gate-rebind",
+      "task": "task-93",
+      "trigger": "M22 + panorama P0/P1 snapshot rebind",
+      "changedHashes": [
+        "src/game/app.ts",
+        "src/ui/gameplayController.ts",
+        "world-src/route-stations.json",
+        "tests/d-mainline-e2e.mjs"
+      ],
+      "changedEvidenceHashes": [
+        "evidence/d-mainline-e2e.json",
+        "evidence/c-slice-e2e.json",
+        "evidence/b1-gate-report.json",
+        "evidence/b1-arc-reparam.json",
+        "evidence/d-mainline-final-unit.log"
+      ],
+      "worldContentHash": "b96bf9bae2acf55e",
+      "note": "rebound D-mainline integration manifest to the post-M22 snapshot (world + refreshed app/tests evidence)."
+    },
+    {
+      "at": "2026-12-21T07:38:37.376Z",
+      "by": "scripts/sync-d-mainline-b6-hash.mjs",
+      "task": "task-88",
+      "trigger": "npm run b6:gate (validate-b-gate --report --budget && sync-d-mainline-b6-hash)",
+      "b6GeneratedAt": "2026-12-21T07:38:37.258Z",
+      "changedEvidenceHashes": [
+        "evidence/b6-b-gate-report.json"
+      ],
+      "changedTestsB6Gate": true,
+      "budgetConsistent": true,
+      "note": "rebound the manifest evidenceHash for evidence/b6-b-gate-report.json after b6:gate rewrote it; other hashes unchanged (all verified against current files)."
+    },
+    {
+      "at": "2026-12-21T11:11:45.288Z",
+      "by": "pano-gate-rebind",
+      "task": "task-93",
+      "trigger": "M22 + panorama P0/P1 snapshot rebind",
+      "changedHashes": [
+        "world-src/route-stations.json"
+      ],
+      "changedEvidenceHashes": [
+        "evidence/d-mainline-e2e.json",
+        "evidence/c-slice-e2e.json",
+        "evidence/b1-gate-report.json",
+        "evidence/b1-arc-reparam.json"
+      ],
+      "worldContentHash": "4c379caa9a1961fb",
+      "note": "rebound D-mainline integration manifest to the post-M22 snapshot (world + refreshed app/tests evidence)."
+    },
+    {
+      "at": "2026-12-21T11:12:31.176Z",
+      "by": "scripts/sync-d-mainline-b6-hash.mjs",
+      "task": "task-88",
+      "trigger": "npm run b6:gate (validate-b-gate --report --budget && sync-d-mainline-b6-hash)",
+      "b6GeneratedAt": "2026-12-21T11:12:31.090Z",
+      "changedEvidenceHashes": [
+        "evidence/b6-b-gate-report.json"
+      ],
+      "changedTestsB6Gate": true,
+      "budgetConsistent": true,
+      "note": "rebound the manifest evidenceHash for evidence/b6-b-gate-report.json after b6:gate rewrote it; other hashes unchanged (all verified against current files)."
+    },
+    {
+      "at": "2026-12-21T13:10:35.634Z",
+      "by": "pano-gate-rebind",
+      "task": "task-93",
+      "trigger": "M22 + panorama P0/P1 snapshot rebind",
+      "changedHashes": [
+        "src/game/app.ts",
+        "world-src/route-stations.json"
+      ],
+      "changedEvidenceHashes": [
+        "evidence/d-mainline-e2e.json",
+        "evidence/c-slice-e2e.json",
+        "evidence/b1-gate-report.json",
+        "evidence/b1-arc-reparam.json"
+      ],
+      "worldContentHash": "797d387c5b8c8114",
+      "note": "rebound D-mainline integration manifest to the post-M22 snapshot (world + refreshed app/tests evidence)."
+    },
+    {
+      "at": "2026-12-21T13:10:59.603Z",
+      "by": "scripts/sync-d-mainline-b6-hash.mjs",
+      "task": "task-88",
+      "trigger": "npm run b6:gate (validate-b-gate --report --budget && sync-d-mainline-b6-hash)",
+      "b6GeneratedAt": "2026-12-21T13:10:59.500Z",
+      "changedEvidenceHashes": [
+        "evidence/b6-b-gate-report.json"
+      ],
+      "changedTestsB6Gate": true,
+      "budgetConsistent": true,
+      "note": "rebound the manifest evidenceHash for evidence/b6-b-gate-report.json after b6:gate rewrote it; other hashes unchanged (all verified against current files)."
+    },
+    {
+      "at": "2026-12-22T10:39:43.387Z",
+      "by": "pano-gate-rebind",
+      "task": "task-93",
+      "trigger": "M22 + panorama P0/P1 snapshot rebind",
+      "changedHashes": [
+        "src/game/app.ts",
+        "world-src/route-stations.json"
+      ],
+      "changedEvidenceHashes": [
+        "evidence/d-mainline-e2e.json",
+        "evidence/c-slice-e2e.json",
+        "evidence/b1-gate-report.json",
+        "evidence/b1-arc-reparam.json"
+      ],
+      "worldContentHash": "2933e1e9751910ba",
+      "note": "rebound D-mainline integration manifest to the post-M22 snapshot (world + refreshed app/tests evidence)."
+    },
+    {
+      "at": "2026-12-22T11:53:55.133Z",
+      "by": "pano-gate-rebind",
+      "task": "task-93",
+      "trigger": "M22 + panorama P0/P1 snapshot rebind",
+      "changedHashes": [
+        "world-src/route-stations.json"
+      ],
+      "changedEvidenceHashes": [
+        "evidence/d-mainline-e2e.json",
+        "evidence/c-slice-e2e.json",
+        "evidence/b1-gate-report.json",
+        "evidence/b1-arc-reparam.json",
+        "evidence/b6-b-gate-report.json"
+      ],
+      "worldContentHash": "4997064cd74b8e0d",
+      "note": "rebound D-mainline integration manifest to the post-M22 snapshot (world + refreshed app/tests evidence)."
+    },
+    {
+      "at": "2026-12-22T11:54:35.607Z",
+      "by": "scripts/sync-d-mainline-b6-hash.mjs",
+      "task": "task-88",
+      "trigger": "npm run b6:gate (validate-b-gate --report --budget && sync-d-mainline-b6-hash)",
+      "b6GeneratedAt": "2026-12-22T11:54:35.492Z",
+      "changedEvidenceHashes": [
+        "evidence/b6-b-gate-report.json"
+      ],
+      "changedTestsB6Gate": true,
+      "budgetConsistent": true,
+      "note": "rebound the manifest evidenceHash for evidence/b6-b-gate-report.json after b6:gate rewrote it; other hashes unchanged (all verified against current files)."
+    }
+  ]
+}

@@ -1,0 +1,153 @@
+{
+  "schemaVersion": "pano-walkfix-retest-1",
+  "task": "task-108",
+  "generatedAt": "2026-12-20T08:32:30.348Z",
+  "appSha256": "49581C75863A9BC54ACAEB98FF8E8C58DC89F5AD1761D679975F0734E51B1703",
+  "appChanged": false,
+  "terrainFix": {
+    "task": "task-109 (pano-batch1)",
+    "worldV3Bytes": 969460,
+    "worldV3Sha256": "53241ebe586f26341520ca735647fd3f216dbddab215deb58cadd2df55722be0",
+    "attractionsHash": "96e08569a0e41f9e",
+    "contentHash": "a55922c3543c803e",
+    "collisionSha16": {
+      "shibapan": "2c8e2b6f9ad2a371",
+      "shengxianfang": "091cbfeb8974e1ad",
+      "nantianmen": "18e6404bbd04067c"
+    },
+    "terraceScanMaxDiffM": -0.2,
+    "terraceScanBeforeMaxDiffM": 0.291,
+    "centerlineRowsDiffGt01": 0,
+    "beforeCenterlineRowsDiffGt01": 669
+  },
+  "probeUrl": "http://127.0.0.1:4198/?zone=full&mainline=1&quality=standard",
+  "officialWalkExtras": {
+    "script": "tests/probe-full-route-walk.mjs (gate-rebind updated s=284 semantics)",
+    "verdict": "WALK-EXTRAS-CHECK PASS 43/43",
+    "out": ".tmp/pano-walkfix/official-walk-extras.json",
+    "trace": ".tmp/pano-walkfix/official-walk-trace.json.gz",
+    "traceSha256": "3bca6b52e3f2d10e91a05a69c74ebdd82c4b42bd0e82ccda2e6050e01f851266",
+    "traceRows": 532214,
+    "traceBytes": 7152317,
+    "roundTrip": {
+      "ok": true,
+      "startS": 284.3,
+      "turnS": 9886.918097038557,
+      "endS": 283.17,
+      "turnTick": 271631,
+      "simulatedTicks": 532214,
+      "forwardTicks": 271631,
+      "returnTicks": 260583,
+      "stuck": false,
+      "fallRespawns": 0,
+      "reachedTurn": true,
+      "reachedStopAt": true,
+      "groundedTicks": 364631,
+      "ungroundedTicks": 167583
+    },
+    "variants": [
+      {
+        "id": "baseline-la1.5",
+        "ok": true,
+        "endS": 9886.92,
+        "simulatedTicks": 271630,
+        "stuck": false,
+        "fallRespawns": 0
+      },
+      {
+        "id": "lookAhead-1.0",
+        "ok": true,
+        "endS": 9886.92,
+        "simulatedTicks": 271725,
+        "stuck": false,
+        "fallRespawns": 0
+      },
+      {
+        "id": "lookAhead-1.8",
+        "ok": true,
+        "endS": 9886.92,
+        "simulatedTicks": 271551,
+        "stuck": false,
+        "fallRespawns": 0
+      },
+      {
+        "id": "lookAhead-2.0",
+        "ok": true,
+        "endS": 9886.92,
+        "simulatedTicks": 271439,
+        "stuck": false,
+        "fallRespawns": 0
+      },
+      {
+        "id": "lateral-plus-0.6",
+        "ok": true,
+        "endS": 9886.92,
+        "simulatedTicks": 271635,
+        "stuck": false,
+        "fallRespawns": 0
+      },
+      {
+        "id": "lateral-minus-0.6",
+        "ok": true,
+        "endS": 9886.92,
+        "simulatedTicks": 271634,
+        "stuck": false,
+        "fallRespawns": 0
+      },
+      {
+        "id": "fps-33",
+        "ok": true,
+        "endS": 9886.92,
+        "simulatedTicks": 271633,
+        "frames": 149399,
+        "clockDroppedTicks": 0,
+        "stuck": false,
+        "fallRespawns": 0
+      }
+    ]
+  },
+  "officialFullRouteProbe": {
+    "script": "tests/probe-full-route.mjs (gate-rebind updated s=284 semantics)",
+    "verdict": "B1-EVIDENCE-CHECK PASS 24/24",
+    "out": ".tmp/pano-walkfix/official-full-route-probe.json",
+    "forward": {
+      "ok": true,
+      "startS": 284.3,
+      "endS": 9886.92,
+      "simulatedTicks": 271631,
+      "stuck": false,
+      "fallRespawns": 0,
+      "reachedStopAt": true,
+      "groundedTicks": 268202,
+      "ungroundedTicks": 3429
+    },
+    "reverse": {
+      "ok": true,
+      "startS": 9886.92,
+      "endS": 283.17,
+      "simulatedTicks": 260586,
+      "stuck": false,
+      "fallRespawns": 0,
+      "reachedStopAt": true
+    },
+    "consoleErrors": 0,
+    "pageErrors": 0
+  },
+  "beforeFix": {
+    "forward284": {
+      "ok": false,
+      "endS": 8040.45,
+      "simulatedTicks": 218859,
+      "stuck": true,
+      "stuckAtS": 8040.45,
+      "fallRespawns": 0
+    },
+    "reverse": {
+      "ok": true,
+      "endS": 283.17,
+      "simulatedTicks": 260587,
+      "stuck": false,
+      "fallRespawns": 0
+    }
+  }
+}

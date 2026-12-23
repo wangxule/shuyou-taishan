@@ -1,0 +1,526 @@
+{
+  "schemaVersion": "w36-portal-clearance-recheck-w43-1",
+  "generatedAt": "2026-12-22T10:51:28.751Z",
+  "generatedBy": "scripts/audit-portal-clearance.mjs --recheck",
+  "note": "W43/W44 world d38126de recheck: the 4 street portals use the W43 portal-alignment relocated full-arc s/centre; the other 16 are unchanged W36 derived anchors. Evidence only — the world-bound world-src/route-audit/portal-clearance.json is NOT rewritten (its sha is bound by W39 cell gameplay contentSources).",
+  "worldContentHash": "4997064cd74b8e0d",
+  "portalAlignmentSha16": "d2f453186765d2a0",
+  "counts": {
+    "total": 20,
+    "pass": 20,
+    "fail": 0,
+    "probeIncomplete": 0,
+    "streetAudited": 4,
+    "unionStaticProbe": 16,
+    "nearestOnRoute": 7,
+    "byLevel": {
+      "street-audited+union-static-probe": 4,
+      "union-static-probe": 16
+    },
+    "coverageComplete": true
+  },
+  "streetPortalCompare": [
+    {
+      "id": "Portal_HongmenArch",
+      "name": "红门拱洞",
+      "oldS": 1905.158,
+      "newS": 1903.686,
+      "oldPass": true,
+      "newPass": true,
+      "oldClearWidthM": 1.9,
+      "newClearWidthM": 3.9,
+      "oldClearHeightM": 2.5,
+      "newClearHeightM": 2.5
+    },
+    {
+      "id": "Portal_KongziPaifang",
+      "name": "孔子登临处坊",
+      "oldS": 1861.621,
+      "newS": 1864.617,
+      "oldPass": true,
+      "newPass": true,
+      "oldClearWidthM": 4.1,
+      "newClearWidthM": 4.1,
+      "oldClearHeightM": 2.5,
+      "newClearHeightM": 2.5
+    },
+    {
+      "id": "Portal_TianjiePaifang",
+      "name": "天阶坊",
+      "oldS": 1873.605,
+      "newS": 1881.604,
+      "oldPass": true,
+      "newPass": true,
+      "oldClearWidthM": 3.5,
+      "newClearWidthM": 3.5,
+      "oldClearHeightM": 2.5,
+      "newClearHeightM": 2.5
+    },
+    {
+      "id": "Portal_YitianmenPaifang",
+      "name": "一天门坊",
+      "oldS": 1850.628,
+      "newS": 1847.631,
+      "oldPass": true,
+      "newPass": true,
+      "oldClearWidthM": 3.7,
+      "newClearWidthM": 3.7,
+      "oldClearHeightM": 2.5,
+      "newClearHeightM": 2.5
+    }
+  ],
+  "rows": [
+    {
+      "id": "Portal_HongmenArch",
+      "name": "红门拱洞",
+      "stationId": "hongmengong",
+      "s": 1903.686,
+      "sNearestDistanceM": 0.101,
+      "sMethod": "W43 portal-alignment.json relocated full arc s (authoritative; replaces W36 derived street s)",
+      "dims": {
+        "widthM": 2.95,
+        "heightM": 2.6,
+        "basis": "audited-street"
+      },
+      "pass": true,
+      "clearWidthM": 3.9,
+      "clearHeightM": 2.5,
+      "blockedSamples": 0,
+      "samples": 975,
+      "depthClear": true,
+      "w43Alignment": {
+        "s": 1903.6856,
+        "sRange": [
+          1901.1856,
+          1906.1856
+        ],
+        "center": [
+          -253.6482,
+          243.9612,
+          -1782.8926
+        ],
+        "sourceS": 1898,
+        "id": "hongmen-arch"
+      }
+    },
+    {
+      "id": "Portal_WestCourtGate",
+      "name": "红门宫三山门（中门）",
+      "stationId": "hongmengong",
+      "s": 1905.271,
+      "sNearestDistanceM": 16.982,
+      "sMethod": "nearest full-profile row to layoutWorldXZ (derived; W36 full-arc-s normalization)",
+      "dims": {
+        "widthM": 1.9,
+        "heightM": 2.6,
+        "basis": "layout-dimension"
+      },
+      "pass": true,
+      "clearWidthM": 3.1,
+      "clearHeightM": 2.5,
+      "blockedSamples": 0,
+      "samples": 775,
+      "depthClear": true,
+      "w43Alignment": null
+    },
+    {
+      "id": "Portal_EastCourtGate",
+      "name": "弥勒院山门",
+      "stationId": "hongmengong",
+      "s": 1895.618,
+      "sNearestDistanceM": 2.849,
+      "sMethod": "nearest full-profile row to layoutWorldXZ (derived; W36 full-arc-s normalization)",
+      "dims": {
+        "widthM": 1.8,
+        "heightM": 2.4,
+        "basis": "layout-dimension"
+      },
+      "pass": true,
+      "clearWidthM": 3.1,
+      "clearHeightM": 2.5,
+      "blockedSamples": 0,
+      "samples": 775,
+      "depthClear": true,
+      "w43Alignment": null
+    },
+    {
+      "id": "Portal_YuanjunHall",
+      "name": "元君殿正门（中扇敞开）",
+      "stationId": "hongmengong",
+      "s": 1912.795,
+      "sNearestDistanceM": 23.554,
+      "sMethod": "nearest full-profile row to layoutWorldXZ (derived; W36 full-arc-s normalization)",
+      "dims": {
+        "widthM": 2.6,
+        "heightM": 2.62,
+        "basis": "layout-dimension"
+      },
+      "pass": true,
+      "clearWidthM": 3.7,
+      "clearHeightM": 2.5,
+      "blockedSamples": 0,
+      "samples": 925,
+      "depthClear": true,
+      "w43Alignment": null
+    },
+    {
+      "id": "Portal_KongziPaifang",
+      "name": "孔子登临处坊",
+      "stationId": "yitianmen",
+      "s": 1864.617,
+      "sNearestDistanceM": 0.002,
+      "sMethod": "W43 portal-alignment.json relocated full arc s (authoritative; replaces W36 derived street s)",
+      "dims": {
+        "widthM": 3.1,
+        "heightM": 3.1,
+        "basis": "audited-street"
+      },
+      "pass": true,
+      "clearWidthM": 4.1,
+      "clearHeightM": 2.5,
+      "blockedSamples": 0,
+      "samples": 1025,
+      "depthClear": true,
+      "w43Alignment": {
+        "s": 1864.6167,
+        "sRange": [
+          1862.4667,
+          1866.7667
+        ],
+        "center": [
+          -236.8507,
+          239.3389,
+          -1748.3921
+        ],
+        "sourceS": 1844,
+        "id": "kongzi-denglinchu-fang"
+      }
+    },
+    {
+      "id": "Portal_TianjiePaifang",
+      "name": "天阶坊",
+      "stationId": "yitianmen",
+      "s": 1881.604,
+      "sNearestDistanceM": 0.003,
+      "sMethod": "W43 portal-alignment.json relocated full arc s (authoritative; replaces W36 derived street s)",
+      "dims": {
+        "widthM": 2.5,
+        "heightM": 2.8,
+        "basis": "audited-street"
+      },
+      "pass": true,
+      "clearWidthM": 3.5,
+      "clearHeightM": 2.5,
+      "blockedSamples": 0,
+      "samples": 875,
+      "depthClear": true,
+      "w43Alignment": {
+        "s": 1881.6035,
+        "sRange": [
+          1879.7535,
+          1883.4535
+        ],
+        "center": [
+          -242.399,
+          240.92,
+          -1764.4471
+        ],
+        "sourceS": 1861,
+        "id": "tianjie-fang"
+      }
+    },
+    {
+      "id": "Portal_YitianmenPaifang",
+      "name": "一天门坊",
+      "stationId": "yitianmen",
+      "s": 1847.631,
+      "sNearestDistanceM": 0.001,
+      "sMethod": "W43 portal-alignment.json relocated full arc s (authoritative; replaces W36 derived street s)",
+      "dims": {
+        "widthM": 2.65,
+        "heightM": 2.8,
+        "basis": "audited-street"
+      },
+      "pass": true,
+      "clearWidthM": 3.7,
+      "clearHeightM": 2.5,
+      "blockedSamples": 0,
+      "samples": 925,
+      "depthClear": true,
+      "w43Alignment": {
+        "s": 1847.631,
+        "sRange": [
+          1845.706,
+          1849.556
+        ],
+        "center": [
+          -230.5202,
+          237.7578,
+          -1732.6305
+        ],
+        "sourceS": 1827,
+        "id": "yitianmen-fang"
+      }
+    },
+    {
+      "id": "Portal_遥参亭",
+      "name": "遥参亭南山门",
+      "stationId": "daimiao",
+      "s": 0,
+      "sNearestDistanceM": 314.09,
+      "sMethod": "nearest full-profile row to layoutWorldXZ (derived; W36 full-arc-s normalization)",
+      "dims": {
+        "widthM": 2.3,
+        "heightM": 2.9,
+        "basis": "explicit-clear-opening"
+      },
+      "pass": true,
+      "clearWidthM": 3.3,
+      "clearHeightM": 2.5,
+      "blockedSamples": 0,
+      "samples": 825,
+      "depthClear": true,
+      "w43Alignment": null
+    },
+    {
+      "id": "Portal_岱庙坊",
+      "name": "岱庙坊中门",
+      "stationId": "daimiao",
+      "s": 0,
+      "sNearestDistanceM": 230.509,
+      "sMethod": "nearest full-profile row to layoutWorldXZ (derived; W36 full-arc-s normalization)",
+      "dims": {
+        "widthM": null,
+        "heightM": null,
+        "basis": "none"
+      },
+      "pass": true,
+      "clearWidthM": 3.3,
+      "clearHeightM": 2.5,
+      "blockedSamples": 0,
+      "samples": 825,
+      "depthClear": true,
+      "w43Alignment": null
+    },
+    {
+      "id": "Portal_正阳门",
+      "name": "正阳门中券门",
+      "stationId": "daimiao",
+      "s": 0,
+      "sNearestDistanceM": 196.683,
+      "sMethod": "nearest full-profile row to layoutWorldXZ (derived; W36 full-arc-s normalization)",
+      "dims": {
+        "widthM": 4.03,
+        "heightM": 4.97,
+        "basis": "explicit-clear-opening"
+      },
+      "pass": true,
+      "clearWidthM": 5.1,
+      "clearHeightM": 2.5,
+      "blockedSamples": 0,
+      "samples": 1275,
+      "depthClear": true,
+      "w43Alignment": null
+    },
+    {
+      "id": "Portal_配天门",
+      "name": "配天门明间",
+      "stationId": "daimiao",
+      "s": 0,
+      "sNearestDistanceM": 100.886,
+      "sMethod": "nearest full-profile row to layoutWorldXZ (derived; W36 full-arc-s normalization)",
+      "dims": {
+        "widthM": null,
+        "heightM": null,
+        "basis": "bay-width-proxy"
+      },
+      "pass": true,
+      "clearWidthM": 3.3,
+      "clearHeightM": 2.5,
+      "blockedSamples": 0,
+      "samples": 825,
+      "depthClear": true,
+      "w43Alignment": null
+    },
+    {
+      "id": "Portal_仁安门",
+      "name": "仁安门明间",
+      "stationId": "daimiao",
+      "s": 0,
+      "sNearestDistanceM": 45.61,
+      "sMethod": "nearest full-profile row to layoutWorldXZ (derived; W36 full-arc-s normalization)",
+      "dims": {
+        "widthM": null,
+        "heightM": null,
+        "basis": "bay-width-proxy"
+      },
+      "pass": true,
+      "clearWidthM": 3.3,
+      "clearHeightM": 2.5,
+      "blockedSamples": 0,
+      "samples": 825,
+      "depthClear": true,
+      "w43Alignment": null
+    },
+    {
+      "id": "Portal_天贶殿",
+      "name": "天贶殿明间门洞",
+      "stationId": "daimiao",
+      "s": 71.874,
+      "sNearestDistanceM": 29.497,
+      "sMethod": "nearest full-profile row to layoutWorldXZ (derived; W36 full-arc-s normalization)",
+      "dims": {
+        "widthM": null,
+        "heightM": null,
+        "basis": "bay-width-proxy"
+      },
+      "pass": true,
+      "clearWidthM": 3.3,
+      "clearHeightM": 2.5,
+      "blockedSamples": 0,
+      "samples": 825,
+      "depthClear": true,
+      "w43Alignment": null
+    },
+    {
+      "id": "Portal_后寝宫",
+      "name": "后寝宫明间",
+      "stationId": "daimiao",
+      "s": 152.223,
+      "sNearestDistanceM": 0.204,
+      "sMethod": "nearest full-profile row to layoutWorldXZ (derived; W36 full-arc-s normalization)",
+      "dims": {
+        "widthM": null,
+        "heightM": null,
+        "basis": "none"
+      },
+      "pass": true,
+      "clearWidthM": 3.3,
+      "clearHeightM": 2.5,
+      "blockedSamples": 0,
+      "samples": 825,
+      "depthClear": true,
+      "w43Alignment": null
+    },
+    {
+      "id": "Portal_厚载门",
+      "name": "厚载门券门",
+      "stationId": "daimiao",
+      "s": 219.223,
+      "sNearestDistanceM": 0.198,
+      "sMethod": "nearest full-profile row to layoutWorldXZ (derived; W36 full-arc-s normalization)",
+      "dims": {
+        "widthM": 4.6,
+        "heightM": 4.35,
+        "basis": "explicit-clear-opening"
+      },
+      "pass": true,
+      "clearWidthM": 5.1,
+      "clearHeightM": 2.5,
+      "blockedSamples": 4,
+      "samples": 1275,
+      "depthClear": true,
+      "w43Alignment": null
+    },
+    {
+      "id": "Portal_东华门",
+      "name": "东华门（青阳门）",
+      "stationId": "daimiao",
+      "s": 69.602,
+      "sNearestDistanceM": 79.898,
+      "sMethod": "nearest full-profile row to layoutWorldXZ (derived; W36 full-arc-s normalization)",
+      "dims": {
+        "widthM": null,
+        "heightM": null,
+        "basis": "none"
+      },
+      "pass": true,
+      "clearWidthM": 3.3,
+      "clearHeightM": 2.5,
+      "blockedSamples": 0,
+      "samples": 825,
+      "depthClear": true,
+      "w43Alignment": null
+    },
+    {
+      "id": "Portal_西华门",
+      "name": "西华门（素景门）",
+      "stationId": "daimiao",
+      "s": 142.381,
+      "sNearestDistanceM": 119.608,
+      "sMethod": "nearest full-profile row to layoutWorldXZ (derived; W36 full-arc-s normalization)",
+      "dims": {
+        "widthM": null,
+        "heightM": null,
+        "basis": "none"
+      },
+      "pass": true,
+      "clearWidthM": 3.3,
+      "clearHeightM": 2.5,
+      "blockedSamples": 0,
+      "samples": 825,
+      "depthClear": true,
+      "w43Alignment": null
+    },
+    {
+      "id": "Portal_汉柏院",
+      "name": "汉柏院炳灵门",
+      "stationId": "daimiao",
+      "s": 0,
+      "sNearestDistanceM": 136.271,
+      "sMethod": "nearest full-profile row to layoutWorldXZ (derived; W36 full-arc-s normalization)",
+      "dims": {
+        "widthM": null,
+        "heightM": null,
+        "basis": "bay-width-proxy"
+      },
+      "pass": true,
+      "clearWidthM": 3.3,
+      "clearHeightM": 2.5,
+      "blockedSamples": 0,
+      "samples": 825,
+      "depthClear": true,
+      "w43Alignment": null
+    },
+    {
+      "id": "Portal_东御座",
+      "name": "东御座垂花门",
+      "stationId": "daimiao",
+      "s": 95.722,
+      "sNearestDistanceM": 47.505,
+      "sMethod": "nearest full-profile row to layoutWorldXZ (derived; W36 full-arc-s normalization)",
+      "dims": {
+        "widthM": null,
+        "heightM": null,
+        "basis": "none"
+      },
+      "pass": true,
+      "clearWidthM": 2.1,
+      "clearHeightM": 2.5,
+      "blockedSamples": 3,
+      "samples": 825,
+      "depthClear": true,
+      "w43Alignment": null
+    },
+    {
+      "id": "shibapan.anchors.nantianmen.portal",
+      "name": "南天门城台券门",
+      "stationId": "shibapan",
+      "s": 8553.939,
+      "sNearestDistanceM": 29.85,
+      "sMethod": "nearest full-profile row to layoutWorldXZ (derived; W36 full-arc-s normalization)",
+      "dims": {
+        "widthM": 3.7,
+        "heightM": 3.25,
+        "basis": "explicit-clear-opening"
+      },
+      "pass": true,
+      "clearWidthM": 4.7,
+      "clearHeightM": 2.5,
+      "blockedSamples": 0,
+      "samples": 1175,
+      "depthClear": true,
+      "w43Alignment": null
+    }
+  ]
+}

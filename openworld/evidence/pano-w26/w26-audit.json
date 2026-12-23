@@ -1,0 +1,801 @@
+{
+ "schemaVersion": "w26-audit-1",
+ "generatedAt": "2026-12-22T10:47:30.733Z",
+ "generator": "scripts/audit-w26-street-landmark.mjs",
+ "inputs": {
+  "worldContentHash": "4997064cd74b8e0d",
+  "worldV2Sha16": "e3bb50e0d4cd0036",
+  "fullProfileSha16": "2ad6f730da7c47ac",
+  "fullProfileRows": 22246,
+  "fullProfileSteps": 6249,
+  "fullProfileStairSections": 15
+ },
+ "question": "W23 (6249 阶, profile e73bd7d4) 重烘后 cityStreet / street-c 是否按新 profile 重烘、是否还与 landmark(LOD0) 重叠、是否同时加载 W16/W23 stairs 双模型？",
+ "before": {
+  "street": {
+   "range": {
+    "fromS": 1677.705,
+    "toS": 1891.607,
+    "lengthM": 213.902
+   },
+   "bays": 98
+  },
+  "conflicts": [
+   {
+    "id": "L-00",
+    "s0": 1677.705,
+    "s1": 1681.719,
+    "reasons": [
+     "guandimiao:above-ground"
+    ]
+   },
+   {
+    "id": "L-01",
+    "s0": 1681.719,
+    "s1": 1685.729,
+    "reasons": [
+     "guandimiao:above-ground"
+    ]
+   },
+   {
+    "id": "L-02",
+    "s0": 1685.729,
+    "s1": 1689.726,
+    "reasons": [
+     "guandimiao:above-ground"
+    ]
+   },
+   {
+    "id": "L-03",
+    "s0": 1689.726,
+    "s1": 1693.722,
+    "reasons": [
+     "guandimiao:above-ground"
+    ]
+   },
+   {
+    "id": "L-05",
+    "s0": 1698.213,
+    "s1": 1702.699,
+    "reasons": [
+     "guandimiao:above-ground"
+    ]
+   },
+   {
+    "id": "L-06",
+    "s0": 1702.699,
+    "s1": 1706.688,
+    "reasons": [
+     "guandimiao:above-ground"
+    ]
+   },
+   {
+    "id": "L-07",
+    "s0": 1706.688,
+    "s1": 1710.711,
+    "reasons": [
+     "guandimiao:above-ground"
+    ]
+   },
+   {
+    "id": "L-08",
+    "s0": 1710.711,
+    "s1": 1715.222,
+    "reasons": [
+     "guandimiao:above-ground"
+    ]
+   },
+   {
+    "id": "L-10",
+    "s0": 1719.737,
+    "s1": 1723.745,
+    "reasons": [
+     "guandimiao:collision-wall"
+    ]
+   },
+   {
+    "id": "L-41",
+    "s0": 1849.476,
+    "s1": 1853.627,
+    "reasons": [
+     "yitianmen:collision-wall",
+     "hongmengong:collision-wall"
+    ]
+   },
+   {
+    "id": "L-42",
+    "s0": 1853.627,
+    "s1": 1858.123,
+    "reasons": [
+     "yitianmen:collision-wall",
+     "hongmengong:collision-wall"
+    ]
+   },
+   {
+    "id": "L-43",
+    "s0": 1858.123,
+    "s1": 1862.617,
+    "reasons": [
+     "yitianmen:collision-wall",
+     "hongmengong:collision-wall"
+    ]
+   },
+   {
+    "id": "L-46",
+    "s0": 1875.606,
+    "s1": 1879.778,
+    "reasons": [
+     "yitianmen:above-ground"
+    ]
+   },
+   {
+    "id": "L-47",
+    "s0": 1883.486,
+    "s1": 1887.607,
+    "reasons": [
+     "yitianmen:above-ground"
+    ]
+   },
+   {
+    "id": "L-48",
+    "s0": 1887.607,
+    "s1": 1891.607,
+    "reasons": [
+     "yitianmen:above-ground",
+     "hongmengong:above-ground"
+    ]
+   },
+   {
+    "id": "R-00",
+    "s0": 1677.705,
+    "s1": 1681.719,
+    "reasons": [
+     "guandimiao:above-ground"
+    ]
+   },
+   {
+    "id": "R-01",
+    "s0": 1681.719,
+    "s1": 1685.729,
+    "reasons": [
+     "guandimiao:above-ground"
+    ]
+   },
+   {
+    "id": "R-02",
+    "s0": 1685.729,
+    "s1": 1689.726,
+    "reasons": [
+     "guandimiao:above-ground"
+    ]
+   },
+   {
+    "id": "R-03",
+    "s0": 1689.726,
+    "s1": 1693.722,
+    "reasons": [
+     "guandimiao:above-ground"
+    ]
+   },
+   {
+    "id": "R-05",
+    "s0": 1698.213,
+    "s1": 1702.699,
+    "reasons": [
+     "guandimiao:above-ground"
+    ]
+   },
+   {
+    "id": "R-06",
+    "s0": 1702.699,
+    "s1": 1706.688,
+    "reasons": [
+     "guandimiao:above-ground"
+    ]
+   },
+   {
+    "id": "R-07",
+    "s0": 1706.688,
+    "s1": 1710.711,
+    "reasons": [
+     "guandimiao:above-ground"
+    ]
+   },
+   {
+    "id": "R-08",
+    "s0": 1710.711,
+    "s1": 1715.222,
+    "reasons": [
+     "guandimiao:above-ground"
+    ]
+   },
+   {
+    "id": "R-10",
+    "s0": 1719.737,
+    "s1": 1723.745,
+    "reasons": [
+     "guandimiao:collision-wall"
+    ]
+   },
+   {
+    "id": "R-41",
+    "s0": 1849.476,
+    "s1": 1853.627,
+    "reasons": [
+     "yitianmen:collision-wall",
+     "hongmengong:collision-wall"
+    ]
+   },
+   {
+    "id": "R-42",
+    "s0": 1853.627,
+    "s1": 1858.123,
+    "reasons": [
+     "yitianmen:collision-wall",
+     "hongmengong:collision-wall"
+    ]
+   },
+   {
+    "id": "R-43",
+    "s0": 1858.123,
+    "s1": 1862.617,
+    "reasons": [
+     "yitianmen:collision-wall",
+     "hongmengong:collision-wall"
+    ]
+   },
+   {
+    "id": "R-46",
+    "s0": 1875.606,
+    "s1": 1879.778,
+    "reasons": [
+     "yitianmen:above-ground"
+    ]
+   },
+   {
+    "id": "R-47",
+    "s0": 1883.486,
+    "s1": 1887.607,
+    "reasons": [
+     "yitianmen:above-ground"
+    ]
+   },
+   {
+    "id": "R-48",
+    "s0": 1887.607,
+    "s1": 1891.607,
+    "reasons": [
+     "yitianmen:above-ground",
+     "hongmengong:above-ground"
+    ]
+   }
+  ],
+  "conflictCount": 30,
+  "previewImages": [
+   "before/pre2-s1680.png (关帝庙红墙穿街)",
+   "before/pre2-s1700.png (关帝庙古松在街中)",
+   "before/pre-s1870.png (红门宫/一天门红墙压街)",
+   "before/pre-s1880.png (墙内)",
+   "before/pre-s1890.png (台内)",
+   "before/pre-s1896.png"
+  ]
+ },
+ "after": {
+  "street": {
+   "range": {
+    "fromS": 1723.745,
+    "toS": 1841.621,
+    "lengthM": 117.876
+   },
+   "bays": 58,
+   "baysPerSide": 29,
+   "chunks": [
+    {
+     "id": "street-c-0",
+     "fromS": 1723.745,
+     "toS": 1761.683,
+     "triangles": 21276,
+     "colliderProxies": 49
+    },
+    {
+     "id": "street-c-1",
+     "fromS": 1761.683,
+     "toS": 1800.143,
+     "triangles": 20736,
+     "colliderProxies": 51
+    },
+    {
+     "id": "street-c-2",
+     "fromS": 1800.143,
+     "toS": 1841.621,
+     "triangles": 25778,
+     "colliderProxies": 50
+    }
+   ],
+   "triangles": 67790
+  },
+  "conflicts": [],
+  "conflictCount": 0,
+  "removedBays": [
+   "L-00",
+   "L-01",
+   "L-02",
+   "L-03",
+   "L-04",
+   "L-05",
+   "L-06",
+   "L-07",
+   "L-08",
+   "L-09",
+   "L-10",
+   "L-40",
+   "L-41",
+   "L-42",
+   "L-43",
+   "L-44",
+   "L-45",
+   "L-46",
+   "L-47",
+   "L-48",
+   "R-00",
+   "R-01",
+   "R-02",
+   "R-03",
+   "R-04",
+   "R-05",
+   "R-06",
+   "R-07",
+   "R-08",
+   "R-09",
+   "R-10",
+   "R-40",
+   "R-41",
+   "R-42",
+   "R-43",
+   "R-44",
+   "R-45",
+   "R-46",
+   "R-47",
+   "R-48"
+  ],
+  "removedGuandimiao": [
+   "L-00",
+   "L-01",
+   "L-02",
+   "L-03",
+   "L-04",
+   "L-05",
+   "L-06",
+   "L-07",
+   "L-08",
+   "L-09",
+   "L-10",
+   "R-00",
+   "R-01",
+   "R-02",
+   "R-03",
+   "R-04",
+   "R-05",
+   "R-06",
+   "R-07",
+   "R-08",
+   "R-09",
+   "R-10"
+  ],
+  "removedHongmengong": [
+   "L-40",
+   "L-41",
+   "L-42",
+   "L-43",
+   "L-44",
+   "L-45",
+   "L-46",
+   "L-47",
+   "L-48",
+   "R-40",
+   "R-41",
+   "R-42",
+   "R-43",
+   "R-44",
+   "R-45",
+   "R-46",
+   "R-47",
+   "R-48"
+  ],
+  "verification": {
+   "laneClear": true,
+   "laneSamples": 8260,
+   "laneHits": 0,
+   "facadeCoverage": 0.9943,
+   "facadeSamples": 174,
+   "facadeMiss": 1,
+   "minLatHit": 3.45,
+   "collidersTotal": 150,
+   "colliderKinds": {
+    "bay": 58,
+    "post": 50,
+    "stall": 28,
+    "tree": 14
+   },
+   "treeColliders": 14,
+   "groundQaOk": true,
+   "oldBaysTotal": 104,
+   "keptBays": 58,
+   "removedByLandmark": 40,
+   "cutOldS": 1871.3,
+   "mapMaxD": 6.4
+  },
+  "clearance": {
+   "keptFromS": 1723.745,
+   "keptToS": 1841.621,
+   "beforeGuandimiaoEnvelopeEndS": 1711.5,
+   "guandimiaoBoundaryWallS": 1721.75,
+   "gapFromGuandimiaoWallM": 1.99,
+   "hongmengongYitianmenEnvelopeStartS": 1879.5,
+   "gapToHongmenEnvelopeM": 37.88
+  },
+  "vegetationExclusion": {
+   "fromS": 1723,
+   "toS": 1842,
+   "clearLateralM": 20,
+   "note": "W26 streetC corridor: drop roadside vegetation inside the rebuilt shop street (W23 profile; re-bake landscape with this window)"
+  }
+ },
+ "landmarks": {
+  "guandimiao": {
+   "lod0": {
+    "url": "landmarks/guandimiao/lod0.glb",
+    "triangles": 117954
+   },
+   "aboveGroundEnvelope": {
+    "rule": "|lat|<=15 m, y > route+0.2 m, bin 0.5 m",
+    "runs": [
+     [
+      1658.5,
+      1658.5
+     ],
+     [
+      1661.5,
+      1674.5
+     ],
+     [
+      1676.5,
+      1688.5
+     ],
+     [
+      1690.5,
+      1690.5
+     ],
+     [
+      1703.5,
+      1703.5
+     ],
+     [
+      1708.5,
+      1708.5
+     ],
+     [
+      1711.5,
+      1711.5
+     ]
+    ],
+    "bayConflictRuns": [
+     [
+      1658.5,
+      1658.5
+     ],
+     [
+      1661.5,
+      1674.5
+     ],
+     [
+      1676.5,
+      1688.5
+     ],
+     [
+      1690.5,
+      1690.5
+     ],
+     [
+      1703.5,
+      1703.5
+     ],
+     [
+      1708.5,
+      1708.5
+     ],
+     [
+      1711.5,
+      1711.5
+     ]
+    ]
+   },
+   "collisionWallsNearCorridor": [
+    {
+     "id": "guandimiao:boundary:wall:01",
+     "kind": "landmark-boundary-wall",
+     "s0": 1721.75,
+     "s1": 1721.75,
+     "minAbsLat": 10.57,
+     "maxAbsLat": 16.25
+    },
+    {
+     "id": "guandimiao:boundary:wall:02",
+     "kind": "landmark-boundary-wall",
+     "s0": 1721.75,
+     "s1": 1721.75,
+     "minAbsLat": 4.91,
+     "maxAbsLat": 10.58
+    },
+    {
+     "id": "guandimiao:boundary:wall:03",
+     "kind": "landmark-boundary-wall",
+     "s0": 1720.74,
+     "s1": 1721.75,
+     "minAbsLat": 4.58,
+     "maxAbsLat": 10.35
+    },
+    {
+     "id": "guandimiao:boundary:wall:04",
+     "kind": "landmark-boundary-wall",
+     "s0": 1720.74,
+     "s1": 1721.75,
+     "minAbsLat": 10.34,
+     "maxAbsLat": 16.12
+    }
+   ]
+  },
+  "yitianmen": {
+   "lod0": {
+    "url": "landmarks/yitianmen/lod0.glb",
+    "triangles": 29980
+   },
+   "aboveGroundEnvelope": {
+    "rule": "|lat|<=15 m, y > route+0.2 m, bin 0.5 m",
+    "runs": [
+     [
+      1879.5,
+      1893.5
+     ],
+     [
+      1895,
+      1909.5
+     ],
+     [
+      1911.5,
+      1913.5
+     ]
+    ],
+    "bayConflictRuns": [
+     [
+      1879.5,
+      1893.5
+     ],
+     [
+      1895,
+      1909.5
+     ],
+     [
+      1911.5,
+      1913.5
+     ]
+    ]
+   },
+   "collisionWallsNearCorridor": [
+    {
+     "id": "yitianmen:boundary:wall:32",
+     "kind": "landmark-boundary-wall",
+     "s0": 1853.62,
+     "s1": 1859.62,
+     "minAbsLat": 14.06,
+     "maxAbsLat": 16.84
+    },
+    {
+     "id": "yitianmen:boundary:wall:33",
+     "kind": "landmark-boundary-wall",
+     "s0": 1847.63,
+     "s1": 1853.62,
+     "minAbsLat": 11.82,
+     "maxAbsLat": 14.61
+    }
+   ]
+  },
+  "hongmengong": {
+   "lod0": {
+    "url": "landmarks/hongmengong/lod0.glb",
+    "triangles": 175170
+   },
+   "aboveGroundEnvelope": {
+    "rule": "|lat|<=15 m, y > route+0.2 m, bin 0.5 m",
+    "runs": [
+     [
+      1891.5,
+      1893.5
+     ],
+     [
+      1898,
+      1901.5
+     ]
+    ],
+    "bayConflictRuns": [
+     [
+      1891.5,
+      1893.5
+     ],
+     [
+      1898,
+      1901.5
+     ]
+    ]
+   },
+   "collisionWallsNearCorridor": [
+    {
+     "id": "yitianmen:boundary:wall:32",
+     "kind": "landmark-boundary-wall",
+     "s0": 1853.62,
+     "s1": 1859.62,
+     "minAbsLat": 14.06,
+     "maxAbsLat": 16.84
+    },
+    {
+     "id": "yitianmen:boundary:wall:33",
+     "kind": "landmark-boundary-wall",
+     "s0": 1847.63,
+     "s1": 1853.62,
+     "minAbsLat": 11.82,
+     "maxAbsLat": 14.61
+    }
+   ]
+  }
+ },
+ "stairs": {
+  "profile": {
+   "rows": 22246,
+   "steps": 6249,
+   "stairSections": 15,
+   "firstFromS": 7913.993299787744,
+   "lastToS": 9480.210859949078,
+   "stepsSum": 6249
+  },
+  "w23": {
+   "schemaVersion": "w23-stairs-visual-2",
+   "steps": 6249,
+   "newSteps": 4616,
+   "existingSteps": 1633,
+   "stairSections": 15,
+   "stairCells": 40,
+   "man18Chunks": 40,
+   "pavingChunks": 49
+  },
+  "w16": {
+   "schemaVersion": "w16-stairs-visual-1",
+   "steps": 1633,
+   "arcRange": {
+    "sFrom": 7913.993,
+    "sTo": 8523.388,
+    "lengthM": 609.395
+   },
+   "supersededBy": "w23StairsVisual"
+  },
+  "fullCellVisualUrls": {
+   "total": 147,
+   "prefixes": {
+    "generated/full-visual-w23": 43,
+    "spatial/shoulder": 58,
+    "generated/full-visual-w33": 6,
+    "v4/corridor": 40
+   },
+   "w23stairRefs": 40,
+   "man18arcRefs": 0,
+   "legacyPavingRefs": 0
+  },
+  "doubleLoadRisk": {
+   "worldReferencesOldW16": false,
+   "supersededBy": "w23StairsVisual",
+   "verdict": "W23 only in world (W16 superseded; runtime e2e confirms no old URL requests)"
+  },
+  "glints": {
+   "sections": 15,
+   "glints": 972,
+   "firstSection": {
+    "id": "man-shibapan",
+    "fromS": 7913.993,
+    "toS": 8130.308,
+    "steps": 393
+   },
+   "lastSection": {
+    "id": "w23-u19",
+    "fromS": 9367.25,
+    "toS": 9480.211,
+    "steps": 251
+   }
+  }
+ },
+ "solids": {
+  "streetC": {
+   "total": 150,
+   "kinds": {
+    "bay": 58,
+    "post": 50,
+    "stall": 28,
+    "tree": 14
+   },
+   "expected": {
+    "bay": 58,
+    "stall": 28,
+    "tree": 14
+   },
+   "baysWithCollider": 58,
+   "missingBayColliders": [],
+   "treeColliders": 14,
+   "ground": {
+    "rows": 122,
+    "lats": 11,
+    "latsM": [
+     -5.5,
+     -4.5,
+     -3.8,
+     -2.7,
+     -1.35,
+     0,
+     1.35,
+     2.7,
+     3.8,
+     4.5,
+     5.5
+    ],
+    "fromS": 1722,
+    "toS": 1843
+   }
+  },
+  "cityStreet": {
+   "total": 447,
+   "kinds": {
+    "bay": 162,
+    "post": 164,
+    "stall": 100,
+    "planter": 9,
+    "lamp": 10,
+    "stele": 2
+   },
+   "bays": 162,
+   "treePits": 9,
+   "stoneLanterns": 10,
+   "shigandangStones": 2,
+   "groundRange": [
+    292,
+    650
+   ]
+  },
+  "roadsideLife": {
+   "solid": false,
+   "note": "W18/W26 roadsideLife only adds overhead/particle visuals (lantern glow sprites, cloth banners 1.4–2.8 m high at the facade line, steam sprites, wet glints). It adds no invisible blockers and needs no collider. All shop bodies / stalls / posts / trees come from streetC + cityStreet collider docs (solid).",
+   "anchors": [
+    {
+     "id": "city-street",
+     "bays": 162,
+     "lanterns": 324,
+     "banners": 162,
+     "steam": 100
+    },
+    {
+     "id": "street-c-mainline",
+     "bays": 58,
+     "lanterns": 116,
+     "banners": 58,
+     "steam": 28
+    }
+   ]
+  },
+  "w11AncientPines": {
+   "collision": false,
+   "note": "W11 AncientPines are visual-only (pre-existing, out of W26 street scope; 15 placements at s 6021–8098, none inside cityStreet 298–646 or street-c 1723–1846)."
+  }
+ },
+ "notes": [
+  "landmark LOD0 envelopes are measured from world-baked lod0.glb (the same file the runtime auto-streams), not from bounds.",
+  "streetC was first built for W18 on 2d09eb06 (98 bays 1677.7–1891.6); W23 changed the profile (22246 rows / 6249 steps / 15 stair sections, e73bd7d4) — W26 rebaked cityStreet (same geometry, new profile) + streetC (cut to 60 bays) + roadside-life anchors (glints for all 15 stair sections).",
+  "W23 changes y only in the 12 new windows starting at 1904.254, i.e. after the streetC end 1845.63; the rebake therefore preserves y but is generated from the new profile arrays.",
+  "W9 landscape / W11 pines are still on the pre-W23 profile (W23 doc §5); W26 only owns cityStreet/street-c/roadsideLife anchors. A landscape rebake must use the new street-c vegetationExclusion (1723–1846) and the new profile."
+ ]
+}

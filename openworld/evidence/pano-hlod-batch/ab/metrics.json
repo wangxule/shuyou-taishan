@@ -1,0 +1,155 @@
+{
+  "views": {
+    "arrival": {
+      "mae": 1.396,
+      "rmse": 9.302,
+      "psnr": 28.76,
+      "ssim": 0.9578,
+      "pct_gt16": 2.72,
+      "pct_gt32": 1.81,
+      "before_vs_after": 0.9998
+    },
+    "arrival_orbit_back": {
+      "mae": 0.0,
+      "rmse": 0.0,
+      "psnr": 138.13,
+      "ssim": 1.0,
+      "pct_gt16": 0.0,
+      "pct_gt32": 0.0,
+      "before_vs_after": 1.0
+    },
+    "arrival_orbit_l": {
+      "mae": 0.022,
+      "rmse": 1.014,
+      "psnr": 48.01,
+      "ssim": 0.9992,
+      "pct_gt16": 0.05,
+      "pct_gt32": 0.04,
+      "before_vs_after": 1.0
+    },
+    "arrival_orbit_r": {
+      "mae": 0.563,
+      "rmse": 6.281,
+      "psnr": 32.17,
+      "ssim": 0.9823,
+      "pct_gt16": 1.02,
+      "pct_gt32": 0.76,
+      "before_vs_after": 1.0
+    },
+    "courtyard": {
+      "mae": 0.808,
+      "rmse": 6.809,
+      "psnr": 31.47,
+      "ssim": 0.973,
+      "pct_gt16": 1.86,
+      "pct_gt32": 1.0,
+      "before_vs_after": 0.998
+    },
+    "hall": {
+      "mae": 0.005,
+      "rmse": 0.441,
+      "psnr": 55.25,
+      "ssim": 0.9999,
+      "pct_gt16": 0.02,
+      "pct_gt32": 0.02,
+      "before_vs_after": 1.0
+    },
+    "hero": {
+      "mae": 1.379,
+      "rmse": 9.775,
+      "psnr": 28.33,
+      "ssim": 0.957,
+      "pct_gt16": 2.62,
+      "pct_gt32": 1.87,
+      "before_vs_after": 0.9988
+    },
+    "shanmen": {
+      "mae": 1.668,
+      "rmse": 9.09,
+      "psnr": 28.96,
+      "ssim": 0.9589,
+      "pct_gt16": 3.47,
+      "pct_gt32": 1.88,
+      "before_vs_after": 0.9956
+    }
+  },
+  "noiseFloor": {
+    "arrival": {
+      "mae": 0.0,
+      "rmse": 0.0,
+      "psnr": 138.13,
+      "ssim": 1.0,
+      "pct_gt16": 0.0,
+      "pct_gt32": 0.0
+    },
+    "arrival_orbit_back": {
+      "mae": 0.0,
+      "rmse": 0.0,
+      "psnr": 138.13,
+      "ssim": 1.0,
+      "pct_gt16": 0.0,
+      "pct_gt32": 0.0
+    },
+    "arrival_orbit_l": {
+      "mae": 0.0,
+      "rmse": 0.0,
+      "psnr": 138.13,
+      "ssim": 1.0,
+      "pct_gt16": 0.0,
+      "pct_gt32": 0.0
+    },
+    "arrival_orbit_r": {
+      "mae": 0.0,
+      "rmse": 0.0,
+      "psnr": 138.13,
+      "ssim": 1.0,
+      "pct_gt16": 0.0,
+      "pct_gt32": 0.0
+    },
+    "courtyard": {
+      "mae": 0.0,
+      "rmse": 0.0,
+      "psnr": 138.13,
+      "ssim": 1.0,
+      "pct_gt16": 0.0,
+      "pct_gt32": 0.0
+    },
+    "hall": {
+      "mae": 0.0,
+      "rmse": 0.0,
+      "psnr": 138.13,
+      "ssim": 1.0,
+      "pct_gt16": 0.0,
+      "pct_gt32": 0.0
+    },
+    "hero": {
+      "mae": 0.0,
+      "rmse": 0.0,
+      "psnr": 138.13,
+      "ssim": 1.0,
+      "pct_gt16": 0.0,
+      "pct_gt32": 0.0
+    },
+    "shanmen": {
+      "mae": 0.0,
+      "rmse": 0.0,
+      "psnr": 138.13,
+      "ssim": 1.0,
+      "pct_gt16": 0.0,
+      "pct_gt32": 0.0
+    }
+  },
+  "notes": {
+    "ssim": "grayscale SSIM, uniform 8x8 window, subsampled 1/4; 255 full-scale",
+    "noiseFloor": "before vs before-repeat (same original 252,554-tri lod0, re-served via request interception after install); before was captured pre-install on the original lod0 (loadedTriangles 270,990 incl. lod1 18,436); after = v2 lod0 196,340 + lod1 18,436 = loadedTriangles 214,776. noise floor is 0 (pixel-identical), so the A/B deltas are real geometry deltas."
+  },
+  "summary": {
+    "minSsim": 0.957,
+    "minForegroundIoU": 0.9956,
+    "maxNoiseFloorSsimDelta": 0.0,
+    "allNoiseFloorPixelIdentical": true,
+    "viewsPassSsimGe085": true,
+    "viewsPassIoUGe099": true,
+    "pass": true
+  }
+}

@@ -1,0 +1,278 @@
+{
+  "schemaVersion": "pano-walkfix-analysis-1",
+  "task": "task-108",
+  "generatedAt": "2026-12-20T08:24:23.170Z",
+  "status": "retested-after-task-109-terrace-fix-walk-pass-panorama-e2e-zhongtianmen-open",
+  "app": {
+    "sha256": "49581C75863A9BC54ACAEB98FF8E8C58DC89F5AD1761D679975F0734E51B1703",
+    "note": "reverted to pre-walkfix original (diff 0 vs .tmp/pano-walkfix/app.ts.orig); no app.ts change adopted"
+  },
+  "world": {
+    "contentHash": "a55922c3543c803e",
+    "worldV2Sha256": "34a43a5c58d33bc0c4f1a1e2188f5b2dabb45aa1d097c565697b2c4c1a6eaf57",
+    "routeMaxS": 9887.018595794769
+  },
+  "probeUrl": "http://127.0.0.1:4198/?zone=full&mainline=1&quality=standard (isolated e2e build of original app)",
+  "reproPreFix": {
+    "forward284": {
+      "lookAhead": 1.5,
+      "ok": false,
+      "startS": 284.3,
+      "endS": 8040.45,
+      "simulatedTicks": 218859,
+      "stuck": true,
+      "stuckAtS": 8040.45,
+      "fallRespawns": 0,
+      "reachedStopAt": false
+    },
+    "reverse": {
+      "fromS": 9886.92,
+      "ok": true,
+      "endS": 283.17,
+      "simulatedTicks": 260587,
+      "stuck": false,
+      "stuckAtS": null,
+      "fallRespawns": 0,
+      "reachedStopAt": true
+    },
+    "from8030to8230": {
+      "lookAhead": 1.5,
+      "ok": true,
+      "startS": 8030.39,
+      "endS": 8230.25,
+      "ticks": 6110,
+      "stuck": false
+    },
+    "lookAheadMatrixFrom8020": [
+      {
+        "lookAhead": 0.3,
+        "ok": true,
+        "endS": 8100.11,
+        "ticks": 2397
+      },
+      {
+        "lookAhead": 0.5,
+        "ok": true,
+        "endS": 8100.11,
+        "ticks": 2397
+      },
+      {
+        "lookAhead": 0.8,
+        "ok": true,
+        "endS": 8100.11,
+        "ticks": 2396
+      },
+      {
+        "lookAhead": 1,
+        "ok": false,
+        "stuckAtS": 8040.45
+      },
+      {
+        "lookAhead": 1.5,
+        "ok": false,
+        "stuckAtS": 8040.45
+      },
+      {
+        "lookAhead": 2.5,
+        "ok": false,
+        "stuckAtS": 8040.45,
+        "ticks": 955
+      },
+      {
+        "lookAhead": 3,
+        "ok": false,
+        "stuckAtS": 8040.45,
+        "ticks": 959
+      },
+      {
+        "lookAhead": 4,
+        "ok": false,
+        "stuckAtS": 8040.45,
+        "ticks": 962
+      },
+      {
+        "lookAhead": 6,
+        "ok": false,
+        "stuckAtS": 8040.45,
+        "ticks": 1007
+      }
+    ],
+    "lookAheadMatrixFrom8050toSMax": [
+      {
+        "lookAhead": 0.3,
+        "ok": false,
+        "stuckAtS": 8325.99,
+        "endS": 8325.99,
+        "ticks": 8861
+      },
+      {
+        "lookAhead": 0.5,
+        "ok": false,
+        "stuckAtS": 8325.99,
+        "endS": 8325.99,
+        "ticks": 8860
+      },
+      {
+        "lookAhead": 0.8,
+        "ok": false,
+        "stuckAtS": 8326.29,
+        "endS": 8326.29,
+        "ticks": 8962
+      },
+      {
+        "lookAhead": 1.5,
+        "ok": false,
+        "stuckAtS": 8326.29,
+        "endS": 8326.29,
+        "ticks": 8896
+      }
+    ],
+    "scanAfter8330": [
+      {
+        "fromS": 8330,
+        "ok": false,
+        "stuckAtS": 8473.72,
+        "endS": 8473.72,
+        "ticks": 5150
+      },
+      {
+        "fromS": 8475.72,
+        "ok": true,
+        "endS": 9886.92,
+        "ticks": 39275
+      }
+    ]
+  },
+  "blockers": [
+    {
+      "s": 8040.45,
+      "station": "shibapan",
+      "rect": [
+        -2177.25,
+        -2113.21,
+        -6432.61,
+        -6351.75
+      ],
+      "boundary": "z=-6351.75",
+      "lateralAtStuck": -0.703,
+      "contactNormal": [
+        0.118,
+        0.551,
+        0.826
+      ],
+      "normalDotUp": 0.551,
+      "distance": 0.138,
+      "contactPoint": [
+        -2118.34,
+        1215.04,
+        -6351.75
+      ],
+      "stepM": "0.12-0.17"
+    },
+    {
+      "s": 8326.29,
+      "station": "shengxianfang",
+      "rect": [
+        -2301.856,
+        -2235.138,
+        -6687.252,
+        -6605.04
+      ],
+      "boundary": "z=-6605.04",
+      "lateralAtStuck": -0.484,
+      "contactNormal": [
+        0.13,
+        0.564,
+        0.815
+      ],
+      "normalDotUp": 0.564,
+      "distance": 0.145,
+      "contactPoint": [
+        -2242.87,
+        1320.57,
+        -6605.04
+      ],
+      "stepM": "0.10-0.13"
+    },
+    {
+      "s": 8473.72,
+      "station": "nantianmen",
+      "rect": [
+        -2385.36,
+        -2320.122,
+        -6807.802,
+        -6726.407
+      ],
+      "boundary": "z=-6726.407",
+      "lateralAtStuck": -0.551,
+      "contactNormal": [
+        0.129,
+        0.429,
+        0.894
+      ],
+      "normalDotUp": 0.429,
+      "distance": 0.121,
+      "contactPoint": [
+        -2326.23,
+        1390.68,
+        -6726.41
+      ],
+      "stepM": "~0.10-0.15"
+    }
+  ],
+  "rootCause": "task-105 landmark-ground-terrace heightfield uses unique-s dedupe keep-upper-y (one stair riser 0.1747m above the walkable route ramp); after P2 turn smoothing the full route crosses 3 terrace rects at their rim (s 8040.45 / 8326.29 / 8473.72): cap normal ny 0.43-0.56 < maxSlopeCosine cos50=0.6428 -> solver blocks capsule; step-up (maxStepHeight 0.26-0.60) fails. Bistable: from 8030 passes, from 284/8020 stalls; fixed yaw +0.15rad right passes all 3 -> not a steering-parameter issue.",
+  "experiments": {
+    "fixedYawSweepStuck8040": {
+      "dy=0 left stuck": true,
+      "dy=-0.15 passed": true,
+      "dy=-0.3 passed": true,
+      "dy=+0.15 stuck": true
+    },
+    "adaptiveCentringEscalation": {
+      "weak (thr .25, x0.6)": "still stuck 8039.9 lat -0.452",
+      "strong (thr .15, x1.2)": "still stuck 8039.9 lat -0.342"
+    },
+    "rescueJumpReverted": {
+      "forwardTicks": 270932,
+      "returnTicks": 260586,
+      "roundTripTicks": 531517,
+      "la1": 271029,
+      "la18": 270887,
+      "la20": 270776,
+      "allStuck": false,
+      "allFall": 0,
+      "note": "REVERTED per lead; not adopted (D-EXIT-1 jumpFalseCount>0)"
+    }
+  },
+  "terraceScan": {
+    "method": "route rows x lat [-1,-0.5,0,0.5,1] inside landmark ground rect: terraceY - routeY",
+    "denseSamples": 18682,
+    "maxDiffM": 0.291,
+    "maxAt": {
+      "s": 9119.62,
+      "lat": 1,
+      "station": "bixiaci"
+    },
+    "centerlineRowsDiffGt01": 669,
+    "clusterMax": {
+      "shibapan": 0.2067,
+      "huimaling": 0.1726,
+      "shengxianfang": 0.1655,
+      "nantianmen": 0.1621,
+      "wangrensong": 0.0904,
+      "yunbuqiao": 0.0691,
+      "duisongshan": 0.0568,
+      "bixiaci": 0.022
+    }
+  },
+  "pending": "task-109 pano-batch1: cap terrace to route y - margin in route corridor and rebake; then re-run F/R/roundTrip/lookAhead variants with original app (sha 49581C75...).",
+  "evidenceFiles": [
+    "evidence/pano-walkfix/trace-stuck-8040.json",
+    "evidence/pano-walkfix/trace-pass-from8030.json",
+    "evidence/pano-walkfix/trace-pass-la03.json"
+  ],
+  "retest": {
+    "file": "evidence/pano-walkfix/walkfix-retest.json",
+    "summary": "original app 49581C75...: official walk-extras 43/43 PASS; B1 full-route 24/24 PASS; F 271631/R 260586/roundTrip 532214 ticks; 0 stuck 0 fall; 7 variants ok. panorama-e2e 523/524 (g.zhongtianmen.wallStopsAtBoundary fail) pending pano-batch1."
+  }
+}

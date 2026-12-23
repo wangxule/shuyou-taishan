@@ -1,0 +1,138 @@
+{
+  "schemaVersion": "w16-derived-sync-1",
+  "task": "task-125",
+  "at": "2026-12-20T13:43:48.327Z",
+  "note": "W16 先改 world visual (contentHash intermediate 0fec749e725ad3f8)，lead 复核指出 derived stale 后同步；终态 contentHash 7e4c5242ed684f3a。只动 derived 账 / 不动物理改动。",
+  "phases": {
+    "beforeW16": {
+      "contentHash": "e18aeadfd14da843",
+      "worldV2Sha16": "06796ef0cdefb65b",
+      "worldV3Sha16": "11b3c11f038c8afa"
+    },
+    "afterVisualPatch": {
+      "contentHash": "0fec749e725ad3f8",
+      "note": "17 cell visual→w16 man18-arc; before derived sync; full.budget 32→64MiB"
+    },
+    "final": {
+      "contentHash": "7e4c5242ed684f3a"
+    }
+  },
+  "steps": [
+    {
+      "id": "D1",
+      "what": "nav manifests sources.world → new nav-source projection; route.navigation.manifest sha re-bound",
+      "script": "scripts/w16-sync-derived.mjs",
+      "before": {
+        "navSourceProjection": "2108f155f0b728f4",
+        "bytes": 399670,
+        "sha256": "5e2a100c0f7477c9…"
+      },
+      "after": {
+        "navSourceProjection": "eb06cfc285e8d238",
+        "bytes": 411740,
+        "sha256": "a2caf257845d8217…"
+      },
+      "manifests": {
+        "full": "ab7cd17fe5b87dbf",
+        "street": "554861bebbbbadc8",
+        "stairs": "ae310bf925019247"
+      }
+    },
+    {
+      "id": "D2",
+      "what": "route-stations snapshot → world contentHash 7e4c…; B1-stations.md AUTO block 同步",
+      "script": "scripts/update-route-stations.mjs",
+      "after": {
+        "routeStationsSha16": "ffe5fcbb7566ae24",
+        "bytes": 89789,
+        "worldContentHash": "7e4c5242ed684f3a",
+        "check": "CURRENT"
+      }
+    },
+    {
+      "id": "D3",
+      "what": "pwa-chapters worldHash → 7e4c…",
+      "script": "scripts/pwa-chapters.mjs",
+      "after": {
+        "pwaChaptersSha16": "de497ab170c91908",
+        "worldHash": "7e4c5242ed684f3a",
+        "check": "OK"
+      }
+    },
+    {
+      "id": "D4",
+      "what": "panorama source bindings (attractions.json inputs / landmark-inventory canonical.stationSourceSha256 / world.v3.panorama.*)",
+      "files": [
+        "world-src/panorama/attractions.json",
+        "world-src/panorama/landmark-inventory.json",
+        "public/data/world.v3.json"
+      ],
+      "after": {
+        "attractionsSha16": "182ea15089fa4e66",
+        "inventorySha16": "6c0c8952f68e9b3f",
+        "stationSourceSha16": "ffe5fcbb7566ae24"
+      }
+    }
+  ],
+  "finalHashes": {
+    "contentHash": "7e4c5242ed684f3a",
+    "worldV2": {
+      "sha256": "c214814abe65aaa734c130c483e2de5c9e20e7a69167157298b67a3fed3cbdb8",
+      "sha16": "c214814abe65aaa7",
+      "bytes": 472383
+    },
+    "worldV3": {
+      "sha256": "3f433e44caf83de0255e5a02bdb69bc0f7568d2b0bb2bb52aa917c9fb1241a0e",
+      "sha16": "3f433e44caf83de0",
+      "bytes": 1017202
+    },
+    "fullProfileSha16": "2d09eb0687e58b28",
+    "navManifests": {
+      "full": "ab7cd17fe5b87dbf",
+      "street": "554861bebbbbadc8",
+      "stairs": "ae310bf925019247"
+    },
+    "routeStationsSha16": "ffe5fcbb7566ae24",
+    "pwaChaptersSha16": "de497ab170c91908",
+    "attractionsSha16": "182ea15089fa4e66",
+    "inventorySha16": "6c0c8952f68e9b3f"
+  },
+  "validations": [
+    {
+      "id": "validate-world-v2",
+      "cmd": "node scripts/validate-world.mjs --report test-results/w16-world-validation.json",
+      "result": "PASS",
+      "errors": 0,
+      "warnings": 242,
+      "contentHash": "7e4c5242ed684f3a"
+    },
+    {
+      "id": "validate-world-v3",
+      "cmd": "node scripts/validate-world.mjs --world public/data/world.v3.json --stations world-src/route-stations.json --report test-results/w16-world-v3-validation.json",
+      "result": "PASS",
+      "errors": 0,
+      "warnings": 242,
+      "contentHash": "7e4c5242ed684f3a"
+    },
+    {
+      "id": "validate-panorama-gate",
+      "cmd": "node scripts/validate-panorama-gate.mjs",
+      "result": "PASS 33/33",
+      "warnings": 1
+    },
+    {
+      "id": "route-stations-check",
+      "cmd": "node scripts/update-route-stations.mjs --check",
+      "result": "CURRENT"
+    },
+    {
+      "id": "pwa-chapters-check",
+      "cmd": "node scripts/pwa-chapters.mjs --check",
+      "result": "OK"
+    }
+  ],
+  "notes": [
+    "full.streaming.navigation.preNavStreaming 仍为历史 32MiB gate 声明（nav projection 用它）；当前 full.streaming.budgets=64/96MiB。",
+    "validate-world 两次 PASS 后没有再改 world。W16 audit / e2e 均已重跑（final state）。"
+  ]
+}

@@ -1,0 +1,4344 @@
+{
+  "task": "task-95",
+  "kind": "panorama-p1-avatar-e2e",
+  "startedAt": "2026-12-21T02:10:56.990Z",
+  "base": "http://127.0.0.1:4180",
+  "viewport": {
+    "width": 1280,
+    "height": 800
+  },
+  "asset": {
+    "file": "public/data/avatar/taishan-xingzhe.glb",
+    "bytes": 10662080,
+    "sha256": "b96406d21a7ded719da4b431bd80ab9721121e49a3426dc2353724284657f337"
+  },
+  "checks": [
+    {
+      "id": "boot.previewApi",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "load.beforeCounts",
+      "ok": true,
+      "detail": "{\"animationGroups\":0,\"meshes\":3,\"skinnedMeshes\":0,\"skeletons\":0,\"bones\":0,\"transformNodes\":0,\"animations\":0,\"materials\":3,\"textures\":1}"
+    },
+    {
+      "id": "load.ready",
+      "ok": true,
+      "detail": "error=null"
+    },
+    {
+      "id": "load.rightHandedScene",
+      "ok": true,
+      "detail": "true"
+    },
+    {
+      "id": "load.autoIdle",
+      "ok": true,
+      "detail": "{\"mode\":\"clip\",\"clip\":\"Idle\",\"loop\":true,\"transitions\":1,\"weights\":{\"Idle\":1}}"
+    },
+    {
+      "id": "load.clipNames",
+      "ok": true,
+      "detail": "Idle,Walk,Run,WalkSlow,RunJog,TurnLeft,TurnRight,Jump"
+    },
+    {
+      "id": "load.sceneCountsAfter",
+      "ok": true,
+      "detail": "{\"animationGroups\":9,\"meshes\":12,\"skinnedMeshes\":3,\"skeletons\":1,\"bones\":80,\"transformNodes\":85,\"animations\":0,\"materials\":10,\"textures\":13}"
+    },
+    {
+      "id": "load.modelStats",
+      "ok": true,
+      "detail": "{\"joints\":80,\"skeletons\":1,\"skinnedMeshes\":3,\"meshes\":3,\"triangles\":7836,\"vertices\":4982,\"materials\":3,\"textures\":5}"
+    },
+    {
+      "id": "load.noMissingClips",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "load.clipDurationsMatchManifest",
+      "ok": true,
+      "detail": "{\"Idle\":11.6667,\"Walk\":1.0667,\"Run\":0.6,\"WalkSlow\":1.2,\"RunJog\":0.7333,\"TurnLeft\":2.3333,\"TurnRight\":2.1667,\"Jump\":1.6}"
+    },
+    {
+      "id": "load.boundsMeasured",
+      "ok": true,
+      "detail": "height=1.812 minY=-0.0009 maxY=1.812"
+    },
+    {
+      "id": "load.heightNormalised",
+      "ok": true,
+      "detail": "normalizeScale=0.96558 rawHeight=1.812 -> 1.750 m"
+    },
+    {
+      "id": "load.groupNames",
+      "ok": true,
+      "detail": "Idle,Walk,Run,WalkSlow,RunJog,TurnLeft,TurnRight,Jump,KneelMocap"
+    },
+    {
+      "id": "load.onlyIdleStarted",
+      "ok": true,
+      "detail": "[{\"n\":\"Idle\",\"w\":1,\"loop\":true}]"
+    },
+    {
+      "id": "load.boneNames",
+      "ok": true,
+      "detail": "Bip01 Pelvis | Bip01 Spine | Bip01 L Thigh | Bip01 L Calf | Bip01 L Foot | Bip01 L Toe0"
+    },
+    {
+      "id": "load.rootNode",
+      "ok": true,
+      "detail": "{\"name\":\"avatar:taishan-xingzhe#1\",\"parent\":null}"
+    },
+    {
+      "id": "cloak.loaded",
+      "ok": true,
+      "detail": "{\"pts\":108,\"tris\":176,\"bone\":\"Bip01 Spine2\",\"t\":0.549}"
+    },
+    {
+      "id": "cloak.meshInScene",
+      "ok": true,
+      "detail": "{\"name\":\"XingzheCloak#1\",\"skeleton\":false,\"vertices\":108,\"indices\":528,\"enabled\":true}"
+    },
+    {
+      "id": "cloak.anchoredOnSpine",
+      "ok": true,
+      "detail": "{\"top\":{\"x\":-0.0037293042987585068,\"y\":1.4303052425384521,\"z\":-0.12447033077478409},\"anchor\":{\"x\":-0.005072678749759992,\"y\":1.4065734412935045,\"z\":-0.06857553248604138}}"
+    },
+    {
+      "id": "cloak.hangsBehind",
+      "ok": true,
+      "detail": "behind=0.335 hem=0.424"
+    },
+    {
+      "id": "cloak.noBodyPenetrationAtIdle",
+      "ok": true,
+      "detail": "pen=0.0000 maxAnchorDist=0.997"
+    },
+    {
+      "id": "robe.defaultOff",
+      "ok": true,
+      "detail": "robe=null"
+    },
+    {
+      "id": "face.originalTextureRestored",
+      "ok": true,
+      "detail": "{\"textures\":5}"
+    },
+    {
+      "id": "covers.defaultOff",
+      "ok": true,
+      "detail": "covers=[]"
+    },
+    {
+      "id": "cloak.shoulderArch",
+      "ok": true,
+      "detail": "topCenter={\"x\":-0.0037293042987585068,\"y\":1.4303052425384521,\"z\":-0.12447033077478409} anchorCenter={\"x\":-0.005072678749759992,\"y\":1.4065734412935045,\"z\":-0.06857553248604138}"
+    },
+    {
+      "id": "hat.loaded",
+      "ok": true,
+      "detail": "{\"anchor\":\"Bip01 Head\",\"meshes\":4,\"verts\":1917,\"tris\":3652}"
+    },
+    {
+      "id": "hat.meshesInScene",
+      "ok": true,
+      "detail": "xingzhe-hat-cone#1, xingzhe-hat-brim#1, xingzhe-hat-band#1, xingzhe-hat-knob#1"
+    },
+    {
+      "id": "hat.onHead",
+      "ok": true,
+      "detail": "{\"x\":-0.00329203181900084,\"y\":1.6800262928009033,\"z\":0.030763857066631317}"
+    },
+    {
+      "id": "idle.clipTimeAdvances",
+      "ok": true,
+      "detail": "delta=0.508 s"
+    },
+    {
+      "id": "idle.bonePoseChanges",
+      "ok": true,
+      "detail": "Bip01 Head quat delta=0.0161 rad"
+    },
+    {
+      "id": "speed-walk.select",
+      "ok": true,
+      "detail": "{\"clip\":\"Walk\",\"state\":\"walk\",\"ts\":0.903010033444816,\"weights\":{\"Walk\":1}}"
+    },
+    {
+      "id": "speed-walk.playingOnly",
+      "ok": true,
+      "detail": "[{\"n\":\"Walk\",\"w\":1,\"loop\":true}]"
+    },
+    {
+      "id": "speed-walk.clipTimeAdvances",
+      "ok": true,
+      "detail": "clipTime=0.4968361204174848"
+    },
+    {
+      "id": "speed-run.select",
+      "ok": true,
+      "detail": "{\"clip\":\"Run\",\"state\":\"run\",\"ts\":0.8563110121596164,\"weights\":{\"Run\":1}}"
+    },
+    {
+      "id": "speed-run.playingOnly",
+      "ok": true,
+      "detail": "[{\"n\":\"Run\",\"w\":1,\"loop\":true}]"
+    },
+    {
+      "id": "speed-run.clipTimeAdvances",
+      "ok": true,
+      "detail": "clipTime=0.4676314437352625"
+    },
+    {
+      "id": "speed-walkslow.select",
+      "ok": true,
+      "detail": "{\"clip\":\"WalkSlow\",\"state\":\"walk\",\"ts\":0.7905138339920948,\"weights\":{\"WalkSlow\":1}}"
+    },
+    {
+      "id": "speed-walkslow.playingOnly",
+      "ok": true,
+      "detail": "[{\"n\":\"WalkSlow\",\"w\":1,\"loop\":true}]"
+    },
+    {
+      "id": "speed-walkslow.clipTimeAdvances",
+      "ok": true,
+      "detail": "clipTime=0.4742292490165695"
+    },
+    {
+      "id": "speed-jog.select",
+      "ok": true,
+      "detail": "{\"clip\":\"RunJog\",\"state\":\"jog\",\"ts\":1.1805555555555556,\"weights\":{\"RunJog\":1}}"
+    },
+    {
+      "id": "speed-jog.playingOnly",
+      "ok": true,
+      "detail": "[{\"n\":\"RunJog\",\"w\":1,\"loop\":true}]"
+    },
+    {
+      "id": "speed-jog.clipTimeAdvances",
+      "ok": true,
+      "detail": "clipTime=0.45250694445851775"
+    },
+    {
+      "id": "speed-sprint.select",
+      "ok": true,
+      "detail": "{\"clip\":\"Run\",\"state\":\"sprint\",\"ts\":1.0275732145915395,\"weights\":{\"Run\":1}}"
+    },
+    {
+      "id": "speed-sprint.playingOnly",
+      "ok": true,
+      "detail": "[{\"n\":\"Run\",\"w\":1,\"loop\":true}]"
+    },
+    {
+      "id": "speed-sprint.clipTimeAdvances",
+      "ok": true,
+      "detail": "clipTime=0.5650625107100125"
+    },
+    {
+      "id": "cloak.runTrailsBehind",
+      "ok": true,
+      "detail": "idle=0.335 walk=0.356 run=0.587 sprint=0.568"
+    },
+    {
+      "id": "cloak.noPenetrationAcrossSpeeds",
+      "ok": true,
+      "detail": "{\"walk\":{\"viol\":0,\"pen\":0},\"run\":{\"viol\":0,\"pen\":0},\"walkslow\":{\"viol\":0,\"pen\":0},\"jog\":{\"viol\":0,\"pen\":0},\"sprint\":{\"viol\":0,\"pen\":0}}"
+    },
+    {
+      "id": "cloak.runCalm",
+      "ok": true,
+      "detail": "maxLat=0.009 hemSpread=0.070"
+    },
+    {
+      "id": "clip.TurnLeft.start",
+      "ok": true,
+      "detail": "{\"clip\":\"TurnLeft\",\"loop\":false,\"ts\":1}"
+    },
+    {
+      "id": "clip.TurnLeft.stillPlayingAt800ms",
+      "ok": true,
+      "detail": "{\"clip\":\"TurnLeft\",\"t\":0.8}"
+    },
+    {
+      "id": "clip.TurnLeft.autoIdle",
+      "ok": true,
+      "detail": "clip=Idle after 1530 ms"
+    },
+    {
+      "id": "clip.TurnRight.start",
+      "ok": true,
+      "detail": "{\"clip\":\"TurnRight\",\"loop\":false,\"ts\":1}"
+    },
+    {
+      "id": "clip.TurnRight.stillPlayingAt800ms",
+      "ok": true,
+      "detail": "{\"clip\":\"TurnRight\",\"t\":0.7999000000059605}"
+    },
+    {
+      "id": "clip.TurnRight.autoIdle",
+      "ok": true,
+      "detail": "clip=Idle after 1374 ms"
+    },
+    {
+      "id": "clip.Jump.start",
+      "ok": true,
+      "detail": "{\"clip\":\"Jump\",\"loop\":false,\"ts\":1}"
+    },
+    {
+      "id": "clip.Jump.stillPlayingAt800ms",
+      "ok": true,
+      "detail": "{\"clip\":\"Jump\",\"t\":0.800100000023842}"
+    },
+    {
+      "id": "clip.Jump.autoIdle",
+      "ok": true,
+      "detail": "clip=Idle after 778 ms"
+    },
+    {
+      "id": "cloak.turnSwing",
+      "ok": true,
+      "detail": "baseLag=0.328 maxLag=0.565 max|lat|=0.313"
+    },
+    {
+      "id": "cloak.turnSettles",
+      "ok": true,
+      "detail": "{\"yaw\":-3.142,\"lateral\":-0.071,\"lag\":0.234,\"behind\":0.223,\"viol\":0,\"pen\":0}"
+    },
+    {
+      "id": "cloak.turnNoPenetration",
+      "ok": true,
+      "detail": "maxPen=0.0000"
+    },
+    {
+      "id": "gesture.kneelTimeline",
+      "ok": true,
+      "detail": "{\"max\":{\"kneel\":1,\"bow\":1,\"arms\":1},\"phases\":[\"enter\",\"worship\",\"hold\",\"rise\"]}"
+    },
+    {
+      "id": "gesture.kneelBodyDrop",
+      "ok": true,
+      "detail": "topY 1.431 -> 0.999"
+    },
+    {
+      "id": "gesture.kneelProcedural",
+      "ok": true,
+      "detail": "mocap=0/37"
+    },
+    {
+      "id": "gesture.kneelBothKneesDown",
+      "ok": true,
+      "detail": "L 0.482→0.054 · R 0.485→0.052"
+    },
+    {
+      "id": "gesture.kneelFeetOnGround",
+      "ok": true,
+      "detail": "foot y 0.032..0.150 over 25 frames"
+    },
+    {
+      "id": "gesture.kowtowDeepBow",
+      "ok": true,
+      "detail": "hatY 1.680→0.858"
+    },
+    {
+      "id": "gesture.hatFollowsHead",
+      "ok": true,
+      "detail": "hatY 1.680 -> 0.858"
+    },
+    {
+      "id": "gesture.kneelNoPenetration",
+      "ok": true,
+      "detail": "maxPen=0.0000"
+    },
+    {
+      "id": "gesture.kneelRecovers",
+      "ok": true,
+      "detail": "{\"top\":1.438,\"base\":1.4308229684829712,\"hat\":1.6729967594146729,\"hatBase\":1.6798144578933716,\"gesture\":null,\"clip\":\"Idle\"}"
+    },
+    {
+      "id": "gesture.bowApplied",
+      "ok": true,
+      "detail": "{\"name\":\"bow\",\"active\":true,\"elapsed\":0.825,\"duration\":1.9,\"progress\":0.434,\"phase\":\"worship\",\"kneel\":0,\"bow\":1,\"arms\":1}"
+    },
+    {
+      "id": "gesture.bowRecovers",
+      "ok": true,
+      "detail": "{\"gesture\":null,\"clip\":\"Idle\",\"topY\":1.428}"
+    },
+    {
+      "id": "fade.startWeights",
+      "ok": true,
+      "detail": "{\"w\":{\"Idle\":1,\"Walk\":0},\"fade\":{\"from\":\"Idle\",\"to\":\"Walk\",\"progress\":0}}"
+    },
+    {
+      "id": "fade.midBothWeighted",
+      "ok": true,
+      "detail": "{\"Idle\":0.777666666607062,\"Walk\":0.222333333392938} fade={\"from\":\"Idle\",\"to\":\"Walk\",\"progress\":0.222333333392938}"
+    },
+    {
+      "id": "fade.midGroupsBothStarted",
+      "ok": true,
+      "detail": "[{\"n\":\"Idle\",\"w\":0.778},{\"n\":\"Walk\",\"w\":0.222}]"
+    },
+    {
+      "id": "fade.complete",
+      "ok": true,
+      "detail": "{\"w\":{\"Walk\":1},\"started\":[\"Walk\"]}"
+    },
+    {
+      "id": "pose.setPosition",
+      "ok": true,
+      "detail": "{\"pose\":{\"x\":5,\"y\":0.25,\"z\":-3,\"yaw\":1.5707963267948966,\"scale\":2},\"origin\":[5,0.25,-3]}"
+    },
+    {
+      "id": "pose.yawForward",
+      "ok": true,
+      "detail": "unit forward=[1,0,2.2996056335280414e-16] |forward|=1.931 rotationY=1.5707963267948966"
+    },
+    {
+      "id": "pose.scale",
+      "ok": true,
+      "detail": "scaleFromMatrix=1.9311537742614746 (2 x normalizeScale 0.9656) up=[0,1.9311537742614746,0]"
+    },
+    {
+      "id": "pose.yawPiFacesMinusZ",
+      "ok": true,
+      "detail": "[0,0,-1]"
+    },
+    {
+      "id": "pose.yawMinusHalfPiFacesMinusX",
+      "ok": true,
+      "detail": "[-1,0,2.2996056335280414e-16]"
+    },
+    {
+      "id": "pose.reset",
+      "ok": true,
+      "detail": "{\"pose\":{\"x\":0,\"y\":0,\"z\":0,\"yaw\":0,\"scale\":1},\"forward\":[0,0,1],\"scale\":0.9655768871307373}"
+    },
+    {
+      "id": "pose.visibility",
+      "ok": true,
+      "detail": "{\"off\":false,\"on\":true,\"cloakOff\":false,\"cloakOn\":true,\"hatOff\":false,\"hatOn\":true}"
+    },
+    {
+      "id": "attach.parent",
+      "ok": true,
+      "detail": "{\"parent\":\"avatar-carrier\",\"root\":\"avatar-carrier\"}"
+    },
+    {
+      "id": "attach.worldCompose",
+      "ok": true,
+      "detail": "origin=[10,0,-2] (expect [10,0,-2])"
+    },
+    {
+      "id": "attach.worldYawCompose",
+      "ok": true,
+      "detail": "[1,0,2.2996056335280414e-16] (carrier yaw PI/2 -> +X)"
+    },
+    {
+      "id": "attach.localPoseUnchanged",
+      "ok": true,
+      "detail": "{\"x\":2,\"y\":0,\"z\":0,\"yaw\":0,\"scale\":1}"
+    },
+    {
+      "id": "attach.carrierMove",
+      "ok": true,
+      "detail": "origin=[12,1,1] (expect [12,1,1])"
+    },
+    {
+      "id": "attach.rootAbsoluteMatches",
+      "ok": true,
+      "detail": "[12,1,1]"
+    },
+    {
+      "id": "attach.detach",
+      "ok": true,
+      "detail": "{\"parent\":null,\"origin\":[0,0,0],\"forward\":[0,0,0.9655768871307373]}"
+    },
+    {
+      "id": "player.chainStates",
+      "ok": true,
+      "detail": "idle,walk,jog,run,sprint"
+    },
+    {
+      "id": "player.chainClips",
+      "ok": true,
+      "detail": "Idle,Walk,RunJog,Run,Run"
+    },
+    {
+      "id": "player.chainFinal",
+      "ok": true,
+      "detail": "{\"state\":\"sprint\",\"clip\":\"Run\",\"ts\":1.0275732145915395,\"weights\":{\"Run\":1}}"
+    },
+    {
+      "id": "player.dwellRespected",
+      "ok": true,
+      "detail": "first walk at tick 3"
+    },
+    {
+      "id": "player.animationAdvances",
+      "ok": true,
+      "detail": "clipTime 0 -> 0.3139236170577153"
+    },
+    {
+      "id": "player.speed5",
+      "ok": true,
+      "detail": "{\"state\":\"run\",\"clip\":\"Run\",\"ts\":0.8563110121596164}"
+    },
+    {
+      "id": "player.speed3.4",
+      "ok": true,
+      "detail": "{\"state\":\"jog\",\"clip\":\"RunJog\",\"ts\":1.1805555555555556}"
+    },
+    {
+      "id": "player.speed1.35",
+      "ok": true,
+      "detail": "{\"state\":\"walk\",\"clip\":\"Walk\",\"ts\":0.903010033444816}"
+    },
+    {
+      "id": "player.speed0.8",
+      "ok": true,
+      "detail": "{\"state\":\"walk\",\"clip\":\"WalkSlow\",\"ts\":0.7905138339920948}"
+    },
+    {
+      "id": "player.speed0",
+      "ok": true,
+      "detail": "{\"state\":\"idle\",\"clip\":\"Idle\"}"
+    },
+    {
+      "id": "jump.stateOrder",
+      "ok": true,
+      "detail": "idle -> jump -> fall -> land -> idle"
+    },
+    {
+      "id": "jump.usesJumpClip",
+      "ok": true,
+      "detail": "[{\"s\":\"jump\",\"c\":\"Jump\",\"loop\":false},{\"s\":\"fall\",\"c\":\"Jump\",\"loop\":false},{\"s\":\"land\",\"c\":\"Jump\",\"loop\":false}]"
+    },
+    {
+      "id": "jump.airborneFlags",
+      "ok": true,
+      "detail": "[{\"s\":\"jump\",\"air\":true},{\"s\":\"fall\",\"air\":true},{\"s\":\"land\",\"air\":false}]"
+    },
+    {
+      "id": "jump.endsIdle",
+      "ok": true,
+      "detail": "{\"state\":\"idle\",\"clip\":\"Idle\",\"weights\":{\"Idle\":1}}"
+    },
+    {
+      "id": "cloak.jumpLiftsWithBody",
+      "ok": true,
+      "detail": "maxY=1.38 baseHem=0.570 maxHem=1.021"
+    },
+    {
+      "id": "cloak.jumpAirborneFlag",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "cloak.jumpRecovers",
+      "ok": true,
+      "detail": "{\"state\":\"idle\",\"y\":0,\"hem\":0.395,\"minY\":0.395,\"air\":false,\"lastAir\":false,\"viol\":0,\"pen\":0}"
+    },
+    {
+      "id": "cloak.jumpNoPenetration",
+      "ok": true,
+      "detail": "maxPen=0.0000"
+    },
+    {
+      "id": "playerPose.applied",
+      "ok": true,
+      "detail": "{\"pose\":{\"x\":2.5,\"y\":0.25,\"z\":-1.5,\"yaw\":0.6000000000000001,\"scale\":1},\"origin\":[2.5,0.25,-1.5]}"
+    },
+    {
+      "id": "playerPose.forwardUsesYaw",
+      "ok": true,
+      "detail": "unit forward=[0.5646424597474684,0,0.825335624246481] |forward|=0.966 state=walk"
+    },
+    {
+      "id": "playerPose.walkClipAfterTicks",
+      "ok": true,
+      "detail": "Walk ts=0.903010033444816"
+    },
+    {
+      "id": "pose.screenshotState",
+      "ok": true,
+      "detail": "{\"pose\":{\"x\":0.8,\"y\":0,\"z\":0.5,\"yaw\":0.4500000000000002,\"scale\":1.12},\"clip\":\"Idle\"}"
+    },
+    {
+      "id": "showcase.cameraViews",
+      "ok": true,
+      "detail": "clip=Idle · full-body / half-body / face close-up shots written"
+    },
+    {
+      "id": "dispose.groupsRemoved",
+      "ok": true,
+      "detail": "groups=0"
+    },
+    {
+      "id": "dispose.skinnedRemoved",
+      "ok": true,
+      "detail": "{\"skinned\":0,\"skeletons\":0,\"bones\":0}"
+    },
+    {
+      "id": "dispose.meshesBackToBase",
+      "ok": true,
+      "detail": "12 -> 3 (3 skinned + __root__ helper + cloak + 4 hat meshes)"
+    },
+    {
+      "id": "dispose.cloakRemoved",
+      "ok": true,
+      "detail": "cloak meshes left=0"
+    },
+    {
+      "id": "dispose.hatRemoved",
+      "ok": true,
+      "detail": "hat meshes left=0"
+    },
+    {
+      "id": "dispose.robeRemoved",
+      "ok": true,
+      "detail": "robe meshes left=0"
+    },
+    {
+      "id": "dispose.snapshotNull",
+      "ok": true,
+      "detail": "null"
+    },
+    {
+      "id": "console.noErrors",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "id": "console.noPageErrors",
+      "ok": true,
+      "detail": "[]"
+    }
+  ],
+  "shots": [
+    {
+      "name": "01-idle.png",
+      "path": "evidence/p1-avatar/shots/01-idle.png",
+      "bytes": 258861
+    },
+    {
+      "name": "02-walk.png",
+      "path": "evidence/p1-avatar/shots/02-walk.png",
+      "bytes": 259506
+    },
+    {
+      "name": "03-run.png",
+      "path": "evidence/p1-avatar/shots/03-run.png",
+      "bytes": 262338
+    },
+    {
+      "name": "04-walkslow.png",
+      "path": "evidence/p1-avatar/shots/04-walkslow.png",
+      "bytes": 265560
+    },
+    {
+      "name": "05-runjog.png",
+      "path": "evidence/p1-avatar/shots/05-runjog.png",
+      "bytes": 258128
+    },
+    {
+      "name": "06-sprint-run.png",
+      "path": "evidence/p1-avatar/shots/06-sprint-run.png",
+      "bytes": 251541
+    },
+    {
+      "name": "07-turnleft.png",
+      "path": "evidence/p1-avatar/shots/07-turnleft.png",
+      "bytes": 271352
+    },
+    {
+      "name": "08-turnright.png",
+      "path": "evidence/p1-avatar/shots/08-turnright.png",
+      "bytes": 255874
+    },
+    {
+      "name": "09-jump.png",
+      "path": "evidence/p1-avatar/shots/09-jump.png",
+      "bytes": 274759
+    },
+    {
+      "name": "11-cloak-turn-mid.png",
+      "path": "evidence/p1-avatar/shots/11-cloak-turn-mid.png",
+      "bytes": 256295
+    },
+    {
+      "name": "11b-cloak-turn-end.png",
+      "path": "evidence/p1-avatar/shots/11b-cloak-turn-end.png",
+      "bytes": 272018
+    },
+    {
+      "name": "13-kneel-enter.png",
+      "path": "evidence/p1-avatar/shots/13-kneel-enter.png",
+      "bytes": 230845
+    },
+    {
+      "name": "14-kneel-worship.png",
+      "path": "evidence/p1-avatar/shots/14-kneel-worship.png",
+      "bytes": 215757
+    },
+    {
+      "name": "15-kneel-rise.png",
+      "path": "evidence/p1-avatar/shots/15-kneel-rise.png",
+      "bytes": 230074
+    },
+    {
+      "name": "16-bow.png",
+      "path": "evidence/p1-avatar/shots/16-bow.png",
+      "bytes": 249123
+    },
+    {
+      "name": "12-cloak-jump-apex.png",
+      "path": "evidence/p1-avatar/shots/12-cloak-jump-apex.png",
+      "bytes": 226998
+    },
+    {
+      "name": "10-pose-position-yaw-scale.png",
+      "path": "evidence/p1-avatar/shots/10-pose-position-yaw-scale.png",
+      "bytes": 277573
+    },
+    {
+      "name": "17-showcase-full-body.png",
+      "path": "evidence/p1-avatar/shots/17-showcase-full-body.png",
+      "bytes": 247030
+    },
+    {
+      "name": "18-showcase-half-body.png",
+      "path": "evidence/p1-avatar/shots/18-showcase-half-body.png",
+      "bytes": 445533
+    },
+    {
+      "name": "19-showcase-face-closeup.png",
+      "path": "evidence/p1-avatar/shots/19-showcase-face-closeup.png",
+      "bytes": 534373
+    }
+  ],
+  "samples": {
+    "load": {
+      "ready": true,
+      "error": null,
+      "rightHanded": true,
+      "beforeCounts": {
+        "animationGroups": 0,
+        "meshes": 3,
+        "skinnedMeshes": 0,
+        "skeletons": 0,
+        "bones": 0,
+        "transformNodes": 0,
+        "animations": 0,
+        "materials": 3,
+        "textures": 1
+      },
+      "snapshot": {
+        "version": 1,
+        "ready": true,
+        "disposed": false,
+        "mode": "clip",
+        "visible": true,
+        "pose": {
+          "x": 0,
+          "y": 0,
+          "z": 0,
+          "yaw": 0,
+          "scale": 1
+        },
+        "parent": null,
+        "clip": "Idle",
+        "loop": true,
+        "timeScale": 1,
+        "clipTime": 0.5987000000178814,
+        "weights": {
+          "Idle": 1
+        },
+        "fade": null,
+        "transitions": 1,
+        "state": null,
+        "stateKey": null,
+        "terrain": null,
+        "speed": 0,
+        "speedState": null,
+        "turnRate": 0,
+        "airborne": false,
+        "clips": [
+          "Idle",
+          "Walk",
+          "Run",
+          "WalkSlow",
+          "RunJog",
+          "TurnLeft",
+          "TurnRight",
+          "Jump"
+        ],
+        "model": {
+          "url": "/data/avatar/taishan-xingzhe.glb",
+          "loadMs": 786.7,
+          "meshes": 3,
+          "skinnedMeshes": 3,
+          "triangles": 7836,
+          "vertices": 4982,
+          "skeletons": 1,
+          "joints": 80,
+          "materials": 3,
+          "textures": 5,
+          "clips": [
+            "Idle",
+            "Walk",
+            "Run",
+            "WalkSlow",
+            "RunJog",
+            "TurnLeft",
+            "TurnRight",
+            "Jump"
+          ],
+          "clipDurations": {
+            "Idle": 11.6667,
+            "Walk": 1.0667,
+            "Run": 0.6,
+            "WalkSlow": 1.2,
+            "RunJog": 0.7333,
+            "TurnLeft": 2.3333,
+            "TurnRight": 2.1667,
+            "Jump": 1.6
+          },
+          "bounds": {
+            "minX": -0.6741208343809699,
+            "maxX": 0.6741219573836824,
+            "minY": -0.0008771004662975201,
+            "maxY": 1.8115109358058987,
+            "minZ": -0.16412671063218862,
+            "maxZ": 0.20381600634765495,
+            "heightM": 1.8123880362721962,
+            "widthM": 1.3482427917646524,
+            "depthM": 0.3679427169798436
+          },
+          "normalizeScale": 0.9655768880484784,
+          "normalizedHeightM": 1.75
+        },
+        "cloak": {
+          "enabled": true,
+          "visible": true,
+          "points": 108,
+          "triangles": 176,
+          "anchorBone": "Bip01 Spine2",
+          "initialized": true,
+          "timeSec": 0.549,
+          "teleportResets": 0,
+          "crouchResets": 0,
+          "updates": 38,
+          "lastDt": 0.008199999988079071,
+          "lastAirborne": false,
+          "scale": 1,
+          "bounds": {
+            "minX": -0.2806881070137024,
+            "minY": 0.42354920506477356,
+            "minZ": -0.4039247930049896,
+            "maxX": 0.2753369212150574,
+            "maxY": 1.4303052425384521,
+            "maxZ": 0.013547628186643124
+          },
+          "bottomCenter": {
+            "x": -0.01992051489651203,
+            "y": 0.4730547070503235,
+            "z": -0.4039247930049896
+          },
+          "topCenter": {
+            "x": -0.0037293042987585068,
+            "y": 1.4303052425384521,
+            "z": -0.12447033077478409
+          },
+          "anchorCenter": {
+            "x": -0.005072678749759992,
+            "y": 1.4065734412935045,
+            "z": -0.06857553248604138
+          },
+          "hemAboveFeetM": 0.42354920506477356,
+          "bottomCenterAboveFeetM": 0.4730547070503235,
+          "bottomLagM": 0.33567779904075606,
+          "bottomBehindM": 0.33534926051894826,
+          "bottomLateralM": -0.01484783614675204,
+          "maxTetherRatio": 1.251872612597912,
+          "torsoViolations": 0,
+          "maxTorsoPenetrationM": 1.5308415368675554e-9,
+          "maxAnchorDistanceM": 0.9973392298778301
+        },
+        "hat": {
+          "enabled": true,
+          "visible": true,
+          "anchorBone": "Bip01 Head",
+          "meshCount": 4,
+          "vertices": 1917,
+          "triangles": 3652,
+          "worldPosition": {
+            "x": -0.00329203181900084,
+            "y": 1.6800262928009033,
+            "z": 0.030763857066631317
+          }
+        },
+        "gesture": null,
+        "robe": null,
+        "covers": []
+      },
+      "sceneInfo": {
+        "counts": {
+          "animationGroups": 9,
+          "meshes": 12,
+          "skinnedMeshes": 3,
+          "skeletons": 1,
+          "bones": 80,
+          "transformNodes": 85,
+          "animations": 0,
+          "materials": 10,
+          "textures": 13
+        },
+        "animationGroups": [
+          {
+            "name": "Idle",
+            "isStarted": true,
+            "isPlaying": true,
+            "weight": 1,
+            "speedRatio": 1,
+            "loop": true,
+            "from": 0,
+            "to": 700.0000190734863,
+            "lengthSec": 11.6667,
+            "currentFrame": 35.92200000107288,
+            "retainedFrame": 35.92200000107288
+          },
+          {
+            "name": "Walk",
+            "weight": -1,
+            "speedRatio": 1,
+            "loop": false,
+            "from": 0,
+            "to": 64.00000333786011,
+            "lengthSec": 1.0667,
+            "currentFrame": 0,
+            "retainedFrame": 0
+          },
+          {
+            "name": "Run",
+            "weight": -1,
+            "speedRatio": 1,
+            "loop": false,
+            "from": 0,
+            "to": 36.000001430511475,
+            "lengthSec": 0.6,
+            "currentFrame": 0,
+            "retainedFrame": 0
+          },
+          {
+            "name": "WalkSlow",
+            "weight": -1,
+            "speedRatio": 1,
+            "loop": false,
+            "from": 0,
+            "to": 72.00000286102295,
+            "lengthSec": 1.2,
+            "currentFrame": 0,
+            "retainedFrame": 0
+          },
+          {
+            "name": "RunJog",
+            "weight": -1,
+            "speedRatio": 1,
+            "loop": false,
+            "from": 0,
+            "to": 44.000000953674316,
+            "lengthSec": 0.7333,
+            "currentFrame": 0,
+            "retainedFrame": 0
+          },
+          {
+            "name": "TurnLeft",
+            "weight": -1,
+            "speedRatio": 1,
+            "loop": false,
+            "from": 0,
+            "to": 139.99999523162842,
+            "lengthSec": 2.3333,
+            "currentFrame": 0,
+            "retainedFrame": 0
+          },
+          {
+            "name": "TurnRight",
+            "weight": -1,
+            "speedRatio": 1,
+            "loop": false,
+            "from": 0,
+            "to": 130.00000476837158,
+            "lengthSec": 2.1667,
+            "currentFrame": 0,
+            "retainedFrame": 0
+          },
+          {
+            "name": "Jump",
+            "weight": -1,
+            "speedRatio": 1,
+            "loop": false,
+            "from": 0,
+            "to": 96.00000143051147,
+            "lengthSec": 1.6,
+            "currentFrame": 0,
+            "retainedFrame": 0
+          },
+          {
+            "name": "KneelMocap",
+            "weight": -1,
+            "speedRatio": 1,
+            "loop": false,
+            "from": 0,
+            "to": 311.9999885559082,
+            "lengthSec": 5.2,
+            "currentFrame": 0,
+            "retainedFrame": 0
+          }
+        ],
+        "boneCount": 80,
+        "boneNamesFirst24": [
+          "Bip01 Pelvis",
+          "Bip01 Spine",
+          "Bip01 L Thigh",
+          "Bip01 L Calf",
+          "Bip01 L Foot",
+          "Bip01 L Toe0",
+          "Bip01 R Thigh",
+          "Bip01 R Calf",
+          "Bip01 R Foot",
+          "Bip01 R Toe0",
+          "Bip01 Spine1",
+          "Bip01 Spine2",
+          "Bip01 Neck",
+          "Bip01 Head",
+          "Bip01 LCaninus",
+          "Bip01 LCheek",
+          "Bip01 LEye",
+          "Bip01 LEyeBlinkBottom",
+          "Bip01 LEyeBlinkTop",
+          "Bip01 LInnerEyebrow",
+          "Bip01 LMasseter",
+          "Bip01 LMouthCorner",
+          "Bip01 LOuterEyebrow",
+          "Bip01 LUpperlip"
+        ],
+        "skeletonNames": [
+          "Bip01"
+        ],
+        "meshSummary": [
+          {
+            "name": "ground",
+            "skeleton": false,
+            "vertices": 4,
+            "indices": 6,
+            "enabled": true
+          },
+          {
+            "name": "plinth",
+            "skeleton": false,
+            "vertices": 262,
+            "indices": 768,
+            "enabled": true
+          },
+          {
+            "name": "plinth-rim",
+            "skeleton": false,
+            "vertices": 262,
+            "indices": 768,
+            "enabled": true
+          },
+          {
+            "name": "__root__",
+            "skeleton": false,
+            "vertices": 0,
+            "indices": 0,
+            "enabled": true
+          },
+          {
+            "name": "m009_hipoly_81_bones_opacity_primitive0",
+            "skeleton": true,
+            "vertices": 2837,
+            "indices": 13122,
+            "enabled": true
+          },
+          {
+            "name": "m009_hipoly_81_bones_opacity_primitive1",
+            "skeleton": true,
+            "vertices": 1713,
+            "indices": 9246,
+            "enabled": true
+          },
+          {
+            "name": "m009_hipoly_81_bones_opacity_primitive2",
+            "skeleton": true,
+            "vertices": 432,
+            "indices": 1140,
+            "enabled": true
+          },
+          {
+            "name": "XingzheCloak#1",
+            "skeleton": false,
+            "vertices": 108,
+            "indices": 528,
+            "enabled": true
+          },
+          {
+            "name": "xingzhe-hat-cone#1",
+            "skeleton": false,
+            "vertices": 102,
+            "indices": 288,
+            "enabled": true
+          },
+          {
+            "name": "xingzhe-hat-brim#1",
+            "skeleton": false,
+            "vertices": 961,
+            "indices": 5766,
+            "enabled": true
+          },
+          {
+            "name": "xingzhe-hat-band#1",
+            "skeleton": false,
+            "vertices": 529,
+            "indices": 3174,
+            "enabled": true
+          },
+          {
+            "name": "xingzhe-hat-knob#1",
+            "skeleton": false,
+            "vertices": 325,
+            "indices": 1728,
+            "enabled": true
+          }
+        ],
+        "topNodes": [
+          {
+            "name": "avatar:taishan-xingzhe#1",
+            "childCount": 4
+          },
+          {
+            "name": "XingzheStrawHat#1",
+            "childCount": 4
+          }
+        ],
+        "avatarRootChildren": [
+          {
+            "name": "__root__",
+            "cls": "Mesh"
+          },
+          {
+            "name": "Bip01",
+            "cls": "TransformNode"
+          },
+          {
+            "name": "m009_hipoly_81_bones_opacity",
+            "cls": "TransformNode"
+          },
+          {
+            "name": "Bip01 Pelvis",
+            "cls": "TransformNode"
+          },
+          {
+            "name": "Bip01 Spine",
+            "cls": "TransformNode"
+          },
+          {
+            "name": "Bip01 L Thigh",
+            "cls": "TransformNode"
+          },
+          {
+            "name": "Bip01 L Calf",
+            "cls": "TransformNode"
+          },
+          {
+            "name": "Bip01 L Foot",
+            "cls": "TransformNode"
+          },
+          {
+            "name": "Bip01 L Toe0",
+            "cls": "TransformNode"
+          },
+          {
+            "name": "Bip01 R Thigh",
+            "cls": "TransformNode"
+          },
+          {
+            "name": "Bip01 R Calf",
+            "cls": "TransformNode"
+          },
+          {
+            "name": "Bip01 R Foot",
+            "cls": "TransformNode"
+          },
+          {
+            "name": "Bip01 R Toe0",
+            "cls": "TransformNode"
+          },
+          {
+            "name": "Bip01 Spine1",
+            "cls": "TransformNode"
+          },
+          {
+            "name": "Bip01 Spine2",
+            "cls": "TransformNode"
+          },
+          {
+            "name": "Bip01 Neck",
+            "cls": "TransformNode"
+          },
+          {
+            "name": "Bip01 Head",
+            "cls": "TransformNode"
+          },
+          {
+            "name": "Bip01 LCaninus",
+            "cls": "TransformNode"
+          },
+          {
+            "name": "Bip01 LCheek",
+            "cls": "TransformNode"
+          },
+          {
+            "name": "Bip01 LEye",
+            "cls": "TransformNode"
+          },
+          {
+            "name": "Bip01 LEyeBlinkBottom",
+            "cls": "TransformNode"
+          },
+          {
+            "name": "Bip01 LEyeBlinkTop",
+            "cls": "TransformNode"
+          },
+          {
+            "name": "Bip01 LInnerEyebrow",
+            "cls": "TransformNode"
+          },
+          {
+            "name": "Bip01 LMasseter",
+            "cls": "TransformNode"
+          },
+          {
+            "name": "Bip01 LMouthCorner",
+            "cls": "TransformNode"
+          },
+          {
+            "name": "Bip01 LOuterEyebrow",
+            "cls": "TransformNode"
+          },
+          {
+            "name": "Bip01 LUpperlip",
+            "cls": "TransformNode"
+          },
+          {
+            "name": "Bip01 MJaw",
+            "cls": "TransformNode"
+          },
+          {
+            "name": "Bip01 LMouthBottom",
+            "cls": "TransformNode"
+          },
+          {
+            "name": "Bip01 MBottomLip",
+            "cls": "TransformNode"
+          },
+          {
+            "name": "Bip01 MTongue",
+            "cls": "TransformNode"
+          },
+          {
+            "name": "Bip01 RMouthBottom",
+            "cls": "TransformNode"
+          },
+          {
+            "name": "Bip01 MMiddleEyebrow",
+            "cls": "TransformNode"
+          },
+          {
+            "name": "Bip01 MNose",
+            "cls": "TransformNode"
+          },
+          {
+            "name": "Bip01 MUpperLip",
+            "cls": "TransformNode"
+          },
+          {
+            "name": "Bip01 RCaninus",
+            "cls": "TransformNode"
+          },
+          {
+            "name": "Bip01 RCheek",
+            "cls": "TransformNode"
+          },
+          {
+            "name": "Bip01 REye",
+            "cls": "TransformNode"
+          },
+          {
+            "name": "Bip01 REyeBlinkBottom",
+            "cls": "TransformNode"
+          },
+          {
+            "name": "Bip01 REyeBlinkTop",
+            "cls": "TransformNode"
+          },
+          {
+            "name": "Bip01 RInnerEyebrow",
+            "cls": "TransformNode"
+          },
+          {
+            "name": "Bip01 RMasseter",
+            "cls": "TransformNode"
+          },
+          {
+            "name": "Bip01 RMouthCorner",
+            "cls": "TransformNode"
+          },
+          {
+            "name": "Bip01 ROuterEyebrow",
+            "cls": "TransformNode"
+          },
+          {
+            "name": "Bip01 RUpperlip",
+            "cls": "TransformNode"
+          },
+          {
+            "name": "Bip01 L Clavicle",
+            "cls": "TransformNode"
+          },
+          {
+            "name": "Bip01 L UpperArm",
+            "cls": "TransformNode"
+          },
+          {
+            "name": "Bip01 L Forearm",
+            "cls": "TransformNode"
+          },
+          {
+            "name": "Bip01 L Hand",
+            "cls": "TransformNode"
+          },
+          {
+            "name": "Bip01 L Finger0",
+            "cls": "TransformNode"
+          },
+          {
+            "name": "Bip01 L Finger01",
+            "cls": "TransformNode"
+          },
+          {
+            "name": "Bip01 L Finger02",
+            "cls": "TransformNode"
+          },
+          {
+            "name": "Bip01 L Finger1",
+            "cls": "TransformNode"
+          },
+          {
+            "name": "Bip01 L Finger11",
+            "cls": "TransformNode"
+          },
+          {
+            "name": "Bip01 L Finger12",
+            "cls": "TransformNode"
+          },
+          {
+            "name": "Bip01 L Finger2",
+            "cls": "TransformNode"
+          },
+          {
+            "name": "Bip01 L Finger21",
+            "cls": "TransformNode"
+          },
+          {
+            "name": "Bip01 L Finger22",
+            "cls": "TransformNode"
+          },
+          {
+            "name": "Bip01 L Finger3",
+            "cls": "TransformNode"
+          },
+          {
+            "name": "Bip01 L Finger31",
+            "cls": "TransformNode"
+          },
+          {
+            "name": "Bip01 L Finger32",
+            "cls": "TransformNode"
+          },
+          {
+            "name": "Bip01 L Finger4",
+            "cls": "TransformNode"
+          },
+          {
+            "name": "Bip01 L Finger41",
+            "cls": "TransformNode"
+          },
+          {
+            "name": "Bip01 L Finger42",
+            "cls": "TransformNode"
+          },
+          {
+            "name": "Bip01 R Clavicle",
+            "cls": "TransformNode"
+          },
+          {
+            "name": "Bip01 R UpperArm",
+            "cls": "TransformNode"
+          },
+          {
+            "name": "Bip01 R Forearm",
+            "cls": "TransformNode"
+          },
+          {
+            "name": "Bip01 R Hand",
+            "cls": "TransformNode"
+          },
+          {
+            "name": "Bip01 R Finger0",
+            "cls": "TransformNode"
+          },
+          {
+            "name": "Bip01 R Finger01",
+            "cls": "TransformNode"
+          },
+          {
+            "name": "Bip01 R Finger02",
+            "cls": "TransformNode"
+          },
+          {
+            "name": "Bip01 R Finger1",
+            "cls": "TransformNode"
+          },
+          {
+            "name": "Bip01 R Finger11",
+            "cls": "TransformNode"
+          },
+          {
+            "name": "Bip01 R Finger12",
+            "cls": "TransformNode"
+          },
+          {
+            "name": "Bip01 R Finger2",
+            "cls": "TransformNode"
+          },
+          {
+            "name": "Bip01 R Finger21",
+            "cls": "TransformNode"
+          },
+          {
+            "name": "Bip01 R Finger22",
+            "cls": "TransformNode"
+          },
+          {
+            "name": "Bip01 R Finger3",
+            "cls": "TransformNode"
+          },
+          {
+            "name": "Bip01 R Finger31",
+            "cls": "TransformNode"
+          },
+          {
+            "name": "Bip01 R Finger32",
+            "cls": "TransformNode"
+          },
+          {
+            "name": "Bip01 R Finger4",
+            "cls": "TransformNode"
+          },
+          {
+            "name": "Bip01 R Finger41",
+            "cls": "TransformNode"
+          },
+          {
+            "name": "Bip01 R Finger42",
+            "cls": "TransformNode"
+          },
+          {
+            "name": "m009_hipoly_81_bones_opacity",
+            "cls": "TransformNode"
+          },
+          {
+            "name": "m009_hipoly_81_bones_opacity_primitive0",
+            "cls": "Mesh"
+          },
+          {
+            "name": "m009_hipoly_81_bones_opacity_primitive1",
+            "cls": "Mesh"
+          },
+          {
+            "name": "m009_hipoly_81_bones_opacity_primitive2",
+            "cls": "Mesh"
+          }
+        ]
+      },
+      "root": {
+        "name": "avatar:taishan-xingzhe#1",
+        "parentName": null,
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotationY": 0,
+        "scaling": [
+          0.9655768880484784,
+          0.9655768880484784,
+          0.9655768880484784
+        ],
+        "enabled": true,
+        "abs": [
+          0,
+          0,
+          0
+        ],
+        "matrixTranslation": [
+          0,
+          0,
+          0
+        ]
+      },
+      "world": {
+        "origin": [
+          0,
+          0,
+          0
+        ],
+        "forward": [
+          0,
+          0,
+          0.9655768871307373
+        ],
+        "up": [
+          0,
+          0.9655768871307373,
+          0
+        ],
+        "scaleFromMatrix": 0.9655768871307373
+      },
+      "bones": {
+        "Bip01 Pelvis": {
+          "bone": "Bip01 Pelvis",
+          "abs": [
+            0.9620956182479858,
+            -0.08607024699449539,
+            -0.07143490761518478
+          ],
+          "quat": [
+            0.697443872489983,
+            0.7162449414385473,
+            0.020229125789223795,
+            -0.012489664423753506
+          ]
+        },
+        "Bip01 Spine2": {
+          "bone": "Bip01 Spine2",
+          "abs": [
+            -1.6375733613967896,
+            42.47311019897461,
+            0.9013097286224365
+          ],
+          "quat": [
+            -0.00035785632752955755,
+            -0.010425704751262877,
+            0.02306608875397072,
+            0.9996795378981155
+          ]
+        },
+        "Bip01 Head": {
+          "bone": "Bip01 Head",
+          "abs": [
+            1.430738925933838,
+            69.04076385498047,
+            0.3427327573299408
+          ],
+          "quat": [
+            0.004763663029467636,
+            0.011423211048495018,
+            -0.04746772105632446,
+            0.9987960709871322
+          ]
+        },
+        "Bip01 L Forearm": {
+          "bone": "Bip01 L Forearm",
+          "abs": [
+            -4.952430248260498,
+            23.582191467285156,
+            -24.355670928955078
+          ],
+          "quat": [
+            1.707850963944009e-7,
+            2.669559333752316e-7,
+            -0.2106823994217667,
+            0.9775545532460695
+          ]
+        },
+        "Bip01 R Forearm": {
+          "bone": "Bip01 R Forearm",
+          "abs": [
+            -4.371871471405029,
+            24.594194412231445,
+            25.48243522644043
+          ],
+          "quat": [
+            7.915908261119999e-7,
+            2.459665269932442e-7,
+            -0.18969033137980157,
+            0.9818439857401514
+          ]
+        },
+        "Bip01 L Calf": {
+          "bone": "Bip01 L Calf",
+          "abs": [
+            2.817291736602783,
+            -39.68644332885742,
+            -9.4688138961792
+          ],
+          "quat": [
+            -1.1183121597501508e-7,
+            4.2030871946779596e-8,
+            -0.08144695183505672,
+            0.9966776957280582
+          ]
+        },
+        "Bip01 R Calf": {
+          "bone": "Bip01 R Calf",
+          "abs": [
+            8.20118236541748,
+            -39.39064025878906,
+            12.71100902557373
+          ],
+          "quat": [
+            -5.17949004657914e-8,
+            1.572756267403212e-8,
+            -0.14864960300850824,
+            0.9888899135231786
+          ]
+        },
+        "Bip01 L Foot": {
+          "bone": "Bip01 L Foot",
+          "abs": [
+            -1.7633835077285767,
+            -79.0896987915039,
+            -9.61936092376709
+          ],
+          "quat": [
+            -0.04058851340790174,
+            -0.009458498517843215,
+            0.06593781680140526,
+            0.9969529897858895
+          ]
+        },
+        "Bip01 R Foot": {
+          "bone": "Bip01 R Foot",
+          "abs": [
+            3.94291353225708,
+            -78.78959655761719,
+            14.503103256225586
+          ],
+          "quat": [
+            0.1042435096763818,
+            0.03588358259964556,
+            0.05438059938850721,
+            0.9924154382549697
+          ]
+        }
+      },
+      "carrier": null,
+      "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+      "canvas": {
+        "w": 1280,
+        "h": 800,
+        "cssW": 1280,
+        "cssH": 800
+      }
+    },
+    "bounds": {
+      "minX": -0.6741208343809699,
+      "maxX": 0.6741219573836824,
+      "minY": -0.0008771004662975201,
+      "maxY": 1.8115109358058987,
+      "minZ": -0.16412671063218862,
+      "maxZ": 0.20381600634765495,
+      "heightM": 1.8123880362721962,
+      "widthM": 1.3482427917646524,
+      "depthM": 0.3679427169798436
+    },
+    "normalisation": {
+      "normalizeScale": 0.9655768880484784,
+      "normalizedHeightM": 1.75,
+      "rawHeightM": 1.8123880362721962
+    },
+    "rootAtLoad": {
+      "name": "avatar:taishan-xingzhe#1",
+      "parentName": null,
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "rotationY": 0,
+      "scaling": [
+        0.9655768880484784,
+        0.9655768880484784,
+        0.9655768880484784
+      ],
+      "enabled": true,
+      "abs": [
+        0,
+        0,
+        0
+      ],
+      "matrixTranslation": [
+        0,
+        0,
+        0
+      ]
+    },
+    "cloakAtLoad": {
+      "enabled": true,
+      "visible": true,
+      "points": 108,
+      "triangles": 176,
+      "anchorBone": "Bip01 Spine2",
+      "initialized": true,
+      "timeSec": 0.549,
+      "teleportResets": 0,
+      "crouchResets": 0,
+      "updates": 38,
+      "lastDt": 0.008199999988079071,
+      "lastAirborne": false,
+      "scale": 1,
+      "bounds": {
+        "minX": -0.2806881070137024,
+        "minY": 0.42354920506477356,
+        "minZ": -0.4039247930049896,
+        "maxX": 0.2753369212150574,
+        "maxY": 1.4303052425384521,
+        "maxZ": 0.013547628186643124
+      },
+      "bottomCenter": {
+        "x": -0.01992051489651203,
+        "y": 0.4730547070503235,
+        "z": -0.4039247930049896
+      },
+      "topCenter": {
+        "x": -0.0037293042987585068,
+        "y": 1.4303052425384521,
+        "z": -0.12447033077478409
+      },
+      "anchorCenter": {
+        "x": -0.005072678749759992,
+        "y": 1.4065734412935045,
+        "z": -0.06857553248604138
+      },
+      "hemAboveFeetM": 0.42354920506477356,
+      "bottomCenterAboveFeetM": 0.4730547070503235,
+      "bottomLagM": 0.33567779904075606,
+      "bottomBehindM": 0.33534926051894826,
+      "bottomLateralM": -0.01484783614675204,
+      "maxTetherRatio": 1.251872612597912,
+      "torsoViolations": 0,
+      "maxTorsoPenetrationM": 1.5308415368675554e-9,
+      "maxAnchorDistanceM": 0.9973392298778301
+    },
+    "hatAtLoad": {
+      "enabled": true,
+      "visible": true,
+      "anchorBone": "Bip01 Head",
+      "meshCount": 4,
+      "vertices": 1917,
+      "triangles": 3652,
+      "worldPosition": {
+        "x": -0.00329203181900084,
+        "y": 1.6800262928009033,
+        "z": 0.030763857066631317
+      }
+    },
+    "idleAdvance": {
+      "before": 0.6155,
+      "after": 1.1239000000059605,
+      "delta": 0.5084000000059604,
+      "boneQuatMaxDelta": 0.016060700487103303,
+      "bone": "Bip01 Head"
+    },
+    "speedStates": {
+      "walk": {
+        "clip": "Walk",
+        "ts": 0.903010033444816,
+        "clipTime": 0.4968361204174848
+      },
+      "run": {
+        "clip": "Run",
+        "ts": 0.8563110121596164,
+        "clipTime": 0.4676314437352625
+      },
+      "walkslow": {
+        "clip": "WalkSlow",
+        "ts": 0.7905138339920948
+      },
+      "jog": {
+        "clip": "RunJog",
+        "ts": 1.1805555555555556
+      },
+      "sprint": {
+        "clip": "Run",
+        "ts": 1.0275732145915395
+      }
+    },
+    "cloakSpeed": {
+      "walk": {
+        "behind": 0.3564040331790845,
+        "lag": 0.3564079519943006,
+        "lateral": 0.0016713403165340424,
+        "hem": 0.4117000699043274,
+        "maxY": 1.4266709089279175,
+        "pen": 5.29616611677497e-9,
+        "viol": 0
+      },
+      "run": {
+        "behind": 0.5865287586218781,
+        "lag": 0.5865311591078655,
+        "lateral": 0.0016780685012539216,
+        "hem": 0.48217180371284485,
+        "maxY": 1.3785979747772217,
+        "pen": 7.335528628971133e-9,
+        "viol": 0
+      },
+      "walkslow": {
+        "behind": 0.22492284127252382,
+        "lag": 0.2249228413826158,
+        "lateral": -0.0000070373579445811955,
+        "hem": 0.40375930070877075,
+        "maxY": 1.4103813171386719,
+        "pen": 5.540771702561287e-9,
+        "viol": 0
+      },
+      "jog": {
+        "behind": 0.4738795889748467,
+        "lag": 0.4738830864305315,
+        "lateral": -0.0018206476751301028,
+        "hem": 0.4474661648273468,
+        "maxY": 1.4292588233947754,
+        "pen": 1.0374089726150615e-8,
+        "viol": 0
+      },
+      "sprint": {
+        "behind": 0.5679572458482451,
+        "lag": 0.5679593607240473,
+        "lateral": 0.0015499427552438444,
+        "hem": 0.48568153381347656,
+        "maxY": 1.3716157674789429,
+        "pen": 7.075429353520235e-9,
+        "viol": 0
+      }
+    },
+    "runStability": {
+      "maxRunLat": 0.009,
+      "hemSpread": 0.07,
+      "samples": [
+        {
+          "lat": 0.001,
+          "hem": 0.493
+        },
+        {
+          "lat": 0.003,
+          "hem": 0.479
+        },
+        {
+          "lat": 0.006,
+          "hem": 0.431
+        },
+        {
+          "lat": 0.009,
+          "hem": 0.445
+        },
+        {
+          "lat": 0.009,
+          "hem": 0.491
+        },
+        {
+          "lat": 0.007,
+          "hem": 0.501
+        },
+        {
+          "lat": 0.005,
+          "hem": 0.492
+        },
+        {
+          "lat": 0.002,
+          "hem": 0.479
+        },
+        {
+          "lat": 0.001,
+          "hem": 0.49
+        },
+        {
+          "lat": 0.002,
+          "hem": 0.473
+        },
+        {
+          "lat": 0.006,
+          "hem": 0.431
+        },
+        {
+          "lat": 0.009,
+          "hem": 0.441
+        }
+      ]
+    },
+    "oneShots": [
+      {
+        "clip": "TurnLeft",
+        "at800ms": "TurnLeft",
+        "clipTime": 0.8,
+        "playing": [
+          "TurnLeft"
+        ]
+      },
+      {
+        "clip": "TurnRight",
+        "at800ms": "TurnRight",
+        "clipTime": 0.7999000000059605,
+        "playing": [
+          "TurnRight"
+        ]
+      },
+      {
+        "clip": "Jump",
+        "at800ms": "Jump",
+        "clipTime": 0.800100000023842,
+        "playing": [
+          "Jump"
+        ]
+      }
+    ],
+    "cloakTurn": {
+      "baseLateral": 0.03501208716382583,
+      "baseLag": 0.3284663811601829,
+      "maxLateral": 0.313,
+      "maxLag": 0.565,
+      "final": {
+        "yaw": -3.142,
+        "lateral": -0.071,
+        "lag": 0.234,
+        "behind": 0.223,
+        "viol": 0,
+        "pen": 0
+      },
+      "samples": [
+        {
+          "yaw": 0.191,
+          "lateral": 0.099,
+          "lag": 0.326,
+          "behind": 0.311,
+          "viol": 0,
+          "pen": 0
+        },
+        {
+          "yaw": 0.394,
+          "lateral": 0.189,
+          "lag": 0.33,
+          "behind": 0.27,
+          "viol": 0,
+          "pen": 0
+        },
+        {
+          "yaw": 0.598,
+          "lateral": 0.274,
+          "lag": 0.34,
+          "behind": 0.2,
+          "viol": 0,
+          "pen": 0
+        },
+        {
+          "yaw": 0.801,
+          "lateral": 0.307,
+          "lag": 0.336,
+          "behind": 0.135,
+          "viol": 0,
+          "pen": 0
+        },
+        {
+          "yaw": 1.005,
+          "lateral": 0.313,
+          "lag": 0.332,
+          "behind": 0.109,
+          "viol": 0,
+          "pen": 0
+        },
+        {
+          "yaw": 1.499,
+          "lateral": 0.297,
+          "lag": 0.346,
+          "behind": 0.176,
+          "viol": 0,
+          "pen": 0
+        },
+        {
+          "yaw": 1.703,
+          "lateral": 0.284,
+          "lag": 0.354,
+          "behind": 0.212,
+          "viol": 0,
+          "pen": 0
+        },
+        {
+          "yaw": 1.907,
+          "lateral": 0.272,
+          "lag": 0.381,
+          "behind": 0.267,
+          "viol": 0,
+          "pen": 0
+        },
+        {
+          "yaw": 2.139,
+          "lateral": 0.24,
+          "lag": 0.422,
+          "behind": 0.347,
+          "viol": 0,
+          "pen": 0
+        },
+        {
+          "yaw": 2.343,
+          "lateral": 0.206,
+          "lag": 0.452,
+          "behind": 0.403,
+          "viol": 0,
+          "pen": 0
+        },
+        {
+          "yaw": 2.517,
+          "lateral": 0.171,
+          "lag": 0.471,
+          "behind": 0.439,
+          "viol": 0,
+          "pen": 0
+        },
+        {
+          "yaw": 2.721,
+          "lateral": 0.163,
+          "lag": 0.472,
+          "behind": 0.443,
+          "viol": 0,
+          "pen": 0
+        },
+        {
+          "yaw": 2.925,
+          "lateral": 0.169,
+          "lag": 0.46,
+          "behind": 0.428,
+          "viol": 0,
+          "pen": 0
+        },
+        {
+          "yaw": 3.128,
+          "lateral": 0.167,
+          "lag": 0.491,
+          "behind": 0.462,
+          "viol": 0,
+          "pen": 0
+        },
+        {
+          "yaw": -3.142,
+          "lateral": -0.092,
+          "lag": 0.565,
+          "behind": 0.557,
+          "viol": 0,
+          "pen": 0
+        },
+        {
+          "yaw": -3.142,
+          "lateral": -0.156,
+          "lag": 0.558,
+          "behind": 0.536,
+          "viol": 0,
+          "pen": 0
+        },
+        {
+          "yaw": -3.142,
+          "lateral": -0.185,
+          "lag": 0.548,
+          "behind": 0.516,
+          "viol": 0,
+          "pen": 0
+        },
+        {
+          "yaw": -3.142,
+          "lateral": -0.207,
+          "lag": 0.52,
+          "behind": 0.477,
+          "viol": 0,
+          "pen": 0
+        },
+        {
+          "yaw": -3.142,
+          "lateral": -0.193,
+          "lag": 0.464,
+          "behind": 0.422,
+          "viol": 0,
+          "pen": 0
+        },
+        {
+          "yaw": -3.142,
+          "lateral": -0.185,
+          "lag": 0.39,
+          "behind": 0.343,
+          "viol": 0,
+          "pen": 0
+        },
+        {
+          "yaw": -3.142,
+          "lateral": -0.18,
+          "lag": 0.307,
+          "behind": 0.249,
+          "viol": 0,
+          "pen": 0
+        },
+        {
+          "yaw": -3.142,
+          "lateral": -0.172,
+          "lag": 0.233,
+          "behind": 0.157,
+          "viol": 0,
+          "pen": 0
+        },
+        {
+          "yaw": -3.142,
+          "lateral": -0.152,
+          "lag": 0.188,
+          "behind": 0.111,
+          "viol": 0,
+          "pen": 0
+        },
+        {
+          "yaw": -3.142,
+          "lateral": -0.105,
+          "lag": 0.155,
+          "behind": 0.115,
+          "viol": 0,
+          "pen": 0
+        },
+        {
+          "yaw": -3.142,
+          "lateral": -0.041,
+          "lag": 0.156,
+          "behind": 0.15,
+          "viol": 0,
+          "pen": 0
+        },
+        {
+          "yaw": -3.142,
+          "lateral": 0.032,
+          "lag": 0.199,
+          "behind": 0.196,
+          "viol": 0,
+          "pen": 0
+        },
+        {
+          "yaw": -3.142,
+          "lateral": 0.079,
+          "lag": 0.241,
+          "behind": 0.227,
+          "viol": 0,
+          "pen": 0
+        },
+        {
+          "yaw": -3.142,
+          "lateral": 0.119,
+          "lag": 0.276,
+          "behind": 0.249,
+          "viol": 0,
+          "pen": 0
+        }
+      ]
+    },
+    "gestureKneel": {
+      "base": {
+        "clip": "Idle",
+        "topY": 1.4308229684829712,
+        "hatY": 1.6798144578933716,
+        "calfL": 0.482,
+        "calfR": 0.485,
+        "footL": 0.101,
+        "footR": 0.104
+      },
+      "max": {
+        "kneel": 1,
+        "bow": 1,
+        "arms": 1
+      },
+      "phases": [
+        "enter",
+        "worship",
+        "hold",
+        "rise"
+      ],
+      "minTopY": 0.999,
+      "minHatY": 0.858,
+      "end": {
+        "gesture": null,
+        "clip": "Idle",
+        "topY": 1.438,
+        "hatY": 1.6729967594146729
+      },
+      "samples": [
+        {
+          "gesture": {
+            "name": "kneel",
+            "elapsed": 0.092,
+            "phase": "enter",
+            "kneel": 0.054,
+            "bow": 0,
+            "arms": 0,
+            "mocap": false
+          },
+          "topY": 1.408,
+          "hatY": 1.657,
+          "clip": "Idle",
+          "viol": 0,
+          "pen": 0,
+          "calfL": 0.459,
+          "calfR": 0.462,
+          "footL": 0.082,
+          "footR": 0.085
+        },
+        {
+          "gesture": {
+            "name": "kneel",
+            "elapsed": 0.192,
+            "phase": "enter",
+            "kneel": 0.209,
+            "bow": 0,
+            "arms": 0,
+            "mocap": false
+          },
+          "topY": 1.341,
+          "hatY": 1.59,
+          "clip": "Idle",
+          "viol": 0,
+          "pen": 0,
+          "calfL": 0.392,
+          "calfR": 0.395,
+          "footL": 0.041,
+          "footR": 0.042
+        },
+        {
+          "gesture": {
+            "name": "kneel",
+            "elapsed": 0.292,
+            "phase": "enter",
+            "kneel": 0.423,
+            "bow": 0,
+            "arms": 0,
+            "mocap": false
+          },
+          "topY": 1.25,
+          "hatY": 1.499,
+          "clip": "Idle",
+          "viol": 0,
+          "pen": 0,
+          "calfL": 0.301,
+          "calfR": 0.304,
+          "footL": 0.014,
+          "footR": 0.012
+        },
+        {
+          "gesture": {
+            "name": "kneel",
+            "elapsed": 0.383,
+            "phase": "enter",
+            "kneel": 0.633,
+            "bow": 0,
+            "arms": 0.009,
+            "mocap": false
+          },
+          "topY": 1.16,
+          "hatY": 1.409,
+          "clip": "Idle",
+          "viol": 0,
+          "pen": 0,
+          "calfL": 0.211,
+          "calfR": 0.214,
+          "footL": 0.014,
+          "footR": 0.01
+        },
+        {
+          "gesture": {
+            "name": "kneel",
+            "elapsed": 0.492,
+            "phase": "worship",
+            "kneel": 0.851,
+            "bow": 0.01,
+            "arms": 0.141,
+            "mocap": false
+          },
+          "topY": 1.068,
+          "hatY": 1.316,
+          "clip": "Idle",
+          "viol": 0,
+          "pen": 0,
+          "calfL": 0.118,
+          "calfR": 0.12,
+          "footL": 0.033,
+          "footR": 0.028
+        },
+        {
+          "gesture": {
+            "name": "kneel",
+            "elapsed": 0.583,
+            "phase": "worship",
+            "kneel": 0.97,
+            "bow": 0.095,
+            "arms": 0.336,
+            "mocap": false
+          },
+          "topY": 1.026,
+          "hatY": 1.256,
+          "clip": "Idle",
+          "viol": 0,
+          "pen": 0,
+          "calfL": 0.066,
+          "calfR": 0.068,
+          "footL": 0.055,
+          "footR": 0.049
+        },
+        {
+          "gesture": {
+            "name": "kneel",
+            "elapsed": 0.75,
+            "phase": "worship",
+            "kneel": 1,
+            "bow": 0.394,
+            "arms": 0.741,
+            "mocap": false
+          },
+          "topY": 1.032,
+          "hatY": 1.169,
+          "clip": "Idle",
+          "viol": 0,
+          "pen": 0,
+          "calfL": 0.054,
+          "calfR": 0.052,
+          "footL": 0.087,
+          "footR": 0.077
+        },
+        {
+          "gesture": {
+            "name": "kneel",
+            "elapsed": 0.842,
+            "phase": "worship",
+            "kneel": 1,
+            "bow": 0.589,
+            "arms": 0.914,
+            "mocap": false
+          },
+          "topY": 1.032,
+          "hatY": 1.09,
+          "clip": "Idle",
+          "viol": 0,
+          "pen": 0,
+          "calfL": 0.056,
+          "calfR": 0.052,
+          "footL": 0.107,
+          "footR": 0.094
+        },
+        {
+          "gesture": {
+            "name": "kneel",
+            "elapsed": 0.942,
+            "phase": "worship",
+            "kneel": 1,
+            "bow": 0.787,
+            "arms": 0.999,
+            "mocap": false
+          },
+          "topY": 1.021,
+          "hatY": 0.992,
+          "clip": "Idle",
+          "viol": 0,
+          "pen": 0,
+          "calfL": 0.059,
+          "calfR": 0.052,
+          "footL": 0.127,
+          "footR": 0.112
+        },
+        {
+          "gesture": {
+            "name": "kneel",
+            "elapsed": 1.033,
+            "phase": "worship",
+            "kneel": 1,
+            "bow": 0.926,
+            "arms": 1,
+            "mocap": false
+          },
+          "topY": 1.008,
+          "hatY": 0.916,
+          "clip": "Idle",
+          "viol": 0,
+          "pen": 0,
+          "calfL": 0.062,
+          "calfR": 0.053,
+          "footL": 0.142,
+          "footR": 0.125
+        },
+        {
+          "gesture": {
+            "name": "kneel",
+            "elapsed": 1.133,
+            "phase": "worship",
+            "kneel": 1,
+            "bow": 0.998,
+            "arms": 1,
+            "mocap": false
+          },
+          "topY": 0.999,
+          "hatY": 0.877,
+          "clip": "Idle",
+          "viol": 0,
+          "pen": 0,
+          "calfL": 0.063,
+          "calfR": 0.054,
+          "footL": 0.15,
+          "footR": 0.132
+        },
+        {
+          "gesture": {
+            "name": "kneel",
+            "elapsed": 1.233,
+            "phase": "worship",
+            "kneel": 1,
+            "bow": 1,
+            "arms": 1,
+            "mocap": false
+          },
+          "topY": 0.999,
+          "hatY": 0.878,
+          "clip": "Idle",
+          "viol": 0,
+          "pen": 0,
+          "calfL": 0.063,
+          "calfR": 0.054,
+          "footL": 0.15,
+          "footR": 0.133
+        },
+        {
+          "gesture": {
+            "name": "kneel",
+            "elapsed": 1.325,
+            "phase": "worship",
+            "kneel": 1,
+            "bow": 1,
+            "arms": 1,
+            "mocap": false
+          },
+          "topY": 0.999,
+          "hatY": 0.88,
+          "clip": "Idle",
+          "viol": 0,
+          "pen": 0,
+          "calfL": 0.063,
+          "calfR": 0.054,
+          "footL": 0.149,
+          "footR": 0.132
+        },
+        {
+          "gesture": {
+            "name": "kneel",
+            "elapsed": 1.425,
+            "phase": "worship",
+            "kneel": 1,
+            "bow": 1,
+            "arms": 1,
+            "mocap": false
+          },
+          "topY": 0.999,
+          "hatY": 0.882,
+          "clip": "Idle",
+          "viol": 0,
+          "pen": 0,
+          "calfL": 0.064,
+          "calfR": 0.054,
+          "footL": 0.149,
+          "footR": 0.132
+        },
+        {
+          "gesture": {
+            "name": "kneel",
+            "elapsed": 1.591,
+            "phase": "worship",
+            "kneel": 1,
+            "bow": 1,
+            "arms": 1,
+            "mocap": false
+          },
+          "topY": 1,
+          "hatY": 0.884,
+          "clip": "Idle",
+          "viol": 0,
+          "pen": 0,
+          "calfL": 0.064,
+          "calfR": 0.054,
+          "footL": 0.148,
+          "footR": 0.131
+        },
+        {
+          "gesture": {
+            "name": "kneel",
+            "elapsed": 1.691,
+            "phase": "worship",
+            "kneel": 1,
+            "bow": 1,
+            "arms": 1,
+            "mocap": false
+          },
+          "topY": 1,
+          "hatY": 0.883,
+          "clip": "Idle",
+          "viol": 0,
+          "pen": 0,
+          "calfL": 0.064,
+          "calfR": 0.054,
+          "footL": 0.148,
+          "footR": 0.131
+        },
+        {
+          "gesture": {
+            "name": "kneel",
+            "elapsed": 1.792,
+            "phase": "worship",
+            "kneel": 1,
+            "bow": 1,
+            "arms": 1,
+            "mocap": false
+          },
+          "topY": 1,
+          "hatY": 0.881,
+          "clip": "Idle",
+          "viol": 0,
+          "pen": 0,
+          "calfL": 0.064,
+          "calfR": 0.054,
+          "footL": 0.148,
+          "footR": 0.131
+        },
+        {
+          "gesture": {
+            "name": "kneel",
+            "elapsed": 1.883,
+            "phase": "worship",
+            "kneel": 1,
+            "bow": 1,
+            "arms": 1,
+            "mocap": false
+          },
+          "topY": 1,
+          "hatY": 0.877,
+          "clip": "Idle",
+          "viol": 0,
+          "pen": 0,
+          "calfL": 0.064,
+          "calfR": 0.054,
+          "footL": 0.147,
+          "footR": 0.131
+        },
+        {
+          "gesture": {
+            "name": "kneel",
+            "elapsed": 1.975,
+            "phase": "worship",
+            "kneel": 1,
+            "bow": 1,
+            "arms": 1,
+            "mocap": false
+          },
+          "topY": 1,
+          "hatY": 0.872,
+          "clip": "Idle",
+          "viol": 0,
+          "pen": 0,
+          "calfL": 0.064,
+          "calfR": 0.054,
+          "footL": 0.147,
+          "footR": 0.13
+        },
+        {
+          "gesture": {
+            "name": "kneel",
+            "elapsed": 2.067,
+            "phase": "worship",
+            "kneel": 1,
+            "bow": 1,
+            "arms": 1,
+            "mocap": false
+          },
+          "topY": 1,
+          "hatY": 0.868,
+          "clip": "Idle",
+          "viol": 0,
+          "pen": 0,
+          "calfL": 0.064,
+          "calfR": 0.054,
+          "footL": 0.146,
+          "footR": 0.13
+        },
+        {
+          "gesture": {
+            "name": "kneel",
+            "elapsed": 2.167,
+            "phase": "worship",
+            "kneel": 1,
+            "bow": 1,
+            "arms": 1,
+            "mocap": false
+          },
+          "topY": 1.001,
+          "hatY": 0.864,
+          "clip": "Idle",
+          "viol": 0,
+          "pen": 0,
+          "calfL": 0.064,
+          "calfR": 0.054,
+          "footL": 0.146,
+          "footR": 0.129
+        },
+        {
+          "gesture": {
+            "name": "kneel",
+            "elapsed": 2.258,
+            "phase": "worship",
+            "kneel": 1,
+            "bow": 1,
+            "arms": 1,
+            "mocap": false
+          },
+          "topY": 1,
+          "hatY": 0.86,
+          "clip": "Idle",
+          "viol": 0,
+          "pen": 0,
+          "calfL": 0.064,
+          "calfR": 0.054,
+          "footL": 0.145,
+          "footR": 0.129
+        },
+        {
+          "gesture": {
+            "name": "kneel",
+            "elapsed": 2.35,
+            "phase": "worship",
+            "kneel": 1,
+            "bow": 1,
+            "arms": 1,
+            "mocap": false
+          },
+          "topY": 1,
+          "hatY": 0.858,
+          "clip": "Idle",
+          "viol": 0,
+          "pen": 0,
+          "calfL": 0.064,
+          "calfR": 0.054,
+          "footL": 0.145,
+          "footR": 0.128
+        },
+        {
+          "gesture": {
+            "name": "kneel",
+            "elapsed": 2.45,
+            "phase": "hold",
+            "kneel": 1,
+            "bow": 0.926,
+            "arms": 1,
+            "mocap": false
+          },
+          "topY": 1.009,
+          "hatY": 0.898,
+          "clip": "Idle",
+          "viol": 0,
+          "pen": 0,
+          "calfL": 0.062,
+          "calfR": 0.053,
+          "footL": 0.137,
+          "footR": 0.12
+        },
+        {
+          "gesture": {
+            "name": "kneel",
+            "elapsed": 2.55,
+            "phase": "hold",
+            "kneel": 1,
+            "bow": 0.741,
+            "arms": 1,
+            "mocap": false
+          },
+          "topY": 1.025,
+          "hatY": 0.998,
+          "clip": "Idle",
+          "viol": 0,
+          "pen": 0,
+          "calfL": 0.058,
+          "calfR": 0.052,
+          "footL": 0.117,
+          "footR": 0.102
+        },
+        {
+          "gesture": {
+            "name": "kneel",
+            "elapsed": 2.642,
+            "phase": "hold",
+            "kneel": 1,
+            "bow": 0.521,
+            "arms": 0.946,
+            "mocap": false
+          },
+          "topY": 1.034,
+          "hatY": 1.105,
+          "clip": "Idle",
+          "viol": 0,
+          "pen": 0,
+          "calfL": 0.056,
+          "calfR": 0.052,
+          "footL": 0.094,
+          "footR": 0.081
+        },
+        {
+          "gesture": {
+            "name": "kneel",
+            "elapsed": 2.742,
+            "phase": "hold",
+            "kneel": 1,
+            "bow": 0.278,
+            "arms": 0.79,
+            "mocap": false
+          },
+          "topY": 1.028,
+          "hatY": 1.196,
+          "clip": "Idle",
+          "viol": 0,
+          "pen": 0,
+          "calfL": 0.054,
+          "calfR": 0.054,
+          "footL": 0.07,
+          "footR": 0.06
+        },
+        {
+          "gesture": {
+            "name": "kneel",
+            "elapsed": 2.842,
+            "phase": "hold",
+            "kneel": 1,
+            "bow": 0.086,
+            "arms": 0.577,
+            "mocap": false
+          },
+          "topY": 1.013,
+          "hatY": 1.239,
+          "clip": "Idle",
+          "viol": 0,
+          "pen": 0,
+          "calfL": 0.054,
+          "calfR": 0.056,
+          "footL": 0.053,
+          "footR": 0.044
+        },
+        {
+          "gesture": {
+            "name": "kneel",
+            "elapsed": 2.942,
+            "phase": "hold",
+            "kneel": 1,
+            "bow": 0.001,
+            "arms": 0.348,
+            "mocap": false
+          },
+          "topY": 1.004,
+          "hatY": 1.25,
+          "clip": "Idle",
+          "viol": 0,
+          "pen": 0,
+          "calfL": 0.055,
+          "calfR": 0.058,
+          "footL": 0.045,
+          "footR": 0.037
+        },
+        {
+          "gesture": {
+            "name": "kneel",
+            "elapsed": 3.033,
+            "phase": "rise",
+            "kneel": 0.973,
+            "bow": 0,
+            "arms": 0.164,
+            "mocap": false
+          },
+          "topY": 1.016,
+          "hatY": 1.261,
+          "clip": "Idle",
+          "viol": 0,
+          "pen": 0,
+          "calfL": 0.066,
+          "calfR": 0.069,
+          "footL": 0.04,
+          "footR": 0.032
+        },
+        {
+          "gesture": {
+            "name": "kneel",
+            "elapsed": 3.133,
+            "phase": "rise",
+            "kneel": 0.88,
+            "bow": 0,
+            "arms": 0.029,
+            "mocap": false
+          },
+          "topY": 1.056,
+          "hatY": 1.301,
+          "clip": "Idle",
+          "viol": 0,
+          "pen": 0,
+          "calfL": 0.106,
+          "calfR": 0.109,
+          "footL": 0.028,
+          "footR": 0.019
+        },
+        {
+          "gesture": {
+            "name": "kneel",
+            "elapsed": 3.233,
+            "phase": "rise",
+            "kneel": 0.741,
+            "bow": 0,
+            "arms": 0,
+            "mocap": false
+          },
+          "topY": 1.117,
+          "hatY": 1.36,
+          "clip": "Idle",
+          "viol": 0,
+          "pen": 0,
+          "calfL": 0.166,
+          "calfR": 0.169,
+          "footL": 0.014,
+          "footR": 0.005
+        },
+        {
+          "gesture": {
+            "name": "kneel",
+            "elapsed": 3.4,
+            "phase": "rise",
+            "kneel": 0.456,
+            "bow": 0,
+            "arms": 0,
+            "mocap": false
+          },
+          "topY": 1.239,
+          "hatY": 1.48,
+          "clip": "Idle",
+          "viol": 0,
+          "pen": 0,
+          "calfL": 0.288,
+          "calfR": 0.291,
+          "footL": 0.006,
+          "footR": 0
+        },
+        {
+          "gesture": {
+            "name": "kneel",
+            "elapsed": 3.492,
+            "phase": "rise",
+            "kneel": 0.299,
+            "bow": 0,
+            "arms": 0,
+            "mocap": false
+          },
+          "topY": 1.307,
+          "hatY": 1.546,
+          "clip": "Idle",
+          "viol": 0,
+          "pen": 0,
+          "calfL": 0.355,
+          "calfR": 0.358,
+          "footL": 0.022,
+          "footR": 0.018
+        },
+        {
+          "gesture": {
+            "name": "kneel",
+            "elapsed": 3.592,
+            "phase": "rise",
+            "kneel": 0.151,
+            "bow": 0,
+            "arms": 0,
+            "mocap": false
+          },
+          "topY": 1.371,
+          "hatY": 1.609,
+          "clip": "Idle",
+          "viol": 0,
+          "pen": 0,
+          "calfL": 0.419,
+          "calfR": 0.422,
+          "footL": 0.052,
+          "footR": 0.052
+        },
+        {
+          "gesture": {
+            "name": "kneel",
+            "elapsed": 3.683,
+            "phase": "rise",
+            "kneel": 0.051,
+            "bow": 0,
+            "arms": 0,
+            "mocap": false
+          },
+          "topY": 1.414,
+          "hatY": 1.651,
+          "clip": "Idle",
+          "viol": 0,
+          "pen": 0,
+          "calfL": 0.461,
+          "calfR": 0.464,
+          "footL": 0.082,
+          "footR": 0.084
+        },
+        {
+          "gesture": {
+            "name": "kneel",
+            "elapsed": 3.775,
+            "phase": "rise",
+            "kneel": 0.003,
+            "bow": 0,
+            "arms": 0,
+            "mocap": false
+          },
+          "topY": 1.435,
+          "hatY": 1.672,
+          "clip": "Idle",
+          "viol": 0,
+          "pen": 0,
+          "calfL": 0.482,
+          "calfR": 0.485,
+          "footL": 0.1,
+          "footR": 0.103
+        },
+        {
+          "gesture": null,
+          "topY": 1.437,
+          "hatY": 1.673,
+          "clip": "Idle",
+          "viol": 0,
+          "pen": 0,
+          "calfL": 0.484,
+          "calfR": 0.486,
+          "footL": 0.101,
+          "footR": 0.104
+        }
+      ]
+    },
+    "gestureBow": {
+      "mid": {
+        "gesture": {
+          "name": "bow",
+          "active": true,
+          "elapsed": 0.825,
+          "duration": 1.9,
+          "progress": 0.434,
+          "phase": "worship",
+          "kneel": 0,
+          "bow": 1,
+          "arms": 1
+        },
+        "topY": 1.461,
+        "hatY": 1.5532108545303345,
+        "clip": "Idle"
+      },
+      "end": {
+        "gesture": null,
+        "clip": "Idle",
+        "topY": 1.428
+      }
+    },
+    "fadeMid": {
+      "weights": {
+        "Idle": 0.777666666607062,
+        "Walk": 0.222333333392938
+      },
+      "fade": {
+        "from": "Idle",
+        "to": "Walk",
+        "progress": 0.222333333392938
+      },
+      "groups": [
+        {
+          "n": "Idle",
+          "w": 0.778
+        },
+        {
+          "n": "Walk",
+          "w": 0.222
+        }
+      ]
+    },
+    "pose": {
+      "s": {
+        "version": 1,
+        "ready": true,
+        "disposed": false,
+        "mode": "clip",
+        "visible": true,
+        "pose": {
+          "x": 5,
+          "y": 0.25,
+          "z": -3,
+          "yaw": 1.5707963267948966,
+          "scale": 2
+        },
+        "parent": null,
+        "clip": "Idle",
+        "loop": true,
+        "timeScale": 1,
+        "clipTime": 0.12480000001192093,
+        "weights": {
+          "Idle": 1
+        },
+        "fade": null,
+        "transitions": 15,
+        "state": null,
+        "stateKey": null,
+        "terrain": null,
+        "speed": 0,
+        "speedState": null,
+        "turnRate": 0,
+        "airborne": false,
+        "clips": [
+          "Idle",
+          "Walk",
+          "Run",
+          "WalkSlow",
+          "RunJog",
+          "TurnLeft",
+          "TurnRight",
+          "Jump"
+        ],
+        "model": {
+          "url": "/data/avatar/taishan-xingzhe.glb",
+          "loadMs": 786.7,
+          "meshes": 3,
+          "skinnedMeshes": 3,
+          "triangles": 7836,
+          "vertices": 4982,
+          "skeletons": 1,
+          "joints": 80,
+          "materials": 3,
+          "textures": 5,
+          "clips": [
+            "Idle",
+            "Walk",
+            "Run",
+            "WalkSlow",
+            "RunJog",
+            "TurnLeft",
+            "TurnRight",
+            "Jump"
+          ],
+          "clipDurations": {
+            "Idle": 11.6667,
+            "Walk": 1.0667,
+            "Run": 0.6,
+            "WalkSlow": 1.2,
+            "RunJog": 0.7333,
+            "TurnLeft": 2.3333,
+            "TurnRight": 2.1667,
+            "Jump": 1.6
+          },
+          "bounds": {
+            "minX": -0.6741208343809699,
+            "maxX": 0.6741219573836824,
+            "minY": -0.0008771004662975201,
+            "maxY": 1.8115109358058987,
+            "minZ": -0.16412671063218862,
+            "maxZ": 0.20381600634765495,
+            "heightM": 1.8123880362721962,
+            "widthM": 1.3482427917646524,
+            "depthM": 0.3679427169798436
+          },
+          "normalizeScale": 0.9655768880484784,
+          "normalizedHeightM": 1.75
+        },
+        "cloak": {
+          "enabled": true,
+          "visible": true,
+          "points": 108,
+          "triangles": 176,
+          "anchorBone": "Bip01 Spine2",
+          "initialized": true,
+          "timeSec": 23.541,
+          "teleportResets": 0,
+          "crouchResets": 2,
+          "updates": 2795,
+          "lastDt": 0.008199999988079071,
+          "lastAirborne": false,
+          "scale": 1,
+          "bounds": {
+            "minX": -0.26867422461509705,
+            "minY": 0.39427298307418823,
+            "minZ": -0.43420490622520447,
+            "maxX": 0.26145029067993164,
+            "maxY": 1.4298266172409058,
+            "maxZ": 0.007202584762126207
+          },
+          "bottomCenter": {
+            "x": 0.006264530587941408,
+            "y": 0.4753059148788452,
+            "z": -0.43334051966667175
+          },
+          "topCenter": {
+            "x": -0.007094631437212229,
+            "y": 1.4298266172409058,
+            "z": -0.12808199226856232
+          },
+          "anchorCenter": {
+            "x": -0.007788913790136576,
+            "y": 1.4067403607898288,
+            "z": -0.07190571932329072
+          },
+          "hemAboveFeetM": 0.39427298307418823,
+          "bottomCenterAboveFeetM": 0.4753059148788452,
+          "bottomLagM": 0.36170791282213804,
+          "bottomBehindM": 0.36143480034338105,
+          "bottomLateralM": 0.014053444378077984,
+          "maxTetherRatio": 1.2280048934528838,
+          "torsoViolations": 0,
+          "maxTorsoPenetrationM": 5.652353335383609e-9,
+          "maxAnchorDistanceM": 1.0240967150092415
+        },
+        "hat": {
+          "enabled": true,
+          "visible": true,
+          "anchorBone": "Bip01 Head",
+          "meshCount": 4,
+          "vertices": 1917,
+          "triangles": 3652,
+          "worldPosition": {
+            "x": -0.00404029106721282,
+            "y": 1.681140661239624,
+            "z": 0.02455051988363266
+          }
+        },
+        "gesture": null,
+        "robe": null,
+        "covers": []
+      },
+      "r": {
+        "name": "avatar:taishan-xingzhe#1",
+        "parentName": null,
+        "position": [
+          5,
+          0.25,
+          -3
+        ],
+        "rotationY": 1.5707963267948966,
+        "scaling": [
+          1.9311537760969568,
+          1.9311537760969568,
+          1.9311537760969568
+        ],
+        "enabled": true,
+        "abs": [
+          5,
+          0.25,
+          -3
+        ],
+        "matrixTranslation": [
+          5,
+          0.25,
+          -3
+        ]
+      },
+      "w": {
+        "origin": [
+          5,
+          0.25,
+          -3
+        ],
+        "forward": [
+          1.9311537742614746,
+          0,
+          4.440892098500626e-16
+        ],
+        "up": [
+          0,
+          1.9311537742614746,
+          0
+        ],
+        "scaleFromMatrix": 1.9311537742614746
+      }
+    },
+    "attach": {
+      "s": {
+        "version": 1,
+        "ready": true,
+        "disposed": false,
+        "mode": "clip",
+        "visible": true,
+        "pose": {
+          "x": 2,
+          "y": 0,
+          "z": 0,
+          "yaw": 0,
+          "scale": 1
+        },
+        "parent": "avatar-carrier",
+        "clip": "Idle",
+        "loop": true,
+        "timeScale": 1,
+        "clipTime": 0.13360000002384184,
+        "weights": {
+          "Idle": 1
+        },
+        "fade": null,
+        "transitions": 15,
+        "state": null,
+        "stateKey": null,
+        "terrain": null,
+        "speed": 0,
+        "speedState": null,
+        "turnRate": 0,
+        "airborne": false,
+        "clips": [
+          "Idle",
+          "Walk",
+          "Run",
+          "WalkSlow",
+          "RunJog",
+          "TurnLeft",
+          "TurnRight",
+          "Jump"
+        ],
+        "model": {
+          "url": "/data/avatar/taishan-xingzhe.glb",
+          "loadMs": 786.7,
+          "meshes": 3,
+          "skinnedMeshes": 3,
+          "triangles": 7836,
+          "vertices": 4982,
+          "skeletons": 1,
+          "joints": 80,
+          "materials": 3,
+          "textures": 5,
+          "clips": [
+            "Idle",
+            "Walk",
+            "Run",
+            "WalkSlow",
+            "RunJog",
+            "TurnLeft",
+            "TurnRight",
+            "Jump"
+          ],
+          "clipDurations": {
+            "Idle": 11.6667,
+            "Walk": 1.0667,
+            "Run": 0.6,
+            "WalkSlow": 1.2,
+            "RunJog": 0.7333,
+            "TurnLeft": 2.3333,
+            "TurnRight": 2.1667,
+            "Jump": 1.6
+          },
+          "bounds": {
+            "minX": -0.6741208343809699,
+            "maxX": 0.6741219573836824,
+            "minY": -0.0008771004662975201,
+            "maxY": 1.8115109358058987,
+            "minZ": -0.16412671063218862,
+            "maxZ": 0.20381600634765495,
+            "heightM": 1.8123880362721962,
+            "widthM": 1.3482427917646524,
+            "depthM": 0.3679427169798436
+          },
+          "normalizeScale": 0.9655768880484784,
+          "normalizedHeightM": 1.75
+        },
+        "cloak": {
+          "enabled": true,
+          "visible": true,
+          "points": 108,
+          "triangles": 176,
+          "anchorBone": "Bip01 Spine2",
+          "initialized": true,
+          "timeSec": 23.55,
+          "teleportResets": 1,
+          "crouchResets": 2,
+          "updates": 2796,
+          "lastDt": 0.008900000005960465,
+          "lastAirborne": false,
+          "scale": 2,
+          "bounds": {
+            "minX": 4.501800060272217,
+            "minY": 1.069180965423584,
+            "minZ": -3.8399558067321777,
+            "maxX": 5.014647960662842,
+            "maxY": 3.109689950942993,
+            "maxZ": -2.160033941268921
+          },
+          "bottomCenter": {
+            "x": 4.520145893096924,
+            "y": 1.0692381858825684,
+            "z": -2.9999537467956543
+          },
+          "topCenter": {
+            "x": 4.744085311889648,
+            "y": 3.109689950942993,
+            "z": -2.986011505126953
+          },
+          "anchorCenter": {
+            "x": 4.856423642900255,
+            "y": 3.063482575946384,
+            "z": -2.9846124913957386
+          },
+          "hemAboveFeetM": 0.819180965423584,
+          "bottomCenterAboveFeetM": 0.8192381858825684,
+          "bottomLagM": 0.33662750798180086,
+          "bottomBehindM": 0.33627774980333136,
+          "bottomLateralM": 0.015341255399915614,
+          "maxTetherRatio": 1.3319360546032095,
+          "torsoViolations": 0,
+          "maxTorsoPenetrationM": 2.2352309375639479e-7,
+          "maxAnchorDistanceM": 2.052750996816266
+        },
+        "hat": {
+          "enabled": true,
+          "visible": true,
+          "anchorBone": "Bip01 Head",
+          "meshCount": 4,
+          "vertices": 1917,
+          "triangles": 3652,
+          "worldPosition": {
+            "x": -0.003892587497830391,
+            "y": 1.6811197996139526,
+            "z": 0.02470778487622738
+          }
+        },
+        "gesture": null,
+        "robe": null,
+        "covers": []
+      },
+      "r": {
+        "name": "avatar:taishan-xingzhe#1",
+        "parentName": "avatar-carrier",
+        "position": [
+          2,
+          0,
+          0
+        ],
+        "rotationY": 0,
+        "scaling": [
+          0.9655768880484784,
+          0.9655768880484784,
+          0.9655768880484784
+        ],
+        "enabled": true,
+        "abs": [
+          10,
+          0,
+          -2
+        ],
+        "matrixTranslation": [
+          10,
+          0,
+          -2
+        ]
+      },
+      "w": {
+        "origin": [
+          10,
+          0,
+          -2
+        ],
+        "forward": [
+          0.9655768871307373,
+          0,
+          2.220446049250313e-16
+        ],
+        "up": [
+          0,
+          0.9655768871307373,
+          0
+        ],
+        "scaleFromMatrix": 0.9655768871307373
+      }
+    },
+    "attachMoved": {
+      "w": {
+        "origin": [
+          12,
+          1,
+          1
+        ],
+        "forward": [
+          0.9655768871307373,
+          0,
+          2.220446049250313e-16
+        ],
+        "up": [
+          0,
+          0.9655768871307373,
+          0
+        ],
+        "scaleFromMatrix": 0.9655768871307373
+      },
+      "r": {
+        "name": "avatar:taishan-xingzhe#1",
+        "parentName": "avatar-carrier",
+        "position": [
+          2,
+          0,
+          0
+        ],
+        "rotationY": 0,
+        "scaling": [
+          0.9655768880484784,
+          0.9655768880484784,
+          0.9655768880484784
+        ],
+        "enabled": true,
+        "abs": [
+          12,
+          1,
+          1
+        ],
+        "matrixTranslation": [
+          12,
+          1,
+          1
+        ]
+      },
+      "s": {
+        "version": 1,
+        "ready": true,
+        "disposed": false,
+        "mode": "clip",
+        "visible": true,
+        "pose": {
+          "x": 2,
+          "y": 0,
+          "z": 0,
+          "yaw": 0,
+          "scale": 1
+        },
+        "parent": "avatar-carrier",
+        "clip": "Idle",
+        "loop": true,
+        "timeScale": 1,
+        "clipTime": 0.14170000001788138,
+        "weights": {
+          "Idle": 1
+        },
+        "fade": null,
+        "transitions": 15,
+        "state": null,
+        "stateKey": null,
+        "terrain": null,
+        "speed": 0,
+        "speedState": null,
+        "turnRate": 0,
+        "airborne": false,
+        "clips": [
+          "Idle",
+          "Walk",
+          "Run",
+          "WalkSlow",
+          "RunJog",
+          "TurnLeft",
+          "TurnRight",
+          "Jump"
+        ],
+        "model": {
+          "url": "/data/avatar/taishan-xingzhe.glb",
+          "loadMs": 786.7,
+          "meshes": 3,
+          "skinnedMeshes": 3,
+          "triangles": 7836,
+          "vertices": 4982,
+          "skeletons": 1,
+          "joints": 80,
+          "materials": 3,
+          "textures": 5,
+          "clips": [
+            "Idle",
+            "Walk",
+            "Run",
+            "WalkSlow",
+            "RunJog",
+            "TurnLeft",
+            "TurnRight",
+            "Jump"
+          ],
+          "clipDurations": {
+            "Idle": 11.6667,
+            "Walk": 1.0667,
+            "Run": 0.6,
+            "WalkSlow": 1.2,
+            "RunJog": 0.7333,
+            "TurnLeft": 2.3333,
+            "TurnRight": 2.1667,
+            "Jump": 1.6
+          },
+          "bounds": {
+            "minX": -0.6741208343809699,
+            "maxX": 0.6741219573836824,
+            "minY": -0.0008771004662975201,
+            "maxY": 1.8115109358058987,
+            "minZ": -0.16412671063218862,
+            "maxZ": 0.20381600634765495,
+            "heightM": 1.8123880362721962,
+            "widthM": 1.3482427917646524,
+            "depthM": 0.3679427169798436
+          },
+          "normalizeScale": 0.9655768880484784,
+          "normalizedHeightM": 1.75
+        },
+        "cloak": {
+          "enabled": true,
+          "visible": true,
+          "points": 108,
+          "triangles": 176,
+          "anchorBone": "Bip01 Spine2",
+          "initialized": true,
+          "timeSec": 23.55,
+          "teleportResets": 2,
+          "crouchResets": 2,
+          "updates": 2796,
+          "lastDt": 0,
+          "lastAirborne": false,
+          "scale": 1,
+          "bounds": {
+            "minX": 9.755671501159668,
+            "minY": 0.4099999964237213,
+            "minZ": -2.4200000762939453,
+            "maxX": 10.007407188415527,
+            "maxY": 1.4298521280288696,
+            "maxZ": -1.5800000429153442
+          },
+          "bottomCenter": {
+            "x": 9.760000228881836,
+            "y": 0.4099999964237213,
+            "z": -2
+          },
+          "topCenter": {
+            "x": 9.872130393981934,
+            "y": 1.4298521280288696,
+            "z": -1.992984652519226
+          },
+          "anchorCenter": {
+            "x": 9.928294711642796,
+            "y": 1.4067366520563762,
+            "z": -1.9922868543201022
+          },
+          "hemAboveFeetM": 0.4099999964237213,
+          "bottomCenterAboveFeetM": 0.4099999964237213,
+          "bottomLagM": 0.1684711415764084,
+          "bottomBehindM": 0.1682944827609596,
+          "bottomLateralM": 0.007713145679897734,
+          "maxTetherRatio": 0.9774010879951249,
+          "torsoViolations": 11,
+          "maxTorsoPenetrationM": 0.0964224639892578,
+          "maxAnchorDistanceM": 1.0260218123242877
+        },
+        "hat": {
+          "enabled": true,
+          "visible": true,
+          "anchorBone": "Bip01 Head",
+          "meshCount": 4,
+          "vertices": 1917,
+          "triangles": 3652,
+          "worldPosition": {
+            "x": 10.024840354919434,
+            "y": 1.6810985803604126,
+            "z": -1.9960922002792358
+          }
+        },
+        "gesture": null,
+        "robe": null,
+        "covers": []
+      }
+    },
+    "playerChain": [
+      {
+        "i": 0,
+        "state": "idle",
+        "clip": "Idle"
+      },
+      {
+        "i": 3,
+        "state": "walk",
+        "clip": "Walk"
+      },
+      {
+        "i": 7,
+        "state": "jog",
+        "clip": "RunJog"
+      },
+      {
+        "i": 11,
+        "state": "run",
+        "clip": "Run"
+      },
+      {
+        "i": 15,
+        "state": "sprint",
+        "clip": "Run"
+      }
+    ],
+    "playerSpeedStates": {
+      "r5": {
+        "state": "run",
+        "clip": "Run",
+        "ts": 0.8563110121596164
+      },
+      "r34": {
+        "state": "jog",
+        "clip": "RunJog",
+        "ts": 1.1805555555555556
+      },
+      "r135": {
+        "state": "walk",
+        "clip": "Walk",
+        "ts": 0.903010033444816
+      },
+      "r08": {
+        "state": "walk",
+        "clip": "WalkSlow",
+        "ts": 0.7905138339920948
+      },
+      "r0": {
+        "state": "idle",
+        "clip": "Idle"
+      }
+    },
+    "playerJump": [
+      {
+        "i": 0,
+        "state": "idle",
+        "clip": "Idle",
+        "loop": true,
+        "airborne": false
+      },
+      {
+        "i": 1,
+        "state": "jump",
+        "clip": "Jump",
+        "loop": false,
+        "airborne": true
+      },
+      {
+        "i": 32,
+        "state": "fall",
+        "clip": "Jump",
+        "loop": false,
+        "airborne": true
+      },
+      {
+        "i": 64,
+        "state": "land",
+        "clip": "Jump",
+        "loop": false,
+        "airborne": false
+      },
+      {
+        "i": 79,
+        "state": "idle",
+        "clip": "Idle",
+        "loop": true,
+        "airborne": false
+      }
+    ],
+    "cloakJump": {
+      "baseHem": 0.569635272026062,
+      "maxHem": 1.021,
+      "maxY": 1.38,
+      "states": [
+        "idle",
+        "jump",
+        "fall",
+        "land"
+      ],
+      "last": {
+        "state": "idle",
+        "y": 0,
+        "hem": 0.395,
+        "minY": 0.395,
+        "air": false,
+        "lastAir": false,
+        "viol": 0,
+        "pen": 0
+      },
+      "samples": [
+        {
+          "state": "idle",
+          "y": 0.03,
+          "hem": 0.767,
+          "minY": 0.795,
+          "air": false,
+          "lastAir": false,
+          "viol": 0,
+          "pen": 0
+        },
+        {
+          "state": "jump",
+          "y": 0.31,
+          "hem": 0.553,
+          "minY": 0.865,
+          "air": true,
+          "lastAir": true,
+          "viol": 0,
+          "pen": 0
+        },
+        {
+          "state": "jump",
+          "y": 0.56,
+          "hem": 0.355,
+          "minY": 0.918,
+          "air": true,
+          "lastAir": true,
+          "viol": 0,
+          "pen": 0
+        },
+        {
+          "state": "jump",
+          "y": 0.78,
+          "hem": 0.154,
+          "minY": 0.933,
+          "air": true,
+          "lastAir": true,
+          "viol": 0,
+          "pen": 0
+        },
+        {
+          "state": "jump",
+          "y": 0.96,
+          "hem": 0.073,
+          "minY": 1.035,
+          "air": true,
+          "lastAir": true,
+          "viol": 0,
+          "pen": 0
+        },
+        {
+          "state": "jump",
+          "y": 1.11,
+          "hem": 0.292,
+          "minY": 1.404,
+          "air": true,
+          "lastAir": true,
+          "viol": 0,
+          "pen": 0
+        },
+        {
+          "state": "jump",
+          "y": 1.23,
+          "hem": 0.339,
+          "minY": 1.567,
+          "air": true,
+          "lastAir": true,
+          "viol": 0,
+          "pen": 0
+        },
+        {
+          "state": "jump",
+          "y": 1.37,
+          "hem": 0.452,
+          "minY": 1.818,
+          "air": true,
+          "lastAir": true,
+          "viol": 0,
+          "pen": 0
+        },
+        {
+          "state": "fall",
+          "y": 1.38,
+          "hem": 0.513,
+          "minY": 1.891,
+          "air": true,
+          "lastAir": true,
+          "viol": 0,
+          "pen": 0
+        },
+        {
+          "state": "fall",
+          "y": 1.36,
+          "hem": 0.581,
+          "minY": 1.937,
+          "air": true,
+          "lastAir": true,
+          "viol": 0,
+          "pen": 0
+        },
+        {
+          "state": "fall",
+          "y": 1.3,
+          "hem": 0.622,
+          "minY": 1.923,
+          "air": true,
+          "lastAir": true,
+          "viol": 0,
+          "pen": 0
+        },
+        {
+          "state": "fall",
+          "y": 1.21,
+          "hem": 0.654,
+          "minY": 1.867,
+          "air": true,
+          "lastAir": true,
+          "viol": 0,
+          "pen": 0
+        },
+        {
+          "state": "fall",
+          "y": 1.09,
+          "hem": 0.694,
+          "minY": 1.785,
+          "air": true,
+          "lastAir": true,
+          "viol": 0,
+          "pen": 0
+        },
+        {
+          "state": "fall",
+          "y": 0.94,
+          "hem": 0.74,
+          "minY": 1.676,
+          "air": true,
+          "lastAir": true,
+          "viol": 0,
+          "pen": 0
+        },
+        {
+          "state": "fall",
+          "y": 0.75,
+          "hem": 0.792,
+          "minY": 1.539,
+          "air": true,
+          "lastAir": true,
+          "viol": 0,
+          "pen": 0
+        },
+        {
+          "state": "fall",
+          "y": 0.53,
+          "hem": 0.869,
+          "minY": 1.394,
+          "air": true,
+          "lastAir": true,
+          "viol": 0,
+          "pen": 0
+        },
+        {
+          "state": "fall",
+          "y": 0.27,
+          "hem": 0.945,
+          "minY": 1.214,
+          "air": true,
+          "lastAir": true,
+          "viol": 0,
+          "pen": 0
+        },
+        {
+          "state": "land",
+          "y": 0,
+          "hem": 1.021,
+          "minY": 1.021,
+          "air": false,
+          "lastAir": false,
+          "viol": 0,
+          "pen": 0
+        },
+        {
+          "state": "land",
+          "y": 0,
+          "hem": 0.751,
+          "minY": 0.751,
+          "air": false,
+          "lastAir": false,
+          "viol": 0,
+          "pen": 0
+        },
+        {
+          "state": "land",
+          "y": 0,
+          "hem": 0.544,
+          "minY": 0.544,
+          "air": false,
+          "lastAir": false,
+          "viol": 0,
+          "pen": 0
+        },
+        {
+          "state": "land",
+          "y": 0,
+          "hem": 0.56,
+          "minY": 0.56,
+          "air": false,
+          "lastAir": false,
+          "viol": 0,
+          "pen": 0
+        },
+        {
+          "state": "land",
+          "y": 0,
+          "hem": 0.555,
+          "minY": 0.555,
+          "air": false,
+          "lastAir": false,
+          "viol": 0,
+          "pen": 0
+        },
+        {
+          "state": "idle",
+          "y": 0,
+          "hem": 0.642,
+          "minY": 0.642,
+          "air": false,
+          "lastAir": false,
+          "viol": 0,
+          "pen": 0
+        },
+        {
+          "state": "idle",
+          "y": 0,
+          "hem": 0.693,
+          "minY": 0.693,
+          "air": false,
+          "lastAir": false,
+          "viol": 0,
+          "pen": 0
+        },
+        {
+          "state": "idle",
+          "y": 0,
+          "hem": 0.615,
+          "minY": 0.615,
+          "air": false,
+          "lastAir": false,
+          "viol": 0,
+          "pen": 0
+        },
+        {
+          "state": "idle",
+          "y": 0,
+          "hem": 0.517,
+          "minY": 0.517,
+          "air": false,
+          "lastAir": false,
+          "viol": 0,
+          "pen": 0
+        },
+        {
+          "state": "idle",
+          "y": 0,
+          "hem": 0.468,
+          "minY": 0.468,
+          "air": false,
+          "lastAir": false,
+          "viol": 0,
+          "pen": 0
+        },
+        {
+          "state": "idle",
+          "y": 0,
+          "hem": 0.48,
+          "minY": 0.48,
+          "air": false,
+          "lastAir": false,
+          "viol": 0,
+          "pen": 0
+        },
+        {
+          "state": "idle",
+          "y": 0,
+          "hem": 0.467,
+          "minY": 0.467,
+          "air": false,
+          "lastAir": false,
+          "viol": 0,
+          "pen": 0
+        },
+        {
+          "state": "idle",
+          "y": 0,
+          "hem": 0.482,
+          "minY": 0.482,
+          "air": false,
+          "lastAir": false,
+          "viol": 0,
+          "pen": 0
+        },
+        {
+          "state": "idle",
+          "y": 0,
+          "hem": 0.523,
+          "minY": 0.523,
+          "air": false,
+          "lastAir": false,
+          "viol": 0,
+          "pen": 0
+        },
+        {
+          "state": "idle",
+          "y": 0,
+          "hem": 0.468,
+          "minY": 0.468,
+          "air": false,
+          "lastAir": false,
+          "viol": 0,
+          "pen": 0
+        },
+        {
+          "state": "idle",
+          "y": 0,
+          "hem": 0.422,
+          "minY": 0.422,
+          "air": false,
+          "lastAir": false,
+          "viol": 0,
+          "pen": 0
+        },
+        {
+          "state": "idle",
+          "y": 0,
+          "hem": 0.411,
+          "minY": 0.411,
+          "air": false,
+          "lastAir": false,
+          "viol": 0,
+          "pen": 0
+        },
+        {
+          "state": "idle",
+          "y": 0,
+          "hem": 0.38,
+          "minY": 0.38,
+          "air": false,
+          "lastAir": false,
+          "viol": 0,
+          "pen": 0
+        },
+        {
+          "state": "idle",
+          "y": 0,
+          "hem": 0.393,
+          "minY": 0.393,
+          "air": false,
+          "lastAir": false,
+          "viol": 0,
+          "pen": 0
+        },
+        {
+          "state": "idle",
+          "y": 0,
+          "hem": 0.395,
+          "minY": 0.395,
+          "air": false,
+          "lastAir": false,
+          "viol": 0,
+          "pen": 0
+        },
+        {
+          "state": "idle",
+          "y": 0,
+          "hem": 0.394,
+          "minY": 0.394,
+          "air": false,
+          "lastAir": false,
+          "viol": 0,
+          "pen": 0
+        },
+        {
+          "state": "idle",
+          "y": 0,
+          "hem": 0.395,
+          "minY": 0.395,
+          "air": false,
+          "lastAir": false,
+          "viol": 0,
+          "pen": 0
+        },
+        {
+          "state": "idle",
+          "y": 0,
+          "hem": 0.398,
+          "minY": 0.398,
+          "air": false,
+          "lastAir": false,
+          "viol": 0,
+          "pen": 0
+        },
+        {
+          "state": "idle",
+          "y": 0,
+          "hem": 0.396,
+          "minY": 0.396,
+          "air": false,
+          "lastAir": false,
+          "viol": 0,
+          "pen": 0
+        },
+        {
+          "state": "idle",
+          "y": 0,
+          "hem": 0.395,
+          "minY": 0.395,
+          "air": false,
+          "lastAir": false,
+          "viol": 0,
+          "pen": 0
+        }
+      ]
+    },
+    "playerPose": {
+      "s": {
+        "version": 1,
+        "ready": true,
+        "disposed": false,
+        "mode": "player",
+        "visible": true,
+        "pose": {
+          "x": 2.5,
+          "y": 0.25,
+          "z": -1.5,
+          "yaw": 0.6000000000000001,
+          "scale": 1
+        },
+        "parent": null,
+        "clip": "Walk",
+        "loop": true,
+        "timeScale": 0.903010033444816,
+        "clipTime": 0,
+        "weights": {
+          "Walk": 1
+        },
+        "fade": null,
+        "transitions": 27,
+        "state": "walk",
+        "stateKey": "walk",
+        "terrain": "flat",
+        "speed": 1.35,
+        "speedState": "walk",
+        "turnRate": 0,
+        "airborne": false,
+        "clips": [
+          "Idle",
+          "Walk",
+          "Run",
+          "WalkSlow",
+          "RunJog",
+          "TurnLeft",
+          "TurnRight",
+          "Jump"
+        ],
+        "model": {
+          "url": "/data/avatar/taishan-xingzhe.glb",
+          "loadMs": 786.7,
+          "meshes": 3,
+          "skinnedMeshes": 3,
+          "triangles": 7836,
+          "vertices": 4982,
+          "skeletons": 1,
+          "joints": 80,
+          "materials": 3,
+          "textures": 5,
+          "clips": [
+            "Idle",
+            "Walk",
+            "Run",
+            "WalkSlow",
+            "RunJog",
+            "TurnLeft",
+            "TurnRight",
+            "Jump"
+          ],
+          "clipDurations": {
+            "Idle": 11.6667,
+            "Walk": 1.0667,
+            "Run": 0.6,
+            "WalkSlow": 1.2,
+            "RunJog": 0.7333,
+            "TurnLeft": 2.3333,
+            "TurnRight": 2.1667,
+            "Jump": 1.6
+          },
+          "bounds": {
+            "minX": -0.6741208343809699,
+            "maxX": 0.6741219573836824,
+            "minY": -0.0008771004662975201,
+            "maxY": 1.8115109358058987,
+            "minZ": -0.16412671063218862,
+            "maxZ": 0.20381600634765495,
+            "heightM": 1.8123880362721962,
+            "widthM": 1.3482427917646524,
+            "depthM": 0.3679427169798436
+          },
+          "normalizeScale": 0.9655768880484784,
+          "normalizedHeightM": 1.75
+        },
+        "cloak": {
+          "enabled": true,
+          "visible": true,
+          "points": 108,
+          "triangles": 176,
+          "anchorBone": "Bip01 Spine2",
+          "initialized": true,
+          "timeSec": 26.841,
+          "teleportResets": 3,
+          "crouchResets": 3,
+          "updates": 3191,
+          "lastDt": 0.008400000005960464,
+          "lastAirborne": false,
+          "scale": 1,
+          "bounds": {
+            "minX": -0.2759247422218323,
+            "minY": 0.40085506439208984,
+            "minZ": -0.42462727427482605,
+            "maxX": 0.26293647289276123,
+            "maxY": 1.4311752319335938,
+            "maxZ": 0.02006201073527336
+          },
+          "bottomCenter": {
+            "x": -0.0491064079105854,
+            "y": 0.48565906286239624,
+            "z": -0.42462727427482605
+          },
+          "topCenter": {
+            "x": 0.0000715369387762621,
+            "y": 1.4311752319335938,
+            "z": -0.12024014443159103
+          },
+          "anchorCenter": {
+            "x": -0.0018496169601955141,
+            "y": 1.4069576263427734,
+            "z": -0.06457105837762356
+          },
+          "hemAboveFeetM": 0.40085506439208984,
+          "bottomCenterAboveFeetM": 0.48565906286239624,
+          "bottomLagM": 0.36314416269181826,
+          "bottomBehindM": 0.3600562158972025,
+          "bottomLateralM": -0.04725679095038989,
+          "maxTetherRatio": 1.2895833708818678,
+          "torsoViolations": 0,
+          "maxTorsoPenetrationM": 4.279477994195702e-9,
+          "maxAnchorDistanceM": 1.0026335998216627
+        },
+        "hat": {
+          "enabled": true,
+          "visible": true,
+          "anchorBone": "Bip01 Head",
+          "meshCount": 4,
+          "vertices": 1917,
+          "triangles": 3652,
+          "worldPosition": {
+            "x": -0.0019714629743248224,
+            "y": 1.6793444156646729,
+            "z": 0.03924068063497543
+          }
+        },
+        "gesture": null,
+        "robe": null,
+        "covers": []
+      },
+      "w": {
+        "origin": [
+          2.5,
+          0.25,
+          -1.5
+        ],
+        "forward": [
+          0.5452057123184204,
+          0,
+          0.7969250082969666
+        ],
+        "up": [
+          0,
+          0.9655768871307373,
+          0
+        ],
+        "scaleFromMatrix": 0.9655768871307373
+      },
+      "r": {
+        "name": "avatar:taishan-xingzhe#1",
+        "parentName": null,
+        "position": [
+          2.5,
+          0.25,
+          -1.5
+        ],
+        "rotationY": 0.6000000000000001,
+        "scaling": [
+          0.9655768880484784,
+          0.9655768880484784,
+          0.9655768880484784
+        ],
+        "enabled": true,
+        "abs": [
+          2.5,
+          0.25,
+          -1.5
+        ],
+        "matrixTranslation": [
+          2.5,
+          0.25,
+          -1.5
+        ]
+      }
+    },
+    "dispose": {
+      "before": {
+        "animationGroups": 9,
+        "meshes": 12,
+        "skinnedMeshes": 3,
+        "skeletons": 1,
+        "bones": 80,
+        "transformNodes": 86,
+        "animations": 0,
+        "materials": 10,
+        "textures": 13
+      },
+      "after": {
+        "animationGroups": 0,
+        "meshes": 3,
+        "skinnedMeshes": 0,
+        "skeletons": 0,
+        "bones": 0,
+        "transformNodes": 1,
+        "animations": 0,
+        "materials": 3,
+        "textures": 2
+      },
+      "cloakMeshesAfter": 0,
+      "hatMeshesAfter": 0
+    }
+  },
+  "consoleErrors": [],
+  "consoleWarnings": [],
+  "pageErrors": [],
+  "timings": {
+    "loadWallMs": 905,
+    "modelLoadMs": 786.7
+  },
+  "finishedAt": "2026-12-21T02:11:27.946Z",
+  "summary": {
+    "total": 121,
+    "passed": 121,
+    "failed": 0,
+    "ok": true
+  }
+}

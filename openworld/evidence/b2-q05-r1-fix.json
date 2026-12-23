@@ -1,0 +1,506 @@
+{
+  "schemaVersion": "b2-q05-r1-fix-1",
+  "task": "task-45",
+  "date": "2026-12-19",
+  "title": "Q05-R1 stairs guardrail band clip — 360 candidates, 10 trimmed, 0 dropped",
+  "worldBefore": {
+    "contentHash": "0ec51dc66d802414",
+    "stagedSha256": "7cf03412c4054c1664c37bedb571f452d1c042e3fa95ef40e822c2490047d41e",
+    "collisionBytes": 1525444
+  },
+  "worldAfter": {
+    "contentHash": "9459335dd5ce9a7b",
+    "stagedSha256": "e80bc90701652e8ac0698ae52aaba105cdc4629691fb5747dacc74b08bb6e1b5",
+    "collisionBytes": 1525988
+  },
+  "files": [
+    "scripts/collision-proxy-bake.mjs",
+    "world-src/collision-design/stairs-guardrail.json",
+    "world-src/decisions/b2-collision.json",
+    "public/data/collision/stairs-*.collider-proxy.json",
+    "public/data/world.v2.b2.json",
+    "evidence/*",
+    "docs/plans/B2-qa-status.md",
+    "tests/unit/b2CollisionAdoption.test.mjs"
+  ],
+  "change": {
+    "rule": "For each legacy candidate box (unchanged centre/yaw/halfExtents), collect the local-z of every conflicting Q-05 sample, expand each by 0.05 m, and keep the longest sub-interval of [-halfExtents.z, +halfExtents.z] left free; move the box centre along local z to the sub-interval midpoint and set halfExtents.z to its half-length. If no sub-interval >= 0.25 m remains, the candidate is dropped. No lateral displacement; no candidate count change (360 rails).",
+    "criterion": "contract B2-collision-contract section 9.3 Q-05 walk-band sample grid: s step 0.25 m x lambda in [-0.75, -0.5, -0.25, 0, 0.25, 0.5, 0.75], groundY at the same stair ramp; a candidate rail is a conflict when a vertical clearance ray (y0+0.02 -> y0+2.0, probe/RAY_MASK) would hit the box.",
+    "clearanceM": 0.05,
+    "minSpanM": 0.25,
+    "sampleGrid": 17885,
+    "candidates": 360,
+    "clipped": [
+      {
+        "id": "stairs-01:box:guardrail-L-12",
+        "fromHalfExtentZ": 1.880029762,
+        "toHalfExtentZ": 1.664197479,
+        "shiftM": 0.215832283,
+        "conflicts": 2
+      },
+      {
+        "id": "stairs-05:box:guardrail-L-10",
+        "fromHalfExtentZ": 1.618670152,
+        "toHalfExtentZ": 0.63954267,
+        "shiftM": 0.979127482,
+        "conflicts": 5
+      },
+      {
+        "id": "stairs-05:box:guardrail-R-10",
+        "fromHalfExtentZ": 1.618670152,
+        "toHalfExtentZ": 1.128813264,
+        "shiftM": -0.489856888,
+        "conflicts": 5
+      },
+      {
+        "id": "stairs-05:box:guardrail-L-11",
+        "fromHalfExtentZ": 1.667003749,
+        "toHalfExtentZ": 1.312255227,
+        "shiftM": -0.354748522,
+        "conflicts": 7
+      },
+      {
+        "id": "stairs-05:box:guardrail-R-11",
+        "fromHalfExtentZ": 1.667003749,
+        "toHalfExtentZ": 0.487434582,
+        "shiftM": 1.179569167,
+        "conflicts": 9
+      },
+      {
+        "id": "stairs-10:box:guardrail-L-01",
+        "fromHalfExtentZ": 1.342212765,
+        "toHalfExtentZ": 1.143931793,
+        "shiftM": -0.198280972,
+        "conflicts": 2
+      },
+      {
+        "id": "stairs-10:box:guardrail-R-01",
+        "fromHalfExtentZ": 1.342212765,
+        "toHalfExtentZ": 1.102383826,
+        "shiftM": 0.239828939,
+        "conflicts": 2
+      },
+      {
+        "id": "stairs-10:box:guardrail-R-03",
+        "fromHalfExtentZ": 1.54212518,
+        "toHalfExtentZ": 1.217914852,
+        "shiftM": -0.324210328,
+        "conflicts": 3
+      },
+      {
+        "id": "stairs-10:box:guardrail-R-04",
+        "fromHalfExtentZ": 1.592057829,
+        "toHalfExtentZ": 1.231403723,
+        "shiftM": -0.360654106,
+        "conflicts": 2
+      },
+      {
+        "id": "stairs-10:box:guardrail-L-08",
+        "fromHalfExtentZ": 1.467458086,
+        "toHalfExtentZ": 1.442811238,
+        "shiftM": -0.024646848,
+        "conflicts": 1
+      }
+    ],
+    "dropped": 0,
+    "conflictSamples": 38,
+    "ids": [
+      "stairs-01:box:guardrail-L-12",
+      "stairs-05:box:guardrail-L-10",
+      "stairs-05:box:guardrail-R-10",
+      "stairs-05:box:guardrail-L-11",
+      "stairs-05:box:guardrail-R-11",
+      "stairs-10:box:guardrail-L-01",
+      "stairs-10:box:guardrail-R-01",
+      "stairs-10:box:guardrail-R-03",
+      "stairs-10:box:guardrail-R-04",
+      "stairs-10:box:guardrail-L-08"
+    ]
+  },
+  "before": {
+    "q05": {
+      "hits": 768,
+      "bySemantic": {
+        "ground": 762,
+        "solid": 0,
+        "rail": 6,
+        "door": 0,
+        "water": 0,
+        "trigger": 0
+      },
+      "minHeadroomM": 0.0201,
+      "minBlockingHeadroomM": 0.3927,
+      "nonGroundHits": 6
+    },
+    "q09": {
+      "passCount": 9,
+      "fixtures": 90,
+      "stairsAggregate": {
+        "passCount": 0,
+        "upPassCount": 1,
+        "downPassCount": 0,
+        "ticks": 28123,
+        "reasonsHistogram": {
+          "down_grounded_below_0.95": 3,
+          "up_not_reached": 2,
+          "up_stuck": 2,
+          "up_grounded_below_0.95": 1,
+          "down_not_reached": 1,
+          "down_stuck": 1
+        }
+      },
+      "stairsSections": [
+        {
+          "id": "man-shibapan",
+          "up": {
+            "ticks": 6295,
+            "grounded": 0.9936,
+            "reached": true,
+            "stuckAtS": null
+          },
+          "down": {
+            "ticks": 5615,
+            "grounded": 0.1758,
+            "reached": true,
+            "stuckAtS": null
+          }
+        },
+        {
+          "id": "bujinbuman-shibapan",
+          "up": {
+            "ticks": 4061,
+            "grounded": 0.9409,
+            "reached": false,
+            "stuckAtS": 8589
+          },
+          "down": {
+            "ticks": 3915,
+            "grounded": 0.233,
+            "reached": false,
+            "stuckAtS": 8595.25
+          }
+        },
+        {
+          "id": "jin-shibapan",
+          "up": {
+            "ticks": 4337,
+            "grounded": 0.9537,
+            "reached": false,
+            "stuckAtS": 8860.25
+          },
+          "down": {
+            "ticks": 3900,
+            "grounded": 0.1456,
+            "reached": true,
+            "stuckAtS": null
+          }
+        }
+      ]
+    }
+  },
+  "after": {
+    "q05": {
+      "hits": 762,
+      "bySemantic": {
+        "ground": 762,
+        "solid": 0,
+        "rail": 0,
+        "door": 0,
+        "water": 0,
+        "trigger": 0
+      },
+      "minHeadroomM": 0.0201,
+      "minBlockingHeadroomM": 2,
+      "nonGroundHits": 0,
+      "groundHitClasses": {
+        "sameStation": 9,
+        "localFold": 753,
+        "farGround": 0,
+        "unknown": 0
+      }
+    },
+    "q09": {
+      "passCount": 9,
+      "fixtures": 90,
+      "stairsAggregate": {
+        "passCount": 0,
+        "upPassCount": 1,
+        "downPassCount": 0,
+        "ticks": 30939,
+        "reasonsHistogram": {
+          "down_grounded_below_0.95": 3,
+          "up_not_reached": 2,
+          "up_stuck": 2,
+          "up_grounded_below_0.95": 1
+        }
+      },
+      "stairsSections": [
+        {
+          "id": "man-shibapan",
+          "up": {
+            "ticks": 6295,
+            "grounded": 0.9936,
+            "reached": true,
+            "stuckAtS": null
+          },
+          "down": {
+            "ticks": 5615,
+            "grounded": 0.1758,
+            "reached": true,
+            "stuckAtS": null
+          }
+        },
+        {
+          "id": "bujinbuman-shibapan",
+          "up": {
+            "ticks": 4061,
+            "grounded": 0.9409,
+            "reached": false,
+            "stuckAtS": 8589
+          },
+          "down": {
+            "ticks": 6718,
+            "grounded": 0.1618,
+            "reached": true,
+            "stuckAtS": null
+          }
+        },
+        {
+          "id": "jin-shibapan",
+          "up": {
+            "ticks": 4350,
+            "grounded": 0.9857,
+            "reached": false,
+            "stuckAtS": 8860.5
+          },
+          "down": {
+            "ticks": 3900,
+            "grounded": 0.1477,
+            "reached": true,
+            "stuckAtS": null
+          }
+        }
+      ]
+    },
+    "q04": true,
+    "q07": true,
+    "q06": true,
+    "q08": true,
+    "q10": true,
+    "staticPass": true
+  },
+  "validatorAfter": {
+    "ok": true,
+    "summary": {
+      "routes": 3,
+      "cells": 80,
+      "v1Cells": 80,
+      "nonV1Cells": 0,
+      "documents": 80,
+      "validDocuments": 80,
+      "proxies": 897,
+      "portals": 4,
+      "collisionBytes": 1525988,
+      "semanticCounts": {
+        "ground": 80,
+        "solid": 457,
+        "rail": 360,
+        "door": 0,
+        "water": 0,
+        "trigger": 0
+      },
+      "trimeshProxies": 0,
+      "trimeshTriangles": 0,
+      "errors": 0,
+      "warnings": 0
+    },
+    "worldContentHash": "9459335dd5ce9a7b",
+    "q01": true,
+    "qaSummary": {
+      "q07e": {
+        "scope": "ground ramps with kind === 'stair-ramp'",
+        "exemptStairBoundaryStations": true,
+        "stairRamps": 11,
+        "pairsChecked": 1685,
+        "boundaryPairsExempted": 22,
+        "violations": 0
+      },
+      "q07f": {
+        "scope": "all ground ramps",
+        "pairsChecked": 13685,
+        "maxSlopeDeg": 36.493,
+        "maxSlopeAt": {
+          "cellId": "full-029",
+          "proxyId": "full-029:ramp:route-ground",
+          "station": 5,
+          "ds": 0.449515,
+          "dy": 0.332537
+        },
+        "violations": 0
+      },
+      "boundaryStations": [
+        {
+          "cellId": "stairs-00",
+          "proxyId": "stairs-00:ramp:stair-ramp",
+          "index": 0,
+          "s": 8251.5,
+          "role": "sLo"
+        },
+        {
+          "cellId": "stairs-00",
+          "proxyId": "stairs-00:ramp:stair-ramp",
+          "index": 111,
+          "s": 8313.1,
+          "role": "sHi"
+        },
+        {
+          "cellId": "stairs-01",
+          "proxyId": "stairs-01:ramp:stair-ramp",
+          "index": 0,
+          "s": 8310.7,
+          "role": "sLo"
+        },
+        {
+          "cellId": "stairs-01",
+          "proxyId": "stairs-01:ramp:stair-ramp",
+          "index": 114,
+          "s": 8373.5,
+          "role": "sHi"
+        },
+        {
+          "cellId": "stairs-02",
+          "proxyId": "stairs-02:ramp:stair-ramp",
+          "index": 0,
+          "s": 8371.1,
+          "role": "sLo"
+        },
+        {
+          "cellId": "stairs-02",
+          "proxyId": "stairs-02:ramp:stair-ramp",
+          "index": 114,
+          "s": 8433.9,
+          "role": "sHi"
+        },
+        {
+          "cellId": "stairs-03",
+          "proxyId": "stairs-03:ramp:stair-ramp",
+          "index": 0,
+          "s": 8431.5,
+          "role": "sLo"
+        },
+        {
+          "cellId": "stairs-03",
+          "proxyId": "stairs-03:ramp:stair-ramp",
+          "index": 139,
+          "s": 8494.2,
+          "role": "sHi"
+        },
+        {
+          "cellId": "stairs-04",
+          "proxyId": "stairs-04:ramp:stair-ramp",
+          "index": 0,
+          "s": 8491.8,
+          "role": "sLo"
+        },
+        {
+          "cellId": "stairs-04",
+          "proxyId": "stairs-04:ramp:stair-ramp",
+          "index": 183,
+          "s": 8554.5,
+          "role": "sHi"
+        },
+        {
+          "cellId": "stairs-05",
+          "proxyId": "stairs-05:ramp:stair-ramp",
+          "index": 0,
+          "s": 8552.1,
+          "role": "sLo"
+        },
+        {
+          "cellId": "stairs-05",
+          "proxyId": "stairs-05:ramp:stair-ramp",
+          "index": 183,
+          "s": 8614.8,
+          "role": "sHi"
+        },
+        {
+          "cellId": "stairs-06",
+          "proxyId": "stairs-06:ramp:stair-ramp",
+          "index": 0,
+          "s": 8612.4,
+          "role": "sLo"
+        },
+        {
+          "cellId": "stairs-06",
+          "proxyId": "stairs-06:ramp:stair-ramp",
+          "index": 183,
+          "s": 8675.1,
+          "role": "sHi"
+        },
+        {
+          "cellId": "stairs-07",
+          "proxyId": "stairs-07:ramp:stair-ramp",
+          "index": 0,
+          "s": 8672.7,
+          "role": "sLo"
+        },
+        {
+          "cellId": "stairs-07",
+          "proxyId": "stairs-07:ramp:stair-ramp",
+          "index": 183,
+          "s": 8735.4,
+          "role": "sHi"
+        },
+        {
+          "cellId": "stairs-08",
+          "proxyId": "stairs-08:ramp:stair-ramp",
+          "index": 0,
+          "s": 8733,
+          "role": "sLo"
+        },
+        {
+          "cellId": "stairs-08",
+          "proxyId": "stairs-08:ramp:stair-ramp",
+          "index": 192,
+          "s": 8795.6,
+          "role": "sHi"
+        },
+        {
+          "cellId": "stairs-09",
+          "proxyId": "stairs-09:ramp:stair-ramp",
+          "index": 0,
+          "s": 8793.2,
+          "role": "sLo"
+        },
+        {
+          "cellId": "stairs-09",
+          "proxyId": "stairs-09:ramp:stair-ramp",
+          "index": 192,
+          "s": 8855.7,
+          "role": "sHi"
+        },
+        {
+          "cellId": "stairs-10",
+          "proxyId": "stairs-10:ramp:stair-ramp",
+          "index": 0,
+          "s": 8853.3,
+          "role": "sLo"
+        },
+        {
+          "cellId": "stairs-10",
+          "proxyId": "stairs-10:ramp:stair-ramp",
+          "index": 113,
+          "s": 8890.1,
+          "role": "sHi"
+        }
+      ]
+    }
+  },
+  "control": {
+    "what": "Node Havok control: removed all 360 rail proxies from the stairs docs in memory, re-ran the Q09 bujinbuman-shibapan up walker from s=8471.3 (same PlayerController 60 Hz, same steering).",
+    "result": "still stuck at s=8589, lambda=1.17, feet (x -2208.503, y 1287.407, z -6533.521) — identical position; rails are NOT the remaining blocker.",
+    "groundFold": "Q-05 window 8588.75..8592: ground folds above the band at hitY 1288.88..1289.09 (s=8588.75, lambda=0.25) while the capsule top is 1287.41+1.72=1289.13 -> the upper ground fold blocks the capsule.",
+    "jinUp": "same control for jin-shibapan up from s=8735.6: with all 360 rails removed it still stucks at s=8860.75 (feet -2349.302, 1402.153, -6739.501). Q-05 ground hits in this window exist too (e.g. s=8860.5 lambda 0.5 clearance 0.379, hitY 1402.31)."
+  },
+  "caveat": "Q-05 is still FAIL by the literal contract: 762 ground hits remain (753 localFold + 9 sameStation, farGround 0, minHeadroomM 0.0201). Those are Q05-G1 (ground ramp ribbon switchback self-overlap), NOT addressed by this rail-only task. Q-09 still FAIL 9/90: reverse grounded low (78 seams) and the 2 up-stuck / 1 up-grounded failures remain (ground folds). bujinbuman down now reaches 8471.25 (was stuck 8595.25) and jin down grounded 0.1477 (was 0.1456)."
+}

@@ -1,0 +1,291 @@
+{
+  "schemaVersion": "b4-nav-stage-2",
+  "generatedAt": "2026-12-20T03:46:09.115Z",
+  "stage": "B4 navigation layers staged for ALL routes (full 66 + street 3 + stairs 11 = 80 cells)",
+  "canonical": {
+    "path": "public/data/world.v2.json",
+    "contentHash": "deb17775e7544583",
+    "sha256": "fc28790c7c7573de90b5b729831849bebe4f266263a181c0d785154e8fff376a",
+    "bytes": 459131,
+    "generatedAt": "2026-12-20T03:45:30.689Z",
+    "navigationRoutes": [
+      "street",
+      "stairs",
+      "full"
+    ],
+    "navigationLayers": 80,
+    "requiredLayersByRoute": {
+      "street": [
+        "collision",
+        "navigation"
+      ],
+      "stairs": [
+        "collision",
+        "navigation"
+      ],
+      "full": [
+        "collision",
+        "navigation"
+      ]
+    },
+    "equalsStaged": true
+  },
+  "preNavProjection": {
+    "sourceProjection": "nav-source-v1",
+    "contentHash": "93736f7d09048314",
+    "sha256": "73937873f5496c0b989821b6b29e3342aa46f9eb9ec72e7710be234a7a0034ef",
+    "bytes": 398489,
+    "strippedNavLayers": 80,
+    "strippedRouteMetadata": 3,
+    "note": "nav-free projection of canonical (all routes). Stable across attach/detach of all navigation layers."
+  },
+  "staged": {
+    "path": "public/data/world.v2.b4.json",
+    "contentHash": "deb17775e7544583",
+    "sha256": "fc28790c7c7573de90b5b729831849bebe4f266263a181c0d785154e8fff376a",
+    "bytes": 459131,
+    "generatedAt": "2026-12-20T03:45:30.689Z",
+    "navigationLayers": 80,
+    "requiredLayersByRoute": {
+      "street": [
+        "collision",
+        "navigation"
+      ],
+      "stairs": [
+        "collision",
+        "navigation"
+      ],
+      "full": [
+        "collision",
+        "navigation"
+      ]
+    },
+    "legacyRequiredByRoute": {
+      "street": null,
+      "stairs": null,
+      "full": null
+    }
+  },
+  "navigation": {
+    "format": "nav-cell-v1",
+    "graphFormat": "nav-graph-v1",
+    "routeIds": [
+      "full",
+      "street",
+      "stairs"
+    ],
+    "cells": 80,
+    "nodes": 49665,
+    "edges": 148435,
+    "portals": 77,
+    "portalEdges": 539,
+    "navBytes": 9849570,
+    "routes": [
+      {
+        "routeId": "full",
+        "cells": 66,
+        "nodes": 39126,
+        "edges": 116916,
+        "portals": 65,
+        "portalEdges": 455,
+        "navBytes": 7807659,
+        "manifest": {
+          "url": "generated/nav/manifest.json",
+          "bytes": 91142,
+          "sha256": "7e5c8349596b5e4f",
+          "sha256Full": "7e5c8349596b5e4fbdb940014ad46d2ed5fcf9fc26c39a766ab8821a6c57c25f",
+          "schemaVersion": "nav-graph-v1",
+          "cells": 66,
+          "nodes": 39126,
+          "edges": 117371,
+          "portals": 65,
+          "portalEdges": 455
+        },
+        "requiredLayers": [
+          "collision",
+          "navigation"
+        ]
+      },
+      {
+        "routeId": "street",
+        "cells": 3,
+        "nodes": 738,
+        "edges": 2193,
+        "portals": 2,
+        "portalEdges": 14,
+        "navBytes": 135676,
+        "manifest": {
+          "url": "generated/nav/street/manifest.json",
+          "bytes": 7085,
+          "sha256": "4f2e7d600b47ed89",
+          "sha256Full": "4f2e7d600b47ed89729a22cfc73eb33f4c869e3fc83a1d4923e68df6be35a9d5",
+          "schemaVersion": "nav-graph-v1",
+          "cells": 3,
+          "nodes": 738,
+          "edges": 2207,
+          "portals": 2,
+          "portalEdges": 14
+        },
+        "requiredLayers": [
+          "collision",
+          "navigation"
+        ]
+      },
+      {
+        "routeId": "stairs",
+        "cells": 11,
+        "nodes": 9801,
+        "edges": 29326,
+        "portals": 10,
+        "portalEdges": 70,
+        "navBytes": 1906235,
+        "manifest": {
+          "url": "generated/nav/stairs/manifest.json",
+          "bytes": 17253,
+          "sha256": "7bb371396498071a",
+          "sha256Full": "7bb371396498071ada850ac6031377a5eac3f2b4c2efd4004bc65dbfc7d559e6",
+          "schemaVersion": "nav-graph-v1",
+          "cells": 11,
+          "nodes": 9801,
+          "edges": 29396,
+          "portals": 10,
+          "portalEdges": 70
+        },
+        "requiredLayers": [
+          "collision",
+          "navigation"
+        ]
+      }
+    ],
+    "manifests": {
+      "full": {
+        "url": "generated/nav/manifest.json",
+        "bytes": 91142,
+        "sha256": "7e5c8349596b5e4f",
+        "sha256Full": "7e5c8349596b5e4fbdb940014ad46d2ed5fcf9fc26c39a766ab8821a6c57c25f",
+        "schemaVersion": "nav-graph-v1",
+        "cells": 66,
+        "nodes": 39126,
+        "edges": 117371,
+        "portals": 65,
+        "portalEdges": 455
+      },
+      "street": {
+        "url": "generated/nav/street/manifest.json",
+        "bytes": 7085,
+        "sha256": "4f2e7d600b47ed89",
+        "sha256Full": "4f2e7d600b47ed89729a22cfc73eb33f4c869e3fc83a1d4923e68df6be35a9d5",
+        "schemaVersion": "nav-graph-v1",
+        "cells": 3,
+        "nodes": 738,
+        "edges": 2207,
+        "portals": 2,
+        "portalEdges": 14
+      },
+      "stairs": {
+        "url": "generated/nav/stairs/manifest.json",
+        "bytes": 17253,
+        "sha256": "7bb371396498071a",
+        "sha256Full": "7bb371396498071ada850ac6031377a5eac3f2b4c2efd4004bc65dbfc7d559e6",
+        "schemaVersion": "nav-graph-v1",
+        "cells": 11,
+        "nodes": 9801,
+        "edges": 29396,
+        "portals": 10,
+        "portalEdges": 70
+      }
+    },
+    "sourceProjection": "nav-source-v1",
+    "sourceProjectionSha256": "73937873f5496c0b989821b6b29e3342aa46f9eb9ec72e7710be234a7a0034ef"
+  },
+  "stationSnapshot": {
+    "path": "world-src/route-stations.b4.json",
+    "contentHash": "deb17775e7544583",
+    "stations": 26
+  },
+  "validation": {
+    "report": "evidence/b4-world-validation.json",
+    "contentHash": "deb17775e7544583",
+    "errors": 0,
+    "warnings": 240,
+    "warningsSample": [
+      "route street.street-a: layer gameplay is explicitly null (not delivered yet)",
+      "route street.street-a: layer audio is explicitly null (not delivered yet)",
+      "route street.street-a: layer hlod is explicitly null (not delivered yet)"
+    ],
+    "navigation": {
+      "contract": "nav-graph-v1",
+      "routes": [
+        {
+          "route": "street",
+          "blocks": 3,
+          "nodes": 738,
+          "edges": 2193,
+          "portals": 2,
+          "portalEdges": 14,
+          "edgesByKind": {
+            "along": 729,
+            "lateral": 492,
+            "diagonal": 972,
+            "portal": 14
+          },
+          "manifest": {
+            "url": "generated/nav/street/manifest.json",
+            "bytes": 7085,
+            "sha256": "4f2e7d600b47ed89",
+            "schemaVersion": "nav-graph-v1"
+          }
+        },
+        {
+          "route": "stairs",
+          "blocks": 11,
+          "nodes": 9801,
+          "edges": 29326,
+          "portals": 10,
+          "portalEdges": 70,
+          "edgesByKind": {
+            "along": 9768,
+            "lateral": 6534,
+            "diagonal": 13024,
+            "portal": 70
+          },
+          "manifest": {
+            "url": "generated/nav/stairs/manifest.json",
+            "bytes": 17253,
+            "sha256": "7bb371396498071a",
+            "schemaVersion": "nav-graph-v1"
+          }
+        },
+        {
+          "route": "full",
+          "blocks": 66,
+          "nodes": 39126,
+          "edges": 116916,
+          "portals": 65,
+          "portalEdges": 455,
+          "edgesByKind": {
+            "along": 38928,
+            "lateral": 26084,
+            "diagonal": 51904,
+            "portal": 455
+          },
+          "manifest": {
+            "url": "generated/nav/manifest.json",
+            "bytes": 91142,
+            "sha256": "7e5c8349596b5e4f",
+            "schemaVersion": "nav-graph-v1"
+          }
+        }
+      ]
+    }
+  },
+  "cutover": {
+    "canonicalUntouched": false,
+    "canonicalAlreadyAllRoutes": true,
+    "requires": [
+      "promote world.v2.b4.json -> world.v2.json (+ world.v2.b3.json mirror / route-stations binding)",
+      "B1 evidence re-freeze: ledger hashes, validation report, probes, stations, visual audit, gate report",
+      "re-run B1 probes / walk extras / B3 e2e / check:e2e; update worldDatabase canonical contentHash test"
+    ]
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "schemaVersion": "pano-w38-rebind-7",
+  "task": "task-155",
+  "reboundAt": "2026-12-22T01:09:29.310Z",
+  "status": "provisional — wait for next W49 P1 FINAL (manifestSha16 fix); do NOT bind WIP e9953c3a",
+  "reason": "W49 FINAL 5624209596a5c45c (P0 4-station site-first reconstruction); contentHash 5624 binds e2e.",
+  "world": {
+    "v4ContentHash": "5624209596a5c45c",
+    "unionContentHash": "4c20004713c364c4",
+    "unionManifestSha16": "66eec7ea7828153b",
+    "spatialGraphSha16": "25ab59c4d474125e",
+    "profileSha16": "2ad6f730da7c47ac",
+    "profileBytes": 3712988,
+    "attractionsHash": "d98769c232e3c1de",
+    "worldV2Sha16": "c56941296e983ab3",
+    "worldV3Sha16": "f3af2dcadf187844",
+    "worldV4Sha16": "98b60adc36179822",
+    "attractionsJsonSha16": "5d61152187c64a06",
+    "unionManifestFileSha16": "fe364146292cd96e"
+  },
+  "manifestNote": "world.v4.walkableUnion.manifestSha16=66eec7ea7828153b is stale (acknowledged bug; fixed in WIP e9953c3a where it becomes fe364146292cd96e). Actual union file sha16=fe364146292cd96e (unionManifestFileSha16).",
+  "e2e": {
+    "path": "evidence/pano-w38/footik-e2e.json",
+    "generatedAt": "2026-12-22T01:06:41.983Z",
+    "passed": 40,
+    "failed": 0,
+    "base": "http://127.0.0.1:4180",
+    "sha16": "f34dc8c6170834d6"
+  },
+  "discarded": {
+    "wipWorld": "e9953c3ad1f1eed3",
+    "generatedAt": "2026-12-22T01:08:53.927Z",
+    "passed": 40,
+    "note": "accidental confirmation run landed on W49 P1 WIP; report reverted to 5624-bound first run."
+  },
+  "notes": [
+    "W38 did not modify world/public data.",
+    "W49 P0 4-station shift / union rebake caused no W38 foot IK regression."
+  ]
+}

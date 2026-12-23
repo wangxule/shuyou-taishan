@@ -1,0 +1,306 @@
+{
+  "schemaVersion": "pano-audio-noise-audit-1",
+  "generatedAt": "2026-12-20",
+  "ok": true,
+  "errors": [],
+  "method": "ffmpeg decode mono 44.1kHz f32 → mean 65536-pt Hann PSD; low120 = energy share 20–120 Hz; lowPeak = strongest 20–300 Hz narrow peak prominence over local median (±60 bins); baseline = same audit before audio-v3.",
+  "summary": {
+    "musicLow120PctBefore": 50.4,
+    "musicLow120PctAfter": 10.4,
+    "ambienceLow120PctBefore": 96.1,
+    "ambienceLow120PctAfter": 3.6,
+    "templeLow120PctBefore": 12.9,
+    "templeLow120PctAfter": 1.2,
+    "windLow120PctBefore": 14.6,
+    "windLow120PctAfter": 0.2,
+    "waterfallLow120PctBefore": 42.7,
+    "waterfallLow120PctAfter": 0.6,
+    "thresholds": {
+      "musicLow120PctMax": 5.0,
+      "ambienceLow120PctMax": 2.0,
+      "peakMax": 0.95
+    }
+  },
+  "tracks": [
+    {
+      "rmsDb": -20.5,
+      "low120Pct": 0.3,
+      "centroid": 489,
+      "lowPeakHz": 147,
+      "lowPeakDb": 32.8,
+      "lowPeakSteady": -1.63,
+      "rms": 0.0945,
+      "peak": 0.45,
+      "id": "music:daimiao",
+      "group": "music",
+      "bytes": 1067363,
+      "baseline": {
+        "rmsDb": -20.3,
+        "low120Pct": 5.1,
+        "centroid": 430,
+        "lowPeak": "147Hz:34dB"
+      },
+      "low120ReductionPct": 94.0
+    },
+    {
+      "rmsDb": -19.0,
+      "low120Pct": 1.2,
+      "centroid": 658,
+      "lowPeakHz": 293,
+      "lowPeakDb": 31.5,
+      "lowPeakSteady": -0.21,
+      "rms": 0.1119,
+      "peak": 0.47,
+      "id": "music:hongmen",
+      "group": "music",
+      "bytes": 1200588,
+      "baseline": {
+        "rmsDb": -18.9,
+        "low120Pct": 5.4,
+        "centroid": 576,
+        "lowPeak": "293Hz:31dB"
+      },
+      "low120ReductionPct": 78.0
+    },
+    {
+      "rmsDb": -18.6,
+      "low120Pct": 3.5,
+      "centroid": 523,
+      "lowPeakHz": 147,
+      "lowPeakDb": 29.3,
+      "lowPeakSteady": -1.08,
+      "rms": 0.1172,
+      "peak": 0.62,
+      "id": "music:riguan",
+      "group": "music",
+      "bytes": 1371951,
+      "baseline": {
+        "rmsDb": -18.6,
+        "low120Pct": 13.0,
+        "centroid": 437,
+        "lowPeak": "147Hz:28dB"
+      },
+      "low120ReductionPct": 73.0
+    },
+    {
+      "rmsDb": -19.9,
+      "low120Pct": 0.7,
+      "centroid": 519,
+      "lowPeakHz": 165,
+      "lowPeakDb": 27.5,
+      "lowPeakSteady": -1.68,
+      "rms": 0.1017,
+      "peak": 0.43,
+      "id": "music:shandao",
+      "group": "music",
+      "bytes": 1371951,
+      "baseline": {
+        "rmsDb": -19.9,
+        "low120Pct": 3.1,
+        "centroid": 474,
+        "lowPeak": "165Hz:27dB"
+      },
+      "low120ReductionPct": 77.0
+    },
+    {
+      "rmsDb": -19.8,
+      "low120Pct": 0.8,
+      "centroid": 531,
+      "lowPeakHz": 174,
+      "lowPeakDb": 34.3,
+      "lowPeakSteady": -1.43,
+      "rms": 0.1025,
+      "peak": 0.47,
+      "id": "music:tiandao",
+      "group": "music",
+      "bytes": 1263804,
+      "baseline": {
+        "rmsDb": -19.9,
+        "low120Pct": 2.5,
+        "centroid": 488,
+        "lowPeak": "174Hz:34dB"
+      },
+      "low120ReductionPct": 68.0
+    },
+    {
+      "rmsDb": -19.4,
+      "low120Pct": 3.9,
+      "centroid": 601,
+      "lowPeakHz": 262,
+      "lowPeakDb": 30.5,
+      "lowPeakSteady": -0.34,
+      "rms": 0.1067,
+      "peak": 0.53,
+      "id": "music:yunti",
+      "group": "music",
+      "bytes": 1152522,
+      "baseline": {
+        "rmsDb": -19.2,
+        "low120Pct": 21.3,
+        "centroid": 443,
+        "lowPeak": "262Hz:31dB"
+      },
+      "low120ReductionPct": 82.0
+    },
+    {
+      "rmsDb": -26.8,
+      "low120Pct": 0.0,
+      "centroid": 2514,
+      "lowPeakHz": 57,
+      "lowPeakDb": 10.7,
+      "lowPeakSteady": 0.32,
+      "rms": 0.0457,
+      "peak": 0.65,
+      "id": "ambience:birds",
+      "group": "ambience",
+      "bytes": 672705,
+      "baseline": {
+        "rmsDb": -26.9,
+        "low120Pct": 0.0,
+        "centroid": 2512,
+        "lowPeak": "(noise)"
+      },
+      "low120ReductionPct": null
+    },
+    {
+      "rmsDb": -24.0,
+      "low120Pct": 0.8,
+      "centroid": 5465,
+      "lowPeakHz": 0,
+      "lowPeakDb": 0.0,
+      "lowPeakSteady": 0.0,
+      "rms": 0.063,
+      "peak": 0.54,
+      "id": "ambience:insects",
+      "group": "ambience",
+      "bytes": 685244,
+      "baseline": {
+        "rmsDb": -24.1,
+        "low120Pct": 0.8,
+        "centroid": 5361,
+        "lowPeak": "(noise)"
+      },
+      "low120ReductionPct": 0.0
+    },
+    {
+      "rmsDb": -25.4,
+      "low120Pct": 0.6,
+      "centroid": 559,
+      "lowPeakHz": 166,
+      "lowPeakDb": 7.7,
+      "lowPeakSteady": 0.18,
+      "rms": 0.0535,
+      "peak": 0.25,
+      "id": "ambience:market",
+      "group": "ambience",
+      "bytes": 672705,
+      "baseline": {
+        "rmsDb": -23.5,
+        "low120Pct": 19.3,
+        "centroid": 364,
+        "lowPeak": "81Hz:9dB"
+      },
+      "low120ReductionPct": 97.0
+    },
+    {
+      "rmsDb": -23.4,
+      "low120Pct": 0.1,
+      "centroid": 6081,
+      "lowPeakHz": 0,
+      "lowPeakDb": 0.0,
+      "lowPeakSteady": 0.0,
+      "rms": 0.0676,
+      "peak": 0.32,
+      "id": "ambience:rain",
+      "group": "ambience",
+      "bytes": 541048,
+      "baseline": {
+        "rmsDb": -22.1,
+        "low120Pct": 5.4,
+        "centroid": 4543,
+        "lowPeak": "(noise)"
+      },
+      "low120ReductionPct": 98.0
+    },
+    {
+      "rmsDb": -24.0,
+      "low120Pct": 0.1,
+      "centroid": 1654,
+      "lowPeakHz": 0,
+      "lowPeakDb": 0.0,
+      "lowPeakSteady": 0.0,
+      "rms": 0.0634,
+      "peak": 0.34,
+      "id": "ambience:stream",
+      "group": "ambience",
+      "bytes": 500297,
+      "baseline": {
+        "rmsDb": -22.9,
+        "low120Pct": 0.4,
+        "centroid": 1553,
+        "lowPeak": "(noise)"
+      },
+      "low120ReductionPct": 75.0
+    },
+    {
+      "rmsDb": -26.1,
+      "low120Pct": 1.2,
+      "centroid": 482,
+      "lowPeakHz": 73,
+      "lowPeakDb": 36.7,
+      "lowPeakSteady": -0.49,
+      "rms": 0.0493,
+      "peak": 0.27,
+      "id": "ambience:temple",
+      "group": "ambience",
+      "bytes": 720979,
+      "baseline": {
+        "rmsDb": -24.4,
+        "low120Pct": 12.9,
+        "centroid": 400,
+        "lowPeak": "73Hz:32dB"
+      },
+      "low120ReductionPct": 91.0
+    },
+    {
+      "rmsDb": -21.2,
+      "low120Pct": 0.6,
+      "centroid": 2285,
+      "lowPeakHz": 113,
+      "lowPeakDb": 9.4,
+      "lowPeakSteady": 0.14,
+      "rms": 0.0873,
+      "peak": 0.42,
+      "id": "ambience:waterfall",
+      "group": "ambience",
+      "bytes": 485877,
+      "baseline": {
+        "rmsDb": -19.3,
+        "low120Pct": 42.7,
+        "centroid": 681,
+        "lowPeak": "51Hz:9dB"
+      },
+      "low120ReductionPct": 99.0
+    },
+    {
+      "rmsDb": -20.7,
+      "low120Pct": 0.2,
+      "centroid": 1617,
+      "lowPeakHz": 0,
+      "lowPeakDb": 0.0,
+      "lowPeakSteady": 0.0,
+      "rms": 0.0925,
+      "peak": 0.53,
+      "id": "ambience:wind",
+      "group": "ambience",
+      "bytes": 709067,
+      "baseline": {
+        "rmsDb": -17.5,
+        "low120Pct": 14.6,
+        "centroid": 639,
+        "lowPeak": "(noise)"
+      },
+      "low120ReductionPct": 99.0
+    }
+  ]
+}

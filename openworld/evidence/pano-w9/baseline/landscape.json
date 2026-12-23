@@ -1,0 +1,376 @@
+{
+ "schemaVersion": "taishan-landscape-1",
+ "generatedAt": "2026-12-21T01:07:16.320Z",
+ "generator": "scripts/build-landscape.mjs",
+ "title": "泰山御道 · 远端山体 DEM + 卫星影像背景（只读派生自旧站 terrain/heightmap）",
+ "sources": {
+  "heightmap": {
+   "path": "../public/v2/terrain/heightmap.bin",
+   "bytes": 524288,
+   "sha256": "f1ff560bf2db9a075e3b194c0c20c9a71ea310126bebdf734797bff9d75167dc"
+  },
+  "terrainCorners": {
+   "path": "../public/v2/data/geo/terrain-corners.json",
+   "sha256": "f822dd2c65ea48407a068c4a421fc39ca06d0cc19b7fe03d39812144e393bfeb"
+  },
+  "satelliteHd": {
+   "path": "../public/media/terrain/satellite-hd.jpg",
+   "bytes": 3477174,
+   "sha256": "61fdf952eb8750c8ff7a8d9cdb1aa1cc890ba5938906d8286c3710c7317ec6ff"
+  },
+  "fullProfile": {
+   "path": "public/data/generated/full-profile.json",
+   "bytes": 3701671,
+   "sha256": "e73bd7d488dae4cc200446cfc3368d7e56a1b47891fa09f836c2aad1f4504cef"
+  },
+  "worldV3": {
+   "path": "public/data/world.v3.json",
+   "bytes": 1043803,
+   "sha256": "cab85948f85003e2edae5a3062769281173e6088245cf25acaca6699c4f3103f"
+  }
+ },
+ "route": {
+  "sMin": 0,
+  "sMax": 9887.02,
+  "rows": 22246,
+  "guide": "public/data/generated/full-profile.json"
+ },
+ "terrain": {
+  "schemaVersion": "taishan-terrain-1",
+  "cell": "graded: 30 m dense near route window (both tiers); coarse 350/480 m to full DEM frame; 5 conflict-zone grids at 6 m replace the main grid inside their bboxes",
+  "denseWindow": {
+   "xMin": -2700,
+   "xMax": 350,
+   "zMin": -7300,
+   "zMax": 350
+  },
+  "fullBounds": {
+   "xMin": -12773,
+   "xMax": 10945.43,
+   "zMin": -17280.9,
+   "zMax": 6306.31
+  },
+  "cornersXZ": {
+   "nw": [
+    -12773,
+    -17280.9
+   ],
+   "ne": [
+    10885.53,
+    -17308.87
+   ],
+   "sw": [
+    -12777.28,
+    6306.31
+   ],
+   "se": [
+    10945.43,
+    6278.41
+   ]
+  },
+  "raster": {
+   "width": 512,
+   "height": 512,
+   "bbox": {
+    "latMin": 36.13787472,
+    "latMax": 36.35052701,
+    "lonMin": 116.98242188,
+    "lonMax": 117.24609375
+   }
+  },
+  "blend": {
+   "main": {
+    "radiusFullM": 42,
+    "radiusEndM": 60,
+    "dropM": 1.15
+   },
+   "conflict": {
+    "radiusFullM": 10,
+    "radiusEndM": 60,
+    "dropM": 1.15,
+    "rule": "lowest route branch within radiusFull wins"
+   },
+   "conflictRanges": [
+    [
+     3340,
+     4140
+    ],
+    [
+     5560,
+     5750
+    ],
+    [
+     7050,
+     7460
+    ],
+    [
+     8380,
+     8710
+    ],
+    [
+     8950,
+     9800
+    ]
+   ],
+   "note": "terrain hugs route y - drop inside radiusFull, smoothstep back to raw DEM by radiusEnd; conflict zones pin to the lower branch"
+  },
+  "tiers": {
+   "high": {
+    "file": "terrain-high.json",
+    "cols": 162,
+    "rows": 302,
+    "vertexCount": 85544,
+    "triangleCount": 165670,
+    "heightMin": 120.49,
+    "heightMax": 1532.85,
+    "denseStepM": 30,
+    "coarseStepM": 350,
+    "texture": "satellite-2048.jpg",
+    "zones": [
+     {
+      "id": "cz-0",
+      "s0": 3340,
+      "s1": 4140,
+      "rule": "minY",
+      "bbox": {
+       "x0": -967.500001597147,
+       "x1": -487.50000159714705,
+       "z0": -3530.118,
+       "z1": -2888.118
+      },
+      "cols": 81,
+      "rows": 108,
+      "stepM": 6,
+      "vertexCount": 8748,
+      "triangleCount": 17120
+     },
+     {
+      "id": "cz-1",
+      "s0": 5560,
+      "s1": 5750,
+      "rule": "minY",
+      "bbox": {
+       "x0": -1611.6140002166571,
+       "x1": -1293.6140002166571,
+       "z0": -4827.027000595175,
+       "z1": -4305.027000595175
+      },
+      "cols": 54,
+      "rows": 88,
+      "stepM": 6,
+      "vertexCount": 4752,
+      "triangleCount": 9222
+     },
+     {
+      "id": "cz-2",
+      "s0": 7050,
+      "s1": 7460,
+      "rule": "minY",
+      "bbox": {
+       "x0": -1967.6000000297072,
+       "x1": -1451.6000000297072,
+       "z0": -6070.3300000435,
+       "z1": -5506.3300000435
+      },
+      "cols": 87,
+      "rows": 95,
+      "stepM": 6,
+      "vertexCount": 8265,
+      "triangleCount": 16168
+     },
+     {
+      "id": "cz-3",
+      "s0": 8380,
+      "s1": 8710,
+      "rule": "minY",
+      "bbox": {
+       "x0": -2495.192000443792,
+       "x1": -2069.192000443792,
+       "z0": -6941.054000498985,
+       "z1": -6467.054000498985
+      },
+      "cols": 72,
+      "rows": 80,
+      "stepM": 6,
+      "vertexCount": 5760,
+      "triangleCount": 11218
+     },
+     {
+      "id": "cz-4",
+      "s0": 8950,
+      "s1": 9800,
+      "rule": "minY",
+      "bbox": {
+       "x0": -2230.270994133303,
+       "x1": -1594.2709941333028,
+       "z0": -7077.683000040917,
+       "z1": -6573.683000040917
+      },
+      "cols": 107,
+      "rows": 85,
+      "stepM": 6,
+      "vertexCount": 9095,
+      "triangleCount": 17808
+     }
+    ],
+    "benchCount": 0,
+    "benchVertexCount": 0,
+    "benchTriangleCount": 0
+   },
+   "standard": {
+    "file": "terrain-standard.json",
+    "cols": 146,
+    "rows": 289,
+    "vertexCount": 78814,
+    "triangleCount": 152268,
+    "heightMin": 120.69,
+    "heightMax": 1532.85,
+    "denseStepM": 30,
+    "coarseStepM": 480,
+    "texture": "satellite-1024.jpg",
+    "zones": [
+     {
+      "id": "cz-0",
+      "s0": 3340,
+      "s1": 4140,
+      "rule": "minY",
+      "bbox": {
+       "x0": -967.500001597147,
+       "x1": -487.50000159714705,
+       "z0": -3530.118,
+       "z1": -2888.118
+      },
+      "cols": 81,
+      "rows": 108,
+      "stepM": 6,
+      "vertexCount": 8748,
+      "triangleCount": 17120
+     },
+     {
+      "id": "cz-1",
+      "s0": 5560,
+      "s1": 5750,
+      "rule": "minY",
+      "bbox": {
+       "x0": -1611.6140002166571,
+       "x1": -1293.6140002166571,
+       "z0": -4827.027000595175,
+       "z1": -4305.027000595175
+      },
+      "cols": 54,
+      "rows": 88,
+      "stepM": 6,
+      "vertexCount": 4752,
+      "triangleCount": 9222
+     },
+     {
+      "id": "cz-2",
+      "s0": 7050,
+      "s1": 7460,
+      "rule": "minY",
+      "bbox": {
+       "x0": -1967.6000000297072,
+       "x1": -1451.6000000297072,
+       "z0": -6070.3300000435,
+       "z1": -5506.3300000435
+      },
+      "cols": 87,
+      "rows": 95,
+      "stepM": 6,
+      "vertexCount": 8265,
+      "triangleCount": 16168
+     },
+     {
+      "id": "cz-3",
+      "s0": 8380,
+      "s1": 8710,
+      "rule": "minY",
+      "bbox": {
+       "x0": -2495.192000443792,
+       "x1": -2069.192000443792,
+       "z0": -6941.054000498985,
+       "z1": -6467.054000498985
+      },
+      "cols": 72,
+      "rows": 80,
+      "stepM": 6,
+      "vertexCount": 5760,
+      "triangleCount": 11218
+     },
+     {
+      "id": "cz-4",
+      "s0": 8950,
+      "s1": 9800,
+      "rule": "minY",
+      "bbox": {
+       "x0": -2230.270994133303,
+       "x1": -1594.2709941333028,
+       "z0": -7077.683000040917,
+       "z1": -6573.683000040917
+      },
+      "cols": 107,
+      "rows": 85,
+      "stepM": 6,
+      "vertexCount": 9095,
+      "triangleCount": 17808
+     }
+    ],
+    "benchCount": 0,
+    "benchVertexCount": 0,
+    "benchTriangleCount": 0
+   }
+  },
+  "terrainFusion": {
+   "schemaVersion": "taishan-terrain-fusion-1",
+   "generator": "scripts/terrain-fusion-lib.mjs",
+   "params": {
+    "dropM": 1.15,
+    "transitionM": 24,
+    "erosionMarginM": 0.18,
+    "maxErosionIters": 18,
+    "sampleStepM": 1.6
+   },
+   "benchCount": 0,
+   "benchVertexCount": 0,
+   "benchTriangleCount": 0,
+   "note": "W9 site benches: exact collision-ground grid shifted down dropM; drawn over the DEM by landscapeBackdrop (bench meshes + rock rim). hidden DEM is eroded below the bench; transitionM blend out to natural DEM."
+  },
+  "uv": {
+   "note": "uv.x = us[i]; uv.y = uvV[j] (already 1 - Web-Mercator row fraction, top row = north, matches Babylon invertY=true)"
+  },
+  "farClipM": 10000,
+  "haze": {
+   "whenNoWeatherVisual": true,
+   "fogMode": "EXP2",
+   "density": 0.00028,
+   "color": [
+    0.66,
+    0.71,
+    0.78
+   ]
+  }
+ },
+ "vegetation": {
+  "manifest": "vegetation/manifest.json",
+  "zoneCount": 8,
+  "totals": {
+   "pine": 873,
+   "broadleaf": 473,
+   "cypress": 51,
+   "shrub": 1800,
+   "grass": 3328,
+   "rock": 481,
+   "lantern": 58
+  },
+  "kindNames": [
+   "pine",
+   "broadleaf",
+   "cypress",
+   "shrub",
+   "grass",
+   "rock",
+   "lantern"
+  ],
+  "zoneLengthM": 1235.88
+ }
+}

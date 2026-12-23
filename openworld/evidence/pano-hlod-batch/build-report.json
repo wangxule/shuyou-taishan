@@ -1,0 +1,3604 @@
+{
+  "schemaVersion": "pano-hlod-batch-report-1",
+  "task": "task-103",
+  "generatedAt": "2026-12-20T06:37:41.000Z",
+  "generator": "scripts/pano-hlod-batch.mjs",
+  "budget": {
+    "lod0TrisMax": 200000,
+    "lod1TrisMax": 30000,
+    "hlodTrisMax": 2000,
+    "textureMaxDim": 2048
+  },
+  "plan": {
+    "hlodSource": "lod1 vertex-colour proxy",
+    "hlodCellRule": "scan 0.1,0.2,... first cell with cluster-deduped tris <= 2000",
+    "bixiaciPlan": {
+      "smallPrimMaxTris": 500,
+      "vegetationBark": 0.6,
+      "vegetationLeaf": 0.7,
+      "structureSolid": 1,
+      "connectedTextured": 1,
+      "roofYellow": 0.9,
+      "roofGrey": 0.85,
+      "ratioOverrides": {
+        "paint_teal": 0.5,
+        "paint_blue": 0.5,
+        "roof_bronze": 0.85
+      }
+    },
+    "hlodCellPlan": {
+      "daizongfang": 0.4,
+      "guandimiao": 1.5,
+      "yitianmen": 0.1,
+      "hongmengong": 1.5,
+      "wanxianlou": 0.7,
+      "doumugong": 0.6,
+      "jingshiyu": 0.1,
+      "hutian": 0.3,
+      "huimaling": 1.6,
+      "zhongtianmen": 0.5,
+      "kuaihuosanli": 0.1,
+      "yunbuqiao": 0.6,
+      "wudafusong": 0.5,
+      "wangrensong": 0.1,
+      "chaoyangdong": 2.1,
+      "duisongshan": 0.1,
+      "shibapan": 1.7,
+      "shengxianfang": 0.1,
+      "nantianmen": 1.1,
+      "tianjie": 1.6,
+      "bixiaci": 1.5,
+      "tangmoya": 0.1,
+      "wuyueduzun": 0.7,
+      "yuhuangding": 0.1,
+      "riguanfeng": 0.4
+    }
+  },
+  "stations": [
+    {
+      "id": "daizongfang",
+      "order": 2,
+      "name": "岱宗坊",
+      "previousStatus": "partial",
+      "statusAfter": "ready",
+      "lod0": {
+        "changed": false,
+        "before": {
+          "bytes": 6022976,
+          "triangles": 29818,
+          "sha256": "cc5a71c19531c3ae",
+          "sha256Full": "cc5a71c19531c3aec3ea4e4fece038864acd8816fa5cc291201ca4a81cf25b0b"
+        },
+        "after": {
+          "path": "public/data/landmarks/daizongfang/lod0.glb",
+          "bytes": 6022976,
+          "sha256": "cc5a71c19531c3ae",
+          "sha256Full": "cc5a71c19531c3aec3ea4e4fece038864acd8816fa5cc291201ca4a81cf25b0b"
+        },
+        "triangles": 29818
+      },
+      "hlod": {
+        "file": {
+          "path": "public/data/landmarks/daizongfang/hlod.glb",
+          "bytes": 221308,
+          "sha256": "bd3cad8431c3fb4b",
+          "sha256Full": "bd3cad8431c3fb4ba146f74199f024081a6ee67fff5b924afd5602eb1d178999"
+        },
+        "kind": "hlod-vertex-cluster-massing",
+        "sourceLod": "lod1",
+        "cellM": 0.4,
+        "clusters": 876,
+        "triangles": 1668,
+        "vertices": 5004,
+        "materials": 1,
+        "textures": 0,
+        "vertexColors": true,
+        "materialName": "HLOD_daizongfang_Massing",
+        "bbox": {
+          "min": [
+            -7.005,
+            164.105,
+            -629.475
+          ],
+          "max": [
+            5.425,
+            172.9,
+            -608.56
+          ]
+        },
+        "bboxIn": {
+          "min": [
+            -7.005,
+            164,
+            -629.4855
+          ],
+          "max": [
+            5.425,
+            172.9,
+            -608.56
+          ]
+        },
+        "bboxDelta": [
+          0,
+          0.105,
+          0.0105
+        ],
+        "bboxShrinkPct": [
+          0,
+          1.18,
+          0.05
+        ],
+        "sourceTriangles": 5474,
+        "sourceVertices": 10558,
+        "trianglesBeforeClusterDedupe": 5474,
+        "skippedByClusterDedupe": 3806
+      },
+      "budget": {
+        "actual": {
+          "lod0Triangles": 29818,
+          "lod1Triangles": 5474,
+          "hlodTriangles": 1668,
+          "textureMaxDimension": 1500,
+          "lod0Bytes": 6022976,
+          "lod1Bytes": 447272,
+          "collisionBytes": 6528,
+          "obstacleBoxes": 7,
+          "imageBytes": 4164469,
+          "hlodBytes": 221308
+        },
+        "violations": [],
+        "targets": {
+          "lod0TrisMax": 200000,
+          "lod1TrisMax": 30000,
+          "hlodTrisMax": 2000,
+          "textureMaxDim": 2048
+        }
+      },
+      "timings": {
+        "hlodMs": 20
+      },
+      "texture": {
+        "maxDim": 1500,
+        "imageBytes": 4164469,
+        "count": 48,
+        "over": []
+      },
+      "hlodCellScan": {
+        "cell": 0.4,
+        "tris": 1668,
+        "clusters": 876,
+        "scanStart": 0.1,
+        "step": 0.1
+      },
+      "hlodSource": {
+        "lod": "lod1",
+        "triangles": 5474,
+        "vertices": 10558,
+        "materials": 1,
+        "textures": 0,
+        "vertexColors": true
+      },
+      "manifest": {
+        "path": "world-src/landmarks/daizongfang/manifest.json",
+        "bytes": 13834,
+        "sha256": "73c0ddc187c663d93587e3a3b9259870360fbbeaba5d5f03bcf80514bd86b45e",
+        "originalBackup": "world-src/landmarks/daizongfang/backup/manifest.original.json",
+        "originalSha256": "6c1dfd78ab1ed34c3468896d5d03b537b0dd6fa4af46c778f633f65190af6a2a"
+      },
+      "durationMs": 95
+    },
+    {
+      "id": "guandimiao",
+      "order": 3,
+      "name": "关帝庙",
+      "previousStatus": "partial",
+      "statusAfter": "ready",
+      "lod0": {
+        "changed": false,
+        "before": {
+          "bytes": 13923464,
+          "triangles": 117954,
+          "sha256": "5aa34a23db4c61fe",
+          "sha256Full": "5aa34a23db4c61feb78bb70ee3f6ca1ce74774b101b0df47c4f7205153c9a970"
+        },
+        "after": {
+          "path": "public/data/landmarks/guandimiao/lod0.glb",
+          "bytes": 13923464,
+          "sha256": "5aa34a23db4c61fe",
+          "sha256Full": "5aa34a23db4c61feb78bb70ee3f6ca1ce74774b101b0df47c4f7205153c9a970"
+        },
+        "triangles": 117954
+      },
+      "hlod": {
+        "file": {
+          "path": "public/data/landmarks/guandimiao/hlod.glb",
+          "bytes": 239920,
+          "sha256": "a14d048070ff6500",
+          "sha256Full": "a14d048070ff650043a8401839eca736c206d7777fb7fb046da4156ba6b92f48"
+        },
+        "kind": "hlod-vertex-cluster-massing",
+        "sourceLod": "lod1",
+        "cellM": 1.5,
+        "clusters": 914,
+        "triangles": 1809,
+        "vertices": 5427,
+        "materials": 1,
+        "textures": 0,
+        "vertexColors": true,
+        "materialName": "HLOD_guandimiao_Massing",
+        "bbox": {
+          "min": [
+            -240.3777,
+            228.85,
+            -1601.6
+          ],
+          "max": [
+            -197.42,
+            239.0821,
+            -1550.485
+          ]
+        },
+        "bboxIn": {
+          "min": [
+            -240.71,
+            228.85,
+            -1601.89
+          ],
+          "max": [
+            -197.13,
+            239.44,
+            -1550.46
+          ]
+        },
+        "bboxDelta": [
+          0.3323,
+          0.3579,
+          0.29
+        ],
+        "bboxShrinkPct": [
+          0.76,
+          3.38,
+          0.56
+        ],
+        "sourceTriangles": 27136,
+        "sourceVertices": 53732,
+        "trianglesBeforeClusterDedupe": 27136,
+        "skippedByClusterDedupe": 25327
+      },
+      "budget": {
+        "actual": {
+          "lod0Triangles": 117954,
+          "lod1Triangles": 27136,
+          "hlodTriangles": 1809,
+          "textureMaxDimension": 1024,
+          "lod0Bytes": 13923464,
+          "lod1Bytes": 2261496,
+          "collisionBytes": 19673,
+          "obstacleBoxes": 23,
+          "imageBytes": 5945203,
+          "hlodBytes": 239920
+        },
+        "violations": [],
+        "targets": {
+          "lod0TrisMax": 200000,
+          "lod1TrisMax": 30000,
+          "hlodTrisMax": 2000,
+          "textureMaxDim": 2048
+        }
+      },
+      "timings": {
+        "hlodMs": 26
+      },
+      "texture": {
+        "maxDim": 1024,
+        "imageBytes": 5945203,
+        "count": 71,
+        "over": []
+      },
+      "hlodCellScan": {
+        "cell": 1.5,
+        "tris": 1809,
+        "clusters": 914,
+        "scanStart": 0.1,
+        "step": 0.1
+      },
+      "hlodSource": {
+        "lod": "lod1",
+        "triangles": 27136,
+        "vertices": 53732,
+        "materials": 1,
+        "textures": 0,
+        "vertexColors": true
+      },
+      "manifest": {
+        "path": "world-src/landmarks/guandimiao/manifest.json",
+        "bytes": 14213,
+        "sha256": "a85586eb66d7aa81abff4b138aa604ce7d0c0af835dd07354e15aad1644c1e6b",
+        "originalBackup": "world-src/landmarks/guandimiao/backup/manifest.original.json",
+        "originalSha256": "776343f9dc279660c6ba9fdee9fa03351544ccc3180b29ff349595a81d210cb8"
+      },
+      "durationMs": 352
+    },
+    {
+      "id": "yitianmen",
+      "order": 4,
+      "name": "一天门·孔子登临处",
+      "previousStatus": "partial",
+      "statusAfter": "ready",
+      "lod0": {
+        "changed": false,
+        "before": {
+          "bytes": 5618384,
+          "triangles": 30100,
+          "sha256": "8097286aebd331b7",
+          "sha256Full": "8097286aebd331b7047b3bfa76ed6013409bca943100a6cca97a3dd46ecd0fcf"
+        },
+        "after": {
+          "path": "public/data/landmarks/yitianmen/lod0.glb",
+          "bytes": 5618384,
+          "sha256": "8097286aebd331b7",
+          "sha256Full": "8097286aebd331b7047b3bfa76ed6013409bca943100a6cca97a3dd46ecd0fcf"
+        },
+        "triangles": 30100
+      },
+      "hlod": {
+        "file": {
+          "path": "public/data/landmarks/yitianmen/hlod.glb",
+          "bytes": 89304,
+          "sha256": "067feb1370b74ed0",
+          "sha256Full": "067feb1370b74ed003c999c5082f2af1ba919d11e4147b0fdd0048b943602091"
+        },
+        "kind": "hlod-vertex-cluster-massing",
+        "sourceLod": "lod1",
+        "cellM": 0.1,
+        "clusters": 447,
+        "triangles": 668,
+        "vertices": 2004,
+        "materials": 1,
+        "textures": 0,
+        "vertexColors": true,
+        "materialName": "HLOD_yitianmen_Massing",
+        "bbox": {
+          "min": [
+            -253.7,
+            238.23,
+            -1798.39
+          ],
+          "max": [
+            -240.22,
+            248.24,
+            -1771.17
+          ]
+        },
+        "bboxIn": {
+          "min": [
+            -253.7,
+            238.23,
+            -1798.39
+          ],
+          "max": [
+            -240.22,
+            248.24,
+            -1771.17
+          ]
+        },
+        "bboxDelta": [
+          0,
+          0,
+          0
+        ],
+        "bboxShrinkPct": [
+          0,
+          0,
+          0
+        ],
+        "sourceTriangles": 730,
+        "sourceVertices": 1444,
+        "trianglesBeforeClusterDedupe": 730,
+        "skippedByClusterDedupe": 62
+      },
+      "budget": {
+        "actual": {
+          "lod0Triangles": 30100,
+          "lod1Triangles": 730,
+          "hlodTriangles": 668,
+          "textureMaxDimension": 1100,
+          "lod0Bytes": 5618384,
+          "lod1Bytes": 62240,
+          "collisionBytes": 3238,
+          "obstacleBoxes": 3,
+          "imageBytes": 3761076,
+          "hlodBytes": 89304
+        },
+        "violations": [],
+        "targets": {
+          "lod0TrisMax": 200000,
+          "lod1TrisMax": 30000,
+          "hlodTrisMax": 2000,
+          "textureMaxDim": 2048
+        }
+      },
+      "timings": {
+        "hlodMs": 4
+      },
+      "texture": {
+        "maxDim": 1100,
+        "imageBytes": 3761076,
+        "count": 47,
+        "over": []
+      },
+      "hlodCellScan": {
+        "cell": 0.1,
+        "tris": 668,
+        "clusters": 447,
+        "scanStart": 0.1,
+        "step": 0.1
+      },
+      "hlodSource": {
+        "lod": "lod1",
+        "triangles": 730,
+        "vertices": 1444,
+        "materials": 1,
+        "textures": 0,
+        "vertexColors": true
+      },
+      "manifest": {
+        "path": "world-src/landmarks/yitianmen/manifest.json",
+        "bytes": 15691,
+        "sha256": "7720ff6262be3884c2fab2d48f9c498e02007b616e4c26d2b81178da17f2e32d",
+        "originalBackup": "world-src/landmarks/yitianmen/backup/manifest.original.json",
+        "originalSha256": "427f70d3a4195e85b08acaaefe4a9e5ef172961d5ff0e825e896f6058ec9793c"
+      },
+      "durationMs": 41
+    },
+    {
+      "id": "hongmengong",
+      "order": 5,
+      "name": "红门宫",
+      "previousStatus": "partial",
+      "statusAfter": "ready",
+      "lod0": {
+        "changed": false,
+        "before": {
+          "bytes": 22510576,
+          "triangles": 175170,
+          "sha256": "5c160bb8a073e4c8",
+          "sha256Full": "5c160bb8a073e4c80361dfa9d4c0c593a8ff2534589cdbdbeae1dac419592c56"
+        },
+        "after": {
+          "path": "public/data/landmarks/hongmengong/lod0.glb",
+          "bytes": 22510576,
+          "sha256": "5c160bb8a073e4c8",
+          "sha256Full": "5c160bb8a073e4c80361dfa9d4c0c593a8ff2534589cdbdbeae1dac419592c56"
+        },
+        "triangles": 175170
+      },
+      "hlod": {
+        "file": {
+          "path": "public/data/landmarks/hongmengong/hlod.glb",
+          "bytes": 241376,
+          "sha256": "5e10507a36657d8e",
+          "sha256Full": "5e10507a36657d8e957d96414166c800e229ec690f269d5f636a3368ed69b91e"
+        },
+        "kind": "hlod-vertex-cluster-massing",
+        "sourceLod": "lod1",
+        "cellM": 1.5,
+        "clusters": 956,
+        "triangles": 1820,
+        "vertices": 5460,
+        "materials": 1,
+        "textures": 0,
+        "vertexColors": true,
+        "materialName": "HLOD_hongmengong_Massing",
+        "bbox": {
+          "min": [
+            -302.1837,
+            236.4223,
+            -1810.47
+          ],
+          "max": [
+            -221.45,
+            254.4403,
+            -1725.47
+          ]
+        },
+        "bboxIn": {
+          "min": [
+            -302.1837,
+            236.4223,
+            -1810.47
+          ],
+          "max": [
+            -221.45,
+            254.94,
+            -1725.47
+          ]
+        },
+        "bboxDelta": [
+          0,
+          0.4997,
+          0
+        ],
+        "bboxShrinkPct": [
+          0,
+          2.7,
+          0
+        ],
+        "sourceTriangles": 16304,
+        "sourceVertices": 32006,
+        "trianglesBeforeClusterDedupe": 16304,
+        "skippedByClusterDedupe": 14484
+      },
+      "budget": {
+        "actual": {
+          "lod0Triangles": 175170,
+          "lod1Triangles": 16304,
+          "hlodTriangles": 1820,
+          "textureMaxDimension": 1100,
+          "lod0Bytes": 22510576,
+          "lod1Bytes": 1349384,
+          "collisionBytes": 41135,
+          "obstacleBoxes": 49,
+          "imageBytes": 11347808,
+          "hlodBytes": 241376
+        },
+        "violations": [],
+        "targets": {
+          "lod0TrisMax": 200000,
+          "lod1TrisMax": 30000,
+          "hlodTrisMax": 2000,
+          "textureMaxDim": 2048
+        }
+      },
+      "timings": {
+        "hlodMs": 18
+      },
+      "texture": {
+        "maxDim": 1100,
+        "imageBytes": 11347808,
+        "count": 154,
+        "over": []
+      },
+      "hlodCellScan": {
+        "cell": 1.5,
+        "tris": 1820,
+        "clusters": 956,
+        "scanStart": 0.1,
+        "step": 0.1
+      },
+      "hlodSource": {
+        "lod": "lod1",
+        "triangles": 16304,
+        "vertices": 32006,
+        "materials": 1,
+        "textures": 0,
+        "vertexColors": true
+      },
+      "manifest": {
+        "path": "world-src/landmarks/hongmengong/manifest.json",
+        "bytes": 14847,
+        "sha256": "1720d5553e4c0cb2faf37493f75e555eb66e970b4dd0a4b341331590574948fb",
+        "originalBackup": "world-src/landmarks/hongmengong/backup/manifest.original.json",
+        "originalSha256": "609e0095edd2a9259b6fd7afdab416424e0e05a3be3d5a15dbc276e62921c4e7"
+      },
+      "durationMs": 296
+    },
+    {
+      "id": "wanxianlou",
+      "order": 6,
+      "name": "万仙楼",
+      "previousStatus": "partial",
+      "statusAfter": "ready",
+      "lod0": {
+        "changed": false,
+        "before": {
+          "bytes": 7854736,
+          "triangles": 31756,
+          "sha256": "a80d0d2e021347a4",
+          "sha256Full": "a80d0d2e021347a47f267ded4b2da948f90563e0db3401a4d2c810b0b3d6b78c"
+        },
+        "after": {
+          "path": "public/data/landmarks/wanxianlou/lod0.glb",
+          "bytes": 7854736,
+          "sha256": "a80d0d2e021347a4",
+          "sha256Full": "a80d0d2e021347a47f267ded4b2da948f90563e0db3401a4d2c810b0b3d6b78c"
+        },
+        "triangles": 31756
+      },
+      "hlod": {
+        "file": {
+          "path": "public/data/landmarks/wanxianlou/hlod.glb",
+          "bytes": 258512,
+          "sha256": "0041409a0aeb39ea",
+          "sha256Full": "0041409a0aeb39eab5852db405eec7b3ebfeb95a1dad473f4b8ec7ed21c0fc75"
+        },
+        "kind": "hlod-vertex-cluster-massing",
+        "sourceLod": "lod1",
+        "cellM": 0.7,
+        "clusters": 1243,
+        "triangles": 1950,
+        "vertices": 5850,
+        "materials": 1,
+        "textures": 0,
+        "vertexColors": true,
+        "materialName": "HLOD_wanxianlou_Massing",
+        "bbox": {
+          "min": [
+            -408.542,
+            295,
+            -2160.6899
+          ],
+          "max": [
+            -389.62,
+            306.89,
+            -2127.0901
+          ]
+        },
+        "bboxIn": {
+          "min": [
+            -408.59,
+            294.98,
+            -2160.6899
+          ],
+          "max": [
+            -389.52,
+            306.95,
+            -2127.0901
+          ]
+        },
+        "bboxDelta": [
+          0.1,
+          0.06,
+          0
+        ],
+        "bboxShrinkPct": [
+          0.52,
+          0.5,
+          0
+        ],
+        "sourceTriangles": 11784,
+        "sourceVertices": 23464,
+        "trianglesBeforeClusterDedupe": 11784,
+        "skippedByClusterDedupe": 9834
+      },
+      "budget": {
+        "actual": {
+          "lod0Triangles": 31756,
+          "lod1Triangles": 11784,
+          "hlodTriangles": 1950,
+          "textureMaxDimension": 1024,
+          "lod0Bytes": 7854736,
+          "lod1Bytes": 987624,
+          "collisionBytes": 8175,
+          "obstacleBoxes": 9,
+          "imageBytes": 5766930,
+          "hlodBytes": 258512
+        },
+        "violations": [],
+        "targets": {
+          "lod0TrisMax": 200000,
+          "lod1TrisMax": 30000,
+          "hlodTrisMax": 2000,
+          "textureMaxDim": 2048
+        }
+      },
+      "timings": {
+        "hlodMs": 12
+      },
+      "texture": {
+        "maxDim": 1024,
+        "imageBytes": 5766930,
+        "count": 70,
+        "over": []
+      },
+      "hlodCellScan": {
+        "cell": 0.7,
+        "tris": 1950,
+        "clusters": 1243,
+        "scanStart": 0.1,
+        "step": 0.1
+      },
+      "hlodSource": {
+        "lod": "lod1",
+        "triangles": 11784,
+        "vertices": 23464,
+        "materials": 1,
+        "textures": 0,
+        "vertexColors": true
+      },
+      "manifest": {
+        "path": "world-src/landmarks/wanxianlou/manifest.json",
+        "bytes": 14054,
+        "sha256": "948c3b6c9fd2d9b65dbccde4e023bf780e8fe01253d592cd55559961a55b01e7",
+        "originalBackup": "world-src/landmarks/wanxianlou/backup/manifest.original.json",
+        "originalSha256": "8e20a668a9e59b607d8b69407b1eb75d158bfcf9bf342827795ddfc5e845221f"
+      },
+      "durationMs": 109
+    },
+    {
+      "id": "doumugong",
+      "order": 7,
+      "name": "斗母宫",
+      "previousStatus": "partial",
+      "statusAfter": "ready",
+      "lod0": {
+        "changed": false,
+        "before": {
+          "bytes": 18367504,
+          "triangles": 133050,
+          "sha256": "db3dd449c7c40c7d",
+          "sha256Full": "db3dd449c7c40c7debe31cd011d722eeb7fb4753484559bd5b36d5ce8c700e60"
+        },
+        "after": {
+          "path": "public/data/landmarks/doumugong/lod0.glb",
+          "bytes": 18367504,
+          "sha256": "db3dd449c7c40c7d",
+          "sha256Full": "db3dd449c7c40c7debe31cd011d722eeb7fb4753484559bd5b36d5ce8c700e60"
+        },
+        "triangles": 133050
+      },
+      "hlod": {
+        "file": {
+          "path": "public/data/landmarks/doumugong/hlod.glb",
+          "bytes": 244264,
+          "sha256": "5feff00f26d4179f",
+          "sha256Full": "5feff00f26d4179f81a0124a9abdeb499cb5548839136674025a577b4e80860c"
+        },
+        "kind": "hlod-vertex-cluster-massing",
+        "sourceLod": "lod1",
+        "cellM": 0.6,
+        "clusters": 1345,
+        "triangles": 1842,
+        "vertices": 5526,
+        "materials": 1,
+        "textures": 0,
+        "vertexColors": true,
+        "materialName": "HLOD_doumugong_Massing",
+        "bbox": {
+          "min": [
+            -746.45,
+            375.99,
+            -2975.02
+          ],
+          "max": [
+            -716.0752,
+            390.44,
+            -2871.02
+          ]
+        },
+        "bboxIn": {
+          "min": [
+            -746.47,
+            375.99,
+            -2975.02
+          ],
+          "max": [
+            -716.0752,
+            390.52,
+            -2871.02
+          ]
+        },
+        "bboxDelta": [
+          0.02,
+          0.08,
+          0
+        ],
+        "bboxShrinkPct": [
+          0.07,
+          0.55,
+          0
+        ],
+        "sourceTriangles": 6636,
+        "sourceVertices": 13272,
+        "trianglesBeforeClusterDedupe": 6636,
+        "skippedByClusterDedupe": 4794
+      },
+      "budget": {
+        "actual": {
+          "lod0Triangles": 133050,
+          "lod1Triangles": 6636,
+          "hlodTriangles": 1842,
+          "textureMaxDimension": 1024,
+          "lod0Bytes": 18367504,
+          "lod1Bytes": 558924,
+          "collisionBytes": 86064,
+          "obstacleBoxes": 104,
+          "imageBytes": 9560365,
+          "hlodBytes": 244264
+        },
+        "violations": [],
+        "targets": {
+          "lod0TrisMax": 200000,
+          "lod1TrisMax": 30000,
+          "hlodTrisMax": 2000,
+          "textureMaxDim": 2048
+        }
+      },
+      "timings": {
+        "hlodMs": 11
+      },
+      "texture": {
+        "maxDim": 1024,
+        "imageBytes": 9560365,
+        "count": 72,
+        "over": []
+      },
+      "hlodCellScan": {
+        "cell": 0.6,
+        "tris": 1842,
+        "clusters": 1345,
+        "scanStart": 0.1,
+        "step": 0.1
+      },
+      "hlodSource": {
+        "lod": "lod1",
+        "triangles": 6636,
+        "vertices": 13272,
+        "materials": 1,
+        "textures": 0,
+        "vertexColors": true
+      },
+      "manifest": {
+        "path": "world-src/landmarks/doumugong/manifest.json",
+        "bytes": 14704,
+        "sha256": "69519a7e0f06489a85fef5eb8eb9a749bdd5edd017cea7c5d6cbb3f4a52d9f4c",
+        "originalBackup": "world-src/landmarks/doumugong/backup/manifest.original.json",
+        "originalSha256": "f6c37f489214aeb8eb88b8d92da202a5fdb27beddca2fb4f6cd6e3046567bef8"
+      },
+      "durationMs": 118
+    },
+    {
+      "id": "jingshiyu",
+      "order": 8,
+      "name": "经石峪",
+      "previousStatus": "partial",
+      "statusAfter": "ready",
+      "lod0": {
+        "changed": false,
+        "before": {
+          "bytes": 26708896,
+          "triangles": 77570,
+          "sha256": "20f9b17e1cb85c8d",
+          "sha256Full": "20f9b17e1cb85c8d1080c6aca74223392f6c96b3a0c05cd7b30e0efbbd5039ec"
+        },
+        "after": {
+          "path": "public/data/landmarks/jingshiyu/lod0.glb",
+          "bytes": 26708896,
+          "sha256": "20f9b17e1cb85c8d",
+          "sha256Full": "20f9b17e1cb85c8d1080c6aca74223392f6c96b3a0c05cd7b30e0efbbd5039ec"
+        },
+        "triangles": 77570
+      },
+      "hlod": {
+        "file": {
+          "path": "public/data/landmarks/jingshiyu/hlod.glb",
+          "bytes": 212592,
+          "sha256": "d3ace55b1339c9fb",
+          "sha256Full": "d3ace55b1339c9fbc467c985b0bc15ff3ee9aaef04b5d421c0f725df09765f73"
+        },
+        "kind": "hlod-vertex-cluster-massing",
+        "sourceLod": "lod1",
+        "cellM": 0.1,
+        "clusters": 1096,
+        "triangles": 1602,
+        "vertices": 4806,
+        "materials": 1,
+        "textures": 0,
+        "vertexColors": true,
+        "materialName": "HLOD_jingshiyu_Massing",
+        "bbox": {
+          "min": [
+            -660.0195,
+            450.37,
+            -3398.3201
+          ],
+          "max": [
+            -594.3424,
+            458.8339,
+            -3328.0222
+          ]
+        },
+        "bboxIn": {
+          "min": [
+            -660.0195,
+            450.37,
+            -3398.3201
+          ],
+          "max": [
+            -594.3424,
+            458.8339,
+            -3328.0222
+          ]
+        },
+        "bboxDelta": [
+          0,
+          0,
+          0
+        ],
+        "bboxShrinkPct": [
+          0,
+          0,
+          0
+        ],
+        "sourceTriangles": 1652,
+        "sourceVertices": 3110,
+        "trianglesBeforeClusterDedupe": 1652,
+        "skippedByClusterDedupe": 50
+      },
+      "budget": {
+        "actual": {
+          "lod0Triangles": 77570,
+          "lod1Triangles": 1652,
+          "hlodTriangles": 1602,
+          "textureMaxDimension": 4096,
+          "lod0Bytes": 26708896,
+          "lod1Bytes": 133280,
+          "collisionBytes": 107534,
+          "obstacleBoxes": 130,
+          "imageBytes": 22008299,
+          "hlodBytes": 212592
+        },
+        "violations": [
+          "textureMaxDimension 4096 > 2048"
+        ],
+        "targets": {
+          "lod0TrisMax": 200000,
+          "lod1TrisMax": 30000,
+          "hlodTrisMax": 2000,
+          "textureMaxDim": 2048
+        }
+      },
+      "timings": {
+        "hlodMs": 7
+      },
+      "texture": {
+        "maxDim": 4096,
+        "imageBytes": 22008299,
+        "count": 54,
+        "over": [
+          "inscr_jingshiyu_base 3328x4096"
+        ]
+      },
+      "hlodCellScan": {
+        "cell": 0.1,
+        "tris": 1602,
+        "clusters": 1096,
+        "scanStart": 0.1,
+        "step": 0.1
+      },
+      "hlodSource": {
+        "lod": "lod1",
+        "triangles": 1652,
+        "vertices": 3110,
+        "materials": 1,
+        "textures": 0,
+        "vertexColors": true
+      },
+      "manifest": {
+        "path": "world-src/landmarks/jingshiyu/manifest.json",
+        "bytes": 15133,
+        "sha256": "5620ad00864865ef8c799bac187462d244fb7ccfa653a00012bfe8c6c03c5582",
+        "originalBackup": "world-src/landmarks/jingshiyu/backup/manifest.original.json",
+        "originalSha256": "f9ea9409f395cff1875f6b34c54a90624fa72d28dab65a82d75f049de5d8bcaa"
+      },
+      "durationMs": 83
+    },
+    {
+      "id": "hutian",
+      "order": 9,
+      "name": "壶天阁",
+      "previousStatus": "partial",
+      "statusAfter": "ready",
+      "lod0": {
+        "changed": false,
+        "before": {
+          "bytes": 11673952,
+          "triangles": 42784,
+          "sha256": "da9b6d9c61f76edf",
+          "sha256Full": "da9b6d9c61f76edfbc1384e7c238e03c2a2f8d38d9364e6b71e6268ef2c25722"
+        },
+        "after": {
+          "path": "public/data/landmarks/hutian/lod0.glb",
+          "bytes": 11673952,
+          "sha256": "da9b6d9c61f76edf",
+          "sha256Full": "da9b6d9c61f76edfbc1384e7c238e03c2a2f8d38d9364e6b71e6268ef2c25722"
+        },
+        "triangles": 42784
+      },
+      "hlod": {
+        "file": {
+          "path": "public/data/landmarks/hutian/hlod.glb",
+          "bytes": 261412,
+          "sha256": "79d3f9c51233861a",
+          "sha256Full": "79d3f9c51233861a9e3d62facb050349e1c3693f0e4f133b4b781eb897b7d88c"
+        },
+        "kind": "hlod-vertex-cluster-massing",
+        "sourceLod": "lod1",
+        "cellM": 0.3,
+        "clusters": 1416,
+        "triangles": 1972,
+        "vertices": 5916,
+        "materials": 1,
+        "textures": 0,
+        "vertexColors": true,
+        "materialName": "HLOD_hutian_Massing",
+        "bbox": {
+          "min": [
+            -1417.6528,
+            661.6713,
+            -4424.2241
+          ],
+          "max": [
+            -1386.2305,
+            676.02,
+            -4374.769
+          ]
+        },
+        "bboxIn": {
+          "min": [
+            -1417.6528,
+            661.6713,
+            -4424.2241
+          ],
+          "max": [
+            -1386.2305,
+            676.02,
+            -4374.769
+          ]
+        },
+        "bboxDelta": [
+          0,
+          0,
+          0
+        ],
+        "bboxShrinkPct": [
+          0,
+          0,
+          0
+        ],
+        "sourceTriangles": 3912,
+        "sourceVertices": 7942,
+        "trianglesBeforeClusterDedupe": 3912,
+        "skippedByClusterDedupe": 1940
+      },
+      "budget": {
+        "actual": {
+          "lod0Triangles": 42784,
+          "lod1Triangles": 3912,
+          "hlodTriangles": 1972,
+          "textureMaxDimension": 1280,
+          "lod0Bytes": 11673952,
+          "lod1Bytes": 334328,
+          "collisionBytes": 43949,
+          "obstacleBoxes": 53,
+          "imageBytes": 8887368,
+          "hlodBytes": 261412
+        },
+        "violations": [],
+        "targets": {
+          "lod0TrisMax": 200000,
+          "lod1TrisMax": 30000,
+          "hlodTrisMax": 2000,
+          "textureMaxDim": 2048
+        }
+      },
+      "timings": {
+        "hlodMs": 15
+      },
+      "texture": {
+        "maxDim": 1280,
+        "imageBytes": 8887368,
+        "count": 66,
+        "over": []
+      },
+      "hlodCellScan": {
+        "cell": 0.3,
+        "tris": 1972,
+        "clusters": 1416,
+        "scanStart": 0.1,
+        "step": 0.1
+      },
+      "hlodSource": {
+        "lod": "lod1",
+        "triangles": 3912,
+        "vertices": 7942,
+        "materials": 1,
+        "textures": 0,
+        "vertexColors": true
+      },
+      "manifest": {
+        "path": "world-src/landmarks/hutian/manifest.json",
+        "bytes": 14289,
+        "sha256": "71fadd7f752ad7601e4445fd1ae1c56897af8a01e746ef8b81b67fc984e56f5c",
+        "originalBackup": "world-src/landmarks/hutian/backup/manifest.original.json",
+        "originalSha256": "ee527542cc4a53eb31f25520ca55a6d98bb9001fd82e4505aa18bed4efdd1fd7"
+      },
+      "durationMs": 73
+    },
+    {
+      "id": "huimaling",
+      "order": 10,
+      "name": "回马岭",
+      "previousStatus": "partial",
+      "statusAfter": "ready",
+      "lod0": {
+        "changed": false,
+        "before": {
+          "bytes": 8504228,
+          "triangles": 60090,
+          "sha256": "822ec64d3eca7d3c",
+          "sha256Full": "822ec64d3eca7d3c30582d2cfc17a63ee5090f78402d502a955d243502d2fbc3"
+        },
+        "after": {
+          "path": "public/data/landmarks/huimaling/lod0.glb",
+          "bytes": 8504228,
+          "sha256": "822ec64d3eca7d3c",
+          "sha256Full": "822ec64d3eca7d3c30582d2cfc17a63ee5090f78402d502a955d243502d2fbc3"
+        },
+        "triangles": 60090
+      },
+      "hlod": {
+        "file": {
+          "path": "public/data/landmarks/huimaling/hlod.glb",
+          "bytes": 223940,
+          "sha256": "618d25e1926bcbf8",
+          "sha256Full": "618d25e1926bcbf8eba288c51c5ef66aa2ae50fd3fa3c789900c72a4cccf27ea"
+        },
+        "kind": "hlod-vertex-cluster-massing",
+        "sourceLod": "lod1",
+        "cellM": 1.6,
+        "clusters": 913,
+        "triangles": 1688,
+        "vertices": 5064,
+        "materials": 1,
+        "textures": 0,
+        "vertexColors": true,
+        "materialName": "HLOD_huimaling_Massing",
+        "bbox": {
+          "min": [
+            -1544.781,
+            630.7238,
+            -4551.2803
+          ],
+          "max": [
+            -1489.1277,
+            680.1125,
+            -4468.9478
+          ]
+        },
+        "bboxIn": {
+          "min": [
+            -1546.5405,
+            630.442,
+            -4551.8247
+          ],
+          "max": [
+            -1488.7129,
+            680.1659,
+            -4468.917
+          ]
+        },
+        "bboxDelta": [
+          1.7595,
+          0.2818,
+          0.5444
+        ],
+        "bboxShrinkPct": [
+          3.04,
+          0.57,
+          0.66
+        ],
+        "sourceTriangles": 5798,
+        "sourceVertices": 12630,
+        "trianglesBeforeClusterDedupe": 5798,
+        "skippedByClusterDedupe": 4110
+      },
+      "budget": {
+        "actual": {
+          "lod0Triangles": 60090,
+          "lod1Triangles": 5798,
+          "hlodTriangles": 1688,
+          "textureMaxDimension": 1024,
+          "lod0Bytes": 8504228,
+          "lod1Bytes": 525756,
+          "collisionBytes": 42651,
+          "obstacleBoxes": 51,
+          "imageBytes": 4312139,
+          "hlodBytes": 223940
+        },
+        "violations": [],
+        "targets": {
+          "lod0TrisMax": 200000,
+          "lod1TrisMax": 30000,
+          "hlodTrisMax": 2000,
+          "textureMaxDim": 2048
+        }
+      },
+      "timings": {
+        "hlodMs": 9
+      },
+      "texture": {
+        "maxDim": 1024,
+        "imageBytes": 4312139,
+        "count": 18,
+        "over": []
+      },
+      "hlodCellScan": {
+        "cell": 1.6,
+        "tris": 1688,
+        "clusters": 913,
+        "scanStart": 0.1,
+        "step": 0.1
+      },
+      "hlodSource": {
+        "lod": "lod1",
+        "triangles": 5798,
+        "vertices": 12630,
+        "materials": 1,
+        "textures": 0,
+        "vertexColors": true
+      },
+      "manifest": {
+        "path": "world-src/landmarks/huimaling/manifest.json",
+        "bytes": 14579,
+        "sha256": "ad13a9ccb4a16ff14adc878afcf5c9a0e6eb82e9c997e6925e607a90584874c1",
+        "originalBackup": "world-src/landmarks/huimaling/backup/manifest.original.json",
+        "originalSha256": "131a0d1bc79a1323bcbe1ba76c3b6c3d5fb3be137d26e5923186e572199f9ec5"
+      },
+      "durationMs": 104
+    },
+    {
+      "id": "zhongtianmen",
+      "order": 11,
+      "name": "中天门",
+      "previousStatus": "partial",
+      "statusAfter": "ready",
+      "lod0": {
+        "changed": false,
+        "before": {
+          "bytes": 11448840,
+          "triangles": 87838,
+          "sha256": "d4f737cd05a89d2e",
+          "sha256Full": "d4f737cd05a89d2eb97e493ae3ff681911f3645ad5efd04d50633a3edf29e309"
+        },
+        "after": {
+          "path": "public/data/landmarks/zhongtianmen/lod0.glb",
+          "bytes": 11448840,
+          "sha256": "d4f737cd05a89d2e",
+          "sha256Full": "d4f737cd05a89d2eb97e493ae3ff681911f3645ad5efd04d50633a3edf29e309"
+        },
+        "triangles": 87838
+      },
+      "hlod": {
+        "file": {
+          "path": "public/data/landmarks/zhongtianmen/hlod.glb",
+          "bytes": 254704,
+          "sha256": "7f5bb238f5d57638",
+          "sha256Full": "7f5bb238f5d57638ff2be9e6a787d08017ba6c31579663a1e3cb6ff7c59e9b34"
+        },
+        "kind": "hlod-vertex-cluster-massing",
+        "sourceLod": "lod1",
+        "cellM": 0.5,
+        "clusters": 1476,
+        "triangles": 1921,
+        "vertices": 5763,
+        "materials": 1,
+        "textures": 0,
+        "vertexColors": true,
+        "materialName": "HLOD_zhongtianmen_Massing",
+        "bbox": {
+          "min": [
+            -1486.4551,
+            832.3537,
+            -4977.479
+          ],
+          "max": [
+            -1405.2742,
+            925.0148,
+            -4845.4468
+          ]
+        },
+        "bboxIn": {
+          "min": [
+            -1486.479,
+            832.3537,
+            -4977.4854
+          ],
+          "max": [
+            -1405.2742,
+            925.0148,
+            -4845.4468
+          ]
+        },
+        "bboxDelta": [
+          0.0239,
+          0,
+          0.0064
+        ],
+        "bboxShrinkPct": [
+          0.03,
+          0,
+          0
+        ],
+        "sourceTriangles": 5424,
+        "sourceVertices": 11068,
+        "trianglesBeforeClusterDedupe": 5424,
+        "skippedByClusterDedupe": 3503
+      },
+      "budget": {
+        "actual": {
+          "lod0Triangles": 87838,
+          "lod1Triangles": 5424,
+          "hlodTriangles": 1921,
+          "textureMaxDimension": 1024,
+          "lod0Bytes": 11448840,
+          "lod1Bytes": 465052,
+          "collisionBytes": 64509,
+          "obstacleBoxes": 77,
+          "imageBytes": 4816703,
+          "hlodBytes": 254704
+        },
+        "violations": [],
+        "targets": {
+          "lod0TrisMax": 200000,
+          "lod1TrisMax": 30000,
+          "hlodTrisMax": 2000,
+          "textureMaxDim": 2048
+        }
+      },
+      "timings": {
+        "hlodMs": 15
+      },
+      "texture": {
+        "maxDim": 1024,
+        "imageBytes": 4816703,
+        "count": 19,
+        "over": []
+      },
+      "hlodCellScan": {
+        "cell": 0.5,
+        "tris": 1921,
+        "clusters": 1476,
+        "scanStart": 0.1,
+        "step": 0.1
+      },
+      "hlodSource": {
+        "lod": "lod1",
+        "triangles": 5424,
+        "vertices": 11068,
+        "materials": 1,
+        "textures": 0,
+        "vertexColors": true
+      },
+      "manifest": {
+        "path": "world-src/landmarks/zhongtianmen/manifest.json",
+        "bytes": 15034,
+        "sha256": "127d94424e9a8fa6d91cdda2b7e57787f5c67e9692c89534fc54af9a6134dfbd",
+        "originalBackup": "world-src/landmarks/zhongtianmen/backup/manifest.original.json",
+        "originalSha256": "b559846bd6bbbc9a9fe5a862a523446357a79785a2a9666fc3fa4155585be88b"
+      },
+      "durationMs": 82
+    },
+    {
+      "id": "kuaihuosanli",
+      "order": 12,
+      "name": "快活三里",
+      "previousStatus": "partial",
+      "statusAfter": "ready",
+      "lod0": {
+        "changed": false,
+        "before": {
+          "bytes": 7905764,
+          "triangles": 53174,
+          "sha256": "726111a04da891f3",
+          "sha256Full": "726111a04da891f37dfb5f773589610ba9e9f0ae522c143322a71d9538d01bd6"
+        },
+        "after": {
+          "path": "public/data/landmarks/kuaihuosanli/lod0.glb",
+          "bytes": 7905764,
+          "sha256": "726111a04da891f3",
+          "sha256Full": "726111a04da891f37dfb5f773589610ba9e9f0ae522c143322a71d9538d01bd6"
+        },
+        "triangles": 53174
+      },
+      "hlod": {
+        "file": {
+          "path": "public/data/landmarks/kuaihuosanli/hlod.glb",
+          "bytes": 87976,
+          "sha256": "f440a7ac61f49dca",
+          "sha256Full": "f440a7ac61f49dcab0aa88694220a12511cd506c6c654ae0da6c9161966ca7ef"
+        },
+        "kind": "hlod-vertex-cluster-massing",
+        "sourceLod": "lod1",
+        "cellM": 0.1,
+        "clusters": 658,
+        "triangles": 658,
+        "vertices": 1974,
+        "materials": 1,
+        "textures": 0,
+        "vertexColors": true,
+        "materialName": "HLOD_kuaihuosanli_Massing",
+        "bbox": {
+          "min": [
+            -1535.1069,
+            837.15,
+            -5358.9883
+          ],
+          "max": [
+            -1516.54,
+            847.4938,
+            -5208.5117
+          ]
+        },
+        "bboxIn": {
+          "min": [
+            -1535.1069,
+            837.15,
+            -5358.9883
+          ],
+          "max": [
+            -1516.54,
+            847.4938,
+            -5208.5117
+          ]
+        },
+        "bboxDelta": [
+          0,
+          0,
+          0
+        ],
+        "bboxShrinkPct": [
+          0,
+          0,
+          0
+        ],
+        "sourceTriangles": 668,
+        "sourceVertices": 1340,
+        "trianglesBeforeClusterDedupe": 668,
+        "skippedByClusterDedupe": 10
+      },
+      "budget": {
+        "actual": {
+          "lod0Triangles": 53174,
+          "lod1Triangles": 668,
+          "hlodTriangles": 658,
+          "textureMaxDimension": 1024,
+          "lod0Bytes": 7905764,
+          "lod1Bytes": 57752,
+          "collisionBytes": 161224,
+          "obstacleBoxes": 194,
+          "imageBytes": 4252719,
+          "hlodBytes": 87976
+        },
+        "violations": [],
+        "targets": {
+          "lod0TrisMax": 200000,
+          "lod1TrisMax": 30000,
+          "hlodTrisMax": 2000,
+          "textureMaxDim": 2048
+        }
+      },
+      "timings": {
+        "hlodMs": 4
+      },
+      "texture": {
+        "maxDim": 1024,
+        "imageBytes": 4252719,
+        "count": 16,
+        "over": []
+      },
+      "hlodCellScan": {
+        "cell": 0.1,
+        "tris": 658,
+        "clusters": 658,
+        "scanStart": 0.1,
+        "step": 0.1
+      },
+      "hlodSource": {
+        "lod": "lod1",
+        "triangles": 668,
+        "vertices": 1340,
+        "materials": 1,
+        "textures": 0,
+        "vertexColors": true
+      },
+      "manifest": {
+        "path": "world-src/landmarks/kuaihuosanli/manifest.json",
+        "bytes": 15193,
+        "sha256": "566d4a7078c1c1ccdf07b90ef2a335b81e6196438b30a4dd1f8fbc4eacba5248",
+        "originalBackup": "world-src/landmarks/kuaihuosanli/backup/manifest.original.json",
+        "originalSha256": "fa855158979f3a1fc588850443de4d7efaf866b176cc0fdd8eb2d5045972b0e5"
+      },
+      "durationMs": 33
+    },
+    {
+      "id": "yunbuqiao",
+      "order": 13,
+      "name": "云步桥",
+      "previousStatus": "partial",
+      "statusAfter": "ready",
+      "lod0": {
+        "changed": false,
+        "before": {
+          "bytes": 10111036,
+          "triangles": 60050,
+          "sha256": "d19d3c550891efd8",
+          "sha256Full": "d19d3c550891efd8a279643c5a85ac80bba9c7b38c4bc87745187e4e0f87c6de"
+        },
+        "after": {
+          "path": "public/data/landmarks/yunbuqiao/lod0.glb",
+          "bytes": 10111036,
+          "sha256": "d19d3c550891efd8",
+          "sha256Full": "d19d3c550891efd8a279643c5a85ac80bba9c7b38c4bc87745187e4e0f87c6de"
+        },
+        "triangles": 60050
+      },
+      "hlod": {
+        "file": {
+          "path": "public/data/landmarks/yunbuqiao/hlod.glb",
+          "bytes": 242548,
+          "sha256": "c2896b9d96a8141c",
+          "sha256Full": "c2896b9d96a8141c2c0d66d02e13a83a78130361d63be3aaaf3f68b1d22ede12"
+        },
+        "kind": "hlod-vertex-cluster-massing",
+        "sourceLod": "lod1",
+        "cellM": 0.6,
+        "clusters": 1032,
+        "triangles": 1829,
+        "vertices": 5487,
+        "materials": 1,
+        "textures": 0,
+        "vertexColors": true,
+        "materialName": "HLOD_yunbuqiao_Massing",
+        "bbox": {
+          "min": [
+            -1627.1217,
+            887.35,
+            -5696.2598
+          ],
+          "max": [
+            -1592.4282,
+            898.2,
+            -5645.7598
+          ]
+        },
+        "bboxIn": {
+          "min": [
+            -1627.1217,
+            880.576,
+            -5696.2598
+          ],
+          "max": [
+            -1592.4282,
+            898.2,
+            -5645.7598
+          ]
+        },
+        "bboxDelta": [
+          0,
+          6.774,
+          0
+        ],
+        "bboxShrinkPct": [
+          0,
+          38.44,
+          0
+        ],
+        "sourceTriangles": 2848,
+        "sourceVertices": 6156,
+        "trianglesBeforeClusterDedupe": 2848,
+        "skippedByClusterDedupe": 1019
+      },
+      "budget": {
+        "actual": {
+          "lod0Triangles": 60050,
+          "lod1Triangles": 2848,
+          "hlodTriangles": 1829,
+          "textureMaxDimension": 1024,
+          "lod0Bytes": 10111036,
+          "lod1Bytes": 257284,
+          "collisionBytes": 55009,
+          "obstacleBoxes": 66,
+          "imageBytes": 5734083,
+          "hlodBytes": 242548
+        },
+        "violations": [],
+        "targets": {
+          "lod0TrisMax": 200000,
+          "lod1TrisMax": 30000,
+          "hlodTrisMax": 2000,
+          "textureMaxDim": 2048
+        }
+      },
+      "timings": {
+        "hlodMs": 10
+      },
+      "texture": {
+        "maxDim": 1024,
+        "imageBytes": 5734083,
+        "count": 21,
+        "over": []
+      },
+      "hlodCellScan": {
+        "cell": 0.6,
+        "tris": 1829,
+        "clusters": 1032,
+        "scanStart": 0.1,
+        "step": 0.1
+      },
+      "hlodSource": {
+        "lod": "lod1",
+        "triangles": 2848,
+        "vertices": 6156,
+        "materials": 1,
+        "textures": 0,
+        "vertexColors": true
+      },
+      "manifest": {
+        "path": "world-src/landmarks/yunbuqiao/manifest.json",
+        "bytes": 14646,
+        "sha256": "e5f7c460af56999f01eb089f7f5b52129dfb4156a9a0fd0bdfec1291b6382bfd",
+        "originalBackup": "world-src/landmarks/yunbuqiao/backup/manifest.original.json",
+        "originalSha256": "8e78179d80182eda3ce7c5caee135ce7b238557e8158b3424c5bb3ee09607f66"
+      },
+      "durationMs": 67
+    },
+    {
+      "id": "wudafusong",
+      "order": 14,
+      "name": "五大夫松",
+      "previousStatus": "partial",
+      "statusAfter": "ready",
+      "lod0": {
+        "changed": false,
+        "before": {
+          "bytes": 10384128,
+          "triangles": 75322,
+          "sha256": "fd648a215fca5979",
+          "sha256Full": "fd648a215fca597962fff365a941c9deec7755d55c8de870ece5dab37009caa4"
+        },
+        "after": {
+          "path": "public/data/landmarks/wudafusong/lod0.glb",
+          "bytes": 10384128,
+          "sha256": "fd648a215fca5979",
+          "sha256Full": "fd648a215fca597962fff365a941c9deec7755d55c8de870ece5dab37009caa4"
+        },
+        "triangles": 75322
+      },
+      "hlod": {
+        "file": {
+          "path": "public/data/landmarks/wudafusong/hlod.glb",
+          "bytes": 251004,
+          "sha256": "d0e20b6312b54410",
+          "sha256Full": "d0e20b6312b54410f10b3d5e8651453c5c8fc54822bd1a39a5c9d659e33f2731"
+        },
+        "kind": "hlod-vertex-cluster-massing",
+        "sourceLod": "lod1",
+        "cellM": 0.5,
+        "clusters": 1036,
+        "triangles": 1893,
+        "vertices": 5679,
+        "materials": 1,
+        "textures": 0,
+        "vertexColors": true,
+        "materialName": "HLOD_wudafusong_Massing",
+        "bbox": {
+          "min": [
+            -1642.1979,
+            912.2056,
+            -5727.5161
+          ],
+          "max": [
+            -1606.274,
+            924.18,
+            -5693.9751
+          ]
+        },
+        "bboxIn": {
+          "min": [
+            -1642.1979,
+            912.2056,
+            -5727.5161
+          ],
+          "max": [
+            -1606.274,
+            924.18,
+            -5693.9751
+          ]
+        },
+        "bboxDelta": [
+          0,
+          0,
+          0
+        ],
+        "bboxShrinkPct": [
+          0,
+          0,
+          0
+        ],
+        "sourceTriangles": 3402,
+        "sourceVertices": 7652,
+        "trianglesBeforeClusterDedupe": 3402,
+        "skippedByClusterDedupe": 1509
+      },
+      "budget": {
+        "actual": {
+          "lod0Triangles": 75322,
+          "lod1Triangles": 3402,
+          "hlodTriangles": 1893,
+          "textureMaxDimension": 1024,
+          "lod0Bytes": 10384128,
+          "lod1Bytes": 317796,
+          "collisionBytes": 35397,
+          "obstacleBoxes": 42,
+          "imageBytes": 5071450,
+          "hlodBytes": 251004
+        },
+        "violations": [],
+        "targets": {
+          "lod0TrisMax": 200000,
+          "lod1TrisMax": 30000,
+          "hlodTrisMax": 2000,
+          "textureMaxDim": 2048
+        }
+      },
+      "timings": {
+        "hlodMs": 8
+      },
+      "texture": {
+        "maxDim": 1024,
+        "imageBytes": 5071450,
+        "count": 19,
+        "over": []
+      },
+      "hlodCellScan": {
+        "cell": 0.5,
+        "tris": 1893,
+        "clusters": 1036,
+        "scanStart": 0.1,
+        "step": 0.1
+      },
+      "hlodSource": {
+        "lod": "lod1",
+        "triangles": 3402,
+        "vertices": 7652,
+        "materials": 1,
+        "textures": 0,
+        "vertexColors": true
+      },
+      "manifest": {
+        "path": "world-src/landmarks/wudafusong/manifest.json",
+        "bytes": 14695,
+        "sha256": "ee3baf7441cbe13b751c003b381ce57aae8a7b4861417ec5686fd8c47b28452e",
+        "originalBackup": "world-src/landmarks/wudafusong/backup/manifest.original.json",
+        "originalSha256": "0905ea7cc5d5085cf680a51f3b1bfcc597848a67f3d62fdb11335f5ef48f702f"
+      },
+      "durationMs": 60
+    },
+    {
+      "id": "wangrensong",
+      "order": 15,
+      "name": "望人松",
+      "previousStatus": "partial",
+      "statusAfter": "ready",
+      "lod0": {
+        "changed": false,
+        "before": {
+          "bytes": 5821596,
+          "triangles": 19648,
+          "sha256": "e4564d6cbe10830e",
+          "sha256Full": "e4564d6cbe10830ef2211279f4726001a754a4601e92ff1befd2ebd44344348c"
+        },
+        "after": {
+          "path": "public/data/landmarks/wangrensong/lod0.glb",
+          "bytes": 5821596,
+          "sha256": "e4564d6cbe10830e",
+          "sha256Full": "e4564d6cbe10830ef2211279f4726001a754a4601e92ff1befd2ebd44344348c"
+        },
+        "triangles": 19648
+      },
+      "hlod": {
+        "file": {
+          "path": "public/data/landmarks/wangrensong/hlod.glb",
+          "bytes": 253116,
+          "sha256": "70d70577abc3bfe2",
+          "sha256Full": "70d70577abc3bfe27678133b42a7b831ab57760f98810f52250d3125f61dc337"
+        },
+        "kind": "hlod-vertex-cluster-massing",
+        "sourceLod": "lod1",
+        "cellM": 0.1,
+        "clusters": 1011,
+        "triangles": 1909,
+        "vertices": 5727,
+        "materials": 1,
+        "textures": 0,
+        "vertexColors": true,
+        "materialName": "HLOD_wangrensong_Massing",
+        "bbox": {
+          "min": [
+            -1708.0758,
+            911.1846,
+            -5755.4932
+          ],
+          "max": [
+            -1665.8881,
+            930.1749,
+            -5717.7598
+          ]
+        },
+        "bboxIn": {
+          "min": [
+            -1708.0758,
+            911.1846,
+            -5755.4932
+          ],
+          "max": [
+            -1665.8881,
+            930.1749,
+            -5717.7598
+          ]
+        },
+        "bboxDelta": [
+          0,
+          0,
+          0
+        ],
+        "bboxShrinkPct": [
+          0,
+          0,
+          0
+        ],
+        "sourceTriangles": 2000,
+        "sourceVertices": 4362,
+        "trianglesBeforeClusterDedupe": 2000,
+        "skippedByClusterDedupe": 91
+      },
+      "budget": {
+        "actual": {
+          "lod0Triangles": 19648,
+          "lod1Triangles": 2000,
+          "hlodTriangles": 1909,
+          "textureMaxDimension": 1024,
+          "lod0Bytes": 5821596,
+          "lod1Bytes": 182536,
+          "collisionBytes": 38734,
+          "obstacleBoxes": 46,
+          "imageBytes": 4365670,
+          "hlodBytes": 253116
+        },
+        "violations": [],
+        "targets": {
+          "lod0TrisMax": 200000,
+          "lod1TrisMax": 30000,
+          "hlodTrisMax": 2000,
+          "textureMaxDim": 2048
+        }
+      },
+      "timings": {
+        "hlodMs": 8
+      },
+      "texture": {
+        "maxDim": 1024,
+        "imageBytes": 4365670,
+        "count": 13,
+        "over": []
+      },
+      "hlodCellScan": {
+        "cell": 0.1,
+        "tris": 1909,
+        "clusters": 1011,
+        "scanStart": 0.1,
+        "step": 0.1
+      },
+      "hlodSource": {
+        "lod": "lod1",
+        "triangles": 2000,
+        "vertices": 4362,
+        "materials": 1,
+        "textures": 0,
+        "vertexColors": true
+      },
+      "manifest": {
+        "path": "world-src/landmarks/wangrensong/manifest.json",
+        "bytes": 14718,
+        "sha256": "38f51b727dfd603c97ce98f296e8e9bbdbee9b30031dffeea64e15c07007f0d2",
+        "originalBackup": "world-src/landmarks/wangrensong/backup/manifest.original.json",
+        "originalSha256": "8d230f290c4d9798a41723d98caa7da0aa7473057d90537a1706a2d394ead3ef"
+      },
+      "durationMs": 31
+    },
+    {
+      "id": "chaoyangdong",
+      "order": 16,
+      "name": "朝阳洞",
+      "previousStatus": "partial",
+      "statusAfter": "ready",
+      "lod0": {
+        "changed": false,
+        "before": {
+          "bytes": 11341624,
+          "triangles": 95994,
+          "sha256": "8b6779aeeb51ef1b",
+          "sha256Full": "8b6779aeeb51ef1b8d9c97fdab47dad874d5ad275481c02bafb0e63aa46adffc"
+        },
+        "after": {
+          "path": "public/data/landmarks/chaoyangdong/lod0.glb",
+          "bytes": 11341624,
+          "sha256": "8b6779aeeb51ef1b",
+          "sha256Full": "8b6779aeeb51ef1b8d9c97fdab47dad874d5ad275481c02bafb0e63aa46adffc"
+        },
+        "triangles": 95994
+      },
+      "hlod": {
+        "file": {
+          "path": "public/data/landmarks/chaoyangdong/hlod.glb",
+          "bytes": 208504,
+          "sha256": "f545fb098aacf402",
+          "sha256Full": "f545fb098aacf402d19d0313ee745a990d0d97fe22fd2e5ca12aff20b5a55279"
+        },
+        "kind": "hlod-vertex-cluster-massing",
+        "sourceLod": "lod1",
+        "cellM": 2.1,
+        "clusters": 805,
+        "triangles": 1571,
+        "vertices": 4713,
+        "materials": 1,
+        "textures": 0,
+        "vertexColors": true,
+        "materialName": "HLOD_chaoyangdong_Massing",
+        "bbox": {
+          "min": [
+            -1783.61,
+            997.775,
+            -5771.6299
+          ],
+          "max": [
+            -1731.21,
+            1030.7902,
+            -5724.6299
+          ]
+        },
+        "bboxIn": {
+          "min": [
+            -1784.41,
+            997.55,
+            -5771.6299
+          ],
+          "max": [
+            -1730.41,
+            1030.7974,
+            -5724.6299
+          ]
+        },
+        "bboxDelta": [
+          0.8,
+          0.225,
+          0
+        ],
+        "bboxShrinkPct": [
+          1.48,
+          0.68,
+          0
+        ],
+        "sourceTriangles": 9180,
+        "sourceVertices": 18510,
+        "trianglesBeforeClusterDedupe": 9180,
+        "skippedByClusterDedupe": 7609
+      },
+      "budget": {
+        "actual": {
+          "lod0Triangles": 95994,
+          "lod1Triangles": 9180,
+          "hlodTriangles": 1571,
+          "textureMaxDimension": 1024,
+          "lod0Bytes": 11341624,
+          "lod1Bytes": 778040,
+          "collisionBytes": 33142,
+          "obstacleBoxes": 39,
+          "imageBytes": 4765713,
+          "hlodBytes": 208504
+        },
+        "violations": [],
+        "targets": {
+          "lod0TrisMax": 200000,
+          "lod1TrisMax": 30000,
+          "hlodTrisMax": 2000,
+          "textureMaxDim": 2048
+        }
+      },
+      "timings": {
+        "hlodMs": 11
+      },
+      "texture": {
+        "maxDim": 1024,
+        "imageBytes": 4765713,
+        "count": 18,
+        "over": []
+      },
+      "hlodCellScan": {
+        "cell": 2.1,
+        "tris": 1571,
+        "clusters": 805,
+        "scanStart": 0.1,
+        "step": 0.1
+      },
+      "hlodSource": {
+        "lod": "lod1",
+        "triangles": 9180,
+        "vertices": 18510,
+        "materials": 1,
+        "textures": 0,
+        "vertexColors": true
+      },
+      "manifest": {
+        "path": "world-src/landmarks/chaoyangdong/manifest.json",
+        "bytes": 14890,
+        "sha256": "3a4d8c105ba3420173a70ede50b47f87248c7da0bba37f7589a92acac059d1b1",
+        "originalBackup": "world-src/landmarks/chaoyangdong/backup/manifest.original.json",
+        "originalSha256": "034e15199259e2c0e61156c3cbd41701602d31ae1c9c76738188b5396fcc9e47"
+      },
+      "durationMs": 180
+    },
+    {
+      "id": "duisongshan",
+      "order": 17,
+      "name": "对松山",
+      "previousStatus": "partial",
+      "statusAfter": "ready",
+      "lod0": {
+        "changed": false,
+        "before": {
+          "bytes": 9750420,
+          "triangles": 86834,
+          "sha256": "c88f1ad62bbd6dd5",
+          "sha256Full": "c88f1ad62bbd6dd514acfd86a63234a97a9abc58cc462a6624d65f046c34de76"
+        },
+        "after": {
+          "path": "public/data/landmarks/duisongshan/lod0.glb",
+          "bytes": 9750420,
+          "sha256": "c88f1ad62bbd6dd5",
+          "sha256Full": "c88f1ad62bbd6dd514acfd86a63234a97a9abc58cc462a6624d65f046c34de76"
+        },
+        "triangles": 86834
+      },
+      "hlod": {
+        "file": {
+          "path": "public/data/landmarks/duisongshan/hlod.glb",
+          "bytes": 80976,
+          "sha256": "0fa34fe89583730a",
+          "sha256Full": "0fa34fe89583730a933967d78db62823ef809053f8f673a3bac9f8f322905b58"
+        },
+        "kind": "hlod-vertex-cluster-massing",
+        "sourceLod": "lod1",
+        "cellM": 0.1,
+        "clusters": 350,
+        "triangles": 605,
+        "vertices": 1815,
+        "materials": 1,
+        "textures": 0,
+        "vertexColors": true,
+        "materialName": "HLOD_duisongshan_Massing",
+        "bbox": {
+          "min": [
+            -1925.1846,
+            1114.25,
+            -6165.8154
+          ],
+          "max": [
+            -1844.7223,
+            1174.4967,
+            -6096.1997
+          ]
+        },
+        "bboxIn": {
+          "min": [
+            -1925.1846,
+            1114.25,
+            -6165.8154
+          ],
+          "max": [
+            -1844.7223,
+            1174.4967,
+            -6096.1997
+          ]
+        },
+        "bboxDelta": [
+          0,
+          0,
+          0
+        ],
+        "bboxShrinkPct": [
+          0,
+          0,
+          0
+        ],
+        "sourceTriangles": 644,
+        "sourceVertices": 1466,
+        "trianglesBeforeClusterDedupe": 644,
+        "skippedByClusterDedupe": 39
+      },
+      "budget": {
+        "actual": {
+          "lod0Triangles": 86834,
+          "lod1Triangles": 644,
+          "hlodTriangles": 605,
+          "textureMaxDimension": 1024,
+          "lod0Bytes": 9750420,
+          "lod1Bytes": 61996,
+          "collisionBytes": 216689,
+          "obstacleBoxes": 261,
+          "imageBytes": 3486669,
+          "hlodBytes": 80976
+        },
+        "violations": [],
+        "targets": {
+          "lod0TrisMax": 200000,
+          "lod1TrisMax": 30000,
+          "hlodTrisMax": 2000,
+          "textureMaxDim": 2048
+        }
+      },
+      "timings": {
+        "hlodMs": 5
+      },
+      "texture": {
+        "maxDim": 1024,
+        "imageBytes": 3486669,
+        "count": 13,
+        "over": []
+      },
+      "hlodCellScan": {
+        "cell": 0.1,
+        "tris": 605,
+        "clusters": 350,
+        "scanStart": 0.1,
+        "step": 0.1
+      },
+      "hlodSource": {
+        "lod": "lod1",
+        "triangles": 644,
+        "vertices": 1466,
+        "materials": 1,
+        "textures": 0,
+        "vertexColors": true
+      },
+      "manifest": {
+        "path": "world-src/landmarks/duisongshan/manifest.json",
+        "bytes": 14873,
+        "sha256": "ec1e2920d0c6591f14b726f23208a937534572eab4dbb58a3ac3d1038bdf2ef6",
+        "originalBackup": "world-src/landmarks/duisongshan/backup/manifest.original.json",
+        "originalSha256": "63c1916affea0fae1031c3c8a9022baf24a1e7ad65ce1ecc8cc0e0f6ea07b1bb"
+      },
+      "durationMs": 44
+    },
+    {
+      "id": "shibapan",
+      "order": 18,
+      "name": "十八盘",
+      "previousStatus": "partial",
+      "statusAfter": "ready",
+      "lod0": {
+        "changed": false,
+        "before": {
+          "bytes": 11026780,
+          "triangles": 114595,
+          "sha256": "b3812a2b5b342b52",
+          "sha256Full": "b3812a2b5b342b526d8348d4ad8f561415776562cdb010ac95d440bd1ad21158"
+        },
+        "after": {
+          "path": "public/data/landmarks/shibapan/lod0.glb",
+          "bytes": 11026780,
+          "sha256": "b3812a2b5b342b52",
+          "sha256Full": "b3812a2b5b342b526d8348d4ad8f561415776562cdb010ac95d440bd1ad21158"
+        },
+        "triangles": 114595
+      },
+      "hlod": {
+        "file": {
+          "path": "public/data/landmarks/shibapan/hlod.glb",
+          "bytes": 261816,
+          "sha256": "59f1405259ecfe1c",
+          "sha256Full": "59f1405259ecfe1c843397c603dc472039d519fb671649af1dd52f47dbd6b582"
+        },
+        "kind": "hlod-vertex-cluster-massing",
+        "sourceLod": "lod1",
+        "cellM": 1.7,
+        "clusters": 1590,
+        "triangles": 1975,
+        "vertices": 5925,
+        "materials": 1,
+        "textures": 0,
+        "vertexColors": true,
+        "materialName": "HLOD_shibapan_Massing",
+        "bbox": {
+          "min": [
+            -2359.0862,
+            1173.9292,
+            -6744.5234
+          ],
+          "max": [
+            -2055.1396,
+            1416.548,
+            -6244.0718
+          ]
+        },
+        "bboxIn": {
+          "min": [
+            -2359.1448,
+            1173.9292,
+            -6744.7534
+          ],
+          "max": [
+            -2055.1157,
+            1416.62,
+            -6244.0718
+          ]
+        },
+        "bboxDelta": [
+          0.0586,
+          0.072,
+          0.23
+        ],
+        "bboxShrinkPct": [
+          0.02,
+          0.03,
+          0.05
+        ],
+        "sourceTriangles": 13680,
+        "sourceVertices": 27360,
+        "trianglesBeforeClusterDedupe": 13680,
+        "skippedByClusterDedupe": 11705
+      },
+      "budget": {
+        "actual": {
+          "lod0Triangles": 114595,
+          "lod1Triangles": 13680,
+          "hlodTriangles": 1975,
+          "textureMaxDimension": 1024,
+          "lod0Bytes": 11026780,
+          "lod1Bytes": 1150584,
+          "collisionBytes": 60793,
+          "obstacleBoxes": 73,
+          "imageBytes": 2628423,
+          "hlodBytes": 261816
+        },
+        "violations": [],
+        "targets": {
+          "lod0TrisMax": 200000,
+          "lod1TrisMax": 30000,
+          "hlodTrisMax": 2000,
+          "textureMaxDim": 2048
+        }
+      },
+      "timings": {
+        "hlodMs": 18
+      },
+      "texture": {
+        "maxDim": 1024,
+        "imageBytes": 2628423,
+        "count": 13,
+        "over": []
+      },
+      "hlodCellScan": {
+        "cell": 1.7,
+        "tris": 1975,
+        "clusters": 1590,
+        "scanStart": 0.1,
+        "step": 0.1
+      },
+      "hlodSource": {
+        "lod": "lod1",
+        "triangles": 13680,
+        "vertices": 27360,
+        "materials": 1,
+        "textures": 0,
+        "vertexColors": true
+      },
+      "manifest": {
+        "path": "world-src/landmarks/shibapan/manifest.json",
+        "bytes": 17857,
+        "sha256": "a11debe63cfb6c83ad7819943eae16933deb0c1932bfca146ed7a8582260a46f",
+        "originalBackup": "world-src/landmarks/shibapan/backup/manifest.original.json",
+        "originalSha256": "f3865facc8297fc7844a9f16908d5da87666dac46945d3d09ebabb1b875e82f0"
+      },
+      "durationMs": 222
+    },
+    {
+      "id": "shengxianfang",
+      "order": 19,
+      "name": "升仙坊",
+      "previousStatus": "partial",
+      "statusAfter": "ready",
+      "lod0": {
+        "changed": false,
+        "before": {
+          "bytes": 5936200,
+          "triangles": 34816,
+          "sha256": "b11c1591fe0bcba5",
+          "sha256Full": "b11c1591fe0bcba5f40759001a6f6cbd55bdb75bb935f2ba670aad01de549303"
+        },
+        "after": {
+          "path": "public/data/landmarks/shengxianfang/lod0.glb",
+          "bytes": 5936200,
+          "sha256": "b11c1591fe0bcba5",
+          "sha256Full": "b11c1591fe0bcba5f40759001a6f6cbd55bdb75bb935f2ba670aad01de549303"
+        },
+        "triangles": 34816
+      },
+      "hlod": {
+        "file": {
+          "path": "public/data/landmarks/shengxianfang/hlod.glb",
+          "bytes": 254440,
+          "sha256": "733911e8ae8a9c08",
+          "sha256Full": "733911e8ae8a9c085736b3e39e8aa159b991996db645b837f32fdd31bf54ae50"
+        },
+        "kind": "hlod-vertex-cluster-massing",
+        "sourceLod": "lod1",
+        "cellM": 0.1,
+        "clusters": 1177,
+        "triangles": 1919,
+        "vertices": 5757,
+        "materials": 1,
+        "textures": 0,
+        "vertexColors": true,
+        "materialName": "HLOD_shengxianfang_Massing",
+        "bbox": {
+          "min": [
+            -2264.77,
+            1335.1801,
+            -6702.7998
+          ],
+          "max": [
+            -2259.6299,
+            1367.8058,
+            -6629.2998
+          ]
+        },
+        "bboxIn": {
+          "min": [
+            -2264.77,
+            1335.1801,
+            -6702.7998
+          ],
+          "max": [
+            -2259.6299,
+            1367.8058,
+            -6629.2998
+          ]
+        },
+        "bboxDelta": [
+          0,
+          0,
+          0
+        ],
+        "bboxShrinkPct": [
+          0,
+          0,
+          0
+        ],
+        "sourceTriangles": 2208,
+        "sourceVertices": 4338,
+        "trianglesBeforeClusterDedupe": 2208,
+        "skippedByClusterDedupe": 289
+      },
+      "budget": {
+        "actual": {
+          "lod0Triangles": 34816,
+          "lod1Triangles": 2208,
+          "hlodTriangles": 1919,
+          "textureMaxDimension": 1024,
+          "lod0Bytes": 5936200,
+          "lod1Bytes": 184180,
+          "collisionBytes": 36562,
+          "obstacleBoxes": 43,
+          "imageBytes": 3677278,
+          "hlodBytes": 254440
+        },
+        "violations": [],
+        "targets": {
+          "lod0TrisMax": 200000,
+          "lod1TrisMax": 30000,
+          "hlodTrisMax": 2000,
+          "textureMaxDim": 2048
+        }
+      },
+      "timings": {
+        "hlodMs": 10
+      },
+      "texture": {
+        "maxDim": 1024,
+        "imageBytes": 3677278,
+        "count": 13,
+        "over": []
+      },
+      "hlodCellScan": {
+        "cell": 0.1,
+        "tris": 1919,
+        "clusters": 1177,
+        "scanStart": 0.1,
+        "step": 0.1
+      },
+      "hlodSource": {
+        "lod": "lod1",
+        "triangles": 2208,
+        "vertices": 4338,
+        "materials": 1,
+        "textures": 0,
+        "vertexColors": true
+      },
+      "manifest": {
+        "path": "world-src/landmarks/shengxianfang/manifest.json",
+        "bytes": 16645,
+        "sha256": "1b2fd851039b494eea5534c8bb2be09b36e714cc60b4059663518f56a58a5e46",
+        "originalBackup": "world-src/landmarks/shengxianfang/backup/manifest.original.json",
+        "originalSha256": "75be4086b29f303f42ba1eaca702da4692986272fba5177b3f12e53a718cf515"
+      },
+      "durationMs": 45
+    },
+    {
+      "id": "nantianmen",
+      "order": 20,
+      "name": "南天门",
+      "previousStatus": "partial",
+      "statusAfter": "ready",
+      "lod0": {
+        "changed": false,
+        "before": {
+          "bytes": 6772188,
+          "triangles": 38501,
+          "sha256": "95a394a2dc5e6195",
+          "sha256Full": "95a394a2dc5e6195d3c13b73ae111f9a22d15ba416e1ed2a1a3ffa7cabb06797"
+        },
+        "after": {
+          "path": "public/data/landmarks/nantianmen/lod0.glb",
+          "bytes": 6772188,
+          "sha256": "95a394a2dc5e6195",
+          "sha256Full": "95a394a2dc5e6195d3c13b73ae111f9a22d15ba416e1ed2a1a3ffa7cabb06797"
+        },
+        "triangles": 38501
+      },
+      "hlod": {
+        "file": {
+          "path": "public/data/landmarks/nantianmen/hlod.glb",
+          "bytes": 250604,
+          "sha256": "b405a4a26c5833fb",
+          "sha256Full": "b405a4a26c5833fb0cb87fdc2ea92d761cebe0441b1084fb0ae2bb47081e1418"
+        },
+        "kind": "hlod-vertex-cluster-massing",
+        "sourceLod": "lod1",
+        "cellM": 1.1,
+        "clusters": 1093,
+        "triangles": 1890,
+        "vertices": 5670,
+        "materials": 1,
+        "textures": 0,
+        "vertexColors": true,
+        "materialName": "HLOD_nantianmen_Massing",
+        "bbox": {
+          "min": [
+            -2376.8213,
+            1402.338,
+            -6776.7002
+          ],
+          "max": [
+            -2342.8,
+            1425.9281,
+            -6710.7002
+          ]
+        },
+        "bboxIn": {
+          "min": [
+            -2377,
+            1402.338,
+            -6776.7002
+          ],
+          "max": [
+            -2342.6499,
+            1426.0585,
+            -6710.7002
+          ]
+        },
+        "bboxDelta": [
+          0.1787,
+          0.1304,
+          0
+        ],
+        "bboxShrinkPct": [
+          0.52,
+          0.55,
+          0
+        ],
+        "sourceTriangles": 5548,
+        "sourceVertices": 11074,
+        "trianglesBeforeClusterDedupe": 5548,
+        "skippedByClusterDedupe": 3658
+      },
+      "budget": {
+        "actual": {
+          "lod0Triangles": 38501,
+          "lod1Triangles": 5548,
+          "hlodTriangles": 1890,
+          "textureMaxDimension": 1024,
+          "lod0Bytes": 6772188,
+          "lod1Bytes": 466736,
+          "collisionBytes": 29675,
+          "obstacleBoxes": 35,
+          "imageBytes": 4156439,
+          "hlodBytes": 250604
+        },
+        "violations": [],
+        "targets": {
+          "lod0TrisMax": 200000,
+          "lod1TrisMax": 30000,
+          "hlodTrisMax": 2000,
+          "textureMaxDim": 2048
+        }
+      },
+      "timings": {
+        "hlodMs": 8
+      },
+      "texture": {
+        "maxDim": 1024,
+        "imageBytes": 4156439,
+        "count": 17,
+        "over": []
+      },
+      "hlodCellScan": {
+        "cell": 1.1,
+        "tris": 1890,
+        "clusters": 1093,
+        "scanStart": 0.1,
+        "step": 0.1
+      },
+      "hlodSource": {
+        "lod": "lod1",
+        "triangles": 5548,
+        "vertices": 11074,
+        "materials": 1,
+        "textures": 0,
+        "vertexColors": true
+      },
+      "manifest": {
+        "path": "world-src/landmarks/nantianmen/manifest.json",
+        "bytes": 16502,
+        "sha256": "cd12c4480a52959aab826293e78987a2a0b53472fb5145e41b1057906d05735a",
+        "originalBackup": "world-src/landmarks/nantianmen/backup/manifest.original.json",
+        "originalSha256": "9fd68599066f04b8000b6ef83f3ce003f0bc9ec9cbe52057beb624ca6bb560f3"
+      },
+      "durationMs": 78
+    },
+    {
+      "id": "tianjie",
+      "order": 21,
+      "name": "天街",
+      "previousStatus": "partial",
+      "statusAfter": "ready",
+      "lod0": {
+        "changed": false,
+        "before": {
+          "bytes": 5444152,
+          "triangles": 65192,
+          "sha256": "215dff099768e6d3",
+          "sha256Full": "215dff099768e6d37b4947505af9673a8facb3c40a6b04ff983bcdbc8c5033d5"
+        },
+        "after": {
+          "path": "public/data/landmarks/tianjie/lod0.glb",
+          "bytes": 5444152,
+          "sha256": "215dff099768e6d3",
+          "sha256Full": "215dff099768e6d37b4947505af9673a8facb3c40a6b04ff983bcdbc8c5033d5"
+        },
+        "triangles": 65192
+      },
+      "hlod": {
+        "file": {
+          "path": "public/data/landmarks/tianjie/hlod.glb",
+          "bytes": 243596,
+          "sha256": "31c219bbfddc88e9",
+          "sha256Full": "31c219bbfddc88e9b566859c09f55bb2a1469fedb7c2447196da4869512f4e2a"
+        },
+        "kind": "hlod-vertex-cluster-massing",
+        "sourceLod": "lod1",
+        "cellM": 1.6,
+        "clusters": 1128,
+        "triangles": 1837,
+        "vertices": 5511,
+        "materials": 1,
+        "textures": 0,
+        "vertexColors": true,
+        "materialName": "HLOD_tianjie_Massing",
+        "bbox": {
+          "min": [
+            -2180.8086,
+            1436.7993,
+            -6759.4087
+          ],
+          "max": [
+            -2063.3835,
+            1465.3702,
+            -6718.2637
+          ]
+        },
+        "bboxIn": {
+          "min": [
+            -2180.8086,
+            1436.7993,
+            -6759.4087
+          ],
+          "max": [
+            -2063.3835,
+            1465.3702,
+            -6718.2637
+          ]
+        },
+        "bboxDelta": [
+          0,
+          0,
+          0
+        ],
+        "bboxShrinkPct": [
+          0,
+          0,
+          0
+        ],
+        "sourceTriangles": 4544,
+        "sourceVertices": 7490,
+        "trianglesBeforeClusterDedupe": 4544,
+        "skippedByClusterDedupe": 2707
+      },
+      "budget": {
+        "actual": {
+          "lod0Triangles": 65192,
+          "lod1Triangles": 4544,
+          "hlodTriangles": 1837,
+          "textureMaxDimension": 512,
+          "lod0Bytes": 5444152,
+          "lod1Bytes": 325652,
+          "collisionBytes": 44177,
+          "obstacleBoxes": 53,
+          "imageBytes": 1697949,
+          "hlodBytes": 243596
+        },
+        "violations": [],
+        "targets": {
+          "lod0TrisMax": 200000,
+          "lod1TrisMax": 30000,
+          "hlodTrisMax": 2000,
+          "textureMaxDim": 2048
+        }
+      },
+      "timings": {
+        "hlodMs": 6
+      },
+      "texture": {
+        "maxDim": 512,
+        "imageBytes": 1697949,
+        "count": 32,
+        "over": []
+      },
+      "hlodCellScan": {
+        "cell": 1.6,
+        "tris": 1837,
+        "clusters": 1128,
+        "scanStart": 0.1,
+        "step": 0.1
+      },
+      "hlodSource": {
+        "lod": "lod1",
+        "triangles": 4544,
+        "vertices": 7490,
+        "materials": 1,
+        "textures": 0,
+        "vertexColors": true
+      },
+      "manifest": {
+        "path": "world-src/landmarks/tianjie/manifest.json",
+        "bytes": 14891,
+        "sha256": "bc29b507403dc2d8637328e8a02399443a41981b3e30c7a348fae124c78c7c59",
+        "originalBackup": "world-src/landmarks/tianjie/backup/manifest.original.json",
+        "originalSha256": "e99ff67ca664d53c375357ad8549344155560137925f5befd6a37a2544006662"
+      },
+      "durationMs": 79
+    },
+    {
+      "id": "bixiaci",
+      "order": 22,
+      "name": "碧霞祠",
+      "previousStatus": "partial",
+      "statusAfter": "ready",
+      "lod0": {
+        "changed": true,
+        "before": {
+          "bytes": 17351400,
+          "triangles": 252554,
+          "sha256": "82b692d18c52849c",
+          "sha256Full": "82b692d18c52849ce3ac9ff3009b82ae949f04249bf384fb5d250fab2540a82f"
+        },
+        "after": {
+          "path": "public/data/landmarks/bixiaci/lod0.glb",
+          "bytes": 13099532,
+          "sha256": "18f74dd2568111ac",
+          "sha256Full": "18f74dd2568111ac307e4452d452ba3a8e43f74bd5be4f8838e650596f491d93"
+        },
+        "triangles": 196340,
+        "vertices": 246237,
+        "prims": 68,
+        "weldedPrims": 7,
+        "protectedPrims": 54,
+        "protectedTris": 99158,
+        "nodes": 6,
+        "materials": 38,
+        "textures": 59,
+        "bbox": {
+          "min": [
+            -1992.64,
+            1475.9989,
+            -6809.4702
+          ],
+          "max": [
+            -1882.64,
+            1491.9,
+            -6692.4702
+          ]
+        },
+        "perNode": {
+          "Ground_碧霞祠": {
+            "trisIn": 148,
+            "trisOut": 148,
+            "ratio": 1
+          },
+          "Structure_碧霞祠_中轴": {
+            "trisIn": 177330,
+            "trisOut": 147472,
+            "ratio": 0.8316
+          },
+          "Structure_碧霞祠_配殿东": {
+            "trisIn": 16486,
+            "trisOut": 10738,
+            "ratio": 0.6513
+          },
+          "Structure_碧霞祠_配殿西": {
+            "trisIn": 16486,
+            "trisOut": 10738,
+            "ratio": 0.6513
+          },
+          "Structure_碧霞祠_院墙": {
+            "trisIn": 4956,
+            "trisOut": 4372,
+            "ratio": 0.8822
+          },
+          "Vegetation_碧霞祠": {
+            "trisIn": 37148,
+            "trisOut": 22872,
+            "ratio": 0.6157
+          }
+        },
+        "perMaterial": {
+          "stone_paving": {
+            "in": 2,
+            "out": 2
+          },
+          "grass": {
+            "in": 2,
+            "out": 2
+          },
+          "stone_plain": {
+            "in": 8908,
+            "out": 8908
+          },
+          "wall_red": {
+            "in": 676,
+            "out": 676
+          },
+          "roof_grey": {
+            "in": 26092,
+            "out": 22176
+          },
+          "ridge_grey": {
+            "in": 3920,
+            "out": 3920
+          },
+          "wood_dark": {
+            "in": 3360,
+            "out": 3360
+          },
+          "gold": {
+            "in": 39672,
+            "out": 39672
+          },
+          "plaque_wandai": {
+            "in": 2,
+            "out": 2
+          },
+          "wood_red": {
+            "in": 5028,
+            "out": 5028
+          },
+          "door_red": {
+            "in": 20,
+            "out": 20
+          },
+          "caihua": {
+            "in": 174,
+            "out": 174
+          },
+          "paint_blue": {
+            "in": 23808,
+            "out": 11904
+          },
+          "paint_teal": {
+            "in": 47616,
+            "out": 23808
+          },
+          "lattice": {
+            "in": 52,
+            "out": 52
+          },
+          "plaque_bixiaci_vertical": {
+            "in": 2,
+            "out": 2
+          },
+          "ridge_yellow": {
+            "in": 2916,
+            "out": 2916
+          },
+          "roof_yellow": {
+            "in": 11088,
+            "out": 9979
+          },
+          "stone_dark": {
+            "in": 48,
+            "out": 48
+          },
+          "roof_bronze": {
+            "in": 8004,
+            "out": 6803
+          },
+          "stone_floor": {
+            "in": 2,
+            "out": 2
+          },
+          "ceiling": {
+            "in": 34,
+            "out": 34
+          },
+          "robe_red": {
+            "in": 8850,
+            "out": 8850
+          },
+          "marble": {
+            "in": 3648,
+            "out": 3648
+          },
+          "skin": {
+            "in": 7464,
+            "out": 7464
+          },
+          "jade_white": {
+            "in": 64,
+            "out": 64
+          },
+          "white": {
+            "in": 712,
+            "out": 712
+          },
+          "black": {
+            "in": 2020,
+            "out": 2020
+          },
+          "jade_green": {
+            "in": 800,
+            "out": 800
+          },
+          "fx_halo": {
+            "in": 2,
+            "out": 2
+          },
+          "fx_aura": {
+            "in": 2,
+            "out": 2
+          },
+          "bronze": {
+            "in": 8688,
+            "out": 8688
+          },
+          "flame_glow": {
+            "in": 80,
+            "out": 80
+          },
+          "robe_gold": {
+            "in": 1648,
+            "out": 1648
+          },
+          "plaque_fusuihaiyu": {
+            "in": 2,
+            "out": 2
+          },
+          "bark": {
+            "in": 32148,
+            "out": 19264
+          },
+          "leaf_pine": {
+            "in": 4640,
+            "out": 3248
+          },
+          "rock_cliff": {
+            "in": 360,
+            "out": 360
+          }
+        },
+        "readback": {
+          "triangles": 196340,
+          "vertices": 246237,
+          "prims": 68,
+          "nodes": 6,
+          "materials": 38,
+          "textures": 59
+        }
+      },
+      "hlod": {
+        "file": {
+          "path": "public/data/landmarks/bixiaci/hlod.glb",
+          "bytes": 240552,
+          "sha256": "a45ff874f3a19827",
+          "sha256Full": "a45ff874f3a198270b9efde123fd504484b83b1e90d94786d0129208a97251f8"
+        },
+        "kind": "hlod-vertex-cluster-massing",
+        "sourceLod": "lod1",
+        "cellM": 1.5,
+        "clusters": 1404,
+        "triangles": 1814,
+        "vertices": 5442,
+        "materials": 1,
+        "textures": 0,
+        "vertexColors": true,
+        "materialName": "HLOD_bixiaci_Massing",
+        "bbox": {
+          "min": [
+            -1959.4039,
+            1477,
+            -6791.7002
+          ],
+          "max": [
+            -1915.9399,
+            1491.3,
+            -6718.1299
+          ]
+        },
+        "bboxIn": {
+          "min": [
+            -1959.5502,
+            1477,
+            -6791.8901
+          ],
+          "max": [
+            -1915.7299,
+            1491.3,
+            -6718.1299
+          ]
+        },
+        "bboxDelta": [
+          0.21,
+          0,
+          0.1899
+        ],
+        "bboxShrinkPct": [
+          0.48,
+          0,
+          0.26
+        ],
+        "sourceTriangles": 18436,
+        "sourceVertices": 24290,
+        "trianglesBeforeClusterDedupe": 18436,
+        "skippedByClusterDedupe": 16622
+      },
+      "budget": {
+        "actual": {
+          "lod0Triangles": 196340,
+          "lod1Triangles": 18436,
+          "hlodTriangles": 1814,
+          "textureMaxDimension": 512,
+          "lod0Bytes": 13099532,
+          "lod1Bytes": 1097156,
+          "collisionBytes": 22075,
+          "obstacleBoxes": 26,
+          "imageBytes": 3398765,
+          "hlodBytes": 240552
+        },
+        "violations": [],
+        "targets": {
+          "lod0TrisMax": 200000,
+          "lod1TrisMax": 30000,
+          "hlodTrisMax": 2000,
+          "textureMaxDim": 2048
+        }
+      },
+      "timings": {
+        "simplifyMs": 298,
+        "hlodMs": 16
+      },
+      "texture": {
+        "maxDim": 512,
+        "imageBytes": 3398765,
+        "count": 59,
+        "over": []
+      },
+      "hlodCellScan": {
+        "cell": 1.5,
+        "tris": 1814,
+        "clusters": 1404,
+        "scanStart": 0.1,
+        "step": 0.1
+      },
+      "hlodSource": {
+        "lod": "lod1",
+        "triangles": 18436,
+        "vertices": 24290,
+        "materials": 1,
+        "textures": 0,
+        "vertexColors": true
+      },
+      "manifest": {
+        "path": "world-src/landmarks/bixiaci/manifest.json",
+        "bytes": 16343,
+        "sha256": "750ab67e1633d0f4596f23c2686674cbdbb3107e65d7e2ea6bd3935e6e39d283",
+        "originalBackup": "world-src/landmarks/bixiaci/backup/manifest.original.json",
+        "originalSha256": "8e5985c3784e979f7fa3404e7c553333a96df53b9f9833bfc66efdffcc2554dc"
+      },
+      "durationMs": 509
+    },
+    {
+      "id": "tangmoya",
+      "order": 23,
+      "name": "唐摩崖",
+      "previousStatus": "partial",
+      "statusAfter": "ready",
+      "lod0": {
+        "changed": false,
+        "before": {
+          "bytes": 5306572,
+          "triangles": 45324,
+          "sha256": "81198201310f1493",
+          "sha256Full": "81198201310f149361f87ab8a42a0361a3fa1d56e52c9ba52141e6087f534720"
+        },
+        "after": {
+          "path": "public/data/landmarks/tangmoya/lod0.glb",
+          "bytes": 5306572,
+          "sha256": "81198201310f1493",
+          "sha256Full": "81198201310f149361f87ab8a42a0361a3fa1d56e52c9ba52141e6087f534720"
+        },
+        "triangles": 45324
+      },
+      "hlod": {
+        "file": {
+          "path": "public/data/landmarks/tangmoya/hlod.glb",
+          "bytes": 211516,
+          "sha256": "0e988f20d652b1d9",
+          "sha256Full": "0e988f20d652b1d9264e5af3148d3cc5564e21249518f2675116eac1fffef99e"
+        },
+        "kind": "hlod-vertex-cluster-massing",
+        "sourceLod": "lod1",
+        "cellM": 0.1,
+        "clusters": 974,
+        "triangles": 1594,
+        "vertices": 4782,
+        "materials": 1,
+        "textures": 0,
+        "vertexColors": true,
+        "materialName": "HLOD_tangmoya_Massing",
+        "bbox": {
+          "min": [
+            -1924.3502,
+            1490,
+            -6813.9839
+          ],
+          "max": [
+            -1875.5303,
+            1509.8041,
+            -6797.3701
+          ]
+        },
+        "bboxIn": {
+          "min": [
+            -1924.3502,
+            1490,
+            -6813.9839
+          ],
+          "max": [
+            -1875.5303,
+            1509.8041,
+            -6797.3701
+          ]
+        },
+        "bboxDelta": [
+          0,
+          0,
+          0
+        ],
+        "bboxShrinkPct": [
+          0,
+          0,
+          0
+        ],
+        "sourceTriangles": 1602,
+        "sourceVertices": 2600,
+        "trianglesBeforeClusterDedupe": 1602,
+        "skippedByClusterDedupe": 8
+      },
+      "budget": {
+        "actual": {
+          "lod0Triangles": 45324,
+          "lod1Triangles": 1602,
+          "hlodTriangles": 1594,
+          "textureMaxDimension": 2552,
+          "lod0Bytes": 5306572,
+          "lod1Bytes": 114300,
+          "collisionBytes": 10640,
+          "obstacleBoxes": 12,
+          "imageBytes": 3645414,
+          "hlodBytes": 211516
+        },
+        "violations": [
+          "textureMaxDimension 2552 > 2048"
+        ],
+        "targets": {
+          "lod0TrisMax": 200000,
+          "lod1TrisMax": 30000,
+          "hlodTrisMax": 2000,
+          "textureMaxDim": 2048
+        }
+      },
+      "timings": {
+        "hlodMs": 7
+      },
+      "texture": {
+        "maxDim": 2552,
+        "imageBytes": 3645414,
+        "count": 29,
+        "over": [
+          "tangmoya_inscription 1024x2552"
+        ]
+      },
+      "hlodCellScan": {
+        "cell": 0.1,
+        "tris": 1594,
+        "clusters": 974,
+        "scanStart": 0.1,
+        "step": 0.1
+      },
+      "hlodSource": {
+        "lod": "lod1",
+        "triangles": 1602,
+        "vertices": 2600,
+        "materials": 1,
+        "textures": 0,
+        "vertexColors": true
+      },
+      "manifest": {
+        "path": "world-src/landmarks/tangmoya/manifest.json",
+        "bytes": 14980,
+        "sha256": "8d3afb0e934c400b8220f934340b8d1d6b6408325cd9ef0dcc6211830f7a3b82",
+        "originalBackup": "world-src/landmarks/tangmoya/backup/manifest.original.json",
+        "originalSha256": "ed3e2a84b55494aadf368b06f8bbe841210042455785a11396f4852414197cdf"
+      },
+      "durationMs": 41
+    },
+    {
+      "id": "wuyueduzun",
+      "order": 24,
+      "name": "五岳独尊",
+      "previousStatus": "partial",
+      "statusAfter": "ready",
+      "lod0": {
+        "changed": false,
+        "before": {
+          "bytes": 6355272,
+          "triangles": 15706,
+          "sha256": "133eda368c843308",
+          "sha256Full": "133eda368c843308a9531367a9e45b8d0796c0c6e57fe3607ded13fe15362f13"
+        },
+        "after": {
+          "path": "public/data/landmarks/wuyueduzun/lod0.glb",
+          "bytes": 6355272,
+          "sha256": "133eda368c843308",
+          "sha256Full": "133eda368c843308a9531367a9e45b8d0796c0c6e57fe3607ded13fe15362f13"
+        },
+        "triangles": 15706
+      },
+      "hlod": {
+        "file": {
+          "path": "public/data/landmarks/wuyueduzun/hlod.glb",
+          "bytes": 218256,
+          "sha256": "b10e99de18f35d4b",
+          "sha256Full": "b10e99de18f35d4b54585aa7c11a7646af8cfd7fdbeeee490b9476f41f90f462"
+        },
+        "kind": "hlod-vertex-cluster-massing",
+        "sourceLod": "lod1",
+        "cellM": 0.7,
+        "clusters": 780,
+        "triangles": 1645,
+        "vertices": 4935,
+        "materials": 1,
+        "textures": 0,
+        "vertexColors": true,
+        "materialName": "HLOD_wuyueduzun_Massing",
+        "bbox": {
+          "min": [
+            -1908.6,
+            1510.45,
+            -6892.2329
+          ],
+          "max": [
+            -1886,
+            1515.58,
+            -6867.3901
+          ]
+        },
+        "bboxIn": {
+          "min": [
+            -1908.6,
+            1510.45,
+            -6892.2329
+          ],
+          "max": [
+            -1886,
+            1515.58,
+            -6867.3901
+          ]
+        },
+        "bboxDelta": [
+          0,
+          0,
+          0
+        ],
+        "bboxShrinkPct": [
+          0,
+          0,
+          0
+        ],
+        "sourceTriangles": 7184,
+        "sourceVertices": 14960,
+        "trianglesBeforeClusterDedupe": 7184,
+        "skippedByClusterDedupe": 5539
+      },
+      "budget": {
+        "actual": {
+          "lod0Triangles": 15706,
+          "lod1Triangles": 7184,
+          "hlodTriangles": 1645,
+          "textureMaxDimension": 2304,
+          "lod0Bytes": 6355272,
+          "lod1Bytes": 626264,
+          "collisionBytes": 19767,
+          "obstacleBoxes": 23,
+          "imageBytes": 5195276,
+          "hlodBytes": 218256
+        },
+        "violations": [
+          "textureMaxDimension 2304 > 2048"
+        ],
+        "targets": {
+          "lod0TrisMax": 200000,
+          "lod1TrisMax": 30000,
+          "hlodTrisMax": 2000,
+          "textureMaxDim": 2048
+        }
+      },
+      "timings": {
+        "hlodMs": 9
+      },
+      "texture": {
+        "maxDim": 2304,
+        "imageBytes": 5195276,
+        "count": 20,
+        "over": [
+          "wuyueduzun_normal 720x2304",
+          "wuyueduzun_base 720x2304"
+        ]
+      },
+      "hlodCellScan": {
+        "cell": 0.7,
+        "tris": 1645,
+        "clusters": 780,
+        "scanStart": 0.1,
+        "step": 0.1
+      },
+      "hlodSource": {
+        "lod": "lod1",
+        "triangles": 7184,
+        "vertices": 14960,
+        "materials": 1,
+        "textures": 0,
+        "vertexColors": true
+      },
+      "manifest": {
+        "path": "world-src/landmarks/wuyueduzun/manifest.json",
+        "bytes": 15078,
+        "sha256": "ab1a279d4929d5ca260b7017076b37546e86350e12a656330d4e3cbdd30b28ff",
+        "originalBackup": "world-src/landmarks/wuyueduzun/backup/manifest.original.json",
+        "originalSha256": "05202fb3e0d42b2d7ebf4e178b1068d2ba7114aa41a20734efc766866f2c6794"
+      },
+      "durationMs": 65
+    },
+    {
+      "id": "yuhuangding",
+      "order": 25,
+      "name": "玉皇顶",
+      "previousStatus": "partial",
+      "statusAfter": "ready",
+      "lod0": {
+        "changed": false,
+        "before": {
+          "bytes": 9339820,
+          "triangles": 42266,
+          "sha256": "980b786af53085c3",
+          "sha256Full": "980b786af53085c319a83e2be75a235470f81a5df21069455ae67971ab8c7c73"
+        },
+        "after": {
+          "path": "public/data/landmarks/yuhuangding/lod0.glb",
+          "bytes": 9339820,
+          "sha256": "980b786af53085c3",
+          "sha256Full": "980b786af53085c319a83e2be75a235470f81a5df21069455ae67971ab8c7c73"
+        },
+        "triangles": 42266
+      },
+      "hlod": {
+        "file": {
+          "path": "public/data/landmarks/yuhuangding/hlod.glb",
+          "bytes": 254164,
+          "sha256": "88db5858ed22df35",
+          "sha256Full": "88db5858ed22df35058fe9288cd3e7abac7fc73818f671b28e24b917a7711fbb"
+        },
+        "kind": "hlod-vertex-cluster-massing",
+        "sourceLod": "lod1",
+        "cellM": 0.1,
+        "clusters": 1218,
+        "triangles": 1917,
+        "vertices": 5751,
+        "materials": 1,
+        "textures": 0,
+        "vertexColors": true,
+        "materialName": "HLOD_yuhuangding_Massing",
+        "bbox": {
+          "min": [
+            -1960.0958,
+            1526.2,
+            -6936.9316
+          ],
+          "max": [
+            -1919.78,
+            1539.093,
+            -6876.75
+          ]
+        },
+        "bboxIn": {
+          "min": [
+            -1960.0958,
+            1526.2,
+            -6936.9316
+          ],
+          "max": [
+            -1919.78,
+            1539.093,
+            -6876.75
+          ]
+        },
+        "bboxDelta": [
+          0,
+          0,
+          0
+        ],
+        "bboxShrinkPct": [
+          0,
+          0,
+          0
+        ],
+        "sourceTriangles": 2206,
+        "sourceVertices": 4510,
+        "trianglesBeforeClusterDedupe": 2206,
+        "skippedByClusterDedupe": 289
+      },
+      "budget": {
+        "actual": {
+          "lod0Triangles": 42266,
+          "lod1Triangles": 2206,
+          "hlodTriangles": 1917,
+          "textureMaxDimension": 1536,
+          "lod0Bytes": 9339820,
+          "lod1Bytes": 190332,
+          "collisionBytes": 52945,
+          "obstacleBoxes": 63,
+          "imageBytes": 6150546,
+          "hlodBytes": 254164
+        },
+        "violations": [],
+        "targets": {
+          "lod0TrisMax": 200000,
+          "lod1TrisMax": 30000,
+          "hlodTrisMax": 2000,
+          "textureMaxDim": 2048
+        }
+      },
+      "timings": {
+        "hlodMs": 12
+      },
+      "texture": {
+        "maxDim": 1536,
+        "imageBytes": 6150546,
+        "count": 40,
+        "over": []
+      },
+      "hlodCellScan": {
+        "cell": 0.1,
+        "tris": 1917,
+        "clusters": 1218,
+        "scanStart": 0.1,
+        "step": 0.1
+      },
+      "hlodSource": {
+        "lod": "lod1",
+        "triangles": 2206,
+        "vertices": 4510,
+        "materials": 1,
+        "textures": 0,
+        "vertexColors": true
+      },
+      "manifest": {
+        "path": "world-src/landmarks/yuhuangding/manifest.json",
+        "bytes": 14717,
+        "sha256": "3f2a62de0ab1569e8e9277a16dea80c7a98f3b6874442e41eb49813cca80ffbf",
+        "originalBackup": "world-src/landmarks/yuhuangding/backup/manifest.original.json",
+        "originalSha256": "23812b7b0dadb97a1b28b598d6a015af075b8b580eda77f6d641e966e3b55f73"
+      },
+      "durationMs": 50
+    },
+    {
+      "id": "riguanfeng",
+      "order": 26,
+      "name": "日观峰·拱北石",
+      "previousStatus": "partial",
+      "statusAfter": "ready",
+      "lod0": {
+        "changed": false,
+        "before": {
+          "bytes": 7562484,
+          "triangles": 35670,
+          "sha256": "313c371c2a3f17aa",
+          "sha256Full": "313c371c2a3f17aa341879fd0bcd1809b8ad7d815171a935cf49153367ab3ef4"
+        },
+        "after": {
+          "path": "public/data/landmarks/riguanfeng/lod0.glb",
+          "bytes": 7562484,
+          "sha256": "313c371c2a3f17aa",
+          "sha256Full": "313c371c2a3f17aa341879fd0bcd1809b8ad7d815171a935cf49153367ab3ef4"
+        },
+        "triangles": 35670
+      },
+      "hlod": {
+        "file": {
+          "path": "public/data/landmarks/riguanfeng/hlod.glb",
+          "bytes": 243204,
+          "sha256": "44b5eaed7c7a5d35",
+          "sha256Full": "44b5eaed7c7a5d35f098883099ac31f75171f3d59bd2b8e085002c35933e89eb"
+        },
+        "kind": "hlod-vertex-cluster-massing",
+        "sourceLod": "lod1",
+        "cellM": 0.4,
+        "clusters": 1023,
+        "triangles": 1834,
+        "vertices": 5502,
+        "materials": 1,
+        "textures": 0,
+        "vertexColors": true,
+        "materialName": "HLOD_riguanfeng_Massing",
+        "bbox": {
+          "min": [
+            -1724.79,
+            1529.5,
+            -6840.0405
+          ],
+          "max": [
+            -1671.4624,
+            1556.6942,
+            -6800.6001
+          ]
+        },
+        "bboxIn": {
+          "min": [
+            -1724.79,
+            1529.5,
+            -6840.0405
+          ],
+          "max": [
+            -1671.4624,
+            1556.6942,
+            -6800.6001
+          ]
+        },
+        "bboxDelta": [
+          0,
+          0,
+          0
+        ],
+        "bboxShrinkPct": [
+          0,
+          0,
+          0
+        ],
+        "sourceTriangles": 2812,
+        "sourceVertices": 5796,
+        "trianglesBeforeClusterDedupe": 2812,
+        "skippedByClusterDedupe": 978
+      },
+      "budget": {
+        "actual": {
+          "lod0Triangles": 35670,
+          "lod1Triangles": 2812,
+          "hlodTriangles": 1834,
+          "textureMaxDimension": 1024,
+          "lod0Bytes": 7562484,
+          "lod1Bytes": 243888,
+          "collisionBytes": 40380,
+          "obstacleBoxes": 48,
+          "imageBytes": 4912851,
+          "hlodBytes": 243204
+        },
+        "violations": [],
+        "targets": {
+          "lod0TrisMax": 200000,
+          "lod1TrisMax": 30000,
+          "hlodTrisMax": 2000,
+          "textureMaxDim": 2048
+        }
+      },
+      "timings": {
+        "hlodMs": 10
+      },
+      "texture": {
+        "maxDim": 1024,
+        "imageBytes": 4912851,
+        "count": 29,
+        "over": []
+      },
+      "hlodCellScan": {
+        "cell": 0.4,
+        "tris": 1834,
+        "clusters": 1023,
+        "scanStart": 0.1,
+        "step": 0.1
+      },
+      "hlodSource": {
+        "lod": "lod1",
+        "triangles": 2812,
+        "vertices": 5796,
+        "materials": 1,
+        "textures": 0,
+        "vertexColors": true
+      },
+      "manifest": {
+        "path": "world-src/landmarks/riguanfeng/manifest.json",
+        "bytes": 14569,
+        "sha256": "e0e845f35c1de67d11ca8862bb554817dc4398ff4b9798a5625490097698b468",
+        "originalBackup": "world-src/landmarks/riguanfeng/backup/manifest.original.json",
+        "originalSha256": "53238f1dcd43438a503a1eed5ed683eaa8b3e77d8a1bb9133c4c675679609798"
+      },
+      "durationMs": 57
+    }
+  ],
+  "counts": {
+    "stations": 25,
+    "hlodReady": 25,
+    "hlodMaxTriangles": 1975,
+    "hlodMinTriangles": 605,
+    "statusReady": 25,
+    "budgetViolations": 3,
+    "zeroViolationStations": 22
+  },
+  "checks": {
+    "allHlodWithin2000": true,
+    "allStatusReady": true,
+    "allHlodVertexColors": true,
+    "allHlodSingleUntexturedMaterial": true,
+    "bixiaciLod0Within200k": true,
+    "lod0UnchangedForOthers": true
+  }
+}

@@ -1,0 +1,380 @@
+{
+ "ok": true,
+ "generatedAt": "2026-12-21T02:10:32.033Z",
+ "base": "http://127.0.0.1:4180",
+ "checks": [
+  {
+   "id": "boot.ready",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "boot.thirdTierRun",
+   "ok": true,
+   "detail": "{\"cameraMode\":\"third\",\"tierMode\":true,\"speedTier\":\"run\"}"
+  },
+  {
+   "id": "boot.avatarVisibleReady",
+   "ok": true,
+   "detail": "idle / Idle"
+  },
+  {
+   "id": "flatBumpy.reached",
+   "ok": true,
+   "detail": "reached 6370.15"
+  },
+  {
+   "id": "flatBumpy.noFallLandAnimation",
+   "ok": true,
+   "detail": "{\"idle\":5,\"walk\":8,\"jog\":5,\"run\":463}"
+  },
+  {
+   "id": "flatBumpy.noGroundingDropout",
+   "ok": true,
+   "detail": "ungrounded ticks 0 runs 0"
+  },
+  {
+   "id": "flatBumpy.runningClip",
+   "ok": true,
+   "detail": "runTicks=463/481 now=idle / Idle"
+  },
+  {
+   "id": "flatBumpy.realKeyboardRun",
+   "ok": true,
+   "detail": "speed=5.00 tier=run"
+  },
+  {
+   "id": "steepUphill.reached",
+   "ok": true,
+   "detail": "reached 8400.02"
+  },
+  {
+   "id": "steepUphill.tolerated",
+   "ok": true,
+   "detail": "ungroundedTicks=4 fallLandTrans=0"
+  },
+  {
+   "id": "steepUphill.staysRun",
+   "ok": true,
+   "detail": "{\"idle\":9,\"walk\":9,\"jog\":8,\"run\":1006}"
+  },
+  {
+   "id": "steepDownhill.reached",
+   "ok": true,
+   "detail": "reached 8250.91"
+  },
+  {
+   "id": "steepDownhill.noFallLandAnimation",
+   "ok": true,
+   "detail": "{\"idle\":6,\"walk\":8,\"jog\":11,\"run\":1779}"
+  },
+  {
+   "id": "steepDownhill.grounded",
+   "ok": true,
+   "detail": "ungrounded ticks 0"
+  },
+  {
+   "id": "steepDownhill.runningClip",
+   "ok": true,
+   "detail": "runTicks=1779/1804 now=jog / RunJog"
+  },
+  {
+   "id": "realJump.counted",
+   "ok": true,
+   "detail": "jumpCount 0 → 1"
+  },
+  {
+   "id": "realJump.airStateSeen",
+   "ok": true,
+   "detail": "{\"idle\":207,\"jump\":30,\"fall\":33,\"land\":15}"
+  },
+  {
+   "id": "realJump.landingSeen",
+   "ok": true,
+   "detail": "landingCount 3 → 4"
+  },
+  {
+   "id": "realJump.returnsToLocomotion",
+   "ok": true,
+   "detail": "idle / Idle"
+  },
+  {
+   "id": "realJump.landAnimationPlayed",
+   "ok": true,
+   "detail": "{\"idle\":207,\"jump\":30,\"fall\":33,\"land\":15}"
+  },
+  {
+   "id": "errors.zero",
+   "ok": true,
+   "detail": "console=0 page=0 []"
+  }
+ ],
+ "ranges": {
+  "flatBumpy": {
+   "from": 6330,
+   "to": 6370,
+   "direction": 1,
+   "reachedS": 6370.15
+  },
+  "steepUphill": {
+   "from": 8330,
+   "to": 8400,
+   "direction": 1,
+   "reachedS": 8400.02
+  },
+  "steepDownhill": {
+   "from": 8400,
+   "to": 8251,
+   "direction": -1,
+   "reachedS": 8250.91
+  }
+ },
+ "probes": {
+  "flatBumpy": {
+   "stateTicks": {
+    "idle": 5,
+    "walk": 8,
+    "jog": 5,
+    "run": 463
+   },
+   "trans": [
+    {
+     "tick": 101,
+     "s": 6330.33,
+     "from": "idle",
+     "to": "walk",
+     "clip": "Walk",
+     "grounded": true
+    },
+    {
+     "tick": 109,
+     "s": 6330.33,
+     "from": "walk",
+     "to": "jog",
+     "clip": "RunJog",
+     "grounded": true
+    },
+    {
+     "tick": 114,
+     "s": 6331.32,
+     "from": "jog",
+     "to": "run",
+     "clip": "Run",
+     "grounded": true
+    }
+   ],
+   "fallLandTrans": [],
+   "ungroundedTicks": 0,
+   "runs": [],
+   "landings": 0
+  },
+  "steepUphill": {
+   "stateTicks": {
+    "idle": 9,
+    "walk": 9,
+    "jog": 8,
+    "run": 1006
+   },
+   "trans": [
+    {
+     "tick": 699,
+     "s": 8330.2,
+     "from": "idle",
+     "to": "walk",
+     "clip": "WalkSlow",
+     "grounded": true
+    },
+    {
+     "tick": 708,
+     "s": 8330.5,
+     "from": "walk",
+     "to": "jog",
+     "clip": "RunJog",
+     "grounded": true
+    },
+    {
+     "tick": 715,
+     "s": 8331.1,
+     "from": "jog",
+     "to": "run",
+     "clip": "Run",
+     "grounded": true
+    },
+    {
+     "tick": 1721,
+     "s": 8400.02,
+     "from": "run",
+     "to": "jog",
+     "clip": "RunJog",
+     "grounded": true
+    }
+   ],
+   "fallLandTrans": [],
+   "ungroundedTicks": 4,
+   "runs": [
+    {
+     "fromTick": 1590,
+     "fromS": 8391.59,
+     "n": 2,
+     "toS": 8391.59
+    },
+    {
+     "fromTick": 1699,
+     "fromS": 8398.82,
+     "n": 2,
+     "toS": 8398.82
+    }
+   ],
+   "landings": 2
+  },
+  "steepDownhill": {
+   "stateTicks": {
+    "idle": 6,
+    "walk": 8,
+    "jog": 11,
+    "run": 1779
+   },
+   "trans": [
+    {
+     "tick": 1759,
+     "s": 8400.02,
+     "from": "idle",
+     "to": "walk",
+     "clip": "Walk",
+     "grounded": true
+    },
+    {
+     "tick": 1767,
+     "s": 8399.72,
+     "from": "walk",
+     "to": "jog",
+     "clip": "RunJog",
+     "grounded": true
+    },
+    {
+     "tick": 1772,
+     "s": 8399.12,
+     "from": "jog",
+     "to": "run",
+     "clip": "Run",
+     "grounded": true
+    },
+    {
+     "tick": 2961,
+     "s": 8300.3,
+     "from": "run",
+     "to": "jog",
+     "clip": "RunJog",
+     "grounded": true
+    },
+    {
+     "tick": 2967,
+     "s": 8299.67,
+     "from": "jog",
+     "to": "run",
+     "clip": "Run",
+     "grounded": true
+    }
+   ],
+   "fallLandTrans": [],
+   "ungroundedTicks": 0,
+   "runs": [],
+   "landings": 0
+  },
+  "realJump": {
+   "stateTicks": {
+    "idle": 207,
+    "jump": 30,
+    "fall": 33,
+    "land": 15
+   },
+   "trans": [
+    {
+     "tick": 3604,
+     "s": 337.75,
+     "from": "idle",
+     "to": "jump",
+     "clip": "Jump",
+     "grounded": false
+    },
+    {
+     "tick": 3634,
+     "s": 337.75,
+     "from": "jump",
+     "to": "fall",
+     "clip": "Jump",
+     "grounded": false
+    },
+    {
+     "tick": 3667,
+     "s": 337.75,
+     "from": "fall",
+     "to": "land",
+     "clip": "Jump",
+     "grounded": true
+    },
+    {
+     "tick": 3682,
+     "s": 337.75,
+     "from": "land",
+     "to": "idle",
+     "clip": "Idle",
+     "grounded": true
+    }
+   ],
+   "fallLandTrans": [
+    {
+     "tick": 3604,
+     "s": 337.75,
+     "from": "idle",
+     "to": "jump",
+     "clip": "Jump",
+     "grounded": false
+    },
+    {
+     "tick": 3634,
+     "s": 337.75,
+     "from": "jump",
+     "to": "fall",
+     "clip": "Jump",
+     "grounded": false
+    },
+    {
+     "tick": 3667,
+     "s": 337.75,
+     "from": "fall",
+     "to": "land",
+     "clip": "Jump",
+     "grounded": true
+    }
+   ],
+   "ungroundedTicks": 64,
+   "runs": [
+    {
+     "fromTick": 3603,
+     "fromS": 337.75,
+     "n": 64,
+     "toS": 337.75
+    }
+   ],
+   "landings": 1
+  }
+ },
+ "finalState": {
+  "x": 29.379940526949994,
+  "y": 157.86220435969355,
+  "z": -269.24830953524383,
+  "s": 337.74677268789924,
+  "grounded": true,
+  "jumpCount": 1,
+  "landingCount": 4
+ },
+ "consoleErrors": [],
+ "pageErrors": [],
+ "shots": [
+  "w5-A-flat-bumpy-run.png",
+  "w5-B-steep-uphill-run.png",
+  "w5-C-steep-downhill-run.png",
+  "w5-D-real-jump.png"
+ ]
+}

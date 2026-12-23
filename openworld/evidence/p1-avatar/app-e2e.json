@@ -1,0 +1,768 @@
+{
+  "schemaVersion": "panorama-p1-avatar-app-e2e-1",
+  "task": "task-96",
+  "generatedAt": "2026-12-21T02:11:53.023Z",
+  "url": "http://127.0.0.1:4180/?camera=third",
+  "verdict": "PASS",
+  "summary": {
+    "total": 70,
+    "pass": 70,
+    "fail": 0,
+    "consoleErrors": 0,
+    "pageErrors": 0
+  },
+  "inputs": {
+    "appTsSha256": "06bc3ff6d5c383b882d7f4ec4f2b0c88981a6ba17d108463aeeb8e09dcc58923",
+    "avatarFootstepsTsSha256": "384e5a55e464025baf2d8f0d1a7649704aa389c8f71795995697c70c19b72200",
+    "avatarVisualSha256": "53f5048db28a41ed75554de6aa468542e958fbd09cc7a6eb85dfd9d43bfd2e75",
+    "glbSha256": "b96406d21a7ded719da4b431bd80ab9721121e49a3426dc2353724284657f337",
+    "glbBytes": 10662080,
+    "glbShaMatches": true,
+    "manifestSha256": "fbaa6749ce8a057f2f9bc866203db278c06485e235ef3a47199be028ea677ca0",
+    "expect": {
+      "triangles": 7836,
+      "vertices": 4982,
+      "joints": 80,
+      "skinnedMeshes": 3,
+      "clips": 8,
+      "heightM": 1.75
+    }
+  },
+  "checks": [
+    {
+      "id": "boot.ready",
+      "ok": true,
+      "detail": "1313 ms"
+    },
+    {
+      "id": "boot.avatarLoaded",
+      "ok": true,
+      "detail": "loadState=ready error=null"
+    },
+    {
+      "id": "boot.avatarIdle",
+      "ok": true,
+      "detail": "{\"clip\":\"Idle\",\"state\":\"idle\",\"mode\":\"player\",\"weights\":{\"Idle\":1},\"visible\":true,\"should\":true}"
+    },
+    {
+      "id": "boot.avatarModel",
+      "ok": true,
+      "detail": "{\"tris\":7836,\"verts\":4982,\"joints\":80,\"skinned\":3,\"clips\":8,\"height\":1.75,\"loadMs\":629}"
+    },
+    {
+      "id": "boot.cloakRemoved",
+      "ok": true,
+      "detail": "cloak=null"
+    },
+    {
+      "id": "boot.hatLoaded",
+      "ok": true,
+      "detail": "{\"anchor\":\"Bip01 Head\",\"meshes\":4,\"verts\":1917,\"tris\":3652,\"y\":230.838}"
+    },
+    {
+      "id": "boot.sceneEnabled",
+      "ok": true,
+      "detail": "{\"root\":\"avatar:taishan-xingzhe#1\",\"rootEnabled\":true,\"geometryMeshes\":3,\"enabledMeshes\":3,\"activeMeshes\":3,\"bones\":80,\"screenBox\":{\"x0\":553,\"y0\":372,\"x1\":640,\"y1\":627,\"onScreen\":true}}"
+    },
+    {
+      "id": "boot.robeDefaultOff",
+      "ok": true,
+      "detail": "robe=null"
+    },
+    {
+      "id": "boot.coversDefaultOff",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "id": "boot.screenBoxOnScreen",
+      "ok": true,
+      "detail": "{\"x0\":553,\"y0\":372,\"x1\":640,\"y1\":627,\"onScreen\":true,\"center\":[597,500],\"w\":87,\"h\":255}"
+    },
+    {
+      "id": "boot.poseMatchesSnapshot",
+      "ok": true,
+      "detail": "{\"pose\":{\"x\":-200.44542207231424,\"y\":229.15679354622577,\"z\":-1570.7212693916758,\"yaw\":2.9759343341195645,\"scale\":1},\"state\":{\"x\":-200.44542207231424,\"y\":229.15679354622577,\"z\":-1570.7212693916758,\"yaw\":2.975934334119565}}"
+    },
+    {
+      "id": "boot.cameraThirdSeesAvatar",
+      "ok": true,
+      "detail": "{\"arm\":4.21070065428546,\"desired\":4.21070065428546,\"blocked\":false,\"pivotY\":1.55,\"camY\":230.7907879463378}"
+    },
+    {
+      "id": "boot.titleThirdPersonShowsAvatar",
+      "ok": true,
+      "detail": "screen=title visible=true"
+    },
+    {
+      "id": "boot.noApiErrors",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "id": "boot.idleClipAdvances",
+      "ok": true,
+      "detail": "0.14569999998807906 -> 0.3204000000059605"
+    },
+    {
+      "id": "start.screenPlaying",
+      "ok": true,
+      "detail": "screen=playing"
+    },
+    {
+      "id": "start.avatarStillVisible",
+      "ok": true,
+      "detail": "{\"v\":true,\"e\":3,\"a\":3,\"clip\":\"Idle\"}"
+    },
+    {
+      "id": "photo.entered",
+      "ok": true,
+      "detail": "{\"photoEntered\":true,\"screen\":\"photo\",\"active\":true}"
+    },
+    {
+      "id": "photo.hidesAvatar",
+      "ok": true,
+      "detail": "{\"visible\":false,\"should\":false,\"rootEnabled\":false,\"enabled\":0,\"active\":0,\"clip\":\"Idle\"}"
+    },
+    {
+      "id": "photo.cloakRemoved",
+      "ok": true,
+      "detail": "cloak=null"
+    },
+    {
+      "id": "photo.cameraSeededFromThird",
+      "ok": true,
+      "detail": "{\"photo\":{\"pos\":{\"x\":-200.8419775859903,\"y\":230.7907879463378,\"z\":-1566.5301253157315},\"yaw\":2.976,\"pitch\":-0.02,\"fov\":1.18},\"third\":{\"pos\":{\"x\":-200.8419775859903,\"y\":230.7907879463378,\"z\":-1566.5301253157315},\"yaw\":2.975934334119565,\"pitch\":-0.02}}"
+    },
+    {
+      "id": "photo.pixelDiffFindsAvatar",
+      "ok": true,
+      "detail": "{\"threshold\":64,\"changed\":13584,\"inside\":12625,\"insideRatio\":0.5626,\"outside\":959,\"outsideRatio\":0.00358,\"controls\":[{\"name\":\"left\",\"pixels\":85,\"ratio\":0.0038},{\"name\":\"right\",\"pixels\":25,\"ratio\":0.0011}],\"centroid\":{\"x\":598,\"y\":486},\"bbox\":{\"x0\":548,\"y0\":364,\"x1\":648,\"y1\":622},\"boxCenter\":{\"x\":596,\"y\":499.5},\"screenBox\":{\"x0\":552,\"y0\":372,\"x1\":640,\"y1\":627,\"onScreen\":true}}"
+    },
+    {
+      "id": "photo.exitRestoresAvatar",
+      "ok": true,
+      "detail": "{\"screen\":\"playing\",\"visible\":true,\"enabled\":3,\"active\":3}"
+    },
+    {
+      "id": "photo.exitCloakStillRemoved",
+      "ok": true,
+      "detail": "cloak=null"
+    },
+    {
+      "id": "walk.pointerLock",
+      "ok": true,
+      "detail": "locked=true"
+    },
+    {
+      "id": "walk.speedBrisk",
+      "ok": true,
+      "detail": "speed=2.195 tier=brisk"
+    },
+    {
+      "id": "walk.avatarState",
+      "ok": true,
+      "detail": "{\"state\":\"walk\",\"stateKey\":\"walk\",\"clip\":\"Walk\",\"ts\":1.4680844391675216,\"speed\":2.194786236555445}"
+    },
+    {
+      "id": "walk.poseTracksSnapshot",
+      "ok": true,
+      "detail": "{\"pose\":{\"x\":-200.02707728056862,\"y\":229.2785414036076,\"z\":-1573.2229104215553,\"yaw\":2.9759343341195645,\"scale\":1},\"state\":{\"x\":-200.02707728056862,\"y\":229.2785414036076,\"z\":-1573.2229104215553,\"yaw\":2.975934334119565}}"
+    },
+    {
+      "id": "walk.movedInScene",
+      "ok": true,
+      "detail": "moved=2.54 m"
+    },
+    {
+      "id": "walk.visibleInScene",
+      "ok": true,
+      "detail": "{\"x0\":551,\"y0\":375,\"x1\":639,\"y1\":634,\"onScreen\":true}"
+    },
+    {
+      "id": "footsteps.walkPlayed",
+      "ok": true,
+      "detail": "{\"before\":null,\"now\":{\"played\":3,\"last\":{\"state\":\"walk\",\"terrain\":\"flat\",\"surface\":\"stone\",\"foot\":\"right\",\"intensity\":0.45,\"gain\":0.34875,\"stepIndex\":3},\"volume\":1,\"audioState\":\"running\",\"hasSink\":true}}"
+    },
+    {
+      "id": "walk.clipTimeAdvances",
+      "ok": true,
+      "detail": "0.5832682246343573 -> 0.9865510699569489"
+    },
+    {
+      "id": "run.speed",
+      "ok": true,
+      "detail": "speed=4.988"
+    },
+    {
+      "id": "run.avatarState",
+      "ok": true,
+      "detail": "{\"state\":\"run\",\"clip\":\"Run\",\"ts\":0.8542895269661774}"
+    },
+    {
+      "id": "run.visibleInScene",
+      "ok": true,
+      "detail": "{\"x0\":542,\"y0\":388,\"x1\":644,\"y1\":642,\"onScreen\":true}"
+    },
+    {
+      "id": "footsteps.runLouder",
+      "ok": true,
+      "detail": "{\"walk\":{\"played\":3,\"gain\":0.34875},\"run\":{\"played\":7,\"last\":{\"state\":\"run\",\"terrain\":\"flat\",\"surface\":\"stone\",\"foot\":\"right\",\"intensity\":0.8,\"gain\":0.7476,\"stepIndex\":7}}}"
+    },
+    {
+      "id": "stop.returnsToIdle",
+      "ok": true,
+      "detail": "{\"speed\":0,\"state\":\"idle\",\"clip\":\"Idle\",\"weights\":{\"Idle\":1}}"
+    },
+    {
+      "id": "first.vHidesAvatar",
+      "ok": true,
+      "detail": "{\"cameraMode\":\"first\",\"visible\":false,\"enabled\":0,\"active\":0}"
+    },
+    {
+      "id": "third.vShowsAvatarAgain",
+      "ok": true,
+      "detail": "{\"cameraMode\":\"third\",\"visible\":true,\"box\":{\"x0\":553,\"y0\":372,\"x1\":640,\"y1\":627,\"onScreen\":true}}"
+    },
+    {
+      "id": "sim.resetSnapsAvatar",
+      "ok": true,
+      "detail": "{\"pose\":{\"x\":-200.44539999999998,\"y\":229.15680000000003,\"z\":-1570.7214000000001,\"yaw\":2.9759343341195645,\"scale\":1},\"state\":{\"x\":-200.44539999999998,\"z\":-1570.7214000000001},\"clip\":\"Jump\",\"stateId\":\"land\"}"
+    },
+    {
+      "id": "sim.resetLandedBeat",
+      "ok": true,
+      "detail": "{\"stateId\":\"land\",\"clip\":\"Jump\"}"
+    },
+    {
+      "id": "sim.resetSettlesIdle",
+      "ok": true,
+      "detail": "{\"speed\":0,\"state\":\"idle\",\"clip\":\"Idle\"}"
+    },
+    {
+      "id": "sim.tickDrivesRunState",
+      "ok": true,
+      "detail": "{\"sim\":{\"ok\":true,\"startS\":1654.6,\"endS\":1659.6,\"simulatedTicks\":72,\"speedTier\":\"run\",\"stuck\":false},\"state\":\"run\",\"clip\":\"Run\",\"transitions\":[9,12]}"
+    },
+    {
+      "id": "sim.poseTracksSnapshot",
+      "ok": true,
+      "detail": "{\"pose\":{\"x\":-199.5724102244637,\"y\":229.41113002279957,\"z\":-1575.9422624571034,\"yaw\":2.9760524948316522,\"scale\":1},\"state\":{\"x\":-199.5724102244637,\"y\":229.41113002279957,\"z\":-1575.9422624571034,\"yaw\":2.9760524948316522,\"speed\":4.988157817746432}}"
+    },
+    {
+      "id": "sim.settlesToIdle",
+      "ok": true,
+      "detail": "{\"speed\":0,\"state\":\"idle\",\"clip\":\"Idle\"}"
+    },
+    {
+      "id": "teleport.avatarFollowsSnapshot",
+      "ok": true,
+      "detail": "{\"state\":{\"x\":-199.5012,\"y\":231.4242,\"z\":-1616.4016000000001,\"yaw\":-3.078051054557497},\"pose\":{\"x\":-199.5012,\"y\":231.4242,\"z\":-1616.4016000000001,\"yaw\":-3.078051054557497,\"scale\":1},\"clip\":\"Jump\",\"stateId\":\"land\"}"
+    },
+    {
+      "id": "worship.promptAtTemple",
+      "ok": true,
+      "detail": "{\"w\":{\"site\":{\"id\":\"guandimiao\",\"name\":\"关帝庙\",\"s\":1677.3,\"shrine\":\"关帝庙 · 关圣帝君\"},\"view\":null,\"gestureActive\":false,\"promptVisible\":true,\"promptText\":\"B跪拜祈福关帝庙关帝庙 · 关圣帝君\",\"camera\":{\"x\":-198.60417624511265,\"y\":231.912994400112,\"z\":-1589.4787907824352,\"fov\":1.18}},\"text\":\"B跪拜祈福关帝庙关帝庙 · 关圣帝君\",\"display\":\"flex\"}"
+    },
+    {
+      "id": "worship.kneelStarts",
+      "ok": true,
+      "detail": "{\"name\":\"kneel\",\"active\":true,\"elapsed\":0.506,\"duration\":3.8,\"progress\":0.133,\"phase\":\"worship\",\"kneel\":0.874,\"bow\":0.018,\"arms\":0.167}"
+    },
+    {
+      "id": "worship.kneelProcedural",
+      "ok": true,
+      "detail": "{\"name\":\"kneel\"}"
+    },
+    {
+      "id": "worship.kneelBows",
+      "ok": true,
+      "detail": "{\"name\":\"kneel\",\"active\":true,\"elapsed\":1.514,\"duration\":3.8,\"progress\":0.398,\"phase\":\"worship\",\"kneel\":1,\"bow\":1,\"arms\":1}"
+    },
+    {
+      "id": "worship.kneelRecovers",
+      "ok": true,
+      "detail": "{\"clip\":\"Idle\",\"state\":\"idle\",\"g\":null,\"w\":{\"site\":{\"id\":\"guandimiao\",\"name\":\"关帝庙\",\"s\":1677.3,\"shrine\":\"关帝庙 · 关圣帝君\"},\"view\":null,\"gestureActive\":false,\"promptVisible\":true,\"promptText\":\"B跪拜祈福关帝庙关帝庙 · 关圣帝君\",\"camera\":{\"x\":-198.60417624511265,\"y\":231.912994400112,\"z\":-1589.4787907824352,\"fov\":1.18}}}"
+    },
+    {
+      "id": "view.fullBody",
+      "ok": true,
+      "detail": "{\"view\":\"full\",\"fov\":0.6,\"dot\":4.20000000000001}"
+    },
+    {
+      "id": "view.halfBody",
+      "ok": true,
+      "detail": "{\"view\":\"bust\",\"fov\":0.5,\"dot\":1.8999999999999442}"
+    },
+    {
+      "id": "view.faceCloseup",
+      "ok": true,
+      "detail": "{\"view\":\"face\",\"fov\":0.42,\"dot\":0.9300000000000513}"
+    },
+    {
+      "id": "view.offRestoresCamera",
+      "ok": true,
+      "detail": "{\"view\":null,\"fov\":1.18,\"fov0\":1.18}"
+    },
+    {
+      "id": "dispose.sceneCleaned",
+      "ok": true,
+      "detail": "{\"before\":{\"meshes\":150,\"skinnedMeshes\":3,\"skeletons\":1,\"animationGroups\":9,\"transformNodes\":491},\"after\":{\"meshes\":0,\"skinnedMeshes\":0,\"skeletons\":0,\"animationGroups\":0,\"transformNodes\":1}}"
+    },
+    {
+      "id": "dispose.avatarGone",
+      "ok": true,
+      "detail": "avatar()=null"
+    },
+    {
+      "id": "dispose.idempotentAndAlive",
+      "ok": true,
+      "detail": "{\"second\":\"ok\",\"ready\":true}"
+    },
+    {
+      "id": "dispose.avatarWiringCleared",
+      "ok": true,
+      "detail": "{\"site\":null,\"view\":null,\"promptDisplay\":\"none\"}"
+    },
+    {
+      "id": "dispose.noNewErrors",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "id": "default.ready",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "default.firstPersonBootHidesAvatar",
+      "ok": true,
+      "detail": "{\"cameraMode\":\"first\",\"visible\":false,\"enabled\":0}"
+    },
+    {
+      "id": "default.hiddenAvatarStillAnimates",
+      "ok": true,
+      "detail": "{\"clip\":\"Idle\",\"mode\":\"player\",\"clipTime\":0.35780000001192097}"
+    },
+    {
+      "id": "default.vShowsAvatarOnThirdPerson",
+      "ok": true,
+      "detail": "{\"locked\":true,\"cameraMode\":\"third\",\"visible\":true,\"box\":{\"x0\":552,\"y0\":372,\"x1\":640,\"y1\":627,\"onScreen\":true},\"arm\":4.21070065428546,\"blocked\":false}"
+    },
+    {
+      "id": "default.thirdCameraNotBlockedAtSpawn",
+      "ok": true,
+      "detail": "{\"arm\":4.21070065428546,\"blocked\":false,\"box\":{\"x0\":552,\"y0\":372,\"x1\":640,\"y1\":627,\"onScreen\":true}}"
+    },
+    {
+      "id": "default.noErrors",
+      "ok": true,
+      "detail": "{\"pageErrors\":[],\"consoleErrors\":[]}"
+    },
+    {
+      "id": "final.consoleErrorsZero",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "id": "final.pageErrorsZero",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "id": "final.apiErrorsZero",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "id": "final.shotsWritten",
+      "ok": true,
+      "detail": "16 images"
+    }
+  ],
+  "samples": {
+    "timings": {
+      "bootMs": 1313
+    },
+    "shots": [
+      "evidence/p1-avatar/app-shots/01-third-title.png",
+      "evidence/p1-avatar/app-shots/02-third-idle-visible.png",
+      "evidence/p1-avatar/app-shots/03-photo-same-camera-avatar-hidden.png",
+      "evidence/p1-avatar/app-shots/05-avatar-pixel-diff.png",
+      "evidence/p1-avatar/app-shots/04b-avatar-ab-crop.png",
+      "evidence/p1-avatar/app-shots/06-third-walk.png",
+      "evidence/p1-avatar/app-shots/07-third-run.png",
+      "evidence/p1-avatar/app-shots/08-first-person-avatar-hidden.png",
+      "evidence/p1-avatar/app-shots/09-third-after-sim-idle.png",
+      "evidence/p1-avatar/app-shots/12-third-worship-prompt.png",
+      "evidence/p1-avatar/app-shots/13-third-kneel.png",
+      "evidence/p1-avatar/app-shots/14-avatar-full-body.png",
+      "evidence/p1-avatar/app-shots/15-avatar-half-body.png",
+      "evidence/p1-avatar/app-shots/16-avatar-face-closeup.png",
+      "evidence/p1-avatar/app-shots/10-after-dispose.png",
+      "evidence/p1-avatar/app-shots/11-v-toggle-third-person-default.png"
+    ],
+    "boot": {
+      "avatar": {
+        "loadState": "ready",
+        "error": null,
+        "visible": true,
+        "shouldBeVisible": true,
+        "clip": "Idle",
+        "state": "idle",
+        "stateKey": "idle",
+        "mode": "player",
+        "speed": 0,
+        "pose": {
+          "x": -200.44542207231424,
+          "y": 229.15679354622577,
+          "z": -1570.7212693916758,
+          "yaw": 2.9759343341195645,
+          "scale": 1
+        },
+        "clipTime": 0.146,
+        "transitions": 1,
+        "weights": {
+          "Idle": 1
+        },
+        "scene": {
+          "root": "avatar:taishan-xingzhe#1",
+          "rootEnabled": true,
+          "geometryMeshes": 3,
+          "enabledMeshes": 3,
+          "activeMeshes": 3,
+          "bones": 80,
+          "screenBox": {
+            "x0": 553,
+            "y0": 372,
+            "x1": 640,
+            "y1": 627,
+            "onScreen": true
+          }
+        }
+      },
+      "state": {
+        "screen": "title",
+        "cameraMode": "third",
+        "x": -200.44542207231424,
+        "y": 229.15679354622577,
+        "z": -1570.7212693916758,
+        "yaw": 2.975934334119565,
+        "s": 1654.6,
+        "tick": 43
+      },
+      "camera": {
+        "mode": "third",
+        "position": {
+          "x": -200.8419775859903,
+          "y": 230.7907879463378,
+          "z": -1566.5301253157315
+        },
+        "target": {
+          "x": -199.5230280297898,
+          "y": 230.63079861279112,
+          "z": -1574.4190273610957
+        },
+        "pivot": {
+          "x": -200.44542207231424,
+          "y": 230.70679354622578,
+          "z": -1570.7212693916758
+        },
+        "armLength": 4.21070065428546,
+        "desiredArmLength": 4.21070065428546,
+        "blocked": false,
+        "hitDistance": null
+      }
+    },
+    "photoAB": {
+      "width": 1280,
+      "height": 800,
+      "crop": {
+        "x0": 380,
+        "y0": 130,
+        "x1": 960,
+        "y1": 630
+      },
+      "threshold": 64,
+      "cropPixels": 290000,
+      "changedPixels": 13584,
+      "insideBoxPixels": 12625,
+      "outsideBoxPixels": 959,
+      "insideRatio": 0.5626,
+      "outsideRatio": 0.00358,
+      "controls": [
+        {
+          "name": "left",
+          "pixels": 85,
+          "ratio": 0.0038
+        },
+        {
+          "name": "right",
+          "pixels": 25,
+          "ratio": 0.0011
+        }
+      ],
+      "centroid": {
+        "x": 598,
+        "y": 486
+      },
+      "changedBox": {
+        "x0": 548,
+        "y0": 364,
+        "x1": 648,
+        "y1": 622
+      },
+      "abCrop": {
+        "x0": 528,
+        "y0": 348,
+        "x1": 664,
+        "y1": 651,
+        "width": 136,
+        "height": 303
+      }
+    },
+    "footWalk": {
+      "enabled": true,
+      "volume": 1,
+      "played": 3,
+      "dropped": 0,
+      "errors": 0,
+      "last": {
+        "state": "walk",
+        "terrain": "flat",
+        "surface": "stone",
+        "foot": "right",
+        "intensity": 0.45,
+        "gain": 0.34875,
+        "stepIndex": 3
+      },
+      "audioState": "running",
+      "hasSink": true
+    },
+    "walk": {
+      "avatar": {
+        "loadState": "ready",
+        "error": null,
+        "visible": true,
+        "shouldBeVisible": true,
+        "clip": "Walk",
+        "state": "walk",
+        "stateKey": "walk",
+        "mode": "player",
+        "speed": 2.195,
+        "pose": {
+          "x": -200.02707728056862,
+          "y": 229.2785414036076,
+          "z": -1573.2229104215553,
+          "yaw": 2.9759343341195645,
+          "scale": 1
+        },
+        "clipTime": 0.583,
+        "transitions": 2,
+        "weights": {
+          "Walk": 1
+        },
+        "scene": {
+          "root": "avatar:taishan-xingzhe#1",
+          "rootEnabled": true,
+          "geometryMeshes": 3,
+          "enabledMeshes": 3,
+          "activeMeshes": 3,
+          "bones": 80,
+          "screenBox": {
+            "x0": 551,
+            "y0": 375,
+            "x1": 639,
+            "y1": 634,
+            "onScreen": true
+          }
+        }
+      },
+      "state": {
+        "x": -200.02707728056862,
+        "z": -1573.2229104215553,
+        "speed": 2.194786236555445,
+        "s": 1656.6,
+        "tick": 291,
+        "cameraMode": "third"
+      }
+    },
+    "footRun": {
+      "enabled": true,
+      "volume": 1,
+      "played": 7,
+      "dropped": 0,
+      "errors": 0,
+      "last": {
+        "state": "run",
+        "terrain": "flat",
+        "surface": "stone",
+        "foot": "right",
+        "intensity": 0.8,
+        "gain": 0.7476,
+        "stepIndex": 7
+      },
+      "audioState": "running",
+      "hasSink": true
+    },
+    "run": {
+      "avatar": {
+        "loadState": "ready",
+        "error": null,
+        "visible": true,
+        "shouldBeVisible": true,
+        "clip": "Run",
+        "state": "run",
+        "stateKey": "run",
+        "mode": "player",
+        "speed": 4.988,
+        "pose": {
+          "x": -198.9704445056071,
+          "y": 229.58505908743663,
+          "z": -1579.5393771053457,
+          "yaw": 2.9759343341195645,
+          "scale": 1
+        },
+        "clipTime": 0.19,
+        "transitions": 4,
+        "weights": {
+          "Run": 1
+        },
+        "scene": {
+          "root": "avatar:taishan-xingzhe#1",
+          "rootEnabled": true,
+          "geometryMeshes": 3,
+          "enabledMeshes": 3,
+          "activeMeshes": 3,
+          "bones": 80,
+          "screenBox": {
+            "x0": 542,
+            "y0": 388,
+            "x1": 644,
+            "y1": 642,
+            "onScreen": true
+          }
+        }
+      },
+      "state": {
+        "speed": 4.988196547955511,
+        "s": 1663.6,
+        "tick": 388
+      }
+    },
+    "simulate": {
+      "afterReset": {
+        "pose": {
+          "x": -200.44539999999998,
+          "y": 229.15680000000003,
+          "z": -1570.7214000000001,
+          "yaw": 2.9759343341195645,
+          "scale": 1
+        },
+        "state": {
+          "x": -200.44539999999998,
+          "z": -1570.7214000000001
+        },
+        "clip": "Jump",
+        "stateId": "land"
+      },
+      "resetSettled": {
+        "clip": "Idle",
+        "stateId": "idle"
+      },
+      "beforeSimTransitions": 9,
+      "sim": {
+        "ok": true,
+        "startS": 1654.6,
+        "endS": 1659.6,
+        "simulatedTicks": 72,
+        "speedTier": "run",
+        "stuck": false
+      },
+      "afterSim": {
+        "pose": {
+          "x": -199.5724102244637,
+          "y": 229.41113002279957,
+          "z": -1575.9422624571034,
+          "yaw": 2.9760524948316522,
+          "scale": 1
+        },
+        "state": {
+          "x": -199.5724102244637,
+          "y": 229.41113002279957,
+          "z": -1575.9422624571034,
+          "yaw": 2.9760524948316522,
+          "speed": 4.988157817746432
+        },
+        "clip": "Run",
+        "stateId": "run",
+        "speed": 4.988157817746432,
+        "transitions": 12
+      }
+    },
+    "worshipPrompt": {
+      "w": {
+        "site": {
+          "id": "guandimiao",
+          "name": "关帝庙",
+          "s": 1677.3,
+          "shrine": "关帝庙 · 关圣帝君"
+        },
+        "view": null,
+        "gestureActive": false,
+        "promptVisible": true,
+        "promptText": "B跪拜祈福关帝庙关帝庙 · 关圣帝君",
+        "camera": {
+          "x": -198.60417624511265,
+          "y": 231.912994400112,
+          "z": -1589.4787907824352,
+          "fov": 1.18
+        }
+      },
+      "text": "B跪拜祈福关帝庙关帝庙 · 关圣帝君",
+      "display": "flex"
+    },
+    "dispose": {
+      "before": {
+        "meshes": 150,
+        "skinnedMeshes": 3,
+        "skeletons": 1,
+        "animationGroups": 9,
+        "transformNodes": 491
+      },
+      "after": {
+        "meshes": 0,
+        "skinnedMeshes": 0,
+        "skeletons": 0,
+        "animationGroups": 0,
+        "transformNodes": 1
+      },
+      "avatar": null,
+      "second": "ok",
+      "stateReady": true
+    },
+    "default": {
+      "locked": true,
+      "cameraMode": "third",
+      "visible": true,
+      "box": {
+        "x0": 552,
+        "y0": 372,
+        "x1": 640,
+        "y1": 627,
+        "onScreen": true
+      },
+      "arm": 4.21070065428546,
+      "blocked": false
+    },
+    "final": {
+      "consoleErrors": 0,
+      "pageErrors": 0,
+      "consoleWarnings": [],
+      "apiErrors": []
+    }
+  },
+  "consoleErrors": [],
+  "consoleWarnings": [],
+  "pageErrors": []
+}

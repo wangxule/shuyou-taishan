@@ -1,0 +1,699 @@
+{
+  "schemaVersion": "b1-g2-corners-1",
+  "generatedAt": "2026-12-19T10:18:34.536Z",
+  "readOnly": true,
+  "scope": "B1 G2 residue: single-step heading change >30 deg in the current full-profile (arc-length s), attributed to raw vs candidate windows; read-only audit (task-21)",
+  "inputs": {
+    "fullProfile": {
+      "path": "public/data/generated/full-profile.json",
+      "bytes": 1906963,
+      "sha256": "5c771414a5ae006e7e1aeb77776d9bd0570a05aeeef50269b1cdab17e3607f75"
+    },
+    "decisions": {
+      "path": "world-src/decisions/data-repairs.json",
+      "bytes": 56019,
+      "sha256": "5331c7863887843a27f10afe73f522a1c6c1e6c6d37163fdaf6fdddc2ba6328d"
+    },
+    "rawProfile": {
+      "path": "public/data/corridor/profile.json",
+      "bytes": 674343,
+      "sha256": "e3e1d6fdafa69f9e41789a08d5f1921c507648aa45709f08eeeca517564d220f"
+    },
+    "sourceMap": {
+      "path": ".tmp/b1-arc-reparam/baseline/public/data/generated/full-profile.json",
+      "bytes": 1504703,
+      "sha256": "163a0a6928c9ec45f6c255f6c007d604939036539a43fbb013c10fad512e5c71",
+      "rows": 11700,
+      "valid": true,
+      "note": "pre-arc-reparam full-profile: arrays.s = source-s; x/y/z must equal current rows (checked) | RECONSTRUCTED after fullStairBypasses: rows changed; source-s rebuilt from raw slices | fillet replay: 33 prescreenFix fullCurves replace their window source-s with n+1 uniform samples",
+      "reconstructed": true,
+      "reconstruction": {
+        "method": "pre-arc source-s with active fullStairBypasses windows replaced by the raw-profile s slice (those windows keep the raw rows; only x/z move)",
+        "windows": [
+          {
+            "id": "b1-8588-stairs-redrape",
+            "fromS": 8573.6,
+            "toS": 8658.4,
+            "oldRows": 86,
+            "rawRows": 492
+          },
+          {
+            "id": "b1-8682-stairs-requantize",
+            "fromS": 8660.8,
+            "toS": 8774.8,
+            "oldRows": 115,
+            "rawRows": 676
+          },
+          {
+            "id": "b1-8871-stairs-requantize",
+            "fromS": 8816.5,
+            "toS": 8939.1,
+            "oldRows": 124,
+            "rawRows": 500
+          }
+        ],
+        "filletReplay": [
+          {
+            "id": "b1-g2-fillet-t1-f01-c06-1875",
+            "fromS": 1874,
+            "toS": 1878.6,
+            "prescreenFix": "F01"
+          },
+          {
+            "id": "b1-g2-fillet-t1-f02-c06-1915",
+            "fromS": 1913.6,
+            "toS": 1916,
+            "prescreenFix": "F02"
+          },
+          {
+            "id": "b1-g2-fillet-t1-f03-c09-5625",
+            "fromS": 5604,
+            "toS": 5626,
+            "prescreenFix": "F03"
+          },
+          {
+            "id": "b1-g2-fillet-t1-f04-c12-6297",
+            "fromS": 6294,
+            "toS": 6302,
+            "prescreenFix": "F04"
+          },
+          {
+            "id": "b1-g2-fillet-t1-f05-c28-9095",
+            "fromS": 9093.1,
+            "toS": 9104.1,
+            "prescreenFix": "F05"
+          },
+          {
+            "id": "b1-g2-fillet-t1-f06-c30-9582",
+            "fromS": 9577.1,
+            "toS": 9583.1,
+            "prescreenFix": "F06"
+          },
+          {
+            "id": "b1-g2-fillet-t1-f07-c31-9758",
+            "fromS": 9757.1,
+            "toS": 9760.1,
+            "prescreenFix": "F07"
+          },
+          {
+            "id": "b1-g2-fillet-t1-f08-c32-9861",
+            "fromS": 9856.1,
+            "toS": 9865.1,
+            "prescreenFix": "F08"
+          },
+          {
+            "id": "b1-g2-fillet-t1-f09-c32-9895",
+            "fromS": 9894.1,
+            "toS": 9899.1,
+            "prescreenFix": "F09"
+          },
+          {
+            "id": "b1-g2-fillet-t2-f10-c01",
+            "fromS": 28,
+            "toS": 43,
+            "prescreenFix": "F10"
+          },
+          {
+            "id": "b1-g2-fillet-t2-f11-c02",
+            "fromS": 92,
+            "toS": 99,
+            "prescreenFix": "F11"
+          },
+          {
+            "id": "b1-g2-fillet-t2-f12-c03",
+            "fromS": 126,
+            "toS": 134,
+            "prescreenFix": "F12"
+          },
+          {
+            "id": "b1-g2-fillet-t2-f13-c04",
+            "fromS": 1428,
+            "toS": 1440,
+            "prescreenFix": "F13"
+          },
+          {
+            "id": "b1-g2-fillet-t2-f14-c07",
+            "fromS": 4444,
+            "toS": 4472,
+            "prescreenFix": "F14"
+          },
+          {
+            "id": "b1-g2-fillet-t2-f15-c10",
+            "fromS": 5771,
+            "toS": 5783,
+            "prescreenFix": "F15"
+          },
+          {
+            "id": "b1-g2-fillet-t2-f16-c11",
+            "fromS": 6075,
+            "toS": 6078,
+            "prescreenFix": "F16"
+          },
+          {
+            "id": "b1-g2-fillet-t2-f17-c13",
+            "fromS": 6338,
+            "toS": 6340,
+            "prescreenFix": "F17"
+          },
+          {
+            "id": "b1-g2-fillet-t2-f18-c14",
+            "fromS": 6461,
+            "toS": 6474,
+            "prescreenFix": "F18"
+          },
+          {
+            "id": "b1-g2-fillet-t2-f19-c16",
+            "fromS": 6619,
+            "toS": 6625,
+            "prescreenFix": "F19"
+          },
+          {
+            "id": "b1-g2-fillet-t2-f20-c17",
+            "fromS": 6733,
+            "toS": 6741,
+            "prescreenFix": "F20"
+          },
+          {
+            "id": "b1-g2-fillet-t2-f21-c18",
+            "fromS": 6801,
+            "toS": 6805,
+            "prescreenFix": "F21"
+          },
+          {
+            "id": "b1-g2-fillet-t2-f22-c19",
+            "fromS": 6836,
+            "toS": 6847,
+            "prescreenFix": "F22"
+          },
+          {
+            "id": "b1-g2-fillet-t2-f23-c22",
+            "fromS": 7272,
+            "toS": 7275,
+            "prescreenFix": "F23"
+          },
+          {
+            "id": "b1-g2-fillet-t2-f24-c23",
+            "fromS": 7305,
+            "toS": 7311,
+            "prescreenFix": "F24"
+          },
+          {
+            "id": "b1-g2-fillet-t2-f25-c25",
+            "fromS": 8121,
+            "toS": 8123,
+            "prescreenFix": "F25"
+          },
+          {
+            "id": "b1-g2-fillet-t2-f26-c26",
+            "fromS": 8945.1,
+            "toS": 8957.1,
+            "prescreenFix": "F26"
+          },
+          {
+            "id": "b1-g2-fillet-t2-f27-c27",
+            "fromS": 9015.1,
+            "toS": 9021.1,
+            "prescreenFix": "F27"
+          },
+          {
+            "id": "b1-g2-fillet-t2-f28-c29",
+            "fromS": 9510.1,
+            "toS": 9515.1,
+            "prescreenFix": "F28"
+          },
+          {
+            "id": "b1-g2-fillet-t2-f29-c33",
+            "fromS": 10271.1,
+            "toS": 10282.1,
+            "prescreenFix": "F29"
+          },
+          {
+            "id": "b1-g2-fillet-t3-f30-c05",
+            "fromS": 1796,
+            "toS": 1814,
+            "prescreenFix": "F30"
+          },
+          {
+            "id": "b1-g2-fillet-t3-f31-c15",
+            "fromS": 6534,
+            "toS": 6561,
+            "prescreenFix": "F31"
+          },
+          {
+            "id": "b1-g2-fillet-t3-f32-c20",
+            "fromS": 6983,
+            "toS": 7016,
+            "prescreenFix": "F32"
+          },
+          {
+            "id": "b1-g2-fillet-t3-f33-c08-rev2",
+            "fromS": 4649,
+            "toS": 4688,
+            "prescreenFix": "F33"
+          }
+        ]
+      }
+    }
+  },
+  "snapshot": {
+    "rows": 13042,
+    "sMax": 8880.762113,
+    "lengthM": 8880.762113218037,
+    "arcLength": {
+      "schemaVersion": "arc-length-1",
+      "definition": "s = cumulative horizontal (x,z) distance along the candidate centreline",
+      "sMax": 8880.762113218037,
+      "sourceSMax": 10412.2,
+      "zeroLengthSteps": 1633,
+      "rows": 13042,
+      "note": "candidate decision windows (fullBypasses/fullCurves/fullStairSmooths/fullStairBypasses fromS/toS) and stairSections source values are in the source-s domain; arrays.s / stairSections.fromM/toM in this file are arc length"
+    },
+    "sourceSMax": 10412.2
+  },
+  "definition": {
+    "stepAngle": "angle at row i between horizontal vectors (i-1 -> i) and (i -> i+1); same formula as scripts/audit-after-bypass.mjs badAngles",
+    "eligibleStep": "hPrev >= hmin && hNext >= hmin (0.05 m); excludes the 824 zero-length stair-riser repeats and their 90 deg artifacts",
+    "thresholdDeg": 30,
+    "hminM": 0.05,
+    "clusterGapM": 30,
+    "origin": "candidate-seam = row i-1, i or i+1 is inside an active decision window (source-s); candidate-interior = all three strictly inside one window; raw = none; source-s from pre-arc snapshot",
+    "rawRelation": "nearest raw-profile corner >threshold within +-3 source-s: same-as-raw (|d|<=0.5 deg) | reduced-from-raw (raw angle higher) | new"
+  },
+  "summary": {
+    "steps": 13041,
+    "hLt1e6": 1633,
+    "hLtHmin": 1633,
+    "eligibleSteps": 9774,
+    "overThreshold": 14,
+    "unfilteredOverThreshold": 3280,
+    "maxStepDeg": 88.86,
+    "maxStepAt": {
+      "i": 7468,
+      "arcS": 6583.437,
+      "sourceS": 7468
+    },
+    "byThreshold": {
+      ">30": 14,
+      ">40": 14,
+      ">45": 8,
+      ">50": 8,
+      ">60": 7,
+      ">70": 5,
+      ">80": 3
+    },
+    "origin": {
+      "raw": 14,
+      "candidate-seam": 0,
+      "candidate-interior": 0
+    },
+    "rawRelation": {
+      "same-as-raw": 14,
+      "reduced-from-raw": 0,
+      "new": 0,
+      "unknown": 0
+    },
+    "clusters": 3,
+    "seamClusters": [],
+    "rawProfile": {
+      "rows": 13042,
+      "sMax": 10412.2,
+      "overThreshold": 239,
+      "maxStepDeg": 179.43,
+      "maxAtSourceS": 10118.1
+    },
+    "windowsActive": 56
+  },
+  "clusters": [
+    {
+      "id": "C01",
+      "cornerIdxs": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "arcS0": 6284.462,
+      "arcS1": 6300.305,
+      "sourceS0": 7148,
+      "sourceS1": 7164,
+      "count": 4,
+      "maxDeg": 68.69,
+      "maxDegIdx": 2,
+      "origins": {
+        "raw": 4,
+        "candidate-seam": 0,
+        "candidate-interior": 0,
+        "unknown": 0
+      },
+      "rawRelations": {
+        "same-as-raw": 4,
+        "reduced-from-raw": 0,
+        "new": 0,
+        "unknown": 0
+      },
+      "seamWindows": []
+    },
+    {
+      "id": "C02",
+      "cornerIdxs": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "arcS0": 6541.882,
+      "arcS1": 6583.437,
+      "sourceS0": 7426,
+      "sourceS1": 7468,
+      "count": 6,
+      "maxDeg": 88.86,
+      "maxDegIdx": 10,
+      "origins": {
+        "raw": 6,
+        "candidate-seam": 0,
+        "candidate-interior": 0,
+        "unknown": 0
+      },
+      "rawRelations": {
+        "same-as-raw": 6,
+        "reduced-from-raw": 0,
+        "new": 0,
+        "unknown": 0
+      },
+      "seamWindows": []
+    },
+    {
+      "id": "C03",
+      "cornerIdxs": [
+        11,
+        12,
+        13,
+        14
+      ],
+      "arcS0": 8856.12,
+      "arcS1": 8871.881,
+      "sourceS0": 10387.1,
+      "sourceS1": 10403.1,
+      "count": 4,
+      "maxDeg": 83.53,
+      "maxDegIdx": 11,
+      "origins": {
+        "raw": 4,
+        "candidate-seam": 0,
+        "candidate-interior": 0,
+        "unknown": 0
+      },
+      "rawRelations": {
+        "same-as-raw": 4,
+        "reduced-from-raw": 0,
+        "new": 0,
+        "unknown": 0
+      },
+      "seamWindows": []
+    }
+  ],
+  "corners": [
+    {
+      "idx": 1,
+      "i": 7148,
+      "arcS": 6284.462,
+      "sourceS": 7148,
+      "deg": 57.88,
+      "hPrev": 0.81,
+      "hNext": 0.999,
+      "headingInDeg": -170.8,
+      "headingOutDeg": 131.3,
+      "turnSign": "L",
+      "origin": "raw",
+      "windows": [],
+      "boundary": null,
+      "rawAngleDeg": 57.9,
+      "rawAngleAtSourceS": 7148,
+      "rawRelation": "same-as-raw",
+      "cluster": "C01",
+      "degRank": 8
+    },
+    {
+      "idx": 2,
+      "i": 7154,
+      "arcS": 6290.433,
+      "sourceS": 7154,
+      "deg": 68.69,
+      "hPrev": 0.992,
+      "hNext": 1.003,
+      "headingInDeg": 131.7,
+      "headingOutDeg": -159.6,
+      "turnSign": "R",
+      "origin": "raw",
+      "windows": [],
+      "boundary": null,
+      "rawAngleDeg": 68.7,
+      "rawAngleAtSourceS": 7154,
+      "rawRelation": "same-as-raw",
+      "cluster": "C01",
+      "degRank": 6
+    },
+    {
+      "idx": 3,
+      "i": 7160,
+      "arcS": 6296.265,
+      "sourceS": 7160,
+      "deg": 43.12,
+      "hPrev": 0.828,
+      "hNext": 1.01,
+      "headingInDeg": -132.6,
+      "headingOutDeg": -89.4,
+      "turnSign": "R",
+      "origin": "raw",
+      "windows": [],
+      "boundary": null,
+      "rawAngleDeg": 43.1,
+      "rawAngleAtSourceS": 7160,
+      "rawRelation": "same-as-raw",
+      "cluster": "C01",
+      "degRank": 11
+    },
+    {
+      "idx": 4,
+      "i": 7164,
+      "arcS": 6300.305,
+      "sourceS": 7164,
+      "deg": 43.28,
+      "hPrev": 1.01,
+      "hNext": 0.885,
+      "headingInDeg": -89.4,
+      "headingOutDeg": -132.7,
+      "turnSign": "L",
+      "origin": "raw",
+      "windows": [],
+      "boundary": null,
+      "rawAngleDeg": 43.3,
+      "rawAngleAtSourceS": 7164,
+      "rawRelation": "same-as-raw",
+      "cluster": "C01",
+      "degRank": 10
+    },
+    {
+      "idx": 5,
+      "i": 7426,
+      "arcS": 6541.882,
+      "sourceS": 7426,
+      "deg": 83.68,
+      "hPrev": 0.674,
+      "hNext": 1.023,
+      "headingInDeg": -164.5,
+      "headingOutDeg": 111.8,
+      "turnSign": "L",
+      "origin": "raw",
+      "windows": [],
+      "boundary": null,
+      "rawAngleDeg": 83.7,
+      "rawAngleAtSourceS": 7426,
+      "rawRelation": "same-as-raw",
+      "cluster": "C02",
+      "degRank": 2
+    },
+    {
+      "idx": 6,
+      "i": 7428,
+      "arcS": 6543.788,
+      "sourceS": 7428,
+      "deg": 63.39,
+      "hPrev": 0.882,
+      "hNext": 0.991,
+      "headingInDeg": 125.3,
+      "headingOutDeg": -171.3,
+      "turnSign": "R",
+      "origin": "raw",
+      "windows": [],
+      "boundary": null,
+      "rawAngleDeg": 63.4,
+      "rawAngleAtSourceS": 7428,
+      "rawRelation": "same-as-raw",
+      "cluster": "C02",
+      "degRank": 7
+    },
+    {
+      "idx": 7,
+      "i": 7449,
+      "arcS": 6564.651,
+      "sourceS": 7449,
+      "deg": 44.72,
+      "hPrev": 0.885,
+      "hNext": 1.007,
+      "headingInDeg": 147.9,
+      "headingOutDeg": 103.2,
+      "turnSign": "L",
+      "origin": "raw",
+      "windows": [],
+      "boundary": null,
+      "rawAngleDeg": 44.7,
+      "rawAngleAtSourceS": 7449,
+      "rawRelation": "same-as-raw",
+      "cluster": "C02",
+      "degRank": 9
+    },
+    {
+      "idx": 8,
+      "i": 7453,
+      "arcS": 6568.677,
+      "sourceS": 7453,
+      "deg": 42.05,
+      "hPrev": 1.007,
+      "hNext": 0.755,
+      "headingInDeg": 103.2,
+      "headingOutDeg": 145.3,
+      "turnSign": "R",
+      "origin": "raw",
+      "windows": [],
+      "boundary": null,
+      "rawAngleDeg": 42,
+      "rawAngleAtSourceS": 7453,
+      "rawRelation": "same-as-raw",
+      "cluster": "C02",
+      "degRank": 12
+    },
+    {
+      "idx": 9,
+      "i": 7454,
+      "arcS": 6569.432,
+      "sourceS": 7454,
+      "deg": 41.08,
+      "hPrev": 0.755,
+      "hNext": 0.996,
+      "headingInDeg": 145.3,
+      "headingOutDeg": -173.7,
+      "turnSign": "R",
+      "origin": "raw",
+      "windows": [],
+      "boundary": null,
+      "rawAngleDeg": 41.1,
+      "rawAngleAtSourceS": 7454,
+      "rawRelation": "same-as-raw",
+      "cluster": "C02",
+      "degRank": 13
+    },
+    {
+      "idx": 10,
+      "i": 7468,
+      "arcS": 6583.437,
+      "sourceS": 7468,
+      "deg": 88.86,
+      "hPrev": 0.997,
+      "hNext": 0.995,
+      "headingInDeg": -173.1,
+      "headingOutDeg": -84.2,
+      "turnSign": "R",
+      "origin": "raw",
+      "windows": [],
+      "boundary": null,
+      "rawAngleDeg": 88.9,
+      "rawAngleAtSourceS": 7468,
+      "rawRelation": "same-as-raw",
+      "cluster": "C02",
+      "degRank": 1
+    },
+    {
+      "idx": 11,
+      "i": 13015,
+      "arcS": 8856.12,
+      "sourceS": 10387.1,
+      "deg": 83.53,
+      "hPrev": 0.9,
+      "hNext": 1.005,
+      "headingInDeg": 102.2,
+      "headingOutDeg": -174.3,
+      "turnSign": "R",
+      "origin": "raw",
+      "windows": [],
+      "boundary": null,
+      "rawAngleDeg": 83.5,
+      "rawAngleAtSourceS": 10387.1,
+      "rawRelation": "same-as-raw",
+      "cluster": "C03",
+      "degRank": 3
+    },
+    {
+      "idx": 12,
+      "i": 13020,
+      "arcS": 8861.043,
+      "sourceS": 10392.1,
+      "deg": 78.97,
+      "hPrev": 0.92,
+      "hNext": 0.996,
+      "headingInDeg": 179.4,
+      "headingOutDeg": 100.4,
+      "turnSign": "L",
+      "origin": "raw",
+      "windows": [],
+      "boundary": null,
+      "rawAngleDeg": 79,
+      "rawAngleAtSourceS": 10392.1,
+      "rawRelation": "same-as-raw",
+      "cluster": "C03",
+      "degRank": 4
+    },
+    {
+      "idx": 13,
+      "i": 13027,
+      "arcS": 8867.864,
+      "sourceS": 10399.1,
+      "deg": 70.46,
+      "hPrev": 0.841,
+      "hNext": 1.003,
+      "headingInDeg": 87.3,
+      "headingOutDeg": 16.8,
+      "turnSign": "L",
+      "origin": "raw",
+      "windows": [],
+      "boundary": null,
+      "rawAngleDeg": 70.5,
+      "rawAngleAtSourceS": 10399.1,
+      "rawRelation": "same-as-raw",
+      "cluster": "C03",
+      "degRank": 5
+    },
+    {
+      "idx": 14,
+      "i": 13031,
+      "arcS": 8871.881,
+      "sourceS": 10403.1,
+      "deg": 40.25,
+      "hPrev": 1.003,
+      "hNext": 0.846,
+      "headingInDeg": 16.8,
+      "headingOutDeg": 57.1,
+      "turnSign": "R",
+      "origin": "raw",
+      "windows": [],
+      "boundary": null,
+      "rawAngleDeg": 40.3,
+      "rawAngleAtSourceS": 10403.1,
+      "rawRelation": "same-as-raw",
+      "cluster": "C03",
+      "degRank": 14
+    }
+  ]
+}

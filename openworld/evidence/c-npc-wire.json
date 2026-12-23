@@ -1,0 +1,253 @@
+{
+  "task": "task-70",
+  "owner": "c-npc-wire",
+  "generatedAt": "2026-12-20T01:02:14.171Z",
+  "result": "pass",
+  "summary": {
+    "n": "tickNpcSchedules wired into GameplayController after tickTimeWeather (book = TAISHAN_STREET_VENDOR_SCHEDULE); GameplayView.npcSchedule + window.__openworld.gameplayNpcSchedule(); HUD #gp-npc-activity; NpcRuntime activity + marker tint; SaveStateV1.npcSchedule optional save/restore.",
+    "unit": "537/537 (526 + 11 npcScheduleWire)",
+    "e2e": "272/272 (233 + 39 npc.* / npcSchedule checks)",
+    "typecheck": "exit 0",
+    "checkE2e": "CHECK-E2E: PASS (smoke 4/4, b6 camera 11/11, b4 npc 34/34)",
+    "build": "exit 0",
+    "b1Gate": "29/29 PASS after appTsSha256 ledger amend (before: 28/29, evidence.snapshotChain only)"
+  },
+  "unit": {
+    "baseline": 526,
+    "now": 537,
+    "new": 11,
+    "pass": 537,
+    "fail": 0,
+    "newFile": "tests/unit/npcScheduleWire.test.mjs",
+    "addedToPackageJsonTestUnit": true
+  },
+  "e2e": {
+    "baseline": 233,
+    "now": 272,
+    "pass": 272,
+    "fail": 0,
+    "newChecks": 39,
+    "consoleErrors": 0,
+    "pageErrors": 0,
+    "ok": true
+  },
+  "typecheck": {
+    "exit": 0
+  },
+  "checkE2e": {
+    "pass": true,
+    "smoke": "4/4 cases",
+    "b6Camera": "11/11 checks, 288 poses, 0 violations",
+    "b4Npc": "34/34"
+  },
+  "build": {
+    "exit": 0
+  },
+  "b1Gate": {
+    "beforeAmend": "28/29 PASS; blocker evidence.snapshotChain (appTsSha256 only)",
+    "afterAmend": "29/29 PASS",
+    "appTsSha256Before": "a503839e6cc479f90091174f5489f559023adb007cf6bc8ac0a4cb76e34e5ef4",
+    "appTsSha256After": "a8fdf6ea1651fca7636082e763e16047a1cf3ab4b90b18b18aa3269a663295f3",
+    "ledgerSha256": "1aa3005679b28cc2064e1833319be3c815ac9fe60edb01e39b6e57d1859c373d",
+    "gateReportSha256": "28f3b6d84157502d46b5673157a5aa4f6e07e76c3507f071d6947e68055fdaf0",
+    "archiveLedgerSha256": "8c216a277a88cacc07e24b0f8378377c0c38f66ed58fe8e0f1c72ed82259cd1f",
+    "archiveGateReportSha256": "bbeeada4eb3820be1dff621fc38e7ad86603b9f6e13dcd235b696b4fe6b2cae3",
+    "archiveLedger": "evidence/b1-arc-reparam.s13-cnpcschedule-archive.json",
+    "archiveGateReport": "evidence/b1-gate-report.s13-cnpcschedule-archive.json",
+    "walkRerun": false,
+    "note": "Only inputs.final.appTsSha256 re-bound (plus generatedAt/lastAmendedAt/lastAmendedBy/status + cNpcSchedule block). world/geometry/collision/nav/visual/walk evidence unchanged S13."
+  },
+  "schedule": {
+    "book": "TAISHAN_STREET_VENDOR_SCHEDULE (npc_street_vendor / 红门街市摊主)",
+    "activities": [
+      "stall",
+      "mountain",
+      "meal",
+      "closeStall",
+      "rest"
+    ],
+    "defaultBookExport": "NPC_SCHEDULE_DEFAULT_BOOK",
+    "vendorIdExport": "NPC_SCHEDULE_VENDOR_ID",
+    "dedupe": "context key day|minuteOfDay|season|weather; tickCount bumps only on context change",
+    "bootAt0800": "stall / stall-morning / 摆摊"
+  },
+  "api": {
+    "gameplayNpcSchedule": "window.__openworld.gameplayNpcSchedule(): NpcScheduleView | null",
+    "alsoIn": "window.__openworld.gameplay().view.npcSchedule; window.__openworld.npc().activity; marker.activity/activityLabel/color",
+    "hud": "#gp-npc-activity (data-npc-id, data-activity, data-activity-label, data-rule-id, data-priority, data-fallback, data-transitions, data-since-clock, data-tick-count)",
+    "saveField": "SaveStateV1.npcSchedule"
+  },
+  "files": [
+    {
+      "path": "src/ui/gameplayController.ts",
+      "sha256": "261281b05fb74037e8e6f9ba54a88dda3e5978aeb1cde04c8135fef8b9e17c63",
+      "bytes": 27046,
+      "change": "modified"
+    },
+    {
+      "path": "src/game/app.ts",
+      "sha256": "a8fdf6ea1651fca7636082e763e16047a1cf3ab4b90b18b18aa3269a663295f3",
+      "bytes": 103070,
+      "change": "modified"
+    },
+    {
+      "path": "src/game/npcRuntime.ts",
+      "sha256": "ecd9a1562552720c60a100c26acd2a9d86e8948c5f83a5046acc6154f8393b14",
+      "bytes": 14969,
+      "change": "modified"
+    },
+    {
+      "path": "src/ui/gameplayUi.ts",
+      "sha256": "5098e83feaceb55d2d1a8a348bec5b501d9d016cdf4b71299cdd520179de75f1",
+      "bytes": 38697,
+      "change": "modified"
+    },
+    {
+      "path": "src/core/saveService.ts",
+      "sha256": "36f2e40983c98a2e8825fd826a891b4e8b8e36defd5c085383c74bc767beb2e4",
+      "bytes": 3167,
+      "change": "modified"
+    },
+    {
+      "path": "tests/unit/npcScheduleWire.test.mjs",
+      "sha256": "5508655e4a186229f407655892bf0cf04a1e68a047c4c16a5eb411464ba5b9a1",
+      "bytes": 17137,
+      "change": "new"
+    },
+    {
+      "path": "tests/c-slice-e2e.mjs",
+      "sha256": "19c30f06b513c1c1cda8ce7cc34e7a5e643b609726ac6d432e193c96a6a31844",
+      "bytes": 93440,
+      "change": "modified (+39 npc checks)"
+    },
+    {
+      "path": "package.json",
+      "sha256": "8e0bfbed0b8d97fae14bb13fdbdbb02353687a9dc6e51cf99a3dfeb220a7f16f",
+      "bytes": 4187,
+      "change": "modified (test:unit += npcScheduleWire)"
+    },
+    {
+      "path": "docs/plans/C-npc-wire.md",
+      "sha256": "5ac542267b6e03b94c492d6ce78ebe2d49727d67eac226060a10b6c4208d8934",
+      "bytes": 16609,
+      "change": "new"
+    },
+    {
+      "path": "docs/plans/C-npc-schedule.md",
+      "sha256": "2f044ab9b4f92e5a1e8db06b16ecf63d60748c815b3e79bbd2952f30c7e9375f",
+      "bytes": 37301,
+      "change": "wiring note"
+    },
+    {
+      "path": "README.md",
+      "sha256": "1c6c97a3b6be19d0afc9e020e6c33c7b7067b17113a386e9d0709c217d3117e1",
+      "bytes": 7484,
+      "change": "C NPC schedule section"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "evidence/c-slice-e2e.json",
+      "sha256": "85ce189b73e610102ec830ebc97fb506be3cf55db4be74bd7dfc64156cc503d1",
+      "bytes": 50301
+    },
+    {
+      "path": "evidence/c-npc-c-slice-e2e.log",
+      "sha256": "c30ba6dce316cc0d467497dd3f2d873a8dddbd8608440ae8d1ddda237c01adc5",
+      "bytes": 13838
+    },
+    {
+      "path": "evidence/c-npc-unit.log",
+      "sha256": "bbb706c00a99c42ae952eb07dc456e46678c7a87c69a54b03f934a34edb16bd4",
+      "bytes": 54836
+    },
+    {
+      "path": "evidence/c-npc-typecheck.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "evidence/c-npc-check-e2e.log",
+      "sha256": "002df8635c7338063d6782651be503b80bdf02af4bb74366333ff5187ce6bdad",
+      "bytes": 13663
+    },
+    {
+      "path": "evidence/c-npc-build.log",
+      "sha256": "e3c8ff80800bfeff554355f05284b311e16fc904496f3ab293d201de1d0e5498",
+      "bytes": 24152
+    },
+    {
+      "path": "evidence/c-npc-b1-gate.log",
+      "sha256": "6e82870a7297318ac9be339a7e54bc0826a41336504b69a220a05e31899e4b1d",
+      "bytes": 9655
+    },
+    {
+      "path": "evidence/b1-arc-reparam.json",
+      "sha256": "1aa3005679b28cc2064e1833319be3c815ac9fe60edb01e39b6e57d1859c373d",
+      "bytes": 84255
+    },
+    {
+      "path": "evidence/b1-gate-report.json",
+      "sha256": "28f3b6d84157502d46b5673157a5aa4f6e07e76c3507f071d6947e68055fdaf0",
+      "bytes": 54619
+    },
+    {
+      "path": "evidence/b1-arc-reparam.s13-cnpcschedule-archive.json",
+      "sha256": "8c216a277a88cacc07e24b0f8378377c0c38f66ed58fe8e0f1c72ed82259cd1f",
+      "bytes": 78040
+    },
+    {
+      "path": "evidence/b1-gate-report.s13-cnpcschedule-archive.json",
+      "sha256": "bbeeada4eb3820be1dff621fc38e7ad86603b9f6e13dcd235b696b4fe6b2cae3",
+      "bytes": 54620
+    }
+  ],
+  "newE2eCheckIds": [
+    "npc.bootSchedule",
+    "npc.bootApi",
+    "npc.hudHiddenOnTitle",
+    "npc.hudVisibleAfterStart",
+    "extend.saveHasNpcSchedule",
+    "extend.reload.npcScheduleRestored",
+    "extend.reload.npcHudRestored",
+    "npc.apiPresent",
+    "npc.apiMatchesView",
+    "npc.timeWindowStall",
+    "npc.hudShowsActivity",
+    "npc.hudTextAndAttrs",
+    "npc.boundaryMeal",
+    "npc.transitionCounted",
+    "npc.hudFollowsBoundary",
+    "npc.boundaryAfternoonStall",
+    "npc.boundaryCloseStall",
+    "npc.boundaryDinner",
+    "npc.boundaryRest",
+    "npc.transitionChain",
+    "npc.hudShowsRest",
+    "npc.returnStall",
+    "npc.weatherRest",
+    "npc.hudShowsWeatherRest",
+    "npc.weatherClears",
+    "npc.weatherCloseStall",
+    "npc.fairDayStall",
+    "npc.weekendMountain",
+    "npc.weekendRainRest",
+    "npc.winterLateOpen",
+    "npc.winterWeekendMountain",
+    "npc.winterSeasonContext",
+    "npc.viewMatchesApi",
+    "npc.saveWritesState",
+    "npc.reload.ready",
+    "npc.reload.restored",
+    "npc.reload.hudShowsRestoredActivity",
+    "npc.markerShowsActivity",
+    "npc.markerTintFollowsActivity"
+  ],
+  "notClaimed": [
+    "No B1 walk evidence re-run",
+    "No NPC model/animation/navigation changes (existing B4 marker only tinted per activity)",
+    "Schedule only in street zone (GameplayController only exists there)",
+    "Not a C gate signoff; C-status NOT_DONE scope items unchanged",
+    "No git operations"
+  ]
+}

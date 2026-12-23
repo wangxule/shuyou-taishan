@@ -1,0 +1,1198 @@
+{
+  "task": "task-83",
+  "owner": "e-npc-runtime",
+  "generatedAt": "2026-12-20T02:50:29.819Z",
+  "status": "IMPLEMENTED + TESTED (street default on) — design-level lightweight markers, NOT final art; not an E gate signoff",
+  "feature": {
+    "mount": "street (c-slice) only; ?npcs=0|off disables; ?npcs=<n> caps visible; default roster lod (viewDistanceM 120 / maxVisible 24 / minStreetVisible 12)",
+    "population": "e-npc-roster 30 cast (24 looks / 6 professions / 5 named) → generated npcPopulation; activity from getNpcActivityAt at timeWeather.minuteOfDay",
+    "activityPose": {
+      "stall": "base slot",
+      "meal": "s +1.6m; lateral × 0.65",
+      "closeStall": "s +0.9m; |lateral| +0.25m (clamped ±1.8)",
+      "mountain": "off-shift (hidden)",
+      "rest": "off-shift (hidden)"
+    },
+    "lod": "full ≤14m (budget 6, body+head=2 meshes) / reduced ≤34m (budget 10, cone=1 mesh) / billboard ≤120m (budget 20, camera-facing plane=1 mesh) / culled; hysteresisM 2.5; camera jump >20m resets LOD; 30×4=120 meshes total",
+    "avoidance": "planNpcAvoidance standing dir:0; player bubble 1.5m / personal 0.8m / lookAhead 3.2m / maxLateral 1.8m; lateral only, s untouched; one-step",
+    "api": [
+      "npcPopulation()",
+      "npcPopulationSetEnabled(bool)",
+      "npcPopulationSetMaxVisible(n|null)",
+      "npcPopulationResetLod()"
+    ],
+    "hud": "#hud-npc-pop inside .perf-panel → e.g. “23 可见 · 27 在岗”"
+  },
+  "tests": {
+    "eNpcRuntimeE2e": {
+      "file": "tests/e-npc-runtime-e2e.mjs",
+      "total": 72,
+      "pass": 72,
+      "fail": 0,
+      "ok": true
+    },
+    "eNpcRuntimeUnit": {
+      "file": "tests/unit/npcPopulationRuntime.test.mjs",
+      "total": 10,
+      "pass": 10,
+      "standalone": true,
+      "note": "not added to package.json test:unit"
+    },
+    "unitFull": {
+      "total": 759,
+      "pass": 759,
+      "fail": 0,
+      "note": "npm run test:unit; includes e-save-migration saveMigration tests added concurrently (698 baseline still green)"
+    },
+    "cSliceE2e": {
+      "total": 308,
+      "pass": 308,
+      "log": "evidence/e-npc-runtime-check-e2e.log"
+    },
+    "dMainlineE2e": {
+      "total": 450,
+      "pass": 450,
+      "log": "evidence/e-npc-runtime-d-mainline-e2e.log"
+    },
+    "checkE2e": {
+      "pass": true,
+      "covers": [
+        "smoke",
+        "probe-state",
+        "b6-camera-e2e 11/11",
+        "b4-npc-e2e 34/34",
+        "c-slice-e2e 308/308"
+      ]
+    },
+    "b1Gate": {
+      "verdict": "PASS",
+      "pass": 29,
+      "total": 29,
+      "appTsShaRebind": true
+    },
+    "typecheck": {
+      "exit": 0,
+      "log": "evidence/e-npc-runtime-typecheck.log"
+    },
+    "build": {
+      "exit": 0,
+      "log": "evidence/e-npc-runtime-build.log"
+    }
+  },
+  "b1Rebind": {
+    "oldAppTsSha256": "4e5b218da13a2174987d01994511429920d970a21d813bd32f1cc796d6c22de1",
+    "newAppTsSha256": "b96b2f34cd478e99df5396af07a3af6ef682fcea4672149cd4fa8979d781ad86",
+    "ledgerSha256": "6ef01dda6610c20d39d8e4dedda569f387ab5c560c49269d7a3e9ed136516337",
+    "archive": "evidence/b1-arc-reparam.s13-enpcruntime-archive.json",
+    "previousGateReportArchive": "evidence/b1-gate-report.s13-enpcruntime-preamend-archive.json",
+    "note": "Only inputs.final.appTsSha256 changed; 17/18 -> 18/18 snapshotChain hashes, B1 gate 29/29 PASS restored. Previous amendment: d-mainline-integrate (task-78). This is an app.ts-only hash re-bind; it does not claim new B1 evidence."
+  },
+  "samples": {
+    "boot": {
+      "minuteOfDay": 480,
+      "clockText": "08:00",
+      "centerS": 1654.6,
+      "centerLateralM": 0,
+      "counts": {
+        "full": 2,
+        "reduced": 2,
+        "billboard": 5,
+        "visible": 9,
+        "inView": 9,
+        "streetVisible": 20,
+        "hidden": 21
+      },
+      "active": 20,
+      "visible": 9,
+      "byTier": {
+        "full": 2,
+        "reduced": 2,
+        "billboard": 5
+      },
+      "byActivity": {
+        "stall": 9,
+        "mountain": 0,
+        "meal": 0,
+        "closeStall": 0,
+        "rest": 0
+      },
+      "allByActivity": {
+        "stall": 20,
+        "mountain": 2,
+        "meal": 0,
+        "closeStall": 0,
+        "rest": 8
+      },
+      "meshStats": {
+        "total": 120,
+        "enabled": 11,
+        "byTier": {
+          "full": 4,
+          "reduced": 2,
+          "billboard": 5
+        },
+        "perEntry": {
+          "full": 2,
+          "reduced": 1,
+          "billboard": 1
+        }
+      },
+      "hysteresis": {
+        "applied": false,
+        "trackedTiers": 9,
+        "hysteresisM": 2.5,
+        "resetM": 20
+      },
+      "engaged": [
+        "npc.cslice.gatekeeper"
+      ],
+      "avoidance": {
+        "continue": 19,
+        "sidestep-left": 0,
+        "sidestep-right": 0,
+        "slow": 0,
+        "hold": 0,
+        "yield-player": 1
+      },
+      "hiddenReasons": {
+        "out-of-range": 11,
+        "off-shift": 10
+      },
+      "meetsStreetMinimum": false
+    },
+    "main0800": {
+      "minuteOfDay": 480,
+      "clockText": "08:00",
+      "centerS": 1759.6,
+      "centerLateralM": -0.000007200000053053657,
+      "counts": {
+        "full": 3,
+        "reduced": 1,
+        "billboard": 14,
+        "visible": 18,
+        "inView": 18,
+        "streetVisible": 20,
+        "hidden": 12
+      },
+      "active": 20,
+      "visible": 18,
+      "byTier": {
+        "full": 3,
+        "reduced": 1,
+        "billboard": 14
+      },
+      "byActivity": {
+        "stall": 18,
+        "mountain": 0,
+        "meal": 0,
+        "closeStall": 0,
+        "rest": 0
+      },
+      "allByActivity": {
+        "stall": 20,
+        "mountain": 2,
+        "meal": 0,
+        "closeStall": 0,
+        "rest": 8
+      },
+      "meshStats": {
+        "total": 120,
+        "enabled": 21,
+        "byTier": {
+          "full": 6,
+          "reduced": 1,
+          "billboard": 14
+        },
+        "perEntry": {
+          "full": 2,
+          "reduced": 1,
+          "billboard": 1
+        }
+      },
+      "hysteresis": {
+        "applied": false,
+        "trackedTiers": 18,
+        "hysteresisM": 2.5,
+        "resetM": 20
+      },
+      "engaged": [
+        "npc.e.amb.food.05"
+      ],
+      "avoidance": {
+        "continue": 19,
+        "sidestep-left": 0,
+        "sidestep-right": 0,
+        "slow": 0,
+        "hold": 0,
+        "yield-player": 1
+      },
+      "hiddenReasons": {
+        "off-shift": 10,
+        "out-of-range": 2
+      },
+      "meetsStreetMinimum": true
+    },
+    "tenHundred": {
+      "minuteOfDay": 600,
+      "clockText": "10:00",
+      "centerS": 1759.6,
+      "centerLateralM": -0.000007200000053053657,
+      "counts": {
+        "full": 3,
+        "reduced": 4,
+        "billboard": 16,
+        "visible": 23,
+        "inView": 23,
+        "streetVisible": 27,
+        "hidden": 7
+      },
+      "active": 27,
+      "visible": 23,
+      "byTier": {
+        "full": 3,
+        "reduced": 4,
+        "billboard": 16
+      },
+      "byActivity": {
+        "stall": 23,
+        "mountain": 0,
+        "meal": 0,
+        "closeStall": 0,
+        "rest": 0
+      },
+      "allByActivity": {
+        "stall": 27,
+        "mountain": 3,
+        "meal": 0,
+        "closeStall": 0,
+        "rest": 0
+      },
+      "meshStats": {
+        "total": 120,
+        "enabled": 26,
+        "byTier": {
+          "full": 6,
+          "reduced": 4,
+          "billboard": 16
+        },
+        "perEntry": {
+          "full": 2,
+          "reduced": 1,
+          "billboard": 1
+        }
+      },
+      "hysteresis": {
+        "applied": true,
+        "trackedTiers": 23,
+        "hysteresisM": 2.5,
+        "resetM": 20
+      },
+      "engaged": [
+        "npc.e.amb.food.05"
+      ],
+      "avoidance": {
+        "continue": 26,
+        "sidestep-left": 0,
+        "sidestep-right": 0,
+        "slow": 0,
+        "hold": 0,
+        "yield-player": 1
+      },
+      "hiddenReasons": {
+        "off-shift": 3,
+        "out-of-range": 4
+      },
+      "meetsStreetMinimum": true
+    },
+    "tenEntries": {
+      "pancake": {
+        "instanceId": "npc.e.street.pancake",
+        "name": "王桂香",
+        "activity": "stall",
+        "activityLabel": "摆摊",
+        "color": [
+          0.95,
+          0.55,
+          0.14
+        ],
+        "s": 1705,
+        "lateralM": -1.2,
+        "baseS": 1705,
+        "baseLateralM": -1.2,
+        "sOffsetM": 0,
+        "lateralOffsetM": 0,
+        "tier": "billboard",
+        "distanceM": 54.61318506295015,
+        "world": {
+          "x": -201.016,
+          "y": 231.608,
+          "z": -1621.299
+        },
+        "avoidance": {
+          "instanceId": "npc.e.street.pancake",
+          "action": "continue",
+          "lateralOffsetM": 0,
+          "targetLateralM": -1.2,
+          "speedScale": 1,
+          "blockingId": null,
+          "gapM": null
+        }
+      },
+      "tea": {
+        "instanceId": "npc.cslice.tea",
+        "name": "陈三娘",
+        "activity": "stall",
+        "activityLabel": "摆摊",
+        "color": [
+          0.95,
+          0.55,
+          0.14
+        ],
+        "s": 1747,
+        "lateralM": -1.5,
+        "baseS": 1747,
+        "baseLateralM": -1.5,
+        "sOffsetM": 0,
+        "lateralOffsetM": 0,
+        "tier": "full",
+        "distanceM": 12.688970738403071,
+        "world": {
+          "x": -208.552,
+          "y": 233.716,
+          "z": -1661.25
+        },
+        "avoidance": {
+          "instanceId": "npc.cslice.tea",
+          "action": "continue",
+          "lateralOffsetM": 0,
+          "targetLateralM": -1.5,
+          "speedScale": 1,
+          "blockingId": null,
+          "gapM": null
+        }
+      },
+      "vendor01": {
+        "instanceId": "npc.e.amb.vendor.01",
+        "name": null,
+        "activity": "stall",
+        "activityLabel": "摆摊",
+        "color": [
+          0.95,
+          0.55,
+          0.14
+        ],
+        "s": 1768,
+        "lateralM": -1.3,
+        "baseS": 1768,
+        "baseLateralM": -1.3,
+        "sOffsetM": 0,
+        "lateralOffsetM": 0,
+        "tier": "full",
+        "distanceM": 8.499998898826588,
+        "world": {
+          "x": -216.876,
+          "y": 234.602,
+          "z": -1680.579
+        },
+        "avoidance": {
+          "instanceId": "npc.e.amb.vendor.01",
+          "action": "continue",
+          "lateralOffsetM": 0,
+          "targetLateralM": -1.3,
+          "speedScale": 1,
+          "blockingId": null,
+          "gapM": null
+        }
+      },
+      "byTier": {
+        "full": [
+          "npc.cslice.tea",
+          "npc.e.amb.food.05",
+          "npc.e.amb.vendor.01"
+        ],
+        "reduced": [
+          "npc.e.amb.vendor.02",
+          "npc.e.amb.food.04",
+          "npc.e.amb.vendor.03",
+          "npc.e.amb.food.03"
+        ],
+        "billboard": [
+          "npc.e.street.pancake",
+          "npc.cslice.porter",
+          "npc.cslice.gatekeeper",
+          "npc.e.street.guide",
+          "npc.e.amb.food.02",
+          "npc.e.amb.vendor.05",
+          "npc.e.amb.vendor.06",
+          "npc.e.amb.food.01",
+          "npc.e.amb.porter.01",
+          "npc.e.amb.tea.04",
+          "npc.e.amb.tea.03",
+          "npc.e.amb.tea.02",
+          "npc.e.amb.porter.03",
+          "npc.e.amb.tea.01",
+          "npc.e.amb.porter.04",
+          "npc.e.amb.temple.01"
+        ]
+      }
+    },
+    "elevenHundred": {
+      "minuteOfDay": 660,
+      "clockText": "11:00",
+      "centerS": 1759.6,
+      "centerLateralM": -0.000007200000053053657,
+      "counts": {
+        "full": 3,
+        "reduced": 4,
+        "billboard": 15,
+        "visible": 22,
+        "inView": 22,
+        "streetVisible": 26,
+        "hidden": 8
+      },
+      "active": 26,
+      "visible": 22,
+      "byTier": {
+        "full": 3,
+        "reduced": 4,
+        "billboard": 15
+      },
+      "byActivity": {
+        "stall": 21,
+        "mountain": 0,
+        "meal": 1,
+        "closeStall": 0,
+        "rest": 0
+      },
+      "allByActivity": {
+        "stall": 24,
+        "mountain": 4,
+        "meal": 2,
+        "closeStall": 0,
+        "rest": 0
+      },
+      "meshStats": {
+        "total": 120,
+        "enabled": 25,
+        "byTier": {
+          "full": 6,
+          "reduced": 4,
+          "billboard": 15
+        },
+        "perEntry": {
+          "full": 2,
+          "reduced": 1,
+          "billboard": 1
+        }
+      },
+      "hysteresis": {
+        "applied": true,
+        "trackedTiers": 22,
+        "hysteresisM": 2.5,
+        "resetM": 20
+      },
+      "engaged": [
+        "npc.e.amb.food.05"
+      ],
+      "avoidance": {
+        "continue": 25,
+        "sidestep-left": 0,
+        "sidestep-right": 0,
+        "slow": 0,
+        "hold": 0,
+        "yield-player": 1
+      },
+      "hiddenReasons": {
+        "off-shift": 4,
+        "out-of-range": 4
+      },
+      "meetsStreetMinimum": true
+    },
+    "eighteenThirty": {
+      "minuteOfDay": 1110,
+      "clockText": "18:30",
+      "centerS": 1759.6,
+      "centerLateralM": -0.000007200000053053657,
+      "counts": {
+        "full": 2,
+        "reduced": 4,
+        "billboard": 9,
+        "visible": 15,
+        "inView": 15,
+        "streetVisible": 17,
+        "hidden": 15
+      },
+      "active": 17,
+      "visible": 15,
+      "byTier": {
+        "full": 2,
+        "reduced": 4,
+        "billboard": 9
+      },
+      "byActivity": {
+        "stall": 6,
+        "mountain": 0,
+        "meal": 0,
+        "closeStall": 9,
+        "rest": 0
+      },
+      "allByActivity": {
+        "stall": 6,
+        "mountain": 0,
+        "meal": 0,
+        "closeStall": 11,
+        "rest": 13
+      },
+      "meshStats": {
+        "total": 120,
+        "enabled": 17,
+        "byTier": {
+          "full": 4,
+          "reduced": 4,
+          "billboard": 9
+        },
+        "perEntry": {
+          "full": 2,
+          "reduced": 1,
+          "billboard": 1
+        }
+      },
+      "hysteresis": {
+        "applied": true,
+        "trackedTiers": 15,
+        "hysteresisM": 2.5,
+        "resetM": 20
+      },
+      "engaged": [
+        "npc.e.amb.food.05"
+      ],
+      "avoidance": {
+        "continue": 16,
+        "sidestep-left": 0,
+        "sidestep-right": 0,
+        "slow": 0,
+        "hold": 0,
+        "yield-player": 1
+      },
+      "hiddenReasons": {
+        "off-shift": 13,
+        "out-of-range": 2
+      },
+      "meetsStreetMinimum": true
+    },
+    "threeAm": {
+      "minuteOfDay": 180,
+      "clockText": "03:00",
+      "centerS": 1759.6,
+      "centerLateralM": -0.000007200000053053657,
+      "counts": {
+        "full": 0,
+        "reduced": 0,
+        "billboard": 0,
+        "visible": 0,
+        "inView": 0,
+        "streetVisible": 0,
+        "hidden": 30
+      },
+      "active": 0,
+      "visible": 0,
+      "byTier": {
+        "full": 0,
+        "reduced": 0,
+        "billboard": 0
+      },
+      "byActivity": {
+        "stall": 0,
+        "mountain": 0,
+        "meal": 0,
+        "closeStall": 0,
+        "rest": 0
+      },
+      "allByActivity": {
+        "stall": 0,
+        "mountain": 0,
+        "meal": 0,
+        "closeStall": 0,
+        "rest": 30
+      },
+      "meshStats": {
+        "total": 120,
+        "enabled": 0,
+        "byTier": {
+          "full": 0,
+          "reduced": 0,
+          "billboard": 0
+        },
+        "perEntry": {
+          "full": 2,
+          "reduced": 1,
+          "billboard": 1
+        }
+      },
+      "hysteresis": {
+        "applied": true,
+        "trackedTiers": 0,
+        "hysteresisM": 2.5,
+        "resetM": 20
+      },
+      "engaged": [],
+      "avoidance": {
+        "continue": 0,
+        "sidestep-left": 0,
+        "sidestep-right": 0,
+        "slow": 0,
+        "hold": 0,
+        "yield-player": 0
+      },
+      "hiddenReasons": {
+        "off-shift": 30
+      },
+      "meetsStreetMinimum": false
+    },
+    "lod1660": {
+      "minuteOfDay": 600,
+      "clockText": "10:00",
+      "centerS": 1659.6,
+      "centerLateralM": -0.00007268000002375041,
+      "counts": {
+        "full": 3,
+        "reduced": 2,
+        "billboard": 9,
+        "visible": 14,
+        "inView": 14,
+        "streetVisible": 27,
+        "hidden": 16
+      },
+      "active": 27,
+      "visible": 14,
+      "byTier": {
+        "full": 3,
+        "reduced": 2,
+        "billboard": 9
+      },
+      "byActivity": {
+        "stall": 14,
+        "mountain": 0,
+        "meal": 0,
+        "closeStall": 0,
+        "rest": 0
+      },
+      "allByActivity": {
+        "stall": 27,
+        "mountain": 3,
+        "meal": 0,
+        "closeStall": 0,
+        "rest": 0
+      },
+      "meshStats": {
+        "total": 120,
+        "enabled": 17,
+        "byTier": {
+          "full": 6,
+          "reduced": 2,
+          "billboard": 9
+        },
+        "perEntry": {
+          "full": 2,
+          "reduced": 1,
+          "billboard": 1
+        }
+      },
+      "hysteresis": {
+        "applied": false,
+        "trackedTiers": 14,
+        "hysteresisM": 2.5,
+        "resetM": 20
+      },
+      "engaged": [
+        "npc.e.amb.tea.01"
+      ],
+      "avoidance": {
+        "continue": 26,
+        "sidestep-left": 0,
+        "sidestep-right": 0,
+        "slow": 0,
+        "hold": 0,
+        "yield-player": 1
+      },
+      "hiddenReasons": {
+        "out-of-range": 13,
+        "off-shift": 3
+      },
+      "meetsStreetMinimum": true
+    },
+    "lod1760Fresh": {
+      "minuteOfDay": 600,
+      "clockText": "10:00",
+      "centerS": 1759.6,
+      "centerLateralM": -0.000007200000053053657,
+      "counts": {
+        "full": 3,
+        "reduced": 4,
+        "billboard": 16,
+        "visible": 23,
+        "inView": 23,
+        "streetVisible": 27,
+        "hidden": 7
+      },
+      "active": 27,
+      "visible": 23,
+      "byTier": {
+        "full": 3,
+        "reduced": 4,
+        "billboard": 16
+      },
+      "byActivity": {
+        "stall": 23,
+        "mountain": 0,
+        "meal": 0,
+        "closeStall": 0,
+        "rest": 0
+      },
+      "allByActivity": {
+        "stall": 27,
+        "mountain": 3,
+        "meal": 0,
+        "closeStall": 0,
+        "rest": 0
+      },
+      "meshStats": {
+        "total": 120,
+        "enabled": 26,
+        "byTier": {
+          "full": 6,
+          "reduced": 4,
+          "billboard": 16
+        },
+        "perEntry": {
+          "full": 2,
+          "reduced": 1,
+          "billboard": 1
+        }
+      },
+      "hysteresis": {
+        "applied": false,
+        "trackedTiers": 23,
+        "hysteresisM": 2.5,
+        "resetM": 20
+      },
+      "engaged": [
+        "npc.e.amb.food.05"
+      ],
+      "avoidance": {
+        "continue": 26,
+        "sidestep-left": 0,
+        "sidestep-right": 0,
+        "slow": 0,
+        "hold": 0,
+        "yield-player": 1
+      },
+      "hiddenReasons": {
+        "off-shift": 3,
+        "out-of-range": 4
+      },
+      "meetsStreetMinimum": true
+    },
+    "lodHysteresis": {
+      "centerS": 1760.6,
+      "hysteresis": {
+        "applied": true,
+        "trackedTiers": 24,
+        "hysteresisM": 2.5,
+        "resetM": 20
+      },
+      "counts": {
+        "full": 3,
+        "reduced": 4,
+        "billboard": 17,
+        "visible": 24,
+        "inView": 24,
+        "streetVisible": 27,
+        "hidden": 6
+      }
+    },
+    "maxVisible12": {
+      "minuteOfDay": 600,
+      "clockText": "10:00",
+      "centerS": 1759.6,
+      "centerLateralM": -0.000007200000053053657,
+      "counts": {
+        "full": 3,
+        "reduced": 4,
+        "billboard": 5,
+        "visible": 12,
+        "inView": 23,
+        "streetVisible": 27,
+        "hidden": 18
+      },
+      "active": 27,
+      "visible": 12,
+      "byTier": {
+        "full": 3,
+        "reduced": 4,
+        "billboard": 5
+      },
+      "byActivity": {
+        "stall": 12,
+        "mountain": 0,
+        "meal": 0,
+        "closeStall": 0,
+        "rest": 0
+      },
+      "allByActivity": {
+        "stall": 27,
+        "mountain": 3,
+        "meal": 0,
+        "closeStall": 0,
+        "rest": 0
+      },
+      "meshStats": {
+        "total": 120,
+        "enabled": 15,
+        "byTier": {
+          "full": 6,
+          "reduced": 4,
+          "billboard": 5
+        },
+        "perEntry": {
+          "full": 2,
+          "reduced": 1,
+          "billboard": 1
+        }
+      },
+      "hysteresis": {
+        "applied": false,
+        "trackedTiers": 12,
+        "hysteresisM": 2.5,
+        "resetM": 20
+      },
+      "engaged": [
+        "npc.e.amb.food.05"
+      ],
+      "avoidance": {
+        "continue": 26,
+        "sidestep-left": 0,
+        "sidestep-right": 0,
+        "slow": 0,
+        "hold": 0,
+        "yield-player": 1
+      },
+      "hiddenReasons": {
+        "off-shift": 3,
+        "out-of-range": 4,
+        "budget": 11
+      },
+      "meetsStreetMinimum": true
+    },
+    "avoidNear": {
+      "centerS": 1767.6,
+      "engaged": [
+        "npc.e.amb.vendor.01"
+      ],
+      "avoidance": {
+        "continue": 26,
+        "sidestep-left": 0,
+        "sidestep-right": 0,
+        "slow": 0,
+        "hold": 0,
+        "yield-player": 1
+      }
+    },
+    "finalTenHundred": {
+      "minuteOfDay": 600,
+      "clockText": "10:00",
+      "centerS": 1759.6,
+      "centerLateralM": -0.000007200000053053657,
+      "counts": {
+        "full": 3,
+        "reduced": 4,
+        "billboard": 16,
+        "visible": 23,
+        "inView": 23,
+        "streetVisible": 27,
+        "hidden": 7
+      },
+      "active": 27,
+      "visible": 23,
+      "byTier": {
+        "full": 3,
+        "reduced": 4,
+        "billboard": 16
+      },
+      "byActivity": {
+        "stall": 23,
+        "mountain": 0,
+        "meal": 0,
+        "closeStall": 0,
+        "rest": 0
+      },
+      "allByActivity": {
+        "stall": 27,
+        "mountain": 3,
+        "meal": 0,
+        "closeStall": 0,
+        "rest": 0
+      },
+      "meshStats": {
+        "total": 120,
+        "enabled": 26,
+        "byTier": {
+          "full": 6,
+          "reduced": 4,
+          "billboard": 16
+        },
+        "perEntry": {
+          "full": 2,
+          "reduced": 1,
+          "billboard": 1
+        }
+      },
+      "hysteresis": {
+        "applied": false,
+        "trackedTiers": 23,
+        "hysteresisM": 2.5,
+        "resetM": 20
+      },
+      "engaged": [
+        "npc.e.amb.food.05"
+      ],
+      "avoidance": {
+        "continue": 26,
+        "sidestep-left": 0,
+        "sidestep-right": 0,
+        "slow": 0,
+        "hold": 0,
+        "yield-player": 1
+      },
+      "hiddenReasons": {
+        "off-shift": 3,
+        "out-of-range": 4
+      },
+      "meetsStreetMinimum": true
+    },
+    "screenshot": {
+      "path": "D:\\project\\opensource\\shuyou-taishan\\openworld\\evidence\\e-npc-runtime-market-10h.png",
+      "bytes": 1017657
+    },
+    "screenshotClosing": {
+      "path": "D:\\project\\opensource\\shuyou-taishan\\openworld\\evidence\\e-npc-runtime-market-1830-closing.png",
+      "bytes": 698212,
+      "minuteOfDay": 1110,
+      "byActivity": {
+        "stall": 6,
+        "mountain": 0,
+        "meal": 0,
+        "closeStall": 9,
+        "rest": 0
+      }
+    },
+    "cfg12": {
+      "minuteOfDay": 600,
+      "clockText": "10:00",
+      "centerS": 1759.6,
+      "centerLateralM": -0.0000050856113993080765,
+      "counts": {
+        "full": 3,
+        "reduced": 4,
+        "billboard": 5,
+        "visible": 12,
+        "inView": 23,
+        "streetVisible": 27,
+        "hidden": 18
+      },
+      "active": 27,
+      "visible": 12,
+      "byTier": {
+        "full": 3,
+        "reduced": 4,
+        "billboard": 5
+      },
+      "byActivity": {
+        "stall": 12,
+        "mountain": 0,
+        "meal": 0,
+        "closeStall": 0,
+        "rest": 0
+      },
+      "allByActivity": {
+        "stall": 27,
+        "mountain": 3,
+        "meal": 0,
+        "closeStall": 0,
+        "rest": 0
+      },
+      "meshStats": {
+        "total": 120,
+        "enabled": 15,
+        "byTier": {
+          "full": 6,
+          "reduced": 4,
+          "billboard": 5
+        },
+        "perEntry": {
+          "full": 2,
+          "reduced": 1,
+          "billboard": 1
+        }
+      },
+      "hysteresis": {
+        "applied": false,
+        "trackedTiers": 12,
+        "hysteresisM": 2.5,
+        "resetM": 20
+      },
+      "engaged": [
+        "npc.e.amb.food.05"
+      ],
+      "avoidance": {
+        "continue": 26,
+        "sidestep-left": 0,
+        "sidestep-right": 0,
+        "slow": 0,
+        "hold": 0,
+        "yield-player": 1
+      },
+      "hiddenReasons": {
+        "off-shift": 3,
+        "out-of-range": 4,
+        "budget": 11
+      },
+      "meetsStreetMinimum": true
+    }
+  },
+  "hashes": {
+    "src/game/app.ts": {
+      "sha256": "b96b2f34cd478e99df5396af07a3af6ef682fcea4672149cd4fa8979d781ad86",
+      "bytes": 116676
+    },
+    "src/game/npcPopulationFrame.ts": {
+      "sha256": "294a38cf1a15fba2b4f4f6b38fede8283ff88e45e195fbf91a825ff98cd026ce",
+      "bytes": 16022
+    },
+    "src/game/npcPopulationRuntime.ts": {
+      "sha256": "bb7e6f0c3a2ade96c9568c8da427cb1ad2c8238457362cf3e3fffb02ff77aacc",
+      "bytes": 21381
+    },
+    "tests/e-npc-runtime-e2e.mjs": {
+      "sha256": "f9a204dae3bade340f9ea9c361e274cab5071e407df566330b23ef36f90cfb67",
+      "bytes": 31434
+    },
+    "tests/unit/npcPopulationRuntime.test.mjs": {
+      "sha256": "82a29f8d02f120a21b8ca6d93faa56469ddd646b5dee4cbc86e166304ff6e67b",
+      "bytes": 13221
+    },
+    "evidence/e-npc-runtime-e2e.json": {
+      "sha256": "8d2a1f54e6a0571a7009da9942ac07d5ff0535e20b75beff000181295732b287",
+      "bytes": 35711
+    },
+    "evidence/e-npc-runtime-market-10h.png": {
+      "sha256": "2dae8a887b5566f497821a56770919c1b7c3e676ce13b7e216475ca5718f78e5",
+      "bytes": 1017693
+    },
+    "evidence/e-npc-runtime-market-1830-closing.png": {
+      "sha256": "86540f48084f87cae6defd51fd2842d796b819ca66c1dbeb44d9f22fd33aae6d",
+      "bytes": 698254
+    },
+    "evidence/b1-arc-reparam.json": {
+      "sha256": "6ef01dda6610c20d39d8e4dedda569f387ab5c560c49269d7a3e9ed136516337",
+      "bytes": 95042
+    },
+    "evidence/b1-gate-report.json": {
+      "sha256": "55968a680c985769bbba5bb56f319cbb29672e85d35ec1623d4aba99d015ff55",
+      "bytes": 54620
+    },
+    "evidence/e-npc-runtime-e2e.log": {
+      "sha256": "b2e616b7b750369139611b698682aace616fbae311087541b4fac2394101b756",
+      "bytes": 8204
+    },
+    "evidence/e-npc-runtime-unit.log": {
+      "sha256": "285102e113101df35bf9976ae0722d08faae0144b93c161b24c0cf00357c413a",
+      "bytes": 1092
+    },
+    "evidence/e-npc-runtime-unit-full.log": {
+      "sha256": "4b4b3b5b5892f1b1b7df1c7e084a9bccf2ecd4565de090a74bbf7fd9a06b7a18",
+      "bytes": 75325
+    },
+    "evidence/e-npc-runtime-check-e2e.log": {
+      "sha256": "0b091dd8c2b70b817032376e6b2ed1e0efc24a7c98a8ad93f52234cfc4d1cfda",
+      "bytes": 29823
+    },
+    "evidence/e-npc-runtime-d-mainline-e2e.log": {
+      "sha256": "972cd51245fcd67c70f6d600c3ac424505619ab387939bc78289c86033222cfc",
+      "bytes": 31745
+    },
+    "evidence/e-npc-runtime-b1-gate.log": {
+      "sha256": "aeaee9c42a18947ebb526665f6d245316305504a3b9e23b47efe6aeaac217643",
+      "bytes": 9655
+    },
+    "evidence/e-npc-runtime-typecheck.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "evidence/e-npc-runtime-build.log": {
+      "sha256": "9437fc2c8e06b3963fb1a33251a6bc8ac3cf12a81abdec0fe52a89b59087b2cd",
+      "bytes": 24152
+    },
+    "world-src/npc/e-npc-roster.json": {
+      "sha256": "66daa6a1644a498e6bdb842301cc3134a98a7d97402d9f77c01311e1fd296deb",
+      "bytes": 46030
+    }
+  },
+  "notClaimed": [
+    "final art assets / skeletal animation / final NPC models (these are simple markers: cylinders, spheres, billboard planes)",
+    "NPC dialogue/interaction/trade binding to the 5 named E NPCs",
+    "E gate PASS or E-EXIT-1 closure",
+    "a new 6th activity (“起床”) — roster templates still map to the 5 existing activities",
+    "population markers in stairs/full zones (street only)",
+    "changes to the existing C single-vendor npcScheduleView (left untouched to preserve c-slice 308)"
+  ],
+  "eGateRerun": {
+    "task": "task-84",
+    "by": "e-gate-closure",
+    "at": "2026-12-20T03:05:02.879Z",
+    "note": "E gate closure re-ran tests/e-npc-runtime-e2e.mjs after task-85 (f-pwa) on the same app.ts sha b96b2f34... (72/72 checks, identical summary). evidence/e-npc-runtime-e2e.json generatedAt and the two screenshots changed sha; hashes above are the latest post-rerun values. Canonical E gate binding: evidence/e-gate-report.json (generated 2026-12-20T03:06:17Z).",
+    "oldSha256": {
+      "src/game/app.ts": null,
+      "src/game/npcPopulationFrame.ts": null,
+      "src/game/npcPopulationRuntime.ts": null,
+      "tests/e-npc-runtime-e2e.mjs": null,
+      "tests/unit/npcPopulationRuntime.test.mjs": null,
+      "evidence/e-npc-runtime-e2e.json": "bfe971fc8d6464f7dcaaac2c24c6e9d2b2cdbafcd08a8d248ec108ce76fc5419",
+      "evidence/e-npc-runtime-market-10h.png": "a4d1ef4e5df624f5c0e3dfb8c9e742c7af170fbb5d5a04182c5cbcf1cd97325c",
+      "evidence/e-npc-runtime-market-1830-closing.png": "ca1312b2b7bf8b948ff6bc7e421516a05701d4e84bbb72f904be27e4744e2ca1",
+      "evidence/b1-arc-reparam.json": null,
+      "evidence/b1-gate-report.json": null,
+      "evidence/e-npc-runtime-e2e.log": null,
+      "evidence/e-npc-runtime-unit.log": null,
+      "evidence/e-npc-runtime-unit-full.log": null,
+      "evidence/e-npc-runtime-check-e2e.log": null,
+      "evidence/e-npc-runtime-d-mainline-e2e.log": null,
+      "evidence/e-npc-runtime-b1-gate.log": null,
+      "evidence/e-npc-runtime-typecheck.log": null,
+      "evidence/e-npc-runtime-build.log": null,
+      "world-src/npc/e-npc-roster.json": null
+    },
+    "newSha256": {
+      "src/game/app.ts": "b96b2f34cd478e99df5396af07a3af6ef682fcea4672149cd4fa8979d781ad86",
+      "src/game/npcPopulationFrame.ts": "294a38cf1a15fba2b4f4f6b38fede8283ff88e45e195fbf91a825ff98cd026ce",
+      "src/game/npcPopulationRuntime.ts": "bb7e6f0c3a2ade96c9568c8da427cb1ad2c8238457362cf3e3fffb02ff77aacc",
+      "tests/e-npc-runtime-e2e.mjs": "f9a204dae3bade340f9ea9c361e274cab5071e407df566330b23ef36f90cfb67",
+      "tests/unit/npcPopulationRuntime.test.mjs": "82a29f8d02f120a21b8ca6d93faa56469ddd646b5dee4cbc86e166304ff6e67b",
+      "evidence/e-npc-runtime-e2e.json": "8d2a1f54e6a0571a7009da9942ac07d5ff0535e20b75beff000181295732b287",
+      "evidence/e-npc-runtime-market-10h.png": "2dae8a887b5566f497821a56770919c1b7c3e676ce13b7e216475ca5718f78e5",
+      "evidence/e-npc-runtime-market-1830-closing.png": "86540f48084f87cae6defd51fd2842d796b819ca66c1dbeb44d9f22fd33aae6d",
+      "evidence/b1-arc-reparam.json": "6ef01dda6610c20d39d8e4dedda569f387ab5c560c49269d7a3e9ed136516337",
+      "evidence/b1-gate-report.json": "55968a680c985769bbba5bb56f319cbb29672e85d35ec1623d4aba99d015ff55",
+      "evidence/e-npc-runtime-e2e.log": "b2e616b7b750369139611b698682aace616fbae311087541b4fac2394101b756",
+      "evidence/e-npc-runtime-unit.log": "285102e113101df35bf9976ae0722d08faae0144b93c161b24c0cf00357c413a",
+      "evidence/e-npc-runtime-unit-full.log": "4b4b3b5b5892f1b1b7df1c7e084a9bccf2ecd4565de090a74bbf7fd9a06b7a18",
+      "evidence/e-npc-runtime-check-e2e.log": "0b091dd8c2b70b817032376e6b2ed1e0efc24a7c98a8ad93f52234cfc4d1cfda",
+      "evidence/e-npc-runtime-d-mainline-e2e.log": "972cd51245fcd67c70f6d600c3ac424505619ab387939bc78289c86033222cfc",
+      "evidence/e-npc-runtime-b1-gate.log": "aeaee9c42a18947ebb526665f6d245316305504a3b9e23b47efe6aeaac217643",
+      "evidence/e-npc-runtime-typecheck.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "evidence/e-npc-runtime-build.log": "9437fc2c8e06b3963fb1a33251a6bc8ac3cf12a81abdec0fe52a89b59087b2cd",
+      "world-src/npc/e-npc-roster.json": "66daa6a1644a498e6bdb842301cc3134a98a7d97402d9f77c01311e1fd296deb"
+    },
+    "reruns": 2
+  }
+}

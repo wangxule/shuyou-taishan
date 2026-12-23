@@ -1,0 +1,16 @@
+import fs from 'node:fs';
+const PW='file:///D:/project/ai/deepseek-harness/node_modules/.pnpm/playwright@1.61.1/node_modules/playwright/index.mjs';
+const { chromium } = await import(PW);
+const P4=fs.readFileSync('.tmp/pano-w46/pilot4/world.v2.embedded.json','utf8');
+const browser=await chromium.launch({executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe', headless:true, args:['--ignore-gpu-blocklist','--enable-gpu','--enable-webgl','--use-angle=d3d11']});
+const page=await (await browser.newContext({viewport:{width:1280,height:800}})).newPage();
+page.on('console',m=>{ if(m.type()==='error') console.log('ERR', m.text().slice(0,200)); }); page.on('pageerror',e=>console.log('PE', String(e).slice(0,200)));
+await page.route('**/data/world.v2.json*', route=>route.fulfill({status:200, contentType:'application/json', body:P4}));
+await page.goto('http://127.0.0.1:4180/?quality=standard&w46m='+Date.now(), {waitUntil:'domcontentloaded', timeout:120000});
+let ready=false; for(let i=0;i<900;i++){ try{ ready=await page.evaluate(()=>!!(window.__openworld&&window.__openworld.state().ready)); if(ready) break; }catch{} await page.waitForTimeout(200); }
+console.log('ready', ready); await page.evaluate(()=>window.__openworld.startForTest()); await page.waitForTimeout(600);
+const t0=Date.now(); await page.evaluate(async()=>{ window.__openworld.teleportAtS(1892.6); try{ await window.__openworldApp.zone.ensureCoverage(1892.6); }catch(e){} });
+let last=''; for(let i=0;i<50;i++){ await page.waitForTimeout(2000); try{ const st=await page.evaluate(()=>{ const ow=window.__openworld; const s=ow.state(); const ss=ow.streamer(); return {vl:s.streaming?.visualLoaded||[], pend:s.streaming?.pending||[], loaded:s.streaming?.loaded||[], ev: ss? (ss.events||[]).slice(-6).map(e=>e.kind+':'+e.cell+':'+(e.layer||'')) : []}; }); const cur=JSON.stringify(st); if(cur!==last){ console.log(Math.round((Date.now()-t0)/1000)+'s', JSON.stringify(st).slice(0,400)); last=cur; } if(st.vl.includes('full-009') && st.pend.length===0) break; }catch(e){ console.log('evalerr', String(e).slice(0,150)); break; } }
+await page.evaluate(()=>{ const a=window.__openworldApp; const q=a.zone.guide.atS(1892.6); window.__openworld.setView(Math.atan2(q.tx,q.tz), -0.03); }); await page.waitForTimeout(900);
+const sc=await page.evaluate(()=>{ const s=window.__openworld.state(); const sc=window.__openworldApp.scene; let en=0; for(const m of sc.meshes) if(m.isEnabled()&&m.isVisible) en+=Math.round((m.getTotalIndices?m.getTotalIndices():0)/3); return {enTri:en, loaded:s.streaming?.loaded, vl:s.streaming?.visualLoaded, ss:window.__openworld.siteStream()&& {mv:window.__openworld.siteStream().mergedStations, lv:window.__openworld.siteStream().loadedVisual, lc:window.__openworld.siteStream().loadedCollision}, errors:window.__openworld.errors().slice(0,3)}; });
+console.log('FINAL', JSON.stringify(sc).slice(0,800)); await page.screenshot({path:'.tmp/pano-w46/shots/pilot4-1892.6-long.png'}); await browser.close();

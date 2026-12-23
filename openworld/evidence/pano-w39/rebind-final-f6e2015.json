@@ -1,0 +1,179 @@
+{
+  "schemaVersion": "pano-w39-w42-final-rebind-f6e2015-1",
+  "generatedAt": "2026-12-21T10:15:30.157Z",
+  "note": "W43/W44/W26-boundary/W37-layout fix final world rebind: re-ran six-layer validators, audit, unit, W39 e2e, W42 e2e, landmark probe against FINAL world. No layer content was changed by this rebind.",
+  "finalWorldContentHash": "f6e2015b946a7019",
+  "previous": {
+    "w42": "b96bf9bae2acf55e",
+    "w43w44": "d38126de356a2a8b",
+    "intermediate": "7f3e49703f64a675"
+  },
+  "worldV2": {
+    "bytes": 819094,
+    "sha256Full": "b497cd842ed6efd1546d94dac0bfcd429ecdfa2c4414db0ee81ddf20d3f00ba0",
+    "sha256_16": "b497cd842ed6efd1"
+  },
+  "worldV3": {
+    "bytes": 1553459,
+    "sha256Full": "272fc286346888f915cb5f9c989f0ac7980dec20a5c193c5369b9789a6203cb0",
+    "sha256_16": "272fc286346888f9"
+  },
+  "worldV4": {
+    "bytes": 1293378,
+    "sha256Full": "01bb61fdc1c4226452c47249403d3a76104706330f7fe390faa7b3ecf1b4c5f6",
+    "sha256_16": "01bb61fdc1c42264"
+  },
+  "unionContentHash": "a574dcb593ac1459",
+  "unionManifestSha16": "bf21c8c1ed493af5",
+  "spatialGraphSha16": "5e4bf06b0d75a01c",
+  "fullProfileSha16": "2ad6f730da7c47ac",
+  "attractionsHash": "c7eecebed5e8dcd4",
+  "shoulder": {
+    "schemaVersion": "pano-w44-shoulder-1",
+    "manifest": "spatial/shoulder/w44-shoulder-manifest.json",
+    "chunks": 59,
+    "triangles": 145866,
+    "edgeLat": 6.5
+  },
+  "navProjection": {
+    "contentHash": "d36d8447b21c4fb1",
+    "sha256": "9e65c962b77350f2ee0016fbd8136252d8c71baeecd5dee68e810aff4b3242a0",
+    "bytes": 826541
+  },
+  "navChanged": [
+    {
+      "route": "street",
+      "url": "generated/nav/street/manifest.json",
+      "bytes": 7085,
+      "sha256": "84f67fc9e5697254",
+      "projection": "d36d8447b21c4fb1"
+    },
+    {
+      "route": "stairs",
+      "url": "generated/nav/stairs/manifest.json",
+      "bytes": 17253,
+      "sha256": "254b07bdcca74339",
+      "projection": "d36d8447b21c4fb1"
+    },
+    {
+      "route": "full",
+      "url": "generated/nav/manifest.json",
+      "bytes": 91323,
+      "sha256": "a217a483b63b52d2",
+      "projection": "d36d8447b21c4fb1"
+    }
+  ],
+  "routeStations": {
+    "bytes": 91551,
+    "sha256Full": "8db4067da7b93cdd83d007094d30f525276704e388dafd3dcab48d7cf341e74f",
+    "sha256_16": "8db4067da7b93cdd"
+  },
+  "attractions": {
+    "bytes": 550048,
+    "sha256Full": "ed4624c474c68acfaec84a0130c86892d08b295f7a37229049bfdc100e4141f3",
+    "sha256_16": "ed4624c474c68acf"
+  },
+  "inventory": {
+    "bytes": 214165,
+    "sha256Full": "9f52fea08d3119b0fceb4cb3e6b64c1b575706169b3f6abaf4e9c72842290e8d",
+    "sha256_16": "9f52fea08d3119b0"
+  },
+  "pwaChapters": {
+    "worldContentHash": "f6e2015b946a7019"
+  },
+  "app": {
+    "sha256": "cb72b09b38c97bdd98851b3c9d119577fe2ae440a6d384252c1d9c8736cc8d1c",
+    "bytes": 338518
+  },
+  "checks": {
+    "validateWorld": {
+      "v2": {
+        "errors": 0,
+        "warnings": 0
+      },
+      "v3": {
+        "errors": 0,
+        "warnings": 0
+      },
+      "v4": {
+        "errors": 0,
+        "warnings": 0,
+        "allDelivered": true,
+        "delegatedVisual": 1
+      },
+      "navManifests": {
+        "street": "84f67fc9e5697254",
+        "stairs": "254b07bdcca74339",
+        "full": "a217a483b63b52d2"
+      }
+    },
+    "audit": {
+      "pass": true,
+      "checks": "31/31",
+      "nodes": 1116,
+      "hlodBytes": 6696372
+    },
+    "w39E2E": {
+      "pass": true,
+      "checks": "34/34",
+      "totals": {
+        "cells": 80,
+        "gameplayCells": 80,
+        "audioCells": 80,
+        "hlodCells": 80,
+        "gameplayNodes": 1116,
+        "hlodTriangles": 50951,
+        "hlodBytes": 6696372,
+        "hlodMeshes": 212,
+        "hlodRecords": 106
+      }
+    },
+    "w42E2E": {
+      "pass": true,
+      "checks": "32/32",
+      "worldContentHash": "f6e2015b946a7019",
+      "sweep": {
+        "cells": 80,
+        "gameplay": 80,
+        "audio": 80,
+        "hlod": 80,
+        "byZone": {
+          "full": {
+            "cells": 66,
+            "gameplay": 66,
+            "audio": 66,
+            "hlod": 66,
+            "ms": 69240,
+            "failures": []
+          },
+          "street": {
+            "cells": 3,
+            "gameplay": 3,
+            "audio": 3,
+            "hlod": 3,
+            "ms": 722,
+            "failures": []
+          },
+          "stairs": {
+            "cells": 11,
+            "gameplay": 11,
+            "audio": 11,
+            "hlod": 11,
+            "ms": 3870,
+            "failures": []
+          }
+        },
+        "cellsFailed": [],
+        "maxWaitMs": 6112
+      }
+    },
+    "landmarkHlodTier": {
+      "pass": true,
+      "checks": "6/6"
+    }
+  },
+  "history": {
+    "applyReportOldContentHash": "b96bf9bae2acf55e",
+    "note": "apply-report.json / layers-build.json are the W42 b96bf9ba apply-time records (historical); this rebind record is authoritative for final hashes."
+  }
+}

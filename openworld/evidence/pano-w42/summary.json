@@ -1,0 +1,269 @@
+{
+  "schemaVersion": "pano-w42-summary-1",
+  "generatedAt": "2026-12-22T11:14:49.943Z",
+  "task": "task-156 follow-up W42 layer-consumer",
+  "status": "PASS (consumer + normal-flow layers + gate triad; W49 P1c FINAL world 4997064c (site-first P0+P1b+P1c) rebind done)",
+  "world": {
+    "contentHash": "4997064cd74b8e0d",
+    "worldV2": {
+      "bytes": 818912,
+      "sha256Full": "e3bb50e0d4cd00361419b9d9ebe7bcccb50e6115d10815655b8cf6140a5846a3",
+      "sha256_16": "e3bb50e0d4cd0036"
+    },
+    "worldV3": {
+      "bytes": 1552986,
+      "sha256Full": "bba552e5321ef8f71b770754b05860a7a95967c9ad72e5d6bb5aac86baa70e4f",
+      "sha256_16": "bba552e5321ef8f7"
+    },
+    "worldV4": {
+      "bytes": 1292988,
+      "sha256Full": "01b2e7c389b3f0449238310b392ede6bb38cfa5fae9acb162c874e610ae7556b",
+      "sha256_16": "01b2e7c389b3f044"
+    },
+    "unionContentHash": "0a86a610cf984450",
+    "unionManifestSha16": "ee401c17de3bd44d",
+    "spatialGraphSha16": "25ab59c4d474125e",
+    "attractionsHash": "ad9e1925a84a9366",
+    "navProjection": {
+      "contentHash": "d135e527ef515fde",
+      "sha256": "86f7ceedb23b85e9fe0a4531841e42e1bb9618e171250f5ed6d172b807f90a7e",
+      "bytes": 826271
+    },
+    "navChanged": [
+      {
+        "route": "street",
+        "url": "generated/nav/street/manifest.json",
+        "bytes": 7085,
+        "sha256": "4066df6901ca9e5f",
+        "projection": "d135e527ef515fde"
+      },
+      {
+        "route": "stairs",
+        "url": "generated/nav/stairs/manifest.json",
+        "bytes": 17253,
+        "sha256": "54bb839a2c419e7b",
+        "projection": "d135e527ef515fde"
+      },
+      {
+        "route": "full",
+        "url": "generated/nav/manifest.json",
+        "bytes": 91323,
+        "sha256": "cfb15ec71e066e56",
+        "projection": "d135e527ef515fde"
+      }
+    ],
+    "routeStations": {
+      "bytes": 91802,
+      "sha256Full": "aa92bee9366293ccf8a163ec72b800a8fe55f044e7da89fa262ea9c2fa645bce",
+      "sha256_16": "aa92bee9366293cc"
+    },
+    "attractions": {
+      "bytes": 549840,
+      "sha256Full": "c98e5c6a0d08f964714d2dc132120c653b791f99c6585345918cc68417f34793",
+      "sha256_16": "c98e5c6a0d08f964"
+    },
+    "inventory": {
+      "bytes": 214165,
+      "sha256Full": "1d293ac0088cc79037e7946cd58b59256be59320ee18208b2e1934ce7dee60cf",
+      "sha256_16": "1d293ac0088cc790"
+    }
+  },
+  "app": {
+    "appTsSha256": "b1f8af930114bc6b3b0331a4595c7a669e8ef93a1cee0256f0c82fe303924f76",
+    "appTsLen": 342888,
+    "includesW36Routes": true,
+    "includesW37Interiors": true
+  },
+  "consumer": {
+    "layer": "src/game/layerContent.ts",
+    "api": "window.__openworld.layerContent()",
+    "promptGating": "loaded cell-gameplay-v1 node id -> GameplayController promptFilter",
+    "audioPlan": "loaded cell-audio-v1 music.sectionId -> AudioScene.layerPlan -> AudioExperience.getSection",
+    "hlodFallback": "loaded cell-hlod-v1 auto-shown while visual not loaded (non-delegated)"
+  },
+  "e2e": {
+    "pass": true,
+    "checks": "32/32",
+    "sweep": {
+      "cells": 80,
+      "gameplay": 80,
+      "audio": 80,
+      "hlod": 80,
+      "byZone": {
+        "full": {
+          "cells": 66,
+          "gameplay": 66,
+          "audio": 66,
+          "hlod": 66,
+          "ms": 250557,
+          "failures": []
+        },
+        "street": {
+          "cells": 3,
+          "gameplay": 3,
+          "audio": 3,
+          "hlod": 3,
+          "ms": 3460,
+          "failures": []
+        },
+        "stairs": {
+          "cells": 11,
+          "gameplay": 11,
+          "audio": 11,
+          "hlod": 11,
+          "ms": 25599,
+          "failures": []
+        }
+      },
+      "cellsFailed": [],
+      "maxWaitMs": 11790
+    },
+    "promptGating": {
+      "teleportElapsedMs": 12475,
+      "before": {
+        "loaded": false,
+        "nearby": []
+      },
+      "after": {
+        "loaded": true,
+        "nearby": [
+          "int.w36.side.songshi.gaoshan",
+          "int.w36.side.songshi.jingang",
+          "int.w36.side.songshi.take",
+          "int.d.jingshiyu.seal",
+          "int.d.jingshiyu.stop",
+          "int.d.jingshiyu.talk"
+        ]
+      },
+      "layerNodes": 34
+    },
+    "hlodFallback": {
+      "hlodLoaded": true,
+      "autoShown": true,
+      "hlodAutoVisible": [
+        "full-020"
+      ],
+      "runtime": {
+        "hlodVisible": false,
+        "hlodAutoVisible": [
+          "full-020"
+        ],
+        "enabledMeshes": 2
+      },
+      "visualLoadedFullCells": [
+        "full-001"
+      ]
+    }
+  },
+  "audit": {
+    "pass": true,
+    "checks": "31/31",
+    "nodes": 1116,
+    "byCategory": {
+      "see": 704,
+      "hear": 119,
+      "do": 212,
+      "keep": 81
+    },
+    "refs": 793,
+    "hlod": {
+      "cells": 80,
+      "records": 106,
+      "triangles": 50920,
+      "ribbonTriangles": 7284,
+      "landmarkTriangles": 43636,
+      "bytes": 9939272,
+      "landmarkCells": 23,
+      "landmarkRecords": 26,
+      "glbReadback": 106
+    }
+  },
+  "validation": {
+    "v4Errors": 0,
+    "v4Warnings": 0,
+    "allDelivered": true
+  },
+  "w39E2E": {
+    "pass": true,
+    "checks": "34/34",
+    "gameplayNodes": 1116
+  },
+  "files": {
+    "public/data/world.v2.json": {
+      "sha256": "e3bb50e0d4cd00361419b9d9ebe7bcccb50e6115d10815655b8cf6140a5846a3",
+      "bytes": 818912
+    },
+    "public/data/world.v3.json": {
+      "sha256": "bba552e5321ef8f71b770754b05860a7a95967c9ad72e5d6bb5aac86baa70e4f",
+      "bytes": 1552986
+    },
+    "public/data/world.v4.json": {
+      "sha256": "01b2e7c389b3f0449238310b392ede6bb38cfa5fae9acb162c874e610ae7556b",
+      "bytes": 1292988
+    },
+    "world-src/layers/w39-layers.by-cell.json": {
+      "sha256": "c98e8ef0089c7852fab4f59005c81429c0b105c69dd204b788c0f2b089313586",
+      "bytes": 216051
+    },
+    "world-src/layers/w39-hlod.by-cell.json": {
+      "sha256": "c1b8080e95c59bfb267eea75ebebdd949458519d7a1ac5e38fafbafd95068492",
+      "bytes": 108819
+    },
+    "evidence/pano-w42/pano-w42-layer-consumer-e2e.json": {
+      "sha256": "a910b1b1f0a566b718bb85117d4a723517c19a307764abd9aa2100b881ea7321",
+      "bytes": 6938
+    },
+    "evidence/pano-w42/layers-audit.json": {
+      "sha256": "3d20b7d1873151c7540f4d8076c703e42c1dae695f68a5ec682cb2d3e524441b",
+      "bytes": 29032
+    },
+    "evidence/pano-w42/world-v4-validation.json": {
+      "sha256": "3543d61da39cbe5fccc2075f60bba8571aacc55f64f02f86b1937035c1e1c098",
+      "bytes": 4507
+    },
+    "src/game/layerContent.ts": {
+      "sha256": "d4799c05223e36fa52f8e96d094641b7fe8631ba0b5a18e83f4eb8fc103cc989",
+      "bytes": 8664
+    },
+    "src/game/app.ts": {
+      "sha256": "b1f8af930114bc6b3b0331a4595c7a669e8ef93a1cee0256f0c82fe303924f76",
+      "bytes": 342888
+    },
+    "src/world/streamerLoaders.ts": {
+      "sha256": "70f6cec196b99218cc53f3e098479683bd494599798b4e390bbc939f083f6c65",
+      "bytes": 19184
+    },
+    "src/audio/audioExperience.ts": {
+      "sha256": "ac066835c4800073900db9610d6b0e4bae174522f6fb325a9205f9bef6d002c9",
+      "bytes": 34012
+    },
+    "docs/plans/PANORAMA-W42-LAYER-CONSUMER.md": {
+      "sha256": "9dd34a41b3b61e139cc41f608b195c5d8625baba58889c76d89bde058c6cfe73",
+      "bytes": 18774
+    },
+    "evidence/pano-w39/rebind-final-f6e2015.json": {
+      "sha256": "347624e7b9ca0841f24be84a8a0ee07f4a6c208932791ed413ec25020973e11d",
+      "bytes": 4883
+    },
+    "evidence/pano-w39/rebind-final-4c379caa.json": {
+      "sha256": "e15ed4b4ed9c883af149a0ac67c62ff0dbeb389e4b7b28b3270c01fc567d4b45",
+      "bytes": 4964
+    },
+    "evidence/pano-w39/rebind-final-797d387c.json": {
+      "sha256": "f43b2b369ca13ae8ca80c9fbc546123bcaf712e25868500a22d9ae4c12032065",
+      "bytes": 4935
+    },
+    "evidence/pano-w39/rebind-final-4997064c.json": {
+      "sha256": "63dcd38bf0352b969c83a7c930b27bea1e1d6d6ca390c5993916037a33b8b734",
+      "bytes": 5114
+    }
+  },
+  "caveats": [
+    "W41 must re-pin gates/tests/ledger on b96bf9bae2acf55e (hash changed from 4b4daf39ae2ba9f6); tests asserting old requiredLayers arrays and 1072 nodes need update",
+    "prompt gating only active when route.streaming.requiredLayers includes gameplay; W37 interior prompts are exempt and gated by interior lease",
+    "audio layerPlan only supplies music movement; ambience mix stays live timeWeather/soundscape; auto-guide remains guide.json driven",
+    "hlod fallback only for non-delegated cells whose visual is not loaded; landmark 3-tier HLOD runtime unchanged",
+    "legacy B2 validate-collider-proxy remains W31-union-incompatible (pre-existing)",
+    "no git; no full unit/e2e suite rerun — targeted checks + W36 75/75 + W37 180/180 (by W36)"
+  ]
+}

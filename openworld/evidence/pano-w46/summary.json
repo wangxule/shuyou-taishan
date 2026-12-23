@@ -1,0 +1,122 @@
+{
+ "schemaVersion": "w46-summary-1",
+ "task": "W46 采用大静态融合世界：A/B 试点 + 全量接入方案 (task-163)",
+ "worldContentHash": "4c379caa9a1961fb",
+ "worldV4Sha16": "7d5a3eb95cc974d0",
+ "worldV3Sha16": "50351566c02bc9f9",
+ "attractionsHash": "3fa3cd7a9b0cb2f1",
+ "profile": "2ad6f730da7c47ac",
+ "state": "post W47 step-1 visual carve (20 landmarks LOD0 carved 13,745 tris); s3656 bench / lod1 / hlod pending in W47",
+ "pilot": {
+  "cell": "full-009",
+  "tris": 228427,
+  "verts": 399950,
+  "meshes": 337,
+  "materials": 87,
+  "textures": 166,
+  "prims": 336,
+  "embeddedGlbBytes": 90421220,
+  "gltfBytes": 398785,
+  "binBytes": 14521152,
+  "externalTextureBytes": 75659895,
+  "externalTotalBytes": 90579832
+ },
+ "ab": {
+  "enabledVisibleTri": 3315,
+  "sceneMeshes": -159,
+  "materials": -56,
+  "textures": -120,
+  "timeTeleportToVisualMs": 903,
+  "heapAfterMB": -30,
+  "steadyFps": 0
+ },
+ "all66": {
+  "chunks": 66,
+  "tris": 4313466,
+  "gltfBytes": 2937836,
+  "binBytes": 342009568,
+  "geometryBytes": 344947404,
+  "uniqueTextures": 430,
+  "uniqueTextureBytes": 153391861,
+  "totalBytes": 498339265,
+  "ms": 8316
+ },
+ "colliderVisual": {
+  "candidateDocBytes": 1622695,
+  "proxies": 66,
+  "visualGroundTris": 23599,
+  "centerBlockedBefore": 0,
+  "centerBlockedAfter": 0,
+  "lateral25Before": -1.089,
+  "lateral25After": 0.127,
+  "centerVoidsAfter": 2,
+  "centerVoidSamples": 116,
+  "adopted": false
+ },
+ "verdict": {
+  "mergedVisualPilotWorks": true,
+  "materialPreserved": true,
+  "all66Built": true,
+  "colliderVisualNaiveAdopted": false,
+  "defaultSwitched": false
+ },
+ "all66OneShotLoad": {
+  "loaded": 66,
+  "loadMs": 35197,
+  "tris": 4313466,
+  "verts": 7732534,
+  "meshes": 2221,
+  "materials": 967,
+  "textures": 1774,
+  "activeMeshes": 1870,
+  "heapAfterMB": 3161,
+  "steadyFps": 72.9,
+  "steadyP50": 16.6,
+  "steadyP95": 16.8,
+  "verdict": "all-66 one-shot = 35.2 s load, 3.3 GB heap, 72.9 fps → only for offline/benchmark; production must stream chunk window (pilot 90MB/4.9s/+113MB)"
+ },
+ "integration": {
+  "prepDoc": "docs/plans/PANORAMA-W46-INTEGRATION-PREP.md",
+  "mergedRecords": "evidence/pano-w46/integration/merged-records.json",
+  "applyHelper": "evidence/pano-w46/integration/w46-merged-apply.mjs",
+  "pilot4": [
+   "full-009",
+   "full-015",
+   "full-018",
+   "full-061"
+  ],
+  "pilot4DryrunContentHash": "a1215e71f1f0362d",
+  "worldAtPrep": "797d387c5b8c8114",
+  "attrAtPrep": "4c1fafefb2bf40aa",
+  "notes": "records regenerated on 797d387c; app-side per-cell skip owned by pano-p1-runtime"
+ },
+ "pilot4AB": {
+  "verdict": "PASS",
+  "world": "797d387c5b8c8114",
+  "enTriEqual": true,
+  "walkEqual": true,
+  "screenshotDiff": {
+   "1892.6": {
+    "meanAbs": 0.12,
+    "pctGt8": 0.51,
+    "pctGt24": 0.07
+   },
+   "3153.4": {
+    "meanAbs": 0.19,
+    "pctGt8": 0.76,
+    "pctGt24": 0.22
+   },
+   "3656.7": {
+    "meanAbs": 0,
+    "pctGt8": 0,
+    "pctGt24": 0
+   },
+   "9168.2": {
+    "meanAbs": 0,
+    "pctGt8": 0,
+    "pctGt24": 0
+   }
+  },
+  "note": "temp route-intercept only; no world write; W41 can freeze 797d387c"
+ }
+}

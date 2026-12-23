@@ -1,0 +1,296 @@
+{
+  "schemaVersion": "c-slice-integration-1",
+  "task": "task-62",
+  "owner": "c-slice-integration",
+  "generatedAt": "2026-12-19T19:12:11.712Z",
+  "designLevel": true,
+  "status": "C vertical slice wired into app; tested (not a C gate). B gate remains waiver-aware PASS, literalVerdict NOT_PASS.",
+  "content": {
+    "path": "world-src/gameplay/c-street-slice.content.json",
+    "bytes": 15372,
+    "sha256": "02a4ce523a72aae4d24f182c26270666ecdced6ab72f3e4a075513d3adecef10",
+    "designLevelComment": "DESIGN-LEVEL TEST CONTENT (设计级测试内容，非正式文案 / 非测绘实测): C vertical slice task-62. Data-only gameplay content tied to the street route (s 1652.6..1897.5). Placement s-values are design estimates around 关帝庙 / 茶肆 / 一天门坊 / 红门宫, not surveyed anchors. All copy here is placeholder design-level text, not production script.",
+    "counts": {
+      "items": 3,
+      "codex": 4,
+      "stamps": 2,
+      "quests": 2,
+      "dialogues": 3,
+      "interactions": 6,
+      "regions": 1
+    }
+  },
+  "files": {
+    "added": [
+      {
+        "path": "src/ui/gameplayController.ts",
+        "bytes": 12181,
+        "sha256": "fe8e54d951ebeea9094f001427753caebc526039491716db23e75bbd85eb942f"
+      },
+      {
+        "path": "src/ui/gameplayUi.ts",
+        "bytes": 24083,
+        "sha256": "a1209ed0ab989fdbc7a5439778f0995a957068629e85e782bccc409fd908fb28"
+      },
+      {
+        "path": "src/audio/audioDirector.ts",
+        "bytes": 8930,
+        "sha256": "0d4465bb85f126b8cd55aa4ecd6cf97498dc711fb76e8719910d3e071704aacc"
+      },
+      {
+        "path": "world-src/gameplay/c-street-slice.content.json",
+        "bytes": 15372,
+        "sha256": "02a4ce523a72aae4d24f182c26270666ecdced6ab72f3e4a075513d3adecef10"
+      },
+      {
+        "path": "tests/unit/gameplaySlice.test.mjs",
+        "bytes": 25835,
+        "sha256": "05f12b5c1e9f2ae6e60ff4bd8719aa0c250e4645e7d58b09b7ac9ab2bf3e481d"
+      },
+      {
+        "path": "tests/unit/audioDirector.test.mjs",
+        "bytes": 7920,
+        "sha256": "6a56272f38aadf91cf57bf491657c1cc7ee497f09feda846f8f45b95e9b0d7a7"
+      },
+      {
+        "path": "tests/c-slice-e2e.mjs",
+        "bytes": 24202,
+        "sha256": "6b7c9f8a2292dd36dc4c08df66bf8a78bf0f4d1b3cefde66bda9a022345da1f7"
+      },
+      {
+        "path": "docs/plans/C-slice-integration.md",
+        "bytes": 26377,
+        "sha256": "b1a79ea631ff259c6460ab249008e9aa4864323193517e54d0eb1d334cd45bae"
+      }
+    ],
+    "modified": [
+      {
+        "path": "src/game/app.ts",
+        "bytes": 70484,
+        "sha256": "49019726f753dba550478d7e18df202599e2bf9011ea3a7dcdd79ad1a1cf34ab"
+      },
+      {
+        "path": "src/core/saveService.ts",
+        "bytes": 2418,
+        "sha256": "e8c127be22c4a45e413ed445d6378542d6fffa438abe0cf98e3468f054f9a0d7"
+      },
+      {
+        "path": "src/gameplay/validate.ts",
+        "bytes": 23543,
+        "sha256": "fc3019874818bb08eb4b44513a89856b116decb94466c60d81eb342492df81a4"
+      },
+      {
+        "path": "package.json",
+        "bytes": 3962,
+        "sha256": "fc6039674e82d2b957da1fa4c5bb641948be82ebb112fae65524986e511f52d6"
+      }
+    ]
+  },
+  "tests": {
+    "typecheck": "npm run typecheck -> exit 0",
+    "unit": {
+      "command": "npm run test:unit",
+      "total": 315,
+      "pass": 315,
+      "fail": 0,
+      "new": {
+        "tests/unit/gameplaySlice.test.mjs": 23,
+        "tests/unit/audioDirector.test.mjs": 6
+      }
+    },
+    "cSliceE2e": {
+      "command": "npm run c:slice:e2e",
+      "ok": true,
+      "summary": {
+        "total": 89,
+        "pass": 89,
+        "fail": 0
+      },
+      "report": {
+        "path": "evidence/c-slice-e2e.json",
+        "bytes": 13695,
+        "sha256": "ceca4c69a0439c9615f02a7156fae547528dfb3e66ad76643142bffda2f1d47c"
+      },
+      "log": {
+        "path": "evidence/c-slice-e2e.log",
+        "bytes": 3259,
+        "sha256": "20089db7e7cd6e90083455786978c2e98532f9cd9fb907bbf88e5abeafb4cc54"
+      },
+      "screenshots": [
+        {
+          "path": "evidence/c-slice-prompt.png",
+          "bytes": 975087,
+          "sha256": "c5b006ef29fc5f9b9f8cc8e73129c2816510d3b8c7435fed5420714913515814"
+        },
+        {
+          "path": "evidence/c-slice-dialogue.png",
+          "bytes": 725551,
+          "sha256": "4965b056b328565c618707fd14055c70e59bd926ef7a9eddd798316847f5976f"
+        },
+        {
+          "path": "evidence/c-slice-journal.png",
+          "bytes": 212704,
+          "sha256": "6f539261d195b99b7a0bef1f6c46c6168d839f8644127ada09556fac7f6bdf1c"
+        },
+        {
+          "path": "evidence/c-slice-complete.png",
+          "bytes": 756964,
+          "sha256": "5d60f9015bfa75d3a3ec9422025343547a8b932a20e380d848afd97ba8cf15f7"
+        }
+      ]
+    },
+    "checkE2e": {
+      "command": "npm run check:e2e",
+      "ok": true,
+      "log": {
+        "path": "evidence/c-slice-check-e2e.log",
+        "bytes": 13314,
+        "sha256": "16768c35df4ad5e312f68f8ceff9d34de2092673256fb6308349d0ad2140ebf2"
+      },
+      "result": "smoke 4/4 + probe-state + B6 camera e2e 11/11 (288 poses, 0 violations) + B4 NPC e2e 34/34; CHECK-E2E: PASS"
+    },
+    "npmCheck": "npm run check -> exit 0 (typecheck, world:validate, test:unit 315/315, check:b1 29/29, b6:camera 66,012 poses / 0 violations)",
+    "build": "npm run build && npm run build:e2e -> exit 0"
+  },
+  "gates": {
+    "b1Gate": {
+      "path": "evidence/b1-gate-report.json",
+      "bytes": 54619,
+      "sha256": "823bb854121bef20db3be557aad12eed9d13331f7ccf711228e38085d241a1b7",
+      "verdict": "PASS",
+      "summary": {
+        "total": 29,
+        "pass": 29,
+        "fail": 0,
+        "notDone": 0,
+        "advisory": 0,
+        "blocking": 28,
+        "blockingPass": 28,
+        "blockers": 0,
+        "core": {
+          "total": 13,
+          "pass": 13,
+          "fail": 0,
+          "notDone": 0,
+          "advisory": 0
+        },
+        "extended": {
+          "total": 16,
+          "pass": 16,
+          "fail": 0,
+          "notDone": 0,
+          "advisory": 0
+        },
+        "byGate": {
+          "G7": {
+            "total": 3,
+            "pass": 3,
+            "fail": 0,
+            "notDone": 0,
+            "advisory": 0
+          },
+          "G3": {
+            "total": 4,
+            "pass": 4,
+            "fail": 0,
+            "notDone": 0,
+            "advisory": 0
+          },
+          "G6": {
+            "total": 7,
+            "pass": 7,
+            "fail": 0,
+            "notDone": 0,
+            "advisory": 0
+          },
+          "G2": {
+            "total": 7,
+            "pass": 7,
+            "fail": 0,
+            "notDone": 0,
+            "advisory": 0
+          },
+          "G5": {
+            "total": 5,
+            "pass": 5,
+            "fail": 0,
+            "notDone": 0,
+            "advisory": 0
+          },
+          "G1": {
+            "total": 2,
+            "pass": 2,
+            "fail": 0,
+            "notDone": 0,
+            "advisory": 0
+          },
+          "G4": {
+            "total": 1,
+            "pass": 1,
+            "fail": 0,
+            "notDone": 0,
+            "advisory": 0
+          }
+        }
+      },
+      "snapshotChain": "PASS"
+    },
+    "bGate": {
+      "path": "evidence/b6-b-gate-report.json",
+      "bytes": 60208,
+      "sha256": "b4c7bb082c5349254492faa1dd7976cad68519872aa5905e22397924a24a7b46",
+      "verdict": "PASS",
+      "verdictBasis": "waiver-aware",
+      "literalVerdict": "NOT_PASS",
+      "summary": {
+        "total": 33,
+        "pass": 24,
+        "notDone": 5,
+        "waived": 5,
+        "activeBlockers": 0
+      },
+      "waivedBlockerIds": [
+        "exit.portals",
+        "exit.bridges",
+        "exit.midrange",
+        "scope.b3",
+        "scope.b4"
+      ]
+    },
+    "bBudget": {
+      "path": "evidence/b6-budget-report.json",
+      "bytes": 7753,
+      "sha256": "5fb0aceae5c72ed7182361c07316e0c6aae2abf8d73692d1617bc00eb32ac638"
+    }
+  },
+  "refreeze": {
+    "note": "S13 hash amendment (app.ts only): world/geometry/nav/walk evidence unchanged (byte-identical S13).",
+    "appTsBefore": "799d4a6a51f650d61a4cdfaeb82f3d112db95166768733dbb55932a7020d1212",
+    "appTsAfter": "49019726f753dba550478d7e18df202599e2bf9011ea3a7dcdd79ad1a1cf34ab",
+    "ledger": {
+      "path": "evidence/b1-arc-reparam.json",
+      "bytes": 60704,
+      "sha256": "2c28c7c349ea09d886a63058b86e8a7b87f124fa79eab91c87a8af69559f6d77"
+    },
+    "ledgerArchive": {
+      "path": "evidence/b1-arc-reparam.s13-cslice-archive.json",
+      "bytes": 56629,
+      "sha256": "091afc5ab1883c244355dcc28419704bc261def6427af7c2fdfb244615924f22"
+    },
+    "gateReportArchive": {
+      "path": "evidence/b1-gate-report.s13-cslice-archive.json",
+      "bytes": 54620,
+      "sha256": "3d83337ec68645ba62e234cdf735e3d3bb1c53aa837fa22515845c2ae6b88747"
+    },
+    "priorLedgerSha": "091afc5ab1883c244355dcc28419704bc261def6427af7c2fdfb244615924f22",
+    "priorGateReportSha": "3d83337ec68645ba62e234cdf735e3d3bb1c53aa837fa22515845c2ae6b88747"
+  },
+  "limitations": [
+    "Design-level test content only: copy, s anchors and names are not production script / surveyed anchors.",
+    "Not a C gate: shop, time/weather, NPC schedule, photo, multiple save slots, real audio assets, animation/voice remain later work.",
+    "Dialogue end does not auto re-acquire pointer lock (click to resume); journal releases pointer lock while open.",
+    "Interaction proximity is 1-D arc-length |s - prompt.s| <= radiusM only.",
+    "B gate remains waiver-aware PASS (literalVerdict NOT_PASS; 5 literal NOT_DONE blockers waived unchanged).",
+    "No git operations performed."
+  ]
+}

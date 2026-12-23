@@ -1,0 +1,134 @@
+{
+  "schemaVersion": "w33-slope-audit-1",
+  "task": "task-150",
+  "generatedAt": "2026-12-22T10:48:11.681Z",
+  "pass": true,
+  "state": "applied",
+  "rangeS": [
+    694.126365,
+    1677.312876
+  ],
+  "profileShaIn": "e73bd7d488dae4cc",
+  "profileShaCurrent16": "2ad6f730da7c47ac",
+  "stats": {
+    "before": {
+      "localMin": 0,
+      "localMax": 12.833,
+      "windows": {
+        "10": {
+          "min": 0,
+          "max": 11.35
+        },
+        "20": {
+          "min": 0,
+          "max": 11.35
+        },
+        "50": {
+          "min": 5.35,
+          "max": 9.86
+        },
+        "100": {
+          "min": 5.81,
+          "max": 8.27
+        }
+      },
+      "maxFlatRunM": 21
+    },
+    "after": {
+      "localMin": 5.6,
+      "localMax": 7.558,
+      "windows": {
+        "10": {
+          "min": 5.61,
+          "max": 7.55
+        },
+        "20": {
+          "min": 5.62,
+          "max": 7.54
+        },
+        "50": {
+          "min": 5.65,
+          "max": 7.51
+        },
+        "100": {
+          "min": 5.7,
+          "max": 7.46
+        }
+      },
+      "maxFlatRunM": 0
+    },
+    "dy": 64.686,
+    "meanGradePct": 6.579,
+    "changedRows": 987,
+    "maxAbsDeltaY": 1.76,
+    "stairSections": 15,
+    "totalSteps": 6249,
+    "stepsInRange": 0
+  },
+  "checks": [
+    {
+      "id": "D01 range / total +64.7m",
+      "ok": true,
+      "detail": "s 694.126365→1677.312876 (983.19m), Δy 64.6860m, avg 6.579%"
+    },
+    {
+      "id": "D02 before: flat + steep existed (bug reproduced)",
+      "ok": true,
+      "detail": "before local 0–12.833%, maxFlat 21m; 100m {\"min\":5.81,\"max\":8.27}"
+    },
+    {
+      "id": "D03 after 100m sliding windows 4–9%",
+      "ok": true,
+      "detail": "{\"min\":5.7,\"max\":7.46} (n=883 step1m)"
+    },
+    {
+      "id": "D04 after 10/20/50m windows also 4–9%",
+      "ok": true,
+      "detail": "{\"w10\":{\"min\":5.61,\"max\":7.55},\"w20\":{\"min\":5.62,\"max\":7.54},\"w50\":{\"min\":5.65,\"max\":7.51}}"
+    },
+    {
+      "id": "D05 after local per-row 4–9%, no flat (<1%) run",
+      "ok": true,
+      "detail": "local 5.6–7.558%; maxFlat 0m; before flat 21m"
+    },
+    {
+      "id": "D06 no stair added: 0 step/riser in range; 15 stairSections / 6249 steps unchanged",
+      "ok": true,
+      "detail": "stepsInRange 0 sections 15 steps 6249"
+    },
+    {
+      "id": "D07 stationAnchor.y endpoints pinned",
+      "ok": true,
+      "detail": "anchor delta 2.55e-6 / 2.41e-6 m (tolerance 0.01)"
+    },
+    {
+      "id": "D08 patch only in range; max |Δy| 1.76m; rows changed",
+      "ok": true,
+      "detail": "changed 987, maxΔ 1.760m @s1133.6; sMax/rows unchanged true / 22246"
+    },
+    {
+      "id": "D09 W33 visual staged: 6 GLBs, 63864 tris, 4.59MB, sha match",
+      "ok": true,
+      "detail": "{\"cells\":6,\"chunks\":6,\"totalTris\":63864,\"totalBytes\":4586468,\"bands\":234,\"posts\":126} bad 0"
+    },
+    {
+      "id": "D10 world cells: W33 artSet on 6 cells (if applied)",
+      "ok": true,
+      "detail": "w33 cells 6/6; contentHash 4997064cd74b8e0d"
+    }
+  ],
+  "visual": {
+    "cells": 6,
+    "chunks": 6,
+    "totalTris": 63864,
+    "totalBytes": 4586468,
+    "bands": 234,
+    "posts": 126
+  },
+  "worldVisual": {
+    "state": "applied",
+    "applied": true,
+    "cells": 6,
+    "contentHash": "4997064cd74b8e0d"
+  }
+}

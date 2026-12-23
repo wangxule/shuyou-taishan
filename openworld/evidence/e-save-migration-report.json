@@ -1,0 +1,127 @@
+{
+  "task": "task-82",
+  "title": "E-EXIT-2 save migration: v1→v2, multi-slot, export/import, validation/backup, IndexedDB adapter",
+  "owner": "e-save-migration",
+  "generatedAt": "2026-12-20T02:51:32.697Z",
+  "snapshot": {
+    "at": "2026-12-20T10:48:00+08:00",
+    "appTsSha16": "b96b2f34cd478e99",
+    "note": "app.ts final snapshot confirmed by e-npc-runtime; save e2e rerun at 10:51 +08 on this hash (32/32), hash unchanged",
+    "appTsSha256Full": "b96b2f34cd478e99df5396af07a3af6ef682fcea4672149cd4fa8979d781ad86"
+  },
+  "deliverables": {
+    "src/core/saveMigration.ts": {
+      "bytes": 28246,
+      "sha16": "691dcb3a22770a14"
+    },
+    "src/core/saveStore.ts": {
+      "bytes": 34704,
+      "sha16": "ee730aafbd506625"
+    },
+    "src/core/saveService.ts": {
+      "bytes": 9772,
+      "sha16": "8d5a1251d3edf3d7"
+    },
+    "tests/unit/saveMigration.test.mjs": {
+      "bytes": 52412,
+      "sha16": "eb91893c1638933c"
+    },
+    "tests/e-save-migration-e2e.mjs": {
+      "bytes": 14479,
+      "sha16": "4f55e38a676f5a67"
+    },
+    "docs/plans/E-save-migration.md": {
+      "note": "design + evidence doc"
+    },
+    "evidence/e-save-c-slice-e2e.json": {
+      "bytes": 56421,
+      "sha16": "518a1722bb9463b1"
+    },
+    "evidence/e-save-d-mainline-e2e.json": {
+      "bytes": 76017,
+      "sha16": "0e01efcf09f585e2"
+    },
+    "evidence/e-save-migration-e2e.json": {
+      "bytes": 6774,
+      "sha16": "e67390a58c11457b"
+    }
+  },
+  "changedExisting": [
+    "src/core/saveService.ts (rewritten as v2 facade; old SaveService API preserved)",
+    "tests/unit/core.test.mjs (saveVersion expectation 1 -> 2 + import SAVE_VERSION)",
+    "tests/unit/cAppExtend.test.mjs (saveVersion expectation 1 -> 2)",
+    "tests/unit/gameplaySlice.test.mjs (saveVersion expectation 1 -> 2)",
+    "tests/unit/npcScheduleWire.test.mjs (saveVersion expectation 1 -> 2)",
+    "package.json (test:unit += tests/unit/saveMigration.test.mjs only)"
+  ],
+  "untouched": [
+    "src/game/app.ts",
+    "tests/c-slice-e2e.mjs",
+    "tests/d-mainline-e2e.mjs",
+    "evidence/c-slice-e2e.json",
+    "evidence/d-mainline-e2e.json"
+  ],
+  "verification": {
+    "typecheck": {
+      "command": "npx tsc --noEmit",
+      "exitCode": 0
+    },
+    "newUnit": {
+      "command": "node --experimental-strip-types --test tests/unit/saveMigration.test.mjs",
+      "tests": 61,
+      "pass": 61,
+      "fail": 0
+    },
+    "fullUnit": {
+      "command": "npm run test:unit",
+      "tests": 759,
+      "pass": 759,
+      "fail": 0,
+      "durationMs": 9930.9
+    },
+    "build": {
+      "command": "npm run build",
+      "exitCode": 0
+    },
+    "e2e": {
+      "cSlice": {
+        "file": "evidence/e-save-c-slice-e2e.json",
+        "total": 308,
+        "pass": 308,
+        "fail": 0,
+        "command": "C_SLICE_E2E_OUT=evidence/e-save-c-slice-e2e.json node tests/c-slice-e2e.mjs"
+      },
+      "dMainline": {
+        "file": "evidence/e-save-d-mainline-e2e.json",
+        "total": 450,
+        "pass": 450,
+        "fail": 0,
+        "command": "D_MAINLINE_E2E_OUT=evidence/e-save-d-mainline-e2e.json node tests/d-mainline-e2e.mjs"
+      },
+      "saveMigration": {
+        "file": "evidence/e-save-migration-e2e.json",
+        "total": 32,
+        "pass": 32,
+        "fail": 0,
+        "command": "node tests/e-save-migration-e2e.mjs"
+      }
+    }
+  },
+  "gapsClosed": [
+    "SAVE_VERSION 1 -> 2 with automatic v1->v2 migration + in-place heal on load",
+    "multi-slot: auto (legacy key) + slot-1/2/3 + slot-<id>, independent load/save/delete",
+    "export/import JSON bundle (or bare v1/v2 envelope), validated + migrated",
+    "validation: schema field-level errors + fnv1a64 checksum + migration chain",
+    "rolling backup ring per slot (3) + corrupt-raw preservation + recovery on load",
+    "quota-safe writes (old save retained), null-storage safe no-op",
+    "IndexedDB adapter (IndexedDbSaveAdapter) + async IndexedDbSaveStore (opt-in)",
+    "new browser e2e: tests/e-save-migration-e2e.mjs (32 checks, migrat.*)"
+  ],
+  "notClaimed": [
+    "E gate verdict / E-EXIT-2 signoff (audit only)",
+    "save UI (slot picker/export buttons) not implemented",
+    "IndexedDB is not wired into app default path (synchronous localStorage kept to preserve e2e)",
+    "checksum is non-cryptographic (FNV-1a 64, corruption detection only)",
+    "no cross-tab concurrency lock"
+  ]
+}

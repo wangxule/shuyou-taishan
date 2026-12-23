@@ -1,0 +1,656 @@
+{
+  "generatedAt": "2026-12-21T02:22:27.677Z",
+  "base": "http://127.0.0.1:4180",
+  "ok": true,
+  "summary": {
+    "total": 60,
+    "pass": 60,
+    "fail": 0
+  },
+  "checks": [
+    {
+      "id": "A.ready",
+      "ok": true,
+      "detail": "standard street boot"
+    },
+    {
+      "id": "A.defaultOffSnapshot",
+      "ok": true,
+      "detail": "{\"enabled\":false,\"active\":false,\"meshCount\":0,\"target\":null}"
+    },
+    {
+      "id": "A.defaultOffConfig",
+      "ok": true,
+      "detail": "{\"quality\":\"standard\",\"tier\":\"standard\",\"source\":\"default\"}"
+    },
+    {
+      "id": "A.noFxMeshesInScene",
+      "ok": true,
+      "detail": "scenery-fx meshes=0"
+    },
+    {
+      "id": "A.weatherVisualStillWired",
+      "ok": true,
+      "detail": "clear"
+    },
+    {
+      "id": "A.noErrors",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "id": "B.ready",
+      "ok": true,
+      "detail": "high street boot"
+    },
+    {
+      "id": "B.highDefaultOn",
+      "ok": true,
+      "detail": "{\"enabled\":true,\"active\":true,\"quality\":\"high\",\"tier\":\"high\",\"source\":\"default\"}"
+    },
+    {
+      "id": "B.highBudget91",
+      "ok": true,
+      "detail": "{\"meshCount\":91,\"vertexCount\":808,\"materialCount\":9,\"textureCount\":9}"
+    },
+    {
+      "id": "B.budgetGroups",
+      "ok": true,
+      "detail": "{\"cloudDeck\":2,\"cloudPuffs\":14,\"mist\":10,\"sunGlow\":1,\"lightShafts\":8,\"birds\":12,\"leaves\":20,\"snowflakes\":24}"
+    },
+    {
+      "id": "B.lowAltitudeNoCloudSea",
+      "ok": true,
+      "detail": "{\"altitudeM\":229.157,\"stateY\":229.16,\"band\":0,\"cloudSea\":0}"
+    },
+    {
+      "id": "B.lowAltAmbientVisible",
+      "ok": true,
+      "detail": "{\"cloudDeck\":0,\"cloudPuffs\":0,\"mist\":10,\"sunGlow\":1,\"lightShafts\":8,\"birds\":12,\"leaves\":20,\"snowflakes\":0}"
+    },
+    {
+      "id": "B.targetDrivenByTimeWeather",
+      "ok": true,
+      "detail": "{\"glow\":0.9675,\"shafts\":0.5102,\"birds\":0.859,\"leaves\":0.357}"
+    },
+    {
+      "id": "B.tickAnimated",
+      "ok": true,
+      "detail": "{\"tick0\":12,\"tick1\":56,\"time0\":0.483,\"time1\":1.088,\"birdMoved\":1.701,\"leafMoved\":6.498}"
+    },
+    {
+      "id": "B.tickCostBounded",
+      "ok": true,
+      "detail": "{\"avg\":0.0589,\"max\":0.2}"
+    },
+    {
+      "id": "B.timeWeatherTickDrivesFx",
+      "ok": true,
+      "detail": "{\"apply0\":20,\"apply1\":100,\"clock0\":\"08:00\",\"clock1\":\"08:01\",\"sunAz0\":121.7902,\"sunAz1\":122.0194}"
+    },
+    {
+      "id": "B.fxSnapshotMatchesTimeWeather",
+      "ok": true,
+      "detail": "clear @ 08:01 vs hud clear @ 08:01"
+    },
+    {
+      "id": "B.disableDisposesPool",
+      "ok": true,
+      "detail": "{\"enabled\":false,\"active\":false,\"meshCount\":0}"
+    },
+    {
+      "id": "B.weatherVisualUnaffectedByDisable",
+      "ok": true,
+      "detail": "124 -> 154"
+    },
+    {
+      "id": "B.reenableRebuilds",
+      "ok": true,
+      "detail": "{\"enabled\":true,\"active\":true,\"meshCount\":91}"
+    },
+    {
+      "id": "B.densityRebuild",
+      "ok": true,
+      "detail": "{\"density\":0.5,\"meshCount\":46,\"cloudPuffs\":7,\"source\":\"api\"}"
+    },
+    {
+      "id": "B.densityRestore",
+      "ok": true,
+      "detail": "{\"meshCount\":91,\"density\":1}"
+    },
+    {
+      "id": "B.noErrors",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "id": "C.fx1Ready",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "C.standardForcedOn",
+      "ok": true,
+      "detail": "{\"enabled\":true,\"active\":true,\"quality\":\"standard\",\"tier\":\"standard\",\"source\":\"query\"}"
+    },
+    {
+      "id": "C.standardBudget45",
+      "ok": true,
+      "detail": "{\"meshCount\":45,\"cloudPuffs\":6,\"birds\":6,\"leaves\":10,\"snow\":12}"
+    },
+    {
+      "id": "C.standardTierReported",
+      "ok": true,
+      "detail": "standard/webgl2"
+    },
+    {
+      "id": "C.noErrors",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "id": "C.fx0Ready",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "C.highForcedOff",
+      "ok": true,
+      "detail": "{\"enabled\":false,\"active\":false,\"source\":\"query\",\"meshCount\":0}"
+    },
+    {
+      "id": "C.stairsReady",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "C.noTimeWeatherNoFx",
+      "ok": true,
+      "detail": "{\"fx\":null,\"meshes\":0,\"gameplay\":false}"
+    },
+    {
+      "id": "D.ready",
+      "ok": true,
+      "detail": "full mainline high boot"
+    },
+    {
+      "id": "D.mainlineFxAOn",
+      "ok": true,
+      "detail": "{\"enabled\":true,\"active\":true,\"meshCount\":91}"
+    },
+    {
+      "id": "D.mainlineStartsLow",
+      "ok": true,
+      "detail": "{\"alt\":153.911,\"band\":0,\"cloudSea\":0}"
+    },
+    {
+      "id": "D.afterrainLowStillNoCloud",
+      "ok": true,
+      "detail": "{\"weather\":\"afterrain\",\"cloudSea\":0}"
+    },
+    {
+      "id": "D.altitudeOpensCloudSea",
+      "ok": true,
+      "detail": "{\"alt\":1234.631,\"stateY\":1234.63,\"band\":0.7876,\"cloudSea\":0.7876}"
+    },
+    {
+      "id": "D.cloudSeaMeshesOn",
+      "ok": true,
+      "detail": "{\"deck\":2,\"puffs\":14}"
+    },
+    {
+      "id": "D.cloudDeckAtAltitude",
+      "ok": true,
+      "detail": "{\"deckProbe\":[-2151.58,1130,-6403.06],\"puffProbe\":[-2244.711,1209.46,-5938.503]}"
+    },
+    {
+      "id": "D.altitudeMAtomic",
+      "ok": true,
+      "detail": "altitude 1235 vs station 1228"
+    },
+    {
+      "id": "D.fxOffDisposesAndHides",
+      "ok": true,
+      "detail": "{\"enabled\":false,\"active\":false,\"meshCount\":0}"
+    },
+    {
+      "id": "D.renderedFxPixelDiff",
+      "ok": true,
+      "detail": "{\"meanAbs\":11.461,\"changedRatio\":0.1668,\"pixels\":1024000}"
+    },
+    {
+      "id": "D.reenableRestoresCloudSeaAtAltitude",
+      "ok": true,
+      "detail": "{\"alt\":1234.631,\"cloudSea\":0.7876,\"deck\":2}"
+    },
+    {
+      "id": "D.reenableMatchesBefore",
+      "ok": true,
+      "detail": "{\"before\":\"afterrain\",\"after\":\"afterrain\"}"
+    },
+    {
+      "id": "D.dawnLowSunShafts",
+      "ok": true,
+      "detail": "{\"el\":2.0528,\"shafts\":0.5773,\"glow\":0.7836}"
+    },
+    {
+      "id": "D.dawnShaftsVisible",
+      "ok": true,
+      "detail": "{\"shafts\":8,\"glow\":1,\"birds\":0.9154}"
+    },
+    {
+      "id": "D.sunGlowAtSunAzimuth",
+      "ok": true,
+      "detail": "dot=1 probeY=1258.5 camY=1234.6"
+    },
+    {
+      "id": "D.noonShaftsOffGlowOn",
+      "ok": true,
+      "detail": "{\"shafts\":0,\"glow\":0.9675}"
+    },
+    {
+      "id": "D.fogRaisesMistKillsBirds",
+      "ok": true,
+      "detail": "{\"mist\":0.6142,\"mistVisible\":10,\"birds\":0}"
+    },
+    {
+      "id": "D.fogDimsCloudSeaSun",
+      "ok": true,
+      "detail": "{\"cloudSea\":0.2757,\"glow\":0.1958}"
+    },
+    {
+      "id": "D.snowFlurriesOn",
+      "ok": true,
+      "detail": "{\"snow\":1,\"visible\":24}"
+    },
+    {
+      "id": "D.nightSunAndBirdsOff",
+      "ok": true,
+      "detail": "{\"daylight\":0,\"glow\":0,\"birds\":0,\"shafts\":0}"
+    },
+    {
+      "id": "D.nightCloudSeaFaint",
+      "ok": true,
+      "detail": "cloudSea=0.052"
+    },
+    {
+      "id": "D.autumnLeavesActive",
+      "ok": true,
+      "detail": "{\"season\":\"autumn\",\"leaves\":0.623}"
+    },
+    {
+      "id": "D.windDrivesLeafSwirl",
+      "ok": true,
+      "detail": "{\"season\":\"autumn\",\"clearWind\":0.21,\"clearWindSpeed\":2.08,\"rainWind\":0.4725,\"rainWindSpeed\":4.18,\"clearRate\":0.6942,\"rainRate\":1.0622,\"clearLeaves\":0.623,\"rainLeaves\":0.8196}"
+    },
+    {
+      "id": "D.rainWindVisibleLeaves",
+      "ok": true,
+      "detail": "{\"leaves\":0.8196}"
+    },
+    {
+      "id": "D.descendClosesCloudSea",
+      "ok": true,
+      "detail": "{\"altitudeM\":153.858,\"cloudSea\":0,\"deck\":0,\"puffs\":0}"
+    },
+    {
+      "id": "D.errorsConsole",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "id": "D.errorsPage",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "id": "D.errorsApi",
+      "ok": true,
+      "detail": "[]"
+    }
+  ],
+  "samples": {
+    "stations": {
+      "shibapan": {
+        "s": 8090.27433,
+        "altitudeM": 1228
+      }
+    },
+    "runs": {
+      "A-standard-default": {
+        "url": "?zone=street&quality=standard",
+        "ready": true,
+        "bootMs": 1344,
+        "consoleErrors": [],
+        "pageErrors": []
+      },
+      "B-high-street": {
+        "url": "?zone=street&quality=high",
+        "ready": true,
+        "bootMs": 1323,
+        "consoleErrors": [],
+        "pageErrors": []
+      },
+      "C-standard-fx1": {
+        "url": "?zone=street&quality=standard&fx=1",
+        "ready": true,
+        "bootMs": 1463,
+        "consoleErrors": [],
+        "pageErrors": []
+      },
+      "C-high-fx0": {
+        "url": "?zone=street&quality=high&fx=0",
+        "ready": true,
+        "bootMs": 1186,
+        "consoleErrors": [],
+        "pageErrors": []
+      },
+      "C-stairs-nul": {
+        "url": "?zone=stairs&quality=high",
+        "ready": true,
+        "bootMs": 1151,
+        "consoleErrors": [],
+        "pageErrors": []
+      },
+      "D-mainline-high": {
+        "url": "?zone=full&mainline=1&quality=high",
+        "ready": true,
+        "bootMs": 2484,
+        "consoleErrors": [],
+        "pageErrors": []
+      }
+    },
+    "shots": [
+      "evidence/pano-scenery-fx/shots/01-street-high-0800.png",
+      "evidence/pano-scenery-fx/shots/02-cloudsea-afterrain-noon-on.png",
+      "evidence/pano-scenery-fx/shots/02-cloudsea-afterrain-noon-fxoff.png",
+      "evidence/pano-scenery-fx/shots/03-dawn-light-shafts.png",
+      "evidence/pano-scenery-fx/shots/04-fog-mist.png",
+      "evidence/pano-scenery-fx/shots/05-snow-flurries.png",
+      "evidence/pano-scenery-fx/shots/06-clear-night.png",
+      "evidence/pano-scenery-fx/contact-sheet.png"
+    ],
+    "A": {
+      "fx": {
+        "enabled": false,
+        "active": false,
+        "quality": "standard",
+        "tier": "standard",
+        "source": "default",
+        "meshCount": 0,
+        "density": 1
+      },
+      "meshes": 0,
+      "weatherVisual": "clear"
+    },
+    "B": {
+      "quality": {
+        "tier": "high",
+        "backend": "webgpu"
+      },
+      "initial": {
+        "enabled": true,
+        "active": true,
+        "quality": "high",
+        "tier": "high",
+        "density": 1,
+        "source": "default",
+        "meshCount": 91,
+        "vertexCount": 808,
+        "visibleMeshCount": 51,
+        "materialCount": 9,
+        "textureCount": 9,
+        "altitudeM": 229.157,
+        "target": {
+          "weather": "clear",
+          "clockText": "08:00",
+          "altitudeBand": 0,
+          "cloudSea": 0,
+          "mist": 0.1001,
+          "sunGlow": 0.9675,
+          "lightShafts": 0.5102,
+          "birds": 0.859,
+          "leaves": 0.357,
+          "snow": 0,
+          "wind": 0.23
+        },
+        "groups": {
+          "cloudDeck": {
+            "visible": 0,
+            "meshes": 2,
+            "budget": 2
+          },
+          "cloudPuffs": {
+            "visible": 0,
+            "meshes": 14,
+            "budget": 14
+          },
+          "mist": {
+            "visible": 10,
+            "meshes": 10,
+            "budget": 10
+          },
+          "sunGlow": {
+            "visible": 1,
+            "meshes": 1,
+            "budget": 1
+          },
+          "lightShafts": {
+            "visible": 8,
+            "meshes": 8,
+            "budget": 8
+          },
+          "birds": {
+            "visible": 12,
+            "meshes": 12,
+            "budget": 12
+          },
+          "leaves": {
+            "visible": 20,
+            "meshes": 20,
+            "budget": 20
+          },
+          "snowflakes": {
+            "visible": 0,
+            "meshes": 24,
+            "budget": 24
+          }
+        }
+      }
+    },
+    "C": {
+      "enabled": true,
+      "active": true,
+      "quality": "standard",
+      "tier": "standard",
+      "density": 1,
+      "source": "query",
+      "meshCount": 45,
+      "vertexCount": 400
+    },
+    "D_high": {
+      "altitudeM": 1234.631,
+      "stateY": 1234.63,
+      "s": 8103.5,
+      "target": {
+        "weather": "afterrain",
+        "clockText": "12:01",
+        "altitudeBand": 0.7876,
+        "cloudSea": 0.7876,
+        "mist": 0.0743,
+        "sunGlow": 0.6277,
+        "lightShafts": 0,
+        "birds": 0.63,
+        "leaves": 0.3,
+        "snow": 0
+      },
+      "groups": {
+        "cloudDeck": 2,
+        "cloudPuffs": 14,
+        "mist": 10,
+        "sunGlow": 1,
+        "lightShafts": 0,
+        "birds": 12,
+        "leaves": 20,
+        "snowflakes": 0
+      },
+      "probes": {
+        "cloudDeck": [
+          -2151.58,
+          1130,
+          -6403.06
+        ],
+        "cloudPuffs": [
+          -2244.711,
+          1209.46,
+          -5938.503
+        ],
+        "mist": [
+          -2154.946,
+          1234.994,
+          -6389.313
+        ],
+        "sunGlow": [
+          -2154.475,
+          1610.885,
+          -6897.065
+        ],
+        "lightShafts": null,
+        "birds": [
+          -2101.092,
+          1263.741,
+          -6351.8
+        ],
+        "leaves": [
+          -2138.948,
+          1240.699,
+          -6391.435
+        ],
+        "snowflakes": null
+      }
+    },
+    "D_pixelProof": {
+      "view": {
+        "yaw": 0.126,
+        "pitch": -0.12
+      },
+      "diff": {
+        "meanAbs": 11.461,
+        "changedRatio": 0.1668,
+        "pixels": 1024000
+      },
+      "meshCountOff": 0,
+      "disabled": {
+        "enabled": false,
+        "active": false,
+        "meshCount": 0
+      }
+    },
+    "D_dawn": {
+      "target": {
+        "sunEl": 2.0528,
+        "sunAz": 112.2205,
+        "lightShafts": 0.5773,
+        "sunGlow": 0.7836,
+        "birds": 0.9154
+      },
+      "groups": {
+        "cloudDeck": 2,
+        "cloudPuffs": 14,
+        "mist": 10,
+        "sunGlow": 1,
+        "lightShafts": 8,
+        "birds": 12,
+        "leaves": 20,
+        "snowflakes": 0
+      },
+      "sunDot": 1,
+      "sunGlowProbe": [
+        -1578.517,
+        1258.46,
+        -6638.656
+      ]
+    },
+    "D_noon": {
+      "sunEl": 37.1753,
+      "lightShafts": 0,
+      "sunGlow": 0.9675,
+      "groups": {
+        "cloudDeck": 2,
+        "cloudPuffs": 14,
+        "mist": 0,
+        "sunGlow": 1,
+        "lightShafts": 0,
+        "birds": 12,
+        "leaves": 20,
+        "snowflakes": 0
+      }
+    },
+    "D_fog": {
+      "mist": 0.6142,
+      "cloudSea": 0.2757,
+      "birds": 0,
+      "sunGlow": 0.1958,
+      "groups": {
+        "cloudDeck": 2,
+        "cloudPuffs": 14,
+        "mist": 10,
+        "sunGlow": 1,
+        "lightShafts": 0,
+        "birds": 0,
+        "leaves": 20,
+        "snowflakes": 0
+      }
+    },
+    "D_snow": {
+      "snow": 1,
+      "birds": 0.035,
+      "groups": {
+        "cloudDeck": 2,
+        "cloudPuffs": 14,
+        "mist": 10,
+        "sunGlow": 1,
+        "lightShafts": 0,
+        "birds": 0,
+        "leaves": 20,
+        "snowflakes": 24
+      }
+    },
+    "D_night": {
+      "daylight": 0,
+      "sunGlow": 0,
+      "lightShafts": 0,
+      "birds": 0,
+      "snow": 0,
+      "cloudSea": 0.052,
+      "groups": {
+        "cloudDeck": 2,
+        "cloudPuffs": 14,
+        "mist": 0,
+        "sunGlow": 0,
+        "lightShafts": 0,
+        "birds": 0,
+        "leaves": 20,
+        "snowflakes": 0
+      }
+    },
+    "D_wind": {
+      "season": "autumn",
+      "clearWind": 0.21,
+      "clearWindSpeed": 2.08,
+      "rainWind": 0.4725,
+      "rainWindSpeed": 4.18,
+      "clearRate": 0.6942,
+      "rainRate": 1.0622,
+      "clearLeaves": 0.623,
+      "rainLeaves": 0.8196
+    },
+    "D_backLow": {
+      "altitudeM": 153.858,
+      "cloudSea": 0,
+      "deck": 0,
+      "puffs": 0
+    },
+    "contactSheet": "evidence/pano-scenery-fx/contact-sheet.png"
+  }
+}

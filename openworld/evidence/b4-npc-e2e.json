@@ -1,0 +1,2143 @@
+{
+  "schemaVersion": "b4-npc-e2e-1",
+  "generatedAt": "2026-12-22T11:50:15.560Z",
+  "startedAt": "2026-12-22T11:50:00.995Z",
+  "elapsedMs": 14564,
+  "baseUrl": "http://127.0.0.1:4195",
+  "scriptSha256": "7ef6cd5c9c11a5d7233a259161a0409fc2e0e308d1999fd693a8a2c0ef136c62",
+  "binding": {
+    "worldContentHash": "4997064cd74b8e0d",
+    "worldV2Sha256": "e3bb50e0d4cd00361419b9d9ebe7bcccb50e6115d10815655b8cf6140a5846a3",
+    "appTsSha256": "b1f8af930114bc6b3b0331a4595c7a669e8ef93a1cee0256f0c82fe303924f76",
+    "npcRuntimeSha256": "ecd9a1562552720c60a100c26acd2a9d86e8948c5f83a5046acc6154f8393b14",
+    "npcWalkerSha256": "78cd151dd3f69f587429031b939a20755d31ee0d88c57ace7641a9839a469df3"
+  },
+  "config": {
+    "queryUrl": "?zone=street&quality=standard&npc=street&npcSpeed=30",
+    "defaults": {
+      "streetWaypoints": 244,
+      "streetDistanceM": 232.04940838758841,
+      "streetTicks2": 6962,
+      "streetTicks30": 465,
+      "streetPortalTicks2": [
+        2404,
+        5783
+      ],
+      "streetPortalTicks30": [
+        161,
+        386
+      ],
+      "streetStart": [
+        -200.545,
+        229.083,
+        -1570.128
+      ],
+      "streetEnd": [
+        -258.293,
+        242.859,
+        -1777.816
+      ],
+      "acrossWaypoints": 67,
+      "acrossDistanceM": 65.48767220255533,
+      "acrossCostM": 65.73767220255533,
+      "acrossTicks": 1965,
+      "acrossSeamTick": 1935,
+      "acrossArrivalTick": 1965,
+      "markerYOffsetM": 0.9
+    },
+    "streetCells": [
+      "street-a",
+      "street-b",
+      "street-c"
+    ],
+    "worldContentHash": "4997064cd74b8e0d"
+  },
+  "summary": {
+    "ok": true,
+    "pass": 34,
+    "total": 34
+  },
+  "checks": [
+    {
+      "id": "query.ready",
+      "ok": true,
+      "detail": "app ready -> window.__openworld"
+    },
+    {
+      "id": "query.enabledViaQuery",
+      "ok": true,
+      "detail": "{\"enabled\":true,\"source\":\"query\",\"autoStep\":true,\"tick\":5}"
+    },
+    {
+      "id": "query.planFromNavWorld",
+      "ok": true,
+      "detail": "{\"pathKind\":\"route\",\"routeIds\":[\"street\"],\"cellIds\":[\"street-a\",\"street-b\",\"street-c\"],\"waypoints\":244,\"totalM\":232.049,\"expectedTicks\":465,\"portals\":2,\"cellTransitions\":2,\"speedMps\":30}"
+    },
+    {
+      "id": "query.loopDriveStarts",
+      "ok": true,
+      "detail": "tick=5 loopTicks=5 apiTicks=0 (FixedStepClock loop, no debug stepping)"
+    },
+    {
+      "id": "query.markerInitial",
+      "ok": true,
+      "detail": "{\"name\":\"npc-route-marker\",\"enabled\":true,\"x\":-200.13293397137596,\"y\":230.10258284469063,\"z\":-1572.5909048624799,\"yOffsetM\":0.9,\"activity\":\"stall\",\"activityLabel\":\"摆摊\",\"color\":[0.95,0.55,0.14]}"
+    },
+    {
+      "id": "query.arrivedViaLoop",
+      "ok": true,
+      "detail": "{\"state\":\"arrived\",\"tick\":465,\"loopTicks\":465,\"apiTicks\":0,\"elapsedMs\":7706}"
+    },
+    {
+      "id": "query.cellTrace",
+      "ok": true,
+      "detail": "observed cell order [street-a → street-b → street-c] over 72 samples, tick monotonic=true, s nondecreasing=true"
+    },
+    {
+      "id": "query.markerEverySample",
+      "ok": true,
+      "detail": "72 sampled snapshots: marker.x/z == position, marker.y == position.y + 0.9; yOffset=0.9"
+    },
+    {
+      "id": "query.eventSequence",
+      "ok": true,
+      "detail": "[\"cell\",\"portal\",\"cell\",\"portal\",\"arrived\"]"
+    },
+    {
+      "id": "query.portalBoundaries",
+      "ok": true,
+      "detail": "[{\"tick\":161,\"wp\":80,\"from\":\"241→244\",\"cells\":\"street-a→street-b\"},{\"tick\":386,\"wp\":193,\"from\":\"580→583\",\"cells\":\"street-b→street-c\"}]"
+    },
+    {
+      "id": "query.telemetryClean",
+      "ok": true,
+      "detail": "{\"portals\":2,\"cellTransitions\":2,\"fall\":0,\"stuck\":false,\"grounded\":\"465/465\",\"maxOffPathM\":0,\"arrivedAtTick\":465}"
+    },
+    {
+      "id": "query.finalAtEnd",
+      "ok": true,
+      "detail": "{\"cell\":\"street-c\",\"wp\":243,\"s\":1896.6,\"position\":{\"x\":-258.293,\"y\":242.859,\"z\":-1777.816}}"
+    },
+    {
+      "id": "query.markerFinal",
+      "ok": true,
+      "detail": "{\"name\":\"npc-route-marker\",\"enabled\":true,\"x\":-258.293,\"y\":243.75900000000001,\"z\":-1777.816,\"yOffsetM\":0.9,\"activity\":\"stall\",\"activityLabel\":\"摆摊\",\"color\":[0.95,0.55,0.14]}"
+    },
+    {
+      "id": "query.errors",
+      "ok": true,
+      "detail": "api=0 console=0 page=0"
+    },
+    {
+      "id": "api.ready",
+      "ok": true,
+      "detail": "app ready without ?npc="
+    },
+    {
+      "id": "api.offByDefault",
+      "ok": true,
+      "detail": "npc() = null; api keys npc,npcStart,npcStep,npcPause,npcResume,npcStop,npcPopulation,npcPopulationSetEnabled,npcPopulationSetMaxVisible,npcPopulationResetLod"
+    },
+    {
+      "id": "api.surface",
+      "ok": true,
+      "detail": "npc,npcStart,npcStep,npcPause,npcResume,npcStop,npcPopulation,npcPopulationSetEnabled,npcPopulationSetMaxVisible,npcPopulationResetLod"
+    },
+    {
+      "id": "api.startAtTick0",
+      "ok": true,
+      "detail": "{\"tick\":0,\"state\":\"walking\",\"waypoints\":244,\"expectedTicks\":6962,\"autoStep\":false,\"start\":{\"x\":-200.545,\"y\":229.083,\"z\":-1570.128}}"
+    },
+    {
+      "id": "api.markerSyncedAfterStart",
+      "ok": true,
+      "detail": "{\"name\":\"npc-route-marker\",\"enabled\":true,\"x\":-200.545,\"y\":229.983,\"z\":-1570.128,\"yOffsetM\":0.9,\"activity\":\"stall\",\"activityLabel\":\"摆摊\",\"color\":[0.95,0.55,0.14]}"
+    },
+    {
+      "id": "api.beforeFirstPortal",
+      "ok": true,
+      "detail": "{\"tick\":2403,\"cellId\":\"street-a\",\"wp\":79,\"target\":80,\"apiTicks\":2403,\"loopTicks\":0}"
+    },
+    {
+      "id": "api.portal1AtTick2404",
+      "ok": true,
+      "detail": "{\"tick\":2404,\"cellId\":\"street-b\",\"last\":[{\"type\":\"cell\",\"tick\":2404,\"waypointIndex\":80,\"routeId\":\"street\",\"fromCellId\":\"street-a\",\"toCellId\":\"street-b\"},{\"type\":\"portal\",\"tick\":2404,\"waypointIndex\":80,\"routeId\":\"street\",\"fromNodeId\":241,\"toNodeId\":244,\"fromCellId\":\"street-a\",\"toCellId\":\"street-b\"}]}"
+    },
+    {
+      "id": "api.markerSyncedAtBoundary",
+      "ok": true,
+      "detail": "{\"name\":\"npc-route-marker\",\"enabled\":true,\"x\":-201.52452502738342,\"y\":234.04390477884965,\"z\":-1649.839095576993,\"yOffsetM\":0.9,\"activity\":\"stall\",\"activityLabel\":\"摆摊\",\"color\":[0.95,0.55,0.14]}"
+    },
+    {
+      "id": "api.portal2AtTick5783",
+      "ok": true,
+      "detail": "{\"tick\":5783,\"cellId\":\"street-c\",\"last\":[{\"type\":\"cell\",\"tick\":5783,\"waypointIndex\":193,\"routeId\":\"street\",\"fromCellId\":\"street-b\",\"toCellId\":\"street-c\"},{\"type\":\"portal\",\"tick\":5783,\"waypointIndex\":193,\"routeId\":\"street\",\"fromNodeId\":580,\"toNodeId\":583,\"fromCellId\":\"street-b\",\"toCellId\":\"street-c\"}]}"
+    },
+    {
+      "id": "api.arrivedAt6962",
+      "ok": true,
+      "detail": "{\"tick\":6962,\"state\":\"arrived\",\"cellId\":\"street-c\",\"wp\":243,\"pos\":{\"x\":-258.293,\"y\":242.859,\"z\":-1777.816},\"apiTicks\":6962,\"loopTicks\":0}"
+    },
+    {
+      "id": "api.telemetryClean",
+      "ok": true,
+      "detail": "{\"portals\":2,\"cellTransitions\":2,\"fall\":0,\"stuck\":false,\"grounded\":6962,\"avgSpeed\":1.9999,\"arrivedAtTick\":6962}"
+    },
+    {
+      "id": "api.markerFinalAtEnd",
+      "ok": true,
+      "detail": "{\"name\":\"npc-route-marker\",\"enabled\":true,\"x\":-258.293,\"y\":243.75900000000001,\"z\":-1777.816,\"yOffsetM\":0.9,\"activity\":\"stall\",\"activityLabel\":\"摆摊\",\"color\":[0.95,0.55,0.14]}"
+    },
+    {
+      "id": "api.stopClears",
+      "ok": true,
+      "detail": "{\"active\":false,\"state\":null,\"markerEnabled\":false}"
+    },
+    {
+      "id": "api.acrossPlanFromNavWorld",
+      "ok": true,
+      "detail": "{\"pathKind\":\"cross-route\",\"routeIds\":[\"street\",\"full\"],\"cellIds\":[\"street-a\",\"full-008\"],\"waypoints\":67,\"totalM\":65.488,\"costM\":65.738,\"expectedTicks\":1965,\"routes\":1}"
+    },
+    {
+      "id": "api.acrossArrivedAt1965",
+      "ok": true,
+      "detail": "{\"tick\":1965,\"cellId\":\"full-008\",\"last\":[{\"type\":\"arrived\",\"tick\":1965,\"waypointIndex\":66}]}"
+    },
+    {
+      "id": "api.acrossSeamAt1935",
+      "ok": true,
+      "detail": "{\"tick\":1965,\"state\":\"arrived\",\"routeId\":\"full\",\"cellId\":\"full-008\",\"routeEvent\":{\"type\":\"route\",\"tick\":1935,\"waypointIndex\":65,\"fromRouteId\":\"street\",\"toRouteId\":\"full\",\"fromNodeId\":214,\"toNodeId\":5173,\"fromCellId\":\"street-a\",\"toCellId\":\"full-008\",\"distanceM\":0.40555394215810353}}"
+    },
+    {
+      "id": "api.acrossTelemetry",
+      "ok": true,
+      "detail": "{\"portals\":0,\"cellTransitions\":1,\"routeTransitions\":1,\"fall\":0,\"stuck\":false}"
+    },
+    {
+      "id": "api.stopAfterAcross",
+      "ok": true,
+      "detail": "{\"active\":false,\"state\":null}"
+    },
+    {
+      "id": "api.loopResumesAfterResume",
+      "ok": true,
+      "detail": "{\"tick\":31,\"state\":\"walking\",\"loopTicks\":31,\"apiTicks\":0,\"autoStep\":true,\"cellId\":\"street-a\"}"
+    },
+    {
+      "id": "api.errors",
+      "ok": true,
+      "detail": "api=0 console=0 page=0"
+    }
+  ],
+  "samples": {
+    "query": {
+      "plan": {
+        "pathKind": "route",
+        "routeIds": [
+          "street"
+        ],
+        "cellIds": [
+          "street-a",
+          "street-b",
+          "street-c"
+        ],
+        "waypointCount": 244,
+        "totalDistanceM": 232.04940838758841,
+        "pathCost": 232.04940838758841,
+        "expectedTicks": 465,
+        "routeTransitions": 0,
+        "cellTransitions": 2,
+        "portalCount": 2,
+        "maxGapM": 1.01943562817859,
+        "maxDropM": 0,
+        "startNodeId": 4,
+        "endNodeId": 733,
+        "startS": 1653.6,
+        "endS": 1896.6,
+        "startPoint": [
+          -200.545,
+          229.083,
+          -1570.128
+        ],
+        "endPoint": [
+          -258.293,
+          242.859,
+          -1777.816
+        ],
+        "speedMps": 30,
+        "dtSeconds": 0.016666666666666666
+      },
+      "first": {
+        "tick": 5,
+        "state": "walking",
+        "cellId": "street-a",
+        "loopTicks": 5,
+        "apiTicks": 0,
+        "position": {
+          "x": -200.13293397137596,
+          "y": 229.20258284469062,
+          "z": -1572.5909048624799
+        },
+        "marker": {
+          "name": "npc-route-marker",
+          "enabled": true,
+          "x": -200.13293397137596,
+          "y": 230.10258284469063,
+          "z": -1572.5909048624799,
+          "yOffsetM": 0.9,
+          "activity": "stall",
+          "activityLabel": "摆摊",
+          "color": [
+            0.95,
+            0.55,
+            0.14
+          ]
+        }
+      },
+      "trace": [
+        {
+          "tMs": 2,
+          "tick": 6,
+          "state": "walking",
+          "cellId": "street-a",
+          "s": 1656.589,
+          "waypointIndex": 2,
+          "loopTicks": 6,
+          "apiTicks": 0,
+          "x": -200.05074773480158,
+          "y": 229.22649156805772,
+          "z": -1573.0835241835227,
+          "markerOk": true,
+          "marker": {
+            "enabled": true,
+            "yOffsetM": 0.9
+          }
+        },
+        {
+          "tMs": 120,
+          "tick": 13,
+          "state": "walking",
+          "cellId": "street-a",
+          "s": 1660.078,
+          "waypointIndex": 6,
+          "loopTicks": 13,
+          "apiTicks": 0,
+          "x": -199.47406609286182,
+          "y": 229.3934842038515,
+          "z": -1576.531646668197,
+          "markerOk": true,
+          "marker": {
+            "enabled": true,
+            "yOffsetM": 0.9
+          }
+        },
+        {
+          "tMs": 226,
+          "tick": 19,
+          "state": "walking",
+          "cellId": "street-a",
+          "s": 1663.068,
+          "waypointIndex": 9,
+          "loopTicks": 19,
+          "apiTicks": 0,
+          "x": -198.97972529458545,
+          "y": 229.53647991430242,
+          "z": -1579.4871799009393,
+          "markerOk": true,
+          "marker": {
+            "enabled": true,
+            "yOffsetM": 0.9
+          }
+        },
+        {
+          "tMs": 334,
+          "tick": 26,
+          "state": "walking",
+          "cellId": "street-a",
+          "s": 1666.566,
+          "waypointIndex": 12,
+          "loopTicks": 26,
+          "apiTicks": 0,
+          "x": -198.7532127743045,
+          "y": 229.70632286699657,
+          "z": -1582.9618412502568,
+          "markerOk": true,
+          "marker": {
+            "enabled": true,
+            "yOffsetM": 0.9
+          }
+        },
+        {
+          "tMs": 442,
+          "tick": 32,
+          "state": "walking",
+          "cellId": "street-a",
+          "s": 1669.569,
+          "waypointIndex": 15,
+          "loopTicks": 32,
+          "apiTicks": 0,
+          "x": -198.82229369232348,
+          "y": 229.8544952575587,
+          "z": -1585.9573830976744,
+          "markerOk": true,
+          "marker": {
+            "enabled": true,
+            "yOffsetM": 0.9
+          }
+        },
+        {
+          "tMs": 550,
+          "tick": 39,
+          "state": "walking",
+          "cellId": "street-a",
+          "s": 1673.072,
+          "waypointIndex": 19,
+          "loopTicks": 39,
+          "apiTicks": 0,
+          "x": -198.90286031726524,
+          "y": 230.02613719765205,
+          "z": -1589.4522433317702,
+          "markerOk": true,
+          "marker": {
+            "enabled": true,
+            "yOffsetM": 0.9
+          }
+        },
+        {
+          "tMs": 658,
+          "tick": 45,
+          "state": "walking",
+          "cellId": "street-a",
+          "s": 1676.075,
+          "waypointIndex": 22,
+          "loopTicks": 45,
+          "apiTicks": 0,
+          "x": -198.97291956054437,
+          "y": 230.17326341159452,
+          "z": -1592.4478139749249,
+          "markerOk": true,
+          "marker": {
+            "enabled": true,
+            "yOffsetM": 0.9
+          }
+        },
+        {
+          "tMs": 767,
+          "tick": 52,
+          "state": "walking",
+          "cellId": "street-a",
+          "s": 1679.578,
+          "waypointIndex": 25,
+          "loopTicks": 52,
+          "apiTicks": 0,
+          "x": -199.0534843390135,
+          "y": 230.34590141789832,
+          "z": -1595.9426247971937,
+          "markerOk": true,
+          "marker": {
+            "enabled": true,
+            "yOffsetM": 0.9
+          }
+        },
+        {
+          "tMs": 875,
+          "tick": 58,
+          "state": "walking",
+          "cellId": "street-a",
+          "s": 1682.575,
+          "waypointIndex": 28,
+          "loopTicks": 58,
+          "apiTicks": 0,
+          "x": -199.11755557467814,
+          "y": 230.49474079492143,
+          "z": -1598.9382356334547,
+          "markerOk": true,
+          "marker": {
+            "enabled": true,
+            "yOffsetM": 0.9
+          }
+        },
+        {
+          "tMs": 984,
+          "tick": 65,
+          "state": "walking",
+          "cellId": "street-a",
+          "s": 1686.06,
+          "waypointIndex": 32,
+          "loopTicks": 65,
+          "apiTicks": 0,
+          "x": -199.17927813958562,
+          "y": 230.67045472882597,
+          "z": -1602.4332763335774,
+          "markerOk": true,
+          "marker": {
+            "enabled": true,
+            "yOffsetM": 0.9
+          }
+        },
+        {
+          "tMs": 1092,
+          "tick": 71,
+          "state": "walking",
+          "cellId": "street-a",
+          "s": 1689.047,
+          "waypointIndex": 35,
+          "loopTicks": 71,
+          "apiTicks": 0,
+          "x": -199.2330394269004,
+          "y": 230.8217783762178,
+          "z": -1605.4289747322835,
+          "markerOk": true,
+          "marker": {
+            "enabled": true,
+            "yOffsetM": 0.9
+          }
+        },
+        {
+          "tMs": 1201,
+          "tick": 78,
+          "state": "walking",
+          "cellId": "street-a",
+          "s": 1692.531,
+          "waypointIndex": 38,
+          "loopTicks": 78,
+          "apiTicks": 0,
+          "x": -199.294829898811,
+          "y": 230.99848969643307,
+          "z": -1608.9239640298501,
+          "markerOk": true,
+          "marker": {
+            "enabled": true,
+            "yOffsetM": 0.9
+          }
+        },
+        {
+          "tMs": 1310,
+          "tick": 84,
+          "state": "walking",
+          "cellId": "street-a",
+          "s": 1695.518,
+          "waypointIndex": 41,
+          "loopTicks": 84,
+          "apiTicks": 0,
+          "x": -199.3485232051874,
+          "y": 231.14889779218726,
+          "z": -1611.9197097112763,
+          "markerOk": true,
+          "marker": {
+            "enabled": true,
+            "yOffsetM": 0.9
+          }
+        },
+        {
+          "tMs": 1419,
+          "tick": 91,
+          "state": "walking",
+          "cellId": "street-a",
+          "s": 1699.007,
+          "waypointIndex": 45,
+          "loopTicks": 91,
+          "apiTicks": 0,
+          "x": -199.43862148269727,
+          "y": 231.3271478904803,
+          "z": -1615.4136567505361,
+          "markerOk": true,
+          "marker": {
+            "enabled": true,
+            "yOffsetM": 0.9
+          }
+        },
+        {
+          "tMs": 1528,
+          "tick": 97,
+          "state": "walking",
+          "cellId": "street-a",
+          "s": 1702.012,
+          "waypointIndex": 48,
+          "loopTicks": 97,
+          "apiTicks": 0,
+          "x": -199.62898653558386,
+          "y": 231.48544920397399,
+          "z": -1618.4034222683483,
+          "markerOk": true,
+          "marker": {
+            "enabled": true,
+            "yOffsetM": 0.9
+          }
+        },
+        {
+          "tMs": 1636,
+          "tick": 104,
+          "state": "walking",
+          "cellId": "street-a",
+          "s": 1705.519,
+          "waypointIndex": 51,
+          "loopTicks": 104,
+          "apiTicks": 0,
+          "x": -199.85090372411997,
+          "y": 231.6697935500673,
+          "z": -1621.891511198403,
+          "markerOk": true,
+          "marker": {
+            "enabled": true,
+            "yOffsetM": 0.9
+          }
+        },
+        {
+          "tMs": 1744,
+          "tick": 110,
+          "state": "walking",
+          "cellId": "street-a",
+          "s": 1708.525,
+          "waypointIndex": 54,
+          "loopTicks": 110,
+          "apiTicks": 0,
+          "x": -200.0411942375117,
+          "y": 231.82802022793936,
+          "z": -1624.8812854113144,
+          "markerOk": true,
+          "marker": {
+            "enabled": true,
+            "yOffsetM": 0.9
+          }
+        },
+        {
+          "tMs": 1853,
+          "tick": 117,
+          "state": "walking",
+          "cellId": "street-a",
+          "s": 1712.032,
+          "waypointIndex": 58,
+          "loopTicks": 117,
+          "apiTicks": 0,
+          "x": -200.2632116960473,
+          "y": 232.01289237921443,
+          "z": -1628.369340093191,
+          "markerOk": true,
+          "marker": {
+            "enabled": true,
+            "yOffsetM": 0.9
+          }
+        },
+        {
+          "tMs": 1962,
+          "tick": 123,
+          "state": "walking",
+          "cellId": "street-a",
+          "s": 1715.037,
+          "waypointIndex": 61,
+          "loopTicks": 123,
+          "apiTicks": 0,
+          "x": -200.44827282355104,
+          "y": 232.17114626761185,
+          "z": -1631.3594118643214,
+          "markerOk": true,
+          "marker": {
+            "enabled": true,
+            "yOffsetM": 0.9
+          }
+        },
+        {
+          "tMs": 2070,
+          "tick": 130,
+          "state": "walking",
+          "cellId": "street-a",
+          "s": 1718.523,
+          "waypointIndex": 64,
+          "loopTicks": 130,
+          "apiTicks": 0,
+          "x": -200.54907852228413,
+          "y": 232.35592646724243,
+          "z": -1634.8529103140402,
+          "markerOk": true,
+          "marker": {
+            "enabled": true,
+            "yOffsetM": 0.9
+          }
+        },
+        {
+          "tMs": 2178,
+          "tick": 136,
+          "state": "walking",
+          "cellId": "street-a",
+          "s": 1721.509,
+          "waypointIndex": 67,
+          "loopTicks": 136,
+          "apiTicks": 0,
+          "x": -200.62172811167918,
+          "y": 232.51418359675986,
+          "z": -1637.8478518405684,
+          "markerOk": true,
+          "marker": {
+            "enabled": true,
+            "yOffsetM": 0.9
+          }
+        },
+        {
+          "tMs": 2286,
+          "tick": 143,
+          "state": "walking",
+          "cellId": "street-a",
+          "s": 1724.993,
+          "waypointIndex": 71,
+          "loopTicks": 143,
+          "apiTicks": 0,
+          "x": -200.70642656195866,
+          "y": 232.69881699099204,
+          "z": -1641.3419517351892,
+          "markerOk": true,
+          "marker": {
+            "enabled": true,
+            "yOffsetM": 0.9
+          }
+        },
+        {
+          "tMs": 2395,
+          "tick": 149,
+          "state": "walking",
+          "cellId": "street-a",
+          "s": 1727.979,
+          "waypointIndex": 74,
+          "loopTicks": 149,
+          "apiTicks": 0,
+          "x": -200.7794686864425,
+          "y": 232.8570736152581,
+          "z": -1644.3368837000733,
+          "markerOk": true,
+          "marker": {
+            "enabled": true,
+            "yOffsetM": 0.9
+          }
+        },
+        {
+          "tMs": 2505,
+          "tick": 156,
+          "state": "walking",
+          "cellId": "street-a",
+          "s": 1731.462,
+          "waypointIndex": 77,
+          "loopTicks": 156,
+          "apiTicks": 0,
+          "x": -200.8645596718108,
+          "y": 233.04170650423893,
+          "z": -1647.83097403305,
+          "markerOk": true,
+          "marker": {
+            "enabled": true,
+            "yOffsetM": 0.9
+          }
+        },
+        {
+          "tMs": 2612,
+          "tick": 162,
+          "state": "walking",
+          "cellId": "street-b",
+          "s": 1734.49,
+          "waypointIndex": 80,
+          "loopTicks": 162,
+          "apiTicks": 0,
+          "x": -201.893507450812,
+          "y": 233.1830656492607,
+          "z": -1650.6223129852142,
+          "markerOk": true,
+          "marker": {
+            "enabled": true,
+            "yOffsetM": 0.9
+          }
+        },
+        {
+          "tMs": 2721,
+          "tick": 169,
+          "state": "walking",
+          "cellId": "street-b",
+          "s": 1738.003,
+          "waypointIndex": 84,
+          "loopTicks": 169,
+          "apiTicks": 0,
+          "x": -203.381857779848,
+          "y": 233.34253645724766,
+          "z": -1653.786072782177,
+          "markerOk": true,
+          "marker": {
+            "enabled": true,
+            "yOffsetM": 0.9
+          }
+        },
+        {
+          "tMs": 2830,
+          "tick": 175,
+          "state": "walking",
+          "cellId": "street-b",
+          "s": 1741.014,
+          "waypointIndex": 87,
+          "loopTicks": 175,
+          "apiTicks": 0,
+          "x": -204.65797248025027,
+          "y": 233.47902774016907,
+          "z": -1656.4976955193983,
+          "markerOk": true,
+          "marker": {
+            "enabled": true,
+            "yOffsetM": 0.9
+          }
+        },
+        {
+          "tMs": 2936,
+          "tick": 182,
+          "state": "walking",
+          "cellId": "street-b",
+          "s": 1744.527,
+          "waypointIndex": 90,
+          "loopTicks": 182,
+          "apiTicks": 0,
+          "x": -206.14697228488254,
+          "y": 233.63870696419744,
+          "z": -1659.6611392839488,
+          "markerOk": true,
+          "marker": {
+            "enabled": true,
+            "yOffsetM": 0.9
+          }
+        },
+        {
+          "tMs": 3047,
+          "tick": 188,
+          "state": "walking",
+          "cellId": "street-b",
+          "s": 1747.538,
+          "waypointIndex": 93,
+          "loopTicks": 188,
+          "apiTicks": 0,
+          "x": -207.42268591020408,
+          "y": 233.7752006287451,
+          "z": -1662.3729503666523,
+          "markerOk": true,
+          "marker": {
+            "enabled": true,
+            "yOffsetM": 0.9
+          }
+        },
+        {
+          "tMs": 3153,
+          "tick": 195,
+          "state": "walking",
+          "cellId": "street-b",
+          "s": 1751.042,
+          "waypointIndex": 97,
+          "loopTicks": 195,
+          "apiTicks": 0,
+          "x": -208.87070711415168,
+          "y": 233.92712435741348,
+          "z": -1665.5554826105692,
+          "markerOk": true,
+          "marker": {
+            "enabled": true,
+            "yOffsetM": 0.9
+          }
+        },
+        {
+          "tMs": 3262,
+          "tick": 201,
+          "state": "walking",
+          "cellId": "street-b",
+          "s": 1754.039,
+          "waypointIndex": 100,
+          "loopTicks": 201,
+          "apiTicks": 0,
+          "x": -210.07630824357827,
+          "y": 234.05198168653408,
+          "z": -1668.299737191835,
+          "markerOk": true,
+          "marker": {
+            "enabled": true,
+            "yOffsetM": 0.9
+          }
+        },
+        {
+          "tMs": 3371,
+          "tick": 208,
+          "state": "walking",
+          "cellId": "street-b",
+          "s": 1757.535,
+          "waypointIndex": 103,
+          "loopTicks": 208,
+          "apiTicks": 0,
+          "x": -211.48283782027605,
+          "y": 234.19726663793926,
+          "z": -1671.501386675057,
+          "markerOk": true,
+          "marker": {
+            "enabled": true,
+            "yOffsetM": 0.9
+          }
+        },
+        {
+          "tMs": 3480,
+          "tick": 214,
+          "state": "walking",
+          "cellId": "street-b",
+          "s": 1760.532,
+          "waypointIndex": 106,
+          "loopTicks": 214,
+          "apiTicks": 0,
+          "x": -212.68859184362182,
+          "y": 234.3212046407674,
+          "z": -1674.2456157634676,
+          "markerOk": true,
+          "marker": {
+            "enabled": true,
+            "yOffsetM": 0.9
+          }
+        },
+        {
+          "tMs": 3588,
+          "tick": 221,
+          "state": "walking",
+          "cellId": "street-b",
+          "s": 1764.027,
+          "waypointIndex": 110,
+          "loopTicks": 221,
+          "apiTicks": 0,
+          "x": -214.09513640538302,
+          "y": 234.46651263677595,
+          "z": -1677.4472579338235,
+          "markerOk": true,
+          "marker": {
+            "enabled": true,
+            "yOffsetM": 0.9
+          }
+        },
+        {
+          "tMs": 3697,
+          "tick": 227,
+          "state": "walking",
+          "cellId": "street-b",
+          "s": 1767.023,
+          "waypointIndex": 113,
+          "loopTicks": 227,
+          "apiTicks": 0,
+          "x": -215.29619337606655,
+          "y": 234.5930473466405,
+          "z": -1680.1934124202057,
+          "markerOk": true,
+          "marker": {
+            "enabled": true,
+            "yOffsetM": 0.9
+          }
+        },
+        {
+          "tMs": 3804,
+          "tick": 234,
+          "state": "walking",
+          "cellId": "street-b",
+          "s": 1770.516,
+          "waypointIndex": 116,
+          "loopTicks": 234,
+          "apiTicks": 0,
+          "x": -216.67478270961868,
+          "y": 234.7502157517287,
+          "z": -1683.4066331464535,
+          "markerOk": true,
+          "marker": {
+            "enabled": true,
+            "yOffsetM": 0.9
+          }
+        },
+        {
+          "tMs": 3910,
+          "tick": 240,
+          "state": "walking",
+          "cellId": "street-b",
+          "s": 1773.511,
+          "waypointIndex": 119,
+          "loopTicks": 240,
+          "apiTicks": 0,
+          "x": -217.8566717785328,
+          "y": 234.88497526590882,
+          "z": -1686.1607165474688,
+          "markerOk": true,
+          "marker": {
+            "enabled": true,
+            "yOffsetM": 0.9
+          }
+        },
+        {
+          "tMs": 4018,
+          "tick": 247,
+          "state": "walking",
+          "cellId": "street-b",
+          "s": 1777.003,
+          "waypointIndex": 123,
+          "loopTicks": 247,
+          "apiTicks": 0,
+          "x": -219.2352611120849,
+          "y": 235.042143670997,
+          "z": -1689.3739372737168,
+          "markerOk": true,
+          "marker": {
+            "enabled": true,
+            "yOffsetM": 0.9
+          }
+        },
+        {
+          "tMs": 4125,
+          "tick": 253,
+          "state": "walking",
+          "cellId": "street-b",
+          "s": 1779.998,
+          "waypointIndex": 126,
+          "loopTicks": 253,
+          "apiTicks": 0,
+          "x": -220.41765909795305,
+          "y": 235.17689253656823,
+          "z": -1692.1278029698396,
+          "markerOk": true,
+          "marker": {
+            "enabled": true,
+            "yOffsetM": 0.9
+          }
+        },
+        {
+          "tMs": 4234,
+          "tick": 260,
+          "state": "walking",
+          "cellId": "street-b",
+          "s": 1783.49,
+          "waypointIndex": 129,
+          "loopTicks": 260,
+          "apiTicks": 0,
+          "x": -221.79656842180015,
+          "y": 235.33494214532357,
+          "z": -1695.3408429064712,
+          "markerOk": true,
+          "marker": {
+            "enabled": true,
+            "yOffsetM": 0.9
+          }
+        },
+        {
+          "tMs": 4342,
+          "tick": 266,
+          "state": "walking",
+          "cellId": "street-b",
+          "s": 1786.484,
+          "waypointIndex": 132,
+          "loopTicks": 266,
+          "apiTicks": 0,
+          "x": -222.9972434828665,
+          "y": 235.47841713228257,
+          "z": -1698.0863439646482,
+          "markerOk": true,
+          "marker": {
+            "enabled": true,
+            "yOffsetM": 0.9
+          }
+        },
+        {
+          "tMs": 4450,
+          "tick": 273,
+          "state": "walking",
+          "cellId": "street-b",
+          "s": 1789.978,
+          "waypointIndex": 136,
+          "loopTicks": 273,
+          "apiTicks": 0,
+          "x": -224.39842010891948,
+          "y": 235.64574749406287,
+          "z": -1701.2892649373543,
+          "markerOk": true,
+          "marker": {
+            "enabled": true,
+            "yOffsetM": 0.9
+          }
+        },
+        {
+          "tMs": 4558,
+          "tick": 279,
+          "state": "walking",
+          "cellId": "street-b",
+          "s": 1792.971,
+          "waypointIndex": 139,
+          "loopTicks": 279,
+          "apiTicks": 0,
+          "x": -225.59987636961017,
+          "y": 235.78882061282116,
+          "z": -1704.0344479574378,
+          "markerOk": true,
+          "marker": {
+            "enabled": true,
+            "yOffsetM": 0.9
+          }
+        },
+        {
+          "tMs": 4665,
+          "tick": 285,
+          "state": "walking",
+          "cellId": "street-b",
+          "s": 1795.965,
+          "waypointIndex": 142,
+          "loopTicks": 285,
+          "apiTicks": 0,
+          "x": -226.80048115110392,
+          "y": 235.93253390337404,
+          "z": -1706.7799706123749,
+          "markerOk": true,
+          "marker": {
+            "enabled": true,
+            "yOffsetM": 0.9
+          }
+        },
+        {
+          "tMs": 4772,
+          "tick": 292,
+          "state": "walking",
+          "cellId": "street-b",
+          "s": 1799.458,
+          "waypointIndex": 145,
+          "loopTicks": 292,
+          "apiTicks": 0,
+          "x": -228.20202640054677,
+          "y": 236.1001802175218,
+          "z": -1709.9827137389063,
+          "markerOk": true,
+          "marker": {
+            "enabled": true,
+            "yOffsetM": 0.9
+          }
+        },
+        {
+          "tMs": 4879,
+          "tick": 298,
+          "state": "walking",
+          "cellId": "street-b",
+          "s": 1802.421,
+          "waypointIndex": 148,
+          "loopTicks": 298,
+          "apiTicks": 0,
+          "x": -226.90679311197846,
+          "y": 236.18877022220602,
+          "z": -1711.6370696787114,
+          "markerOk": true,
+          "marker": {
+            "enabled": true,
+            "yOffsetM": 0.9
+          }
+        },
+        {
+          "tMs": 4986,
+          "tick": 305,
+          "state": "walking",
+          "cellId": "street-b",
+          "s": 1806.194,
+          "waypointIndex": 152,
+          "loopTicks": 305,
+          "apiTicks": 0,
+          "x": -227.0000295184937,
+          "y": 236.34969684899903,
+          "z": -1714.606391706482,
+          "markerOk": true,
+          "marker": {
+            "enabled": true,
+            "yOffsetM": 0.9
+          }
+        },
+        {
+          "tMs": 5094,
+          "tick": 311,
+          "state": "walking",
+          "cellId": "street-b",
+          "s": 1809.421,
+          "waypointIndex": 155,
+          "loopTicks": 311,
+          "apiTicks": 0,
+          "x": -224.84922095666698,
+          "y": 236.4315940697281,
+          "z": -1716.137617698178,
+          "markerOk": true,
+          "marker": {
+            "enabled": true,
+            "yOffsetM": 0.9
+          }
+        },
+        {
+          "tMs": 5204,
+          "tick": 318,
+          "state": "walking",
+          "cellId": "street-b",
+          "s": 1812.908,
+          "waypointIndex": 159,
+          "loopTicks": 318,
+          "apiTicks": 0,
+          "x": -225.7870420229191,
+          "y": 236.6103021707902,
+          "z": -1719.3246707810704,
+          "markerOk": true,
+          "marker": {
+            "enabled": true,
+            "yOffsetM": 0.9
+          }
+        },
+        {
+          "tMs": 5313,
+          "tick": 324,
+          "state": "walking",
+          "cellId": "street-b",
+          "s": 1815.897,
+          "waypointIndex": 162,
+          "loopTicks": 324,
+          "apiTicks": 0,
+          "x": -226.78744199885614,
+          "y": 236.7687326147444,
+          "z": -1722.1485154893107,
+          "markerOk": true,
+          "marker": {
+            "enabled": true,
+            "yOffsetM": 0.9
+          }
+        },
+        {
+          "tMs": 5421,
+          "tick": 331,
+          "state": "walking",
+          "cellId": "street-b",
+          "s": 1819.384,
+          "waypointIndex": 165,
+          "loopTicks": 331,
+          "apiTicks": 0,
+          "x": -227.95468855538124,
+          "y": 236.95255968189613,
+          "z": -1725.4430169696575,
+          "markerOk": true,
+          "marker": {
+            "enabled": true,
+            "yOffsetM": 0.9
+          }
+        },
+        {
+          "tMs": 5530,
+          "tick": 337,
+          "state": "walking",
+          "cellId": "street-b",
+          "s": 1822.373,
+          "waypointIndex": 168,
+          "loopTicks": 337,
+          "apiTicks": 0,
+          "x": -228.95508853131824,
+          "y": 237.11099012585035,
+          "z": -1728.2668616778976,
+          "markerOk": true,
+          "marker": {
+            "enabled": true,
+            "yOffsetM": 0.9
+          }
+        },
+        {
+          "tMs": 5642,
+          "tick": 344,
+          "state": "walking",
+          "cellId": "street-b",
+          "s": 1825.861,
+          "waypointIndex": 172,
+          "loopTicks": 344,
+          "apiTicks": 0,
+          "x": -230.12231761831333,
+          "y": 237.295814429166,
+          "z": -1731.5613138785257,
+          "markerOk": true,
+          "marker": {
+            "enabled": true,
+            "yOffsetM": 0.9
+          }
+        },
+        {
+          "tMs": 5750,
+          "tick": 351,
+          "state": "walking",
+          "cellId": "street-b",
+          "s": 1829.356,
+          "waypointIndex": 175,
+          "loopTicks": 351,
+          "apiTicks": 0,
+          "x": -231.39804987984104,
+          "y": 237.47656446078255,
+          "z": -1734.8149657871652,
+          "markerOk": true,
+          "marker": {
+            "enabled": true,
+            "yOffsetM": 0.9
+          }
+        },
+        {
+          "tMs": 5859,
+          "tick": 357,
+          "state": "walking",
+          "cellId": "street-b",
+          "s": 1832.355,
+          "waypointIndex": 178,
+          "loopTicks": 357,
+          "apiTicks": 0,
+          "x": -232.51733465454635,
+          "y": 237.63125508565886,
+          "z": -1737.5940424869248,
+          "markerOk": true,
+          "marker": {
+            "enabled": true,
+            "yOffsetM": 0.9
+          }
+        },
+        {
+          "tMs": 5967,
+          "tick": 364,
+          "state": "walking",
+          "cellId": "street-b",
+          "s": 1835.853,
+          "waypointIndex": 182,
+          "loopTicks": 364,
+          "apiTicks": 0,
+          "x": -233.82241080001364,
+          "y": 237.81116182734775,
+          "z": -1740.83663488368,
+          "markerOk": true,
+          "marker": {
+            "enabled": true,
+            "yOffsetM": 0.9
+          }
+        },
+        {
+          "tMs": 6075,
+          "tick": 370,
+          "state": "walking",
+          "cellId": "street-b",
+          "s": 1838.851,
+          "waypointIndex": 185,
+          "loopTicks": 370,
+          "apiTicks": 0,
+          "x": -234.94078523921772,
+          "y": 237.9658231828421,
+          "z": -1743.616080205777,
+          "markerOk": true,
+          "marker": {
+            "enabled": true,
+            "yOffsetM": 0.9
+          }
+        },
+        {
+          "tMs": 6184,
+          "tick": 377,
+          "state": "walking",
+          "cellId": "street-b",
+          "s": 1842.35,
+          "waypointIndex": 188,
+          "loopTicks": 377,
+          "apiTicks": 0,
+          "x": -236.24647985266307,
+          "y": 238.14524725263587,
+          "z": -1746.8584501164867,
+          "markerOk": true,
+          "marker": {
+            "enabled": true,
+            "yOffsetM": 0.9
+          }
+        },
+        {
+          "tMs": 6290,
+          "tick": 383,
+          "state": "walking",
+          "cellId": "street-b",
+          "s": 1845.349,
+          "waypointIndex": 191,
+          "loopTicks": 383,
+          "apiTicks": 0,
+          "x": -237.28810436780404,
+          "y": 238.29669053381102,
+          "z": -1749.6668543656656,
+          "markerOk": true,
+          "marker": {
+            "enabled": true,
+            "yOffsetM": 0.9
+          }
+        },
+        {
+          "tMs": 6398,
+          "tick": 389,
+          "state": "walking",
+          "cellId": "street-c",
+          "s": 1848.347,
+          "waypointIndex": 194,
+          "loopTicks": 389,
+          "apiTicks": 0,
+          "x": -238.26650733275437,
+          "y": 238.44634775042246,
+          "z": -1752.4988724829843,
+          "markerOk": true,
+          "marker": {
+            "enabled": true,
+            "yOffsetM": 0.9
+          }
+        },
+        {
+          "tMs": 6508,
+          "tick": 396,
+          "state": "walking",
+          "cellId": "street-c",
+          "s": 1851.845,
+          "waypointIndex": 198,
+          "loopTicks": 396,
+          "apiTicks": 0,
+          "x": -239.4080100917244,
+          "y": 238.62002605673158,
+          "z": -1755.802931094109,
+          "markerOk": true,
+          "marker": {
+            "enabled": true,
+            "yOffsetM": 0.9
+          }
+        },
+        {
+          "tMs": 6617,
+          "tick": 403,
+          "state": "walking",
+          "cellId": "street-c",
+          "s": 1855.344,
+          "waypointIndex": 201,
+          "loopTicks": 403,
+          "apiTicks": 0,
+          "x": -240.54950482826743,
+          "y": 238.79419399206554,
+          "z": -1759.106966450039,
+          "markerOk": true,
+          "marker": {
+            "enabled": true,
+            "yOffsetM": 0.9
+          }
+        },
+        {
+          "tMs": 6725,
+          "tick": 409,
+          "state": "walking",
+          "cellId": "street-c",
+          "s": 1858.343,
+          "waypointIndex": 204,
+          "loopTicks": 409,
+          "apiTicks": 0,
+          "x": -241.52807105157424,
+          "y": 238.9431274618979,
+          "z": -1761.9389664806322,
+          "markerOk": true,
+          "marker": {
+            "enabled": true,
+            "yOffsetM": 0.9
+          }
+        },
+        {
+          "tMs": 6833,
+          "tick": 416,
+          "state": "walking",
+          "cellId": "street-c",
+          "s": 1861.84,
+          "waypointIndex": 208,
+          "loopTicks": 416,
+          "apiTicks": 0,
+          "x": -242.71893424994462,
+          "y": 239.11454236362925,
+          "z": -1765.2249118975901,
+          "markerOk": true,
+          "marker": {
+            "enabled": true,
+            "yOffsetM": 0.9
+          }
+        },
+        {
+          "tMs": 6941,
+          "tick": 422,
+          "state": "walking",
+          "cellId": "street-c",
+          "s": 1864.837,
+          "waypointIndex": 211,
+          "loopTicks": 422,
+          "apiTicks": 0,
+          "x": -243.83879963168283,
+          "y": 239.2583967441732,
+          "z": -1768.0043370540152,
+          "markerOk": true,
+          "marker": {
+            "enabled": true,
+            "yOffsetM": 0.9
+          }
+        },
+        {
+          "tMs": 7050,
+          "tick": 429,
+          "state": "walking",
+          "cellId": "street-c",
+          "s": 1868.334,
+          "waypointIndex": 214,
+          "loopTicks": 429,
+          "apiTicks": 0,
+          "x": -245.14534240739505,
+          "y": 239.4262097207352,
+          "z": -1771.2469877316983,
+          "markerOk": true,
+          "marker": {
+            "enabled": true,
+            "yOffsetM": 0.9
+          }
+        },
+        {
+          "tMs": 7159,
+          "tick": 435,
+          "state": "walking",
+          "cellId": "street-c",
+          "s": 1871.33,
+          "waypointIndex": 217,
+          "loopTicks": 435,
+          "apiTicks": 0,
+          "x": -246.26503724515078,
+          "y": 239.57004221328137,
+          "z": -1774.0264827901067,
+          "markerOk": true,
+          "marker": {
+            "enabled": true,
+            "yOffsetM": 0.9
+          }
+        },
+        {
+          "tMs": 7269,
+          "tick": 442,
+          "state": "walking",
+          "cellId": "street-c",
+          "s": 1875.043,
+          "waypointIndex": 221,
+          "loopTicks": 442,
+          "apiTicks": 0,
+          "x": -247.70436878437243,
+          "y": 239.7898642920181,
+          "z": -1777.0740520135819,
+          "markerOk": true,
+          "marker": {
+            "enabled": true,
+            "yOffsetM": 0.9
+          }
+        },
+        {
+          "tMs": 7377,
+          "tick": 448,
+          "state": "walking",
+          "cellId": "street-c",
+          "s": 1880.896,
+          "waypointIndex": 227,
+          "loopTicks": 448,
+          "apiTicks": 0,
+          "x": -250.5792337265421,
+          "y": 240.62329821363647,
+          "z": -1777.2753527096313,
+          "markerOk": true,
+          "marker": {
+            "enabled": true,
+            "yOffsetM": 0.9
+          }
+        },
+        {
+          "tMs": 7486,
+          "tick": 455,
+          "state": "walking",
+          "cellId": "street-c",
+          "s": 1887.724,
+          "waypointIndex": 234,
+          "loopTicks": 455,
+          "apiTicks": 0,
+          "x": -253.93322293459374,
+          "y": 241.5956700339681,
+          "z": -1777.5103552900625,
+          "markerOk": true,
+          "marker": {
+            "enabled": true,
+            "yOffsetM": 0.9
+          }
+        },
+        {
+          "tMs": 7594,
+          "tick": 461,
+          "state": "walking",
+          "cellId": "street-c",
+          "s": 1893.578,
+          "waypointIndex": 239,
+          "loopTicks": 461,
+          "apiTicks": 0,
+          "x": -256.80812072560957,
+          "y": 242.4288536518056,
+          "z": -1777.7122244916422,
+          "markerOk": true,
+          "marker": {
+            "enabled": true,
+            "yOffsetM": 0.9
+          }
+        },
+        {
+          "tMs": 7703,
+          "tick": 465,
+          "state": "arrived",
+          "cellId": "street-c",
+          "s": 1896.6,
+          "waypointIndex": 243,
+          "loopTicks": 465,
+          "apiTicks": 0,
+          "x": -258.293,
+          "y": 242.859,
+          "z": -1777.816,
+          "markerOk": true,
+          "marker": {
+            "enabled": true,
+            "yOffsetM": 0.9
+          }
+        }
+      ],
+      "final": {
+        "tick": 465,
+        "state": "arrived",
+        "routeId": "street",
+        "cellId": "street-c",
+        "s": 1896.6,
+        "waypointIndex": 243,
+        "targetWaypointIndex": 243,
+        "traveledM": 232.04940838758841,
+        "remainingM": 0,
+        "distanceToTargetM": 0,
+        "position": {
+          "x": -258.293,
+          "y": 242.859,
+          "z": -1777.816
+        },
+        "marker": {
+          "name": "npc-route-marker",
+          "enabled": true,
+          "x": -258.293,
+          "y": 243.75900000000001,
+          "z": -1777.816,
+          "yOffsetM": 0.9,
+          "activity": "stall",
+          "activityLabel": "摆摊",
+          "color": [
+            0.95,
+            0.55,
+            0.14
+          ]
+        },
+        "telemetry": {
+          "schemaVersion": "npc-route-walker-v1",
+          "state": "arrived",
+          "tick": 465,
+          "simulatedSeconds": 7.75,
+          "traveledM": 232.04940838758841,
+          "remainingM": 0,
+          "totalDistanceM": 232.04940838758841,
+          "waypointIndex": 243,
+          "waypointCount": 244,
+          "portalsCrossed": 2,
+          "cellTransitions": 2,
+          "routeTransitions": 0,
+          "fallEvents": 0,
+          "groundedTicks": 465,
+          "ungroundedTicks": 0,
+          "offPathTicks": 0,
+          "maxOffPathM": 0,
+          "maxVerticalErrorM": 0,
+          "maxWaypointDropM": 0,
+          "stuck": false,
+          "stuckEvents": 0,
+          "maxTicksWithoutProgress": 0,
+          "arrivedAtTick": 465,
+          "averageSpeedMps": 29.941859146785603,
+          "planKind": "route",
+          "expectedTicks": 465
+        },
+        "events": [
+          {
+            "type": "cell",
+            "tick": 161,
+            "waypointIndex": 80,
+            "routeId": "street",
+            "fromCellId": "street-a",
+            "toCellId": "street-b"
+          },
+          {
+            "type": "portal",
+            "tick": 161,
+            "waypointIndex": 80,
+            "routeId": "street",
+            "fromNodeId": 241,
+            "toNodeId": 244,
+            "fromCellId": "street-a",
+            "toCellId": "street-b"
+          },
+          {
+            "type": "cell",
+            "tick": 386,
+            "waypointIndex": 193,
+            "routeId": "street",
+            "fromCellId": "street-b",
+            "toCellId": "street-c"
+          },
+          {
+            "type": "portal",
+            "tick": 386,
+            "waypointIndex": 193,
+            "routeId": "street",
+            "fromNodeId": 580,
+            "toNodeId": 583,
+            "fromCellId": "street-b",
+            "toCellId": "street-c"
+          },
+          {
+            "type": "arrived",
+            "tick": 465,
+            "waypointIndex": 243
+          }
+        ],
+        "loopTicks": 465,
+        "apiTicks": 0
+      },
+      "elapsedMs": 7706,
+      "apiErrors": []
+    },
+    "deterministic": {
+      "a0": {
+        "tick": 0,
+        "state": "walking",
+        "plan": {
+          "pathKind": "route",
+          "routeIds": [
+            "street"
+          ],
+          "cellIds": [
+            "street-a",
+            "street-b",
+            "street-c"
+          ],
+          "waypointCount": 244,
+          "totalDistanceM": 232.04940838758841,
+          "pathCost": 232.04940838758841,
+          "expectedTicks": 6962,
+          "routeTransitions": 0,
+          "cellTransitions": 2,
+          "portalCount": 2,
+          "maxGapM": 1.01943562817859,
+          "maxDropM": 0,
+          "startNodeId": 4,
+          "endNodeId": 733,
+          "startS": 1653.6,
+          "endS": 1896.6,
+          "startPoint": [
+            -200.545,
+            229.083,
+            -1570.128
+          ],
+          "endPoint": [
+            -258.293,
+            242.859,
+            -1777.816
+          ],
+          "speedMps": 2,
+          "dtSeconds": 0.016666666666666666
+        },
+        "autoStep": false,
+        "source": "api",
+        "marker": {
+          "name": "npc-route-marker",
+          "enabled": true,
+          "x": -200.545,
+          "y": 229.983,
+          "z": -1570.128,
+          "yOffsetM": 0.9,
+          "activity": "stall",
+          "activityLabel": "摆摊",
+          "color": [
+            0.95,
+            0.55,
+            0.14
+          ]
+        }
+      },
+      "a1": {
+        "tick": 2403,
+        "cellId": "street-a",
+        "waypointIndex": 79,
+        "targetWaypointIndex": 80,
+        "apiTicks": 2403,
+        "loopTicks": 0
+      },
+      "a2": {
+        "tick": 2404,
+        "cellId": "street-b",
+        "waypointIndex": 80,
+        "lastTickEvents": [
+          {
+            "type": "cell",
+            "tick": 2404,
+            "waypointIndex": 80,
+            "routeId": "street",
+            "fromCellId": "street-a",
+            "toCellId": "street-b"
+          },
+          {
+            "type": "portal",
+            "tick": 2404,
+            "waypointIndex": 80,
+            "routeId": "street",
+            "fromNodeId": 241,
+            "toNodeId": 244,
+            "fromCellId": "street-a",
+            "toCellId": "street-b"
+          }
+        ],
+        "marker": {
+          "name": "npc-route-marker",
+          "enabled": true,
+          "x": -201.52452502738342,
+          "y": 234.04390477884965,
+          "z": -1649.839095576993,
+          "yOffsetM": 0.9,
+          "activity": "stall",
+          "activityLabel": "摆摊",
+          "color": [
+            0.95,
+            0.55,
+            0.14
+          ]
+        },
+        "position": {
+          "x": -201.52452502738342,
+          "y": 233.14390477884965,
+          "z": -1649.839095576993
+        }
+      },
+      "a3": {
+        "tick": 5783,
+        "cellId": "street-c",
+        "waypointIndex": 193,
+        "lastTickEvents": [
+          {
+            "type": "cell",
+            "tick": 5783,
+            "waypointIndex": 193,
+            "routeId": "street",
+            "fromCellId": "street-b",
+            "toCellId": "street-c"
+          },
+          {
+            "type": "portal",
+            "tick": 5783,
+            "waypointIndex": 193,
+            "routeId": "street",
+            "fromNodeId": 580,
+            "toNodeId": 583,
+            "fromCellId": "street-b",
+            "toCellId": "street-c"
+          }
+        ]
+      },
+      "a4": {
+        "tick": 6962,
+        "state": "arrived",
+        "cellId": "street-c",
+        "waypointIndex": 243,
+        "targetWaypointIndex": 243,
+        "traveledM": 232.04940838758841,
+        "remainingM": 0,
+        "position": {
+          "x": -258.293,
+          "y": 242.859,
+          "z": -1777.816
+        },
+        "marker": {
+          "name": "npc-route-marker",
+          "enabled": true,
+          "x": -258.293,
+          "y": 243.75900000000001,
+          "z": -1777.816,
+          "yOffsetM": 0.9,
+          "activity": "stall",
+          "activityLabel": "摆摊",
+          "color": [
+            0.95,
+            0.55,
+            0.14
+          ]
+        },
+        "telemetry": {
+          "schemaVersion": "npc-route-walker-v1",
+          "state": "arrived",
+          "tick": 6962,
+          "simulatedSeconds": 116.03333333333333,
+          "traveledM": 232.04940838758841,
+          "remainingM": 0,
+          "totalDistanceM": 232.04940838758841,
+          "waypointIndex": 243,
+          "waypointCount": 244,
+          "portalsCrossed": 2,
+          "cellTransitions": 2,
+          "routeTransitions": 0,
+          "fallEvents": 0,
+          "groundedTicks": 6962,
+          "ungroundedTicks": 0,
+          "offPathTicks": 0,
+          "maxOffPathM": 0,
+          "maxVerticalErrorM": 0,
+          "maxWaypointDropM": 0,
+          "stuck": false,
+          "stuckEvents": 0,
+          "maxTicksWithoutProgress": 6,
+          "arrivedAtTick": 6962,
+          "averageSpeedMps": 1.9998512644721782,
+          "planKind": "route",
+          "expectedTicks": 6962
+        },
+        "events": [
+          {
+            "type": "cell",
+            "tick": 2404,
+            "waypointIndex": 80,
+            "routeId": "street",
+            "fromCellId": "street-a",
+            "toCellId": "street-b"
+          },
+          {
+            "type": "portal",
+            "tick": 2404,
+            "waypointIndex": 80,
+            "routeId": "street",
+            "fromNodeId": 241,
+            "toNodeId": 244,
+            "fromCellId": "street-a",
+            "toCellId": "street-b"
+          },
+          {
+            "type": "cell",
+            "tick": 5783,
+            "waypointIndex": 193,
+            "routeId": "street",
+            "fromCellId": "street-b",
+            "toCellId": "street-c"
+          },
+          {
+            "type": "portal",
+            "tick": 5783,
+            "waypointIndex": 193,
+            "routeId": "street",
+            "fromNodeId": 580,
+            "toNodeId": 583,
+            "fromCellId": "street-b",
+            "toCellId": "street-c"
+          },
+          {
+            "type": "arrived",
+            "tick": 6962,
+            "waypointIndex": 243
+          }
+        ],
+        "lastTickEvents": [
+          {
+            "type": "arrived",
+            "tick": 6962,
+            "waypointIndex": 243
+          }
+        ],
+        "loopTicks": 0,
+        "apiTicks": 6962
+      },
+      "a5": {
+        "active": false,
+        "state": null,
+        "marker": {
+          "name": "npc-route-marker",
+          "enabled": false,
+          "x": -258.293,
+          "y": 243.75900000000001,
+          "z": -1777.816,
+          "yOffsetM": 0.9,
+          "activity": "stall",
+          "activityLabel": "摆摊",
+          "color": [
+            0.95,
+            0.55,
+            0.14
+          ]
+        }
+      }
+    },
+    "across": {
+      "b0": {
+        "plan": {
+          "pathKind": "cross-route",
+          "routeIds": [
+            "street",
+            "full"
+          ],
+          "cellIds": [
+            "street-a",
+            "full-008"
+          ],
+          "waypointCount": 67,
+          "totalDistanceM": 65.48767220255533,
+          "pathCost": 65.73767220255533,
+          "expectedTicks": 1965,
+          "routeTransitions": 1,
+          "cellTransitions": 1,
+          "portalCount": 0,
+          "maxGapM": 1.004710406037638,
+          "maxDropM": 0,
+          "startNodeId": 22,
+          "endNodeId": 5176,
+          "startS": 1659.6,
+          "endS": 1749.725,
+          "startPoint": [
+            -199.553,
+            229.371,
+            -1576.059
+          ],
+          "endPoint": [
+            -200.71,
+            232.695,
+            -1641.35
+          ],
+          "speedMps": 2,
+          "dtSeconds": 0.016666666666666666
+        },
+        "marker": {
+          "name": "npc-route-marker",
+          "enabled": true,
+          "x": -199.553,
+          "y": 230.27100000000002,
+          "z": -1576.059,
+          "yOffsetM": 0.9,
+          "activity": "stall",
+          "activityLabel": "摆摊",
+          "color": [
+            0.95,
+            0.55,
+            0.14
+          ]
+        },
+        "state": "walking",
+        "tick": 0
+      },
+      "b1": {
+        "tick": 1965,
+        "cellId": "full-008",
+        "state": "arrived",
+        "lastTickEvents": [
+          {
+            "type": "arrived",
+            "tick": 1965,
+            "waypointIndex": 66
+          }
+        ]
+      },
+      "b2": {
+        "tick": 1965,
+        "state": "arrived",
+        "routeId": "full",
+        "cellId": "full-008",
+        "waypointIndex": 66,
+        "targetWaypointIndex": 66,
+        "position": {
+          "x": -200.71,
+          "y": 232.695,
+          "z": -1641.35
+        },
+        "telemetry": {
+          "schemaVersion": "npc-route-walker-v1",
+          "state": "arrived",
+          "tick": 1965,
+          "simulatedSeconds": 32.75,
+          "traveledM": 65.48767220255533,
+          "remainingM": 0,
+          "totalDistanceM": 65.48767220255533,
+          "waypointIndex": 66,
+          "waypointCount": 67,
+          "portalsCrossed": 0,
+          "cellTransitions": 1,
+          "routeTransitions": 1,
+          "fallEvents": 0,
+          "groundedTicks": 1965,
+          "ungroundedTicks": 0,
+          "offPathTicks": 0,
+          "maxOffPathM": 0,
+          "maxVerticalErrorM": 0,
+          "maxWaypointDropM": 0,
+          "stuck": false,
+          "stuckEvents": 0,
+          "maxTicksWithoutProgress": 6,
+          "arrivedAtTick": 1965,
+          "averageSpeedMps": 1.9996235787039796,
+          "planKind": "cross-route",
+          "expectedTicks": 1965
+        },
+        "events": [
+          {
+            "type": "cell",
+            "tick": 1935,
+            "waypointIndex": 65,
+            "routeId": "full",
+            "fromCellId": "street-a",
+            "toCellId": "full-008"
+          },
+          {
+            "type": "route",
+            "tick": 1935,
+            "waypointIndex": 65,
+            "fromRouteId": "street",
+            "toRouteId": "full",
+            "fromNodeId": 214,
+            "toNodeId": 5173,
+            "fromCellId": "street-a",
+            "toCellId": "full-008",
+            "distanceM": 0.40555394215810353
+          },
+          {
+            "type": "arrived",
+            "tick": 1965,
+            "waypointIndex": 66
+          }
+        ],
+        "lastTickEvents": [
+          {
+            "type": "arrived",
+            "tick": 1965,
+            "waypointIndex": 66
+          }
+        ]
+      },
+      "b3": {
+        "active": false,
+        "state": null,
+        "marker": {
+          "name": "npc-route-marker",
+          "enabled": false,
+          "x": -200.71,
+          "y": 233.595,
+          "z": -1641.35,
+          "yOffsetM": 0.9,
+          "activity": "stall",
+          "activityLabel": "摆摊",
+          "color": [
+            0.95,
+            0.55,
+            0.14
+          ]
+        }
+      }
+    },
+    "loopResume": {
+      "tick": 31,
+      "state": "walking",
+      "loopTicks": 31,
+      "apiTicks": 0,
+      "autoStep": true,
+      "cellId": "street-a"
+    }
+  },
+  "consoleErrors": [],
+  "pageErrors": [],
+  "note": "Real-browser NPC runtime e2e: ?npc=street&npcSpeed=30 runs NpcWalker on a NavWorld.findPathBetweenS path driven by the app fixed-tick loop (465 ticks, street-a -> street-b via portal tick 161 -> street-c via portal tick 386 -> arrived); debug API npcStart/npcStep reproduces exact 2 m/s boundaries (2404, 5783, 6962) and a cross-route seam path (street -> full, route event tick 2804). Marker = minimal non-colliding sphere at position.y+0.9; state is window.__openworld.npc()."
+}

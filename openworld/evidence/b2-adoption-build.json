@@ -1,0 +1,3666 @@
+{
+  "schemaVersion": "b2-adoption-build-1",
+  "stage": true,
+  "routes": [
+    "street",
+    "stairs",
+    "full"
+  ],
+  "worldContentHash": "2012082d530306d1",
+  "routeSummaries": [
+    {
+      "id": "street",
+      "cells": 3,
+      "proxies": 460,
+      "semanticCounts": {
+        "ground": 3,
+        "solid": 457,
+        "rail": 0,
+        "door": 0,
+        "water": 0,
+        "trigger": 0
+      },
+      "portals": 4,
+      "collisionBytes": 213779,
+      "rails": 0,
+      "interpolatedStations": 4
+    },
+    {
+      "id": "stairs",
+      "cells": 11,
+      "proxies": 371,
+      "semanticCounts": {
+        "ground": 11,
+        "solid": 0,
+        "rail": 360,
+        "door": 0,
+        "water": 0,
+        "trigger": 0
+      },
+      "portals": 0,
+      "collisionBytes": 333581,
+      "rails": 360,
+      "interpolatedStations": 20
+    },
+    {
+      "id": "full",
+      "cells": 66,
+      "proxies": 65,
+      "semanticCounts": {
+        "ground": 65,
+        "solid": 0,
+        "rail": 0,
+        "door": 0,
+        "water": 0,
+        "trigger": 0
+      },
+      "portals": 0,
+      "collisionBytes": 1340427,
+      "rails": 0,
+      "interpolatedStations": 129
+    }
+  ],
+  "docs": [
+    {
+      "cellId": "street-a",
+      "routeId": "street",
+      "url": "collision/street-a.collider-proxy.json",
+      "bytes": 78625,
+      "sha16": "6e7d97ed25a4882e",
+      "proxies": 175,
+      "semanticCounts": {
+        "ground": 1,
+        "solid": 174,
+        "rail": 0,
+        "door": 0,
+        "water": 0,
+        "trigger": 0
+      },
+      "portals": 0,
+      "rampRows": 83,
+      "rails": 0,
+      "insertedStations": [
+        {
+          "s": 1734.2,
+          "role": "sHi"
+        }
+      ],
+      "decisionIds": []
+    },
+    {
+      "cellId": "street-b",
+      "routeId": "street",
+      "url": "collision/street-b.collider-proxy.json",
+      "bytes": 104499,
+      "sha16": "83aa8e5f08c0b3ce",
+      "proxies": 228,
+      "semanticCounts": {
+        "ground": 1,
+        "solid": 227,
+        "rail": 0,
+        "door": 0,
+        "water": 0,
+        "trigger": 0
+      },
+      "portals": 2,
+      "rampRows": 117,
+      "rails": 0,
+      "insertedStations": [
+        {
+          "s": 1731.8,
+          "role": "sLo"
+        },
+        {
+          "s": 1847.35,
+          "role": "sHi"
+        }
+      ],
+      "decisionIds": [
+        "b2-street-fold-mitigation-candidate"
+      ]
+    },
+    {
+      "cellId": "street-c",
+      "routeId": "street",
+      "url": "collision/street-c.collider-proxy.json",
+      "bytes": 30655,
+      "sha16": "3b675db4cbcad73f",
+      "proxies": 57,
+      "semanticCounts": {
+        "ground": 1,
+        "solid": 56,
+        "rail": 0,
+        "door": 0,
+        "water": 0,
+        "trigger": 0
+      },
+      "portals": 2,
+      "rampRows": 54,
+      "rails": 0,
+      "insertedStations": [
+        {
+          "s": 1844.95,
+          "role": "sLo"
+        }
+      ],
+      "decisionIds": [
+        "b2-street-fold-mitigation-candidate",
+        "b2-street-tail-extension-candidate",
+        "hairpin-chord-candidate"
+      ]
+    },
+    {
+      "cellId": "stairs-00",
+      "routeId": "stairs",
+      "url": "collision/stairs-00.collider-proxy.json",
+      "bytes": 28615,
+      "sha16": "5b367f5f9e2ec9cf",
+      "proxies": 35,
+      "semanticCounts": {
+        "ground": 1,
+        "solid": 0,
+        "rail": 34,
+        "door": 0,
+        "water": 0,
+        "trigger": 0
+      },
+      "portals": 0,
+      "rampRows": 112,
+      "rails": 34,
+      "insertedStations": [
+        {
+          "s": 8313.1,
+          "role": "sHi"
+        }
+      ],
+      "decisionIds": [
+        "b2-stairs-fold-mitigation-candidate",
+        "stairs-riser-omit"
+      ]
+    },
+    {
+      "cellId": "stairs-01",
+      "routeId": "stairs",
+      "url": "collision/stairs-01.collider-proxy.json",
+      "bytes": 28952,
+      "sha16": "47b37a7ea9011562",
+      "proxies": 35,
+      "semanticCounts": {
+        "ground": 1,
+        "solid": 0,
+        "rail": 34,
+        "door": 0,
+        "water": 0,
+        "trigger": 0
+      },
+      "portals": 0,
+      "rampRows": 115,
+      "rails": 34,
+      "insertedStations": [
+        {
+          "s": 8310.7,
+          "role": "sLo"
+        },
+        {
+          "s": 8373.5,
+          "role": "sHi"
+        }
+      ],
+      "decisionIds": [
+        "b2-stairs-fold-mitigation-candidate",
+        "stairs-riser-omit"
+      ]
+    },
+    {
+      "cellId": "stairs-02",
+      "routeId": "stairs",
+      "url": "collision/stairs-02.collider-proxy.json",
+      "bytes": 28787,
+      "sha16": "858d7cc23d96bca3",
+      "proxies": 35,
+      "semanticCounts": {
+        "ground": 1,
+        "solid": 0,
+        "rail": 34,
+        "door": 0,
+        "water": 0,
+        "trigger": 0
+      },
+      "portals": 0,
+      "rampRows": 115,
+      "rails": 34,
+      "insertedStations": [
+        {
+          "s": 8371.1,
+          "role": "sLo"
+        },
+        {
+          "s": 8433.9,
+          "role": "sHi"
+        }
+      ],
+      "decisionIds": [
+        "b2-stairs-fold-mitigation-candidate",
+        "stairs-riser-omit"
+      ]
+    },
+    {
+      "cellId": "stairs-03",
+      "routeId": "stairs",
+      "url": "collision/stairs-03.collider-proxy.json",
+      "bytes": 30095,
+      "sha16": "51d80e44f2f06448",
+      "proxies": 35,
+      "semanticCounts": {
+        "ground": 1,
+        "solid": 0,
+        "rail": 34,
+        "door": 0,
+        "water": 0,
+        "trigger": 0
+      },
+      "portals": 0,
+      "rampRows": 140,
+      "rails": 34,
+      "insertedStations": [
+        {
+          "s": 8431.5,
+          "role": "sLo"
+        },
+        {
+          "s": 8494.2,
+          "role": "sHi"
+        }
+      ],
+      "decisionIds": [
+        "b2-stairs-fold-mitigation-candidate",
+        "stairs-riser-omit"
+      ]
+    },
+    {
+      "cellId": "stairs-04",
+      "routeId": "stairs",
+      "url": "collision/stairs-04.collider-proxy.json",
+      "bytes": 32459,
+      "sha16": "64bdf0d45d7f1bf6",
+      "proxies": 35,
+      "semanticCounts": {
+        "ground": 1,
+        "solid": 0,
+        "rail": 34,
+        "door": 0,
+        "water": 0,
+        "trigger": 0
+      },
+      "portals": 0,
+      "rampRows": 184,
+      "rails": 34,
+      "insertedStations": [
+        {
+          "s": 8491.8,
+          "role": "sLo"
+        },
+        {
+          "s": 8554.5,
+          "role": "sHi"
+        }
+      ],
+      "decisionIds": [
+        "b2-stairs-fold-mitigation-candidate",
+        "stairs-riser-omit"
+      ]
+    },
+    {
+      "cellId": "stairs-05",
+      "routeId": "stairs",
+      "url": "collision/stairs-05.collider-proxy.json",
+      "bytes": 33047,
+      "sha16": "7b133807d6a4843c",
+      "proxies": 35,
+      "semanticCounts": {
+        "ground": 1,
+        "solid": 0,
+        "rail": 34,
+        "door": 0,
+        "water": 0,
+        "trigger": 0
+      },
+      "portals": 0,
+      "rampRows": 184,
+      "rails": 34,
+      "insertedStations": [
+        {
+          "s": 8552.1,
+          "role": "sLo"
+        },
+        {
+          "s": 8614.8,
+          "role": "sHi"
+        }
+      ],
+      "decisionIds": [
+        "b2-stairs-fold-mitigation-candidate",
+        "stairs-riser-omit"
+      ]
+    },
+    {
+      "cellId": "stairs-06",
+      "routeId": "stairs",
+      "url": "collision/stairs-06.collider-proxy.json",
+      "bytes": 32493,
+      "sha16": "589723cc40fab3cb",
+      "proxies": 35,
+      "semanticCounts": {
+        "ground": 1,
+        "solid": 0,
+        "rail": 34,
+        "door": 0,
+        "water": 0,
+        "trigger": 0
+      },
+      "portals": 0,
+      "rampRows": 184,
+      "rails": 34,
+      "insertedStations": [
+        {
+          "s": 8612.4,
+          "role": "sLo"
+        },
+        {
+          "s": 8675.1,
+          "role": "sHi"
+        }
+      ],
+      "decisionIds": [
+        "b2-stairs-fold-mitigation-candidate",
+        "stairs-riser-omit"
+      ]
+    },
+    {
+      "cellId": "stairs-07",
+      "routeId": "stairs",
+      "url": "collision/stairs-07.collider-proxy.json",
+      "bytes": 32643,
+      "sha16": "42903331aaaf520f",
+      "proxies": 35,
+      "semanticCounts": {
+        "ground": 1,
+        "solid": 0,
+        "rail": 34,
+        "door": 0,
+        "water": 0,
+        "trigger": 0
+      },
+      "portals": 0,
+      "rampRows": 184,
+      "rails": 34,
+      "insertedStations": [
+        {
+          "s": 8672.7,
+          "role": "sLo"
+        },
+        {
+          "s": 8735.4,
+          "role": "sHi"
+        }
+      ],
+      "decisionIds": [
+        "b2-stairs-fold-mitigation-candidate",
+        "stairs-riser-omit"
+      ]
+    },
+    {
+      "cellId": "stairs-08",
+      "routeId": "stairs",
+      "url": "collision/stairs-08.collider-proxy.json",
+      "bytes": 32977,
+      "sha16": "d58faa1b2c11b869",
+      "proxies": 35,
+      "semanticCounts": {
+        "ground": 1,
+        "solid": 0,
+        "rail": 34,
+        "door": 0,
+        "water": 0,
+        "trigger": 0
+      },
+      "portals": 0,
+      "rampRows": 193,
+      "rails": 34,
+      "insertedStations": [
+        {
+          "s": 8733,
+          "role": "sLo"
+        },
+        {
+          "s": 8795.6,
+          "role": "sHi"
+        }
+      ],
+      "decisionIds": [
+        "b2-stairs-fold-mitigation-candidate",
+        "stairs-riser-omit"
+      ]
+    },
+    {
+      "cellId": "stairs-09",
+      "routeId": "stairs",
+      "url": "collision/stairs-09.collider-proxy.json",
+      "bytes": 32980,
+      "sha16": "6ba1f540ed82599a",
+      "proxies": 35,
+      "semanticCounts": {
+        "ground": 1,
+        "solid": 0,
+        "rail": 34,
+        "door": 0,
+        "water": 0,
+        "trigger": 0
+      },
+      "portals": 0,
+      "rampRows": 193,
+      "rails": 34,
+      "insertedStations": [
+        {
+          "s": 8793.2,
+          "role": "sLo"
+        },
+        {
+          "s": 8855.7,
+          "role": "sHi"
+        }
+      ],
+      "decisionIds": [
+        "b2-stairs-fold-mitigation-candidate",
+        "stairs-riser-omit"
+      ]
+    },
+    {
+      "cellId": "stairs-10",
+      "routeId": "stairs",
+      "url": "collision/stairs-10.collider-proxy.json",
+      "bytes": 20533,
+      "sha16": "d73302ed6ee2d9a7",
+      "proxies": 21,
+      "semanticCounts": {
+        "ground": 1,
+        "solid": 0,
+        "rail": 20,
+        "door": 0,
+        "water": 0,
+        "trigger": 0
+      },
+      "portals": 0,
+      "rampRows": 114,
+      "rails": 20,
+      "insertedStations": [
+        {
+          "s": 8853.3,
+          "role": "sLo"
+        }
+      ],
+      "decisionIds": [
+        "b2-stairs-fold-mitigation-candidate",
+        "stairs-riser-omit"
+      ]
+    },
+    {
+      "cellId": "full-000",
+      "routeId": "full",
+      "url": "collision/full-000.collider-proxy.json",
+      "bytes": 333,
+      "sha16": "1ab78a9d4a4e1891",
+      "proxies": 0,
+      "semanticCounts": {
+        "ground": 0,
+        "solid": 0,
+        "rail": 0,
+        "door": 0,
+        "water": 0,
+        "trigger": 0
+      },
+      "portals": 0,
+      "rampRows": 0,
+      "rails": 0,
+      "insertedStations": [],
+      "decisionIds": []
+    },
+    {
+      "cellId": "full-001",
+      "routeId": "full",
+      "url": "collision/full-001.collider-proxy.json",
+      "bytes": 9661,
+      "sha16": "7b669c26d09ffeb7",
+      "proxies": 1,
+      "semanticCounts": {
+        "ground": 1,
+        "solid": 0,
+        "rail": 0,
+        "door": 0,
+        "water": 0,
+        "trigger": 0
+      },
+      "portals": 0,
+      "rampRows": 146,
+      "rails": 0,
+      "insertedStations": [
+        {
+          "s": 284,
+          "role": "sLo"
+        },
+        {
+          "s": 427.907713836,
+          "role": "sHi"
+        }
+      ],
+      "decisionIds": [
+        "p2-daimiao-cloister-detour-30-263"
+      ]
+    },
+    {
+      "cellId": "full-002",
+      "routeId": "full",
+      "url": "collision/full-002.collider-proxy.json",
+      "bytes": 12739,
+      "sha16": "f3cbac49951d0d9d",
+      "proxies": 1,
+      "semanticCounts": {
+        "ground": 1,
+        "solid": 0,
+        "rail": 0,
+        "door": 0,
+        "water": 0,
+        "trigger": 0
+      },
+      "portals": 0,
+      "rampRows": 205,
+      "rails": 0,
+      "insertedStations": [
+        {
+          "s": 425.507713836,
+          "role": "sLo"
+        },
+        {
+          "s": 627.909447486,
+          "role": "sHi"
+        }
+      ],
+      "decisionIds": []
+    },
+    {
+      "cellId": "full-003",
+      "routeId": "full",
+      "url": "collision/full-003.collider-proxy.json",
+      "bytes": 12972,
+      "sha16": "b81c62503cd8320a",
+      "proxies": 1,
+      "semanticCounts": {
+        "ground": 1,
+        "solid": 0,
+        "rail": 0,
+        "door": 0,
+        "water": 0,
+        "trigger": 0
+      },
+      "portals": 0,
+      "rampRows": 205,
+      "rails": 0,
+      "insertedStations": [
+        {
+          "s": 625.509447486,
+          "role": "sLo"
+        },
+        {
+          "s": 827.761366949,
+          "role": "sHi"
+        }
+      ],
+      "decisionIds": []
+    },
+    {
+      "cellId": "full-004",
+      "routeId": "full",
+      "url": "collision/full-004.collider-proxy.json",
+      "bytes": 12986,
+      "sha16": "6a63eff9efca4219",
+      "proxies": 1,
+      "semanticCounts": {
+        "ground": 1,
+        "solid": 0,
+        "rail": 0,
+        "door": 0,
+        "water": 0,
+        "trigger": 0
+      },
+      "portals": 0,
+      "rampRows": 205,
+      "rails": 0,
+      "insertedStations": [
+        {
+          "s": 825.361366949,
+          "role": "sLo"
+        },
+        {
+          "s": 1027.843305972,
+          "role": "sHi"
+        }
+      ],
+      "decisionIds": []
+    },
+    {
+      "cellId": "full-005",
+      "routeId": "full",
+      "url": "collision/full-005.collider-proxy.json",
+      "bytes": 13309,
+      "sha16": "98bf13fc368d4332",
+      "proxies": 1,
+      "semanticCounts": {
+        "ground": 1,
+        "solid": 0,
+        "rail": 0,
+        "door": 0,
+        "water": 0,
+        "trigger": 0
+      },
+      "portals": 0,
+      "rampRows": 205,
+      "rails": 0,
+      "insertedStations": [
+        {
+          "s": 1025.443305972,
+          "role": "sLo"
+        },
+        {
+          "s": 1227.77302472,
+          "role": "sHi"
+        }
+      ],
+      "decisionIds": []
+    },
+    {
+      "cellId": "full-006",
+      "routeId": "full",
+      "url": "collision/full-006.collider-proxy.json",
+      "bytes": 13563,
+      "sha16": "c83867f124e5aec8",
+      "proxies": 1,
+      "semanticCounts": {
+        "ground": 1,
+        "solid": 0,
+        "rail": 0,
+        "door": 0,
+        "water": 0,
+        "trigger": 0
+      },
+      "portals": 0,
+      "rampRows": 205,
+      "rails": 0,
+      "insertedStations": [
+        {
+          "s": 1225.37302472,
+          "role": "sLo"
+        },
+        {
+          "s": 1427.81894774,
+          "role": "sHi"
+        }
+      ],
+      "decisionIds": []
+    },
+    {
+      "cellId": "full-007",
+      "routeId": "full",
+      "url": "collision/full-007.collider-proxy.json",
+      "bytes": 13561,
+      "sha16": "b99ce6790fe98db7",
+      "proxies": 1,
+      "semanticCounts": {
+        "ground": 1,
+        "solid": 0,
+        "rail": 0,
+        "door": 0,
+        "water": 0,
+        "trigger": 0
+      },
+      "portals": 0,
+      "rampRows": 205,
+      "rails": 0,
+      "insertedStations": [
+        {
+          "s": 1425.41894774,
+          "role": "sLo"
+        },
+        {
+          "s": 1625.925115698,
+          "role": "sHi"
+        }
+      ],
+      "decisionIds": [
+        "b1-g2-fillet-t2-f13-c04"
+      ]
+    },
+    {
+      "cellId": "full-008",
+      "routeId": "full",
+      "url": "collision/full-008.collider-proxy.json",
+      "bytes": 13744,
+      "sha16": "e624bb34c8ec1421",
+      "proxies": 1,
+      "semanticCounts": {
+        "ground": 1,
+        "solid": 0,
+        "rail": 0,
+        "door": 0,
+        "water": 0,
+        "trigger": 0
+      },
+      "portals": 0,
+      "rampRows": 205,
+      "rails": 0,
+      "insertedStations": [
+        {
+          "s": 1623.525115698,
+          "role": "sLo"
+        },
+        {
+          "s": 1825.223212518,
+          "role": "sHi"
+        }
+      ],
+      "decisionIds": [
+        "b1-g2-fillet-t3-f30-c05"
+      ]
+    },
+    {
+      "cellId": "full-009",
+      "routeId": "full",
+      "url": "collision/full-009.collider-proxy.json",
+      "bytes": 19451,
+      "sha16": "726be364b111701d",
+      "proxies": 1,
+      "semanticCounts": {
+        "ground": 1,
+        "solid": 0,
+        "rail": 0,
+        "door": 0,
+        "water": 0,
+        "trigger": 0
+      },
+      "portals": 0,
+      "rampRows": 231,
+      "rails": 0,
+      "insertedStations": [
+        {
+          "s": 1822.823212518,
+          "role": "sLo"
+        },
+        {
+          "s": 1995.005416913,
+          "role": "sHi"
+        }
+      ],
+      "decisionIds": [
+        "b1-1896-corner-fillet",
+        "b1-g2-fillet-t1-f01-c06-1875",
+        "b1-g2-fillet-t1-f02-c06-1915",
+        "b1-g2-fillet-t3-f30-c05",
+        "b1-g2-radius-02",
+        "hairpin-chord-candidate"
+      ]
+    },
+    {
+      "cellId": "full-010",
+      "routeId": "full",
+      "url": "collision/full-010.collider-proxy.json",
+      "bytes": 15774,
+      "sha16": "830805b2cea8111f",
+      "proxies": 1,
+      "semanticCounts": {
+        "ground": 1,
+        "solid": 0,
+        "rail": 0,
+        "door": 0,
+        "water": 0,
+        "trigger": 0
+      },
+      "portals": 0,
+      "rampRows": 205,
+      "rails": 0,
+      "insertedStations": [
+        {
+          "s": 1992.605416913,
+          "role": "sLo"
+        },
+        {
+          "s": 2194.938763398,
+          "role": "sHi"
+        }
+      ],
+      "decisionIds": []
+    },
+    {
+      "cellId": "full-011",
+      "routeId": "full",
+      "url": "collision/full-011.collider-proxy.json",
+      "bytes": 32086,
+      "sha16": "67d7f24b1a79489b",
+      "proxies": 1,
+      "semanticCounts": {
+        "ground": 1,
+        "solid": 0,
+        "rail": 0,
+        "door": 0,
+        "water": 0,
+        "trigger": 0
+      },
+      "portals": 0,
+      "rampRows": 321,
+      "rails": 0,
+      "insertedStations": [
+        {
+          "s": 2192.538763398,
+          "role": "sLo"
+        },
+        {
+          "s": 2394.914205431,
+          "role": "sHi"
+        }
+      ],
+      "decisionIds": []
+    },
+    {
+      "cellId": "full-012",
+      "routeId": "full",
+      "url": "collision/full-012.collider-proxy.json",
+      "bytes": 21080,
+      "sha16": "f40e06685e00596d",
+      "proxies": 1,
+      "semanticCounts": {
+        "ground": 1,
+        "solid": 0,
+        "rail": 0,
+        "door": 0,
+        "water": 0,
+        "trigger": 0
+      },
+      "portals": 0,
+      "rampRows": 243,
+      "rails": 0,
+      "insertedStations": [
+        {
+          "s": 2392.514205431,
+          "role": "sLo"
+        },
+        {
+          "s": 2594.817072132,
+          "role": "sHi"
+        }
+      ],
+      "decisionIds": []
+    },
+    {
+      "cellId": "full-013",
+      "routeId": "full",
+      "url": "collision/full-013.collider-proxy.json",
+      "bytes": 15800,
+      "sha16": "2a02fea5306a1dfd",
+      "proxies": 1,
+      "semanticCounts": {
+        "ground": 1,
+        "solid": 0,
+        "rail": 0,
+        "door": 0,
+        "water": 0,
+        "trigger": 0
+      },
+      "portals": 0,
+      "rampRows": 205,
+      "rails": 0,
+      "insertedStations": [
+        {
+          "s": 2592.417072132,
+          "role": "sLo"
+        },
+        {
+          "s": 2794.715940304,
+          "role": "sHi"
+        }
+      ],
+      "decisionIds": []
+    },
+    {
+      "cellId": "full-014",
+      "routeId": "full",
+      "url": "collision/full-014.collider-proxy.json",
+      "bytes": 15632,
+      "sha16": "ce8b021b261e31a1",
+      "proxies": 1,
+      "semanticCounts": {
+        "ground": 1,
+        "solid": 0,
+        "rail": 0,
+        "door": 0,
+        "water": 0,
+        "trigger": 0
+      },
+      "portals": 0,
+      "rampRows": 205,
+      "rails": 0,
+      "insertedStations": [
+        {
+          "s": 2792.315940304,
+          "role": "sLo"
+        },
+        {
+          "s": 2994.659972095,
+          "role": "sHi"
+        }
+      ],
+      "decisionIds": []
+    },
+    {
+      "cellId": "full-015",
+      "routeId": "full",
+      "url": "collision/full-015.collider-proxy.json",
+      "bytes": 19128,
+      "sha16": "7e63dde3e5c6c4eb",
+      "proxies": 1,
+      "semanticCounts": {
+        "ground": 1,
+        "solid": 0,
+        "rail": 0,
+        "door": 0,
+        "water": 0,
+        "trigger": 0
+      },
+      "portals": 0,
+      "rampRows": 228,
+      "rails": 0,
+      "insertedStations": [
+        {
+          "s": 2992.259972095,
+          "role": "sLo"
+        },
+        {
+          "s": 3194.661802204,
+          "role": "sHi"
+        }
+      ],
+      "decisionIds": []
+    },
+    {
+      "cellId": "full-016",
+      "routeId": "full",
+      "url": "collision/full-016.collider-proxy.json",
+      "bytes": 29267,
+      "sha16": "5905fb7a72fda9e7",
+      "proxies": 1,
+      "semanticCounts": {
+        "ground": 1,
+        "solid": 0,
+        "rail": 0,
+        "door": 0,
+        "water": 0,
+        "trigger": 0
+      },
+      "portals": 0,
+      "rampRows": 299,
+      "rails": 0,
+      "insertedStations": [
+        {
+          "s": 3192.261802204,
+          "role": "sLo"
+        },
+        {
+          "s": 3392.600006296,
+          "role": "sHi"
+        }
+      ],
+      "decisionIds": [
+        "b1-station-detour-jingshiyu-3386-4190"
+      ]
+    },
+    {
+      "cellId": "full-017",
+      "routeId": "full",
+      "url": "collision/full-017.collider-proxy.json",
+      "bytes": 16088,
+      "sha16": "ed94e0faf1fa1b54",
+      "proxies": 1,
+      "semanticCounts": {
+        "ground": 1,
+        "solid": 0,
+        "rail": 0,
+        "door": 0,
+        "water": 0,
+        "trigger": 0
+      },
+      "portals": 0,
+      "rampRows": 205,
+      "rails": 0,
+      "insertedStations": [
+        {
+          "s": 3390.200006296,
+          "role": "sLo"
+        },
+        {
+          "s": 3565.458583769,
+          "role": "sHi"
+        }
+      ],
+      "decisionIds": [
+        "b1-station-detour-jingshiyu-3386-4190"
+      ]
+    },
+    {
+      "cellId": "full-018",
+      "routeId": "full",
+      "url": "collision/full-018.collider-proxy.json",
+      "bytes": 26338,
+      "sha16": "35eaf473a39c8401",
+      "proxies": 1,
+      "semanticCounts": {
+        "ground": 1,
+        "solid": 0,
+        "rail": 0,
+        "door": 0,
+        "water": 0,
+        "trigger": 0
+      },
+      "portals": 0,
+      "rampRows": 268,
+      "rails": 0,
+      "insertedStations": [
+        {
+          "s": 3563.058583769,
+          "role": "sLo"
+        },
+        {
+          "s": 3738.308236994,
+          "role": "sHi"
+        }
+      ],
+      "decisionIds": [
+        "b1-station-detour-jingshiyu-3386-4190"
+      ]
+    },
+    {
+      "cellId": "full-019",
+      "routeId": "full",
+      "url": "collision/full-019.collider-proxy.json",
+      "bytes": 46216,
+      "sha16": "7c8c6e5695de6fbf",
+      "proxies": 1,
+      "semanticCounts": {
+        "ground": 1,
+        "solid": 0,
+        "rail": 0,
+        "door": 0,
+        "water": 0,
+        "trigger": 0
+      },
+      "portals": 0,
+      "rampRows": 392,
+      "rails": 0,
+      "insertedStations": [
+        {
+          "s": 3735.908236994,
+          "role": "sLo"
+        },
+        {
+          "s": 3911.168414712,
+          "role": "sHi"
+        }
+      ],
+      "decisionIds": [
+        "b1-station-detour-jingshiyu-3386-4190"
+      ]
+    },
+    {
+      "cellId": "full-020",
+      "routeId": "full",
+      "url": "collision/full-020.collider-proxy.json",
+      "bytes": 36067,
+      "sha16": "532db99eb9f3be3a",
+      "proxies": 1,
+      "semanticCounts": {
+        "ground": 1,
+        "solid": 0,
+        "rail": 0,
+        "door": 0,
+        "water": 0,
+        "trigger": 0
+      },
+      "portals": 0,
+      "rampRows": 319,
+      "rails": 0,
+      "insertedStations": [
+        {
+          "s": 3908.768414712,
+          "role": "sLo"
+        },
+        {
+          "s": 4085.366850613,
+          "role": "sHi"
+        }
+      ],
+      "decisionIds": [
+        "b1-station-detour-jingshiyu-3386-4190"
+      ]
+    },
+    {
+      "cellId": "full-021",
+      "routeId": "full",
+      "url": "collision/full-021.collider-proxy.json",
+      "bytes": 19920,
+      "sha16": "03ea0ba4ada24d65",
+      "proxies": 1,
+      "semanticCounts": {
+        "ground": 1,
+        "solid": 0,
+        "rail": 0,
+        "door": 0,
+        "water": 0,
+        "trigger": 0
+      },
+      "portals": 0,
+      "rampRows": 205,
+      "rails": 0,
+      "insertedStations": [
+        {
+          "s": 4082.966850613,
+          "role": "sLo"
+        },
+        {
+          "s": 4285.371231334,
+          "role": "sHi"
+        }
+      ],
+      "decisionIds": []
+    },
+    {
+      "cellId": "full-022",
+      "routeId": "full",
+      "url": "collision/full-022.collider-proxy.json",
+      "bytes": 19963,
+      "sha16": "b1e1e92b69964533",
+      "proxies": 1,
+      "semanticCounts": {
+        "ground": 1,
+        "solid": 0,
+        "rail": 0,
+        "door": 0,
+        "water": 0,
+        "trigger": 0
+      },
+      "portals": 0,
+      "rampRows": 205,
+      "rails": 0,
+      "insertedStations": [
+        {
+          "s": 4282.971231334,
+          "role": "sLo"
+        },
+        {
+          "s": 4484.407271186,
+          "role": "sHi"
+        }
+      ],
+      "decisionIds": [
+        "b1-g2-fillet-t2-f14-c07"
+      ]
+    },
+    {
+      "cellId": "full-023",
+      "routeId": "full",
+      "url": "collision/full-023.collider-proxy.json",
+      "bytes": 19994,
+      "sha16": "aea3f4b66c8b9a89",
+      "proxies": 1,
+      "semanticCounts": {
+        "ground": 1,
+        "solid": 0,
+        "rail": 0,
+        "door": 0,
+        "water": 0,
+        "trigger": 0
+      },
+      "portals": 0,
+      "rampRows": 205,
+      "rails": 0,
+      "insertedStations": [
+        {
+          "s": 4482.007271186,
+          "role": "sLo"
+        },
+        {
+          "s": 4682.883578178,
+          "role": "sHi"
+        }
+      ],
+      "decisionIds": [
+        "b1-g2-fillet-t3-f33-c08-rev2"
+      ]
+    },
+    {
+      "cellId": "full-024",
+      "routeId": "full",
+      "url": "collision/full-024.collider-proxy.json",
+      "bytes": 20181,
+      "sha16": "5d67725de26d4c05",
+      "proxies": 1,
+      "semanticCounts": {
+        "ground": 1,
+        "solid": 0,
+        "rail": 0,
+        "door": 0,
+        "water": 0,
+        "trigger": 0
+      },
+      "portals": 0,
+      "rampRows": 205,
+      "rails": 0,
+      "insertedStations": [
+        {
+          "s": 4680.483578178,
+          "role": "sLo"
+        },
+        {
+          "s": 4882.869459569,
+          "role": "sHi"
+        }
+      ],
+      "decisionIds": []
+    },
+    {
+      "cellId": "full-025",
+      "routeId": "full",
+      "url": "collision/full-025.collider-proxy.json",
+      "bytes": 20174,
+      "sha16": "2cbf90b6fa71270d",
+      "proxies": 1,
+      "semanticCounts": {
+        "ground": 1,
+        "solid": 0,
+        "rail": 0,
+        "door": 0,
+        "water": 0,
+        "trigger": 0
+      },
+      "portals": 0,
+      "rampRows": 205,
+      "rails": 0,
+      "insertedStations": [
+        {
+          "s": 4880.469459569,
+          "role": "sLo"
+        },
+        {
+          "s": 5082.83073586,
+          "role": "sHi"
+        }
+      ],
+      "decisionIds": []
+    },
+    {
+      "cellId": "full-026",
+      "routeId": "full",
+      "url": "collision/full-026.collider-proxy.json",
+      "bytes": 20053,
+      "sha16": "3d07d371d59f3aac",
+      "proxies": 1,
+      "semanticCounts": {
+        "ground": 1,
+        "solid": 0,
+        "rail": 0,
+        "door": 0,
+        "water": 0,
+        "trigger": 0
+      },
+      "portals": 0,
+      "rampRows": 205,
+      "rails": 0,
+      "insertedStations": [
+        {
+          "s": 5080.43073586,
+          "role": "sLo"
+        },
+        {
+          "s": 5282.684955006,
+          "role": "sHi"
+        }
+      ],
+      "decisionIds": []
+    },
+    {
+      "cellId": "full-027",
+      "routeId": "full",
+      "url": "collision/full-027.collider-proxy.json",
+      "bytes": 19770,
+      "sha16": "455647d99f8c6b4d",
+      "proxies": 1,
+      "semanticCounts": {
+        "ground": 1,
+        "solid": 0,
+        "rail": 0,
+        "door": 0,
+        "water": 0,
+        "trigger": 0
+      },
+      "portals": 0,
+      "rampRows": 205,
+      "rails": 0,
+      "insertedStations": [
+        {
+          "s": 5280.284955006,
+          "role": "sLo"
+        },
+        {
+          "s": 5475.60595679,
+          "role": "sHi"
+        }
+      ],
+      "decisionIds": [
+        "b1-g2-radius-08"
+      ]
+    },
+    {
+      "cellId": "full-028",
+      "routeId": "full",
+      "url": "collision/full-028.collider-proxy.json",
+      "bytes": 23736,
+      "sha16": "3bddb9e6e4a648d0",
+      "proxies": 1,
+      "semanticCounts": {
+        "ground": 1,
+        "solid": 0,
+        "rail": 0,
+        "door": 0,
+        "water": 0,
+        "trigger": 0
+      },
+      "portals": 0,
+      "rampRows": 241,
+      "rails": 0,
+      "insertedStations": [
+        {
+          "s": 5473.20595679,
+          "role": "sLo"
+        },
+        {
+          "s": 5622.661876324,
+          "role": "sHi"
+        }
+      ],
+      "decisionIds": [
+        "b1-5660-zigzag-bypass",
+        "b1-g2-fillet-t1-f03-c09-5625",
+        "b1-g2-fillet-t2-f15-c10",
+        "b1-g2-radius-08"
+      ]
+    },
+    {
+      "cellId": "full-029",
+      "routeId": "full",
+      "url": "collision/full-029.collider-proxy.json",
+      "bytes": 38364,
+      "sha16": "eedd3658e2cffd7b",
+      "proxies": 1,
+      "semanticCounts": {
+        "ground": 1,
+        "solid": 0,
+        "rail": 0,
+        "door": 0,
+        "water": 0,
+        "trigger": 0
+      },
+      "portals": 0,
+      "rampRows": 322,
+      "rails": 0,
+      "insertedStations": [
+        {
+          "s": 5620.261876324,
+          "role": "sLo"
+        },
+        {
+          "s": 5758.035731787,
+          "role": "sHi"
+        }
+      ],
+      "decisionIds": [
+        "b1-5860-uturn-bezier",
+        "b1-5936-seam-fillet",
+        "b1-5955-uturn-bezier"
+      ]
+    },
+    {
+      "cellId": "full-030",
+      "routeId": "full",
+      "url": "collision/full-030.collider-proxy.json",
+      "bytes": 54774,
+      "sha16": "415405fca5e62fd0",
+      "proxies": 1,
+      "semanticCounts": {
+        "ground": 1,
+        "solid": 0,
+        "rail": 0,
+        "door": 0,
+        "water": 0,
+        "trigger": 0
+      },
+      "portals": 0,
+      "rampRows": 471,
+      "rails": 0,
+      "insertedStations": [
+        {
+          "s": 5755.635731787,
+          "role": "sLo"
+        },
+        {
+          "s": 5957.70521766,
+          "role": "sHi"
+        }
+      ],
+      "decisionIds": [
+        "b1-g2-fillet-t2-f16-c11"
+      ]
+    },
+    {
+      "cellId": "full-031",
+      "routeId": "full",
+      "url": "collision/full-031.collider-proxy.json",
+      "bytes": 28730,
+      "sha16": "b9de9d04963c6487",
+      "proxies": 1,
+      "semanticCounts": {
+        "ground": 1,
+        "solid": 0,
+        "rail": 0,
+        "door": 0,
+        "water": 0,
+        "trigger": 0
+      },
+      "portals": 0,
+      "rampRows": 279,
+      "rails": 0,
+      "insertedStations": [
+        {
+          "s": 5955.30521766,
+          "role": "sLo"
+        },
+        {
+          "s": 6144.435474707,
+          "role": "sHi"
+        }
+      ],
+      "decisionIds": [
+        "b1-6264-loop-bypass",
+        "b1-6264-loop-entry-fillet",
+        "b1-g2-fillet-t1-f04-c12-6297",
+        "b1-g2-fillet-t2-f17-c13"
+      ]
+    },
+    {
+      "cellId": "full-032",
+      "routeId": "full",
+      "url": "collision/full-032.collider-proxy.json",
+      "bytes": 18187,
+      "sha16": "195ac26a473d1f94",
+      "proxies": 1,
+      "semanticCounts": {
+        "ground": 1,
+        "solid": 0,
+        "rail": 0,
+        "door": 0,
+        "water": 0,
+        "trigger": 0
+      },
+      "portals": 0,
+      "rampRows": 205,
+      "rails": 0,
+      "insertedStations": [
+        {
+          "s": 6142.035474707,
+          "role": "sLo"
+        },
+        {
+          "s": 6330.522058362,
+          "role": "sHi"
+        }
+      ],
+      "decisionIds": [
+        "b1-g2-fillet-t2-f18-c14",
+        "b1-g2-fillet-t3-f31-c15",
+        "b1-g2-radius-05",
+        "b1-g2-radius-09"
+      ]
+    },
+    {
+      "cellId": "full-033",
+      "routeId": "full",
+      "url": "collision/full-033.collider-proxy.json",
+      "bytes": 17066,
+      "sha16": "d2e7ee4b1440b0a8",
+      "proxies": 1,
+      "semanticCounts": {
+        "ground": 1,
+        "solid": 0,
+        "rail": 0,
+        "door": 0,
+        "water": 0,
+        "trigger": 0
+      },
+      "portals": 0,
+      "rampRows": 205,
+      "rails": 0,
+      "insertedStations": [
+        {
+          "s": 6328.122058362,
+          "role": "sLo"
+        },
+        {
+          "s": 6527.770141222,
+          "role": "sHi"
+        }
+      ],
+      "decisionIds": [
+        "b1-g2-fillet-t2-f19-c16",
+        "b1-g2-fillet-t2-f20-c17",
+        "b1-g2-fillet-t2-f21-c18"
+      ]
+    },
+    {
+      "cellId": "full-034",
+      "routeId": "full",
+      "url": "collision/full-034.collider-proxy.json",
+      "bytes": 37379,
+      "sha16": "2d9c5ceb2c258e7e",
+      "proxies": 1,
+      "semanticCounts": {
+        "ground": 1,
+        "solid": 0,
+        "rail": 0,
+        "door": 0,
+        "water": 0,
+        "trigger": 0
+      },
+      "portals": 0,
+      "rampRows": 327,
+      "rails": 0,
+      "insertedStations": [
+        {
+          "s": 6525.370141222,
+          "role": "sLo"
+        },
+        {
+          "s": 6695.811694091,
+          "role": "sHi"
+        }
+      ],
+      "decisionIds": [
+        "b1-6851-loop-bypass",
+        "b1-g2-fillet-t2-f21-c18",
+        "b1-g2-fillet-t2-f22-c19",
+        "b1-g2-fillet-t3-f32-c20"
+      ]
+    },
+    {
+      "cellId": "full-035",
+      "routeId": "full",
+      "url": "collision/full-035.collider-proxy.json",
+      "bytes": 21506,
+      "sha16": "4be88e1d0ff74282",
+      "proxies": 1,
+      "semanticCounts": {
+        "ground": 1,
+        "solid": 0,
+        "rail": 0,
+        "door": 0,
+        "water": 0,
+        "trigger": 0
+      },
+      "portals": 0,
+      "rampRows": 215,
+      "rails": 0,
+      "insertedStations": [
+        {
+          "s": 6693.411694091,
+          "role": "sLo"
+        },
+        {
+          "s": 6885.175212365,
+          "role": "sHi"
+        }
+      ],
+      "decisionIds": [
+        "b1-g2-fillet-t3-f32-c20",
+        "b1-g2-fillet-t4-f34-c01",
+        "b1-g2-radius-06"
+      ]
+    },
+    {
+      "cellId": "full-036",
+      "routeId": "full",
+      "url": "collision/full-036.collider-proxy.json",
+      "bytes": 24035,
+      "sha16": "e2648200b10d1b3f",
+      "proxies": 1,
+      "semanticCounts": {
+        "ground": 1,
+        "solid": 0,
+        "rail": 0,
+        "door": 0,
+        "water": 0,
+        "trigger": 0
+      },
+      "portals": 0,
+      "rampRows": 231,
+      "rails": 0,
+      "insertedStations": [
+        {
+          "s": 6882.775212365,
+          "role": "sLo"
+        },
+        {
+          "s": 7067.167437866,
+          "role": "sHi"
+        }
+      ],
+      "decisionIds": [
+        "b1-7375-switchback-bypass",
+        "b1-g2-fillet-t2-f23-c22",
+        "b1-g2-fillet-t2-f24-c23",
+        "b1-g2-radius-04"
+      ]
+    },
+    {
+      "cellId": "full-037",
+      "routeId": "full",
+      "url": "collision/full-037.collider-proxy.json",
+      "bytes": 51092,
+      "sha16": "54429e80b992aa8b",
+      "proxies": 1,
+      "semanticCounts": {
+        "ground": 1,
+        "solid": 0,
+        "rail": 0,
+        "door": 0,
+        "water": 0,
+        "trigger": 0
+      },
+      "portals": 0,
+      "rampRows": 432,
+      "rails": 0,
+      "insertedStations": [
+        {
+          "s": 7064.767437866,
+          "role": "sLo"
+        },
+        {
+          "s": 7257.261990059,
+          "role": "sHi"
+        }
+      ],
+      "decisionIds": [
+        "b1-7375-switchback-bypass",
+        "b1-g2-fillet-t4-f35-c02",
+        "b1-station-detour-wangrensong-chaoyangdong-7488-7734"
+      ]
+    },
+    {
+      "cellId": "full-038",
+      "routeId": "full",
+      "url": "collision/full-038.collider-proxy.json",
+      "bytes": 49282,
+      "sha16": "b63e5ddd0e2ae760",
+      "proxies": 1,
+      "semanticCounts": {
+        "ground": 1,
+        "solid": 0,
+        "rail": 0,
+        "door": 0,
+        "water": 0,
+        "trigger": 0
+      },
+      "portals": 0,
+      "rampRows": 420,
+      "rails": 0,
+      "insertedStations": [
+        {
+          "s": 7254.861990059,
+          "role": "sLo"
+        },
+        {
+          "s": 7464.115936262,
+          "role": "sHi"
+        }
+      ],
+      "decisionIds": [
+        "b1-station-detour-wangrensong-chaoyangdong-7488-7734"
+      ]
+    },
+    {
+      "cellId": "full-039",
+      "routeId": "full",
+      "url": "collision/full-039.collider-proxy.json",
+      "bytes": 38612,
+      "sha16": "a3898b5834a0da85",
+      "proxies": 1,
+      "semanticCounts": {
+        "ground": 1,
+        "solid": 0,
+        "rail": 0,
+        "door": 0,
+        "water": 0,
+        "trigger": 0
+      },
+      "portals": 0,
+      "rampRows": 347,
+      "rails": 0,
+      "insertedStations": [
+        {
+          "s": 7461.715936262,
+          "role": "sLo"
+        },
+        {
+          "s": 7664.002900689,
+          "role": "sHi"
+        }
+      ],
+      "decisionIds": []
+    },
+    {
+      "cellId": "full-040",
+      "routeId": "full",
+      "url": "collision/full-040.collider-proxy.json",
+      "bytes": 39621,
+      "sha16": "ccddfce38b71e82c",
+      "proxies": 1,
+      "semanticCounts": {
+        "ground": 1,
+        "solid": 0,
+        "rail": 0,
+        "door": 0,
+        "water": 0,
+        "trigger": 0
+      },
+      "portals": 0,
+      "rampRows": 355,
+      "rails": 0,
+      "insertedStations": [
+        {
+          "s": 7661.602900689,
+          "role": "sLo"
+        },
+        {
+          "s": 7863.810908364,
+          "role": "sHi"
+        }
+      ],
+      "decisionIds": [
+        "b1-g2-fillet-t2-f25-c25"
+      ]
+    },
+    {
+      "cellId": "full-041",
+      "routeId": "full",
+      "url": "collision/full-041.collider-proxy.json",
+      "bytes": 12135,
+      "sha16": "ccfb20f97b5d7404",
+      "proxies": 1,
+      "semanticCounts": {
+        "ground": 1,
+        "solid": 0,
+        "rail": 0,
+        "door": 0,
+        "water": 0,
+        "trigger": 0
+      },
+      "portals": 0,
+      "rampRows": 132,
+      "rails": 0,
+      "insertedStations": [
+        {
+          "s": 7861.410908364,
+          "role": "sLo"
+        },
+        {
+          "s": 7956.481439078,
+          "role": "sHi"
+        }
+      ],
+      "decisionIds": []
+    },
+    {
+      "cellId": "full-042",
+      "routeId": "full",
+      "url": "collision/full-042.collider-proxy.json",
+      "bytes": 10165,
+      "sha16": "d68c0bf81d69908d",
+      "proxies": 1,
+      "semanticCounts": {
+        "ground": 1,
+        "solid": 0,
+        "rail": 0,
+        "door": 0,
+        "water": 0,
+        "trigger": 0
+      },
+      "portals": 0,
+      "rampRows": 107,
+      "rails": 0,
+      "insertedStations": [
+        {
+          "s": 7954.081439078,
+          "role": "sLo"
+        },
+        {
+          "s": 8011.436019594,
+          "role": "sHi"
+        }
+      ],
+      "decisionIds": [
+        "b1-8356-stairs-centerline-smooth-wide"
+      ]
+    },
+    {
+      "cellId": "full-043",
+      "routeId": "full",
+      "url": "collision/full-043.collider-proxy.json",
+      "bytes": 10214,
+      "sha16": "4edbae993fc1f658",
+      "proxies": 1,
+      "semanticCounts": {
+        "ground": 1,
+        "solid": 0,
+        "rail": 0,
+        "door": 0,
+        "water": 0,
+        "trigger": 0
+      },
+      "portals": 0,
+      "rampRows": 107,
+      "rails": 0,
+      "insertedStations": [
+        {
+          "s": 8009.036019594,
+          "role": "sLo"
+        },
+        {
+          "s": 8065.032260906,
+          "role": "sHi"
+        }
+      ],
+      "decisionIds": [
+        "b1-8356-stairs-centerline-smooth",
+        "b1-8356-stairs-centerline-smooth-wide"
+      ]
+    },
+    {
+      "cellId": "full-044",
+      "routeId": "full",
+      "url": "collision/full-044.collider-proxy.json",
+      "bytes": 10124,
+      "sha16": "41f9593de3f6a0a7",
+      "proxies": 1,
+      "semanticCounts": {
+        "ground": 1,
+        "solid": 0,
+        "rail": 0,
+        "door": 0,
+        "water": 0,
+        "trigger": 0
+      },
+      "portals": 0,
+      "rampRows": 107,
+      "rails": 0,
+      "insertedStations": [
+        {
+          "s": 8062.632260906,
+          "role": "sLo"
+        },
+        {
+          "s": 8120.958921845,
+          "role": "sHi"
+        }
+      ],
+      "decisionIds": []
+    },
+    {
+      "cellId": "full-045",
+      "routeId": "full",
+      "url": "collision/full-045.collider-proxy.json",
+      "bytes": 10177,
+      "sha16": "d86214f787d2af81",
+      "proxies": 1,
+      "semanticCounts": {
+        "ground": 1,
+        "solid": 0,
+        "rail": 0,
+        "door": 0,
+        "water": 0,
+        "trigger": 0
+      },
+      "portals": 0,
+      "rampRows": 108,
+      "rails": 0,
+      "insertedStations": [
+        {
+          "s": 8118.558921845,
+          "role": "sLo"
+        },
+        {
+          "s": 8159.471781972,
+          "role": "sHi"
+        }
+      ],
+      "decisionIds": []
+    },
+    {
+      "cellId": "full-046",
+      "routeId": "full",
+      "url": "collision/full-046.collider-proxy.json",
+      "bytes": 10310,
+      "sha16": "fcabdb3b9400126c",
+      "proxies": 1,
+      "semanticCounts": {
+        "ground": 1,
+        "solid": 0,
+        "rail": 0,
+        "door": 0,
+        "water": 0,
+        "trigger": 0
+      },
+      "portals": 0,
+      "rampRows": 109,
+      "rails": 0,
+      "insertedStations": [
+        {
+          "s": 8157.071781972,
+          "role": "sLo"
+        },
+        {
+          "s": 8193.944616339,
+          "role": "sHi"
+        }
+      ],
+      "decisionIds": []
+    },
+    {
+      "cellId": "full-047",
+      "routeId": "full",
+      "url": "collision/full-047.collider-proxy.json",
+      "bytes": 10301,
+      "sha16": "3efa52eb1d403d88",
+      "proxies": 1,
+      "semanticCounts": {
+        "ground": 1,
+        "solid": 0,
+        "rail": 0,
+        "door": 0,
+        "water": 0,
+        "trigger": 0
+      },
+      "portals": 0,
+      "rampRows": 109,
+      "rails": 0,
+      "insertedStations": [
+        {
+          "s": 8191.544616339,
+          "role": "sLo"
+        },
+        {
+          "s": 8228.315444616,
+          "role": "sHi"
+        }
+      ],
+      "decisionIds": []
+    },
+    {
+      "cellId": "full-048",
+      "routeId": "full",
+      "url": "collision/full-048.collider-proxy.json",
+      "bytes": 10319,
+      "sha16": "a1b8b6e43856a6a5",
+      "proxies": 1,
+      "semanticCounts": {
+        "ground": 1,
+        "solid": 0,
+        "rail": 0,
+        "door": 0,
+        "water": 0,
+        "trigger": 0
+      },
+      "portals": 0,
+      "rampRows": 109,
+      "rails": 0,
+      "insertedStations": [
+        {
+          "s": 8225.915444616,
+          "role": "sLo"
+        },
+        {
+          "s": 8260.29893068,
+          "role": "sHi"
+        }
+      ],
+      "decisionIds": [
+        "b1-8588-stairs-redrape"
+      ]
+    },
+    {
+      "cellId": "full-049",
+      "routeId": "full",
+      "url": "collision/full-049.collider-proxy.json",
+      "bytes": 10322,
+      "sha16": "66bbad2b74affacc",
+      "proxies": 1,
+      "semanticCounts": {
+        "ground": 1,
+        "solid": 0,
+        "rail": 0,
+        "door": 0,
+        "water": 0,
+        "trigger": 0
+      },
+      "portals": 0,
+      "rampRows": 109,
+      "rails": 0,
+      "insertedStations": [
+        {
+          "s": 8257.89893068,
+          "role": "sLo"
+        },
+        {
+          "s": 8291.704965028,
+          "role": "sHi"
+        }
+      ],
+      "decisionIds": [
+        "b1-8588-stairs-redrape"
+      ]
+    },
+    {
+      "cellId": "full-050",
+      "routeId": "full",
+      "url": "collision/full-050.collider-proxy.json",
+      "bytes": 10327,
+      "sha16": "2c8fa99514e79826",
+      "proxies": 1,
+      "semanticCounts": {
+        "ground": 1,
+        "solid": 0,
+        "rail": 0,
+        "door": 0,
+        "water": 0,
+        "trigger": 0
+      },
+      "portals": 0,
+      "rampRows": 109,
+      "rails": 0,
+      "insertedStations": [
+        {
+          "s": 8289.304965028,
+          "role": "sLo"
+        },
+        {
+          "s": 8322.96422167,
+          "role": "sHi"
+        }
+      ],
+      "decisionIds": [
+        "b1-8588-stairs-redrape",
+        "b1-8682-stairs-requantize"
+      ]
+    },
+    {
+      "cellId": "full-051",
+      "routeId": "full",
+      "url": "collision/full-051.collider-proxy.json",
+      "bytes": 10368,
+      "sha16": "0c04ed85eea96d7f",
+      "proxies": 1,
+      "semanticCounts": {
+        "ground": 1,
+        "solid": 0,
+        "rail": 0,
+        "door": 0,
+        "water": 0,
+        "trigger": 0
+      },
+      "portals": 0,
+      "rampRows": 111,
+      "rails": 0,
+      "insertedStations": [
+        {
+          "s": 8320.56422167,
+          "role": "sLo"
+        },
+        {
+          "s": 8353.094011178,
+          "role": "sHi"
+        }
+      ],
+      "decisionIds": [
+        "b1-8682-stairs-requantize"
+      ]
+    },
+    {
+      "cellId": "full-052",
+      "routeId": "full",
+      "url": "collision/full-052.collider-proxy.json",
+      "bytes": 10306,
+      "sha16": "771ef3823b6ba92e",
+      "proxies": 1,
+      "semanticCounts": {
+        "ground": 1,
+        "solid": 0,
+        "rail": 0,
+        "door": 0,
+        "water": 0,
+        "trigger": 0
+      },
+      "portals": 0,
+      "rampRows": 110,
+      "rails": 0,
+      "insertedStations": [
+        {
+          "s": 8350.694011178,
+          "role": "sLo"
+        },
+        {
+          "s": 8383.190170743,
+          "role": "sHi"
+        }
+      ],
+      "decisionIds": [
+        "b1-8682-stairs-requantize"
+      ]
+    },
+    {
+      "cellId": "full-053",
+      "routeId": "full",
+      "url": "collision/full-053.collider-proxy.json",
+      "bytes": 10219,
+      "sha16": "2af8d81cd0ebbdb8",
+      "proxies": 1,
+      "semanticCounts": {
+        "ground": 1,
+        "solid": 0,
+        "rail": 0,
+        "door": 0,
+        "water": 0,
+        "trigger": 0
+      },
+      "portals": 0,
+      "rampRows": 109,
+      "rails": 0,
+      "insertedStations": [
+        {
+          "s": 8380.790170743,
+          "role": "sLo"
+        },
+        {
+          "s": 8413.220962026,
+          "role": "sHi"
+        }
+      ],
+      "decisionIds": [
+        "b1-8682-stairs-requantize"
+      ]
+    },
+    {
+      "cellId": "full-054",
+      "routeId": "full",
+      "url": "collision/full-054.collider-proxy.json",
+      "bytes": 10257,
+      "sha16": "f2048f83c75b4b00",
+      "proxies": 1,
+      "semanticCounts": {
+        "ground": 1,
+        "solid": 0,
+        "rail": 0,
+        "door": 0,
+        "water": 0,
+        "trigger": 0
+      },
+      "portals": 0,
+      "rampRows": 110,
+      "rails": 0,
+      "insertedStations": [
+        {
+          "s": 8410.820962026,
+          "role": "sLo"
+        },
+        {
+          "s": 8445.811906975,
+          "role": "sHi"
+        }
+      ],
+      "decisionIds": [
+        "b1-8682-stairs-requantize"
+      ]
+    },
+    {
+      "cellId": "full-055",
+      "routeId": "full",
+      "url": "collision/full-055.collider-proxy.json",
+      "bytes": 10329,
+      "sha16": "02d042934435c273",
+      "proxies": 1,
+      "semanticCounts": {
+        "ground": 1,
+        "solid": 0,
+        "rail": 0,
+        "door": 0,
+        "water": 0,
+        "trigger": 0
+      },
+      "portals": 0,
+      "rampRows": 110,
+      "rails": 0,
+      "insertedStations": [
+        {
+          "s": 8443.411906975,
+          "role": "sLo"
+        },
+        {
+          "s": 8476.765469776,
+          "role": "sHi"
+        }
+      ],
+      "decisionIds": [
+        "b1-8871-stairs-requantize"
+      ]
+    },
+    {
+      "cellId": "full-056",
+      "routeId": "full",
+      "url": "collision/full-056.collider-proxy.json",
+      "bytes": 10218,
+      "sha16": "517b8c8d949e6b23",
+      "proxies": 1,
+      "semanticCounts": {
+        "ground": 1,
+        "solid": 0,
+        "rail": 0,
+        "door": 0,
+        "water": 0,
+        "trigger": 0
+      },
+      "portals": 0,
+      "rampRows": 109,
+      "rails": 0,
+      "insertedStations": [
+        {
+          "s": 8474.365469776,
+          "role": "sLo"
+        },
+        {
+          "s": 8506.801485183,
+          "role": "sHi"
+        }
+      ],
+      "decisionIds": [
+        "b1-8871-stairs-requantize"
+      ]
+    },
+    {
+      "cellId": "full-057",
+      "routeId": "full",
+      "url": "collision/full-057.collider-proxy.json",
+      "bytes": 19602,
+      "sha16": "5222de4315d977b3",
+      "proxies": 1,
+      "semanticCounts": {
+        "ground": 1,
+        "solid": 0,
+        "rail": 0,
+        "door": 0,
+        "water": 0,
+        "trigger": 0
+      },
+      "portals": 0,
+      "rampRows": 178,
+      "rails": 0,
+      "insertedStations": [
+        {
+          "s": 8504.401485183,
+          "role": "sLo"
+        },
+        {
+          "s": 8574.001743954,
+          "role": "sHi"
+        }
+      ],
+      "decisionIds": [
+        "b1-8871-stairs-requantize",
+        "b1-g2-fillet-t2-f26-c26"
+      ]
+    },
+    {
+      "cellId": "full-058",
+      "routeId": "full",
+      "url": "collision/full-058.collider-proxy.json",
+      "bytes": 34723,
+      "sha16": "492bac472da47dd2",
+      "proxies": 1,
+      "semanticCounts": {
+        "ground": 1,
+        "solid": 0,
+        "rail": 0,
+        "door": 0,
+        "water": 0,
+        "trigger": 0
+      },
+      "portals": 0,
+      "rampRows": 322,
+      "rails": 0,
+      "insertedStations": [
+        {
+          "s": 8571.601743954,
+          "role": "sLo"
+        },
+        {
+          "s": 8754.350549766,
+          "role": "sHi"
+        }
+      ],
+      "decisionIds": [
+        "b1-g2-fillet-t2-f27-c27",
+        "b1-g2-radius-07",
+        "b1-station-detour-tianjie-9093-9378"
+      ]
+    },
+    {
+      "cellId": "full-059",
+      "routeId": "full",
+      "url": "collision/full-059.collider-proxy.json",
+      "bytes": 18460,
+      "sha16": "c66260ad5913fefa",
+      "proxies": 1,
+      "semanticCounts": {
+        "ground": 1,
+        "solid": 0,
+        "rail": 0,
+        "door": 0,
+        "water": 0,
+        "trigger": 0
+      },
+      "portals": 0,
+      "rampRows": 205,
+      "rails": 0,
+      "insertedStations": [
+        {
+          "s": 8751.950549766,
+          "role": "sLo"
+        },
+        {
+          "s": 8910.01842276,
+          "role": "sHi"
+        }
+      ],
+      "decisionIds": [
+        "b1-station-detour-tianjie-9093-9378"
+      ]
+    },
+    {
+      "cellId": "full-060",
+      "routeId": "full",
+      "url": "collision/full-060.collider-proxy.json",
+      "bytes": 18469,
+      "sha16": "bbb41d99a93b02c8",
+      "proxies": 1,
+      "semanticCounts": {
+        "ground": 1,
+        "solid": 0,
+        "rail": 0,
+        "door": 0,
+        "water": 0,
+        "trigger": 0
+      },
+      "portals": 0,
+      "rampRows": 205,
+      "rails": 0,
+      "insertedStations": [
+        {
+          "s": 8907.61842276,
+          "role": "sLo"
+        },
+        {
+          "s": 9087.792536418,
+          "role": "sHi"
+        }
+      ],
+      "decisionIds": [
+        "b1-9453-zone14-bypass",
+        "b1-g2-fillet-t2-f28-c29",
+        "b1-station-detour-tianjie-9093-9378"
+      ]
+    },
+    {
+      "cellId": "full-061",
+      "routeId": "full",
+      "url": "collision/full-061.collider-proxy.json",
+      "bytes": 25536,
+      "sha16": "aab7beb1e83916ab",
+      "proxies": 1,
+      "semanticCounts": {
+        "ground": 1,
+        "solid": 0,
+        "rail": 0,
+        "door": 0,
+        "water": 0,
+        "trigger": 0
+      },
+      "portals": 0,
+      "rampRows": 259,
+      "rails": 0,
+      "insertedStations": [
+        {
+          "s": 9085.392536418,
+          "role": "sLo"
+        },
+        {
+          "s": 9285.621573524,
+          "role": "sHi"
+        }
+      ],
+      "decisionIds": [
+        "b1-9858-zone16-bypass",
+        "b1-g2-fillet-t1-f07-c31-9758",
+        "b1-station-detour-bixiaci-9577-9721"
+      ]
+    },
+    {
+      "cellId": "full-062",
+      "routeId": "full",
+      "url": "collision/full-062.collider-proxy.json",
+      "bytes": 33170,
+      "sha16": "9f9c247522bf27a7",
+      "proxies": 1,
+      "semanticCounts": {
+        "ground": 1,
+        "solid": 0,
+        "rail": 0,
+        "door": 0,
+        "water": 0,
+        "trigger": 0
+      },
+      "portals": 0,
+      "rampRows": 304,
+      "rails": 0,
+      "insertedStations": [
+        {
+          "s": 9283.221573524,
+          "role": "sLo"
+        },
+        {
+          "s": 9457.472105725,
+          "role": "sHi"
+        }
+      ],
+      "decisionIds": [
+        "b1-9858-zone16-bypass",
+        "b1-9863-zone16-bypass",
+        "b1-9909-hermite",
+        "b1-g2-fillet-t1-f08-c32-9861",
+        "b1-g2-fillet-t1-f09-c32-9895",
+        "b1-g2-radius-01",
+        "b1-g2-radius-03",
+        "b1-station-detour-wuyueduzun-yuhuangding-9931-10240"
+      ]
+    },
+    {
+      "cellId": "full-063",
+      "routeId": "full",
+      "url": "collision/full-063.collider-proxy.json",
+      "bytes": 23199,
+      "sha16": "810e942f63104cb6",
+      "proxies": 1,
+      "semanticCounts": {
+        "ground": 1,
+        "solid": 0,
+        "rail": 0,
+        "door": 0,
+        "water": 0,
+        "trigger": 0
+      },
+      "portals": 0,
+      "rampRows": 235,
+      "rails": 0,
+      "insertedStations": [
+        {
+          "s": 9455.072105725,
+          "role": "sLo"
+        },
+        {
+          "s": 9656.989201528,
+          "role": "sHi"
+        }
+      ],
+      "decisionIds": [
+        "b1-station-detour-wuyueduzun-yuhuangding-9931-10240"
+      ]
+    },
+    {
+      "cellId": "full-064",
+      "routeId": "full",
+      "url": "collision/full-064.collider-proxy.json",
+      "bytes": 18018,
+      "sha16": "ec29752e82c74e7a",
+      "proxies": 1,
+      "semanticCounts": {
+        "ground": 1,
+        "solid": 0,
+        "rail": 0,
+        "door": 0,
+        "water": 0,
+        "trigger": 0
+      },
+      "portals": 0,
+      "rampRows": 205,
+      "rails": 0,
+      "insertedStations": [
+        {
+          "s": 9654.589201528,
+          "role": "sLo"
+        },
+        {
+          "s": 9855.820660128,
+          "role": "sHi"
+        }
+      ],
+      "decisionIds": [
+        "b1-g2-fillet-t2-f29-c33",
+        "b1-station-detour-wuyueduzun-yuhuangding-9931-10240"
+      ]
+    },
+    {
+      "cellId": "full-065",
+      "routeId": "full",
+      "url": "collision/full-065.collider-proxy.json",
+      "bytes": 5258,
+      "sha16": "2ea30936cc68c10d",
+      "proxies": 1,
+      "semanticCounts": {
+        "ground": 1,
+        "solid": 0,
+        "rail": 0,
+        "door": 0,
+        "water": 0,
+        "trigger": 0
+      },
+      "portals": 0,
+      "rampRows": 44,
+      "rails": 0,
+      "insertedStations": [
+        {
+          "s": 9853.420660128,
+          "role": "sLo"
+        }
+      ],
+      "decisionIds": [
+        "b1-g2-fillet-t4-f36-c03"
+      ]
+    }
+  ],
+  "interpolatedStations": [
+    {
+      "routeId": "stairs",
+      "cellId": "stairs-00",
+      "s": 8313.1,
+      "role": "sHi"
+    },
+    {
+      "routeId": "stairs",
+      "cellId": "stairs-01",
+      "s": 8310.7,
+      "role": "sLo"
+    },
+    {
+      "routeId": "stairs",
+      "cellId": "stairs-01",
+      "s": 8373.5,
+      "role": "sHi"
+    },
+    {
+      "routeId": "stairs",
+      "cellId": "stairs-02",
+      "s": 8371.1,
+      "role": "sLo"
+    },
+    {
+      "routeId": "stairs",
+      "cellId": "stairs-02",
+      "s": 8433.9,
+      "role": "sHi"
+    },
+    {
+      "routeId": "stairs",
+      "cellId": "stairs-03",
+      "s": 8431.5,
+      "role": "sLo"
+    },
+    {
+      "routeId": "stairs",
+      "cellId": "stairs-03",
+      "s": 8494.2,
+      "role": "sHi"
+    },
+    {
+      "routeId": "stairs",
+      "cellId": "stairs-04",
+      "s": 8491.8,
+      "role": "sLo"
+    },
+    {
+      "routeId": "stairs",
+      "cellId": "stairs-04",
+      "s": 8554.5,
+      "role": "sHi"
+    },
+    {
+      "routeId": "stairs",
+      "cellId": "stairs-05",
+      "s": 8552.1,
+      "role": "sLo"
+    },
+    {
+      "routeId": "stairs",
+      "cellId": "stairs-05",
+      "s": 8614.8,
+      "role": "sHi"
+    },
+    {
+      "routeId": "stairs",
+      "cellId": "stairs-06",
+      "s": 8612.4,
+      "role": "sLo"
+    },
+    {
+      "routeId": "stairs",
+      "cellId": "stairs-06",
+      "s": 8675.1,
+      "role": "sHi"
+    },
+    {
+      "routeId": "stairs",
+      "cellId": "stairs-07",
+      "s": 8672.7,
+      "role": "sLo"
+    },
+    {
+      "routeId": "stairs",
+      "cellId": "stairs-07",
+      "s": 8735.4,
+      "role": "sHi"
+    },
+    {
+      "routeId": "stairs",
+      "cellId": "stairs-08",
+      "s": 8733,
+      "role": "sLo"
+    },
+    {
+      "routeId": "stairs",
+      "cellId": "stairs-08",
+      "s": 8795.6,
+      "role": "sHi"
+    },
+    {
+      "routeId": "stairs",
+      "cellId": "stairs-09",
+      "s": 8793.2,
+      "role": "sLo"
+    },
+    {
+      "routeId": "stairs",
+      "cellId": "stairs-09",
+      "s": 8855.7,
+      "role": "sHi"
+    },
+    {
+      "routeId": "stairs",
+      "cellId": "stairs-10",
+      "s": 8853.3,
+      "role": "sLo"
+    },
+    {
+      "routeId": "full",
+      "cellId": "full-001",
+      "s": 284,
+      "role": "sLo"
+    },
+    {
+      "routeId": "full",
+      "cellId": "full-001",
+      "s": 427.907713836,
+      "role": "sHi"
+    },
+    {
+      "routeId": "full",
+      "cellId": "full-002",
+      "s": 425.507713836,
+      "role": "sLo"
+    },
+    {
+      "routeId": "full",
+      "cellId": "full-002",
+      "s": 627.909447486,
+      "role": "sHi"
+    },
+    {
+      "routeId": "full",
+      "cellId": "full-003",
+      "s": 625.509447486,
+      "role": "sLo"
+    },
+    {
+      "routeId": "full",
+      "cellId": "full-003",
+      "s": 827.761366949,
+      "role": "sHi"
+    },
+    {
+      "routeId": "full",
+      "cellId": "full-004",
+      "s": 825.361366949,
+      "role": "sLo"
+    },
+    {
+      "routeId": "full",
+      "cellId": "full-004",
+      "s": 1027.843305972,
+      "role": "sHi"
+    },
+    {
+      "routeId": "full",
+      "cellId": "full-005",
+      "s": 1025.443305972,
+      "role": "sLo"
+    },
+    {
+      "routeId": "full",
+      "cellId": "full-005",
+      "s": 1227.77302472,
+      "role": "sHi"
+    },
+    {
+      "routeId": "full",
+      "cellId": "full-006",
+      "s": 1225.37302472,
+      "role": "sLo"
+    },
+    {
+      "routeId": "full",
+      "cellId": "full-006",
+      "s": 1427.81894774,
+      "role": "sHi"
+    },
+    {
+      "routeId": "full",
+      "cellId": "full-007",
+      "s": 1425.41894774,
+      "role": "sLo"
+    },
+    {
+      "routeId": "full",
+      "cellId": "full-007",
+      "s": 1625.925115698,
+      "role": "sHi"
+    },
+    {
+      "routeId": "full",
+      "cellId": "full-008",
+      "s": 1623.525115698,
+      "role": "sLo"
+    },
+    {
+      "routeId": "full",
+      "cellId": "full-008",
+      "s": 1825.223212518,
+      "role": "sHi"
+    },
+    {
+      "routeId": "full",
+      "cellId": "full-009",
+      "s": 1822.823212518,
+      "role": "sLo"
+    },
+    {
+      "routeId": "full",
+      "cellId": "full-009",
+      "s": 1995.005416913,
+      "role": "sHi"
+    },
+    {
+      "routeId": "full",
+      "cellId": "full-010",
+      "s": 1992.605416913,
+      "role": "sLo"
+    },
+    {
+      "routeId": "full",
+      "cellId": "full-010",
+      "s": 2194.938763398,
+      "role": "sHi"
+    },
+    {
+      "routeId": "full",
+      "cellId": "full-011",
+      "s": 2192.538763398,
+      "role": "sLo"
+    },
+    {
+      "routeId": "full",
+      "cellId": "full-011",
+      "s": 2394.914205431,
+      "role": "sHi"
+    },
+    {
+      "routeId": "full",
+      "cellId": "full-012",
+      "s": 2392.514205431,
+      "role": "sLo"
+    },
+    {
+      "routeId": "full",
+      "cellId": "full-012",
+      "s": 2594.817072132,
+      "role": "sHi"
+    },
+    {
+      "routeId": "full",
+      "cellId": "full-013",
+      "s": 2592.417072132,
+      "role": "sLo"
+    },
+    {
+      "routeId": "full",
+      "cellId": "full-013",
+      "s": 2794.715940304,
+      "role": "sHi"
+    },
+    {
+      "routeId": "full",
+      "cellId": "full-014",
+      "s": 2792.315940304,
+      "role": "sLo"
+    },
+    {
+      "routeId": "full",
+      "cellId": "full-014",
+      "s": 2994.659972095,
+      "role": "sHi"
+    },
+    {
+      "routeId": "full",
+      "cellId": "full-015",
+      "s": 2992.259972095,
+      "role": "sLo"
+    },
+    {
+      "routeId": "full",
+      "cellId": "full-015",
+      "s": 3194.661802204,
+      "role": "sHi"
+    },
+    {
+      "routeId": "full",
+      "cellId": "full-016",
+      "s": 3192.261802204,
+      "role": "sLo"
+    },
+    {
+      "routeId": "full",
+      "cellId": "full-016",
+      "s": 3392.600006296,
+      "role": "sHi"
+    },
+    {
+      "routeId": "full",
+      "cellId": "full-017",
+      "s": 3390.200006296,
+      "role": "sLo"
+    },
+    {
+      "routeId": "full",
+      "cellId": "full-017",
+      "s": 3565.458583769,
+      "role": "sHi"
+    },
+    {
+      "routeId": "full",
+      "cellId": "full-018",
+      "s": 3563.058583769,
+      "role": "sLo"
+    },
+    {
+      "routeId": "full",
+      "cellId": "full-018",
+      "s": 3738.308236994,
+      "role": "sHi"
+    },
+    {
+      "routeId": "full",
+      "cellId": "full-019",
+      "s": 3735.908236994,
+      "role": "sLo"
+    },
+    {
+      "routeId": "full",
+      "cellId": "full-019",
+      "s": 3911.168414712,
+      "role": "sHi"
+    },
+    {
+      "routeId": "full",
+      "cellId": "full-020",
+      "s": 3908.768414712,
+      "role": "sLo"
+    },
+    {
+      "routeId": "full",
+      "cellId": "full-020",
+      "s": 4085.366850613,
+      "role": "sHi"
+    },
+    {
+      "routeId": "full",
+      "cellId": "full-021",
+      "s": 4082.966850613,
+      "role": "sLo"
+    },
+    {
+      "routeId": "full",
+      "cellId": "full-021",
+      "s": 4285.371231334,
+      "role": "sHi"
+    },
+    {
+      "routeId": "full",
+      "cellId": "full-022",
+      "s": 4282.971231334,
+      "role": "sLo"
+    },
+    {
+      "routeId": "full",
+      "cellId": "full-022",
+      "s": 4484.407271186,
+      "role": "sHi"
+    },
+    {
+      "routeId": "full",
+      "cellId": "full-023",
+      "s": 4482.007271186,
+      "role": "sLo"
+    },
+    {
+      "routeId": "full",
+      "cellId": "full-023",
+      "s": 4682.883578178,
+      "role": "sHi"
+    },
+    {
+      "routeId": "full",
+      "cellId": "full-024",
+      "s": 4680.483578178,
+      "role": "sLo"
+    },
+    {
+      "routeId": "full",
+      "cellId": "full-024",
+      "s": 4882.869459569,
+      "role": "sHi"
+    },
+    {
+      "routeId": "full",
+      "cellId": "full-025",
+      "s": 4880.469459569,
+      "role": "sLo"
+    },
+    {
+      "routeId": "full",
+      "cellId": "full-025",
+      "s": 5082.83073586,
+      "role": "sHi"
+    },
+    {
+      "routeId": "full",
+      "cellId": "full-026",
+      "s": 5080.43073586,
+      "role": "sLo"
+    },
+    {
+      "routeId": "full",
+      "cellId": "full-026",
+      "s": 5282.684955006,
+      "role": "sHi"
+    },
+    {
+      "routeId": "full",
+      "cellId": "full-027",
+      "s": 5280.284955006,
+      "role": "sLo"
+    },
+    {
+      "routeId": "full",
+      "cellId": "full-027",
+      "s": 5475.60595679,
+      "role": "sHi"
+    },
+    {
+      "routeId": "full",
+      "cellId": "full-028",
+      "s": 5473.20595679,
+      "role": "sLo"
+    },
+    {
+      "routeId": "full",
+      "cellId": "full-028",
+      "s": 5622.661876324,
+      "role": "sHi"
+    },
+    {
+      "routeId": "full",
+      "cellId": "full-029",
+      "s": 5620.261876324,
+      "role": "sLo"
+    },
+    {
+      "routeId": "full",
+      "cellId": "full-029",
+      "s": 5758.035731787,
+      "role": "sHi"
+    },
+    {
+      "routeId": "full",
+      "cellId": "full-030",
+      "s": 5755.635731787,
+      "role": "sLo"
+    },
+    {
+      "routeId": "full",
+      "cellId": "full-030",
+      "s": 5957.70521766,
+      "role": "sHi"
+    },
+    {
+      "routeId": "full",
+      "cellId": "full-031",
+      "s": 5955.30521766,
+      "role": "sLo"
+    },
+    {
+      "routeId": "full",
+      "cellId": "full-031",
+      "s": 6144.435474707,
+      "role": "sHi"
+    },
+    {
+      "routeId": "full",
+      "cellId": "full-032",
+      "s": 6142.035474707,
+      "role": "sLo"
+    },
+    {
+      "routeId": "full",
+      "cellId": "full-032",
+      "s": 6330.522058362,
+      "role": "sHi"
+    },
+    {
+      "routeId": "full",
+      "cellId": "full-033",
+      "s": 6328.122058362,
+      "role": "sLo"
+    },
+    {
+      "routeId": "full",
+      "cellId": "full-033",
+      "s": 6527.770141222,
+      "role": "sHi"
+    },
+    {
+      "routeId": "full",
+      "cellId": "full-034",
+      "s": 6525.370141222,
+      "role": "sLo"
+    },
+    {
+      "routeId": "full",
+      "cellId": "full-034",
+      "s": 6695.811694091,
+      "role": "sHi"
+    },
+    {
+      "routeId": "full",
+      "cellId": "full-035",
+      "s": 6693.411694091,
+      "role": "sLo"
+    },
+    {
+      "routeId": "full",
+      "cellId": "full-035",
+      "s": 6885.175212365,
+      "role": "sHi"
+    },
+    {
+      "routeId": "full",
+      "cellId": "full-036",
+      "s": 6882.775212365,
+      "role": "sLo"
+    },
+    {
+      "routeId": "full",
+      "cellId": "full-036",
+      "s": 7067.167437866,
+      "role": "sHi"
+    },
+    {
+      "routeId": "full",
+      "cellId": "full-037",
+      "s": 7064.767437866,
+      "role": "sLo"
+    },
+    {
+      "routeId": "full",
+      "cellId": "full-037",
+      "s": 7257.261990059,
+      "role": "sHi"
+    },
+    {
+      "routeId": "full",
+      "cellId": "full-038",
+      "s": 7254.861990059,
+      "role": "sLo"
+    },
+    {
+      "routeId": "full",
+      "cellId": "full-038",
+      "s": 7464.115936262,
+      "role": "sHi"
+    },
+    {
+      "routeId": "full",
+      "cellId": "full-039",
+      "s": 7461.715936262,
+      "role": "sLo"
+    },
+    {
+      "routeId": "full",
+      "cellId": "full-039",
+      "s": 7664.002900689,
+      "role": "sHi"
+    },
+    {
+      "routeId": "full",
+      "cellId": "full-040",
+      "s": 7661.602900689,
+      "role": "sLo"
+    },
+    {
+      "routeId": "full",
+      "cellId": "full-040",
+      "s": 7863.810908364,
+      "role": "sHi"
+    },
+    {
+      "routeId": "full",
+      "cellId": "full-041",
+      "s": 7861.410908364,
+      "role": "sLo"
+    },
+    {
+      "routeId": "full",
+      "cellId": "full-041",
+      "s": 7956.481439078,
+      "role": "sHi"
+    },
+    {
+      "routeId": "full",
+      "cellId": "full-042",
+      "s": 7954.081439078,
+      "role": "sLo"
+    },
+    {
+      "routeId": "full",
+      "cellId": "full-042",
+      "s": 8011.436019594,
+      "role": "sHi"
+    },
+    {
+      "routeId": "full",
+      "cellId": "full-043",
+      "s": 8009.036019594,
+      "role": "sLo"
+    },
+    {
+      "routeId": "full",
+      "cellId": "full-043",
+      "s": 8065.032260906,
+      "role": "sHi"
+    },
+    {
+      "routeId": "full",
+      "cellId": "full-044",
+      "s": 8062.632260906,
+      "role": "sLo"
+    },
+    {
+      "routeId": "full",
+      "cellId": "full-044",
+      "s": 8120.958921845,
+      "role": "sHi"
+    },
+    {
+      "routeId": "full",
+      "cellId": "full-045",
+      "s": 8118.558921845,
+      "role": "sLo"
+    },
+    {
+      "routeId": "full",
+      "cellId": "full-045",
+      "s": 8159.471781972,
+      "role": "sHi"
+    },
+    {
+      "routeId": "full",
+      "cellId": "full-046",
+      "s": 8157.071781972,
+      "role": "sLo"
+    },
+    {
+      "routeId": "full",
+      "cellId": "full-046",
+      "s": 8193.944616339,
+      "role": "sHi"
+    },
+    {
+      "routeId": "full",
+      "cellId": "full-047",
+      "s": 8191.544616339,
+      "role": "sLo"
+    },
+    {
+      "routeId": "full",
+      "cellId": "full-047",
+      "s": 8228.315444616,
+      "role": "sHi"
+    },
+    {
+      "routeId": "full",
+      "cellId": "full-048",
+      "s": 8225.915444616,
+      "role": "sLo"
+    },
+    {
+      "routeId": "full",
+      "cellId": "full-048",
+      "s": 8260.29893068,
+      "role": "sHi"
+    },
+    {
+      "routeId": "full",
+      "cellId": "full-049",
+      "s": 8257.89893068,
+      "role": "sLo"
+    },
+    {
+      "routeId": "full",
+      "cellId": "full-049",
+      "s": 8291.704965028,
+      "role": "sHi"
+    },
+    {
+      "routeId": "full",
+      "cellId": "full-050",
+      "s": 8289.304965028,
+      "role": "sLo"
+    },
+    {
+      "routeId": "full",
+      "cellId": "full-050",
+      "s": 8322.96422167,
+      "role": "sHi"
+    },
+    {
+      "routeId": "full",
+      "cellId": "full-051",
+      "s": 8320.56422167,
+      "role": "sLo"
+    },
+    {
+      "routeId": "full",
+      "cellId": "full-051",
+      "s": 8353.094011178,
+      "role": "sHi"
+    },
+    {
+      "routeId": "full",
+      "cellId": "full-052",
+      "s": 8350.694011178,
+      "role": "sLo"
+    },
+    {
+      "routeId": "full",
+      "cellId": "full-052",
+      "s": 8383.190170743,
+      "role": "sHi"
+    },
+    {
+      "routeId": "full",
+      "cellId": "full-053",
+      "s": 8380.790170743,
+      "role": "sLo"
+    },
+    {
+      "routeId": "full",
+      "cellId": "full-053",
+      "s": 8413.220962026,
+      "role": "sHi"
+    },
+    {
+      "routeId": "full",
+      "cellId": "full-054",
+      "s": 8410.820962026,
+      "role": "sLo"
+    },
+    {
+      "routeId": "full",
+      "cellId": "full-054",
+      "s": 8445.811906975,
+      "role": "sHi"
+    },
+    {
+      "routeId": "full",
+      "cellId": "full-055",
+      "s": 8443.411906975,
+      "role": "sLo"
+    },
+    {
+      "routeId": "full",
+      "cellId": "full-055",
+      "s": 8476.765469776,
+      "role": "sHi"
+    },
+    {
+      "routeId": "full",
+      "cellId": "full-056",
+      "s": 8474.365469776,
+      "role": "sLo"
+    },
+    {
+      "routeId": "full",
+      "cellId": "full-056",
+      "s": 8506.801485183,
+      "role": "sHi"
+    },
+    {
+      "routeId": "full",
+      "cellId": "full-057",
+      "s": 8504.401485183,
+      "role": "sLo"
+    },
+    {
+      "routeId": "full",
+      "cellId": "full-057",
+      "s": 8574.001743954,
+      "role": "sHi"
+    },
+    {
+      "routeId": "full",
+      "cellId": "full-058",
+      "s": 8571.601743954,
+      "role": "sLo"
+    },
+    {
+      "routeId": "full",
+      "cellId": "full-058",
+      "s": 8754.350549766,
+      "role": "sHi"
+    },
+    {
+      "routeId": "full",
+      "cellId": "full-059",
+      "s": 8751.950549766,
+      "role": "sLo"
+    },
+    {
+      "routeId": "full",
+      "cellId": "full-059",
+      "s": 8910.01842276,
+      "role": "sHi"
+    },
+    {
+      "routeId": "full",
+      "cellId": "full-060",
+      "s": 8907.61842276,
+      "role": "sLo"
+    },
+    {
+      "routeId": "full",
+      "cellId": "full-060",
+      "s": 9087.792536418,
+      "role": "sHi"
+    },
+    {
+      "routeId": "full",
+      "cellId": "full-061",
+      "s": 9085.392536418,
+      "role": "sLo"
+    },
+    {
+      "routeId": "full",
+      "cellId": "full-061",
+      "s": 9285.621573524,
+      "role": "sHi"
+    },
+    {
+      "routeId": "full",
+      "cellId": "full-062",
+      "s": 9283.221573524,
+      "role": "sLo"
+    },
+    {
+      "routeId": "full",
+      "cellId": "full-062",
+      "s": 9457.472105725,
+      "role": "sHi"
+    },
+    {
+      "routeId": "full",
+      "cellId": "full-063",
+      "s": 9455.072105725,
+      "role": "sLo"
+    },
+    {
+      "routeId": "full",
+      "cellId": "full-063",
+      "s": 9656.989201528,
+      "role": "sHi"
+    },
+    {
+      "routeId": "full",
+      "cellId": "full-064",
+      "s": 9654.589201528,
+      "role": "sLo"
+    },
+    {
+      "routeId": "full",
+      "cellId": "full-064",
+      "s": 9855.820660128,
+      "role": "sHi"
+    },
+    {
+      "routeId": "full",
+      "cellId": "full-065",
+      "s": 9853.420660128,
+      "role": "sLo"
+    }
+  ],
+  "streetInterpolatedStations": [
+    {
+      "routeId": "street",
+      "cellId": "street-a",
+      "s": 1734.2,
+      "role": "sHi"
+    },
+    {
+      "routeId": "street",
+      "cellId": "street-b",
+      "s": 1731.8,
+      "role": "sLo"
+    },
+    {
+      "routeId": "street",
+      "cellId": "street-b",
+      "s": 1847.35,
+      "role": "sHi"
+    },
+    {
+      "routeId": "street",
+      "cellId": "street-c",
+      "s": 1844.95,
+      "role": "sLo"
+    }
+  ],
+  "interpolatedStationCounts": {
+    "street": 4,
+    "stairs": 20,
+    "full": 129
+  },
+  "railOracle": {
+    "boxes": 360,
+    "maxAbsDelta": 4.99563057587693e-10,
+    "mismatches": 0
+  },
+  "rails": 360,
+  "worldOut": "public/data/world.v2.b2.json",
+  "previousCanonical": {
+    "bytes": 472383,
+    "sha256": "c214814abe65aaa734c130c483e2de5c9e20e7a69167157298b67a3fed3cbdb8",
+    "contentHash": "7e4c5242ed684f3a"
+  },
+  "inputSha256": {
+    "public/data/generated/street.normalized.json": {
+      "bytes": 270148,
+      "sha256": "b17e72910e68eea4bac6fa58f54aa32c151ab12c40395e0cb24dd8e27e9c60a8"
+    },
+    "public/data/street/street-layout.json": {
+      "bytes": 75459,
+      "sha256": "eb07dd70116a54e1602f5bf14e8bf2c5beaf89aa99067b9f633642718a2c66f6"
+    },
+    "public/data/street/street-colliders.json": {
+      "bytes": 210165,
+      "sha256": "285362d1d057f7a87fff8c44ff9e4e8780c48fa8151484c93c8b34406861cc4c"
+    },
+    "public/data/street/cells/street-a.colliders.json": {
+      "bytes": 149186,
+      "sha256": "262ca01974d199ff1e03039de65cbb0eb02b816197d17e86d8ac72b018f30935"
+    },
+    "public/data/street/cells/street-b.colliders.json": {
+      "bytes": 176665,
+      "sha256": "21f1c24bf496249d95864a28d46707a48431a9c0befdd8934dd95ae8c6912349"
+    },
+    "public/data/street/cells/street-c.colliders.json": {
+      "bytes": 88575,
+      "sha256": "986a9e3e9c4263c60be2d842935f9afe6cf0c4c7d37801bac1a4c002b85e3741"
+    },
+    "public/data/corridor/profile.json": {
+      "bytes": 674343,
+      "sha256": "e3e1d6fdafa69f9e41789a08d5f1921c507648aa45709f08eeeca517564d220f"
+    },
+    "public/data/generated/full-profile.json": {
+      "bytes": 1720291,
+      "sha256": "2d09eb0687e58b2852094e019bc75d2ceb8249b6efb78133c71b9dc5a497c143"
+    },
+    "world-src/collision-design/stairs-guardrail.json": {
+      "bytes": 8825,
+      "sha256": "c7d9b8e854a651d9ac3d83c87f4ffc8a7d0f3345f33f699bf74f549c854335bb"
+    },
+    "world-src/collision-design/stairs-fold-mitigation.json": {
+      "bytes": 6885,
+      "sha256": "9db5c47e89f57a7fa6ee3ff23760a3b87a8f3452ae61cdf43fbc2c549b62b5e1"
+    },
+    "world-src/collision-design/street-fold-mitigation.json": {
+      "bytes": 3811,
+      "sha256": "96927ed353d40dee4bdfc161066289f465c16221b0ff9ddafb0a6e0c1201c8f9"
+    },
+    "world-src/decisions/b2-collision.json": {
+      "bytes": 10372,
+      "sha256": "3770af2ba70167a10f4b7b56865a9bb8286893e949d67540e078a90923efe315"
+    },
+    "world-src/decisions/data-repairs.json": {
+      "bytes": 78513,
+      "sha256": "c221f9611e1f90aa5ce9727754a48cbb5906f179b202d15e5ff8c5b660bb6f67"
+    },
+    "world-src/sources.json": {
+      "bytes": 8451,
+      "sha256": "b3904c534292c3abe54b205d2c1f961ac713d5040d6e522ef9f931ce2085cfb0"
+    },
+    "public/data/collision-candidate/street-a.collider-proxy.json": {
+      "bytes": 78625,
+      "sha256": "6e7d97ed25a4882e0d479e75add1a6b85c57e2ee343897cd3bfd3bde1ca63831"
+    },
+    "public/data/collision-candidate/street-b.collider-proxy.json": {
+      "bytes": 103961,
+      "sha256": "7d4de8777193c572f6b10518370265469a4bde8e86a0f343c045a6322564b5bf"
+    },
+    "public/data/collision-candidate/street-c.collider-proxy.json": {
+      "bytes": 30301,
+      "sha256": "014999603f1b34b5eea76686d62b83bc6ed861cb0ee1256537b18246ee311d99"
+    },
+    "scripts/collision-proxy-bake.mjs": {
+      "bytes": 85311,
+      "sha256": "c5ffd4db17e3cd845efbcfea2c4d705e8c5d27b4383c260672fc25e92fbabc1d"
+    },
+    "scripts/build-world.mjs": {
+      "bytes": 76894,
+      "sha256": "e7f687c17239994498f18d89f340285968ed1bbc4b0e87daccd911c6cc29c42f"
+    }
+  },
+  "budget": {
+    "contract": "B2-collision-contract section 8.6 read-time fixed budgets (street 621639, stairs 232891, full 1571617); single cell limit 250000 bytes",
+    "routes": [
+      {
+        "id": "street",
+        "collisionBytes": 213779,
+        "previousCanonicalCollisionBytes": 213779,
+        "contractBudgetBytes": 621639,
+        "withinContractBudget": true,
+        "ratioToContractBudget": 0.344
+      },
+      {
+        "id": "stairs",
+        "collisionBytes": 333581,
+        "previousCanonicalCollisionBytes": 333581,
+        "contractBudgetBytes": 232891,
+        "withinContractBudget": false,
+        "ratioToContractBudget": 1.432
+      },
+      {
+        "id": "full",
+        "collisionBytes": 1340427,
+        "previousCanonicalCollisionBytes": 807940,
+        "contractBudgetBytes": 1571617,
+        "withinContractBudget": true,
+        "ratioToContractBudget": 0.853
+      }
+    ],
+    "singleCell": {
+      "maxBytes": 104499,
+      "limitBytes": 250000,
+      "pass": true
+    },
+    "stairsOverBudgetReason": "360 stairs rail boxes (B1/B2 candidate guardrails) moved from runtime code into the data document; contract section 8.5 requires them in the bake. Needs lead waiver D-04 (recorded as over budget, not silently passed)."
+  },
+  "worldContentHashBeforeB3": "0962b6e2b21508b4",
+  "worldContentHashBeforeB4": "2108f155f0b728f4",
+  "w23Rebind": {
+    "at": "2026-12-21T01:26:56.422Z",
+    "note": "W23 rebind: b2-adoption-build rebuilt from adoptColliderProxyV1 on the W23 world with the W23 filtered collision profile (treads only). worldContentHash 2012082d530306d1. collision bytes: street 213779 / stairs 333581 / full 1340427 (65 cells; full-000 courtyard-cut null, its 333 B empty doc excluded)."
+  }
+}

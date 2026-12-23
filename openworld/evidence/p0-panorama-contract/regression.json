@@ -1,0 +1,79 @@
+{
+  "generatedAt": "2026-12-20T03:58:24.232Z",
+  "task": "task-90",
+  "contract": "panorama-attractions-1",
+  "result": "partial: typecheck/world:validate/test:unit/b6:camera PASS; npm run check stops at check:b1 (pre-existing stale B1 hash chain)",
+  "steps": [
+    {
+      "cmd": "npm run typecheck",
+      "result": "PASS",
+      "detail": "tsc --noEmit; no errors (worldContract.ts v3 types included)"
+    },
+    {
+      "cmd": "npm run world:validate",
+      "result": "PASS",
+      "detail": "world.v2 validation passed: 3 routes, 80 cells; collider-proxy QA + Ajv Q-01 pass (80 docs, 0 ajv errors)"
+    },
+    {
+      "cmd": "npm run test:unit",
+      "result": "PASS",
+      "detail": "813 tests / 813 pass / 0 fail (includes 14 new tests/unit/attractionContract.test.mjs)"
+    },
+    {
+      "cmd": "npm run check:b1",
+      "result": "FAIL",
+      "detail": "29 checks = 19 PASS / 10 FAIL / 0 NOT_DONE; 10 blockers; exit 1 — pre-existing stale B1 evidence since the 11:45 world rebuild, plus 2 expected hash-chain coversions from this task's build-world/validate-world edits"
+    },
+    {
+      "cmd": "npm run b6:camera",
+      "result": "PASS",
+      "detail": "ran separately because npm run check stopped at check:b1: B6 CAMERA COLLISION PASS — poses 66012, blocked 23763, squeezed 0, violations 0"
+    },
+    {
+      "cmd": "world.v2 validate-world report byte-identity",
+      "result": "PASS",
+      "detail": "test-results/world-v2-validation.json sha256 D625ECDD96365786FB22FCC4B1B04BB23326AF19D399F864F86D5782535828BC equals the pre-edit baseline report"
+    }
+  ],
+  "b1Gate": {
+    "preExisting": true,
+    "preTaskEvidence": "test-results/b1-gate-report.json (generatedAt 2026-12-20T03:18:48Z) = verdict PASS, snapshotChain hashesMatched 18/18 (before the 11:45 world rebuild)",
+    "worldRebuiltAtLocal": "2026-12-20 11:45:30 +08",
+    "current": {
+      "report": "evidence/b1-gate-report.json (rewritten by this npm run check run at 2026-12-20T03:56:57Z)",
+      "verdict": "FAIL",
+      "total": 29,
+      "pass": 19,
+      "fail": 10,
+      "blockers": 10,
+      "snapshotChain": {
+        "matched": 13,
+        "total": 18,
+        "mismatches": [
+          "worldV2Sha256",
+          "validationSha256",
+          "buildWorldSha256",
+          "validateWorldSha256",
+          "fullVisualManifestSha256"
+        ]
+      }
+    },
+    "mismatchesPreExisting": [
+      "worldV2Sha256 (expected ecd8561a92d0c0d0, actual fc28790c7c7573de)",
+      "validationSha256",
+      "fullVisualManifestSha256"
+    ],
+    "mismatchesFromThisTask": [
+      "buildWorldSha256 (scripts/build-world.mjs edited: WORLD_V3_STAGE hook)",
+      "validateWorldSha256 (scripts/validate-world.mjs edited: world.v3 additive block + v3 nav projection)"
+    ],
+    "note": "B1 legacy gate was already failing at task start because the 11:45 world rebuild (world.v2 sha fc28790c…, contentHash deb17775e7544583, generatedAt 2026-12-20T03:45:30Z) postdates evidence/b1-arc-reparam.json (generatedAt 2026-12-20T03:16:03Z). world.v2 itself is unchanged by task-90 and validates identically. Re-freezing B1 evidence/ledger is an owner/lead decision; task-90 did not touch gate scripts or ledgers. npm run check overwrote evidence/b1-gate-report.json (old PASS copy remains at test-results/b1-gate-report.json)."
+  },
+  "artifacts": {
+    "v2ValidationReportSha256": "d625ecdd96365786fb22fcc4b1b04bb23326af19d399f864f86d5782535828bc",
+    "worldV2Sha256": "fc28790c7c7573de90b5b729831849bebe4f266263a181c0d785154e8fff376a",
+    "worldV3Sha256": "487cd430b69b2cc0a07dce8c76c04afca26027fb1ec08187e35f56a9b9ec71c1",
+    "attractionsSha256": "73896ad3471f1bc6b8d334d99da39ba6c08e5930a534b10c405913210eadae6d"
+  },
+  "log": "evidence/p0-panorama-contract/regression-check.log"
+}

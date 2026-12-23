@@ -1,0 +1,202 @@
+{
+ "mode": "vegetation-only",
+ "generatedAt": "2026-12-22T10:18:41.279Z",
+ "reason": "W49 P1b FINAL 2933e1e9: landmark shifts/bounds changed -> 28 items inside landmark bounds; vegetation rebaked against new world.v3 bounds (terrain unchanged 66a22fe4); ancient-pine low-poly exclusion counts aligned to pinned trees/manifest (9/2)",
+ "terrainSource": {
+  "highSha256": "66a22fe4c59f6f7d51c659f88fddd86b82ce9df0bcea5a2b64222967b929d6e8",
+  "highBytes": 923620,
+  "highSha16": "66a22fe4c59f6f7d",
+  "standardSha256": "80f3c49307f1a5ea7dcda6ab69a635711eb5f8d0434294ac95905c0f37ebccc6",
+  "standardBytes": 879700
+ },
+ "worldSource": {
+  "v3Sha256": "d23e93b0c5e1394ad3bd30814ec620a02879522a2d232f1494d715d5b835e5b5",
+  "v3Sha16": "d23e93b0c5e1394a",
+  "v3Bytes": 1292989,
+  "contentHash": "2933e1e9751910ba",
+  "attractionsHash": "fce248130a950738"
+ },
+ "vegetation": {
+  "totals": {
+   "pine": 932,
+   "broadleaf": 474,
+   "cypress": 53,
+   "shrub": 1825,
+   "grass": 3324,
+   "rock": 471,
+   "lantern": 65
+  },
+  "perZone": [
+   {
+    "id": "vz-0",
+    "total": 413,
+    "counts": {
+     "broadleaf": 31,
+     "cypress": 2,
+     "grass": 221,
+     "lantern": 4,
+     "pine": 26,
+     "rock": 31,
+     "shrub": 98
+    }
+   },
+   {
+    "id": "vz-1",
+    "total": 1159,
+    "counts": {
+     "broadleaf": 101,
+     "cypress": 11,
+     "grass": 535,
+     "lantern": 9,
+     "pine": 122,
+     "rock": 61,
+     "shrub": 320
+    }
+   },
+   {
+    "id": "vz-2",
+    "total": 1234,
+    "counts": {
+     "broadleaf": 98,
+     "cypress": 3,
+     "grass": 574,
+     "lantern": 10,
+     "pine": 169,
+     "rock": 58,
+     "shrub": 322
+    }
+   },
+   {
+    "id": "vz-3",
+    "total": 1213,
+    "counts": {
+     "broadleaf": 75,
+     "cypress": 2,
+     "grass": 611,
+     "lantern": 11,
+     "pine": 136,
+     "rock": 77,
+     "shrub": 301
+    }
+   },
+   {
+    "id": "vz-4",
+    "total": 1107,
+    "counts": {
+     "broadleaf": 75,
+     "cypress": 7,
+     "grass": 496,
+     "lantern": 10,
+     "pine": 168,
+     "rock": 70,
+     "shrub": 281
+    }
+   },
+   {
+    "id": "vz-5",
+    "total": 1229,
+    "counts": {
+     "broadleaf": 81,
+     "cypress": 15,
+     "grass": 529,
+     "lantern": 10,
+     "pine": 199,
+     "rock": 85,
+     "shrub": 310
+    }
+   },
+   {
+    "id": "vz-6",
+    "total": 558,
+    "counts": {
+     "broadleaf": 10,
+     "cypress": 6,
+     "grass": 274,
+     "lantern": 6,
+     "pine": 74,
+     "rock": 57,
+     "shrub": 131
+    }
+   },
+   {
+    "id": "vz-7",
+    "total": 231,
+    "counts": {
+     "broadleaf": 3,
+     "cypress": 7,
+     "grass": 84,
+     "lantern": 5,
+     "pine": 38,
+     "rock": 32,
+     "shrub": 62
+    }
+   }
+  ],
+  "attempts": {
+   "pine": 5196,
+   "broadleaf": 3654,
+   "shrub": 7314,
+   "grass": 8230,
+   "rock": 3186,
+   "lantern": 90
+  },
+  "accepted": {
+   "pine": 947,
+   "broadleaf": 496,
+   "cypress": 55,
+   "shrub": 1925,
+   "grass": 3516,
+   "rock": 497,
+   "lantern": 69
+  },
+  "rules": {
+   "seed": "mulberry32(0x5a17a9c3)",
+   "corridorClearHalfWidthM": 7.4,
+   "landmarkExclusionPadM": 2.5,
+   "note": "pure visual: no collision bodies; corridor starts at |lateral| >= 7.4 m (paving edge ~7.2 m)",
+   "cityStreetExclusion": {
+    "fromS": 298,
+    "toS": 646,
+    "clearLateralM": 24,
+    "note": "build-landscape.mjs drops roadside vegetation inside |lateral|<24 m for s298–646 so shops replace grass/trees",
+    "removed": 230
+   },
+   "streetCExclusion": {
+    "fromS": 1723,
+    "toS": 1842,
+    "clearLateralM": 20,
+    "note": "W26 streetC corridor: drop roadside vegetation inside the rebuilt shop street (W23 profile; re-bake landscape with this window)",
+    "removed": 128
+   },
+   "ancientPineExclusionAlign": {
+    "circles": 15,
+    "target": {
+     "pine": 9,
+     "broadleaf": 2
+    },
+    "hitBefore": {
+     "pine": 9,
+     "broadleaf": 5
+    },
+    "dropped": {
+     "broadleaf": 3
+    }
+   }
+  },
+  "cityStreetRemoved": 230,
+  "streetCRemoved": 128
+ },
+ "files": {
+  "manifest": "0ad25df8351a02b3204101d220c918a813fff9c6026cd29b70fb99a059d14b09",
+  "zones": [
+   "1176b4ca63230ff6d54c642515cdb8053303b4d09b9b5321c0fcd66201e699eb",
+   "706cdcd974155328d1d956461c49772c303779e9c6ed13160588f8957130c499",
+   "e67223ac64c26dee7b1057dd9254f747f2664ea00eb576a5bba5d1b743dfa771",
+   "25a9a0590d1d958af43c6d160aca075b7e6aae95494abfcbeaf12ab33a5e0c57",
+   "f8e86a9425204d45574b50e352277b97840d1578279ac6ae876e7fcbe08b6662",
+   "262c56796ed9cad895277a9a94b65ef774a5450ae7c64087b3efefa06e9903e0",
+   "d36d001a96427931f40d494c47093c854cc674bdca9e4da52e88debeb8ca3af5",
+   "0c0d935e164d39e4f719b1e71ab8dae1f5723013ee5466e0d02a9ee5e51ff3c4"
+  ]
+ }
+}

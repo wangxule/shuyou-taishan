@@ -1,0 +1,1193 @@
+{
+ "generatedAt": "2026-12-20T13:52:40.682Z",
+ "base": "http://127.0.0.1:4198",
+ "ok": true,
+ "summary": {
+  "total": 44,
+  "pass": 44,
+  "fail": 0
+ },
+ "checks": [
+  {
+   "id": "A.ready",
+   "ok": true,
+   "detail": "street standard boot in 1308 ms"
+  },
+  {
+   "id": "A.defaultOff",
+   "ok": true,
+   "detail": "{\"enabled\":false,\"active\":false,\"terrain\":null}"
+  },
+  {
+   "id": "A.noLandscapeMeshes",
+   "ok": true,
+   "detail": "landscape:* meshes=0"
+  },
+  {
+   "id": "A.cameraClipUnchanged",
+   "ok": true,
+   "detail": "cameraClipMaxZ=1400"
+  },
+  {
+   "id": "A.noErrors",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "id": "B.ready",
+   "ok": true,
+   "detail": "full+mainline high boot in 4000 ms"
+  },
+  {
+   "id": "B.enabled",
+   "ok": true,
+   "detail": "{\"enabled\":true,\"active\":true,\"tier\":\"high\"}"
+  },
+  {
+   "id": "B.cameraClip10k",
+   "ok": true,
+   "detail": "cameraClipMaxZ=10000"
+  },
+  {
+   "id": "B.terrainCounts",
+   "ok": true,
+   "detail": "{\"meshCount\":6,\"zoneMeshCount\":5,\"vertexCount\":85544,\"triangleCount\":165670,\"expectV\":85544,\"expectT\":165670}"
+  },
+  {
+   "id": "B.textureReady",
+   "ok": true,
+   "detail": "{\"ready\":true,\"w\":2048,\"url\":\"satellite-2048.jpg\"}"
+  },
+  {
+   "id": "B.hazeOwnedByWeather",
+   "ok": true,
+   "detail": "{\"applied\":false,\"owner\":\"weather-visual\",\"fogMode\":2,\"fogDensity\":0.000307,\"fogColor\":[0.638,0.695,0.788],\"restoredOnDispose\":false}"
+  },
+  {
+   "id": "B.sceneCensus",
+   "ok": true,
+   "detail": "{\"total\":20,\"terrain\":1,\"zones\":5,\"veg\":14,\"enabled\":20,\"vegMesh\":14}"
+  },
+  {
+   "id": "B.visualOnlyMeshes",
+   "ok": true,
+   "detail": "{\"pickable\":0,\"collides\":0,\"bodies\":0}"
+  },
+  {
+   "id": "B.vegSpawnZones",
+   "ok": true,
+   "detail": "{\"loaded\":[\"vz-0\",\"vz-1\"],\"active\":[\"vz-0\",\"vz-1\"]}"
+  },
+  {
+   "id": "B.vegInstancesAtSpawn",
+   "ok": true,
+   "detail": "{\"instances\":1602,\"thinTotal\":1602,\"tris\":47714,\"kinds\":{\"pine\":130,\"broadleaf\":137,\"cypress\":14,\"shrub\":442,\"grass\":762,\"rock\":102,\"lantern\":15}}"
+  },
+  {
+   "id": "B.materials",
+   "ok": true,
+   "detail": "[\"landscape:terrain-material\",\"landscape:vegetation-material\"]"
+  },
+  {
+   "id": "B.teleportStreamsZones",
+   "ok": true,
+   "detail": "{\"lastActive\":[\"vz-6\",\"vz-7\"],\"loaded\":8}"
+  },
+  {
+   "id": "B.zoneWindowShifts",
+   "ok": true,
+   "detail": "[\"3181.5:vz-1|vz-2|vz-3\",\"4800.7:vz-2|vz-3|vz-4\",\"6026.7:vz-3|vz-4|vz-5\",\"8103.5:vz-5|vz-6|vz-7\",\"8536.2:vz-5|vz-6|vz-7\",\"9200.7:vz-6|vz-7\"]"
+  },
+  {
+   "id": "B.instancesChangeByS",
+   "ok": true,
+   "detail": "[1602,1602,2778,3675,3633,3656,2073,2073,874,874]"
+  },
+  {
+   "id": "B.noApiErrorsAfterTour",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "id": "B.landscapeOffHidesAll",
+   "ok": true,
+   "detail": "{\"meshesOff\":0,\"offInstances\":0,\"visible\":{\"terrain\":false,\"vegetation\":false}}"
+  },
+  {
+   "id": "B.pixelDiffOnVsOff",
+   "ok": true,
+   "detail": "{\"onOff\":{\"meanAbs\":29.589,\"changedRatio\":0.3179,\"pixels\":1024000},\"drift\":{\"meanAbs\":0.744,\"changedRatio\":0.0013,\"pixels\":1024000}}"
+  },
+  {
+   "id": "B.pixelDiffVegOnly",
+   "ok": true,
+   "detail": "{\"dVeg\":{\"meanAbs\":2.315,\"changedRatio\":0.0516,\"pixels\":1024000},\"vegOnlyVisible\":{\"terrain\":true,\"vegetation\":false,\"vis\":0}}"
+  },
+  {
+   "id": "B.reenableRestores",
+   "ok": true,
+   "detail": "{\"reEnabled\":27,\"reTotal\":62,\"visibleMesh\":21,\"mesh\":56,\"active\":[\"vz-2\",\"vz-3\",\"vz-4\"]}"
+  },
+  {
+   "id": "B.walkUnaffected",
+   "ok": true,
+   "detail": "{\"with\":{\"ok\":true,\"endS\":8105.15,\"ticks\":72},\"without\":{\"ok\":true,\"endS\":8105.15,\"ticks\":72}}"
+  },
+  {
+   "id": "B.noErrors",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "id": "C.ready",
+   "ok": true,
+   "detail": "full+mainline standard boot in 4035 ms"
+  },
+  {
+   "id": "C.tierStandard",
+   "ok": true,
+   "detail": "{\"tier\":\"standard\",\"clip\":10000}"
+  },
+  {
+   "id": "C.terrainStandardCounts",
+   "ok": true,
+   "detail": "{\"v\":78814,\"t\":152268,\"tw\":1024}"
+  },
+  {
+   "id": "C.vegDensity65",
+   "ok": true,
+   "detail": "{\"eff\":0.65,\"at1683\":1068,\"highAt100\":1602}"
+  },
+  {
+   "id": "C.noErrors",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "id": "D1.ready",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "D1.off",
+   "ok": true,
+   "detail": "{\"enabled\":false,\"clip\":1400,\"meshes\":0}"
+  },
+  {
+   "id": "D1.noErrors",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "id": "D2.ready",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "D2.forcedOnStreet",
+   "ok": true,
+   "detail": "{\"tier\":\"standard\",\"count\":26,\"veg\":[\"vz-0\",\"vz-1\",\"vz-2\"]}"
+  },
+  {
+   "id": "D2.noErrors",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "id": "D3.ready",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "D3.densityHalf",
+   "ok": true,
+   "detail": "{\"density\":0.5,\"eff\":0.5,\"visible\":817}"
+  },
+  {
+   "id": "D3.noErrors",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "id": "D4.ready",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "D4.hazeFallback",
+   "ok": true,
+   "detail": "{\"applied\":true,\"owner\":\"landscape-fallback\",\"fogMode\":2,\"fogDensity\":0.00028,\"fogColor\":[0.66,0.71,0.78],\"restoredOnDispose\":false}"
+  },
+  {
+   "id": "D4.landscapeOn",
+   "ok": true,
+   "detail": "{\"tier\":\"standard\",\"haze\":{\"applied\":true,\"owner\":\"landscape-fallback\",\"fogMode\":2,\"fogDensity\":0.00028,\"fogColor\":[0.66,0.71,0.78],\"restoredOnDispose\":false},\"terrain\":{\"v\":78814,\"ready\":true},\"veg\":[\"vz-0\",\"vz-1\"]}"
+  },
+  {
+   "id": "D4.noErrors",
+   "ok": true,
+   "detail": "[]"
+  }
+ ],
+ "samples": {
+  "expected": {
+   "high": {
+    "vertexCount": 85544,
+    "triangleCount": 165670,
+    "zones": 5
+   },
+   "standard": {
+    "vertexCount": 78814,
+    "triangleCount": 152268
+   },
+   "vegTotals": {
+    "pine": 988,
+    "broadleaf": 482,
+    "cypress": 55,
+    "shrub": 1850,
+    "grass": 3287,
+    "rock": 466,
+    "lantern": 59
+   }
+  },
+  "runs": {
+   "A-street-default": {
+    "url": "?zone=street&quality=standard",
+    "ready": true,
+    "bootMs": 1308,
+    "consoleErrors": [],
+    "pageErrors": []
+   },
+   "B-full-mainline-high": {
+    "url": "?zone=full&mainline=1&quality=high",
+    "ready": true,
+    "bootMs": 4000,
+    "consoleErrors": [],
+    "pageErrors": []
+   },
+   "C-full-standard": {
+    "url": "?zone=full&mainline=1&quality=standard",
+    "ready": true,
+    "bootMs": 4035,
+    "consoleErrors": [],
+    "pageErrors": []
+   },
+   "D1-landscape0": {
+    "url": "?zone=full&mainline=1&quality=high&landscape=0",
+    "ready": true,
+    "bootMs": 3702,
+    "consoleErrors": [],
+    "pageErrors": []
+   },
+   "D2-street-forced": {
+    "url": "?zone=street&quality=standard&landscape=1",
+    "ready": true,
+    "bootMs": 1367,
+    "consoleErrors": [],
+    "pageErrors": []
+   },
+   "D3-density": {
+    "url": "?zone=full&mainline=1&quality=high&landscapeDensity=0.5",
+    "ready": true,
+    "bootMs": 3900,
+    "consoleErrors": [],
+    "pageErrors": []
+   },
+   "D4-panorama-haze": {
+    "url": "?panorama=1&quality=standard",
+    "ready": true,
+    "bootMs": 4113,
+    "consoleErrors": [],
+    "pageErrors": []
+   }
+  },
+  "shots": [
+   ".tmp/pano-w9/landscape-e2e-shots/01-daimiao-s0100.png",
+   ".tmp/pano-w9/landscape-e2e-shots/02-daizongfang-s0699.png",
+   ".tmp/pano-w9/landscape-e2e-shots/03-guandimiao-s1683.png",
+   ".tmp/pano-w9/landscape-e2e-shots/04-dougong-s3181.png",
+   ".tmp/pano-w9/landscape-e2e-shots/05-mid-route-s4800.png",
+   ".tmp/pano-w9/landscape-e2e-shots/06-zhongtianmen-s6026.png",
+   ".tmp/pano-w9/landscape-e2e-shots/07-shibapan-s8103.png",
+   ".tmp/pano-w9/landscape-e2e-shots/08-nantianmen-s8536.png",
+   ".tmp/pano-w9/landscape-e2e-shots/09-tianjie-s9200.png",
+   ".tmp/pano-w9/landscape-e2e-shots/10-yuhuangding-s9617.png",
+   ".tmp/pano-w9/landscape-e2e-shots/11-diff-s4800-on.png",
+   ".tmp/pano-w9/landscape-e2e-shots/11-diff-s4800-off.png",
+   ".tmp/pano-w9/landscape-e2e-shots/11-diff-s4800-on-2.png",
+   ".tmp/pano-w9/landscape-e2e-shots/11-diff-s4800-terrain-only.png",
+   ".tmp/pano-w9/landscape-e2e-shots/12-standard-s1683.png",
+   ".tmp/pano-w9/landscape-e2e-shots/13-panorama-haze-fallback.png"
+  ],
+  "stops": [
+   {
+    "name": "01-daimiao-s0100",
+    "s": 100.3,
+    "y": 154.1,
+    "x": 16.7,
+    "z": -103,
+    "activeZones": [
+     "vz-0",
+     "vz-1"
+    ],
+    "loadedZones": [
+     "vz-0",
+     "vz-1"
+    ],
+    "visibleInstances": 1602,
+    "terrainVisible": true,
+    "vegetationVisible": true
+   },
+   {
+    "name": "02-daizongfang-s0699",
+    "s": 699.6,
+    "y": 165.1,
+    "x": -12.2,
+    "z": -625.3,
+    "activeZones": [
+     "vz-0",
+     "vz-1"
+    ],
+    "loadedZones": [
+     "vz-0",
+     "vz-1"
+    ],
+    "visibleInstances": 1602,
+    "terrainVisible": true,
+    "vegetationVisible": true
+   },
+   {
+    "name": "03-guandimiao-s1683",
+    "s": 1683.7,
+    "y": 229.6,
+    "x": -199.6,
+    "z": -1575.5,
+    "activeZones": [
+     "vz-0",
+     "vz-1",
+     "vz-2"
+    ],
+    "loadedZones": [
+     "vz-0",
+     "vz-1",
+     "vz-2"
+    ],
+    "visibleInstances": 2778,
+    "terrainVisible": true,
+    "vegetationVisible": true
+   },
+   {
+    "name": "04-dougong-s3181",
+    "s": 3181.5,
+    "y": 384.1,
+    "x": -748.3,
+    "z": -2924.7,
+    "activeZones": [
+     "vz-1",
+     "vz-2",
+     "vz-3"
+    ],
+    "loadedZones": [
+     "vz-0",
+     "vz-1",
+     "vz-2",
+     "vz-3"
+    ],
+    "visibleInstances": 3675,
+    "terrainVisible": true,
+    "vegetationVisible": true
+   },
+   {
+    "name": "05-mid-route-s4800",
+    "s": 4800.7,
+    "y": 578.2,
+    "x": -1071.5,
+    "z": -3853.2,
+    "activeZones": [
+     "vz-2",
+     "vz-3",
+     "vz-4"
+    ],
+    "loadedZones": [
+     "vz-0",
+     "vz-1",
+     "vz-2",
+     "vz-3",
+     "vz-4"
+    ],
+    "visibleInstances": 3633,
+    "terrainVisible": true,
+    "vegetationVisible": true
+   },
+   {
+    "name": "06-zhongtianmen-s6026",
+    "s": 6026.7,
+    "y": 840.6,
+    "x": -1451.8,
+    "z": -4888.9,
+    "activeZones": [
+     "vz-3",
+     "vz-4",
+     "vz-5"
+    ],
+    "loadedZones": [
+     "vz-0",
+     "vz-1",
+     "vz-2",
+     "vz-3",
+     "vz-4",
+     "vz-5"
+    ],
+    "visibleInstances": 3656,
+    "terrainVisible": true,
+    "vegetationVisible": true
+   },
+   {
+    "name": "07-shibapan-s8103",
+    "s": 8103.5,
+    "y": 1234.6,
+    "x": -2151.6,
+    "z": -6403.1,
+    "activeZones": [
+     "vz-5",
+     "vz-6",
+     "vz-7"
+    ],
+    "loadedZones": [
+     "vz-0",
+     "vz-1",
+     "vz-2",
+     "vz-3",
+     "vz-4",
+     "vz-5",
+     "vz-6",
+     "vz-7"
+    ],
+    "visibleInstances": 2073,
+    "terrainVisible": true,
+    "vegetationVisible": true
+   },
+   {
+    "name": "08-nantianmen-s8536",
+    "s": 8536.2,
+    "y": 1419.3,
+    "x": -2362.2,
+    "z": -6777.1,
+    "activeZones": [
+     "vz-5",
+     "vz-6",
+     "vz-7"
+    ],
+    "loadedZones": [
+     "vz-0",
+     "vz-1",
+     "vz-2",
+     "vz-3",
+     "vz-4",
+     "vz-5",
+     "vz-6",
+     "vz-7"
+    ],
+    "visibleInstances": 2073,
+    "terrainVisible": true,
+    "vegetationVisible": true
+   },
+   {
+    "name": "09-tianjie-s9200",
+    "s": 9200.7,
+    "y": 1480.7,
+    "x": -1917.6,
+    "z": -6741.7,
+    "activeZones": [
+     "vz-6",
+     "vz-7"
+    ],
+    "loadedZones": [
+     "vz-0",
+     "vz-1",
+     "vz-2",
+     "vz-3",
+     "vz-4",
+     "vz-5",
+     "vz-6",
+     "vz-7"
+    ],
+    "visibleInstances": 874,
+    "terrainVisible": true,
+    "vegetationVisible": true
+   },
+   {
+    "name": "10-yuhuangding-s9617",
+    "s": 9617.9,
+    "y": 1532.8,
+    "x": -1886.7,
+    "z": -6930.5,
+    "activeZones": [
+     "vz-6",
+     "vz-7"
+    ],
+    "loadedZones": [
+     "vz-0",
+     "vz-1",
+     "vz-2",
+     "vz-3",
+     "vz-4",
+     "vz-5",
+     "vz-6",
+     "vz-7"
+    ],
+    "visibleInstances": 874,
+    "terrainVisible": true,
+    "vegetationVisible": true
+   }
+  ],
+  "diffs": {
+   "onVsOff": {
+    "meanAbs": 29.589,
+    "changedRatio": 0.3179,
+    "pixels": 1024000
+   },
+   "onVsOn2Drift": {
+    "meanAbs": 0.744,
+    "changedRatio": 0.0013,
+    "pixels": 1024000
+   },
+   "onVsTerrainOnly": {
+    "meanAbs": 2.315,
+    "changedRatio": 0.0516,
+    "pixels": 1024000
+   }
+  },
+  "A": {
+   "enabled": false,
+   "active": false,
+   "cameraClipMaxZ": 1400,
+   "meshes": 0
+  },
+  "B": {
+   "landscape": {
+    "version": 1,
+    "enabled": true,
+    "active": true,
+    "config": {
+     "enabled": true,
+     "tier": "high",
+     "density": 1,
+     "terrain": true,
+     "vegetation": true,
+     "farClipM": 10000,
+     "source": "default"
+    },
+    "tier": "high",
+    "cameraClipMaxZ": 10000,
+    "terrain": {
+     "loaded": true,
+     "tier": "high",
+     "meshName": "landscape:terrain",
+     "meshCount": 6,
+     "vertexCount": 85544,
+     "triangleCount": 165670,
+     "materialCount": 1,
+     "textureCount": 1,
+     "textureUrl": "satellite-2048.jpg",
+     "textureWidth": 2048,
+     "textureHeight": 2048,
+     "textureReady": true,
+     "bounds": {
+      "xMin": -12777.28,
+      "xMax": 10945.43,
+      "zMin": -17308.87,
+      "zMax": 6306.31
+     },
+     "heightMin": 120.49,
+     "heightMax": 1532.85,
+     "zoneMeshCount": 5,
+     "zoneVertexCount": 36620,
+     "benchMeshCount": 20,
+     "benchVertexCount": 29991,
+     "benchTriangleCount": 56902,
+     "rimMeshCount": 20,
+     "visible": true,
+     "buildMs": 106.6,
+     "drawMs": 0
+    },
+    "haze": {
+     "applied": false,
+     "owner": "weather-visual",
+     "fogMode": 2,
+     "fogDensity": 0.000307,
+     "fogColor": [
+      0.638,
+      0.695,
+      0.788
+     ],
+     "restoredOnDispose": false
+    },
+    "vegetation": {
+     "version": 1,
+     "active": true,
+     "enabled": true,
+     "tier": "high",
+     "density": 1,
+     "effectiveDensity": 1,
+     "zoneCount": 8,
+     "zoneLengthM": 1235.9,
+     "s": 0,
+     "activeZone": 0,
+     "activeZones": [
+      "vz-0",
+      "vz-1"
+     ],
+     "loadedZones": [
+      "vz-0",
+      "vz-1"
+     ],
+     "loadingZones": [],
+     "failedZones": [],
+     "meshCount": 14,
+     "visibleMeshCount": 14,
+     "instanceCount": 1602,
+     "visibleInstanceCount": 1602,
+     "visibleTriangles": 47714,
+     "totalTriangles": 47714,
+     "byKind": {
+      "pine": {
+       "instances": 130,
+       "visible": 130,
+       "meshes": 2,
+       "trianglesPerInstance": 46
+      },
+      "broadleaf": {
+       "instances": 137,
+       "visible": 137,
+       "meshes": 2,
+       "trianglesPerInstance": 70
+      },
+      "cypress": {
+       "instances": 14,
+       "visible": 14,
+       "meshes": 2,
+       "trianglesPerInstance": 44
+      },
+      "shrub": {
+       "instances": 442,
+       "visible": 442,
+       "meshes": 2,
+       "trianglesPerInstance": 40
+      },
+      "grass": {
+       "instances": 762,
+       "visible": 762,
+       "meshes": 2,
+       "trianglesPerInstance": 14
+      },
+      "rock": {
+       "instances": 102,
+       "visible": 102,
+       "meshes": 2,
+       "trianglesPerInstance": 20
+      },
+      "lantern": {
+       "instances": 15,
+       "visible": 15,
+       "meshes": 2,
+       "trianglesPerInstance": 76
+      }
+     },
+     "zones": [
+      {
+       "id": "vz-0",
+       "s0": 0,
+       "s1": 1235.9,
+       "state": "loaded",
+       "active": true,
+       "meshes": 7,
+       "instances": 430,
+       "visibleInstances": 430,
+       "triangles": 12374,
+       "error": null
+      },
+      {
+       "id": "vz-1",
+       "s0": 1235.9,
+       "s1": 2471.8,
+       "state": "loaded",
+       "active": true,
+       "meshes": 7,
+       "instances": 1172,
+       "visibleInstances": 1172,
+       "triangles": 35340,
+       "error": null
+      },
+      {
+       "id": "vz-2",
+       "s0": 2471.8,
+       "s1": 3707.6,
+       "state": "idle",
+       "active": false,
+       "meshes": 0,
+       "instances": 0,
+       "visibleInstances": 0,
+       "triangles": 0,
+       "error": null
+      },
+      {
+       "id": "vz-3",
+       "s0": 3707.6,
+       "s1": 4943.5,
+       "state": "idle",
+       "active": false,
+       "meshes": 0,
+       "instances": 0,
+       "visibleInstances": 0,
+       "triangles": 0,
+       "error": null
+      },
+      {
+       "id": "vz-4",
+       "s0": 4943.5,
+       "s1": 6179.4,
+       "state": "idle",
+       "active": false,
+       "meshes": 0,
+       "instances": 0,
+       "visibleInstances": 0,
+       "triangles": 0,
+       "error": null
+      },
+      {
+       "id": "vz-5",
+       "s0": 6179.4,
+       "s1": 7415.3,
+       "state": "idle",
+       "active": false,
+       "meshes": 0,
+       "instances": 0,
+       "visibleInstances": 0,
+       "triangles": 0,
+       "error": null
+      },
+      {
+       "id": "vz-6",
+       "s0": 7415.3,
+       "s1": 8651.1,
+       "state": "idle",
+       "active": false,
+       "meshes": 0,
+       "instances": 0,
+       "visibleInstances": 0,
+       "triangles": 0,
+       "error": null
+      },
+      {
+       "id": "vz-7",
+       "s0": 8651.1,
+       "s1": 9887,
+       "state": "idle",
+       "active": false,
+       "meshes": 0,
+       "instances": 0,
+       "visibleInstances": 0,
+       "triangles": 0,
+       "error": null
+      }
+     ],
+     "loadMs": 22.7,
+     "fetchCount": 2,
+     "fetchBytes": 82527,
+     "errors": [],
+     "windowZones": 1,
+     "config": {
+      "tier": "high",
+      "density": 1,
+      "windowZones": 1,
+      "baseUrl": "./data/landscape/"
+     },
+     "ancientPines": {
+      "version": 1,
+      "schemaVersion": "taishan-ancient-pines-1",
+      "active": true,
+      "enabled": true,
+      "tier": "high",
+      "s": 0,
+      "windowM": 80,
+      "placementCount": 15,
+      "activePlacements": [],
+      "activeSpots": [],
+      "loadedAssets": [],
+      "loadingAssets": [],
+      "failedAssets": [],
+      "meshCount": 0,
+      "visibleMeshCount": 0,
+      "instances": 0,
+      "visibleInstances": 0,
+      "visibleTriangles": 0,
+      "plannedTriangles": 0,
+      "totalTriangles": 337018,
+      "trianglesByAsset": {
+       "wangren-song": 83920,
+       "wudaifu-song-a": 58754,
+       "wudaifu-song-b": 46526,
+       "duisong-song-tall": 50676,
+       "duisong-song-spread": 42632,
+       "ancient-pine": 54510
+      },
+      "loadMs": 0,
+      "fetchCount": 0,
+      "fetchBytes": 0,
+      "assetErrors": {},
+      "errors": [],
+      "exclusionCount": 15,
+      "lowPolyExcluded": {
+       "pine": 17,
+       "broadleaf": 4
+      },
+      "placements": [
+       {
+        "id": "wudafusong-south",
+        "assetId": "wudaifu-song-a",
+        "spotId": "wudafusong",
+        "role": "hero",
+        "s": 7106,
+        "label": "五大夫松·南株",
+        "active": false,
+        "x": -1609.96,
+        "z": -5740.95
+       },
+       {
+        "id": "wudafusong-north",
+        "assetId": "wudaifu-song-b",
+        "spotId": "wudafusong",
+        "role": "hero",
+        "s": 7114,
+        "label": "五大夫松·北株",
+        "active": false,
+        "x": -1611.6,
+        "z": -5750.28
+       },
+       {
+        "id": "wudafusong-old",
+        "assetId": "ancient-pine",
+        "spotId": "wudafusong",
+        "role": "companion",
+        "s": 7108,
+        "label": "五松亭古松",
+        "active": false,
+        "x": -1635.41,
+        "z": -5743.49
+       },
+       {
+        "id": "wangrensong-hero",
+        "assetId": "wangren-song",
+        "spotId": "wangrensong",
+        "role": "hero",
+        "s": 7182,
+        "label": "望人松（招手枝）",
+        "active": false,
+        "x": -1673.84,
+        "z": -5732.83
+       },
+       {
+        "id": "wangrensong-old",
+        "assetId": "ancient-pine",
+        "spotId": "wangrensong",
+        "role": "companion",
+        "s": 7158,
+        "label": "望人松道旁古松",
+        "active": false,
+        "x": -1666.41,
+        "z": -5765.59
+       },
+       {
+        "id": "duisong-tall-01",
+        "assetId": "duisong-song-tall",
+        "spotId": "duisongshan",
+        "role": "hero",
+        "s": 7709,
+        "label": "对松山·高松 1",
+        "active": false,
+        "x": -1932.83,
+        "z": -6101.69
+       },
+       {
+        "id": "duisong-spread-01",
+        "assetId": "duisong-song-spread",
+        "spotId": "duisongshan",
+        "role": "hero",
+        "s": 7713,
+        "label": "对松山·卧松 1",
+        "active": false,
+        "x": -1913.82,
+        "z": -6112.08
+       },
+       {
+        "id": "duisong-tall-02",
+        "assetId": "duisong-song-tall",
+        "spotId": "duisongshan",
+        "role": "hero",
+        "s": 7737,
+        "label": "对松山·高松 2",
+        "active": false,
+        "x": -1923.21,
+        "z": -6138.45
+       },
+       {
+        "id": "duisong-spread-02",
+        "assetId": "duisong-song-spread",
+        "spotId": "duisongshan",
+        "role": "hero",
+        "s": 7737,
+        "label": "对松山·卧松 2",
+        "active": false,
+        "x": -1944.54,
+        "z": -6122.22
+       },
+       {
+        "id": "duisong-tall-03",
+        "assetId": "duisong-song-tall",
+        "spotId": "duisongshan",
+        "role": "hero",
+        "s": 7753,
+        "label": "对松山·高松 3",
+        "active": false,
+        "x": -1932.03,
+        "z": -6154.84
+       },
+       {
+        "id": "duisong-spread-03",
+        "assetId": "duisong-song-spread",
+        "spotId": "duisongshan",
+        "role": "hero",
+        "s": 7769,
+        "label": "对松山·卧松 3",
+        "active": false,
+        "x": -1953.94,
+        "z": -6161.58
+       },
+       {
+        "id": "kuaihuosanli-pine",
+        "assetId": "duisong-song-tall",
+        "spotId": "kuaihuosanli",
+        "role": "roadside",
+        "s": 6571,
+        "label": "快活三里古松",
+        "active": false,
+        "x": -1457.43,
+        "z": -5276.66
+       },
+       {
+        "id": "zhongtianmen-pine",
+        "assetId": "duisong-song-spread",
+        "spotId": "zhongtianmen",
+        "role": "roadside",
+        "s": 6021,
+        "label": "中天门古松",
+        "active": false,
+        "x": -1445.25,
+        "z": -4903.3
+       },
+       {
+        "id": "yunbuqiao-pine",
+        "assetId": "ancient-pine",
+        "spotId": "yunbuqiao",
+        "role": "roadside",
+        "s": 7011,
+        "label": "云步桥古松",
+        "active": false,
+        "x": -1574.75,
+        "z": -5662.58
+       },
+       {
+        "id": "shibapan-pine",
+        "assetId": "ancient-pine",
+        "spotId": "shibapan",
+        "role": "roadside",
+        "s": 8098,
+        "label": "十八盘古松",
+        "active": false,
+        "x": -2137.65,
+        "z": -6406.81
+       }
+      ],
+      "assets": [
+       {
+        "id": "wangren-song",
+        "name": "望人松",
+        "ageYears": 500,
+        "heightM": 7.52,
+        "triangles": 83920,
+        "state": "idle"
+       },
+       {
+        "id": "wudaifu-song-a",
+        "name": "五大夫松·南株",
+        "ageYears": 300,
+        "heightM": 5.2,
+        "triangles": 58754,
+        "state": "idle"
+       },
+       {
+        "id": "wudaifu-song-b",
+        "name": "五大夫松·北株",
+        "ageYears": 300,
+        "heightM": 6.2,
+        "triangles": 46526,
+        "state": "idle"
+       },
+       {
+        "id": "duisong-song-tall",
+        "name": "对松山·云端高松",
+        "ageYears": 260,
+        "heightM": 11.2,
+        "triangles": 50676,
+        "state": "idle"
+       },
+       {
+        "id": "duisong-song-spread",
+        "name": "对松山·崖畔卧松",
+        "ageYears": 380,
+        "heightM": 8.4,
+        "triangles": 42632,
+        "state": "idle"
+       },
+       {
+        "id": "ancient-pine",
+        "name": "岱宗古松",
+        "ageYears": 600,
+        "heightM": 9.4,
+        "triangles": 54510,
+        "state": "idle"
+       }
+      ]
+     },
+     "ancientPineError": null
+    },
+    "visible": {
+     "terrain": true,
+     "vegetation": true
+    },
+    "buildMs": 278,
+    "error": null,
+    "errors": []
+   },
+   "scene": {
+    "total": 20,
+    "terrain": 1,
+    "terrainZones": 5,
+    "veg": 14,
+    "enabled": 20,
+    "pickable": 0,
+    "collides": 0,
+    "physicsBodies": 0,
+    "materials": [
+     "landscape:terrain-material",
+     "landscape:vegetation-material"
+    ],
+    "thinTotal": 1602,
+    "names": [
+     "landscape:terrain",
+     "landscape:terrain-zone:cz-0",
+     "landscape:terrain-zone:cz-1",
+     "landscape:terrain-zone:cz-2",
+     "landscape:terrain-zone:cz-3",
+     "landscape:terrain-zone:cz-4",
+     "landscape:veg:vz-0:pine",
+     "landscape:veg:vz-0:broadleaf",
+     "landscape:veg:vz-0:cypress",
+     "landscape:veg:vz-0:shrub",
+     "landscape:veg:vz-0:grass",
+     "landscape:veg:vz-0:rock"
+    ]
+   }
+  },
+  "walkWithVsWithoutLandscape": {
+   "with": {
+    "ok": true,
+    "endS": 8105.15,
+    "ticks": 72
+   },
+   "without": {
+    "ok": true,
+    "endS": 8105.15,
+    "ticks": 72
+   }
+  },
+  "C": {
+   "tier": "standard",
+   "terrain": {
+    "v": 78814,
+    "t": 152268,
+    "tw": 1024,
+    "url": "satellite-1024.jpg"
+   },
+   "veg": {
+    "eff": 0.65,
+    "visible": 1068,
+    "loaded": [
+     "vz-0",
+     "vz-1"
+    ]
+   },
+   "st": {
+    "s": 1683.7,
+    "y": 229.6,
+    "x": -199.7,
+    "z": -1575.5,
+    "activeZones": [
+     "vz-0",
+     "vz-1",
+     "vz-2"
+    ],
+    "loadedZones": [
+     "vz-0",
+     "vz-1",
+     "vz-2"
+    ],
+    "visibleInstances": 1810,
+    "terrainVisible": true,
+    "vegetationVisible": true
+   }
+  },
+  "D2": {
+   "tier": "standard",
+   "source": "query",
+   "count": 26,
+   "vegLoaded": [
+    "vz-0",
+    "vz-1",
+    "vz-2"
+   ]
+  },
+  "D3": {
+   "density": 0.5,
+   "eff": 0.5,
+   "visible": 817
+  },
+  "D4": {
+   "tier": "standard",
+   "haze": {
+    "applied": true,
+    "owner": "landscape-fallback",
+    "fogMode": 2,
+    "fogDensity": 0.00028,
+    "fogColor": [
+     0.66,
+     0.71,
+     0.78
+    ],
+    "restoredOnDispose": false
+   },
+   "terrain": {
+    "v": 78814,
+    "ready": true
+   },
+   "veg": [
+    "vz-0",
+    "vz-1"
+   ]
+  },
+  "contactSheet": ".tmp/pano-w9/contact-sheet.png"
+ },
+ "consoleErrors": [],
+ "pageErrors": []
+}

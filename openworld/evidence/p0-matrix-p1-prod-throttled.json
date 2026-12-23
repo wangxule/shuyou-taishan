@@ -1,0 +1,627 @@
+{
+  "generatedAt": "2026-12-19T06:30:09.642Z",
+  "throttle": "50 Mbps down / 20 Mbps up / 30 ms latency",
+  "base": "http://127.0.0.1:4181",
+  "results": [
+    {
+      "zone": "street",
+      "quality": "standard",
+      "ok": true,
+      "wallReadyMs": 1797,
+      "appReadyMs": 1550.6,
+      "locked": true,
+      "backend": "webgl2",
+      "tier": "standard",
+      "gpuAdapter": null,
+      "fallbackReason": null,
+      "stats": {
+        "zone": "street",
+        "startedAt": "2026-12-19T06:29:25.009Z",
+        "fetchMs": 118.5,
+        "glbLoadMs": 0,
+        "physicsMs": 0,
+        "totalMs": 1132.3,
+        "glbBytes": 4833184,
+        "colliderBytes": 0,
+        "glbTriangles": 45231,
+        "glbMeshes": 10,
+        "colliderBodies": 175,
+        "groundTriangles": 324,
+        "notes": [
+          "P1: street loads one spatial cell (a/b/c) at a time; next cell is warmed in the background and the old cell is disposed after 40 m hysteresis.",
+          "P1: cells are generated in scripts/build-world.mjs from the source GLB; materials/textures are cloned per cell.",
+          "P1: the hairpin chord and smooth stair ramp are now produced by scripts/build-world.mjs (not runtime patches); they remain candidate data repairs needing field validation."
+        ]
+      },
+      "keyboard": {
+        "sBefore": 1654.6,
+        "sAfter": 1656.6,
+        "movedM": 2,
+        "locked": true,
+        "yaw": 2.975934334119565
+      },
+      "perf": {
+        "renderFrames": 1153,
+        "simTicks": 584,
+        "elapsedSec": 9.75,
+        "avgFps": 118.27,
+        "p50FrameMs": 8.3,
+        "p95FrameMs": 8.5,
+        "p99FrameMs": 8.5,
+        "droppedTicks": 0,
+        "maxFrameMs": 8.6
+      },
+      "sim": {
+        "short": {
+          "ok": true,
+          "startS": 1654.6,
+          "endS": 1660.6,
+          "simulatedTicks": 180,
+          "groundedTicks": 180,
+          "ungroundedTicks": 0
+        },
+        "walk": {
+          "ok": true,
+          "reachedStopAt": true,
+          "startS": 1660.6,
+          "endS": 1896.6,
+          "requestedSeconds": 140,
+          "simulatedTicks": 5761,
+          "minY": 229.48,
+          "maxY": 242.92,
+          "groundedTicks": 5755,
+          "ungroundedTicks": 6,
+          "fallRespawns": 0,
+          "tail": [
+            {
+              "t": 93,
+              "s": 1883.6,
+              "y": 241.07,
+              "lateral": -0.03,
+              "grounded": true,
+              "speed": 2.12
+            },
+            {
+              "t": 94,
+              "s": 1887.6,
+              "y": 241.68,
+              "lateral": -0.01,
+              "grounded": true,
+              "speed": 2.12
+            },
+            {
+              "t": 95,
+              "s": 1891.6,
+              "y": 242.3,
+              "lateral": -0.01,
+              "grounded": true,
+              "speed": 2.12
+            },
+            {
+              "t": 96,
+              "s": 1895.6,
+              "y": 242.91,
+              "lateral": 0,
+              "grounded": true,
+              "speed": 2.12
+            }
+          ]
+        }
+      },
+      "streamingAfterWalk": {
+        "current": "street-c",
+        "loaded": [
+          "street-c"
+        ],
+        "pending": [],
+        "loadedBytes": 2875835,
+        "events": [
+          {
+            "t": 1132.1,
+            "kind": "load-end",
+            "cell": "street-a",
+            "s": 1654.2
+          },
+          {
+            "t": 1139,
+            "kind": "load-start",
+            "cell": "street-b",
+            "s": 1654.6
+          },
+          {
+            "t": 2436.2,
+            "kind": "load-end",
+            "cell": "street-b",
+            "s": 1654.6
+          },
+          {
+            "t": 10960.8,
+            "kind": "load-start",
+            "cell": "street-c",
+            "s": 1761.6
+          },
+          {
+            "t": 10970.3,
+            "kind": "unload",
+            "cell": "street-a",
+            "s": 1773.6
+          },
+          {
+            "t": 11006.4,
+            "kind": "ensure-wait",
+            "cell": "street-c",
+            "s": 1846.6
+          },
+          {
+            "t": 11540.7,
+            "kind": "load-end",
+            "cell": "street-c",
+            "s": 1846.6
+          },
+          {
+            "t": 11555.7,
+            "kind": "unload",
+            "cell": "street-b",
+            "s": 1886.6
+          }
+        ]
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "apiErrors": []
+    },
+    {
+      "zone": "street",
+      "quality": "high",
+      "ok": true,
+      "wallReadyMs": 1880,
+      "appReadyMs": 1642.2,
+      "locked": true,
+      "backend": "webgpu",
+      "tier": "high",
+      "gpuAdapter": "intel xe-3lpg",
+      "fallbackReason": null,
+      "stats": {
+        "zone": "street",
+        "startedAt": "2026-12-19T06:29:37.431Z",
+        "fetchMs": 120.7,
+        "glbLoadMs": 0,
+        "physicsMs": 0,
+        "totalMs": 1123.5,
+        "glbBytes": 4833184,
+        "colliderBytes": 0,
+        "glbTriangles": 45231,
+        "glbMeshes": 10,
+        "colliderBodies": 175,
+        "groundTriangles": 324,
+        "notes": [
+          "P1: street loads one spatial cell (a/b/c) at a time; next cell is warmed in the background and the old cell is disposed after 40 m hysteresis.",
+          "P1: cells are generated in scripts/build-world.mjs from the source GLB; materials/textures are cloned per cell.",
+          "P1: the hairpin chord and smooth stair ramp are now produced by scripts/build-world.mjs (not runtime patches); they remain candidate data repairs needing field validation."
+        ]
+      },
+      "keyboard": {
+        "sBefore": 1654.6,
+        "sAfter": 1656.6,
+        "movedM": 2,
+        "locked": true,
+        "yaw": 2.975934334119565
+      },
+      "perf": {
+        "renderFrames": 1137,
+        "simTicks": 581,
+        "elapsedSec": 9.77,
+        "avgFps": 116.4,
+        "p50FrameMs": 8.3,
+        "p95FrameMs": 8.5,
+        "p99FrameMs": 8.6,
+        "droppedTicks": 4,
+        "maxFrameMs": 9
+      },
+      "sim": {
+        "short": {
+          "ok": true,
+          "startS": 1654.6,
+          "endS": 1660.6,
+          "simulatedTicks": 180,
+          "groundedTicks": 180,
+          "ungroundedTicks": 0
+        },
+        "walk": {
+          "ok": true,
+          "reachedStopAt": true,
+          "startS": 1660.6,
+          "endS": 1896.6,
+          "requestedSeconds": 140,
+          "simulatedTicks": 5761,
+          "minY": 229.48,
+          "maxY": 242.92,
+          "groundedTicks": 5755,
+          "ungroundedTicks": 6,
+          "fallRespawns": 0,
+          "tail": [
+            {
+              "t": 93,
+              "s": 1883.6,
+              "y": 241.07,
+              "lateral": -0.03,
+              "grounded": true,
+              "speed": 2.12
+            },
+            {
+              "t": 94,
+              "s": 1887.6,
+              "y": 241.68,
+              "lateral": -0.01,
+              "grounded": true,
+              "speed": 2.12
+            },
+            {
+              "t": 95,
+              "s": 1891.6,
+              "y": 242.3,
+              "lateral": -0.01,
+              "grounded": true,
+              "speed": 2.12
+            },
+            {
+              "t": 96,
+              "s": 1895.6,
+              "y": 242.91,
+              "lateral": 0,
+              "grounded": true,
+              "speed": 2.12
+            }
+          ]
+        }
+      },
+      "streamingAfterWalk": {
+        "current": "street-c",
+        "loaded": [
+          "street-c"
+        ],
+        "pending": [],
+        "loadedBytes": 2875835,
+        "events": [
+          {
+            "t": 1123.3,
+            "kind": "load-end",
+            "cell": "street-a",
+            "s": 1654.2
+          },
+          {
+            "t": 1132,
+            "kind": "load-start",
+            "cell": "street-b",
+            "s": 1654.6
+          },
+          {
+            "t": 2405.5,
+            "kind": "load-end",
+            "cell": "street-b",
+            "s": 1654.6
+          },
+          {
+            "t": 11003.2,
+            "kind": "load-start",
+            "cell": "street-c",
+            "s": 1761.6
+          },
+          {
+            "t": 11016.3,
+            "kind": "unload",
+            "cell": "street-a",
+            "s": 1773.6
+          },
+          {
+            "t": 11080.8,
+            "kind": "ensure-wait",
+            "cell": "street-c",
+            "s": 1846.6
+          },
+          {
+            "t": 11605.6,
+            "kind": "load-end",
+            "cell": "street-c",
+            "s": 1846.6
+          },
+          {
+            "t": 11628.9,
+            "kind": "unload",
+            "cell": "street-b",
+            "s": 1886.6
+          }
+        ]
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "apiErrors": []
+    },
+    {
+      "zone": "stairs",
+      "quality": "standard",
+      "ok": true,
+      "wallReadyMs": 1052,
+      "appReadyMs": 818.6,
+      "locked": true,
+      "backend": "webgl2",
+      "tier": "standard",
+      "gpuAdapter": null,
+      "fallbackReason": null,
+      "stats": {
+        "zone": "stairs",
+        "startedAt": "2026-12-19T06:29:49.107Z",
+        "fetchMs": 135.8,
+        "glbLoadMs": 0,
+        "physicsMs": 0,
+        "totalMs": 434.9,
+        "glbBytes": 292380,
+        "colliderBytes": 0,
+        "glbTriangles": 9846,
+        "glbMeshes": 4,
+        "colliderBodies": 25,
+        "groundTriangles": 316,
+        "notes": [
+          "P1: stairs now streams 2 cells (corridor chunk + spatially filtered props + per-cell 3-column ramp collision).",
+          "P1: collision is generated at build time from profile non-riser rows; visual steps remain intact.",
+          "P1: rails/props still use 52 simple invisible boundary walls, not per-prop collision."
+        ]
+      },
+      "keyboard": {
+        "sBefore": 8252.62,
+        "sAfter": 8255.42,
+        "movedM": 2.8,
+        "locked": true,
+        "yaw": -2.4170258599484047
+      },
+      "perf": {
+        "renderFrames": 1132,
+        "simTicks": 569,
+        "elapsedSec": 9.5,
+        "avgFps": 119.19,
+        "p50FrameMs": 8.3,
+        "p95FrameMs": 8.5,
+        "p99FrameMs": 8.6,
+        "droppedTicks": 0,
+        "maxFrameMs": 8.8
+      },
+      "sim": {
+        "short": {
+          "ok": true,
+          "startS": 8252.62,
+          "endS": 8258.77,
+          "simulatedTicks": 180,
+          "groundedTicks": 180,
+          "ungroundedTicks": 0
+        },
+        "walk": {
+          "ok": true,
+          "reachedStopAt": true,
+          "startS": 8258.77,
+          "endS": 8340.43,
+          "requestedSeconds": 65,
+          "simulatedTicks": 2316,
+          "minY": 1176.69,
+          "maxY": 1202.12,
+          "groundedTicks": 2283,
+          "ungroundedTicks": 33,
+          "fallRespawns": 0,
+          "tail": [
+            {
+              "t": 35,
+              "s": 8332.6,
+              "y": 1199.77,
+              "lateral": 0.02,
+              "grounded": true,
+              "speed": 2.1
+            },
+            {
+              "t": 36,
+              "s": 8334.83,
+              "y": 1200.42,
+              "lateral": 0.02,
+              "grounded": true,
+              "speed": 2.09
+            },
+            {
+              "t": 37,
+              "s": 8337.07,
+              "y": 1201.07,
+              "lateral": 0.01,
+              "grounded": true,
+              "speed": 2.11
+            },
+            {
+              "t": 38,
+              "s": 8338.75,
+              "y": 1201.72,
+              "lateral": 0.01,
+              "grounded": true,
+              "speed": 2.08
+            }
+          ]
+        }
+      },
+      "streamingAfterWalk": {
+        "current": "stairs-b",
+        "loaded": [
+          "stairs-b"
+        ],
+        "pending": [],
+        "loadedBytes": 312860,
+        "events": [
+          {
+            "t": 434.4,
+            "kind": "load-end",
+            "cell": "stairs-a",
+            "s": 8252.2
+          },
+          {
+            "t": 442.4,
+            "kind": "load-start",
+            "cell": "stairs-b",
+            "s": 8252.6
+          },
+          {
+            "t": 782.6,
+            "kind": "load-end",
+            "cell": "stairs-b",
+            "s": 8252.6
+          },
+          {
+            "t": 9984.8,
+            "kind": "unload",
+            "cell": "stairs-a",
+            "s": 8308
+          }
+        ]
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "apiErrors": []
+    },
+    {
+      "zone": "stairs",
+      "quality": "high",
+      "ok": true,
+      "wallReadyMs": 1208,
+      "appReadyMs": 973.2,
+      "locked": true,
+      "backend": "webgpu",
+      "tier": "high",
+      "gpuAdapter": "intel xe-3lpg",
+      "fallbackReason": null,
+      "stats": {
+        "zone": "stairs",
+        "startedAt": "2026-12-19T06:29:59.996Z",
+        "fetchMs": 138.9,
+        "glbLoadMs": 0,
+        "physicsMs": 0,
+        "totalMs": 438.9,
+        "glbBytes": 292380,
+        "colliderBytes": 0,
+        "glbTriangles": 9846,
+        "glbMeshes": 4,
+        "colliderBodies": 25,
+        "groundTriangles": 316,
+        "notes": [
+          "P1: stairs now streams 2 cells (corridor chunk + spatially filtered props + per-cell 3-column ramp collision).",
+          "P1: collision is generated at build time from profile non-riser rows; visual steps remain intact.",
+          "P1: rails/props still use 52 simple invisible boundary walls, not per-prop collision."
+        ]
+      },
+      "keyboard": {
+        "sBefore": 8252.62,
+        "sAfter": 8255.42,
+        "movedM": 2.8,
+        "locked": true,
+        "yaw": -2.4170258599484047
+      },
+      "perf": {
+        "renderFrames": 1115,
+        "simTicks": 567,
+        "elapsedSec": 9.48,
+        "avgFps": 117.67,
+        "p50FrameMs": 8.3,
+        "p95FrameMs": 8.5,
+        "p99FrameMs": 8.6,
+        "droppedTicks": 1,
+        "maxFrameMs": 9.5
+      },
+      "sim": {
+        "short": {
+          "ok": true,
+          "startS": 8252.62,
+          "endS": 8258.77,
+          "simulatedTicks": 180,
+          "groundedTicks": 180,
+          "ungroundedTicks": 0
+        },
+        "walk": {
+          "ok": true,
+          "reachedStopAt": true,
+          "startS": 8258.77,
+          "endS": 8340.43,
+          "requestedSeconds": 65,
+          "simulatedTicks": 2316,
+          "minY": 1176.69,
+          "maxY": 1202.12,
+          "groundedTicks": 2283,
+          "ungroundedTicks": 33,
+          "fallRespawns": 0,
+          "tail": [
+            {
+              "t": 35,
+              "s": 8332.6,
+              "y": 1199.77,
+              "lateral": 0.02,
+              "grounded": true,
+              "speed": 2.1
+            },
+            {
+              "t": 36,
+              "s": 8334.83,
+              "y": 1200.42,
+              "lateral": 0.02,
+              "grounded": true,
+              "speed": 2.09
+            },
+            {
+              "t": 37,
+              "s": 8337.07,
+              "y": 1201.07,
+              "lateral": 0.01,
+              "grounded": true,
+              "speed": 2.11
+            },
+            {
+              "t": 38,
+              "s": 8338.75,
+              "y": 1201.72,
+              "lateral": 0.01,
+              "grounded": true,
+              "speed": 2.08
+            }
+          ]
+        }
+      },
+      "streamingAfterWalk": {
+        "current": "stairs-b",
+        "loaded": [
+          "stairs-b"
+        ],
+        "pending": [],
+        "loadedBytes": 312860,
+        "events": [
+          {
+            "t": 438.5,
+            "kind": "load-end",
+            "cell": "stairs-a",
+            "s": 8252.2
+          },
+          {
+            "t": 446.7,
+            "kind": "load-start",
+            "cell": "stairs-b",
+            "s": 8252.6
+          },
+          {
+            "t": 764.6,
+            "kind": "load-end",
+            "cell": "stairs-b",
+            "s": 8252.6
+          },
+          {
+            "t": 9966.6,
+            "kind": "unload",
+            "cell": "stairs-a",
+            "s": 8308
+          }
+        ]
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "apiErrors": []
+    }
+  ]
+}

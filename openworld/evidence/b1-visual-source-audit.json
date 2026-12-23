@@ -1,0 +1,610 @@
+{
+  "schemaVersion": "b1-visual-source-audit-1",
+  "generatedAt": "2026-12-20T14:06:50.497Z",
+  "generator": "scripts/audit-visual-source.mjs",
+  "ok": true,
+  "verdict": "PASS",
+  "summary": {
+    "checks": 10,
+    "passed": 10,
+    "failed": 0
+  },
+  "snapshot": {
+    "fullProfileSha256": "2d09eb0687e58b2852094e019bc75d2ceb8249b6efb78133c71b9dc5a497c143",
+    "fullProfileBytes": 1720291,
+    "fullProfileRows": 13042,
+    "sMax": 9887.018595794769,
+    "worldV2Sha256": "c214814abe65aaa734c130c483e2de5c9e20e7a69167157298b67a3fed3cbdb8",
+    "worldV2ContentHash": "7e4c5242ed684f3a",
+    "worldV2ContentHashRecomputed": "7e4c5242ed684f3a",
+    "worldV2GeneratedAt": "2026-12-20T12:48:10.790Z",
+    "manifestSha256": "4700ff820b740d491bde8357f26e33c3d6410be19d7c755bd73eba2a03bed100",
+    "manifestBytes": 49723,
+    "generatorSha256": "82576a75e004192222a6dabcd41006689f598b8abd3d62fb0cb4f502a5b7d286",
+    "auditScriptSha256": "b35d0420ca0d72ce4ddb97cb4bc8936ba109ade667109df445531174c6fa9107",
+    "probeScriptSha256": "9df0edf61e3ba6b4337121272edd853515a71bcb1f2fcf448e31a29cf55c7e77",
+    "shotsSha256": "69561e52e3e4d57c1a37755f3bcda204b907567dc5ebfa99708df6a725d939ab"
+  },
+  "checks": [
+    {
+      "id": "V1",
+      "title": "paving baseline (48 active chunks + chunk 0 suppressed) matches generated/full-visual manifest; 17 W16 cells (full-041..057) match w16StairsVisual manifest + provenance; artSet",
+      "pass": true,
+      "detail": "48/48 paving records + manifest chunks correspond (chunk 0 courtyard suppressed); artSet b1-full-visual-source; 17 W16 cells = w16-man18-arc (15 man18arc + 2 hybrid man18+paving trim) / w16 manifest bound.",
+      "data": {
+        "problems": [],
+        "w16Problems": [],
+        "manifestChunks": 66,
+        "artSet": "b1-full-visual-source+w16-man18-arc",
+        "suppressedChunks": [
+          "paving-000"
+        ],
+        "cutRow": 258,
+        "pavingActiveChunks": 48,
+        "w16Cells": 17
+      }
+    },
+    {
+      "id": "V2",
+      "title": "per-vertex POSITION recompute from full-profile (13-col sweep) over the paving baseline subset (122603 vertices; W16 cells in separate w16 audit)",
+      "pass": true,
+      "detail": "122603/122603 paving vertices recomputed; max |GLB - expected| = 2.441e-4 m (tol 0.001 m).",
+      "data": {
+        "compared": 122603,
+        "expected": 122603,
+        "maxPosErr": 0.0002440625003146124,
+        "maxPosErrAt": {
+          "cell": "full-027",
+          "row": 5598,
+          "col": 7,
+          "axis": 2,
+          "glb": -4423.6181640625,
+          "expected": -4423.61792
+        }
+      }
+    },
+    {
+      "id": "V3",
+      "title": "UV (u=lat/4, v=s/4 arc), area-weighted normals, vertex colour recompute",
+      "pass": true,
+      "detail": "UV maxErr 1.22e-4 (float32 ULP, relative 5.83e-8, 0 outside ULP-aware tol); normal maxErr 2.98e-8, unit-len maxDev 4.33e-8 (0 bad); colour maxErr 2.98e-8.",
+      "data": {
+        "maxUvErr": 0.00012205977554913261,
+        "maxUvRel": 5.8335498488302615e-8,
+        "uvBad": 0,
+        "maxNormalErr": 2.9802092460506913e-8,
+        "maxUnitDev": 4.325306779406901e-8,
+        "badUnit": 0,
+        "maxColErr": 2.9802075030005426e-8
+      }
+    },
+    {
+      "id": "V4",
+      "title": "vertex/triangle counts, index range and v3 index order (a,c,b)/(b,c,d) for the paving subset",
+      "pass": true,
+      "detail": "total 122603 verts / 225192 tris (48 paving chunks; W16 17 cells excluded -> w16 audit); index range [0,2612]; index-order mismatches 0; 39 x 2613/4800 + 1859/3408 (chunk1) + 7 x 2613/4800 + 546/984 (last) + 1 suppressed chunk.",
+      "data": {
+        "totalVerts": 122603,
+        "totalTris": 225192,
+        "minIndex": 0,
+        "maxIndex": 2612,
+        "idxMismatch": 0,
+        "problems": []
+      }
+    },
+    {
+      "id": "V5",
+      "title": "inter-chunk seams (paving subset): last row of chunk c === first row of chunk c+1 (pos/normal/uv/colour bit-identical); W16-stair boundary seams covered by w16 audit",
+      "pass": true,
+      "detail": "46 boundaries (paving; W16 gap skipped): 0 component mismatches, max gap 0 m.",
+      "data": {
+        "boundaries": 46,
+        "seamMismatch": 0,
+        "seamMaxGap": 0,
+        "problems": []
+      }
+    },
+    {
+      "id": "V6",
+      "title": "hash binding: profile / world / manifest / provenance / generator sha256",
+      "pass": true,
+      "detail": "full-profile 2d09eb0687e58b28...; world c214814abe65aaa7...; manifest 4700ff820b740d49...; generator 82576a75e0041922...; per-cell provenance sourceSha mismatch 0.",
+      "data": {
+        "fullProfileSha256": "2d09eb0687e58b2852094e019bc75d2ceb8249b6efb78133c71b9dc5a497c143",
+        "worldV2Sha256": "c214814abe65aaa734c130c483e2de5c9e20e7a69167157298b67a3fed3cbdb8",
+        "manifestSha256": "4700ff820b740d491bde8357f26e33c3d6410be19d7c755bd73eba2a03bed100",
+        "generatorSha256": "82576a75e004192222a6dabcd41006689f598b8abd3d62fb0cb4f502a5b7d286",
+        "auditScriptSha256": "b35d0420ca0d72ce4ddb97cb4bc8936ba109ade667109df445531174c6fa9107",
+        "probeScriptSha256": "9df0edf61e3ba6b4337121272edd853515a71bcb1f2fcf448e31a29cf55c7e77",
+        "shotsSha256": "69561e52e3e4d57c1a37755f3bcda204b907567dc5ebfa99708df6a725d939ab",
+        "provenanceMismatch": 0,
+        "contentHashRecomputed": "7e4c5242ed684f3a"
+      }
+    },
+    {
+      "id": "V7",
+      "title": "visual-GLB topmost re-scan: walkable-band topmost (same footprint as 3-col collision ribbon) 0 flagged / 0 noSurface / 0 zones; whole-13-col auxiliary scan disclosed separately",
+      "pass": true,
+      "detail": "band: 75064 tris, 46925 samples, flagged 0 (high 0, low 0, noSurface 0), zones 0, excess [-0.0002, 0.0036] m. | FULL 13-col auxiliary: flagged 4 (high 4, low 0, noSurface 0), zones 1, sameLeg high/low 0/0, crossLeg high 4 (culprit rows 12340,12341,12342).",
+      "data": {
+        "primary": "walkable-band(core cols 4..8)",
+        "band": {
+          "triangles": 75064,
+          "samples": 46925,
+          "flaggedPoints": 0,
+          "high": 0,
+          "low": 0,
+          "noSurface": 0,
+          "zones": 0,
+          "maxExcessM": 0.003595,
+          "minExcessM": -0.000164,
+          "maxExcessAt": {
+            "row": 7642,
+            "s": 7300.2,
+            "lat": 0.75,
+            "expectedY": 995.361,
+            "topY": 995.365
+          },
+          "minExcessAt": {
+            "row": 5923,
+            "s": 5691,
+            "lat": 0,
+            "expectedY": 719.542,
+            "topY": 719.542
+          }
+        },
+        "fullSurface": {
+          "triangles": 225192,
+          "samples": 46925,
+          "flaggedPoints": 4,
+          "high": 4,
+          "low": 0,
+          "noSurface": 0,
+          "zones": 1,
+          "maxExcessM": 4.4438,
+          "minExcessM": -0.000164,
+          "sameLegHigh": 0,
+          "sameLegLow": 0,
+          "crossLegHigh": 4
+        },
+        "fullSurfaceFlagged": [
+          {
+            "s": 9116.6,
+            "row": 12230,
+            "lat": 0.75,
+            "expectedY": 1473.57,
+            "topY": 1478.02,
+            "excessM": 4.44,
+            "culprit": {
+              "cell": "full-061",
+              "localTri": 3407,
+              "rows": [
+                12341,
+                12342,
+                12342
+              ],
+              "cols": [
+                12,
+                11,
+                12
+              ],
+              "s": 9227.7,
+              "deltaS": 111.1,
+              "sameLeg": false,
+              "coreCols": false
+            },
+            "sameLeg": false
+          },
+          {
+            "s": 9117.6,
+            "row": 12231,
+            "lat": 0.75,
+            "expectedY": 1473.76,
+            "topY": 1478.02,
+            "excessM": 4.26,
+            "culprit": {
+              "cell": "full-061",
+              "localTri": 3406,
+              "rows": [
+                12341,
+                12342,
+                12341
+              ],
+              "cols": [
+                11,
+                11,
+                12
+              ],
+              "s": 9227.7,
+              "deltaS": 110.1,
+              "sameLeg": false,
+              "coreCols": false
+            },
+            "sameLeg": false
+          },
+          {
+            "s": 9118.6,
+            "row": 12232,
+            "lat": 0.75,
+            "expectedY": 1473.95,
+            "topY": 1478.03,
+            "excessM": 4.07,
+            "culprit": {
+              "cell": "full-061",
+              "localTri": 3383,
+              "rows": [
+                12340,
+                12341,
+                12341
+              ],
+              "cols": [
+                12,
+                11,
+                12
+              ],
+              "s": 9226.7,
+              "deltaS": 108.1,
+              "sameLeg": false,
+              "coreCols": false
+            },
+            "sameLeg": false
+          },
+          {
+            "s": 9119.6,
+            "row": 12233,
+            "lat": 0.75,
+            "expectedY": 1474.14,
+            "topY": 1478.04,
+            "excessM": 3.9,
+            "culprit": {
+              "cell": "full-061",
+              "localTri": 3383,
+              "rows": [
+                12340,
+                12341,
+                12341
+              ],
+              "cols": [
+                12,
+                11,
+                12
+              ],
+              "s": 9226.7,
+              "deltaS": 107.1,
+              "sameLeg": false,
+              "coreCols": false
+            },
+            "sameLeg": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "V8",
+      "title": "cell.s boundary labels vs row arcRange; courtyard cut exception: chunk 1 visual starts at cutRow (s>=courtyardSMax) while cell.s[0] stays 219.22",
+      "pass": true,
+      "detail": "max |A.s[rowRange] - cell.s[boundary]| = 0.0457 m at full-049 (tol 0.05 m); cut boundary delta 65.08 m (chunk1 r0=258 s=284.30 >= courtyardSMax 284); cells >1e-4: 17; over-tolerance: 0; contiguity violations 0; sMin/sMax match true. cell.s was NOT changed.",
+      "data": {
+        "maxBoundaryDeltaM": 0.04565934198035393,
+        "maxBoundaryCell": "full-049",
+        "cutBoundaryDeltaM": 65.07867365788721,
+        "cutRow": 258,
+        "cutS": 284,
+        "overTolerance": 0,
+        "cellsOver1e4": 17,
+        "contiguityBad": 0,
+        "sMinOk": true,
+        "sMaxOk": true,
+        "toleranceM": 0.05
+      }
+    },
+    {
+      "id": "V9",
+      "title": "world.v2 wiring: 65/66 cells have no allpaving URL (full-000 courtyard cut: visual null); sourceIds/sources/visualSource bound",
+      "pass": true,
+      "detail": "65/66 cells point at generated/full-visual (full-000 courtyard cut: visual null); sourceIds = corridor-profile, corridor-manifest, b1-decision-ledger, v4-textures-manifest, b1-full-visual-manifest, w16-man18-arc-manifest; world.sources has b1-full-visual-manifest (sha/bytes match); world.v4.full.artSet b1-full-visual-source.",
+      "data": {
+        "sourceIds": [
+          "corridor-profile",
+          "corridor-manifest",
+          "b1-decision-ledger",
+          "v4-textures-manifest",
+          "b1-full-visual-manifest",
+          "w16-man18-arc-manifest"
+        ],
+        "allpavingRefs": 0,
+        "problems": []
+      }
+    },
+    {
+      "id": "V10",
+      "title": "endpoint / apex screenshots evidence bound to this snapshot (probe-full-visual.mjs)",
+      "pass": true,
+      "detail": "20 shots, 0 console/page/request errors, all files+sha bound; every shot streaming.loaded >= 1.",
+      "data": {
+        "exists": true,
+        "shotCount": 20,
+        "errors": {
+          "consoleErrors": [],
+          "pageErrors": [],
+          "requestFailed": []
+        }
+      }
+    }
+  ],
+  "counts": {
+    "cells": 66,
+    "visualCells": 48,
+    "suppressedChunks": 1,
+    "verts": 122603,
+    "tris": 225192,
+    "bytes": 11149136,
+    "manifestChunks": 66
+  },
+  "recompute": {
+    "position": {
+      "compared": 122603,
+      "maxPosErr": 0.0002440625003146124,
+      "maxPosErrAt": {
+        "cell": "full-027",
+        "row": 5598,
+        "col": 7,
+        "axis": 2,
+        "glb": -4423.6181640625,
+        "expected": -4423.61792
+      }
+    },
+    "uv": {
+      "maxUvErr": 0.00012205977554913261,
+      "maxUvRel": 5.8335498488302615e-8,
+      "uvBad": 0
+    },
+    "normal": {
+      "maxNormalErr": 2.9802092460506913e-8,
+      "maxUnitDev": 4.325306779406901e-8,
+      "badUnit": 0
+    },
+    "colour": {
+      "maxColErr": 2.9802075030005426e-8
+    },
+    "index": {
+      "minIndex": 0,
+      "maxIndex": 2612,
+      "idxMismatch": 0
+    }
+  },
+  "seam": {
+    "boundaries": 47,
+    "seamMismatch": 0,
+    "seamMaxGap": 0
+  },
+  "boundaryLabels": {
+    "maxBoundaryDeltaM": 0.04565934198035393,
+    "maxBoundaryCell": "full-049",
+    "toleranceM": 0.05,
+    "overTolerance": 0,
+    "cellsOver1e4": 17,
+    "contiguityBad": 0,
+    "sMinOk": true,
+    "sMaxOk": true
+  },
+  "visualTopmost": {
+    "method": "point-in-triangle topmost over the paving baseline GLBs (48 active chunks; W16 man18-arc cells 041-057 excluded -> w16 audit); 6 m grid; probes [-0.75,-0.32,0,0.32,0.75]; expected = A.y[i] + dyAt(lat,[-2.3,0,2.3],[0,0.035,0]); flag |excess| > 0.35 m",
+    "source": "generated/full-visual/paving-*.glb (paving subset; W16 = v4/corridor/man18arc_*.glb -> evidence/pano-w16/w16-stairs-visual-audit.json)",
+    "scope": "PRIMARY = walkable band (core columns 4..8, lats -2.3..2.3) = same footprint as the 3-column collision ribbon used by audit-after-bypass.mjs. fullSurface = auxiliary whole 13-column scan (disclosure only).",
+    "probes": [
+      -0.75,
+      -0.32,
+      0,
+      0.32,
+      0.75
+    ],
+    "rows": 13042,
+    "sMax": 9887.018595794769,
+    "samples": 46925,
+    "triangleFilter": "core columns 4..8 (lats -2.3..2.3), same width as the 3-column collision ribbon",
+    "triangles": 75064,
+    "thresholdM": 0.35,
+    "flaggedPoints": 0,
+    "high": 0,
+    "low": 0,
+    "noSurface": 0,
+    "zones": [],
+    "flagged": [],
+    "highPoints": [],
+    "lowPoints": [],
+    "maxExcessM": 0.003595,
+    "minExcessM": -0.000164,
+    "maxExcessAt": {
+      "row": 7642,
+      "s": 7300.2,
+      "lat": 0.75,
+      "expectedY": 995.361,
+      "topY": 995.365
+    },
+    "minExcessAt": {
+      "row": 5923,
+      "s": 5691,
+      "lat": 0,
+      "expectedY": 719.542,
+      "topY": 719.542
+    },
+    "tolerance": {
+      "bboxEpsM": 0.002,
+      "baryEps": 0.002,
+      "note": "Float32 GLB boundary rows: probe point may sit ~1e-4 m outside an edge; tolerance keeps the first/last boundary rows covered without hiding real holes."
+    },
+    "fullSurface": {
+      "triangleFilter": "all 13 columns (whole visual surface)",
+      "triangles": 225192,
+      "samples": 46925,
+      "flaggedPoints": 4,
+      "high": 4,
+      "low": 0,
+      "noSurface": 0,
+      "zones": [
+        {
+          "s0": 9116.6,
+          "s1": 9119.6,
+          "rows": 4,
+          "maxExcessM": 4.44,
+          "minExcessM": 0,
+          "minLat": 0.75,
+          "maxLat": 0.75
+        }
+      ],
+      "flagged": [
+        {
+          "s": 9116.6,
+          "row": 12230,
+          "lat": 0.75,
+          "expectedY": 1473.57,
+          "topY": 1478.02,
+          "excessM": 4.44,
+          "culprit": {
+            "cell": "full-061",
+            "localTri": 3407,
+            "rows": [
+              12341,
+              12342,
+              12342
+            ],
+            "cols": [
+              12,
+              11,
+              12
+            ],
+            "s": 9227.7,
+            "deltaS": 111.1,
+            "sameLeg": false,
+            "coreCols": false
+          },
+          "sameLeg": false
+        },
+        {
+          "s": 9117.6,
+          "row": 12231,
+          "lat": 0.75,
+          "expectedY": 1473.76,
+          "topY": 1478.02,
+          "excessM": 4.26,
+          "culprit": {
+            "cell": "full-061",
+            "localTri": 3406,
+            "rows": [
+              12341,
+              12342,
+              12341
+            ],
+            "cols": [
+              11,
+              11,
+              12
+            ],
+            "s": 9227.7,
+            "deltaS": 110.1,
+            "sameLeg": false,
+            "coreCols": false
+          },
+          "sameLeg": false
+        },
+        {
+          "s": 9118.6,
+          "row": 12232,
+          "lat": 0.75,
+          "expectedY": 1473.95,
+          "topY": 1478.03,
+          "excessM": 4.07,
+          "culprit": {
+            "cell": "full-061",
+            "localTri": 3383,
+            "rows": [
+              12340,
+              12341,
+              12341
+            ],
+            "cols": [
+              12,
+              11,
+              12
+            ],
+            "s": 9226.7,
+            "deltaS": 108.1,
+            "sameLeg": false,
+            "coreCols": false
+          },
+          "sameLeg": false
+        },
+        {
+          "s": 9119.6,
+          "row": 12233,
+          "lat": 0.75,
+          "expectedY": 1474.14,
+          "topY": 1478.04,
+          "excessM": 3.9,
+          "culprit": {
+            "cell": "full-061",
+            "localTri": 3383,
+            "rows": [
+              12340,
+              12341,
+              12341
+            ],
+            "cols": [
+              12,
+              11,
+              12
+            ],
+            "s": 9226.7,
+            "deltaS": 107.1,
+            "sameLeg": false,
+            "coreCols": false
+          },
+          "sameLeg": false
+        }
+      ],
+      "maxExcessM": 4.4438,
+      "minExcessM": -0.000164,
+      "maxExcessAt": {
+        "row": 12230,
+        "s": 9116.6,
+        "lat": 0.75,
+        "expectedY": 1473.572,
+        "topY": 1478.016
+      },
+      "minExcessAt": {
+        "row": 5923,
+        "s": 5691,
+        "lat": 0,
+        "expectedY": 719.542,
+        "topY": 719.542
+      },
+      "attribution": {
+        "sameLegHigh": 0,
+        "sameLegLow": 0,
+        "crossLegHigh": 4,
+        "noneSameLeg": true,
+        "note": "Auxiliary full 13-col surface scan (DISCLOSURE ONLY, not the clearance pass criterion): if any high/low points exist see flagged[].culprit for row/col/sameLeg attribution. Cross-leg flag = topmost triangle comes from another leg of the route (|deltaS| > 5 m); e.g. shoulder columns 11-12 of rows 12341-12342 (s ~9208.7) overhang rows 12229-12233 (s 9096.6-9100.6). Centerline separation 6.18 m > G2 near threshold 4.6 m; not a walkable-band clearance failure."
+      }
+    },
+    "collisionRibbonBaselineNote": "audit-after-bypass.mjs (3-col collision ribbon, same 5 probes, same threshold): 0 flagged / 0 zones.",
+    "scanMs": 388
+  },
+  "screenshots": {
+    "path": "evidence/b1-visual-source-shots.json",
+    "sha256": "69561e52e3e4d57c1a37755f3bcda204b907567dc5ebfa99708df6a725d939ab",
+    "shotCount": 20,
+    "errors": {
+      "consoleErrors": [],
+      "pageErrors": [],
+      "requestFailed": []
+    },
+    "binding": {
+      "worldContentHash": "7e4c5242ed684f3a",
+      "worldV2Sha256": "c214814abe65aaa734c130c483e2de5c9e20e7a69167157298b67a3fed3cbdb8",
+      "fullProfileSha256": "2d09eb0687e58b2852094e019bc75d2ceb8249b6efb78133c71b9dc5a497c143",
+      "manifestSha256": "4700ff820b740d491bde8357f26e33c3d6410be19d7c755bd73eba2a03bed100",
+      "generatorSha256": "82576a75e004192222a6dabcd41006689f598b8abd3d62fb0cb4f502a5b7d286"
+    }
+  }
+}

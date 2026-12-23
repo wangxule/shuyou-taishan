@@ -1,0 +1,246 @@
+{
+  "generatedAt": "2026-12-20T03:19:51.457Z",
+  "task": "task-87",
+  "name": "f-save-ui",
+  "status": "complete",
+  "appTsSha256": "37729d2ea7c5dc46293fec9d0c84eca250d713b9b02923e1252db58dc4acb648",
+  "unit": {
+    "total": 799,
+    "pass": 799,
+    "fail": 0,
+    "baseline": 781,
+    "added": 18,
+    "log": "evidence/f-save-ui-unit.log"
+  },
+  "typecheck": {
+    "exitCode": 0,
+    "log": "evidence/f-save-ui-typecheck.log"
+  },
+  "e2e": {
+    "ok": true,
+    "total": 89,
+    "pass": 89,
+    "fail": 0,
+    "generatedAt": "2026-12-20T03:18:32.379Z",
+    "file": "evidence/f-save-ui-e2e.json"
+  },
+  "regression": {
+    "eSave": {
+      "file": "evidence/f-save-ui-regression-e-save.json",
+      "total": 32,
+      "pass": 32,
+      "fail": 0,
+      "ok": true
+    },
+    "eNpc": {
+      "file": "evidence/f-save-ui-regression-e-npc.json",
+      "total": 72,
+      "pass": 72,
+      "fail": 0,
+      "ok": true
+    },
+    "cSlice": {
+      "file": "evidence/f-save-ui-regression-c-slice.json",
+      "total": 308,
+      "pass": 308,
+      "fail": 0,
+      "ok": true
+    },
+    "dMainline": {
+      "file": "evidence/f-save-ui-regression-d-mainline.json",
+      "total": 450,
+      "pass": 450,
+      "fail": 0,
+      "ok": true
+    }
+  },
+  "b1": {
+    "before": {
+      "verdict": "FAIL",
+      "total": 29,
+      "pass": 28,
+      "fail": 1,
+      "failing": [
+        "evidence.snapshotChain"
+      ],
+      "report": "evidence/b1-gate-report.s13-fsaveui-preamend-archive.json"
+    },
+    "after": {
+      "verdict": "PASS",
+      "total": 29,
+      "pass": 29,
+      "fail": 0,
+      "notDone": 0,
+      "blockers": 0,
+      "report": "evidence/b1-gate-report.json"
+    },
+    "ledger": "evidence/b1-arc-reparam.json",
+    "ledgerSha256": "25462553892e41d443f30aed0270739bcffa56bace373a343e17ae6afef1722d",
+    "gateReportSha256": "413860eddbbdeb43596f3110c17355853d519305ed1b8157038758649733f238",
+    "oldAppTsSha256": "b96b2f34cd478e99df5396af07a3af6ef682fcea4672149cd4fa8979d781ad86",
+    "newAppTsSha256": "37729d2ea7c5dc46293fec9d0c84eca250d713b9b02923e1252db58dc4acb648",
+    "archive": {
+      "ledger": "evidence/b1-arc-reparam.s13-fsaveui-archive.json",
+      "gateReport": "evidence/b1-gate-report.s13-fsaveui-archive.json",
+      "preAmendGate": "evidence/b1-gate-report.s13-fsaveui-preamend-archive.json"
+    },
+    "note": "app.ts-only hash re-bind; no B1 world/walk evidence re-run or new claim; C/D/B/E gates not re-audited."
+  },
+  "changedFiles": [
+    "src/ui/saveManager.ts",
+    "src/ui/settingsPanel.ts",
+    "src/game/app.ts",
+    "package.json",
+    "tests/unit/saveManager.test.mjs",
+    "tests/f-save-ui-e2e.mjs",
+    "docs/plans/F-save-ui.md",
+    "evidence/b1-arc-reparam.json",
+    "evidence/b1-gate-report.json",
+    "test-results/b1-gate-report.json"
+  ],
+  "files": {
+    "src/game/app.ts": {
+      "path": "src/game/app.ts",
+      "sha256": "37729d2ea7c5dc46293fec9d0c84eca250d713b9b02923e1252db58dc4acb648",
+      "bytes": 127170
+    },
+    "src/ui/saveManager.ts": {
+      "path": "src/ui/saveManager.ts",
+      "sha256": "d13b5ec0bb30cf4aea331850861a53b842f75c2533f55dfc5d5064bcdd1248e2",
+      "bytes": 39716
+    },
+    "src/ui/settingsPanel.ts": {
+      "path": "src/ui/settingsPanel.ts",
+      "sha256": "2d81caa80a98c4a4083404173f7494d4fce8a743f9a8e561f530acf36c9f3dd8",
+      "bytes": 29813
+    },
+    "package.json": {
+      "path": "package.json",
+      "sha256": "25fe9a31374b7e7cef298b15d2a7e7c112540f02e895e3053dd05198103fec65",
+      "bytes": 5369
+    },
+    "docs/plans/F-save-ui.md": {
+      "path": "docs/plans/F-save-ui.md",
+      "sha256": "23fddab766c851e7a5949aabba2e8814efec0e024be80f52b044349a4ae8c237",
+      "bytes": 24497
+    },
+    "tests/unit/saveManager.test.mjs": {
+      "path": "tests/unit/saveManager.test.mjs",
+      "sha256": "84226f0f44c3f0c40f72991a8f9255a0c4cf166bb637b122e82cd550c1d75f21",
+      "bytes": 20751
+    },
+    "tests/f-save-ui-e2e.mjs": {
+      "path": "tests/f-save-ui-e2e.mjs",
+      "sha256": "5d524fd1d02d14d427003dd649a910e0dc97c0a1046131f680398ea31b6f74be",
+      "bytes": 36251
+    },
+    "evidence/f-save-ui-e2e.json": {
+      "path": "evidence/f-save-ui-e2e.json",
+      "sha256": "4df91b7a8b74201fb582b8a4e297201dcbdd4acb077c351467e704ebef761c64",
+      "bytes": 14381
+    },
+    "evidence/f-save-ui-e2e.log": {
+      "path": "evidence/f-save-ui-e2e.log",
+      "sha256": "1912fa41f44d8efd576d3117b52a729c9fd972e3956e45d06447a412bfa520b0",
+      "bytes": 6266
+    },
+    "evidence/f-save-ui-unit.log": {
+      "path": "evidence/f-save-ui-unit.log",
+      "sha256": "fa4822765cb26d62224bd2712684c6f666120fc41ffd2e3a80e3376d1c3eca31",
+      "bytes": 79194
+    },
+    "evidence/f-save-ui-typecheck.log": {
+      "path": "evidence/f-save-ui-typecheck.log",
+      "sha256": "f3e9f84641b80df0b0fcf62fe976754276b0df560d021f8f93b9f5e872c0f63a",
+      "bytes": 183
+    },
+    "evidence/f-save-ui-b1-gate.log": {
+      "path": "evidence/f-save-ui-b1-gate.log",
+      "sha256": "2db8be30edc21b4e3ba12a638d5db1fe01970b8fe09899227ba99dbc990b2f5d",
+      "bytes": 9533
+    },
+    "evidence/f-save-ui-export-sample.json": {
+      "path": "evidence/f-save-ui-export-sample.json",
+      "sha256": "30242663841c4b77b0164eed1b7048c89e5ec32a6aa72397be45fb6a5cbfb5c5",
+      "bytes": 3081
+    },
+    "evidence/f-save-ui-panel.png": {
+      "path": "evidence/f-save-ui-panel.png",
+      "sha256": "8dfc21d31b633c420cb627b9fd4f537dedd35aa93c39a1c7ba37f608a59f55c3",
+      "bytes": 150769
+    },
+    "evidence/f-save-ui-import-errors.png": {
+      "path": "evidence/f-save-ui-import-errors.png",
+      "sha256": "dbeeab3af648183b0007e0a8df8e32b718a24685b479e0a61f801e484704e149",
+      "bytes": 148052
+    },
+    "evidence/f-save-ui-backups.png": {
+      "path": "evidence/f-save-ui-backups.png",
+      "sha256": "dcc2ef01b0cd5901f2d301d121cc8b405b1a052875463ba54dc93546917a8738",
+      "bytes": 168667
+    },
+    "evidence/f-save-ui-slot3-active.png": {
+      "path": "evidence/f-save-ui-slot3-active.png",
+      "sha256": "aff751364e1a168d4f04aca6817b5ec3d578fad64536592ef6b81a718683323a",
+      "bytes": 150862
+    },
+    "evidence/f-save-ui-regression-e-save.json": {
+      "path": "evidence/f-save-ui-regression-e-save.json",
+      "sha256": "195d6901a2b3a7b5a18227e3dc3ca1789be0a5867e241ddbd2a343694c97e324",
+      "bytes": 6774
+    },
+    "evidence/f-save-ui-regression-e-npc.json": {
+      "path": "evidence/f-save-ui-regression-e-npc.json",
+      "sha256": "7daf2830eed01c5cbc219eaabb95af489a206043932dfe64b3c95e2a77240972",
+      "bytes": 35711
+    },
+    "evidence/f-save-ui-regression-c-slice.json": {
+      "path": "evidence/f-save-ui-regression-c-slice.json",
+      "sha256": "e2a40ce4e7640315c4a34ae0491ce424f05cd774c004b976082613a2e693f9f8",
+      "bytes": 56427
+    },
+    "evidence/f-save-ui-regression-d-mainline.json": {
+      "path": "evidence/f-save-ui-regression-d-mainline.json",
+      "sha256": "e81e1629d1b008d9cab78667f8c1e3437290eee142653bbdce54d405744470e0",
+      "bytes": 76017
+    },
+    "evidence/b1-arc-reparam.json": {
+      "path": "evidence/b1-arc-reparam.json",
+      "sha256": "25462553892e41d443f30aed0270739bcffa56bace373a343e17ae6afef1722d",
+      "bytes": 100984
+    },
+    "evidence/b1-gate-report.json": {
+      "path": "evidence/b1-gate-report.json",
+      "sha256": "413860eddbbdeb43596f3110c17355853d519305ed1b8157038758649733f238",
+      "bytes": 54620
+    },
+    "test-results/b1-gate-report.json": {
+      "path": "test-results/b1-gate-report.json",
+      "sha256": "413860eddbbdeb43596f3110c17355853d519305ed1b8157038758649733f238",
+      "bytes": 54620
+    },
+    "evidence/b1-arc-reparam.s13-fsaveui-archive.json": {
+      "path": "evidence/b1-arc-reparam.s13-fsaveui-archive.json",
+      "sha256": "6ef01dda6610c20d39d8e4dedda569f387ab5c560c49269d7a3e9ed136516337",
+      "bytes": 95042
+    },
+    "evidence/b1-gate-report.s13-fsaveui-archive.json": {
+      "path": "evidence/b1-gate-report.s13-fsaveui-archive.json",
+      "sha256": "55968a680c985769bbba5bb56f319cbb29672e85d35ec1623d4aba99d015ff55",
+      "bytes": 54620
+    },
+    "evidence/b1-gate-report.s13-fsaveui-preamend-archive.json": {
+      "path": "evidence/b1-gate-report.s13-fsaveui-preamend-archive.json",
+      "sha256": "8cead41dd176d402a3ece3187990672ebcbb0a44ad78630dfd1e0804881a2702",
+      "bytes": 55246
+    }
+  },
+  "notClaimed": [
+    "F gate verdict (owned by f-gate-closure / lead)",
+    "new B1 evidence (app.ts-only hash amendment; world/geometry/nav/visual/walk bytes unchanged)",
+    "C/D/B/E gate re-audit after app hash change",
+    "in-place live slot restore without page reload",
+    "IndexedDB backend wiring",
+    "cross-tab save locking"
+  ]
+}

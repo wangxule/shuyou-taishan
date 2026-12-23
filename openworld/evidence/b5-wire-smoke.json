@@ -1,0 +1,1024 @@
+{
+  "generatedAt": "2026-12-19T17:14:43.786Z",
+  "streamer": "v2",
+  "throttle": null,
+  "base": "http://127.0.0.1:4180",
+  "results": [
+    {
+      "zone": "street",
+      "quality": "standard",
+      "ok": true,
+      "wallReadyMs": 797,
+      "appReadyMs": 521.8,
+      "locked": true,
+      "backend": "webgl2",
+      "tier": "standard",
+      "gpuAdapter": null,
+      "fallbackReason": null,
+      "stats": {
+        "zone": "street",
+        "startedAt": "2026-12-19T17:13:59.751Z",
+        "fetchMs": 27,
+        "glbLoadMs": 0,
+        "physicsMs": 35.9,
+        "totalMs": 68.4,
+        "glbBytes": 4833184,
+        "colliderBytes": 78625,
+        "glbTriangles": 45231,
+        "glbMeshes": 0,
+        "colliderBodies": 175,
+        "groundTriangles": 328,
+        "colliderProxies": 175,
+        "collisionDocBytes": 78625,
+        "notes": [
+          "B3: WorldStreamer v2 route runtime (default for all routes) — anchor-window prefetch, gate-first layer order, maxConcurrent=2, abort/retry/backoff, byte budgets.",
+          "B3/B4: route.streaming.requiredLayers = [\"collision\",\"navigation\"]; navigation is a required gate layer (nav-cell-v1 blocks, loader registered).",
+          "B4: navigation gate = verified nav-cell-v1 per-cell blocks (bytes/sha256 checked); cross-cell portal edges live in route.navigation.manifest (loadNavigationManifest).",
+          "B2: collision is instantiated from collider-proxy-v1 documents (one static Havok shape per proxy, filter masks applied); guide is navigation only."
+        ]
+      },
+      "keyboard": {
+        "sBefore": 1654.6,
+        "sAfter": 1656.6,
+        "movedM": 2,
+        "locked": true,
+        "yaw": 2.975934334119565
+      },
+      "perf": {
+        "renderFrames": 985,
+        "simTicks": 594,
+        "elapsedSec": 9.91,
+        "avgFps": 99.36,
+        "p50FrameMs": 10,
+        "p95FrameMs": 10.2,
+        "p99FrameMs": 10.5,
+        "droppedTicks": 0,
+        "maxFrameMs": 12
+      },
+      "sim": {
+        "short": {
+          "ok": true,
+          "startS": 1654.6,
+          "endS": 1660.6,
+          "simulatedTicks": 180,
+          "groundedTicks": 180,
+          "ungroundedTicks": 0
+        },
+        "walk": {
+          "ok": true,
+          "reachedStopAt": true,
+          "startS": 1660.6,
+          "endS": 1896.6,
+          "requestedSeconds": 140,
+          "simulatedTicks": 6039,
+          "minY": 229.47,
+          "maxY": 242.91,
+          "groundedTicks": 6039,
+          "ungroundedTicks": 0,
+          "fallRespawns": 0,
+          "tail": [
+            {
+              "tick": 5820,
+              "t": 97,
+              "s": 1880.6,
+              "x": -250.672,
+              "y": 240.77,
+              "z": -1777.237,
+              "lateral": -0.045,
+              "grounded": true,
+              "speed": 2.03,
+              "cell": "street-c"
+            },
+            {
+              "tick": 5880,
+              "t": 98,
+              "s": 1885.6,
+              "x": -252.692,
+              "y": 241.36,
+              "z": -1777.414,
+              "lateral": -0.009,
+              "grounded": true,
+              "speed": 2.03,
+              "cell": "street-c"
+            },
+            {
+              "tick": 5940,
+              "t": 99,
+              "s": 1889.6,
+              "x": -254.717,
+              "y": 241.95,
+              "z": -1777.562,
+              "lateral": -0.003,
+              "grounded": true,
+              "speed": 2.03,
+              "cell": "street-c"
+            },
+            {
+              "tick": 6000,
+              "t": 100,
+              "s": 1893.6,
+              "x": -256.742,
+              "y": 242.53,
+              "z": -1777.706,
+              "lateral": -0.001,
+              "grounded": true,
+              "speed": 2.03,
+              "cell": "street-c"
+            }
+          ]
+        }
+      },
+      "streamingAfterWalk": {
+        "current": "street-c",
+        "loaded": [
+          "street-a",
+          "street-b",
+          "street-c"
+        ],
+        "pending": [
+          "street-c"
+        ],
+        "loadedBytes": 11386235,
+        "events": [
+          {
+            "t": 16,
+            "kind": "load-start",
+            "cell": "street-a",
+            "s": 1896.6
+          },
+          {
+            "t": 16,
+            "kind": "load-start",
+            "cell": "street-a",
+            "s": 1896.6
+          },
+          {
+            "t": 160,
+            "kind": "load-start",
+            "cell": "street-b",
+            "s": 1896.6
+          },
+          {
+            "t": 160,
+            "kind": "load-end",
+            "cell": "street-a",
+            "s": 1896.6
+          },
+          {
+            "t": 160,
+            "kind": "load-start",
+            "cell": "street-b",
+            "s": 1896.6
+          },
+          {
+            "t": 241,
+            "kind": "load-end",
+            "cell": "street-b",
+            "s": 1896.6
+          },
+          {
+            "t": 262,
+            "kind": "load-start",
+            "cell": "street-a",
+            "s": 1896.6
+          },
+          {
+            "t": 262,
+            "kind": "load-start",
+            "cell": "street-b",
+            "s": 1896.6
+          },
+          {
+            "t": 557,
+            "kind": "visual-ready",
+            "cell": "street-a",
+            "s": 1896.6
+          },
+          {
+            "t": 615,
+            "kind": "visual-ready",
+            "cell": "street-b",
+            "s": 1896.6
+          },
+          {
+            "t": 10090,
+            "kind": "load-start",
+            "cell": "street-c",
+            "s": 1896.6
+          },
+          {
+            "t": 10090,
+            "kind": "load-start",
+            "cell": "street-c",
+            "s": 1896.6
+          },
+          {
+            "t": 10370,
+            "kind": "load-end",
+            "cell": "street-c",
+            "s": 1896.6
+          },
+          {
+            "t": 10370,
+            "kind": "load-start",
+            "cell": "street-c",
+            "s": 1896.6
+          }
+        ]
+      },
+      "streamer": "v2",
+      "streamerSnapshotAfterWalk": {
+        "loaded": [
+          "street-a",
+          "street-b",
+          "street-c"
+        ],
+        "visualLoaded": [
+          "street-a",
+          "street-b"
+        ],
+        "desired": [
+          "street-c"
+        ],
+        "active": 1,
+        "peakBytes": 14173495,
+        "counters": {
+          "attempts": 9,
+          "retries": 0,
+          "cancels": 0,
+          "evictions": 0,
+          "stalls": 0,
+          "dedupeHits": 4,
+          "budgetSkips": 0,
+          "preemptions": 0,
+          "acquires": 0,
+          "releases": 0,
+          "timeouts": 0,
+          "budgetOverruns": 0,
+          "listenerErrors": 0,
+          "staleDiscards": 0
+        },
+        "failed": []
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "apiErrors": []
+    },
+    {
+      "zone": "street",
+      "quality": "high",
+      "ok": true,
+      "wallReadyMs": 797,
+      "appReadyMs": 530.8,
+      "locked": true,
+      "backend": "webgpu",
+      "tier": "high",
+      "gpuAdapter": "intel xe-3lpg",
+      "fallbackReason": null,
+      "stats": {
+        "zone": "street",
+        "startedAt": "2026-12-19T17:14:10.937Z",
+        "fetchMs": 24.6,
+        "glbLoadMs": 0,
+        "physicsMs": 34,
+        "totalMs": 62,
+        "glbBytes": 4833184,
+        "colliderBytes": 78625,
+        "glbTriangles": 45231,
+        "glbMeshes": 0,
+        "colliderBodies": 175,
+        "groundTriangles": 328,
+        "colliderProxies": 175,
+        "collisionDocBytes": 78625,
+        "notes": [
+          "B3: WorldStreamer v2 route runtime (default for all routes) — anchor-window prefetch, gate-first layer order, maxConcurrent=2, abort/retry/backoff, byte budgets.",
+          "B3/B4: route.streaming.requiredLayers = [\"collision\",\"navigation\"]; navigation is a required gate layer (nav-cell-v1 blocks, loader registered).",
+          "B4: navigation gate = verified nav-cell-v1 per-cell blocks (bytes/sha256 checked); cross-cell portal edges live in route.navigation.manifest (loadNavigationManifest).",
+          "B2: collision is instantiated from collider-proxy-v1 documents (one static Havok shape per proxy, filter masks applied); guide is navigation only."
+        ]
+      },
+      "keyboard": {
+        "sBefore": 1654.6,
+        "sAfter": 1656.6,
+        "movedM": 2,
+        "locked": true,
+        "yaw": 2.975934334119565
+      },
+      "perf": {
+        "renderFrames": 961,
+        "simTicks": 583,
+        "elapsedSec": 9.91,
+        "avgFps": 97.01,
+        "p50FrameMs": 10,
+        "p95FrameMs": 10.2,
+        "p99FrameMs": 10.4,
+        "droppedTicks": 10,
+        "maxFrameMs": 11.4
+      },
+      "sim": {
+        "short": {
+          "ok": true,
+          "startS": 1654.6,
+          "endS": 1660.6,
+          "simulatedTicks": 180,
+          "groundedTicks": 180,
+          "ungroundedTicks": 0
+        },
+        "walk": {
+          "ok": true,
+          "reachedStopAt": true,
+          "startS": 1660.6,
+          "endS": 1896.6,
+          "requestedSeconds": 140,
+          "simulatedTicks": 6039,
+          "minY": 229.47,
+          "maxY": 242.91,
+          "groundedTicks": 6039,
+          "ungroundedTicks": 0,
+          "fallRespawns": 0,
+          "tail": [
+            {
+              "tick": 5820,
+              "t": 97,
+              "s": 1880.6,
+              "x": -250.672,
+              "y": 240.77,
+              "z": -1777.237,
+              "lateral": -0.045,
+              "grounded": true,
+              "speed": 2.03,
+              "cell": "street-c"
+            },
+            {
+              "tick": 5880,
+              "t": 98,
+              "s": 1885.6,
+              "x": -252.692,
+              "y": 241.36,
+              "z": -1777.414,
+              "lateral": -0.009,
+              "grounded": true,
+              "speed": 2.03,
+              "cell": "street-c"
+            },
+            {
+              "tick": 5940,
+              "t": 99,
+              "s": 1889.6,
+              "x": -254.717,
+              "y": 241.95,
+              "z": -1777.562,
+              "lateral": -0.003,
+              "grounded": true,
+              "speed": 2.03,
+              "cell": "street-c"
+            },
+            {
+              "tick": 6000,
+              "t": 100,
+              "s": 1893.6,
+              "x": -256.742,
+              "y": 242.53,
+              "z": -1777.706,
+              "lateral": -0.001,
+              "grounded": true,
+              "speed": 2.03,
+              "cell": "street-c"
+            }
+          ]
+        }
+      },
+      "streamingAfterWalk": {
+        "current": "street-c",
+        "loaded": [
+          "street-a",
+          "street-b",
+          "street-c"
+        ],
+        "pending": [
+          "street-c"
+        ],
+        "loadedBytes": 11386235,
+        "events": [
+          {
+            "t": 16,
+            "kind": "load-start",
+            "cell": "street-a",
+            "s": 1896.6
+          },
+          {
+            "t": 16,
+            "kind": "load-start",
+            "cell": "street-a",
+            "s": 1896.6
+          },
+          {
+            "t": 128,
+            "kind": "load-end",
+            "cell": "street-a",
+            "s": 1896.6
+          },
+          {
+            "t": 128,
+            "kind": "load-start",
+            "cell": "street-b",
+            "s": 1896.6
+          },
+          {
+            "t": 128,
+            "kind": "load-start",
+            "cell": "street-b",
+            "s": 1896.6
+          },
+          {
+            "t": 209,
+            "kind": "load-end",
+            "cell": "street-b",
+            "s": 1896.6
+          },
+          {
+            "t": 231,
+            "kind": "load-start",
+            "cell": "street-a",
+            "s": 1896.6
+          },
+          {
+            "t": 231,
+            "kind": "load-start",
+            "cell": "street-b",
+            "s": 1896.6
+          },
+          {
+            "t": 538,
+            "kind": "visual-ready",
+            "cell": "street-a",
+            "s": 1896.6
+          },
+          {
+            "t": 586,
+            "kind": "visual-ready",
+            "cell": "street-b",
+            "s": 1896.6
+          },
+          {
+            "t": 10032,
+            "kind": "load-start",
+            "cell": "street-c",
+            "s": 1896.6
+          },
+          {
+            "t": 10032,
+            "kind": "load-start",
+            "cell": "street-c",
+            "s": 1896.6
+          },
+          {
+            "t": 10306,
+            "kind": "load-end",
+            "cell": "street-c",
+            "s": 1896.6
+          },
+          {
+            "t": 10306,
+            "kind": "load-start",
+            "cell": "street-c",
+            "s": 1896.6
+          }
+        ]
+      },
+      "streamer": "v2",
+      "streamerSnapshotAfterWalk": {
+        "loaded": [
+          "street-a",
+          "street-b",
+          "street-c"
+        ],
+        "visualLoaded": [
+          "street-a",
+          "street-b"
+        ],
+        "desired": [
+          "street-c"
+        ],
+        "active": 1,
+        "peakBytes": 14173495,
+        "counters": {
+          "attempts": 9,
+          "retries": 0,
+          "cancels": 0,
+          "evictions": 0,
+          "stalls": 0,
+          "dedupeHits": 4,
+          "budgetSkips": 0,
+          "preemptions": 0,
+          "acquires": 0,
+          "releases": 0,
+          "timeouts": 0,
+          "budgetOverruns": 0,
+          "listenerErrors": 0,
+          "staleDiscards": 0
+        },
+        "failed": []
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "apiErrors": []
+    },
+    {
+      "zone": "stairs",
+      "quality": "standard",
+      "ok": true,
+      "wallReadyMs": 728,
+      "appReadyMs": 464.6,
+      "locked": true,
+      "backend": "webgl2",
+      "tier": "standard",
+      "gpuAdapter": null,
+      "fallbackReason": null,
+      "stats": {
+        "zone": "stairs",
+        "startedAt": "2026-12-19T17:14:22.008Z",
+        "fetchMs": 45.4,
+        "glbLoadMs": 0,
+        "physicsMs": 31.4,
+        "totalMs": 84.8,
+        "glbBytes": 833376,
+        "colliderBytes": 28615,
+        "glbTriangles": 20000,
+        "glbMeshes": 0,
+        "colliderBodies": 35,
+        "groundTriangles": 444,
+        "colliderProxies": 35,
+        "collisionDocBytes": 28615,
+        "notes": [
+          "B3: WorldStreamer v2 route runtime (default for all routes) — anchor-window prefetch, gate-first layer order, maxConcurrent=2, abort/retry/backoff, byte budgets.",
+          "B3/B4: route.streaming.requiredLayers = [\"collision\",\"navigation\"]; navigation is a required gate layer (nav-cell-v1 blocks, loader registered).",
+          "B4: navigation gate = verified nav-cell-v1 per-cell blocks (bytes/sha256 checked); cross-cell portal edges live in route.navigation.manifest (loadNavigationManifest).",
+          "B2: collision is instantiated from collider-proxy-v1 documents (one static Havok shape per proxy, filter masks applied); guide is navigation only."
+        ]
+      },
+      "keyboard": {
+        "sBefore": 8252.62,
+        "sAfter": 8254.86,
+        "movedM": 2.24,
+        "locked": true,
+        "yaw": -2.4170258599484047
+      },
+      "perf": {
+        "renderFrames": 958,
+        "simTicks": 583,
+        "elapsedSec": 9.73,
+        "avgFps": 98.47,
+        "p50FrameMs": 10,
+        "p95FrameMs": 10.2,
+        "p99FrameMs": 10.5,
+        "droppedTicks": 0,
+        "maxFrameMs": 27.6
+      },
+      "sim": {
+        "short": {
+          "ok": true,
+          "startS": 8252.62,
+          "endS": 8258.21,
+          "simulatedTicks": 180,
+          "groundedTicks": 180,
+          "ungroundedTicks": 0
+        },
+        "walk": {
+          "ok": true,
+          "reachedStopAt": true,
+          "startS": 8258.77,
+          "endS": 8340.43,
+          "requestedSeconds": 65,
+          "simulatedTicks": 2433,
+          "minY": 1176.59,
+          "maxY": 1202.17,
+          "groundedTicks": 2427,
+          "ungroundedTicks": 6,
+          "fallRespawns": 0,
+          "tail": [
+            {
+              "tick": 2220,
+              "t": 37,
+              "s": 8333.16,
+              "x": -2096.142,
+              "y": 1199.94,
+              "z": -6314.815,
+              "lateral": -0.002,
+              "grounded": true,
+              "speed": 1.99,
+              "cell": "stairs-01"
+            },
+            {
+              "tick": 2280,
+              "t": 38,
+              "s": 8334.83,
+              "x": -2096.688,
+              "y": 1200.56,
+              "z": -6316.745,
+              "lateral": 0.003,
+              "grounded": true,
+              "speed": 2,
+              "cell": "stairs-01"
+            },
+            {
+              "tick": 2340,
+              "t": 39,
+              "s": 8337.07,
+              "x": -2097.231,
+              "y": 1201.19,
+              "z": -6318.675,
+              "lateral": -0.002,
+              "grounded": true,
+              "speed": 2.02,
+              "cell": "stairs-01"
+            },
+            {
+              "tick": 2400,
+              "t": 40,
+              "s": 8339.31,
+              "x": -2097.775,
+              "y": 1201.82,
+              "z": -6320.602,
+              "lateral": 0.001,
+              "grounded": true,
+              "speed": 1.99,
+              "cell": "stairs-01"
+            }
+          ]
+        }
+      },
+      "streamingAfterWalk": {
+        "current": "stairs-01",
+        "loaded": [
+          "stairs-00",
+          "stairs-01"
+        ],
+        "pending": [
+          "stairs-02"
+        ],
+        "loadedBytes": 1968959,
+        "events": [
+          {
+            "t": 16,
+            "kind": "load-start",
+            "cell": "stairs-00",
+            "s": 8340.4
+          },
+          {
+            "t": 16,
+            "kind": "load-start",
+            "cell": "stairs-00",
+            "s": 8340.4
+          },
+          {
+            "t": 144,
+            "kind": "load-start",
+            "cell": "stairs-01",
+            "s": 8340.4
+          },
+          {
+            "t": 144,
+            "kind": "load-end",
+            "cell": "stairs-00",
+            "s": 8340.4
+          },
+          {
+            "t": 144,
+            "kind": "load-start",
+            "cell": "stairs-01",
+            "s": 8340.4
+          },
+          {
+            "t": 219,
+            "kind": "load-end",
+            "cell": "stairs-01",
+            "s": 8340.4
+          },
+          {
+            "t": 233,
+            "kind": "load-start",
+            "cell": "stairs-00",
+            "s": 8340.4
+          },
+          {
+            "t": 233,
+            "kind": "load-start",
+            "cell": "stairs-01",
+            "s": 8340.4
+          },
+          {
+            "t": 874,
+            "kind": "visual-ready",
+            "cell": "stairs-01",
+            "s": 8340.4
+          },
+          {
+            "t": 1101,
+            "kind": "visual-ready",
+            "cell": "stairs-00",
+            "s": 8340.4
+          },
+          {
+            "t": 9892,
+            "kind": "load-start",
+            "cell": "stairs-02",
+            "s": 8340.4
+          },
+          {
+            "t": 9892,
+            "kind": "load-start",
+            "cell": "stairs-02",
+            "s": 8340.4
+          }
+        ]
+      },
+      "streamer": "v2",
+      "streamerSnapshotAfterWalk": {
+        "loaded": [
+          "stairs-00",
+          "stairs-01",
+          "stairs-02"
+        ],
+        "visualLoaded": [
+          "stairs-00",
+          "stairs-01"
+        ],
+        "desired": [
+          "stairs-01",
+          "stairs-02"
+        ],
+        "active": 0,
+        "peakBytes": 2124109,
+        "counters": {
+          "attempts": 8,
+          "retries": 0,
+          "cancels": 0,
+          "evictions": 0,
+          "stalls": 0,
+          "dedupeHits": 2,
+          "budgetSkips": 0,
+          "preemptions": 0,
+          "acquires": 0,
+          "releases": 0,
+          "timeouts": 0,
+          "budgetOverruns": 0,
+          "listenerErrors": 0,
+          "staleDiscards": 0
+        },
+        "failed": []
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "apiErrors": []
+    },
+    {
+      "zone": "stairs",
+      "quality": "high",
+      "ok": true,
+      "wallReadyMs": 1224,
+      "appReadyMs": 519.9,
+      "locked": true,
+      "backend": "webgpu",
+      "tier": "high",
+      "gpuAdapter": "intel xe-3lpg",
+      "fallbackReason": null,
+      "stats": {
+        "zone": "stairs",
+        "startedAt": "2026-12-19T17:14:33.497Z",
+        "fetchMs": 43.9,
+        "glbLoadMs": 0,
+        "physicsMs": 23.7,
+        "totalMs": 75.1,
+        "glbBytes": 833376,
+        "colliderBytes": 28615,
+        "glbTriangles": 20000,
+        "glbMeshes": 0,
+        "colliderBodies": 35,
+        "groundTriangles": 444,
+        "colliderProxies": 35,
+        "collisionDocBytes": 28615,
+        "notes": [
+          "B3: WorldStreamer v2 route runtime (default for all routes) — anchor-window prefetch, gate-first layer order, maxConcurrent=2, abort/retry/backoff, byte budgets.",
+          "B3/B4: route.streaming.requiredLayers = [\"collision\",\"navigation\"]; navigation is a required gate layer (nav-cell-v1 blocks, loader registered).",
+          "B4: navigation gate = verified nav-cell-v1 per-cell blocks (bytes/sha256 checked); cross-cell portal edges live in route.navigation.manifest (loadNavigationManifest).",
+          "B2: collision is instantiated from collider-proxy-v1 documents (one static Havok shape per proxy, filter masks applied); guide is navigation only."
+        ]
+      },
+      "keyboard": {
+        "sBefore": 8252.62,
+        "sAfter": 8254.86,
+        "movedM": 2.24,
+        "locked": true,
+        "yaw": -2.4170258599484047
+      },
+      "perf": {
+        "renderFrames": 962,
+        "simTicks": 582,
+        "elapsedSec": 9.75,
+        "avgFps": 98.66,
+        "p50FrameMs": 10,
+        "p95FrameMs": 10.2,
+        "p99FrameMs": 10.5,
+        "droppedTicks": 2,
+        "maxFrameMs": 119.3
+      },
+      "sim": {
+        "short": {
+          "ok": true,
+          "startS": 8252.62,
+          "endS": 8258.21,
+          "simulatedTicks": 180,
+          "groundedTicks": 180,
+          "ungroundedTicks": 0
+        },
+        "walk": {
+          "ok": true,
+          "reachedStopAt": true,
+          "startS": 8258.77,
+          "endS": 8340.43,
+          "requestedSeconds": 65,
+          "simulatedTicks": 2433,
+          "minY": 1176.59,
+          "maxY": 1202.17,
+          "groundedTicks": 2427,
+          "ungroundedTicks": 6,
+          "fallRespawns": 0,
+          "tail": [
+            {
+              "tick": 2220,
+              "t": 37,
+              "s": 8333.16,
+              "x": -2096.142,
+              "y": 1199.94,
+              "z": -6314.815,
+              "lateral": -0.002,
+              "grounded": true,
+              "speed": 1.99,
+              "cell": "stairs-01"
+            },
+            {
+              "tick": 2280,
+              "t": 38,
+              "s": 8334.83,
+              "x": -2096.688,
+              "y": 1200.56,
+              "z": -6316.745,
+              "lateral": 0.003,
+              "grounded": true,
+              "speed": 2,
+              "cell": "stairs-01"
+            },
+            {
+              "tick": 2340,
+              "t": 39,
+              "s": 8337.07,
+              "x": -2097.231,
+              "y": 1201.19,
+              "z": -6318.675,
+              "lateral": -0.002,
+              "grounded": true,
+              "speed": 2.02,
+              "cell": "stairs-01"
+            },
+            {
+              "tick": 2400,
+              "t": 40,
+              "s": 8339.31,
+              "x": -2097.775,
+              "y": 1201.82,
+              "z": -6320.602,
+              "lateral": 0.001,
+              "grounded": true,
+              "speed": 1.99,
+              "cell": "stairs-01"
+            }
+          ]
+        }
+      },
+      "streamingAfterWalk": {
+        "current": "stairs-01",
+        "loaded": [
+          "stairs-00",
+          "stairs-01"
+        ],
+        "pending": [
+          "stairs-02"
+        ],
+        "loadedBytes": 1968959,
+        "events": [
+          {
+            "t": 16,
+            "kind": "load-start",
+            "cell": "stairs-00",
+            "s": 8340.4
+          },
+          {
+            "t": 16,
+            "kind": "load-start",
+            "cell": "stairs-00",
+            "s": 8340.4
+          },
+          {
+            "t": 144,
+            "kind": "load-start",
+            "cell": "stairs-01",
+            "s": 8340.4
+          },
+          {
+            "t": 144,
+            "kind": "load-end",
+            "cell": "stairs-00",
+            "s": 8340.4
+          },
+          {
+            "t": 144,
+            "kind": "load-start",
+            "cell": "stairs-01",
+            "s": 8340.4
+          },
+          {
+            "t": 221,
+            "kind": "load-end",
+            "cell": "stairs-01",
+            "s": 8340.4
+          },
+          {
+            "t": 234,
+            "kind": "load-start",
+            "cell": "stairs-00",
+            "s": 8340.4
+          },
+          {
+            "t": 234,
+            "kind": "load-start",
+            "cell": "stairs-01",
+            "s": 8340.4
+          },
+          {
+            "t": 834,
+            "kind": "visual-ready",
+            "cell": "stairs-00",
+            "s": 8340.4
+          },
+          {
+            "t": 1101,
+            "kind": "visual-ready",
+            "cell": "stairs-01",
+            "s": 8340.4
+          },
+          {
+            "t": 9915,
+            "kind": "load-start",
+            "cell": "stairs-02",
+            "s": 8340.4
+          },
+          {
+            "t": 9915,
+            "kind": "load-start",
+            "cell": "stairs-02",
+            "s": 8340.4
+          }
+        ]
+      },
+      "streamer": "v2",
+      "streamerSnapshotAfterWalk": {
+        "loaded": [
+          "stairs-00",
+          "stairs-01",
+          "stairs-02"
+        ],
+        "visualLoaded": [
+          "stairs-00",
+          "stairs-01"
+        ],
+        "desired": [
+          "stairs-01",
+          "stairs-02"
+        ],
+        "active": 1,
+        "peakBytes": 2960533,
+        "counters": {
+          "attempts": 9,
+          "retries": 0,
+          "cancels": 0,
+          "evictions": 0,
+          "stalls": 0,
+          "dedupeHits": 2,
+          "budgetSkips": 0,
+          "preemptions": 0,
+          "acquires": 0,
+          "releases": 0,
+          "timeouts": 0,
+          "budgetOverruns": 0,
+          "listenerErrors": 0,
+          "staleDiscards": 0
+        },
+        "failed": []
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "apiErrors": []
+    }
+  ]
+}

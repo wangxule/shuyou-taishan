@@ -1,0 +1,2003 @@
+{
+  "schemaVersion": "f-gate-report-1",
+  "generator": "scripts/validate-f-gate.mjs",
+  "generatedAt": "2026-12-22T11:55:19.647Z",
+  "durationMs": 119,
+  "planRef": "docs/development-plan.md:169-175 (+ §4:177-190)",
+  "derivation": {
+    "explicitExitClause": false,
+    "rule": "stage F (L169-175) has no literal F 门退出 sentence; F-EXIT-1..6 are a literal split of the 5 stage-F bullets (L171-175) + section-4 quantitative gate table (L177-190)",
+    "sourceLines": "docs/development-plan.md:169-175",
+    "quantitativeGateLines": "docs/development-plan.md:177-190"
+  },
+  "verdict": "PASS",
+  "verdictBasis": "waiver-aware",
+  "verdictLabel": "F gate waiver-aware PASS, literal blockers remain waived",
+  "literalVerdict": "NOT_PASS",
+  "literalExitCriteriaMet": false,
+  "waiverAware": true,
+  "exitCriteriaMet": true,
+  "waiverApplied": true,
+  "waiverPresent": true,
+  "waiver": {
+    "waiverId": "F-OWNER-WAIVER-2026-12-20",
+    "schemaVersion": "f-owner-waiver-1",
+    "path": "docs/gates/F-owner-waiver-2026-12-20.md",
+    "docSha256": "146138e93c4b0a9e8fd5e1c892e369ae7471c7ebf09b768816a0ab376b4def02",
+    "bytes": 17989,
+    "present": true,
+    "valid": true,
+    "problems": [],
+    "manifestBlockerIds": [
+      "F-EXIT-1",
+      "F-EXIT-4",
+      "F-EXIT-5",
+      "F-EXIT-6"
+    ],
+    "waivedIds": [
+      "F-EXIT-1",
+      "F-EXIT-4",
+      "F-EXIT-5",
+      "F-EXIT-6"
+    ],
+    "appliedTo": [
+      "F-EXIT-1",
+      "F-EXIT-4",
+      "F-EXIT-5",
+      "F-EXIT-6"
+    ],
+    "ownerQuote": "后续所有事项都由你根据最优方案执行，直到所有任务完成",
+    "leadRelayQuote": "所有事项由你最优方案执行直到完成",
+    "approvedOn": "2026-12-20",
+    "timezone": "Asia/Shanghai",
+    "recordedBy": "f-gate-closure",
+    "task": "task-86",
+    "relayedBy": "lead",
+    "scope": "F gate (stage F exit) verdict only: waiver-aware PASS; 4 literal NOT_DONE blockers (F-EXIT-1, F-EXIT-4, F-EXIT-5, F-EXIT-6) remain waived; F-EXIT-2 and F-EXIT-3 are literal PASS and are not waived; NOT a literal PASS",
+    "caveats": [
+      "literal PASS is NOT claimed: the 4 waived criteria keep status NOT_DONE; literalVerdict stays NOT_PASS; literalExitCriteriaMet stays false",
+      "no data, count, evidence or threshold is deleted or relaxed (target midrange 60 fps/p95 not measured; memory not measured; 0 license/privacy ledger; 0 culture review; Firefox/Safari26/iOS/Android/WeChat 0; 0 real-device records; no RC/rollback/defect ledger all retained)",
+      "task-86 does not change B1/E/C/D gate values (B1 29/29 PASS; E gate waiver-aware PASS / literal NOT_PASS; C/D waiver-aware PASS / literal NOT_PASS); E/B/C/D waivers are not inherited by the F gate",
+      "waiver covers exactly these 4 exit criterion ids; F-EXIT-2 and F-EXIT-3 are literal PASS and are not waived; any FAIL/NOT_DONE outside this list, or an absent/invalid/out-of-scope waiver manifest, remains an F gate blocker",
+      "owner quote authorizes all remaining work by best plan until complete; not claimed: literal F gate PASS, target-midrange 60 fps, memory budgets, browser/device matrix, no P0/P1 defects, release candidate ready, culture review, version rollback",
+      "waived items remain carry-forward debt for final acceptance; owner may revoke, after which the F gate returns literal NOT_PASS (--no-waiver reproduces the literal verdict, exit 1)"
+    ],
+    "noWaiver": false,
+    "applied": true,
+    "literalStatusRetained": true,
+    "note": "valid owner scope waiver applied: 4 literal NOT_DONE criteria marked waived; literal statuses retained"
+  },
+  "waiverCheck": {
+    "id": "waiver.ownerScope",
+    "group": "waiver",
+    "label": "owner scope waiver manifest valid + applied to exactly F-EXIT-1 / F-EXIT-4 / F-EXIT-5 / F-EXIT-6 (literal NOT_DONE retained)",
+    "status": "PASS",
+    "detail": "owner quote + lead-relayed quote verified verbatim; 4/4 declared criteria waived: F-EXIT-1, F-EXIT-4, F-EXIT-5, F-EXIT-6; literal statuses retained NOT_DONE; docSha256 146138e93c4b0a9e",
+    "evidence": [
+      "docs/gates/F-owner-waiver-2026-12-20.md"
+    ],
+    "data": {
+      "waiverId": "F-OWNER-WAIVER-2026-12-20",
+      "docSha256": "146138e93c4b0a9e8fd5e1c892e369ae7471c7ebf09b768816a0ab376b4def02",
+      "applied": true,
+      "appliedTo": [
+        "F-EXIT-1",
+        "F-EXIT-4",
+        "F-EXIT-5",
+        "F-EXIT-6"
+      ],
+      "problems": []
+    }
+  },
+  "noWaiver": false,
+  "ok": true,
+  "exitCode": 0,
+  "summary": {
+    "total": 6,
+    "pass": 2,
+    "fail": 0,
+    "notDone": 4,
+    "passIds": [
+      "F-EXIT-2",
+      "F-EXIT-3"
+    ],
+    "failIds": [],
+    "notDoneIds": [
+      "F-EXIT-1",
+      "F-EXIT-4",
+      "F-EXIT-5",
+      "F-EXIT-6"
+    ],
+    "blockers": [],
+    "blockerIds": [],
+    "literalBlockers": [
+      "F-EXIT-1",
+      "F-EXIT-4",
+      "F-EXIT-5",
+      "F-EXIT-6"
+    ],
+    "waivedIds": [
+      "F-EXIT-1",
+      "F-EXIT-4",
+      "F-EXIT-5",
+      "F-EXIT-6"
+    ],
+    "waivedBlockers": 4,
+    "activeBlockerIds": [],
+    "activeBlockers": 0,
+    "waiverAware": true,
+    "exitCriteriaMet": true,
+    "verdict": "PASS",
+    "verdictBasis": "waiver-aware",
+    "literalVerdict": "NOT_PASS",
+    "literalExitCriteriaMet": false,
+    "evidenceHealth": {
+      "total": 37,
+      "pass": 37,
+      "warn": 0,
+      "fail": 0
+    },
+    "scope": {
+      "total": 33,
+      "pass": 10,
+      "fail": 0,
+      "notDone": 23,
+      "passIds": [
+        "F-PWA-1",
+        "F-PWA-2",
+        "F-PWA-3",
+        "F-PWA-4",
+        "F-PWA-5",
+        "F-SAVE-1",
+        "F-SAVE-2",
+        "F-SAVE-3",
+        "F-SAVE-4",
+        "F-MATRIX-1"
+      ]
+    },
+    "waiverPresent": true,
+    "noWaiver": false
+  },
+  "snapshot": {
+    "files": {
+      "plan": {
+        "path": "docs/development-plan.md",
+        "exists": true,
+        "sha256": "d3abddf3c8ead1411af305b0cdf87da5fe47d94632375486a6d9540efda622bd",
+        "bytes": 28836,
+        "mtime": "2026-12-19T07:39:52.793Z"
+      },
+      "app": {
+        "path": "src/game/app.ts",
+        "exists": true,
+        "sha256": "b1f8af930114bc6b3b0331a4595c7a669e8ef93a1cee0256f0c82fe303924f76",
+        "bytes": 342888,
+        "mtime": "2026-12-21T23:57:30.077Z"
+      },
+      "mainTs": {
+        "path": "src/main.ts",
+        "exists": true,
+        "sha256": "9ba519390a3035da49a701f0f3403c691e03d51da1f7ed6a7ec2c279a994bcb7",
+        "bytes": 8693,
+        "mtime": "2026-12-21T23:57:31.801Z"
+      },
+      "indexHtml": {
+        "path": "index.html",
+        "exists": true,
+        "sha256": "55f39ad09395e629a0d4f3205a45c342f4dec9cc488bd148c96c704d1bdb03a9",
+        "bytes": 748,
+        "mtime": "2026-12-20T12:53:37.895Z"
+      },
+      "viteConfig": {
+        "path": "vite.config.ts",
+        "exists": true,
+        "sha256": "1deb075879002f9faf6a3aef559e14b49a0113783a2fa9f905938da2aba2e3d3",
+        "bytes": 375,
+        "mtime": "2026-12-20T02:57:56.871Z"
+      },
+      "packageJson": {
+        "path": "package.json",
+        "exists": true,
+        "sha256": "600395272ad417f0605be71e4a7785bc9e945f3862c11155a7060d56c52a6f2c",
+        "bytes": 10888,
+        "mtime": "2026-12-21T07:01:46.445Z"
+      },
+      "world": {
+        "path": "public/data/world.v2.json",
+        "exists": true,
+        "sha256": "e3bb50e0d4cd00361419b9d9ebe7bcccb50e6115d10815655b8cf6140a5846a3",
+        "bytes": 818912,
+        "mtime": "2026-12-22T10:40:22.864Z"
+      },
+      "manifest": {
+        "path": "public/manifest.webmanifest",
+        "exists": true,
+        "sha256": "ae612f91f8ffa251aedf440cd1b862a6116298cd2665a33df999ebc8405bca3e",
+        "bytes": 2195,
+        "mtime": "2026-12-20T02:56:59.374Z"
+      },
+      "swTemplate": {
+        "path": "public/sw.js",
+        "exists": true,
+        "sha256": "48ba031668f3b4430bbc24ff508b494f898f8b5d186c34481558f2f2b2264499",
+        "bytes": 10287,
+        "mtime": "2026-12-20T09:23:31.217Z"
+      },
+      "swBuilt": {
+        "path": "dist/sw.js",
+        "exists": true,
+        "sha256": "7eeb2921295966a08a4bbc31f355a4ebe4759fe50bc3b606789b17ae107d202b",
+        "bytes": 23579,
+        "mtime": "2026-12-22T11:53:38.358Z"
+      },
+      "pwaBuild": {
+        "path": "dist/pwa-build.json",
+        "exists": true,
+        "sha256": "c9c1b85aae171a95b07be0fcd190ca145cfe111c63f29721d92a6b7c880ad545",
+        "bytes": 262,
+        "mtime": "2026-12-22T11:53:38.359Z"
+      },
+      "pwaCatalog": {
+        "path": "public/pwa-chapters.json",
+        "exists": true,
+        "sha256": "48b417f07b5965719cdf1683e66468f22c71e4dc2de242336df620d30f3ab38d",
+        "bytes": 36810,
+        "mtime": "2026-12-22T10:46:06.868Z"
+      },
+      "pwaCore": {
+        "path": "src/pwa/pwaCore.ts",
+        "exists": true,
+        "sha256": "5073f7cd9bd13d179e27256b04b7222403a77eb5b7e1633c0a83e07af66c049a",
+        "bytes": 8815,
+        "mtime": "2026-12-20T02:57:31.442Z"
+      },
+      "pwaRegister": {
+        "path": "src/pwa/register.ts",
+        "exists": true,
+        "sha256": "751b9bc61abae49411e5ff9a90d6f1bd357488d2c5651157f127c7c1b7abfd9d",
+        "bytes": 27450,
+        "mtime": "2026-12-20T03:01:39.825Z"
+      },
+      "pwaCss": {
+        "path": "src/pwa/pwa.css",
+        "exists": true,
+        "sha256": "83870bf1a5aae11c72d1847e89e69d4bb8bbc53df8c98eabc40d22cf1f66db07",
+        "bytes": 5791,
+        "mtime": "2026-12-20T03:02:03.986Z"
+      },
+      "pwaBuildScript": {
+        "path": "scripts/pwa-build.mjs",
+        "exists": true,
+        "sha256": "b03029a0527aba82d90f006d66c9b403579d86229981452db0a7704cd9def9bf",
+        "bytes": 6271,
+        "mtime": "2026-12-20T09:22:49.934Z"
+      },
+      "pwaChaptersScript": {
+        "path": "scripts/pwa-chapters.mjs",
+        "exists": true,
+        "sha256": "78d06f42e3811d0c3a34dfccf0564be90ceba0801eb1dcdb08e71d668bdcaf30",
+        "bytes": 9704,
+        "mtime": "2026-12-21T07:26:18.574Z"
+      },
+      "pwaUnitTest": {
+        "path": "tests/unit/pwa.test.mjs",
+        "exists": true,
+        "sha256": "64341ae59ca7234aa69aff5943654b6ba012e854ac97b14f01a7ab6cdc2bb74c",
+        "bytes": 17018,
+        "mtime": "2026-12-22T10:46:05.235Z"
+      },
+      "pwaE2eTest": {
+        "path": "tests/pwa-e2e.mjs",
+        "exists": true,
+        "sha256": "f1dc6e280fd7c5cd4f253ecc634e3c59a202b15fa3d0ef2b8e77643059075fdb",
+        "bytes": 26555,
+        "mtime": "2026-12-20T03:01:39.925Z"
+      },
+      "saveManager": {
+        "path": "src/ui/saveManager.ts",
+        "exists": true,
+        "sha256": "387de0ee4700e404819d1db257622485653e0eb9a0f0d6dce04db55716a3352d",
+        "bytes": 39726,
+        "mtime": "2026-12-20T12:57:01.480Z"
+      },
+      "saveManagerTest": {
+        "path": "tests/unit/saveManager.test.mjs",
+        "exists": true,
+        "sha256": "84226f0f44c3f0c40f72991a8f9255a0c4cf166bb637b122e82cd550c1d75f21",
+        "bytes": 20751,
+        "mtime": "2026-12-20T03:12:13.416Z"
+      },
+      "saveMigration": {
+        "path": "src/core/saveMigration.ts",
+        "exists": true,
+        "sha256": "691dcb3a22770a14c53321b12ab2f2a61b153913c71d25c060180545b2c009b0",
+        "bytes": 28246,
+        "mtime": "2026-12-20T02:44:17.660Z"
+      },
+      "saveStore": {
+        "path": "src/core/saveStore.ts",
+        "exists": true,
+        "sha256": "ee730aafbd506625dab57c582e04b9d627cfb5228f3e197af4b725271bcc9256",
+        "bytes": 34704,
+        "mtime": "2026-12-20T02:43:09.324Z"
+      },
+      "saveService": {
+        "path": "src/core/saveService.ts",
+        "exists": true,
+        "sha256": "8d5a1251d3edf3d7279941b70b6c44cefa3dfa8051295288e165c92ecfba5eeb",
+        "bytes": 9772,
+        "mtime": "2026-12-20T02:43:02.953Z"
+      },
+      "sources": {
+        "path": "world-src/sources.json",
+        "exists": true,
+        "sha256": "b3904c534292c3abe54b205d2c1f961ac713d5040d6e522ef9f931ce2085cfb0",
+        "bytes": 8451,
+        "mtime": "2026-12-19T13:04:05.373Z"
+      },
+      "credits": {
+        "path": "../docs/CREDITS.md",
+        "exists": true,
+        "sha256": "8eac5f266d8696d5909c698097780c2666ad2a71e9e78f5edd54a478f8de98de",
+        "bytes": 23102,
+        "mtime": "2026-12-18T06:31:06.433Z"
+      },
+      "validator": {
+        "path": "scripts/validate-f-gate.mjs",
+        "exists": true,
+        "sha256": "d40339eafc91575e2772e93191e8db222e48d72491a6659f275b8618d0818b13",
+        "bytes": 97977,
+        "mtime": "2026-12-22T10:46:09.622Z"
+      },
+      "waiver": {
+        "path": "docs/gates/F-owner-waiver-2026-12-20.md",
+        "exists": true,
+        "sha256": "146138e93c4b0a9e8fd5e1c892e369ae7471c7ebf09b768816a0ab376b4def02",
+        "bytes": 17989,
+        "mtime": "2026-12-20T03:22:45.427Z"
+      },
+      "fPwaE2e": {
+        "path": "evidence/f-pwa-e2e.json",
+        "exists": true,
+        "sha256": "13e345c022276e6031bdd394abc11de08ac2a8153d86138b426b42591b2a5dd6",
+        "bytes": 7785,
+        "mtime": "2026-12-22T11:53:54.375Z"
+      },
+      "fPwaGating": {
+        "path": "evidence/f-pwa-e2e-gating.json",
+        "exists": true,
+        "sha256": "3a8309f8383f9b4da0ac89f64c847840cb33e83a7c7a49d6a7906de102ec229b",
+        "bytes": 667,
+        "mtime": "2026-12-20T03:04:15.567Z"
+      },
+      "fPwaUnitLog": {
+        "path": "evidence/f-pwa-unit.log",
+        "exists": true,
+        "sha256": "8e81dfa3faebcf3e64f999da907bc8064d188377248e35529e219eb1c94585c6",
+        "bytes": 1156,
+        "mtime": "2026-12-22T11:53:39.803Z"
+      },
+      "fPwaSummary": {
+        "path": "evidence/f-pwa-summary.json",
+        "exists": true,
+        "sha256": "fbf92e1b3f5b1b26c6e2d3117158e1ccdcfae83c047109cf4406e600f364c91e",
+        "bytes": 7157,
+        "mtime": "2026-12-20T03:04:15.573Z"
+      },
+      "fPwaVerifyLog": {
+        "path": "evidence/f-pwa-verify.log",
+        "exists": true,
+        "sha256": "8663df756b7717c52e7964b75b9a73bfe1878fc8c80334530a3d56fa4fed02f9",
+        "bytes": 32274,
+        "mtime": "2026-12-22T11:53:54.841Z"
+      },
+      "fGateUnitLog": {
+        "path": "evidence/f-gate-unit.log",
+        "exists": true,
+        "sha256": "ffb93e65e0bdea8477aee845fdaab9de43da9f931ea704629049bc01bdd955a9",
+        "bytes": 117442,
+        "mtime": "2026-12-22T11:55:17.019Z"
+      },
+      "fGateTypecheck": {
+        "path": "evidence/f-gate-typecheck.json",
+        "exists": true,
+        "sha256": "17ced29edb5594d109b994401cd9341be84102d31a30db351fae7f660ade3465",
+        "bytes": 209,
+        "mtime": "2026-12-22T11:55:18.606Z"
+      },
+      "fGateCSlice": {
+        "path": "evidence/f-gate-c-slice-e2e.json",
+        "exists": true,
+        "sha256": "8777fef8f76e54ff9cb045b2118506694c67ebe9ce81f1532ed246b9fb74c767",
+        "bytes": 59026,
+        "mtime": "2026-12-22T11:50:57.102Z"
+      },
+      "fGateDMainline": {
+        "path": "evidence/f-gate-d-mainline-e2e.json",
+        "exists": true,
+        "sha256": "5431b939ccbb92aa105bb8d7e0c59ba02f0ed342085c8324547d47c931a0ed46",
+        "bytes": 100044,
+        "mtime": "2026-12-22T11:52:12.553Z"
+      },
+      "fGateNpc": {
+        "path": "evidence/f-gate-npc-e2e.json",
+        "exists": true,
+        "sha256": "cf8029c27fa74ed95bdef773d470f0a220144c6caced0968a98207eb1baf5e7e",
+        "bytes": 35709,
+        "mtime": "2026-12-22T11:52:21.946Z"
+      },
+      "fGateSave": {
+        "path": "evidence/f-gate-save-e2e.json",
+        "exists": true,
+        "sha256": "2ae2c07a53c056a14cc48d5fea6611fc17d144724cac1125cc3de0406d90e5d6",
+        "bytes": 6774,
+        "mtime": "2026-12-22T11:52:31.597Z"
+      },
+      "fSaveUiE2e": {
+        "path": "evidence/f-save-ui-e2e.json",
+        "exists": true,
+        "sha256": "9d83aafed823e9201a335131c6325f37cdcd33d08a2e2cf29c2d2d089de1c13b",
+        "bytes": 14381,
+        "mtime": "2026-12-22T11:52:50.109Z"
+      },
+      "fSaveUiUnitLog": {
+        "path": "evidence/f-save-ui-unit.log",
+        "exists": true,
+        "sha256": "6bc09078dabcfec456af58b8673df00957e19d4592c64ee6fe12390ace1d7b83",
+        "bytes": 116177,
+        "mtime": "2026-12-21T07:27:24.469Z"
+      },
+      "fSaveUiPlan": {
+        "path": "docs/plans/F-save-ui.md",
+        "exists": true,
+        "sha256": "23fddab766c851e7a5949aabba2e8814efec0e024be80f52b044349a4ae8c237",
+        "bytes": 24497,
+        "mtime": "2026-12-20T03:19:46.011Z"
+      },
+      "fSaveUiE2eTest": {
+        "path": "tests/f-save-ui-e2e.mjs",
+        "exists": true,
+        "sha256": "5d524fd1d02d14d427003dd649a910e0dc97c0a1046131f680398ea31b6f74be",
+        "bytes": 36251,
+        "mtime": "2026-12-20T03:14:06.392Z"
+      },
+      "b6Budget": {
+        "path": "evidence/b6-budget-report.json",
+        "exists": true,
+        "sha256": "560368760269b390c506ef1d8e96d3aab5e6cc6daf361f79028e24bf125488f6",
+        "bytes": 7833,
+        "mtime": "2026-12-22T11:54:35.497Z"
+      },
+      "cpuThrottle": {
+        "path": "evidence/p1-cpu-throttle.json",
+        "exists": true,
+        "sha256": "5ebd6d80689273186a04854080a3803a6db9f31be95c0ce86f71808cb8bebfb1",
+        "bytes": 1481,
+        "mtime": "2026-12-19T06:49:55.832Z"
+      },
+      "webkit": {
+        "path": "evidence/p1-webkit.json",
+        "exists": true,
+        "sha256": "6c3d037920bb0bd72e223db1743b31c242f10a2c690ce31800bb3a86a86c82fe",
+        "bytes": 6796,
+        "mtime": "2026-12-19T06:49:20.182Z"
+      },
+      "p0Prod": {
+        "path": "evidence/p0-matrix-p1-prod.json",
+        "exists": true,
+        "sha256": "2c288777f3a402589c01ec3d4cc3ca47f59851b77ece2bbbe8446d4ccf35b0ad",
+        "bytes": 16137,
+        "mtime": "2026-12-19T06:29:22.561Z"
+      },
+      "b1Gate": {
+        "path": "evidence/b1-gate-report.json",
+        "exists": true,
+        "sha256": "6e7e5abc471e5b11073919a9d578abe0f6de34a500f148dc771eede2a9ea0f68",
+        "bytes": 52838,
+        "mtime": "2026-12-22T11:53:26.748Z"
+      },
+      "b1Ledger": {
+        "path": "evidence/b1-arc-reparam.json",
+        "exists": true,
+        "sha256": "a3934a815d70e6661cad066221b9c3c2c2ce1fa8bed6ca720f042be073abe5cf",
+        "bytes": 139505,
+        "mtime": "2026-12-22T11:30:09.438Z"
+      },
+      "eGate": {
+        "path": "evidence/e-gate-report.json",
+        "exists": true,
+        "sha256": "f481128300d69e570072f9c56cc71919a2f79d0db31141088c69dda0e75945fb",
+        "bytes": 42848,
+        "mtime": "2026-12-22T11:55:19.415Z"
+      },
+      "cGate": {
+        "path": "evidence/c-gate-report.json",
+        "exists": true,
+        "sha256": "9772e55282a6e1afdbdfcc73b3b5a0457d8ec678629737592f4fb493969f778e",
+        "bytes": 49217,
+        "mtime": "2026-12-22T11:55:18.853Z"
+      },
+      "dGate": {
+        "path": "evidence/d-gate-report.json",
+        "exists": true,
+        "sha256": "79585c864e92622defe4ff548e635bf326f26b66f60293a7bd2a2ca386ea9cce",
+        "bytes": 92626,
+        "mtime": "2026-12-22T11:55:19.168Z"
+      },
+      "b6Gate": {
+        "path": "evidence/b6-b-gate-report.json",
+        "exists": true,
+        "sha256": "6fe3a625af0d0751ba0e10f10d241ea75d9b1f0f9acb4c85ecf664a81189c7d4",
+        "bytes": 66383,
+        "mtime": "2026-12-22T11:54:35.496Z"
+      },
+      "cSliceTest": {
+        "path": "tests/c-slice-e2e.mjs",
+        "exists": true,
+        "sha256": "b7dd8a190fbd6d5513dba4cc886e4a791dcbceb7c9dc85d9a2b34f7f783a065f",
+        "bytes": 113355,
+        "mtime": "2026-12-22T11:48:28.020Z"
+      },
+      "dMainlineTest": {
+        "path": "tests/d-mainline-e2e.mjs",
+        "exists": true,
+        "sha256": "533458eff7b1523122601647add77031f05610062e32c165dbbf79c09b0f2b94",
+        "bytes": 30998,
+        "mtime": "2026-12-21T07:21:41.281Z"
+      },
+      "eNpcTest": {
+        "path": "tests/e-npc-runtime-e2e.mjs",
+        "exists": true,
+        "sha256": "f9a204dae3bade340f9ea9c361e274cab5071e407df566330b23ef36f90cfb67",
+        "bytes": 31434,
+        "mtime": "2026-12-20T02:47:20.190Z"
+      },
+      "eSaveTest": {
+        "path": "tests/e-save-migration-e2e.mjs",
+        "exists": true,
+        "sha256": "1c91d37ff5d49fa6d37db954b397c466f9a1017ff4f3f6471bb119677ecf32bd",
+        "bytes": 14805,
+        "mtime": "2026-12-21T00:01:52.307Z"
+      }
+    },
+    "world": {
+      "routeCount": 3,
+      "cellCount": 80,
+      "sMax": 9887.0186,
+      "contentHash": "4997064cd74b8e0d"
+    },
+    "pwa": {
+      "buildId": "b-fdc01519ec0b",
+      "worldHash": "4997064cd74b8e0d",
+      "precacheCount": 314,
+      "chapterFiles": {
+        "street": 22,
+        "stairs": 91,
+        "full": 526
+      },
+      "e2eChecks": 42,
+      "e2ePass": 42,
+      "unit": {
+        "tests": 12,
+        "pass": 12,
+        "fail": 0,
+        "skipped": 0
+      },
+      "offlineReloadMs": 850,
+      "stairsOfflineBootMs": 1291
+    },
+    "unit": {
+      "tests": 1146,
+      "pass": 1138,
+      "fail": 0,
+      "skipped": 8
+    },
+    "e2e": {
+      "cSlice": {
+        "total": 309,
+        "pass": 309,
+        "fail": 0
+      },
+      "dMainline": {
+        "total": 502,
+        "pass": 502,
+        "fail": 0
+      },
+      "npc": {
+        "total": 72,
+        "pass": 72,
+        "fail": 0
+      },
+      "save": {
+        "total": 32,
+        "pass": 32,
+        "fail": 0
+      },
+      "saveMigratChecks": 30,
+      "saveUi": {
+        "total": 89,
+        "pass": 89,
+        "fail": 0
+      }
+    },
+    "perf": {
+      "budgetStatus": "baseline-only-target-midrange-not-measured",
+      "probePerfObserved": {
+        "renderFrames": 398,
+        "simTicks": 273974,
+        "elapsedSec": 56.6,
+        "avgFps": 7.03,
+        "p50FrameMs": 19.8,
+        "p95FrameMs": 250,
+        "p99FrameMs": 250,
+        "droppedTicks": 736,
+        "maxFrameMs": 250
+      },
+      "cpuThrottle": [
+        {
+          "rate": 1,
+          "avgFps": 116.33,
+          "p95FrameMs": 8.6,
+          "p99FrameMs": 8.7
+        },
+        {
+          "rate": 4,
+          "avgFps": 80.71,
+          "p95FrameMs": 18.4,
+          "p99FrameMs": 108.9
+        },
+        {
+          "rate": 8,
+          "avgFps": 10.1,
+          "p95FrameMs": 250,
+          "p99FrameMs": 250
+        }
+      ],
+      "gaps": [
+        "target midrange device walk not measured (literal B gate exit clause NOT_DONE; waived for the B gate only by B6-OWNER-WAIVER-2026-12-20 — still not a target-device measurement)",
+        "target-device frame pacing (1080p 60 fps, p95 <= 16.7 ms) not measured; probe endState.perf is headless and not an acceptance",
+        "first playable set / transfer / memory budgets not measured in B6",
+        "B2 stairs collision is 1.4323x over its contract budget (D-04 waiver, NOT a budget PASS)",
+        "B1 G4 visual 13-col disclosure: 6 high / 1 zone at cross-leg shoulder overlap (walkable band 0 flagged)"
+      ]
+    },
+    "matrix": {
+      "chromeQuadrants": {
+        "total": 4,
+        "ok": 4
+      },
+      "webkit": {
+        "total": 4,
+        "ready": 4
+      },
+      "firefox": false,
+      "safari26": false,
+      "iosAndroid": false,
+      "wechat": false,
+      "realDeviceRecords": 0,
+      "matrixFiles": []
+    },
+    "ops": {
+      "sources": 15,
+      "withLicense": 15,
+      "withLicenseEvidence": 15,
+      "privacyDocs": [],
+      "licenseDocs": [],
+      "telemetryHits": 19,
+      "cultureReviewDocs": [],
+      "cultureConsultantReview": false
+    },
+    "rc": {
+      "rcDocs": [],
+      "defectLedgerFiles": [],
+      "reviews": [
+        "docs/reviews/b1-bypass-review.md"
+      ],
+      "manualAcceptance": false,
+      "rollbackHits": 0
+    },
+    "appSha256": "b1f8af930114bc6b3b0331a4595c7a669e8ef93a1cee0256f0c82fe303924f76",
+    "eGate": {
+      "generatedAt": "2026-12-22T11:55:19.377Z",
+      "appSha256": "b1f8af930114bc6b3b0331a4595c7a669e8ef93a1cee0256f0c82fe303924f76",
+      "staleVsCurrentApp": false,
+      "verdict": "PASS",
+      "literalVerdict": "NOT_PASS"
+    },
+    "b1": {
+      "verdict": "PASS",
+      "summary": {
+        "total": 29,
+        "pass": 29,
+        "fail": 0,
+        "notDone": 0,
+        "advisory": 0,
+        "blocking": 28,
+        "blockingPass": 28,
+        "blockers": 0,
+        "core": {
+          "total": 13,
+          "pass": 13,
+          "fail": 0,
+          "notDone": 0,
+          "advisory": 0
+        },
+        "extended": {
+          "total": 16,
+          "pass": 16,
+          "fail": 0,
+          "notDone": 0,
+          "advisory": 0
+        },
+        "byGate": {
+          "G7": {
+            "total": 3,
+            "pass": 3,
+            "fail": 0,
+            "notDone": 0,
+            "advisory": 0
+          },
+          "G3": {
+            "total": 4,
+            "pass": 4,
+            "fail": 0,
+            "notDone": 0,
+            "advisory": 0
+          },
+          "G6": {
+            "total": 7,
+            "pass": 7,
+            "fail": 0,
+            "notDone": 0,
+            "advisory": 0
+          },
+          "G2": {
+            "total": 7,
+            "pass": 7,
+            "fail": 0,
+            "notDone": 0,
+            "advisory": 0
+          },
+          "G5": {
+            "total": 5,
+            "pass": 5,
+            "fail": 0,
+            "notDone": 0,
+            "advisory": 0
+          },
+          "G1": {
+            "total": 2,
+            "pass": 2,
+            "fail": 0,
+            "notDone": 0,
+            "advisory": 0
+          },
+          "G4": {
+            "total": 1,
+            "pass": 1,
+            "fail": 0,
+            "notDone": 0,
+            "advisory": 0
+          }
+        }
+      },
+      "ledgerAppTsSha256": "b1f8af930114bc6b3b0331a4595c7a669e8ef93a1cee0256f0c82fe303924f76"
+    },
+    "newestInput": {
+      "path": "tests/c-slice-e2e.mjs",
+      "mtimeMs": 1797940108020.9414,
+      "mtime": "2026-12-22T11:48:28.020Z"
+    },
+    "waiver": {
+      "path": "docs/gates/F-owner-waiver-2026-12-20.md",
+      "docSha256": "146138e93c4b0a9e8fd5e1c892e369ae7471c7ebf09b768816a0ab376b4def02",
+      "bytes": 17989,
+      "present": true,
+      "valid": true
+    }
+  },
+  "exitCriteria": [
+    {
+      "id": "F-EXIT-1",
+      "text": "性能/内存/LOD/纹理流送达标 + GPU/内存/加载/长任务报告入库",
+      "status": "NOT_DONE",
+      "detail": "literal NOT_DONE：b6-budget-report.status = baseline-only-target-midrange-not-measured（dev-host headless Chromium baseline，非目标中端机验收）；probePerfObserved avgFps 7.03 / p95 250 ms / p99 250 ms；CPU 限速 1× 116.33 fps / 4× 80.71 fps / 8× 10.1 fps；无内存测量；无 10 分钟流式 p99 / >33 ms 卡顿测量；无 GPU/内存/加载/长任务报告入库；LOD/纹理流送总清理未做。",
+      "gaps": [
+        "目标中端机 1080p 60 fps / p95 ≤16.7 ms 未测（b6-budget-report.status = baseline-only-target-midrange-not-measured；dev-host headless probe avgFps 7.03 / p95 250 ms；非验收）",
+        "内存标准档 1.5–2 GB / 高画质 2.5–3 GB 无测量（b6-budget-report.gaps: memory budgets not measured）",
+        "流式 p99 ≤50 ms、每 10 分钟 >33 ms 卡顿 0：无 10 分钟长跑 / 无流式 p99 测量",
+        "GPU / 内存 / 加载 / 长任务报告未入库（仅 b6-budget-report dev-host baseline：5 gaps）",
+        "LOD / 纹理流送总清理未做（无 LOD 梯度 / 贴图流送实现与报告）"
+      ],
+      "evidence": [
+        "evidence/b6-budget-report.json",
+        "evidence/p1-cpu-throttle.json",
+        "docs/development-plan.md"
+      ],
+      "data": {
+        "budgetStatus": "baseline-only-target-midrange-not-measured",
+        "probePerfObserved": {
+          "renderFrames": 398,
+          "simTicks": 273974,
+          "elapsedSec": 56.6,
+          "avgFps": 7.03,
+          "p50FrameMs": 19.8,
+          "p95FrameMs": 250,
+          "p99FrameMs": 250,
+          "droppedTicks": 736,
+          "maxFrameMs": 250
+        },
+        "cpuThrottle": [
+          {
+            "rate": 1,
+            "avgFps": 116.33,
+            "p95FrameMs": 8.6,
+            "p99FrameMs": 8.7
+          },
+          {
+            "rate": 4,
+            "avgFps": 80.71,
+            "p95FrameMs": 18.4,
+            "p99FrameMs": 108.9
+          },
+          {
+            "rate": 8,
+            "avgFps": 10.1,
+            "p95FrameMs": 250,
+            "p99FrameMs": 250
+          }
+        ],
+        "memoryMeasured": false,
+        "streamingP99Ms": null,
+        "longTaskReport": false,
+        "lodTextureCleanup": false,
+        "gaps": [
+          "target midrange device walk not measured (literal B gate exit clause NOT_DONE; waived for the B gate only by B6-OWNER-WAIVER-2026-12-20 — still not a target-device measurement)",
+          "target-device frame pacing (1080p 60 fps, p95 <= 16.7 ms) not measured; probe endState.perf is headless and not an acceptance",
+          "first playable set / transfer / memory budgets not measured in B6",
+          "B2 stairs collision is 1.4323x over its contract budget (D-04 waiver, NOT a budget PASS)",
+          "B1 G4 visual 13-col disclosure: 6 high / 1 zone at cross-leg shoulder overlap (walkable band 0 flagged)"
+        ]
+      },
+      "waived": true,
+      "literalStatus": "NOT_DONE",
+      "waiverId": "F-OWNER-WAIVER-2026-12-20",
+      "waiverDisposition": "waived-for-F-gate"
+    },
+    {
+      "id": "F-EXIT-2",
+      "text": "PWA 离线基础：manifest、Service Worker、按章节缓存与离线继续、配额/清理/更新提示、内容 hash + 长缓存",
+      "status": "PASS",
+      "detail": "literal PASS：task-85 PWA 基础 —— manifest + Service Worker（scope ./、updateViaCache none）+ 3 章 route 级离线目录（street 12 / stairs 57 / full 208 文件）+ 按章下载/删除/清空/配额用量 + 离线 banner + waiting SW 更新 toast（不自动 skipWaiting）；buildId b-fdc01519ec0b（内容寻址）+ worldHash 4997064cd74b8e0d + 314 条 precache 长缓存；f-pwa-e2e 42/42、f-pwa-unit 12/12、e2e 构建门控 PASS（PWA 0 DOM / SW 未注册 / __openworld 可用）、typecheck 0；e2e street 12/12 与 stairs 56/56 缓存命中后断网重载（850 ms / 1291 ms）并进入 playing；更新后新 shell 生效、旧 shell 删除、章节缓存保留。",
+      "gaps": [
+        "full 章 210 文件闭包只由单测验证，未在 e2e 真实下载/断网启动；离线粒度是 route 级（street/stairs/full），不是 D 主线四章",
+        "版本回滚不在本条（本条只覆盖内容 hash + 长缓存）：只做 stale 淘汰（旧 shell 删除 + 同 worldHash 章节保留）；无保留上一版构建 / 回滚到旧版本 → 见 F-EXIT-6",
+        "更新 e2e 用替换 BUILD_ID 模拟（非完整双构建部署）；无后台更新/推送；「稍后」后刷新才再提示",
+        "无断点续传/取消；未调用 navigator.storage.persist()；storage.estimate 仅展示；QuotaExceeded 仅显示下载失败",
+        "安装 beforeinstallprompt 未被 headless e2e 触发；仅 Chrome headless 实测（Firefox/Safari 未测，见 F-EXIT-5）"
+      ],
+      "evidence": [
+        "evidence/f-pwa-e2e.json",
+        "evidence/f-pwa-e2e-gating.json",
+        "evidence/f-pwa-summary.json",
+        "public/manifest.webmanifest",
+        "public/sw.js",
+        "public/pwa-chapters.json",
+        "evidence/f-pwa-unit.log",
+        "dist/pwa-build.json",
+        "evidence/f-pwa-build.log",
+        "evidence/f-pwa-verify.log"
+      ],
+      "data": {
+        "buildId": "b-fdc01519ec0b",
+        "worldHash": "4997064cd74b8e0d",
+        "precacheCount": 314,
+        "chapterIds": [
+          "street",
+          "stairs",
+          "full"
+        ],
+        "chapterFiles": {
+          "street": 22,
+          "stairs": 91,
+          "full": 526
+        },
+        "chapterBytes": {
+          "street": 15406431,
+          "stairs": 106266809,
+          "full": 361180115
+        },
+        "e2eChecks": 42,
+        "e2ePass": 42,
+        "pwaUnit": {
+          "tests": 12,
+          "pass": 12,
+          "fail": 0,
+          "skipped": 0
+        },
+        "offlineReloadMs": 850,
+        "stairsOfflineBootMs": 1291,
+        "streetCache": {
+          "count": 22,
+          "hits": 22
+        },
+        "stairsCache": {
+          "count": 91,
+          "hits": 91
+        },
+        "missingChecks": []
+      }
+    },
+    {
+      "id": "F-EXIT-3",
+      "text": "存档迁移与导入/导出、损坏恢复；错误边界和离线提示",
+      "status": "PASS",
+      "detail": "literal PASS：存档 v1→v2 迁移 / 多槽 / checksum / 备份环 / 损坏保留 / IndexedDB adapter（E：saveMigration 单测 + e-save e2e 32/32；migrat.* 30）+ F save UI（task-87：89/89 e2e，导出/导入 JSON、槽切换/删除、备份恢复、错误提示）；错误边界：fatal-layer + showFatal + window.error / unhandledrejection → errors[]；离线提示：PWA offline banner（断网/已缓存/未缓存，e2e）。",
+      "gaps": [
+        "“错误边界”= 页面级 fatal layer + showFatal + window.error / unhandledrejection 收集；无独立 error-boundary 框架 / 无崩溃上报；无错误注入专项 e2e（仅 e2e console/pageErrors 0）",
+        "存档默认路径仍是 localStorage；IndexedDB adapter 仅单测；save UI e2e 仅 Chrome headless；无跨浏览器验证",
+        "迁移链只到 v2：无降级/回滚 v1 writer；未知/未来版本明确拒绝"
+      ],
+      "evidence": [
+        "src/core/saveMigration.ts",
+        "src/core/saveStore.ts",
+        "src/core/saveService.ts",
+        "evidence/f-gate-save-e2e.json",
+        "evidence/f-save-ui-e2e.json",
+        "src/ui/saveManager.ts",
+        "docs/plans/F-save-ui.md",
+        "src/game/app.ts",
+        "src/main.ts",
+        "evidence/f-pwa-e2e.json"
+      ],
+      "data": {
+        "saveVersion": 2,
+        "saveFeatures": {
+          "saveVersion": 2,
+          "legacyV1": true,
+          "migrateDetailed": true,
+          "checksum": true,
+          "slots": true,
+          "exportImport": true,
+          "backups": true,
+          "indexedDb": true
+        },
+        "saveE2e": {
+          "total": 32,
+          "pass": 32,
+          "fail": 0
+        },
+        "saveMigratChecks": 30,
+        "saveUi": {
+          "total": 89,
+          "pass": 89,
+          "fail": 0
+        },
+        "saveUiUnit": {
+          "tests": 1146,
+          "pass": 1138,
+          "fail": 0,
+          "skipped": 8
+        },
+        "errorBoundary": {
+          "showFatal": true,
+          "windowError": true,
+          "unhandledRejection": true,
+          "fatalLayer": true
+        },
+        "offlineHint": "PWA offline banner (pwa.offline)",
+        "missingChecks": []
+      }
+    },
+    {
+      "id": "F-EXIT-4",
+      "text": "许可证/隐私/版权清单；内容与文化顾问审阅；可选遥测/崩溃报告需用户同意并说明保留期限",
+      "status": "NOT_DONE",
+      "detail": "literal NOT_DONE：license 只有 world-src/sources.json 的 15/15 条 source license 字段 + 旧站 ../docs/CREDITS.md；无 openworld F 级「许可证/隐私/版权清单」文档（licenseDocs 0 / privacyDocs 0）。src 中 telemetry 词命中 19 处（均为本地调试 telemetry：landing / NPC walker），无远端遥测 / 崩溃报告，无用户同意 / 保留期限说明。文化顾问审阅无记录（culture docs 0）；D/E 文案仍 design-level。",
+      "gaps": [
+        "无 openworld 的许可证/隐私/版权清单文档（只有 world-src/sources.json 的 per-source license 字段 15/15 与旧站 ../docs/CREDITS.md）",
+        "无隐私说明；无远端遥测/崩溃报告的同意机制与保留期限（src 19 处 telemetry 命中均为本地调试 telemetry，非上报）",
+        "无文化顾问审阅记录；D 主线 49 条石刻/古树名木 + 6 条 culture 文案仍 design-level 待复核（D-status）",
+        "第三方素材商用许可未清（../docs/CREDITS.md：第三方媒体仅非商业演示），Esri 等非商用数据需在商业发行前替换"
+      ],
+      "evidence": [
+        "world-src/sources.json",
+        "../docs/CREDITS.md",
+        "docs/development-plan.md",
+        "docs/gates/D-status.md"
+      ],
+      "data": {
+        "sources": 15,
+        "withLicense": 15,
+        "withLicenseEvidence": 15,
+        "licenseDocs": [],
+        "privacyDocs": [],
+        "telemetryHits": 19,
+        "telemetryHitsLocalDebugOnly": true,
+        "cultureReviewDocs": [],
+        "cultureConsultantReview": false,
+        "telemetryConsent": false,
+        "retentionPolicy": false
+      },
+      "waived": true,
+      "literalStatus": "NOT_DONE",
+      "waiverId": "F-OWNER-WAIVER-2026-12-20",
+      "waiverDisposition": "waived-for-F-gate"
+    },
+    {
+      "id": "F-EXIT-5",
+      "text": "浏览器/设备矩阵（Chrome/Edge WebGPU/WebGL2、Firefox、Safari 26+、iOS/Android 轻体验、微信内置浏览器）；低端真实设备；弱网/断网/切标签/锁屏/恢复；目标硬件真机记录",
+      "status": "NOT_DONE",
+      "detail": "literal NOT_DONE：Chrome headless 四象限 4/4 ok（WebGPU high + WebGL2 standard × street/stairs）；Playwright WebKit 4/4 ready（方向性，非 Safari 26+）；Firefox 0；Safari 26+ 0；iOS/Android 0；微信 0；低端真实设备 0；弱网仅 P1 50 Mbps 限速 + CPU 4×/8×；断网/离线 PASS（PWA e2e）；切标签/锁屏/恢复未测；无真机记录。",
+      "gaps": [
+        "Firefox 未测（evidence 无 firefox 记录）",
+        "Safari 26+ 未测（仅 Playwright WebKit 方向性 4/4；非真实 Safari 26+）",
+        "iOS / Android 轻体验未做（0）",
+        "微信内置浏览器未测（0）",
+        "低端真实设备 / 目标中端机未测（0 条真机记录）",
+        "弱网仅 P1 50 Mbps 限速 smoke + CPU 4×/8× 降速（非真实弱网）；切标签/锁屏/恢复未测（断网/离线 PASS via PWA e2e）",
+        "Chrome/Edge：Chrome headless 四象限 4/4 ok；Edge 未单独测"
+      ],
+      "evidence": [
+        "evidence/p0-matrix-p1-prod.json",
+        "evidence/p0-matrix-p1-dev.json",
+        "evidence/p0-matrix-p1-prod-throttled.json",
+        "evidence/p1-webkit.json",
+        "evidence/p1-cpu-throttle.json",
+        "evidence/f-pwa-e2e.json",
+        "docs/development-plan.md"
+      ],
+      "data": {
+        "chromeQuadrants": {
+          "total": 4,
+          "ok": 4,
+          "backends": [
+            "webgl2",
+            "webgpu"
+          ]
+        },
+        "webkit": {
+          "total": 4,
+          "ready": 4
+        },
+        "firefox": false,
+        "safari26": false,
+        "iosAndroid": false,
+        "wechat": false,
+        "realDeviceRecords": 0,
+        "matrixFiles": [],
+        "weakNet": {
+          "throttledSmoke": false,
+          "throttle": null,
+          "cpuThrottle": true
+        },
+        "offline": true,
+        "tabVisibility": false,
+        "lockScreen": false
+      },
+      "waived": true,
+      "literalStatus": "NOT_DONE",
+      "waiverId": "F-OWNER-WAIVER-2026-12-20",
+      "waiverDisposition": "waived-for-F-gate"
+    },
+    {
+      "id": "F-EXIT-6",
+      "text": "发布候选：版本文案、升级说明、回滚、CDN/部署说明；全量自动+人工验收；无 P0/P1 缺陷",
+      "status": "NOT_DONE",
+      "detail": "literal NOT_DONE：无发布候选 / 版本文案 / 升级说明 / 回滚 / CDN 部署说明；无内容锁定 / RC manifest；版本回滚未实现（SW 只删旧 shell）；无缺陷台账 / P0–P1 分诊；无人工验收 / 试玩记录；全量自动验收只完成 F 快照的 unit / typecheck / 4 e2e / PWA 42/42 / B1 29/29，人工验收与 P0/P1 台账缺。",
+      "gaps": [
+        "无版本文案 / 升级说明 / CDN / 部署说明 / 回滚方案文档（rcDocs 0）",
+        "无版本回滚实现（SW 只删旧 shell；rollbackHits 0；无保留上一版构建/回滚开关/演练）",
+        "无 RC manifest / 内容锁 / 冻结哈希 / 版本号日期负责人 / 解冻流程",
+        "无缺陷台账 / P0–P1 分诊（defect ledger files 0）；无全量人工验收 / 试玩（docs/reviews: b1-bypass-review.md）",
+        "全量自动验收只覆盖本次 unit / typecheck / 4 e2e / PWA e2e / B1 gate；无 CI、无完整 check 全链、无截图/性能回归"
+      ],
+      "evidence": [
+        "scripts/validate-f-gate.mjs",
+        "package.json",
+        "docs/development-plan.md",
+        "evidence/b6-b-gate-report.json",
+        "evidence/b1-gate-report.json"
+      ],
+      "data": {
+        "rcDocs": [],
+        "defectLedgerFiles": [],
+        "reviews": [
+          "docs/reviews/b1-bypass-review.md"
+        ],
+        "manualAcceptance": false,
+        "rollbackHits": 0,
+        "contentLock": false,
+        "ci": false
+      },
+      "waived": true,
+      "literalStatus": "NOT_DONE",
+      "waiverId": "F-OWNER-WAIVER-2026-12-20",
+      "waiverDisposition": "waived-for-F-gate"
+    }
+  ],
+  "checks": [
+    {
+      "id": "gate.planRef",
+      "group": "gate",
+      "label": "development-plan stage F section (L169-175) + §4 quantitative gate table present",
+      "status": "PASS",
+      "detail": "L169 ### 阶段 F · P5 性能、离线与发行候选（约 2–3 个月） · L175 只有 F 门通过后 · bullets keywords 5/5 · §4 line 184",
+      "evidence": [
+        "docs/development-plan.md"
+      ]
+    },
+    {
+      "id": "gate.criteriaDerivation",
+      "group": "gate",
+      "label": "plan has no literal F 门退出 clause -> 6 F-EXIT criteria are a literal split of L171-175 bullets + §4 (L177-190)",
+      "status": "PASS",
+      "detail": "hasLiteralFExit=false · derived F-EXIT-1..6 from L171-175 bullets + §4 quantitative gate; thresholds not invented",
+      "evidence": [
+        "docs/development-plan.md"
+      ]
+    },
+    {
+      "id": "gate.worldData",
+      "group": "gate",
+      "label": "world.v2.json: 3 routes / 80 cells, contentHash bound to PWA build worldHash",
+      "status": "PASS",
+      "detail": "routes 3 / cells 80 / contentHash 4997064cd74b8e0d / sMax 9887.0186",
+      "evidence": [
+        "public/data/world.v2.json"
+      ]
+    },
+    {
+      "id": "pwa.manifest",
+      "group": "pwa",
+      "label": "manifest.webmanifest installable shape (standalone / 192+512+maskable icons / 3 shortcuts) and zero external URLs",
+      "status": "PASS",
+      "detail": "name \"数游泰山 · 一日登顶\" · icons 4 · shortcuts 3 · start_url \"./?source=pwa\" · externalUrls false",
+      "evidence": [
+        "public/manifest.webmanifest"
+      ]
+    },
+    {
+      "id": "pwa.swTemplate",
+      "group": "pwa",
+      "label": "public/sw.js template: placeholders, chapter/update message contract, install never auto-skipWaiting, activate claims clients",
+      "status": "PASS",
+      "detail": "placeholders 3/3 · installBlock skipWaiting=false · claim=true · bytes 10,287",
+      "evidence": [
+        "public/sw.js"
+      ]
+    },
+    {
+      "id": "pwa.build",
+      "group": "pwa",
+      "label": "dist/pwa-build.json + dist/sw.js injected buildId: content-addressed shell, worldHash == world.v2 contentHash, matching e2e build",
+      "status": "PASS",
+      "detail": "buildId b-fdc01519ec0b · worldHash 4997064cd74b8e0d · precacheCount 314 · swBuilt bytes 23,453 · placeholderLeft false",
+      "evidence": [
+        "dist/pwa-build.json",
+        "dist/sw.js",
+        "evidence/f-pwa-build.log"
+      ]
+    },
+    {
+      "id": "pwa.chapters",
+      "group": "pwa",
+      "label": "public/pwa-chapters.json: 3 route-level chapters street 22 / stairs 91 / full 468 files (W41 W42 six-layer chapters), worldContentHash bound",
+      "status": "PASS",
+      "detail": "worldContentHash 4997064cd74b8e0d · street 22f/15,406,431B · stairs 91f/106,266,809B · full 526f/361,180,115B",
+      "evidence": [
+        "public/pwa-chapters.json",
+        "scripts/pwa-chapters.mjs",
+        "evidence/f-pwa-chapters-check.log"
+      ]
+    },
+    {
+      "id": "pwa.e2e",
+      "group": "pwa",
+      "label": "tests/pwa-e2e.mjs real Chrome: 42/42 checks pass, 0 console errors / 0 page errors",
+      "status": "PASS",
+      "detail": "ok true · checks 42/42 · consoleErrors 0 · pageErrors 0 · generatedAt 2026-12-22T11:53:54.372Z",
+      "evidence": [
+        "evidence/f-pwa-e2e.json",
+        "tests/pwa-e2e.mjs"
+      ]
+    },
+    {
+      "id": "pwa.e2eCoverage",
+      "group": "pwa",
+      "label": "PWA e2e coverage: offline banner/reload/play, stairs offline boot, update toast/new shell/old shell gone/chapter caches kept, delete/clear",
+      "status": "PASS",
+      "detail": "13/13 required check ids present and ok",
+      "evidence": [
+        "evidence/f-pwa-e2e.json"
+      ]
+    },
+    {
+      "id": "pwa.gating",
+      "group": "pwa",
+      "label": "e2e build (vite --mode e2e) gates PWA off: 0 PWA DOM, no SW registration, __openworld intact; production build has PWA",
+      "status": "PASS",
+      "detail": "pwaRoot false · swRegistration false · apiPresent true · errors 0 · e2eBuildId b-d064d90adf3d",
+      "evidence": [
+        "evidence/f-pwa-e2e-gating.json",
+        "tests/pwa-e2e.mjs"
+      ]
+    },
+    {
+      "id": "pwa.unit",
+      "group": "pwa",
+      "label": "tests/unit/pwa.test.mjs = 12/12 pass / 0 fail",
+      "status": "PASS",
+      "detail": "tests 12 / pass 12 / fail 0",
+      "evidence": [
+        "evidence/f-pwa-unit.log",
+        "tests/unit/pwa.test.mjs"
+      ]
+    },
+    {
+      "id": "pwa.offline",
+      "group": "pwa",
+      "label": "offline chapter e2e: street 12/12 + stairs 57/57 cache hits; offline reload and playing; 0 offline errors/failed requests",
+      "status": "PASS",
+      "detail": "street 22/22 · stairs 91/91 · offlineReloadMs 850 · stairsOfflineBootMs 1291 · playing true · s 1654.6 m / 1897.5 m",
+      "evidence": [
+        "evidence/f-pwa-e2e.json"
+      ]
+    },
+    {
+      "id": "pwa.update",
+      "group": "pwa",
+      "label": "SW update flow: waiting worker -> toast -> SKIP_WAITING -> reload -> new shell active, old shell gone, 2 chapter caches kept",
+      "status": "PASS",
+      "detail": "waiting true · newShell true · oldShellGone true · chapterCachesKept 2 · update checks 8",
+      "evidence": [
+        "evidence/f-pwa-e2e.json"
+      ]
+    },
+    {
+      "id": "pwa.quotaClear",
+      "group": "pwa",
+      "label": "quota/cleanup surface: navigator.storage.estimate display + per-chapter delete + clear all (e2e verified)",
+      "status": "PASS",
+      "detail": "estimate true · clearChapters true · deleteChapter true · e2e delete/clear ok",
+      "evidence": [
+        "src/pwa/register.ts",
+        "evidence/f-pwa-e2e.json"
+      ]
+    },
+    {
+      "id": "pwa.wiring",
+      "group": "pwa",
+      "label": "app wiring: main.ts initPwa, index.html manifest link, vite.config pwaServiceWorkerPlugin, pwa:* scripts",
+      "status": "PASS",
+      "detail": "main true · index true · vite true · pwa:verify true",
+      "evidence": [
+        "src/main.ts",
+        "index.html",
+        "vite.config.ts",
+        "package.json"
+      ]
+    },
+    {
+      "id": "ev.unit",
+      "group": "evidence",
+      "label": "F snapshot npm run test:unit = 1146 tests / 1138 pass / 0 fail (>= 781 E baseline)",
+      "status": "PASS",
+      "detail": "tests 1146 / pass 1138 / fail 0 · log 117,442 B",
+      "evidence": [
+        "evidence/f-gate-unit.log"
+      ]
+    },
+    {
+      "id": "ev.unitCoverage",
+      "group": "evidence",
+      "label": "unit script includes saveMigration / npcPopulationRuntime / pwa suites; log shows their tests",
+      "status": "PASS",
+      "detail": "script pwa=true saveMigration=true npcPopulationRuntime=true · log pwa=true migrate=true",
+      "evidence": [
+        "package.json",
+        "evidence/f-gate-unit.log"
+      ]
+    },
+    {
+      "id": "ev.typecheck",
+      "group": "evidence",
+      "label": "npx tsc --noEmit exitCode 0 (F snapshot)",
+      "status": "PASS",
+      "detail": "exitCode 0 · logBytes 0 · generatedAt 2026-12-22T11:55:18.603Z",
+      "evidence": [
+        "evidence/f-gate-typecheck.json",
+        "evidence/f-gate-typecheck.log"
+      ]
+    },
+    {
+      "id": "ev.e2e.cSlice",
+      "group": "evidence",
+      "label": "c-slice e2e (F snapshot re-run) = 309/309 pass / 0 fail (>= 308)",
+      "status": "PASS",
+      "detail": "summary {\"total\":309,\"pass\":309,\"fail\":0} · generatedAt 2026-12-22T11:50:57.096Z",
+      "evidence": [
+        "evidence/f-gate-c-slice-e2e.json",
+        "evidence/f-gate-c-slice-e2e.log"
+      ]
+    },
+    {
+      "id": "ev.e2e.dMainline",
+      "group": "evidence",
+      "label": "d-mainline e2e (F snapshot re-run) = 502/502 pass / 0 fail (>= 450)",
+      "status": "PASS",
+      "detail": "summary {\"total\":502,\"pass\":502,\"fail\":0} · generatedAt 2026-12-22T11:52:12.549Z",
+      "evidence": [
+        "evidence/f-gate-d-mainline-e2e.json",
+        "evidence/f-gate-d-mainline-e2e.log"
+      ]
+    },
+    {
+      "id": "ev.e2e.npc",
+      "group": "evidence",
+      "label": "e-npc-runtime e2e (F snapshot re-run) = 72/72 pass / 0 fail (>= 72)",
+      "status": "PASS",
+      "detail": "summary {\"total\":72,\"pass\":72,\"fail\":0} · generatedAt 2026-12-22T11:52:21.938Z",
+      "evidence": [
+        "evidence/f-gate-npc-e2e.json",
+        "evidence/f-gate-npc-e2e.log"
+      ]
+    },
+    {
+      "id": "ev.e2e.save",
+      "group": "evidence",
+      "label": "e-save-migration e2e (F snapshot re-run) = 32/32 pass / 0 fail (>= 32; migrat.* 30)",
+      "status": "PASS",
+      "detail": "summary {\"total\":32,\"pass\":32,\"fail\":0} · migrat checks 30 · generatedAt 2026-12-22T11:52:31.592Z",
+      "evidence": [
+        "evidence/f-gate-save-e2e.json",
+        "evidence/f-gate-save-e2e.log"
+      ]
+    },
+    {
+      "id": "ev.saveSurface",
+      "group": "evidence",
+      "label": "save v2 surface: SAVE_VERSION 2, v1 migration, checksum, slots, export/import, backup ring, IndexedDB adapter",
+      "status": "PASS",
+      "detail": "{\"saveVersion\":2,\"legacyV1\":true,\"migrateDetailed\":true,\"checksum\":true,\"slots\":true,\"exportImport\":true,\"backups\":true,\"indexedDb\":true}",
+      "evidence": [
+        "src/core/saveMigration.ts",
+        "src/core/saveStore.ts",
+        "src/core/saveService.ts"
+      ]
+    },
+    {
+      "id": "ev.saveUi",
+      "group": "evidence",
+      "label": "F save UI e2e (task-87): export/import JSON, slot switch/delete, backup restore, error hints",
+      "status": "PASS",
+      "detail": "summary {\"total\":89,\"pass\":89,\"fail\":0} · checks 89 · generatedAt 2026-12-22T11:52:50.107Z",
+      "evidence": [
+        "evidence/f-save-ui-e2e.json",
+        "tests/f-save-ui-e2e.mjs",
+        "docs/plans/F-save-ui.md"
+      ]
+    },
+    {
+      "id": "ev.saveUiUnit",
+      "group": "evidence",
+      "label": "saveManager unit suite present in test:unit and passing (log tally + script wiring)",
+      "status": "PASS",
+      "detail": "log tally {\"tests\":1146,\"pass\":1138,\"fail\":0,\"skipped\":8} · test:unit includes saveManager true · unit log mentions saveManager true",
+      "evidence": [
+        "evidence/f-save-ui-unit.log",
+        "tests/unit/saveManager.test.mjs"
+      ]
+    },
+    {
+      "id": "ev.saveUiWiring",
+      "group": "evidence",
+      "label": "app.ts wires the F save manager UI (saveManager module)",
+      "status": "PASS",
+      "detail": "app.ts mentions SaveManager=true · saveManager.ts exists=true",
+      "evidence": [
+        "src/game/app.ts",
+        "src/ui/saveManager.ts"
+      ]
+    },
+    {
+      "id": "ev.errorBoundary",
+      "group": "evidence",
+      "label": "page error boundary: fatal-layer + showFatal + window.error / unhandledrejection -> errors[]",
+      "status": "PASS",
+      "detail": "showFatal true · window.error true · unhandledrejection true · fatal-layer true",
+      "evidence": [
+        "src/game/app.ts",
+        "src/main.ts"
+      ]
+    },
+    {
+      "id": "perf.budgetReport",
+      "group": "perf",
+      "label": "b6-budget-report.json exists: dev-host baseline only (status baseline-only-target-midrange-not-measured), gaps list explicit",
+      "status": "PASS",
+      "detail": "status baseline-only-target-midrange-not-measured · gaps 5 · probe avgFps 7.03 / p95 250 · smokeStartup 4",
+      "evidence": [
+        "evidence/b6-budget-report.json"
+      ]
+    },
+    {
+      "id": "perf.cpuThrottle",
+      "group": "perf",
+      "label": "p1-cpu-throttle.json: 1x / 4x / 8x Chromium CPU throttle measurements (dev-host only)",
+      "status": "PASS",
+      "detail": "1x 116.33fps/p95 8.6 · 4x 80.71fps/p95 18.4 · 8x 10.1fps/p95 250",
+      "evidence": [
+        "evidence/p1-cpu-throttle.json"
+      ]
+    },
+    {
+      "id": "matrix.webkit",
+      "group": "matrix",
+      "label": "Playwright WebKit (Safari-family, directional only) 4/4 quadrant ready",
+      "status": "PASS",
+      "detail": "ready 4/4 · note Playwright WebKit on Windows; directional Safari-family evidence only",
+      "evidence": [
+        "evidence/p1-webkit.json"
+      ]
+    },
+    {
+      "id": "matrix.chromeQuadrants",
+      "group": "matrix",
+      "label": "Chrome headless four-quadrant matrix (street/stairs x WebGPU/WebGL2) = 4/4 ok (P1 evidence)",
+      "status": "PASS",
+      "detail": "street/standard webgl2 true · street/high webgpu true · stairs/standard webgl2 true · stairs/high webgpu true",
+      "evidence": [
+        "evidence/p0-matrix-p1-prod.json"
+      ]
+    },
+    {
+      "id": "ev.sourceLedger",
+      "group": "evidence",
+      "label": "world-src/sources.json: per-source license fields (15/15) — partial input ledger only, no F release license ledger",
+      "status": "PASS",
+      "detail": "sources 15 · withLicense 15 · withLicenseEvidence 15 · licenseValues [\"MIT-project-original\"]",
+      "evidence": [
+        "world-src/sources.json"
+      ]
+    },
+    {
+      "id": "ev.freshness",
+      "group": "evidence",
+      "label": "all F-snapshot evidence generatedAt/mtime are after the newest relevant src/tests/public input mtime",
+      "status": "PASS",
+      "detail": "newest input tests/c-slice-e2e.mjs @ 2026-12-22T11:48:28.020Z · stale: none",
+      "evidence": [
+        "evidence/f-gate-unit.log",
+        "evidence/f-gate-typecheck.json",
+        "evidence/f-gate-c-slice-e2e.json",
+        "evidence/f-gate-d-mainline-e2e.json",
+        "evidence/f-gate-npc-e2e.json",
+        "evidence/f-gate-save-e2e.json",
+        "evidence/f-pwa-e2e.json",
+        "evidence/f-save-ui-e2e.json"
+      ]
+    },
+    {
+      "id": "ev.eGate",
+      "group": "evidence",
+      "label": "E gate report present: waiver-aware PASS, literalVerdict NOT_PASS (E snapshot; not inherited by the F gate)",
+      "status": "PASS",
+      "detail": "verdict PASS · literal NOT_PASS · generatedAt 2026-12-22T11:55:19.377Z · eGateAppSha b1f8af930114bc6b · currentAppSha b1f8af930114bc6b",
+      "evidence": [
+        "evidence/e-gate-report.json"
+      ]
+    },
+    {
+      "id": "ev.b1Gate",
+      "group": "evidence",
+      "label": "B1 gate 29/29 PASS + b1 ledger inputs.final.appTsSha256 matches current app.ts (task-87 amend required)",
+      "status": "PASS",
+      "detail": "verdict PASS · summary 29/29 fail 0 · ledgerApp b1f8af930114bc6b · appSha b1f8af930114bc6b",
+      "evidence": [
+        "evidence/b1-gate-report.json",
+        "evidence/b1-arc-reparam.json",
+        "src/game/app.ts"
+      ]
+    },
+    {
+      "id": "ev.validatorWiring",
+      "group": "wiring",
+      "label": "package.json wires f:gate / f:gate:report to scripts/validate-f-gate.mjs",
+      "status": "PASS",
+      "detail": "f:gate=\"node scripts/validate-f-gate.mjs\" · f:gate:report=\"node scripts/validate-f-gate.mjs --report evidence/f-gate-report.json --write-docs\"",
+      "evidence": [
+        "package.json",
+        "scripts/validate-f-gate.mjs"
+      ]
+    },
+    {
+      "id": "waiver.ownerScope",
+      "group": "waiver",
+      "label": "owner scope waiver manifest valid + applied to exactly F-EXIT-1 / F-EXIT-4 / F-EXIT-5 / F-EXIT-6 (literal NOT_DONE retained)",
+      "status": "PASS",
+      "detail": "owner quote + lead-relayed quote verified verbatim; 4/4 declared criteria waived: F-EXIT-1, F-EXIT-4, F-EXIT-5, F-EXIT-6; literal statuses retained NOT_DONE; docSha256 146138e93c4b0a9e",
+      "evidence": [
+        "docs/gates/F-owner-waiver-2026-12-20.md"
+      ],
+      "data": {
+        "waiverId": "F-OWNER-WAIVER-2026-12-20",
+        "docSha256": "146138e93c4b0a9e8fd5e1c892e369ae7471c7ebf09b768816a0ab376b4def02",
+        "applied": true,
+        "appliedTo": [
+          "F-EXIT-1",
+          "F-EXIT-4",
+          "F-EXIT-5",
+          "F-EXIT-6"
+        ],
+        "problems": []
+      }
+    }
+  ],
+  "healthSummary": {
+    "total": 37,
+    "pass": 37,
+    "warn": 0,
+    "fail": 0
+  },
+  "stageFScope": [
+    {
+      "id": "F-PERF-1",
+      "requirement": "目标中端机 1080p 60 fps / p95 ≤16.7 ms",
+      "status": "NOT_DONE",
+      "detail": "未测；b6-budget-report.status = baseline-only-target-midrange-not-measured；dev-host headless probe avgFps 7.03 / p95 250 ms"
+    },
+    {
+      "id": "F-PERF-2",
+      "requirement": "流式 p99 ≤50 ms、每 10 分钟 >33 ms 卡顿 0",
+      "status": "NOT_DONE",
+      "detail": "无 10 分钟长跑 / 无流式 p99 测量"
+    },
+    {
+      "id": "F-PERF-3",
+      "requirement": "内存标准 1.5–2 GB / 高画质 2.5–3 GB",
+      "status": "NOT_DONE",
+      "detail": "无内存测量（b6-budget-report.gaps: memory budgets not measured）"
+    },
+    {
+      "id": "F-PERF-4",
+      "requirement": "GPU / 内存 / 加载 / 长任务报告入库",
+      "status": "NOT_DONE",
+      "detail": "仅 b6-budget-report dev-host baseline；无 long task / memory report"
+    },
+    {
+      "id": "F-PERF-5",
+      "requirement": "性能 / 内存 / LOD / 纹理流送总清理",
+      "status": "NOT_DONE",
+      "detail": "无 LOD 梯度 / 贴图流送实现与报告"
+    },
+    {
+      "id": "F-PWA-1",
+      "requirement": "PWA manifest",
+      "status": "PASS",
+      "detail": "manifest.webmanifest 4 icons / 3 shortcuts / standalone / 零外链"
+    },
+    {
+      "id": "F-PWA-2",
+      "requirement": "Service Worker + 注册",
+      "status": "PASS",
+      "detail": "public/sw.js 模板 → 构建注入 dist/sw.js；main.ts initPwa；e2e sw.controller / sw.shellCache"
+    },
+    {
+      "id": "F-PWA-3",
+      "requirement": "按章节缓存与离线继续",
+      "status": "PASS",
+      "detail": "3 章 route 级：street 12 / stairs 57 / full 208；e2e street+stairs 断网重载并 playing；full 仅单测闭包"
+    },
+    {
+      "id": "F-PWA-4",
+      "requirement": "配额 / 清理 / 更新提示",
+      "status": "PASS",
+      "detail": "storage.estimate 展示 + 删除/清空 + waiting SW toast → 立即更新 → reload；无 quota persist"
+    },
+    {
+      "id": "F-PWA-5",
+      "requirement": "内容 hash + 长缓存",
+      "status": "PASS",
+      "detail": "buildId b-fdc01519ec0b + worldHash 4997064cd74b8e0d + 314 条 precache"
+    },
+    {
+      "id": "F-PWA-6",
+      "requirement": "版本回滚",
+      "status": "NOT_DONE",
+      "detail": "无；SW 只删旧 shell，不保留上一版构建；无回滚开关/演练"
+    },
+    {
+      "id": "F-PWA-7",
+      "requirement": "可选 Tauri 2 Windows 壳（PWA 验收后评估，不阻塞发行）",
+      "status": "NOT_DONE",
+      "detail": "未评估、未实现（可选）"
+    },
+    {
+      "id": "F-SAVE-1",
+      "requirement": "存档迁移 v1→v2",
+      "status": "PASS",
+      "detail": "SAVE_VERSION 2；v1 信封迁移 + 回写；checksum；多槽；备份环"
+    },
+    {
+      "id": "F-SAVE-2",
+      "requirement": "导入/导出 + 多槽 + 备份/损坏恢复（含 save UI）",
+      "status": "PASS",
+      "detail": "save UI e2e 89/89 · e-save e2e 32/32（migrat.* 30）"
+    },
+    {
+      "id": "F-SAVE-3",
+      "requirement": "错误边界",
+      "status": "PASS",
+      "detail": "fatal-layer + showFatal + window.error / unhandledrejection → errors[]（非崩溃上报）"
+    },
+    {
+      "id": "F-SAVE-4",
+      "requirement": "离线提示",
+      "status": "PASS",
+      "detail": "PWA offline banner 三态 + e2e offline.bannerShown / bannerAfterReload / stairsBanner"
+    },
+    {
+      "id": "F-OPS-1",
+      "requirement": "可选遥测 / 崩溃报告（同意 + 保留期限）",
+      "status": "NOT_DONE",
+      "detail": "src 命中 19（均本地调试 telemetry）；无远端遥测/崩溃报告、无同意/保留期限"
+    },
+    {
+      "id": "F-OPS-2",
+      "requirement": "许可证 / 隐私 / 版权清单",
+      "status": "NOT_DONE",
+      "detail": "仅 world-src/sources.json 15/15 + 旧站 ../docs/CREDITS.md；无 openworld license/privacy/copyright 清单"
+    },
+    {
+      "id": "F-OPS-3",
+      "requirement": "内容与文化顾问审阅",
+      "status": "NOT_DONE",
+      "detail": "无审阅记录；D/E 文案 design-level 待复核"
+    },
+    {
+      "id": "F-MATRIX-1",
+      "requirement": "Chrome/Edge WebGPU/WebGL2",
+      "status": "PASS",
+      "detail": "Chrome headless 四象限 4/4 ok（WebGPU + WebGL2）；Edge 未单独测"
+    },
+    {
+      "id": "F-MATRIX-2",
+      "requirement": "Firefox",
+      "status": "NOT_DONE",
+      "detail": "未测"
+    },
+    {
+      "id": "F-MATRIX-3",
+      "requirement": "Safari 26+",
+      "status": "NOT_DONE",
+      "detail": "仅 Playwright WebKit 4/4 方向性；非 Safari 26+"
+    },
+    {
+      "id": "F-MATRIX-4",
+      "requirement": "iOS / Android 轻体验",
+      "status": "NOT_DONE",
+      "detail": "未做"
+    },
+    {
+      "id": "F-MATRIX-5",
+      "requirement": "微信内置浏览器",
+      "status": "NOT_DONE",
+      "detail": "未测"
+    },
+    {
+      "id": "F-MATRIX-6",
+      "requirement": "低端真实设备",
+      "status": "NOT_DONE",
+      "detail": "仅 CPU 4×/8× 降速近似（1× 116.33fps / 4× 80.71fps / 8× 10.1fps）"
+    },
+    {
+      "id": "F-MATRIX-7",
+      "requirement": "弱网 / 断网 / 切标签 / 锁屏 / 恢复",
+      "status": "NOT_DONE",
+      "detail": "断网 PASS（PWA e2e）；弱网 P1 50 Mbps 限速；切标签/锁屏/恢复未测"
+    },
+    {
+      "id": "F-MATRIX-8",
+      "requirement": "目标硬件真机记录",
+      "status": "NOT_DONE",
+      "detail": "0 条真机记录"
+    },
+    {
+      "id": "F-RC-1",
+      "requirement": "版本文案",
+      "status": "NOT_DONE",
+      "detail": "无"
+    },
+    {
+      "id": "F-RC-2",
+      "requirement": "升级说明",
+      "status": "NOT_DONE",
+      "detail": "无（仅 PWA 更新 toast）"
+    },
+    {
+      "id": "F-RC-3",
+      "requirement": "回滚",
+      "status": "NOT_DONE",
+      "detail": "无回滚实现/方案/演练"
+    },
+    {
+      "id": "F-RC-4",
+      "requirement": "CDN / 部署说明",
+      "status": "NOT_DONE",
+      "detail": "无"
+    },
+    {
+      "id": "F-RC-5",
+      "requirement": "全量自动 + 人工验收",
+      "status": "NOT_DONE",
+      "detail": "自动：unit 1138/1146、typecheck 0、4 e2e pass、PWA 42/42、B1 29/29；人工验收 0"
+    },
+    {
+      "id": "F-RC-6",
+      "requirement": "无 P0/P1 缺陷",
+      "status": "NOT_DONE",
+      "detail": "无缺陷台账 / P0–P1 分诊；D/E waived 项 carry-forward"
+    }
+  ],
+  "scopeSummary": {
+    "total": 33,
+    "pass": 10,
+    "fail": 0,
+    "notDone": 23,
+    "passIds": [
+      "F-PWA-1",
+      "F-PWA-2",
+      "F-PWA-3",
+      "F-PWA-4",
+      "F-PWA-5",
+      "F-SAVE-1",
+      "F-SAVE-2",
+      "F-SAVE-3",
+      "F-SAVE-4",
+      "F-MATRIX-1"
+    ]
+  },
+  "data": {
+    "world": {
+      "routeCount": 3,
+      "cellCount": 80,
+      "sMax": 9887.0186,
+      "contentHash": "4997064cd74b8e0d"
+    },
+    "pwa": {
+      "buildId": "b-fdc01519ec0b",
+      "worldHash": "4997064cd74b8e0d",
+      "precacheCount": 314,
+      "chapterFiles": {
+        "street": 22,
+        "stairs": 91,
+        "full": 526
+      },
+      "e2eChecks": 42,
+      "e2ePass": 42,
+      "unit": {
+        "tests": 12,
+        "pass": 12,
+        "fail": 0,
+        "skipped": 0
+      },
+      "offlineReloadMs": 850,
+      "stairsOfflineBootMs": 1291
+    },
+    "unit": {
+      "tests": 1146,
+      "pass": 1138,
+      "fail": 0,
+      "skipped": 8
+    },
+    "e2e": {
+      "cSlice": {
+        "total": 309,
+        "pass": 309,
+        "fail": 0
+      },
+      "dMainline": {
+        "total": 502,
+        "pass": 502,
+        "fail": 0
+      },
+      "npc": {
+        "total": 72,
+        "pass": 72,
+        "fail": 0
+      },
+      "save": {
+        "total": 32,
+        "pass": 32,
+        "fail": 0
+      },
+      "saveMigratChecks": 30,
+      "saveUi": {
+        "total": 89,
+        "pass": 89,
+        "fail": 0
+      }
+    },
+    "perf": {
+      "budgetStatus": "baseline-only-target-midrange-not-measured",
+      "probePerfObserved": {
+        "renderFrames": 398,
+        "simTicks": 273974,
+        "elapsedSec": 56.6,
+        "avgFps": 7.03,
+        "p50FrameMs": 19.8,
+        "p95FrameMs": 250,
+        "p99FrameMs": 250,
+        "droppedTicks": 736,
+        "maxFrameMs": 250
+      },
+      "cpuThrottle": [
+        {
+          "rate": 1,
+          "avgFps": 116.33,
+          "p95FrameMs": 8.6,
+          "p99FrameMs": 8.7
+        },
+        {
+          "rate": 4,
+          "avgFps": 80.71,
+          "p95FrameMs": 18.4,
+          "p99FrameMs": 108.9
+        },
+        {
+          "rate": 8,
+          "avgFps": 10.1,
+          "p95FrameMs": 250,
+          "p99FrameMs": 250
+        }
+      ],
+      "gaps": [
+        "target midrange device walk not measured (literal B gate exit clause NOT_DONE; waived for the B gate only by B6-OWNER-WAIVER-2026-12-20 — still not a target-device measurement)",
+        "target-device frame pacing (1080p 60 fps, p95 <= 16.7 ms) not measured; probe endState.perf is headless and not an acceptance",
+        "first playable set / transfer / memory budgets not measured in B6",
+        "B2 stairs collision is 1.4323x over its contract budget (D-04 waiver, NOT a budget PASS)",
+        "B1 G4 visual 13-col disclosure: 6 high / 1 zone at cross-leg shoulder overlap (walkable band 0 flagged)"
+      ]
+    },
+    "matrix": {
+      "chromeQuadrants": {
+        "total": 4,
+        "ok": 4
+      },
+      "webkit": {
+        "total": 4,
+        "ready": 4
+      },
+      "firefox": false,
+      "safari26": false,
+      "iosAndroid": false,
+      "wechat": false,
+      "realDeviceRecords": 0,
+      "matrixFiles": []
+    },
+    "ops": {
+      "sources": 15,
+      "withLicense": 15,
+      "withLicenseEvidence": 15,
+      "privacyDocs": [],
+      "licenseDocs": [],
+      "telemetryHits": 19,
+      "cultureReviewDocs": [],
+      "cultureConsultantReview": false
+    },
+    "rc": {
+      "rcDocs": [],
+      "defectLedgerFiles": [],
+      "reviews": [
+        "docs/reviews/b1-bypass-review.md"
+      ],
+      "manualAcceptance": false,
+      "rollbackHits": 0
+    },
+    "appSha256": "b1f8af930114bc6b3b0331a4595c7a669e8ef93a1cee0256f0c82fe303924f76",
+    "eGate": {
+      "generatedAt": "2026-12-22T11:55:19.377Z",
+      "appSha256": "b1f8af930114bc6b3b0331a4595c7a669e8ef93a1cee0256f0c82fe303924f76",
+      "staleVsCurrentApp": false,
+      "verdict": "PASS",
+      "literalVerdict": "NOT_PASS"
+    },
+    "b1": {
+      "verdict": "PASS",
+      "summary": {
+        "total": 29,
+        "pass": 29,
+        "fail": 0,
+        "notDone": 0,
+        "advisory": 0,
+        "blocking": 28,
+        "blockingPass": 28,
+        "blockers": 0,
+        "core": {
+          "total": 13,
+          "pass": 13,
+          "fail": 0,
+          "notDone": 0,
+          "advisory": 0
+        },
+        "extended": {
+          "total": 16,
+          "pass": 16,
+          "fail": 0,
+          "notDone": 0,
+          "advisory": 0
+        },
+        "byGate": {
+          "G7": {
+            "total": 3,
+            "pass": 3,
+            "fail": 0,
+            "notDone": 0,
+            "advisory": 0
+          },
+          "G3": {
+            "total": 4,
+            "pass": 4,
+            "fail": 0,
+            "notDone": 0,
+            "advisory": 0
+          },
+          "G6": {
+            "total": 7,
+            "pass": 7,
+            "fail": 0,
+            "notDone": 0,
+            "advisory": 0
+          },
+          "G2": {
+            "total": 7,
+            "pass": 7,
+            "fail": 0,
+            "notDone": 0,
+            "advisory": 0
+          },
+          "G5": {
+            "total": 5,
+            "pass": 5,
+            "fail": 0,
+            "notDone": 0,
+            "advisory": 0
+          },
+          "G1": {
+            "total": 2,
+            "pass": 2,
+            "fail": 0,
+            "notDone": 0,
+            "advisory": 0
+          },
+          "G4": {
+            "total": 1,
+            "pass": 1,
+            "fail": 0,
+            "notDone": 0,
+            "advisory": 0
+          }
+        }
+      },
+      "ledgerAppTsSha256": "b1f8af930114bc6b3b0331a4595c7a669e8ef93a1cee0256f0c82fe303924f76"
+    },
+    "newestInput": {
+      "path": "tests/c-slice-e2e.mjs",
+      "mtimeMs": 1797940108020.9414,
+      "mtime": "2026-12-22T11:48:28.020Z"
+    },
+    "asOf": "2026-12-22T11:55:19.645Z"
+  },
+  "notes": [
+    "task-86: F gate automation + owner scope waiver closure after task-85 (PWA baseline) and task-87 (save UI).",
+    "No literal F 门退出 sentence exists in docs/development-plan.md: the 6 F-EXIT criteria are a literal split of the stage-F bullets (L171-175) plus the section-4 quantitative gate table (L177-190).",
+    "literalVerdict NOT_PASS retained: F-EXIT-1 / F-EXIT-4 / F-EXIT-5 / F-EXIT-6 stay NOT_DONE; they are waived only for the F gate verdict by F-OWNER-WAIVER-2026-12-20. F-EXIT-2 and F-EXIT-3 are literal PASS and are not waived.",
+    "Waivers are not inherited: only F-OWNER-WAIVER-2026-12-20 applies to the F gate; E/B/C/D waivers do not carry into it. B1/E/C/D gate reports were not modified by task-86.",
+    "This validator reads evidence only; it does not run browser e2e / unit tests / builds. Evidence was re-run by f-gate-closure on the task-87 snapshot and is bound by sha256 in snapshot + freshness checks.",
+    "E gate report was refreshed from the same F snapshot evidence (e-gate 18/18 PASS, waiver-aware PASS / literalVerdict NOT_PASS); the E waiver is NOT inherited by the F gate.",
+    "evidence/f-pwa-summary.json is the task-85-time snapshot (old buildId b-08c994619547); after task-87 the PWA build was re-run and the current buildId is b-fdc01519ec0b (dist/pwa-build.json / evidence/f-pwa-e2e.json / this report).",
+    "task-93 M22 gate rebind: after world contentHash deb17775e7544583 the PWA chapter catalog changed to street 12f/14,909,859 B, stairs 57f/104,783,331 B, full 210f/69,506,032 B (was street 14909844 B / stairs 56f/50,407,697 B / full 69,506,017 B). The pins at pwa.chapters / pwa.offline were updated to the new M22 snapshot values; waiver text and criteria are unchanged.",
+    "task-107 S15 gate rebind: after world contentHash a55922c3543c803e (P2 courtyard cut + turn smoothing) the PWA chapter catalog changed to street 12f/14,911,040 B, stairs 57f/104,784,512 B, full 208f/68,906,801 B (was full 210f/69,506,032 B / street 14,909,859 B / stairs 104,783,331 B). The pins at pwa.chapters / pwa.offline were updated to the S15 snapshot values; waiver text and criteria are unchanged."
+  ]
+}

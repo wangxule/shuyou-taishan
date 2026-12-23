@@ -1,0 +1,33 @@
+{
+  "generatedAt": "2026-12-19T15:18:44.239Z",
+  "previousLedger": {
+    "path": "evidence/b1-arc-reparam.json",
+    "sha256": "a77956aa70bb3f5723d0934605e43a6c0e34fb5f5e92895b3781fbf797f39492",
+    "archive": "evidence/b1-arc-reparam.s8-archive.json"
+  },
+  "newLedgerSha256": "d44d56cd2b22303ffcf5f613a674d689ebaa3749c2edc2e1b9d48f9e57763314",
+  "mismatchesBefore": [
+    {
+      "key": "buildWorldSha256",
+      "file": "scripts/build-world.mjs",
+      "before": "f91fe902062796e8a1707cccddb17847c01ebe6d33ea250786dd703968ba631c",
+      "after": "79eab10f3e2276c699ad14cc4eddd53121c7306f5c7970eadcf40a4e59ce575b"
+    },
+    {
+      "key": "validateWorldSha256",
+      "file": "scripts/validate-world.mjs",
+      "before": "e9869c9580132b99e742005061cbe4814527e6a9ad438e5d7db4329e0cca5745",
+      "after": "005eead120eba8b0c1168758c0789b31cb61530395f731a23cb2e849ab08f59b"
+    },
+    {
+      "key": "appTsSha256",
+      "file": "src/game/app.ts",
+      "before": "fc5a650bee9310cbb3af05843f3d14cb0a6d918392991bdd4eb005a6fdf481d6",
+      "after": "028bd0296471fe2aa558f63491d6096e66e2d009cf7067128cc59497149b9067"
+    }
+  ],
+  "hashesMatched": 18,
+  "hashesTotal": 18,
+  "canonicalUnchanged": true,
+  "note": "S8 gate report JSON was overwritten by the pre-refreeze gate run; its 29/29 PASS is recorded in docs/gates/B2.md. S9 gate report will be regenerated after this re-freeze."
+}

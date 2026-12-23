@@ -1,0 +1,1104 @@
+{
+  "schemaVersion": "b1-g2-fillet-1",
+  "generatedAt": "2026-12-19T10:20:13.374Z",
+  "author": "b1-g2-fillet-fixer",
+  "task": "task-23",
+  "status": "T1+T2+T3(rev2) landed on candidate state: 77 -> 14 steps >30deg (34 -> 3 clusters); seam 0; maxStep 88.86deg @ arc 6583.437 (T4 C02). after-bypass 0/0; bidirectional probe F 242385 / R 230335; stairs QA 7/7; world validate PASS + G2 arc contract PASS; audit-g2-corners --check 21/21 PASS (S2 golden). Remaining 14 corners = T4 (former C21/C24/C34) - NOT fixed (waiver candidate, no waiver signed). B1 gate is NOT passed.",
+  "summary": {
+    "baseline": {
+      "over30": 77,
+      "clusters": 34,
+      "seam": 10,
+      "maxStepDeg": 88.86,
+      "maxStepAtArcS": 6602.258,
+      "maxStepAtSourceS": 7468,
+      "rows": 13043,
+      "sMax": 8902.46495118527,
+      "contentHash": "5059d0fa2f1b35fb"
+    },
+    "final": {
+      "over30": 14,
+      "clusters": 3,
+      "seam": 0,
+      "raw": 14,
+      "rawRelationSameAsRaw": 14,
+      "maxStepDeg": 88.86,
+      "maxStepAtArcS": 6583.437,
+      "maxStepAtSourceS": 7468,
+      "rows": 13042,
+      "sMax": 8880.762113218037,
+      "contentHash": "2fc64878f3402750",
+      "fullProfileSha256": "5c771414a5ae006e7e1aeb77776d9bd0570a05aeeef50269b1cdab17e3607f75"
+    },
+    "filletsApplied": 33,
+    "stages": [
+      {
+        "id": "S1-baseline",
+        "over30": 77,
+        "clusters": 34,
+        "afterBypassFlagged": 0,
+        "forwardTicks": 242698,
+        "reverseTicks": 230801,
+        "failed": false
+      },
+      {
+        "id": "T1",
+        "over30": 63,
+        "clusters": 27,
+        "afterBypassFlagged": 0,
+        "forwardTicks": 242696,
+        "reverseTicks": 230741,
+        "failed": false
+      },
+      {
+        "id": "T2",
+        "over30": 30,
+        "clusters": 7,
+        "afterBypassFlagged": 0,
+        "forwardTicks": 242501,
+        "reverseTicks": 230546,
+        "failed": false
+      },
+      {
+        "id": "T3a",
+        "over30": 18,
+        "clusters": 4,
+        "afterBypassFlagged": 0,
+        "forwardTicks": 242430,
+        "reverseTicks": 230358,
+        "failed": false
+      },
+      {
+        "id": "T3-rev1-FAILED",
+        "over30": null,
+        "clusters": null,
+        "afterBypassFlagged": null,
+        "forwardTicks": 242402,
+        "reverseTicks": 126984,
+        "failed": true
+      },
+      {
+        "id": "T3-final",
+        "over30": 14,
+        "clusters": 3,
+        "afterBypassFlagged": 0,
+        "forwardTicks": 242385,
+        "reverseTicks": 230335,
+        "failed": false
+      }
+    ],
+    "gates": {
+      "afterBypass": {
+        "flaggedPoints": 0,
+        "zones": 0
+      },
+      "stairsQa": {
+        "pass": 7,
+        "total": 7
+      },
+      "walk": {
+        "forward": 242385,
+        "reverse": 230335
+      },
+      "worldValidation": {
+        "errors": 0,
+        "warnings": 320,
+        "contentHash": "2fc64878f3402750"
+      },
+      "arcContract": {
+        "contract": "g2-arc-length-1",
+        "route": "full",
+        "sMin": 0,
+        "sMax": 8880.762113218037,
+        "rows": 13042,
+        "horizontalLengthM": 8880.762,
+        "maxAbsDeltaSMinusHorizontalM": 9.032774528350274e-13,
+        "gapViolations": 0,
+        "nonMonotonicSteps": 0,
+        "zeroLengthSteps": 1633,
+        "cellsChecked": 66,
+        "collisionRowsChecked": 11725,
+        "collisionViolations": 0
+      }
+    }
+  },
+  "inputs": {
+    "baseline": {
+      "fullProfileSha256": "08e43c315811cee9238ea78b439d1a64f5eca7c1f718dd8a9b17863523932d52",
+      "decisionsSha256": "53723ef3375209e7c8749cf2ae0ac295194312a2226172e526592fdfc30e575b",
+      "buildWorldSha256": "350df1ac702af489abcb34c887a6446639db13ae917b5a6d1de2e8f5efe4d8b0",
+      "worldV2Sha256": "0ef14b96e0a5a5afd1905eb0b353753f70b52f951a83f7202a953ce85ecb8ec6",
+      "contentHash": "5059d0fa2f1b35fb"
+    },
+    "final": {
+      "fullProfileSha256": "5c771414a5ae006e7e1aeb77776d9bd0570a05aeeef50269b1cdab17e3607f75",
+      "fullProfileBytes": 1906963,
+      "decisionsSha256": "5331c7863887843a27f10afe73f522a1c6c1e6c6d37163fdaf6fdddc2ba6328d",
+      "decisionsBytes": 56019,
+      "buildWorldSha256": "350df1ac702af489abcb34c887a6446639db13ae917b5a6d1de2e8f5efe4d8b0",
+      "auditG2CornersSha256": "c75f9cecc39d2a9e181f236dfafea98c2f83d04fe4575a822c184e1ecc03ebca",
+      "worldV2Sha256": "0fde3874defee2bd2403c1cf49825d5f20db23abad582323df945dd7a3e774c1",
+      "contentHash": "2fc64878f3402750",
+      "afterBypassAuditSha256": "e441bfd12e0eb5bf429240b503c3f93438e3cd8a67f80eeb4627d1c98e0ab75d",
+      "validationSha256": "a64d73b634d716c2a510f3a0196b9a220c207ed83742106fdb56380422562ac9",
+      "probeSha256": "5205140b8bbed17fb54d5383b91110dbcecdd43849b9066658354119a124e6f2",
+      "stairsQaSha256": "43722dbd993a0408584e093f1382094f61f1d42741b47e273a87fee3991256ba",
+      "updateRouteStationsSha256": "e273e2a9e5d54feb93433fca2a7ddee9cf5d735212d8761bfe8bd7f0a69c50b9",
+      "routeStationsSha256": "d2b7d6f5b7578ce3d4ea01b45e57fcd8930ebadc47e9c3a65b78f0e701201960",
+      "b1StationsDocSha256": "728ec6faee5d8b85b5116e308461a37821c97b227a1a3888de9e0c0429732575"
+    }
+  },
+  "change": {
+    "what": "Append 33 fullCurves hermite-fillet entries (tangentMode geometric) to world-src/decisions/data-repairs.json: T1 F01-F09 (9), T2 F10-F29 (20), T3 F30-F34 with F33 rev2 (4). Windows are source-s; build applies fullCurves in array order after all previous curves; build recomputes s=arc length. Build logic unchanged.",
+    "fullCurvesBefore": 18,
+    "fullCurvesAfter": 51,
+    "filletsAdded": 33,
+    "fillets": [
+      {
+        "id": "b1-g2-fillet-t1-f01-c06-1875",
+        "stage": "T1",
+        "prescreenFix": "F01",
+        "cluster": "C06",
+        "fromS": 1874,
+        "toS": 1878.6,
+        "pull0": 1,
+        "pull1": 1,
+        "tangentMode": "geometric",
+        "coversCorners": "#13 (63.89deg @ arc1872.586/source1874.6)"
+      },
+      {
+        "id": "b1-g2-fillet-t1-f02-c06-1915",
+        "stage": "T1",
+        "prescreenFix": "F02",
+        "cluster": "C06",
+        "fromS": 1913.6,
+        "toS": 1916,
+        "pull0": 0.5,
+        "pull1": 0.5,
+        "tangentMode": "geometric",
+        "coversCorners": "#14 (38.50deg @ arc1889.678/source1914)"
+      },
+      {
+        "id": "b1-g2-fillet-t1-f03-c09-5625",
+        "stage": "T1",
+        "prescreenFix": "F03",
+        "cluster": "C09",
+        "fromS": 5604,
+        "toS": 5626,
+        "pull0": 6,
+        "pull1": 6,
+        "tangentMode": "geometric",
+        "coversCorners": "#21,#22,#23 (36.66/61.82/49.86deg @ source5606/5607/5624)"
+      },
+      {
+        "id": "b1-g2-fillet-t1-f04-c12-6297",
+        "stage": "T1",
+        "prescreenFix": "F04",
+        "cluster": "C12",
+        "fromS": 6294,
+        "toS": 6302,
+        "pull0": 3,
+        "pull1": 3,
+        "tangentMode": "geometric",
+        "coversCorners": "#27,#28 (71.12/34.77deg @ source6296/6300)"
+      },
+      {
+        "id": "b1-g2-fillet-t1-f05-c28-9095",
+        "stage": "T1",
+        "prescreenFix": "F05",
+        "cluster": "C28",
+        "fromS": 9093.1,
+        "toS": 9104.1,
+        "pull0": 5,
+        "pull1": 5,
+        "tangentMode": "geometric",
+        "coversCorners": "#64,#65 (78.49/34.50deg @ source9095.1/9103.1)"
+      },
+      {
+        "id": "b1-g2-fillet-t1-f06-c30-9582",
+        "stage": "T1",
+        "prescreenFix": "F06",
+        "cluster": "C30",
+        "fromS": 9577.1,
+        "toS": 9583.1,
+        "pull0": 2,
+        "pull1": 2,
+        "tangentMode": "geometric",
+        "coversCorners": "#67 (51.15deg @ source9582.1)"
+      },
+      {
+        "id": "b1-g2-fillet-t1-f07-c31-9758",
+        "stage": "T1",
+        "prescreenFix": "F07",
+        "cluster": "C31",
+        "fromS": 9757.1,
+        "toS": 9760.1,
+        "pull0": 1,
+        "pull1": 1,
+        "tangentMode": "geometric",
+        "coversCorners": "#68,#69 (32.30/32.51deg @ source9758.1/9759.1)"
+      },
+      {
+        "id": "b1-g2-fillet-t1-f08-c32-9861",
+        "stage": "T1",
+        "prescreenFix": "F08",
+        "cluster": "C32",
+        "fromS": 9856.1,
+        "toS": 9865.1,
+        "pull0": 4,
+        "pull1": 4,
+        "tangentMode": "geometric",
+        "coversCorners": "#70 (75.20deg @ source9861.1)"
+      },
+      {
+        "id": "b1-g2-fillet-t1-f09-c32-9895",
+        "stage": "T1",
+        "prescreenFix": "F09",
+        "cluster": "C32",
+        "fromS": 9894.1,
+        "toS": 9899.1,
+        "pull0": 1.5,
+        "pull1": 1.5,
+        "tangentMode": "geometric",
+        "coversCorners": "#71 (58.78deg @ source9895.1)"
+      },
+      {
+        "id": "b1-g2-fillet-t2-f10-c01",
+        "stage": "T2",
+        "prescreenFix": "F10",
+        "cluster": "C01",
+        "fromS": 28,
+        "toS": 43,
+        "pull0": 6,
+        "pull1": 6,
+        "tangentMode": "geometric",
+        "coversCorners": "#1,#2 (67.88/84.42deg)"
+      },
+      {
+        "id": "b1-g2-fillet-t2-f11-c02",
+        "stage": "T2",
+        "prescreenFix": "F11",
+        "cluster": "C02",
+        "fromS": 92,
+        "toS": 99,
+        "pull0": 3,
+        "pull1": 3,
+        "tangentMode": "geometric",
+        "coversCorners": "#3 (65.97deg)"
+      },
+      {
+        "id": "b1-g2-fillet-t2-f12-c03",
+        "stage": "T2",
+        "prescreenFix": "F12",
+        "cluster": "C03",
+        "fromS": 126,
+        "toS": 134,
+        "pull0": 3,
+        "pull1": 3,
+        "tangentMode": "geometric",
+        "coversCorners": "#4 (69.91deg)"
+      },
+      {
+        "id": "b1-g2-fillet-t2-f13-c04",
+        "stage": "T2",
+        "prescreenFix": "F13",
+        "cluster": "C04",
+        "fromS": 1428,
+        "toS": 1440,
+        "pull0": 5,
+        "pull1": 5,
+        "tangentMode": "geometric",
+        "coversCorners": "#5,#6 (65.75/45.78deg)"
+      },
+      {
+        "id": "b1-g2-fillet-t2-f14-c07",
+        "stage": "T2",
+        "prescreenFix": "F14",
+        "cluster": "C07",
+        "fromS": 4444,
+        "toS": 4472,
+        "pull0": 10,
+        "pull1": 10,
+        "tangentMode": "geometric",
+        "coversCorners": "#15,#16 (76.52/65.12deg)"
+      },
+      {
+        "id": "b1-g2-fillet-t2-f15-c10",
+        "stage": "T2",
+        "prescreenFix": "F15",
+        "cluster": "C10",
+        "fromS": 5771,
+        "toS": 5783,
+        "pull0": 3,
+        "pull1": 3,
+        "tangentMode": "geometric",
+        "coversCorners": "#24,#25 (42.23/37.30deg)"
+      },
+      {
+        "id": "b1-g2-fillet-t2-f16-c11",
+        "stage": "T2",
+        "prescreenFix": "F16",
+        "cluster": "C11",
+        "fromS": 6075,
+        "toS": 6078,
+        "pull0": 1.25,
+        "pull1": 1.25,
+        "tangentMode": "geometric",
+        "coversCorners": "#26 (43.00deg)"
+      },
+      {
+        "id": "b1-g2-fillet-t2-f17-c13",
+        "stage": "T2",
+        "prescreenFix": "F17",
+        "cluster": "C13",
+        "fromS": 6338,
+        "toS": 6340,
+        "pull0": 1,
+        "pull1": 1,
+        "tangentMode": "geometric",
+        "coversCorners": "#29 (32.35deg)"
+      },
+      {
+        "id": "b1-g2-fillet-t2-f18-c14",
+        "stage": "T2",
+        "prescreenFix": "F18",
+        "cluster": "C14",
+        "fromS": 6461,
+        "toS": 6474,
+        "pull0": 4,
+        "pull1": 4,
+        "tangentMode": "geometric",
+        "coversCorners": "#30,#31 (72.77/84.56deg)"
+      },
+      {
+        "id": "b1-g2-fillet-t2-f19-c16",
+        "stage": "T2",
+        "prescreenFix": "F19",
+        "cluster": "C16",
+        "fromS": 6619,
+        "toS": 6625,
+        "pull0": 2.5,
+        "pull1": 2.5,
+        "tangentMode": "geometric",
+        "coversCorners": "#34 (56.39deg)"
+      },
+      {
+        "id": "b1-g2-fillet-t2-f20-c17",
+        "stage": "T2",
+        "prescreenFix": "F20",
+        "cluster": "C17",
+        "fromS": 6733,
+        "toS": 6741,
+        "pull0": 3,
+        "pull1": 3,
+        "tangentMode": "geometric",
+        "coversCorners": "#35 (61.14deg)"
+      },
+      {
+        "id": "b1-g2-fillet-t2-f21-c18",
+        "stage": "T2",
+        "prescreenFix": "F21",
+        "cluster": "C18",
+        "fromS": 6801,
+        "toS": 6805,
+        "pull0": 2,
+        "pull1": 2,
+        "tangentMode": "geometric",
+        "coversCorners": "#36 (49.20deg)"
+      },
+      {
+        "id": "b1-g2-fillet-t2-f22-c19",
+        "stage": "T2",
+        "prescreenFix": "F22",
+        "cluster": "C19",
+        "fromS": 6836,
+        "toS": 6847,
+        "pull0": 4,
+        "pull1": 4,
+        "tangentMode": "geometric",
+        "coversCorners": "#37,#38 (60.63/49.15deg)"
+      },
+      {
+        "id": "b1-g2-fillet-t2-f23-c22",
+        "stage": "T2",
+        "prescreenFix": "F23",
+        "cluster": "C22",
+        "fromS": 7272,
+        "toS": 7275,
+        "pull0": 1.25,
+        "pull1": 1.25,
+        "tangentMode": "geometric",
+        "coversCorners": "#47 (45.33deg)"
+      },
+      {
+        "id": "b1-g2-fillet-t2-f24-c23",
+        "stage": "T2",
+        "prescreenFix": "F24",
+        "cluster": "C23",
+        "fromS": 7305,
+        "toS": 7311,
+        "pull0": 1,
+        "pull1": 1,
+        "tangentMode": "geometric",
+        "coversCorners": "#48,#49,#50,#51 (44.45/45.00/35.86/58.83deg)"
+      },
+      {
+        "id": "b1-g2-fillet-t2-f25-c25",
+        "stage": "T2",
+        "prescreenFix": "F25",
+        "cluster": "C25",
+        "fromS": 8121,
+        "toS": 8123,
+        "pull0": 1,
+        "pull1": 1,
+        "tangentMode": "geometric",
+        "coversCorners": "#58 (30.29deg)"
+      },
+      {
+        "id": "b1-g2-fillet-t2-f26-c26",
+        "stage": "T2",
+        "prescreenFix": "F26",
+        "cluster": "C26",
+        "fromS": 8945.1,
+        "toS": 8957.1,
+        "pull0": 2.5,
+        "pull1": 2.5,
+        "tangentMode": "geometric",
+        "coversCorners": "#59,#60,#61 (32.44/38.03/38.24deg)"
+      },
+      {
+        "id": "b1-g2-fillet-t2-f27-c27",
+        "stage": "T2",
+        "prescreenFix": "F27",
+        "cluster": "C27",
+        "fromS": 9015.1,
+        "toS": 9021.1,
+        "pull0": 1,
+        "pull1": 1,
+        "tangentMode": "geometric",
+        "coversCorners": "#62,#63 (31.16/75.81deg)"
+      },
+      {
+        "id": "b1-g2-fillet-t2-f28-c29",
+        "stage": "T2",
+        "prescreenFix": "F28",
+        "cluster": "C29",
+        "fromS": 9510.1,
+        "toS": 9515.1,
+        "pull0": 2,
+        "pull1": 2,
+        "tangentMode": "geometric",
+        "coversCorners": "#66 (45.60deg)"
+      },
+      {
+        "id": "b1-g2-fillet-t2-f29-c33",
+        "stage": "T2",
+        "prescreenFix": "F29",
+        "cluster": "C33",
+        "fromS": 10271.1,
+        "toS": 10282.1,
+        "pull0": 5,
+        "pull1": 5,
+        "tangentMode": "geometric",
+        "coversCorners": "#72,#73 (35.63/55.86deg)"
+      },
+      {
+        "id": "b1-g2-fillet-t3-f30-c05",
+        "stage": "T3",
+        "prescreenFix": "F30",
+        "cluster": "C05",
+        "fromS": 1796,
+        "toS": 1814,
+        "pull0": 6,
+        "pull1": 6,
+        "tangentMode": "geometric",
+        "coversCorners": "#7..#12 (35.94/58.06/66.46/82.87/32.86/56.60deg)"
+      },
+      {
+        "id": "b1-g2-fillet-t3-f31-c15",
+        "stage": "T3",
+        "prescreenFix": "F31",
+        "cluster": "C15",
+        "fromS": 6534,
+        "toS": 6561,
+        "pull0": 1,
+        "pull1": 1,
+        "tangentMode": "geometric",
+        "coversCorners": "#32,#33 (45.96/48.19deg)"
+      },
+      {
+        "id": "b1-g2-fillet-t3-f32-c20",
+        "stage": "T3",
+        "prescreenFix": "F32",
+        "cluster": "C20",
+        "fromS": 6983,
+        "toS": 7016,
+        "pull0": 3,
+        "pull1": 3,
+        "tangentMode": "geometric",
+        "coversCorners": "#39..#42 (66.32/56.53/50.19/31.10deg)"
+      },
+      {
+        "id": "b1-g2-fillet-t3-f33-c08-rev2",
+        "stage": "T3",
+        "prescreenFix": "F33",
+        "cluster": "C08",
+        "fromS": 4649,
+        "toS": 4688,
+        "pull0": 20,
+        "pull1": 20,
+        "tangentMode": "geometric",
+        "coversCorners": "#17..#20 (31.33/31.31/80.33/54.97deg)"
+      }
+    ],
+    "auditG2CornersChanges": [
+      "sourceS replay for prescreenFix fullCurves: after stair reconstruction, each such active fullCurve replaces its window source-s entries with n+1 uniform source-s samples (same order as build) so origin/rawRelation attribution still works on post-fillet snapshots",
+      "GOLDENS: added S2-post-g2-fillet-5c771414 (rows 13042, sMax 8880.762113218037, hLt1e6 1633, hLtHmin 1633, unfilteredOver30 3280, shared over30 14 / clusters 3 / origin raw 14 / same-as-raw 14 / maxStep 88.86 @ 6583.437 / row 7468); --check now uses per-golden shared expectations when present; S0 and S1 21/21 still PASS",
+      "station refresh (task-23): update-route-stations.mjs fillet replay + deferred stair y checks + insideUnion 16->17 so stations.mapping stays PASS on the new snapshot"
+    ],
+    "buildWorldChanged": false
+  },
+  "stages": [
+    {
+      "id": "S1-baseline",
+      "state": "post-stair-redrape baseline (task-20)",
+      "failed": false,
+      "fullProfileSha256": "08e43c315811cee9238ea78b439d1a64f5eca7c1f718dd8a9b17863523932d52",
+      "fullProfileBytes": 1887990,
+      "rows": 13043,
+      "sMax": 8902.46495118527,
+      "worldV2Sha256": "0ef14b96e0a5a5afd1905eb0b353753f70b52f951a83f7202a953ce85ecb8ec6",
+      "worldContentHash": "5059d0fa2f1b35fb",
+      "zeroLengthSteps": 1633,
+      "over30": 77,
+      "clusters": 34,
+      "seam": 10,
+      "maxStepDeg": 88.86,
+      "maxStepAtArcS": 6602.258,
+      "maxStepAtSourceS": 7468,
+      "probe": {
+        "worldContentHash": "5059d0fa2f1b35fb",
+        "guideSha256": "08e43c315811cee9238ea78b439d1a64f5eca7c1f718dd8a9b17863523932d52",
+        "forward": {
+          "ok": true,
+          "reachedStopAt": true,
+          "stuck": false,
+          "stuckAtS": null,
+          "ticks": 242698
+        },
+        "reverse": {
+          "ok": true,
+          "reachedStopAt": true,
+          "stuck": false,
+          "stuckAtS": null,
+          "ticks": 230801
+        },
+        "consoleErrors": 0,
+        "pageErrors": 0
+      },
+      "afterBypass": {
+        "flaggedPoints": 0,
+        "zones": 0
+      }
+    },
+    {
+      "id": "T1",
+      "state": "T1: 9 seam fillets F01-F09 (7 seam clusters, 14 corners)",
+      "failed": false,
+      "fullProfileSha256": "ab76bdad8bce4ff19c273770e7ed17e16b498d29b0c45b54796724e1648af09a",
+      "fullProfileBytes": 1890874,
+      "rows": 13042,
+      "sMax": 8899.711065230746,
+      "worldV2Sha256": "1dc9ce13a68dc8dff68998a4129e3c1cd32a59972aaa3f8cc29bdf9d9ca1560c",
+      "worldContentHash": "8fb30909a48725eb",
+      "zeroLengthSteps": 1633,
+      "over30": 63,
+      "clusters": 27,
+      "seam": 0,
+      "maxStepDeg": 88.86,
+      "maxStepAtArcS": 6600.783,
+      "maxStepAtSourceS": 7468,
+      "probe": {
+        "worldContentHash": "8fb30909a48725eb",
+        "guideSha256": "ab76bdad8bce4ff1",
+        "forward": {
+          "ok": true,
+          "reachedStopAt": true,
+          "stuck": false,
+          "stuckAtS": null,
+          "ticks": 242696
+        },
+        "reverse": {
+          "ok": true,
+          "reachedStopAt": true,
+          "stuck": false,
+          "stuckAtS": null,
+          "ticks": 230741
+        },
+        "consoleErrors": 0,
+        "pageErrors": 0
+      },
+      "afterBypass": {
+        "flaggedPoints": 0,
+        "zones": 0
+      }
+    },
+    {
+      "id": "T2",
+      "state": "T2: +20 raw low-displacement fillets F10-F29",
+      "failed": false,
+      "fullProfileSha256": "04ab8edc18903202dcd6d733e8052d39d0a0eda27c2df7765e218898fc82a33d",
+      "fullProfileBytes": 1899970,
+      "rows": 13042,
+      "sMax": 8890.520607686487,
+      "worldV2Sha256": "a62938499ad1bf55509a95498c6ad9cfe21bccb4c57434072dfdda7e9beba75e",
+      "worldContentHash": "22220b66af3d3d4f",
+      "zeroLengthSteps": 1633,
+      "over30": 30,
+      "clusters": 7,
+      "seam": 0,
+      "maxStepDeg": 88.86,
+      "maxStepAtArcS": 6593.196,
+      "maxStepAtSourceS": 7468,
+      "probe": {
+        "worldContentHash": "22220b66af3d3d4f",
+        "guideSha256": "04ab8edc18903202",
+        "forward": {
+          "ok": true,
+          "reachedStopAt": true,
+          "stuck": false,
+          "stuckAtS": null,
+          "ticks": 242501
+        },
+        "reverse": {
+          "ok": true,
+          "reachedStopAt": true,
+          "stuck": false,
+          "stuckAtS": null,
+          "ticks": 230546
+        },
+        "consoleErrors": 0,
+        "pageErrors": 0
+      },
+      "afterBypass": {
+        "flaggedPoints": 0,
+        "zones": 0
+      }
+    },
+    {
+      "id": "T3a",
+      "state": "T3 partial: +F30-F32 (C05,C15,C20) WITHOUT F33",
+      "failed": false,
+      "fullProfileSha256": "dcdd8d52743ccaeafdabd3e2b2f02e96b763d8ce71ea36cdb3ddea04a1f3fd6c",
+      "fullProfileBytes": 1904576,
+      "rows": 13042,
+      "sMax": 8882.085855905178,
+      "worldV2Sha256": "5f1d916ad36124b74f0114357be44b7bf5cfe3233683a481815a727deed48910",
+      "worldContentHash": "9aee3db42849225f",
+      "zeroLengthSteps": 1633,
+      "over30": 18,
+      "clusters": 4,
+      "seam": 0,
+      "maxStepDeg": 88.86,
+      "maxStepAtArcS": 6584.761,
+      "maxStepAtSourceS": 7468,
+      "probe": {
+        "worldContentHash": "9aee3db42849225f",
+        "guideSha256": "dcdd8d52743ccaea",
+        "forward": {
+          "ok": true,
+          "reachedStopAt": true,
+          "stuck": false,
+          "stuckAtS": null,
+          "ticks": 242430
+        },
+        "reverse": {
+          "ok": true,
+          "reachedStopAt": true,
+          "stuck": false,
+          "stuckAtS": null,
+          "ticks": 230358
+        },
+        "consoleErrors": 0,
+        "pageErrors": 0
+      },
+      "afterBypass": {
+        "flaggedPoints": 0,
+        "zones": 0
+      }
+    },
+    {
+      "id": "T3-rev1-FAILED",
+      "state": "T3 all 4 with F33 4649->4687 pull20: reverse walk STUCK at 3987.51",
+      "failed": true,
+      "probe": {
+        "worldContentHash": "36438b19a24139c1",
+        "guideSha256": "aeb16660d55eb64f",
+        "forward": {
+          "ok": true,
+          "reachedStopAt": true,
+          "stuck": false,
+          "stuckAtS": null,
+          "ticks": 242402
+        },
+        "reverse": {
+          "ok": false,
+          "reachedStopAt": false,
+          "stuck": true,
+          "stuckAtS": 3987.51,
+          "ticks": 126984
+        },
+        "consoleErrors": 0,
+        "pageErrors": 0
+      }
+    },
+    {
+      "id": "T3-final",
+      "state": "T3 rev2: F33 4649->4688 pull20 (toS +1 m, n 38->39, max step 1.471 < lookAhead 1.5)",
+      "failed": false,
+      "fullProfileSha256": "5c771414a5ae006e7e1aeb77776d9bd0570a05aeeef50269b1cdab17e3607f75",
+      "fullProfileBytes": 1906963,
+      "rows": 13042,
+      "sMax": 8880.762113218037,
+      "worldV2Sha256": "0fde3874defee2bd2403c1cf49825d5f20db23abad582323df945dd7a3e774c1",
+      "worldContentHash": "2fc64878f3402750",
+      "zeroLengthSteps": 1633,
+      "over30": 14,
+      "clusters": 3,
+      "seam": 0,
+      "maxStepDeg": 88.86,
+      "maxStepAtArcS": 6583.437,
+      "maxStepAtSourceS": 7468,
+      "probe": {
+        "worldContentHash": "2fc64878f3402750",
+        "guideSha256": "5c771414a5ae006e",
+        "forward": {
+          "ok": true,
+          "reachedStopAt": true,
+          "stuck": false,
+          "stuckAtS": null,
+          "ticks": 242385
+        },
+        "reverse": {
+          "ok": true,
+          "reachedStopAt": true,
+          "stuck": false,
+          "stuckAtS": null,
+          "ticks": 230335
+        },
+        "consoleErrors": 0,
+        "pageErrors": 0
+      },
+      "afterBypass": {
+        "flaggedPoints": 0,
+        "zones": 0
+      }
+    }
+  ],
+  "finalGeometry": {
+    "over30": 14,
+    "clusters": 3,
+    "origin": {
+      "raw": 14,
+      "candidate-seam": 0,
+      "candidate-interior": 0
+    },
+    "rawRelation": {
+      "same-as-raw": 14,
+      "reduced-from-raw": 0,
+      "new": 0,
+      "unknown": 0
+    },
+    "byThreshold": {
+      ">30": 14,
+      ">40": 14,
+      ">45": 8,
+      ">50": 8,
+      ">60": 7,
+      ">70": 5,
+      ">80": 3
+    },
+    "maxStepDeg": 88.86,
+    "maxStepAt": {
+      "i": 7468,
+      "arcS": 6583.437,
+      "sourceS": 7468
+    },
+    "eligibleSteps": 9774,
+    "hLt1e6": 1633,
+    "hLtHmin": 1633,
+    "unfilteredOver30": 3280,
+    "zeroLengthSteps": 1633,
+    "windowsActive": 56
+  },
+  "remaining": {
+    "note": "T4 only: former C21/C24/C34 = new C01/C02/C03. All raw same-as-raw. No waiver signed; the provisional <=30deg threshold still fails (14 corners) and minTurnRadius gate still fails (0.73 m @ arc 6542 from 1 m resample).",
+    "corners": [
+      {
+        "idx": 1,
+        "i": 7148,
+        "arcS": 6284.462,
+        "sourceS": 7148,
+        "deg": 57.88,
+        "turn": "L",
+        "origin": "raw",
+        "rawRelation": "same-as-raw",
+        "cluster": "C01"
+      },
+      {
+        "idx": 2,
+        "i": 7154,
+        "arcS": 6290.433,
+        "sourceS": 7154,
+        "deg": 68.69,
+        "turn": "R",
+        "origin": "raw",
+        "rawRelation": "same-as-raw",
+        "cluster": "C01"
+      },
+      {
+        "idx": 3,
+        "i": 7160,
+        "arcS": 6296.265,
+        "sourceS": 7160,
+        "deg": 43.12,
+        "turn": "R",
+        "origin": "raw",
+        "rawRelation": "same-as-raw",
+        "cluster": "C01"
+      },
+      {
+        "idx": 4,
+        "i": 7164,
+        "arcS": 6300.305,
+        "sourceS": 7164,
+        "deg": 43.28,
+        "turn": "L",
+        "origin": "raw",
+        "rawRelation": "same-as-raw",
+        "cluster": "C01"
+      },
+      {
+        "idx": 5,
+        "i": 7426,
+        "arcS": 6541.882,
+        "sourceS": 7426,
+        "deg": 83.68,
+        "turn": "L",
+        "origin": "raw",
+        "rawRelation": "same-as-raw",
+        "cluster": "C02"
+      },
+      {
+        "idx": 6,
+        "i": 7428,
+        "arcS": 6543.788,
+        "sourceS": 7428,
+        "deg": 63.39,
+        "turn": "R",
+        "origin": "raw",
+        "rawRelation": "same-as-raw",
+        "cluster": "C02"
+      },
+      {
+        "idx": 7,
+        "i": 7449,
+        "arcS": 6564.651,
+        "sourceS": 7449,
+        "deg": 44.72,
+        "turn": "L",
+        "origin": "raw",
+        "rawRelation": "same-as-raw",
+        "cluster": "C02"
+      },
+      {
+        "idx": 8,
+        "i": 7453,
+        "arcS": 6568.677,
+        "sourceS": 7453,
+        "deg": 42.05,
+        "turn": "R",
+        "origin": "raw",
+        "rawRelation": "same-as-raw",
+        "cluster": "C02"
+      },
+      {
+        "idx": 9,
+        "i": 7454,
+        "arcS": 6569.432,
+        "sourceS": 7454,
+        "deg": 41.08,
+        "turn": "R",
+        "origin": "raw",
+        "rawRelation": "same-as-raw",
+        "cluster": "C02"
+      },
+      {
+        "idx": 10,
+        "i": 7468,
+        "arcS": 6583.437,
+        "sourceS": 7468,
+        "deg": 88.86,
+        "turn": "R",
+        "origin": "raw",
+        "rawRelation": "same-as-raw",
+        "cluster": "C02"
+      },
+      {
+        "idx": 11,
+        "i": 13015,
+        "arcS": 8856.12,
+        "sourceS": 10387.1,
+        "deg": 83.53,
+        "turn": "R",
+        "origin": "raw",
+        "rawRelation": "same-as-raw",
+        "cluster": "C03"
+      },
+      {
+        "idx": 12,
+        "i": 13020,
+        "arcS": 8861.043,
+        "sourceS": 10392.1,
+        "deg": 78.97,
+        "turn": "L",
+        "origin": "raw",
+        "rawRelation": "same-as-raw",
+        "cluster": "C03"
+      },
+      {
+        "idx": 13,
+        "i": 13027,
+        "arcS": 8867.864,
+        "sourceS": 10399.1,
+        "deg": 70.46,
+        "turn": "L",
+        "origin": "raw",
+        "rawRelation": "same-as-raw",
+        "cluster": "C03"
+      },
+      {
+        "idx": 14,
+        "i": 13031,
+        "arcS": 8871.881,
+        "sourceS": 10403.1,
+        "deg": 40.25,
+        "turn": "R",
+        "origin": "raw",
+        "rawRelation": "same-as-raw",
+        "cluster": "C03"
+      }
+    ],
+    "clusters": [
+      {
+        "id": "C01",
+        "arcS0": 6284.462,
+        "arcS1": 6300.305,
+        "sourceS0": 7148,
+        "sourceS1": 7164,
+        "count": 4,
+        "maxDeg": 68.69,
+        "formerT4cluster": "C21"
+      },
+      {
+        "id": "C02",
+        "arcS0": 6541.882,
+        "arcS1": 6583.437,
+        "sourceS0": 7426,
+        "sourceS1": 7468,
+        "count": 6,
+        "maxDeg": 88.86,
+        "formerT4cluster": "C24"
+      },
+      {
+        "id": "C03",
+        "arcS0": 8856.12,
+        "arcS1": 8871.881,
+        "sourceS0": 10387.1,
+        "sourceS1": 10403.1,
+        "count": 4,
+        "maxDeg": 83.53,
+        "formerT4cluster": "C34"
+      }
+    ]
+  },
+  "failures": [
+    {
+      "attempt": "T3 rev1: all 4 T3 fillets (F30-F33) with F33 4649->4687 pull20",
+      "result": "after-bypass 0/0, stairs 7/7, G2 14 corners, forward probe OK (242402 ticks, reached), but reverse probe stuck at arc 3987.51 after 126984 ticks (stuck=true, reachedStopAt=false, fallRespawns=0)",
+      "rootCause": "guide.atS(s) = corridorAtS (no interpolation): returns the first row with s>=target. simulate() lookAhead=1.5: at near.s=3987.51 the target 3986.01 falls just below row 3986.007, so atS returns the SAME row -> ahead==feet -> targetYaw=atan2(~0,~0) -> walker turns in place. F33 uniform-t sampling had a 1.506 m last step (and 1.505 m first step) > 1.5; all other steps in the state are <=1.496 (pre-existing at src 5976).",
+      "fix": "F33 rev2: toS 4687 -> 4688 (n 38->39, 40 rows); search over window/pull (.tmp/b1-g2-fillet/f33-eligible-withdev.json) found postMax 9.64deg, max step 1.471, dev 2.06 m. Rebuild: after-bypass 0/0, 14 corners, stairs 7/7, validate PASS, probe F 242385 / R 230335 PASS.",
+      "evidence": ".tmp/b1-g2-fillet/probe-t3.json (stuck run), .tmp/b1-g2-fillet/probe-t3r2.json (rev2 pass), .tmp/b1-g2-fillet/f33-eligible-withdev.json"
+    }
+  ],
+  "gate": {
+    "note": "validate-b1-gate.mjs after final build (station refresh included): PASS = world.validation, afterbypass.zero, evidence.probeBinding, walk.bidirectional, g2.arcLength, g2.maxSlope, stairs.qa, stations.mapping. FAIL = afterbypass.binding + evidence.snapshotChain + walk.repeatability (all still bound to the pre-task ledger evidence/b1-arc-reparam.json and its copies -> need re-freeze by owner), g2.stepAngle (14 remain, provisional threshold), g2.minTurnRadius (0.73 m @ 6542, provisional), stations.reachability (7 low stations, pre-existing). Plus pre-existing NOT_DONE G1..G7 items. B1 gate is NOT passed; G2 thresholds are unsigned provisional values.",
+    "notModified": [
+      "evidence/b1-arc-reparam.json ledger (inputs.final hashes)",
+      "evidence/b1-after-bypass-audit-final.json / -arc.json copies",
+      "evidence/b-full-route-probe-bi.json repeatability summary",
+      "evidence/b1-arc-reparam-boundaries.json",
+      "docs/gates/B1-status.md",
+      "docs/gates/B.md"
+    ],
+    "stationRefresh": {
+      "was": "stations.mapping FAIL: update-route-stations --check exit 1 (sourceS reconstruction: y mismatch inside b1-8588-stairs-redrape at new row 9633)",
+      "what": "scripts/update-route-stations.mjs: sourceS reconstruction now replays prescreenFix fullCurves (n+1 uniform source-s per window), stair-window y/stepIdx/zoneIdx/riser checks deferred to post-replay indices, insideUnion hard expectation 16 -> 17; ran node scripts/update-route-stations.mjs -> world-src/route-stations.json + docs/plans/B1-stations.md AUTO block rewritten",
+      "now": "--check exit 0; 14/14 hard checks PASS; 26 stations; high 13 / medium 6 / low 7; union 40 intervals / arc 1692.23 m / inside 17/26; advisory sNearestCurrentMonotonic (pre-existing)",
+      "gate": "stations.mapping FAIL -> PASS; stations.reachability remains FAIL (7 low stations, pre-existing)"
+    },
+    "report": "evidence/b1-g2-fillet-gate-report.json",
+    "summary": {
+      "verdict": "FAIL",
+      "total": 29,
+      "pass": 9,
+      "fail": 6,
+      "notDone": 13,
+      "advisory": 1,
+      "blocking": 19,
+      "core": {
+        "total": 13,
+        "pass": 8,
+        "fail": 5
+      }
+    }
+  },
+  "rollback": {
+    "baseline": ".tmp/b1-g2-fillet/baseline/",
+    "t1Good": ".tmp/b1-g2-fillet/t1-good/",
+    "t2Good": ".tmp/b1-g2-fillet/t2-good/",
+    "t3aGood": ".tmp/b1-g2-fillet/t3a-good/",
+    "final": ".tmp/b1-g2-fillet/t3-final/",
+    "manifest": ".tmp/b1-g2-fillet/baseline/MANIFEST.sha256.txt",
+    "note": "each snapshot dir has state files + MANIFEST.sha256.txt; save-state.ps1 / restore-state.ps1 in .tmp/b1-g2-fillet; T3 rev1 was rolled back to t2-good then rebuilt; T3a good kept after F33 failure"
+  },
+  "files": {
+    "changed": [
+      "scripts/audit-g2-corners.mjs",
+      "world-src/decisions/data-repairs.json",
+      "public/data/generated/full-profile.json",
+      "public/data/world.v2.json",
+      "public/data/generated/full/*.collision.json (66)",
+      "world-src/route-audit/after-bypass-audit.json",
+      "test-results/world-v2-validation.json",
+      "test-results/b-full-route-probe.json",
+      "evidence/b-full-route-probe.json",
+      "docs/plans/B1-g2-corners.md",
+      "evidence/b1-g2-fillet*.json",
+      "scripts/update-route-stations.mjs",
+      "world-src/route-stations.json",
+      "docs/plans/B1-stations.md",
+      "evidence/b1-g2-fillet-gate-report.json",
+      "test-results/b1-gate-report.json"
+    ],
+    "buildRewrites": "build-world.mjs rewrote its normal outputs (cells.manifest.json, 66 full collisions, 13 stair collisions, 13 stairs props glb, 6 street cells, stairs.collision.json, street.normalized.json, world.v2.json, full-profile.json) - generated outputs, not hand-edited"
+  },
+  "caveats": [
+    "T4 (former C21/C24/C34) NOT fixed; no waiver signed; maxStep still 88.86 and minTurnRadius 0.73 m @ arc 6542 (both T4).",
+    "G2 thresholds 30deg / 4m are reviewer-proposed, not owner-signed.",
+    "evidence ledger/copies/repeatability/stations are stale relative to the new snapshot (see gate.notModified).",
+    "after-bypass is a 5-lateral-probe collision topmost scan (3-column ribbon), not visual topmost.",
+    "F33 rev2 was found via an in-memory local search (postMax/maxStep/dev from the T2 snapshot); it is a designed candidate, not field-validated beyond the fixed-tick probe.",
+    "audit-g2-corners sourceS for post-fillet snapshots relies on replaying prescreenFix windows in array order; if the fillet order/window changes, replay must stay consistent with build."
+  ]
+}

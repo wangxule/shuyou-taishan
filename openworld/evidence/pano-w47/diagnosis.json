@@ -1,0 +1,100 @@
+{
+  "schemaVersion": "pano-w47-clipping-diagnosis-1",
+  "generatedAt": "2026-12-21T11:53:24.868Z",
+  "worldContentHash": "4c379caa9a1961fb",
+  "unionContentHash": "58aed72b75d9fc0d",
+  "method": "playwright 截图 + union GroundSampler/SolidSampler 横剖面 + lod0 GLB 三角-走廊相交统计（|lat|<3, dy 0.1..3.0, |Δs|<6）+ 场景 mesh 名称/包围盒",
+  "spots": {
+    "1892.6": {
+      "screenshot": ".tmp/pano-w47/shots/fwd-1892.6.png",
+      "routeY": 241.74,
+      "chunk": "full-009",
+      "collision": "solid blocker 0（lat −4..4, h 0.4..4.4 全空）→ 可走；collision 已被 W8 corridor carve 挖开",
+      "visualIntruders": [
+        {
+          "landmark": "hongmengong",
+          "node": "Structure_StoneLions",
+          "trisInCorridor": 180
+        },
+        {
+          "landmark": "hongmengong",
+          "node": "Vegetation_AncientTrees",
+          "trisInCorridor": 166
+        },
+        {
+          "landmark": "yitianmen",
+          "node": "Structure_YitianmenPaifang",
+          "trisInCorridor": 103
+        },
+        {
+          "landmark": "hongmengong",
+          "node": "Structure_Nanchuantang",
+          "trisInCorridor": 78
+        },
+        {
+          "landmark": "hongmengong",
+          "node": "Structure_EastCourtGate",
+          "trisInCorridor": 65
+        },
+        {
+          "landmark": "hongmengong",
+          "node": "Site_EastCourt_Paving",
+          "trisInCorridor": 30
+        },
+        {
+          "landmark": "hongmengong",
+          "node": "Site_EastGateSteps",
+          "trisInCorridor": 14
+        },
+        {
+          "landmark": "hongmengong",
+          "node": "Structure_EastCourt_Walls",
+          "trisInCorridor": 3
+        },
+        {
+          "landmark": "hongmengong",
+          "node": "Vegetation_LeafCards_cypress",
+          "trisInCorridor": 3
+        },
+        {
+          "landmark": "yitianmen",
+          "node": "Plaque_Yitianmen",
+          "trisInCorridor": 2
+        },
+        {
+          "landmark": "hongmengong",
+          "node": "Site_Path_Steps_Plazas",
+          "trisInCorridor": 1
+        }
+      ],
+      "rootCause": "W8 landmark shell corridor carve 只作用于 collision 层，没有作用于 visual LOD0；collision 在走廊内为空，但 yitianmen 牌坊/红门宫石狮、古树、南穿堂、东院门与铺装等视觉几何仍压在走廊里 → 红墙/树穿路、行人可穿。非 W43/W44 新增（W44 后 full-009 已回退 3-col ramp，地面本身无变）"
+    },
+    "3153.4": {
+      "screenshot": ".tmp/pano-w47/shots/fwd-3153.4.png",
+      "routeY": 380.29,
+      "chunk": "full-015",
+      "collision": "solid blocker 0（lat −4..4, h 0.4..4.4 全空）",
+      "visualIntruders": [
+        {
+          "landmark": "doumugong",
+          "node": "South_Chuantang",
+          "trisInCorridor": 528
+        },
+        {
+          "landmark": "doumugong",
+          "node": "LeafCards_cypress",
+          "trisInCorridor": 7
+        }
+      ],
+      "rootCause": "同 1892.6：斗母宫南穿堂（South_Chuantang）视觉仍跨走廊，collision 被 carve 出通道；'穿模' 而非碰撞可挡"
+    },
+    "3656.7": {
+      "screenshot": ".tmp/pano-w47/shots/fwd-3656.7.png",
+      "routeY": 440.88,
+      "chunk": "full-018",
+      "collision": "solid blocker 0；头顶无任何 collider",
+      "visualIntruders": "无 landmark LOD0 相交；候选为 W9 terrain-fusion 的 site bench（terrain-fusion:bench:bench-jingshiyu，bbox [−676,440,−3420]..[−600,483,−3354]，311 verts>y447）与 conflict-zone 地形层 landscape:terrain-zone:cz-0 / landscape:terrain —— 见 '头顶岩板' 的扁平石灰色石板+石槛；w23stair_005 (Yudao_W23Stair_5) 只在 s>=3680 命中中心线（台阶本身）",
+      "rootCause": "W9 terrain-fusion site bench（jingshiyu 站地形平台）与 route 过渡段重叠：bench 在 s3669+ 中心线处为 −1.7..−3.6（贴地），但其 bbox 高度达 483 → 上覆结构在 s~3655 前上方形成 '岩板'。需以 W46 merged 或 carve bench 解决（待确认 mesh 归属：bench vs cz-0 zone）"
+    }
+  }
+}

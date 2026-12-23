@@ -1,0 +1,67 @@
+{
+  "schemaVersion": "pano-w40-rebind-1",
+  "task": "task-157 / FINAL FREEZE rebind",
+  "generatedAt": "2026-12-21T10:09:45.637Z",
+  "finalWorldContentHash": "f6e2015b946a7019",
+  "anchorsSha256": "0126ac5b1f0556ac",
+  "hashes": {
+    "worldV2Sha16": "b497cd842ed6efd1",
+    "worldV2Bytes": 819094,
+    "worldV3Sha16": "272fc286346888f9",
+    "worldV3Bytes": 1553459,
+    "worldV4Sha16": "01bb61fdc1c42264",
+    "worldV4Bytes": 1293378,
+    "unionContentHash": "a574dcb593ac1459",
+    "spatialGraphSha16": "5e4bf06b0d75a01c",
+    "attractionsHash": "c7eecebed5e8dcd4",
+    "fullProfileSha16": "2ad6f730da7c47ac",
+    "shoulderManifestSha16": "9293e951a7a993df",
+    "shoulderChunks": 59
+  },
+  "chain": [
+    {
+      "world": "4b4daf39ae2ba9f6",
+      "note": "W39 FINAL (W40 首次交付)"
+    },
+    {
+      "world": "b96bf9bae2acf55e",
+      "note": "W41 rebind"
+    },
+    {
+      "world": "d38126de356a2a8b",
+      "note": "W43/W44 first (65 shoulder records incl 6 W37-protected)"
+    },
+    {
+      "world": "7f3e49703f64a675",
+      "note": "W43/W44 + W37 interior regression fix (shoulder manifest 59; world.v4 visual records still 65)"
+    },
+    {
+      "world": "f6e2015b946a7019",
+      "note": "FINAL FREEZE: 6 stale road-shoulder visual records removed (59 records; manifest 59; 6 W37 protected excluded); union unchanged a574dcb5; lead ruling 18:0x"
+    }
+  ],
+  "checks": {
+    "unitPassed": 11,
+    "unitTotal": 11,
+    "auditPassed": 37,
+    "auditTotal": 37,
+    "e2ePassed": 67,
+    "e2eTotal": 67,
+    "e2eWorld": "f6e2015b946a7019",
+    "anchorsSha": "0126ac5b1f0556ac",
+    "worldV4Hash": "f6e2015b946a7019",
+    "w44ShoulderRecords": 59,
+    "w44ShoulderManifestChunks": 59,
+    "pwaChaptersCheck": "OK",
+    "typecheck": "exit 0"
+  },
+  "changesByW40FinalRebind": [
+    "node scripts/build-w40-living.mjs → anchors worldContentHash=f6e2015b946a7019, anchorsSha256=0126ac5b1f0556ac",
+    "tests/unit/w40Living.test.mjs (2), scripts/audit-w40-living.mjs, tests/pano-w40-living-e2e.mjs expected world → f6e2015b946a7019",
+    "scripts/audit-w40-living.mjs union → a574dcb593ac1459; world.w44ShoulderRecords now 59 (was 65 at d381) — matches manifest 59 after final freeze; audit stays 37/37",
+    "e2e rerun on f6e2015: 67/67 PASS; screenshots/contact sheet regenerated (6 hero + 4 extras + 2 HUD + closeup + A/B)",
+    "docs/plans/PANORAMA-W40-LIVING.md + evidence/pano-w40/README.md + summary.json → f6e2015 / anchors 0126ac5b1f0556ac"
+  ],
+  "staleShoulderNote": "At 7f3e49 the world.v4 cell.layers.visual.records still had 65 road-shoulder records (6 W37-protected chunks full-009/027/036/059/062/063) while the shoulder manifest/proxies were 59; W40 audit noticed this and reported it → world-unify removed the 6 stale visual records → f6e2015 (world hash final). Audit now asserts 59 == manifest 59.",
+  "regressionFound": false
+}

@@ -1,0 +1,109 @@
+{
+  "schemaVersion": "p2b-daimiao-deroad-turn-smooth-1",
+  "generatedAt": "2026-12-20T07:54:20.826Z",
+  "task": "task-98 follow-up (lead ruling B)",
+  "final": {
+    "contentHash": "a55922c3543c803e",
+    "worldV2Sha256": "34a43a5c58d33bc0c4f1a1e2188f5b2dabb45aa1d097c565697b2c4c1a6eaf57",
+    "worldV2Bytes": 460312,
+    "worldV3Sha256": "aa6989c35f5ad9e0892b455fa499825be4e4858cc4046a603869e341b0dc0322",
+    "worldV3Bytes": 959737,
+    "attractionsHash": "448c03e315fd3d65",
+    "fullProfileSha256": "436613883dd5ce55e6032da2457b6a2f7737a9388968f7d91cd26926d65c8989",
+    "fullProfileBytes": 1724962,
+    "sMax": 9887.018595794769,
+    "daimiaoCollisionSha16": "0012fa6239b6683e",
+    "daimiaoCollisionBytes": 4952885,
+    "routeStationsSha16": "003f0a6a4b9ae164",
+    "attractionsSha16": "6581f6971cfcfd8b",
+    "dmainlineSha16": "c4bcd6b76d018538"
+  },
+  "stages": {
+    "afterDaimiaoCut": "78c79133d6ec94a1",
+    "afterTurnSmooth": "a55922c3543c803e"
+  },
+  "daimiaoCut": {
+    "courtyardSMax": 284,
+    "cells": [
+      "full-000"
+    ],
+    "full000": {
+      "visual": null,
+      "collision": null
+    },
+    "full001RampStartS": 284,
+    "carveBoxesLocal": {
+      "zhengyangmen": {
+        "x": [
+          -14,
+          6
+        ],
+        "z": [
+          184,
+          205
+        ],
+        "yMax": 156.4
+      },
+      "houzaimen": {
+        "x": [
+          -16,
+          16
+        ],
+        "z": [
+          -208,
+          -183
+        ],
+        "yMax": 156.4
+      }
+    },
+    "collisionV2": {
+      "proxies": 71,
+      "ground": 1,
+      "trimesh": 65,
+      "boundaryWalls": 5,
+      "tris": 131784,
+      "bytes": 4952885
+    },
+    "gateProbes": {
+      "zhengyangmenSouth": "z 191.7 -> 205.4 (walkable)",
+      "houzaimenNorth": "z -193.1 -> -206.8 (walkable)",
+      "houzaimenSouth": "z -208.3 -> -196.2 (walkable)"
+    }
+  },
+  "turnSmoothing": {
+    "minRadiusM": 3,
+    "before": {
+      "badAnchors": 112,
+      "maxTurnDeg": 91.1,
+      "minRadiusM": 0.61
+    },
+    "after": {
+      "badAnchors": 0,
+      "maxTurnDeg": 20.5,
+      "minRadiusM": 3.01
+    },
+    "iterations": 19,
+    "maxSlopeDegBefore": 36.49,
+    "maxSlopeDegAfter": 36.5,
+    "lengthBefore": 9903.323787918433,
+    "lengthAfter": 9887.018595794769,
+    "deltaM": -16.305,
+    "anchors": 11409,
+    "riserRows": 1633,
+    "smoothedGeometryRows": 18766
+  },
+  "validation": {
+    "unit": {
+      "total": 843,
+      "pass": 841,
+      "fail": 0,
+      "skipped": 2
+    },
+    "typecheck": "exit 0",
+    "validateWorld": "PASS (242 warnings)",
+    "panoramaGate": "PASS 33/33",
+    "panoramaE2E": "PASS 524/524",
+    "dMainlineE2E": "PASS 450/450",
+    "cSliceE2E": "PASS 308/308"
+  }
+}

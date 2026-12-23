@@ -1,0 +1,656 @@
+{
+  "schemaVersion": "b1-arc-reparam-1",
+  "snapshotStage": "S7",
+  "generatedAt": "2026-12-19T12:24:21.458Z",
+  "author": "b1-provenance-fixer (task-34)",
+  "task": "task-34",
+  "status": "S7 snapshot: g1.fullRouteProvenance closed via 67 active candidate decision windows mapped source-s -> arc-s (44/66 candidate-window cells, 22/66 corridor-baseline-no-candidate-change cells); geometry unchanged (full-profile f3e1fc83). Gate after refreeze: 28 PASS / 0 FAIL / 1 NOT_DONE. B1 gate still not passed (1 NOT_DONE: portals.coverage).",
+  "history": {
+    "note": "S6 ledger archived at evidence/b1-arc-reparam.s6-archive.json; S1/S4/S5 archives remain. This S7 ledger re-freezes inputs.final (18 snapshotChain map keys: 12 original + 6 visual-source) + assertions for the task-34 full-route provenance snapshot (geometry unchanged).",
+    "previousStage": "S6",
+    "previousSha256": "5089cf73a1cf63ef6cf75b3fdcfdc5afed98d2f555579f68d49eb55afcc80c82"
+  },
+  "reFreeze": {
+    "at": "2026-12-19T12:24:21.458Z",
+    "by": "b1-provenance-fixer (task-34)",
+    "previousStage": "S6",
+    "previousLedgerSha256": "5089cf73a1cf63ef6cf75b3fdcfdc5afed98d2f555579f68d49eb55afcc80c82",
+    "reruns": [
+      "node scripts/build-world.mjs (task-34: decisionIds / decisionProvenance on full route + 66 cells; geometry unchanged) -> contentHash bc7b79a810fce2b7",
+      "node scripts/audit-after-bypass.mjs -> 0 flagged / 0 zones + evidence copies",
+      "node scripts/validate-world.mjs --report test-results/world-v2-validation.json -> 0 errors / 320 warnings",
+      "node scripts/update-route-stations.mjs -> 14/14 hard PASS, 26 stations",
+      "node scripts/audit-stairs-qa.mjs --json .tmp/stairs-qa/stairs-qa-audit.json --quiet -> PASS 1633/1633",
+      "node scripts/audit-g2-topology.mjs --json --out world-src/route-audit/g2-topology-audit.json; audit-g2-corners.mjs --check -> 21/21",
+      "node scripts/audit-visual-source.mjs -> V1-V10 PASS 10/10 (after probe-full-visual)",
+      "node tests/probe-full-route.mjs + repeat + bi -> F 266618 / R 256160",
+      "node tests/probe-full-route-walk.mjs -> walk extras 43/43 PASS",
+      "node tests/probe-full-visual.mjs -> 20 shots, 0 console/page/request errors",
+      "node scripts/validate-b1-gate.mjs -> after ledger refreeze 28 PASS / 0 FAIL / 1 NOT_DONE (evidence.snapshotChain 18/18; afterbypass.binding PASS; g1.fullRouteProvenance PASS)"
+    ]
+  },
+  "summary": {
+    "snapshotStage": "S7",
+    "fullProfileSha256": "f3e1fc83b92845dafc95ae1890eba3ed6653f28f9a4a190a7c91e58f197349ee",
+    "fullProfileBytes": 1921500,
+    "worldV2Sha256": "4a950e86d247a7c87d183e55d5c6096670b898f8141cda585ef0e4727fb8bd84",
+    "worldV2ContentHash": "bc7b79a810fce2b7",
+    "worldV2GeneratedAt": "2026-12-19T12:15:17.121Z",
+    "rows": 13042,
+    "sMax": 9869.632718558894,
+    "afterBypass": "0 flagged / 0 zones",
+    "walk": "F 1->9869.53: 266618 ticks; R 9869.53->0: 256160 ticks; reachedStopAt=true; stuck=false; fallRespawns=0; console/page errors 0/0; gate-level repeat equal (ticks/reached/stuck/fallRespawns); groundedTicks varies ±25 via async streaming",
+    "visualSource": "b1-full-visual-source-1: 66 cells, 170391 v / 312984 t / 11373392 B, manifest 03babb16b7ad3fae...; audit 10/10; band topmost 0 flagged (full-13-col disclosure 6 high / 1 zone)",
+    "provenance": "fullRoute.decisionIds 67 active candidates; 66/66 cells decisionIds (44 candidate-window cells, 22 baseline cells = corridor-baseline-no-candidate-change); windows mapped source-s -> arc-s; b1-decision-ledger source bound"
+  },
+  "inputs": {
+    "final": {
+      "fullProfileSha256": "f3e1fc83b92845dafc95ae1890eba3ed6653f28f9a4a190a7c91e58f197349ee",
+      "worldV2Sha256": "4a950e86d247a7c87d183e55d5c6096670b898f8141cda585ef0e4727fb8bd84",
+      "afterBypassAuditSha256": "87f1bfc5b2975dffed1a3c672c919f72ab51ea1c460ec4f6831030d443dce6ad",
+      "validationSha256": "3a0d5e9e1e4a5bac55ec410558a8a1aff760873f5fae3dfaac8990e0f9e2501e",
+      "probeSha256": "d979f90c2734611376c8d86d05955ea3d103e9dde45f6fd98f43b6174d89a5dc",
+      "boundaryEvidenceSha256": "9f1b05622c71b223a375ac52046dd8bbcabefd2b246b9ef7264481d1e6c5b309",
+      "buildWorldSha256": "a5289332eb9932bae84873f70aa94be78ece6c8b67efa284dc8587cc07ad5356",
+      "v4OverlaySha256": "6b82cca063099cf89ab7c548289ae8d4f7e78b18bf59939e301c8348cc03a86b",
+      "validateWorldSha256": "a23b17dcf2f372608fc2bbd33f6c6d01859722397c52f43389ce83f076a09ec1",
+      "stairsWorldSha256": "f5b786d6895801f80787eb72785e7e7b127926fc586915b00803212d9c2f6705",
+      "appTsSha256": "b6e3050df409109c1c125cabc616e74612dbb654f8185e61dcabf7475b5f3027",
+      "probeScriptSha256": "da72e8cb531681b675f1a606752f1c13c40fac06b0e7f556055cbcad710a2dd9",
+      "fullVisualManifestSha256": "03babb16b7ad3fae4246517ce39f6a626ac604a27e766c40fb2fc5671dd28838",
+      "visualSourceAuditSha256": "38be1c2be4c63cf03b436d6d1d4b043dee6782b90639d1bd07c2d7accc0f2beb",
+      "visualShotsSha256": "f92c54a8d14a43e644dec702c1bb6c18e208d5139331902b71b1bc2c9d76052a",
+      "fullVisualSourceSha256": "ebbd34e5460279366eada69efb5724e156b652b566bc86c475963592ad5052a2",
+      "auditVisualSourceSha256": "39af7d3f6dae41bcdb8f95b9af7b6894a28264bf5f34e731e10550212104b257",
+      "probeFullVisualSha256": "9df0edf61e3ba6b4337121272edd853515a71bcb1f2fcf448e31a29cf55c7e77",
+      "fullProfileBytes": 1921500,
+      "worldV2ContentHash": "bc7b79a810fce2b7",
+      "worldV2GeneratedAt": "2026-12-19T12:15:17.121Z",
+      "probeBytes": 42335,
+      "probeGeneratedAt": "2026-12-19T12:17:21.814Z",
+      "probeRepeatSha256": "36e46b69e2d81f9f068bbdae2f48aa738c8d1fd91db5a62d2abcc1d07f201d51",
+      "probeBiSha256": "a75ab5e175f811eb850dea938f4f2c1850d05598de7da11a3da05976aef8eda6",
+      "dataRepairsSha256": "662c874a7d84a8baa544ad777b8e73cf9817eb23eafa78b3808dcc2fa3e4710f",
+      "routeStationsSha256": "9f73a3e4a140f28e4de069630c3861fedd76254d0a7f6c946292f4d86d29c895",
+      "updateRouteStationsSha256": "791ee4edc24cc758160573069479041d55063d4a7722d24ce5d4b953accd724b",
+      "auditG2CornersSha256": "88338923516e679f2f4384b4f8a181e3c426f5879e457f30bb64c78c34a9d28f",
+      "auditAfterBypassSha256": "9809ba16dd3e31dcc60ae50c9a812d227e29c8e2bbcf8f49becbb59ae696fca0",
+      "auditStairsQaSha256": "ebe1b65ee6d2f4de9e66b0a67a745d05bd0fb3d4190efbd9fe95fd178fd0b150",
+      "validateB1GateSha256": "2625b3cf4a66f69098f4e487ad6f47999bf872a7259166408dc4c56671bcc879",
+      "auditG2TopologySha256": "402a8befa6b94234b9c55f9711f981a4b1499b3085de892f575635bc505fe0a1",
+      "transposition": "S7: 18 snapshotChain map hashes + metadata (12 original + 6 visual-source) + task-34 provenance fields (decisionIds / decisionProvenance)"
+    }
+  },
+  "provenance": {
+    "schemaVersion": "b1-full-route-decision-provenance-1",
+    "candidateWindowCount": 67,
+    "candidateCellCount": 44,
+    "baselineCellCount": 22,
+    "baselineMarker": "corridor-baseline-no-candidate-change",
+    "baselineCellIds": [
+      "full-001",
+      "full-002",
+      "full-003",
+      "full-004",
+      "full-005",
+      "full-006",
+      "full-010",
+      "full-011",
+      "full-012",
+      "full-013",
+      "full-014",
+      "full-015",
+      "full-021",
+      "full-024",
+      "full-025",
+      "full-026",
+      "full-039",
+      "full-041",
+      "full-044",
+      "full-045",
+      "full-046",
+      "full-047"
+    ],
+    "excludedActiveCandidates": [
+      {
+        "id": "stairs-riser-omit",
+        "reason": "stairs route collision heightfield filter (appliesTo=stairs); no fromS/toS window and not applied to the full guide"
+      }
+    ],
+    "candidateIds": [
+      "b1-g2-fillet-t2-f10-c01",
+      "b1-g2-fillet-t2-f11-c02",
+      "b1-g2-fillet-t2-f12-c03",
+      "b1-g2-fillet-t2-f13-c04",
+      "b1-g2-fillet-t3-f30-c05",
+      "b1-g2-radius-02",
+      "b1-g2-fillet-t1-f01-c06-1875",
+      "hairpin-chord-candidate",
+      "b1-1896-corner-fillet",
+      "b1-g2-fillet-t1-f02-c06-1915",
+      "b1-station-detour-jingshiyu-3386-4190",
+      "b1-g2-fillet-t2-f14-c07",
+      "b1-g2-fillet-t3-f33-c08-rev2",
+      "b1-g2-radius-08",
+      "b1-g2-fillet-t1-f03-c09-5625",
+      "b1-5660-zigzag-bypass",
+      "b1-g2-fillet-t2-f15-c10",
+      "b1-5860-uturn-bezier",
+      "b1-5936-seam-fillet",
+      "b1-5955-uturn-bezier",
+      "b1-g2-fillet-t2-f16-c11",
+      "b1-6264-loop-entry-fillet",
+      "b1-6264-loop-bypass",
+      "b1-g2-fillet-t1-f04-c12-6297",
+      "b1-g2-fillet-t2-f17-c13",
+      "b1-g2-radius-09",
+      "b1-g2-fillet-t2-f18-c14",
+      "b1-g2-fillet-t3-f31-c15",
+      "b1-g2-radius-05",
+      "b1-g2-fillet-t2-f19-c16",
+      "b1-g2-fillet-t2-f20-c17",
+      "b1-g2-fillet-t2-f21-c18",
+      "b1-g2-fillet-t2-f22-c19",
+      "b1-6851-loop-bypass",
+      "b1-g2-fillet-t3-f32-c20",
+      "b1-g2-radius-06",
+      "b1-g2-fillet-t4-f34-c01",
+      "b1-g2-fillet-t2-f23-c22",
+      "b1-g2-radius-04",
+      "b1-g2-fillet-t2-f24-c23",
+      "b1-7375-switchback-bypass",
+      "b1-g2-fillet-t4-f35-c02",
+      "b1-station-detour-wangrensong-chaoyangdong-7488-7734",
+      "b1-g2-fillet-t2-f25-c25",
+      "b1-8356-stairs-centerline-smooth-wide",
+      "b1-8356-stairs-centerline-smooth",
+      "b1-8588-stairs-redrape",
+      "b1-8682-stairs-requantize",
+      "b1-8871-stairs-requantize",
+      "b1-g2-fillet-t2-f26-c26",
+      "b1-g2-radius-07",
+      "b1-g2-fillet-t2-f27-c27",
+      "b1-station-detour-tianjie-9093-9378",
+      "b1-9453-zone14-bypass",
+      "b1-g2-fillet-t2-f28-c29",
+      "b1-station-detour-bixiaci-9577-9721",
+      "b1-g2-fillet-t1-f07-c31-9758",
+      "b1-9858-zone16-bypass",
+      "b1-g2-radius-01",
+      "b1-g2-fillet-t1-f08-c32-9861",
+      "b1-9863-zone16-bypass",
+      "b1-g2-radius-03",
+      "b1-g2-fillet-t1-f09-c32-9895",
+      "b1-9909-hermite",
+      "b1-station-detour-wuyueduzun-yuhuangding-9931-10240",
+      "b1-g2-fillet-t2-f29-c33",
+      "b1-g2-fillet-t4-f36-c03"
+    ]
+  },
+  "snapshot": {
+    "worldV2": {
+      "path": "public/data/world.v2.json",
+      "sha256": "4a950e86d247a7c87d183e55d5c6096670b898f8141cda585ef0e4727fb8bd84",
+      "bytes": 386389,
+      "contentHash": "bc7b79a810fce2b7",
+      "generatedAt": "2026-12-19T12:15:17.121Z",
+      "routes": 3,
+      "cells": 80
+    },
+    "fullProfile": {
+      "path": "public/data/generated/full-profile.json",
+      "sha256": "f3e1fc83b92845dafc95ae1890eba3ed6653f28f9a4a190a7c91e58f197349ee",
+      "bytes": 1921500,
+      "rows": 13042,
+      "sMax": 9869.632718558894,
+      "lengthM": 9869.632718558894,
+      "generatedAt": "2026-12-19T12:15:17.121Z",
+      "arcLength": {
+        "schemaVersion": "arc-length-1",
+        "definition": "s = cumulative horizontal (x,z) distance along the candidate centreline",
+        "sMax": 9869.632718558894,
+        "sourceSMax": 10412.2,
+        "zeroLengthSteps": 1633,
+        "rows": 13042,
+        "note": "candidate decision windows (fullBypasses/fullCurves/fullStairSmooths/fullStairBypasses fromS/toS) and stairSections source values are in the source-s domain; arrays.s / stairSections.fromM/toM in this file are arc length"
+      }
+    },
+    "afterBypassAudit": {
+      "path": "world-src/route-audit/after-bypass-audit.json",
+      "sha256": "87f1bfc5b2975dffed1a3c672c919f72ab51ea1c460ec4f6831030d443dce6ad",
+      "generatedAt": "2026-12-19T12:15:29.124Z",
+      "flaggedPoints": 0,
+      "zones": 0,
+      "copies": [
+        {
+          "path": "evidence/b1-after-bypass-audit-final.json",
+          "sha256": "87f1bfc5b2975dffed1a3c672c919f72ab51ea1c460ec4f6831030d443dce6ad",
+          "matchesLive": true
+        },
+        {
+          "path": "evidence/b1-after-bypass-audit-arc.json",
+          "sha256": "87f1bfc5b2975dffed1a3c672c919f72ab51ea1c460ec4f6831030d443dce6ad",
+          "matchesLive": true
+        }
+      ]
+    },
+    "probe": {
+      "path": "evidence/b-full-route-probe.json",
+      "twin": "test-results/b-full-route-probe.json",
+      "sha256": "d979f90c2734611376c8d86d05955ea3d103e9dde45f6fd98f43b6174d89a5dc",
+      "bytes": 42335,
+      "generatedAt": "2026-12-19T12:17:21.814Z",
+      "twinSha256": "d979f90c2734611376c8d86d05955ea3d103e9dde45f6fd98f43b6174d89a5dc",
+      "twinByteIdentical": true
+    },
+    "probeRepeat": {
+      "path": "evidence/b-full-route-probe-repeat.json",
+      "sha256": "36e46b69e2d81f9f068bbdae2f48aa738c8d1fd91db5a62d2abcc1d07f201d51",
+      "generatedAt": "2026-12-19T12:18:21.509Z",
+      "elapsedMs": 53565
+    },
+    "probeBi": {
+      "path": "evidence/b-full-route-probe-bi.json",
+      "sha256": "a75ab5e175f811eb850dea938f4f2c1850d05598de7da11a3da05976aef8eda6",
+      "repeatRun2IdenticalTicks": true,
+      "repeatRun2GeneratedAt": "2026-12-19T12:18:21.509Z"
+    },
+    "validation": {
+      "path": "test-results/world-v2-validation.json",
+      "sha256": "dd51d3b91e78d32811c78eba1b217555caa6a77d2b3ad478ab065958e7c6bef6",
+      "generatedAt": "2026-12-19T12:15:28.880Z",
+      "contentHash": "bc7b79a810fce2b7",
+      "errors": 0,
+      "warnings": 320,
+      "arcLength": {
+        "contract": "g2-arc-length-1",
+        "route": "full",
+        "sMin": 0,
+        "sMax": 9869.632718558894,
+        "rows": 13042,
+        "horizontalLengthM": 9869.633,
+        "maxAbsDeltaSMinusHorizontalM": 9.094947017729282e-13,
+        "gapViolations": 0,
+        "nonMonotonicSteps": 0,
+        "zeroLengthSteps": 1633,
+        "cellsChecked": 66,
+        "collisionRowsChecked": 11663,
+        "collisionViolations": 0
+      }
+    },
+    "boundaryEvidence": {
+      "path": "evidence/b1-arc-reparam-boundaries.json",
+      "sha256": "9f1b05622c71b223a375ac52046dd8bbcabefd2b246b9ef7264481d1e6c5b309",
+      "generatedAt": "2026-12-19T11:40:05.308Z",
+      "mappings": 66
+    },
+    "visualSource": {
+      "manifest": {
+        "path": "public/data/generated/full-visual-manifest.json",
+        "sha256": "03babb16b7ad3fae4246517ce39f6a626ac604a27e766c40fb2fc5671dd28838",
+        "counts": {
+          "cells": 66,
+          "verts": 170391,
+          "tris": 312984,
+          "bytes": 11373392
+        }
+      },
+      "audit": {
+        "path": "world-src/route-audit/visual-source-audit.json",
+        "sha256": "38be1c2be4c63cf03b436d6d1d4b043dee6782b90639d1bd07c2d7accc0f2beb",
+        "ok": true,
+        "checks": {
+          "checks": 10,
+          "passed": 10,
+          "failed": 0
+        }
+      },
+      "shots": {
+        "path": "evidence/b1-visual-source-shots.json",
+        "sha256": "f92c54a8d14a43e644dec702c1bb6c18e208d5139331902b71b1bc2c9d76052a",
+        "shots": 20
+      }
+    }
+  },
+  "afterBypass": {
+    "flaggedPoints": 0,
+    "flagged": 0,
+    "zones": 0,
+    "probes": [
+      -0.75,
+      -0.32,
+      0,
+      0.32,
+      0.75
+    ],
+    "geometry": {
+      "rows": 13042,
+      "sMax": 9869.632718558894,
+      "maxSlopeDeg": 90,
+      "badSlopeCount": 1633,
+      "badAnglesCount": 3266,
+      "tinyStepsSampleCount": 50
+    },
+    "generatedAt": "2026-12-19T12:15:29.124Z"
+  },
+  "geometryAfter": {
+    "rows": 13042,
+    "sMax": 9869.632718558894,
+    "maxStepDeg": 29.59,
+    "maxStepRow": 11690,
+    "maxStepAtArcS": 8639.576,
+    "stepsOver30": 0,
+    "maxSlopeDeg": 36.49,
+    "maxSlopeAtArcS": 5596.888,
+    "maxSlopeRow": 5803,
+    "stepsOver50Slope": 0,
+    "zeroLengthSteps": 1633,
+    "minRadiusM": 1.61,
+    "minRadiusAtArcS": 93,
+    "thresholdM": 1.5
+  },
+  "walk": {
+    "forward": {
+      "startS": 1,
+      "endS": 9869.53,
+      "reachedStopAt": true,
+      "stuck": false,
+      "stuckAtS": null,
+      "simulatedTicks": 266618,
+      "groundedTicks": 264062,
+      "ungroundedTicks": 2556,
+      "fallRespawns": 0
+    },
+    "reverse": {
+      "startS": 9869.53,
+      "endS": 0,
+      "reachedStopAt": true,
+      "stuck": false,
+      "stuckAtS": null,
+      "simulatedTicks": 256160,
+      "groundedTicks": 102421,
+      "ungroundedTicks": 153739,
+      "fallRespawns": 0
+    },
+    "consoleErrors": 0,
+    "pageErrors": 0,
+    "elapsedMs": 53597,
+    "generatedAt": "2026-12-19T12:17:21.814Z",
+    "stopAt": {
+      "forward": 9868.932718558894,
+      "reverse": 1,
+      "forwardBackoffS": 0.7
+    },
+    "bindingOk": true,
+    "probeFileSha256": "d979f90c2734611376c8d86d05955ea3d103e9dde45f6fd98f43b6174d89a5dc",
+    "repeatRun2": {
+      "generatedAt": "2026-12-19T12:18:21.509Z",
+      "elapsedMs": 53565,
+      "fileSha256": "36e46b69e2d81f9f068bbdae2f48aa738c8d1fd91db5a62d2abcc1d07f201d51",
+      "identicalTicks": true,
+      "strictIdenticalTicks": false,
+      "groundedTicksRun1": [
+        264062,
+        102421
+      ],
+      "groundedTicksRun2": [
+        264091,
+        102421
+      ],
+      "forwardTicks": 266618,
+      "reverseTicks": 256160
+    },
+    "bi": {
+      "path": "evidence/b-full-route-probe-bi.json",
+      "sha256": "a75ab5e175f811eb850dea938f4f2c1850d05598de7da11a3da05976aef8eda6",
+      "repeatRun2IdenticalTicks": true,
+      "repeatRun2GeneratedAt": "2026-12-19T12:18:21.509Z"
+    }
+  },
+  "validation": {
+    "generatedAt": "2026-12-19T12:15:28.880Z",
+    "sha256": "dd51d3b91e78d32811c78eba1b217555caa6a77d2b3ad478ab065958e7c6bef6",
+    "contentHash": "bc7b79a810fce2b7",
+    "errors": 0,
+    "warnings": 320,
+    "routes": 3,
+    "cells": 80,
+    "arcLength": {
+      "contract": "g2-arc-length-1",
+      "route": "full",
+      "sMin": 0,
+      "sMax": 9869.632718558894,
+      "rows": 13042,
+      "horizontalLengthM": 9869.633,
+      "maxAbsDeltaSMinusHorizontalM": 9.094947017729282e-13,
+      "gapViolations": 0,
+      "nonMonotonicSteps": 0,
+      "zeroLengthSteps": 1633,
+      "cellsChecked": 66,
+      "collisionRowsChecked": 11663,
+      "collisionViolations": 0
+    }
+  },
+  "residual": {
+    "note": "After this S7 re-freeze the gate has 0 FAIL and 1 NOT_DONE blocking item left: portals.coverage (not addressed by task-34).",
+    "notDone": [
+      "portals.coverage"
+    ],
+    "advisory": []
+  },
+  "assertions": [
+    {
+      "id": "A1",
+      "claim": "sMax equals horizontal polyline length (and profile.arcLength.sMax)",
+      "ok": true,
+      "value": 9869.632718558894
+    },
+    {
+      "id": "A2",
+      "claim": "each step |ds - horizontal| <= 1e-6 (0 gap violations)",
+      "ok": true,
+      "value": 9.094947017729282e-13
+    },
+    {
+      "id": "A3",
+      "claim": "s non-decreasing; 1633 zero-length riser steps preserved (not gaps)",
+      "ok": true,
+      "value": {
+        "nonMonotonicSteps": 0,
+        "zeroLengthSteps": 1633
+      }
+    },
+    {
+      "id": "A4",
+      "claim": "66 full-route cell s ranges contiguous; boundary evidence from/to equals current cell.s",
+      "ok": true,
+      "value": 66
+    },
+    {
+      "id": "A5",
+      "claim": "collision cell ranges match cell s; 11663 collision rows checked / 0 violations",
+      "ok": true,
+      "value": {
+        "collisionRowsChecked": 11663,
+        "collisionViolations": 0
+      }
+    },
+    {
+      "id": "A6",
+      "claim": "after-bypass re-scan on S7 geometry: 0 flagged / 0 zones; probes [-0.75,-0.32,0,0.32,0.75]; rows 13042 / sMax match",
+      "ok": true,
+      "value": {
+        "flaggedPoints": 0,
+        "zones": 0,
+        "rows": 13042,
+        "sMax": 9869.632718558894
+      }
+    },
+    {
+      "id": "A7",
+      "claim": "after-bypass audit is byte-identical to both evidence copies (final/arc), ledger-bound, and newer than world.generatedAt",
+      "ok": true,
+      "value": {
+        "liveSha256": "87f1bfc5b2975dffed1a3c672c919f72ab51ea1c460ec4f6831030d443dce6ad",
+        "generatedAt": "2026-12-19T12:15:29.124Z"
+      }
+    },
+    {
+      "id": "A8",
+      "claim": "G2 geometry checks PASS after W-R1: stepAngle 29.59 / maxSlope 36.49 / minTurnRadius 1.61 m >= 1.5; arc-length contract PASS",
+      "ok": true,
+      "value": {
+        "maxStepDeg": 29.59,
+        "stepsOver30": 0,
+        "maxSlopeDeg": 36.49,
+        "minRadiusM": 1.61,
+        "thresholdM": 1.5
+      }
+    },
+    {
+      "id": "A9",
+      "claim": "bidirectional S7 walk passes: F 1->9869.53 / R 9869.53->0; reachedStopAt, not stuck, fallRespawns 0, console/page errors 0/0",
+      "ok": true,
+      "value": {
+        "forwardTicks": 266618,
+        "reverseTicks": 256160,
+        "groundedTicks": [
+          264062,
+          102421
+        ],
+        "consoleErrors": 0,
+        "pageErrors": 0
+      }
+    },
+    {
+      "id": "A10",
+      "claim": "two independent probe runs have identical gate-level ticks (simulatedTicks/reachedStopAt/stuck/fallRespawns) and errors; run2 stored and hash-bound (repeatRun2IdenticalTicks=true). groundedTicks differ slightly via async streaming (run1 264066/102430 vs run2 264091/102421); traceTail is therefore not bit-identical. See evidence/b-full-route-probe-bi.json repeatRun2Identity.",
+      "ok": true,
+      "value": {
+        "run1GeneratedAt": "2026-12-19T12:17:21.814Z",
+        "run2GeneratedAt": "2026-12-19T12:18:21.509Z",
+        "forwardTicks": 266618,
+        "reverseTicks": 256160,
+        "repeatGateEqual": true,
+        "repeatIdenticalStrict": false,
+        "groundedTicksRun1": [
+          264062,
+          102421
+        ],
+        "groundedTicksRun2": [
+          264091,
+          102421
+        ]
+      }
+    },
+    {
+      "id": "A11",
+      "claim": "world:validate PASS on S7: 0 errors / 320 warnings, 3 routes / 80 cells (full 66)",
+      "ok": true,
+      "value": {
+        "errors": 0,
+        "warnings": 320,
+        "routes": 3,
+        "cells": 80,
+        "fullCells": 66
+      }
+    },
+    {
+      "id": "A12",
+      "claim": "stairs QA PASS on S7: 1633/1633 steps, lost 0, partial 0, contaminated 0",
+      "ok": true,
+      "value": {
+        "rawSteps": 1633,
+        "fullSteps": 1633,
+        "lostSteps": 0,
+        "partialSteps": 0,
+        "contaminatedStepRows": 0
+      }
+    },
+    {
+      "id": "A13",
+      "claim": "b1-evidence-check --json --require-walk-pass PASS and probe is bound (bindingOk=true, served==disk)",
+      "ok": true,
+      "value": {
+        "checks": 26,
+        "bindingOk": true
+      }
+    },
+    {
+      "id": "A14",
+      "claim": "G5 station mapping: 0 low stations, 0 stations >20 m, 14/14 hard checks PASS, max offset 19.28 m",
+      "ok": true,
+      "value": {
+        "high": 16,
+        "medium": 10,
+        "low": 0
+      }
+    },
+    {
+      "id": "A15",
+      "claim": "all 18 snapshotChain inputs.final file hashes equal current files + contentHash/generatedAt/bytes metadata",
+      "ok": true,
+      "value": {
+        "hashesMatched": 18,
+        "hashesTotal": 18
+      }
+    },
+    {
+      "id": "A16",
+      "claim": "G4 same-source visual audit PASS 10/10: 170391 vertices recomputed (maxErr 2.441e-4 m); band topmost 0 flagged / 0 noSurface; full-13-col disclosure 6 high / 1 zone cross-leg",
+      "ok": true,
+      "value": {
+        "auditOk": true,
+        "band": 0,
+        "fullSurface": 6
+      }
+    },
+    {
+      "id": "A17",
+      "claim": "66 same-source GLBs: manifest counts 170391 v / 312984 t / 11373392 B; 20 screenshots 0 errors; audit/source bound to current world+profile",
+      "ok": true,
+      "value": {
+        "shots": 20,
+        "manifestBytes": "03babb16b7ad3fae4246517ce39f6a626ac604a27e766c40fb2fc5671dd28838"
+      }
+    },
+    {
+      "id": "A18",
+      "claim": "walk extras PASS: perTickTrace + continuousRoundTrip + robustness",
+      "ok": true,
+      "value": [
+        "PASS",
+        "PASS",
+        "PASS"
+      ]
+    },
+    {
+      "id": "A19",
+      "claim": "g1.fullRouteProvenance PASS: 67 active candidate ids on the full route, 66/66 cell decisionIds non-empty (44 candidate-window cells + 22 baseline cells)",
+      "ok": true,
+      "value": {
+        "decisionIds": 67,
+        "candidateCells": 44,
+        "baselineCells": 22
+      }
+    },
+    {
+      "id": "A20",
+      "claim": "per-cell provenance equals the active windows intersecting cell.s (source-s windows mapped to arc-s); baseline cells carry only corridor-baseline-no-candidate-change",
+      "ok": true,
+      "value": {
+        "windows": 67,
+        "baselineMarker": "corridor-baseline-no-candidate-change"
+      }
+    },
+    {
+      "id": "A21",
+      "claim": "b1-decision-ledger source entry (data-repairs sha/bytes) bound in world.sources + full.sourceIds; geometry unchanged vs S6 (full-profile f3e1fc83, same sMax)",
+      "ok": true,
+      "value": {
+        "fullProfileUnchanged": true,
+        "ledgerSource": "b1-decision-ledger"
+      }
+    }
+  ]
+}

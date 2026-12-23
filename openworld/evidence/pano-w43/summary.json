@@ -1,0 +1,84 @@
+{
+  "schemaVersion": "pano-w43-w44-summary-2",
+  "generatedAt": "2026-12-21T10:02:28.211Z",
+  "tasks": [
+    "task-160",
+    "task-161"
+  ],
+  "owner": "world-unify",
+  "finalWorldContentHash": "4c379caa9a1961fb",
+  "frozen": true,
+  "hashes": {
+    "worldV2Sha16": "6f4e59fe55e79612",
+    "worldV2Bytes": 818559,
+    "worldV3Sha16": "bc01687e642b78be",
+    "worldV3Bytes": 1552755,
+    "worldV4Sha16": "3bc18dec62abe2dd",
+    "worldV4Bytes": 1292843,
+    "unionContentHash": "58aed72b75d9fc0d",
+    "unionManifestSha16": "c6870a339dfcc52d",
+    "spatialGraphSha16": "25ab59c4d474125e",
+    "portalAlignmentSha16": "d2f453186765d2a0",
+    "shoulderManifestSha16": "82e1825a3d2bd9ca",
+    "attractionsSha16": "41e6cac48ca26e56",
+    "routeStationsSha16": "085f24d49d2b4130",
+    "fullProfileSha16": "2ad6f730da7c47ac",
+    "attractionsHash": "c7eecebed5e8dcd4",
+    "inventorySha16": "22665e731f415c24"
+  },
+  "verdicts": {
+    "spatialAssembly": "PASS 22/22",
+    "w44Shoulder": "PASS 6/6",
+    "validateWorldV2": "PASS",
+    "validateWorldV3": "PASS",
+    "validateWorldV4": "PASS",
+    "w31E2E": "PASS 88/88",
+    "w37InteriorsE2E": "PASS 180/180",
+    "navBuildCheck": "OK",
+    "w26Audit": "PASS",
+    "afterBypass": "0 flagged / 0 zones"
+  },
+  "w43": {
+    "portalRelocated": 4,
+    "onRoutePortal": 11,
+    "courtyard": 1,
+    "side": 14,
+    "guandimiaoShiftD": 10.5,
+    "guandimiaoProxiesAfter": 51,
+    "boundaryWallRetired": 3,
+    "w26BoundaryRetire": [
+      "guandimiao:boundary:wall:03",
+      "guandimiao:boundary:wall:04",
+      "guandimiao:boundary:wall:05"
+    ]
+  },
+  "w44": {
+    "wideRampChunks": 58,
+    "w37ProtectedChunks": 7,
+    "shoulderChunks": 58,
+    "shoulderTris": 143106,
+    "shoulderVerts": 97784,
+    "shoulderGlbBytes": 4080608,
+    "lateralDeckVoid": 0,
+    "lateralDeckP01M": -0.232,
+    "shoulderCoverageVoidRatePct": 1.257,
+    "shoulderSmoothP99M": 0.184,
+    "shoulderGapRows": 496,
+    "shoulderGapRatePct": 4.05,
+    "unionProxies": 2818,
+    "unionTriangles": 780170,
+    "unionBytes": 20043055
+  },
+  "notes": [
+    "W37 interior regression fix: 6 interior chunks reverted to pre-W44 3-col ramp, no shoulder (W37 e2e 180/180).",
+    "W26: 3 retired boundary walls of guandimiao removed after left shift (W26 audit PASS); no road re-block.",
+    "nav corridorHalfWidthM stays 2.3/2.7 from nav config; build-nav-graph --check OK.",
+    "FINAL f6e2015b: stale road-shoulder visual records removed from 6 W37-protected chunks (world records 59 == manifest 59); 6 stale GLBs moved out.",
+    "FINAL #3 4c379caa: W41 after-bypass 4 flagged/1 zone → full-061 switchback guard: full-061 reverted to pre-W44 3-col ramp + no shoulder → protected 7 chunks (6 W37 + full-061), wide 58; after-bypass 0 flagged/0 zones; W31 e2e 88/88; W37 e2e 180/180 (after one audio-clear timing flake 179/180).",
+    "post-FINAL#3 stationSource sync: w23-sync-panorama after route-stations w41/w45 fields appended → w3 bc01687e, attractions 41e6cac4, inventory 22665e73; contentHash unchanged 4c379caa9a1961fb; panorama gate 33/33 PASS."
+  ],
+  "docs": [
+    "docs/plans/PANORAMA-W43-PORTAL-ALIGN.md",
+    "docs/plans/PANORAMA-W44-SURFACE-FUSION.md"
+  ]
+}

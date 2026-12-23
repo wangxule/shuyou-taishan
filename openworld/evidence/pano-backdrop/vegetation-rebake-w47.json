@@ -1,0 +1,181 @@
+{
+ "mode": "vegetation-only",
+ "generatedAt": "2026-12-21T12:53:07.720Z",
+ "reason": "W47 terrain cap (s3600-3760) rebake: vegetation y re-derived from the capped terrain-high; terrain files NOT rewritten",
+ "terrainSource": {
+  "highSha256": "66a22fe4c59f6f7d51c659f88fddd86b82ce9df0bcea5a2b64222967b929d6e8",
+  "highBytes": 923620,
+  "highSha16": "66a22fe4c59f6f7d",
+  "standardSha256": "80f3c49307f1a5ea7dcda6ab69a635711eb5f8d0434294ac95905c0f37ebccc6",
+  "standardBytes": 879700
+ },
+ "vegetation": {
+  "totals": {
+   "pine": 886,
+   "broadleaf": 458,
+   "cypress": 50,
+   "shrub": 1788,
+   "grass": 3311,
+   "rock": 491,
+   "lantern": 63
+  },
+  "perZone": [
+   {
+    "id": "vz-0",
+    "total": 412,
+    "counts": {
+     "broadleaf": 37,
+     "cypress": 2,
+     "grass": 219,
+     "lantern": 5,
+     "pine": 29,
+     "rock": 33,
+     "shrub": 87
+    }
+   },
+   {
+    "id": "vz-1",
+    "total": 1048,
+    "counts": {
+     "broadleaf": 74,
+     "cypress": 9,
+     "grass": 505,
+     "lantern": 8,
+     "pine": 99,
+     "rock": 51,
+     "shrub": 302
+    }
+   },
+   {
+    "id": "vz-2",
+    "total": 1189,
+    "counts": {
+     "broadleaf": 100,
+     "cypress": 3,
+     "grass": 552,
+     "lantern": 10,
+     "pine": 152,
+     "rock": 68,
+     "shrub": 304
+    }
+   },
+   {
+    "id": "vz-3",
+    "total": 1242,
+    "counts": {
+     "broadleaf": 71,
+     "cypress": 3,
+     "grass": 625,
+     "lantern": 11,
+     "pine": 138,
+     "rock": 82,
+     "shrub": 312
+    }
+   },
+   {
+    "id": "vz-4",
+    "total": 1142,
+    "counts": {
+     "broadleaf": 85,
+     "cypress": 7,
+     "grass": 522,
+     "lantern": 10,
+     "pine": 157,
+     "rock": 87,
+     "shrub": 274
+    }
+   },
+   {
+    "id": "vz-5",
+    "total": 1222,
+    "counts": {
+     "broadleaf": 72,
+     "cypress": 15,
+     "grass": 528,
+     "lantern": 11,
+     "pine": 192,
+     "rock": 79,
+     "shrub": 325
+    }
+   },
+   {
+    "id": "vz-6",
+    "total": 568,
+    "counts": {
+     "broadleaf": 16,
+     "cypress": 5,
+     "grass": 279,
+     "lantern": 4,
+     "pine": 84,
+     "rock": 52,
+     "shrub": 128
+    }
+   },
+   {
+    "id": "vz-7",
+    "total": 224,
+    "counts": {
+     "broadleaf": 3,
+     "cypress": 6,
+     "grass": 81,
+     "lantern": 4,
+     "pine": 35,
+     "rock": 39,
+     "shrub": 56
+    }
+   }
+  ],
+  "attempts": {
+   "pine": 5196,
+   "broadleaf": 3654,
+   "shrub": 7314,
+   "grass": 8230,
+   "rock": 3186,
+   "lantern": 88
+  },
+  "accepted": {
+   "pine": 901,
+   "broadleaf": 479,
+   "cypress": 54,
+   "shrub": 1877,
+   "grass": 3495,
+   "rock": 517,
+   "lantern": 67
+  },
+  "rules": {
+   "seed": "mulberry32(0x5a17a9c3)",
+   "corridorClearHalfWidthM": 7.4,
+   "landmarkExclusionPadM": 2.5,
+   "note": "pure visual: no collision bodies; corridor starts at |lateral| >= 7.4 m (paving edge ~7.2 m)",
+   "cityStreetExclusion": {
+    "fromS": 298,
+    "toS": 646,
+    "clearLateralM": 24,
+    "note": "build-landscape.mjs drops roadside vegetation inside |lateral|<24 m for s298–646 so shops replace grass/trees",
+    "removed": 218
+   },
+   "streetCExclusion": {
+    "fromS": 1723,
+    "toS": 1842,
+    "clearLateralM": 20,
+    "note": "W26 streetC corridor: drop roadside vegetation inside the rebuilt shop street (W23 profile; re-bake landscape with this window)",
+    "removed": 125
+   }
+  },
+  "cityStreetRemoved": 218,
+  "streetCRemoved": 125
+ },
+ "files": {
+  "manifest": "5b82dbe6e9d029a313e9a88fdb1f0bf16dee8e712d3388a56570903fe44d99e6",
+  "zones": [
+   "509382202610f0813b6475593d4c54a75f097c92583084a3552c57cd608b495a",
+   "b37b7ad5825911c079ab7346f61233fce14064c9d53e27245548a46ce0ec6a87",
+   "5961d0ae411c9a9059d48d66e0e4f325520e7aeb3f5bbde87e48a9ae10829f86",
+   "1107535f964062e5707347a30f9a34abdc1614f4a12543337502a906df4d7b83",
+   "e7100cda07941182debc90cd3b0a7589073f584ef68c2afaeb04af46c0d20e17",
+   "86940b64842312ed0d07aeabca27354f541b7d109d984922054cade69a02fcec",
+   "f75df97da1a15e299423ea728e89be779440ad45b666f03d917c93fe35e84d41",
+   "09cb218e763711d3b6757e4425c41985be56e4c24e1b082b67924a7b3f98951f"
+  ]
+ }
+}

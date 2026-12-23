@@ -1,0 +1,256 @@
+{
+  "schemaVersion": "b1-clear02-topology-1",
+  "generatedAt": "2026-12-19T09:25:52.130Z",
+  "author": "b1-clear02-topology",
+  "task": "task-13",
+  "status": "candidate-only verification; B1 NOT passed; after-bypass 25->0 flagged (1->0 zones, no zones remain); bidirectional walk passes F/R; other 5 zones stay 0; geometry not worse (global maxStep 88.86/maxSlope 36.49 unchanged, n30 80->77)",
+  "inputs": {
+    "baseline": {
+      "fullProfileSha256": "269811809ac00c9a885a7f52d6c0ecdd73bf26b570bbd28f10da7b2b20960761",
+      "dataRepairsSha256": "da2b798169f6b52f5f45195abdc96084f94bf24bd59f6feb5cfccff8294760b1",
+      "afterBypassAuditSha256": "f6c8580247a274f566506de680539f103890f179d3041834a5ea97623f661685",
+      "worldV2Sha256": "52edce6f09e06b145a0103aa1ed1337bd55dd22ee5ec98acbfa2a15308436f03",
+      "worldV2ContentHash": "13b2de90e1084d6c",
+      "probeFileSha256": "9e49631875fa6b334db6b6019b50bbea65227ef820bc471eae42e51196a3158a",
+      "buildWorldSha256": "53879f4241708d39534261f9fd5210727046d86b1755c368d5f1cc110cb141c5"
+    },
+    "final": {
+      "fullProfileSha256": "163a0a6928c9ec45f6c255f6c007d604939036539a43fbb013c10fad512e5c71",
+      "dataRepairsSha256": "afc5860a0be591a9865cfd7afcea6526cc95b29578f1026a4441534bee8274a6",
+      "afterBypassAuditSha256": "0795809e0f553fcfaaeba5e10681053c017aa82a4590d1ed40615994772dd176",
+      "worldV2Sha256": "f96087db9327a021b50bdf4bf22b8af39d128e473dbae59ccfc3c7e204e4c6e7",
+      "worldV2ContentHash": "5b706ee0603be74f",
+      "probeFileSha256": "6ee2c97605694012b666848ebbdace60ea5fa2017f0ed20289665e51bd04a308",
+      "validationSha256": "894ea42ac23eb6e5af55255cc0d5241be56af9151822c998f13060ebc60243c7",
+      "buildWorldSha256": "53879f4241708d39534261f9fd5210727046d86b1755c368d5f1cc110cb141c5"
+    }
+  },
+  "change": {
+    "candidateId": "b1-clear02-merge-3386-4190-chord",
+    "type": "fullBypasses straight-chord (new topology: merge)",
+    "fromS": 3386,
+    "toS": 4190,
+    "status": "candidate-pending-field-validation",
+    "confidence": "designed",
+    "superseded": [
+      "b1-3475-zone-bypass",
+      "b1-3800-hairpin-redesign-long-hermite"
+    ],
+    "rowsBefore": 805,
+    "rowsAfter": 805,
+    "totalRows": 11700,
+    "sArrayIdentical": true,
+    "changedRows": 805,
+    "changedRowsOutsideWindow": 0,
+    "chord": {
+      "horizontalM": 136.77,
+      "dy": 86.88,
+      "slopeDeg": 32.42,
+      "boundaryHeadingDeg": {
+        "at3386": 13.84,
+        "at4190": 0.96
+      }
+    },
+    "rationale": "clear-02 25 flags came from long-Hermite rows 4061-4070 overpassing b1-3475 chord rows 3472-3476. The loop topology necessarily returns across the chord band; both legs + the raw 3502-3656 connector + the 4145-4190 exit bend are replaced by one straight climbing chord 3386->4190."
+  },
+  "afterBypass": {
+    "baseline": {
+      "flagged": 25,
+      "zones": [
+        {
+          "s0": 3472,
+          "s1": 3476,
+          "rows": 25,
+          "maxExcessM": 62.98,
+          "minLat": -0.75,
+          "maxLat": 0.75
+        }
+      ]
+    },
+    "final": {
+      "flagged": 0,
+      "zones": []
+    },
+    "removedPointCount": 25,
+    "addedPointCount": 0,
+    "clear01_03_04_05After": 0,
+    "noNewZones": true
+  },
+  "geometry": {
+    "baseline": {
+      "global": {
+        "maxStepDeg": 88.86,
+        "maxStepAtS": 7469,
+        "stepsOver30": 80,
+        "maxSlopeDeg": 36.49,
+        "maxSlopeAtS": 5803,
+        "stepsOver50": 0,
+        "zeroLengthSteps": 824,
+        "horizontalLengthM": 9251.6
+      },
+      "window3386_4190": {
+        "lenM": 485.9,
+        "maxStepDeg": 58.63,
+        "maxStepAtS": 3605,
+        "stepsOver30": 3,
+        "maxSlopeDeg": 27.42,
+        "stepsOver50": 0
+      }
+    },
+    "final": {
+      "global": {
+        "maxStepDeg": 88.86,
+        "maxStepAtS": 7469,
+        "stepsOver30": 77,
+        "maxSlopeDeg": 36.49,
+        "maxSlopeAtS": 5803,
+        "stepsOver50": 0,
+        "zeroLengthSteps": 824,
+        "horizontalLengthM": 8902.5
+      },
+      "window3386_4190": {
+        "lenM": 136.8,
+        "maxStepDeg": 0,
+        "stepsOver30": 0,
+        "maxSlopeDeg": 32.42,
+        "maxSlopeAtS": 4069,
+        "stepsOver50": 0
+      }
+    },
+    "arcLengthResample1m": {
+      "points": 137,
+      "maxTurnDeg": 0,
+      "minRadiusM": null,
+      "maxSlopeDeg": 32.42
+    },
+    "note": "audit badAngles 1728->1725; badSlope 824 (zero-length stair riser artefacts) unchanged; global maxSlope unchanged 36.49; horizontal length -349.1 m (route shortcut) = G2/F4 debt not fixed; s is still not arc length"
+  },
+  "walk": {
+    "baseline": {
+      "forward": {
+        "startS": 1,
+        "endS": 10412.1,
+        "reachedStopAt": true,
+        "stuck": false,
+        "stuckAtS": null,
+        "simulatedTicks": 250902,
+        "groundedTicks": 248521,
+        "ungroundedTicks": 2381,
+        "fallRespawns": 0
+      },
+      "reverse": {
+        "startS": 10412.1,
+        "endS": 1,
+        "reachedStopAt": true,
+        "stuck": false,
+        "stuckAtS": null,
+        "simulatedTicks": 239984,
+        "groundedTicks": 94027,
+        "ungroundedTicks": 145957,
+        "fallRespawns": 0
+      }
+    },
+    "finalRun1": {
+      "forward": {
+        "startS": 1,
+        "endS": 10412.1,
+        "reachedStopAt": true,
+        "stuck": false,
+        "stuckAtS": null,
+        "simulatedTicks": 242760,
+        "groundedTicks": 240389,
+        "ungroundedTicks": 2371,
+        "fallRespawns": 0
+      },
+      "reverse": {
+        "startS": 10412.1,
+        "endS": 1,
+        "reachedStopAt": true,
+        "stuck": false,
+        "stuckAtS": null,
+        "simulatedTicks": 230904,
+        "groundedTicks": 90872,
+        "ungroundedTicks": 140032,
+        "fallRespawns": 0
+      },
+      "elapsedMs": 51508
+    },
+    "finalRun2": {
+      "forward": {
+        "startS": 1,
+        "endS": 10412.1,
+        "reachedStopAt": true,
+        "stuck": false,
+        "stuckAtS": null,
+        "simulatedTicks": 242760,
+        "groundedTicks": 240389,
+        "ungroundedTicks": 2371,
+        "fallRespawns": 0
+      },
+      "reverse": {
+        "startS": 10412.1,
+        "endS": 1,
+        "reachedStopAt": true,
+        "stuck": false,
+        "stuckAtS": null,
+        "simulatedTicks": 230904,
+        "groundedTicks": 90872,
+        "ungroundedTicks": 140032,
+        "fallRespawns": 0
+      },
+      "elapsedMs": 54781
+    },
+    "consoleErrors": 0,
+    "pageErrors": 0,
+    "identicalTicksRun1Run2": true
+  },
+  "regressions": {
+    "worldValidate": "PASS 3 routes / 80 cells / 0 errors / 320 warnings",
+    "typecheck": "PASS",
+    "checkE2e": "PASS (smoke + probe-state)",
+    "testUnit": "96 pass / 0 fail"
+  },
+  "attempts": [
+    {
+      "id": "c1-merge-3386-4145-chord",
+      "type": "fullBypasses straight chord (minimal merge of the two superseded spans)",
+      "fromS": 3386,
+      "toS": 4145,
+      "result": "0 flagged / 0 zones; bidirectional walk passed F 243213 ticks / R 230976 ticks, reached, stuck=false, 0 fall, console/page 0 errors",
+      "geometry": "len 94.2m, slope 40.9deg, boundary 7.3deg/12.1deg, window maxStep 0",
+      "disposition": "verified but superseded by C2 (slope > baseline global max 36.49deg); evidence/b-full-route-probe-clear02-c1-attempt.json"
+    },
+    {
+      "id": "replay-bulge-sweep",
+      "result": "lower chord lateral bulge e=-24..24m (23 values, sin profile): always 20-27 flagged, zone slides 3472..3485; no zero-flag solution"
+    },
+    {
+      "id": "replay-east-detour-hermite",
+      "result": "Herimte (geometric tangents) 3386->3510/3520/3530/3540/3560, 15x15 pulls: 0 zero-flag combos"
+    },
+    {
+      "id": "replay-hermite-merge-pull-scan",
+      "result": "Hermite merge 3386->4145 with boundary geometric tangents, 15x15 pulls: 89 zero-flag combos, but all maxSlope 59-82deg (unacceptable geometry) -> rejected"
+    },
+    {
+      "id": "replay-hermite-only-straight-chord",
+      "result": "straight chord 3656->4145 keeping b1-3475 chord: 84 flagged (new zone 3499-3515 61.25m) boundary 67.7/124.0 -> rejected"
+    },
+    {
+      "id": "replay-merge-endpoint-scan",
+      "result": "F in {3360,3370,3380,3386} x T in {4145,4160,...4500}: all zero-flag; chose 3386->4190 for low slope 32.4deg + tangent-aligned end 0.96deg"
+    }
+  ],
+  "rollback": {
+    "baselineSnapshot": ".tmp/b1-clear02-topology/baseline/",
+    "note": "baseline = 25 flagged / 1 zone state (sha 26981180... full-profile, 13b2de90... contentHash); snapshot kept; no rollback applied because C2 passed"
+  },
+  "evidence": {
+    "ledger": "evidence/b1-clear02-topology-fix.json",
+    "audit": "evidence/b1-after-bypass-audit-clear02.json",
+    "probe": "evidence/b-full-route-probe-clear02.json",
+    "probeBi": "evidence/b-full-route-probe-clear02-bi.json",
+    "c1AttemptProbe": "evidence/b-full-route-probe-clear02-c1-attempt.json",
+    "c1AttemptAudit": "evidence/b1-after-bypass-audit-clear02-c1-attempt.json"
+  }
+}

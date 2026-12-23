@@ -1,0 +1,248 @@
+{
+ "schemaVersion": "pano-w48-merged-preview-e2e-1",
+ "ts": "2026-12-22T01:05:18.057Z",
+ "base": "http://127.0.0.1:4180",
+ "defaultHash": "5624209596a5c45c",
+ "mergedHash": "357eb370b05eadd3",
+ "passed": 25,
+ "total": 26,
+ "checks": [
+  {
+   "id": "A.ready",
+   "ok": true,
+   "detail": "boot 38364 ms"
+  },
+  {
+   "id": "A.defaultWorldHash",
+   "ok": true,
+   "detail": "5624209596a5c45c vs 5624209596a5c45c"
+  },
+  {
+   "id": "A.noMergedStations",
+   "ok": true,
+   "detail": "mergedStations=0"
+  },
+  {
+   "id": "A.previewLink",
+   "ok": true,
+   "detail": "{\"text\":\"融合世界预览\",\"href\":\"?merged=1\"}"
+  },
+  {
+   "id": "A.titleUnchanged",
+   "ok": true,
+   "detail": "数游泰山 · 泰山御道 · 一日登顶"
+  },
+  {
+   "id": "A.noErrors",
+   "ok": true,
+   "detail": "[[],[],[]]"
+  },
+  {
+   "id": "B.ready",
+   "ok": true,
+   "detail": "boot 35158 ms"
+  },
+  {
+   "id": "B.mergedWorldHash",
+   "ok": true,
+   "detail": "357eb370b05eadd3 vs 357eb370b05eadd3"
+  },
+  {
+   "id": "B.mergedStations26",
+   "ok": true,
+   "detail": "n=26"
+  },
+  {
+   "id": "B.title",
+   "ok": true,
+   "detail": "数游泰山 · 融合世界预览"
+  },
+  {
+   "id": "B.chipBadge",
+   "ok": true,
+   "detail": "岱庙正阳门外 · 一日登顶 · 26 站 · 融合世界预览"
+  },
+  {
+   "id": "B.backLink",
+   "ok": true,
+   "detail": "{\"text\":\"返回默认世界\",\"href\":\"?\"}"
+  },
+  {
+   "id": "B.linksKeepMerged",
+   "ok": true,
+   "detail": "{\"ml\":\"?zone=full&mainline=1&merged=1\",\"ql\":\"?zone=full&mainline=1&merged=1&quality=standard\"}"
+  },
+  {
+   "id": "B.noErrors",
+   "ok": true,
+   "detail": "[[],[],[]]"
+  },
+  {
+   "id": "B.startClick",
+   "ok": true,
+   "detail": "playing after 37 ms"
+  },
+  {
+   "id": "C.full009Visual",
+   "ok": true,
+   "detail": "wait 39597 ms · vl=[\"full-009\"]"
+  },
+  {
+   "id": "C.siteLoadedVisualEmpty",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "id": "C.collisionKept",
+   "ok": true,
+   "detail": "[\"guandimiao\",\"hongmengong\",\"yitianmen\"]"
+  },
+  {
+   "id": "C.landmarkRuntimeEmpty",
+   "ok": true,
+   "detail": "landmarkRuntime stations=0"
+  },
+  {
+   "id": "C.mergedLandmarkMeshes",
+   "ok": true,
+   "detail": "lmMeshes=53 sceneMeshes=511"
+  },
+  {
+   "id": "C.walk",
+   "ok": true,
+   "detail": "{\"moved\":0.97,\"falls\":0,\"grounded\":true}"
+  },
+  {
+   "id": "D.full061Visual",
+   "ok": true,
+   "detail": "wait 35245 ms · vl=[\"full-061\"]"
+  },
+  {
+   "id": "D.collisionBixiaci",
+   "ok": true,
+   "detail": "[\"bixiaci\",\"tangmoya\"]"
+  },
+  {
+   "id": "D.siteLoadedVisualEmpty",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "id": "D.noErrors",
+   "ok": true,
+   "detail": "[[],[],[]]"
+  },
+  {
+   "id": "E.backToDefault",
+   "ok": false,
+   "detail": "{\"backHref\":\"?\",\"ready\":true,\"hash\":\"e9953c3ad1f1eed3\",\"merged\":0}"
+  }
+ ],
+ "samples": {
+  "runs": {
+   "default": {
+    "url": "?",
+    "ready": true,
+    "bootMs": 38364
+   },
+   "merged": {
+    "url": "?merged=1",
+    "ready": true,
+    "bootMs": 35158
+   }
+  },
+  "default": {
+   "hash": "5624209596a5c45c",
+   "merged": 0,
+   "pv": {
+    "text": "融合世界预览",
+    "href": "?merged=1"
+   },
+   "title": "数游泰山 · 泰山御道 · 一日登顶",
+   "errs": []
+  },
+  "merged": {
+   "hash": "357eb370b05eadd3",
+   "merged": [
+    "bixiaci",
+    "chaoyangdong",
+    "daimiao",
+    "daizongfang",
+    "doumugong",
+    "duisongshan",
+    "guandimiao",
+    "hongmengong",
+    "huimaling",
+    "hutian",
+    "jingshiyu",
+    "kuaihuosanli",
+    "nantianmen",
+    "riguanfeng",
+    "shengxianfang",
+    "shibapan",
+    "tangmoya",
+    "tianjie",
+    "wangrensong",
+    "wanxianlou",
+    "wudafusong",
+    "wuyueduzun",
+    "yitianmen",
+    "yuhuangding",
+    "yunbuqiao",
+    "zhongtianmen"
+   ],
+   "pv": {
+    "text": "返回默认世界",
+    "href": "?"
+   },
+   "ml": "?zone=full&mainline=1&merged=1",
+   "ql": "?zone=full&mainline=1&merged=1&quality=standard",
+   "title": "数游泰山 · 融合世界预览",
+   "chip": "岱庙正阳门外 · 一日登顶 · 26 站 · 融合世界预览",
+   "errs": []
+  },
+  "s1892": {
+   "waitVisualMs": 39597,
+   "s": 1892.607418879505,
+   "grounded": true,
+   "vl": [
+    "full-009"
+   ],
+   "lv": [],
+   "lc": [
+    "guandimiao",
+    "hongmengong",
+    "yitianmen"
+   ],
+   "stations": 0,
+   "lmMeshes": 53,
+   "meshes": 511,
+   "walk": {
+    "moved": 0.97,
+    "falls": 0,
+    "grounded": true
+   }
+  },
+  "s9168": {
+   "waitVisualMs": 35245,
+   "s": 9168.368903970613,
+   "grounded": true,
+   "vl": [
+    "full-061"
+   ],
+   "lv": [],
+   "lc": [
+    "bixiaci",
+    "tangmoya"
+   ]
+  },
+  "backToDefault": {
+   "backHref": "?",
+   "ready": true,
+   "hash": "e9953c3ad1f1eed3",
+   "merged": 0
+  }
+ },
+ "consoleErrors": [],
+ "pageErrors": []
+}

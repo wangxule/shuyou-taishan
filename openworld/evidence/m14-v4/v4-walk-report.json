@@ -1,0 +1,69 @@
+{
+  "init": {
+    "zone": "stairs",
+    "s": 8252.62,
+    "routeMaxS": 8890.1,
+    "stats": {
+      "zone": "stairs",
+      "startedAt": "2026-12-19T07:52:15.548Z",
+      "fetchMs": 27.2,
+      "glbLoadMs": 0,
+      "physicsMs": 0,
+      "totalMs": 581.8,
+      "glbBytes": 833376,
+      "colliderBytes": 0,
+      "glbTriangles": 20000,
+      "glbMeshes": 5,
+      "colliderBodies": 35,
+      "groundTriangles": 444,
+      "notes": [
+        "P1: stairs now streams 2 cells (corridor chunk + spatially filtered props + per-cell 3-column ramp collision).",
+        "P1: collision is generated at build time from profile non-riser rows; visual steps remain intact.",
+        "P1: rails/props still use 52 simple invisible boundary walls, not per-prop collision."
+      ]
+    }
+  },
+  "smoke": {
+    "ok": true,
+    "startS": 8252.62,
+    "endS": 8340.43,
+    "fallRespawns": 0,
+    "stuck": false,
+    "simulatedTicks": 2497
+  },
+  "mid": {
+    "s": 8340.43,
+    "y": 1202.1398598505289,
+    "streaming": {
+      "current": "stairs-01",
+      "loaded": [
+        "stairs-01"
+      ],
+      "cells": 11
+    }
+  },
+  "extended": {
+    "ok": false,
+    "startS": 8340.43,
+    "endS": 8342.66,
+    "fallRespawns": 0,
+    "stuck": true,
+    "stuckAtS": 8342.66,
+    "simulatedTicks": 367
+  },
+  "end": {
+    "s": 8342.66,
+    "y": 1202.8870166323773,
+    "fallRespawns": 0,
+    "streaming": {
+      "current": "stairs-01",
+      "loaded": [
+        "stairs-01",
+        "stairs-02"
+      ],
+      "cells": 11
+    }
+  },
+  "consoleErrors": [],
+  "pageErrors": []
+}

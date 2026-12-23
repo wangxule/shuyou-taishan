@@ -1,0 +1,63 @@
+{
+  "schemaVersion": "p2b-daimiao-gate-tree-exit-fix-1",
+  "generatedAt": "2026-12-20T10:09:41.630Z",
+  "userFeedback": [
+    "岱庙门口的门洞内可以穿模（走到洞内能穿过砖墙）",
+    "岱庙很多树能穿模",
+    "检查岱庙出口与整个登山路线有没有连接起来"
+  ],
+  "findings": {
+    "gate": "上次 de-mainroad 的 GATE_CARVES box 过宽（正阳门 20m×21m、厚载门 32m×25m），实际可见拱门净宽只有 4.03m / 4.6m（B1 文档）。carve 删掉了门洞两侧大量砖墙三角面 → 站在门洞中心横向走 8.8m 都无阻挡（世界 x 24.4→33.2；门洞中心 24.3），走进砖墙 = 穿模。",
+    "gateReal": "去掉 carve 后实测：从门外 spawn 沿中线走到门洞、穿门进院一路畅通（s 0→z 168）；门洞内横向 D 走 0.5s 后被卡在 x=26.2（local |x|≈1.9）→ 门框真实几何挡住。→ 结论：原始拱门几何本来就可行走，根本不需要 carve；之前 carve 是因为探针走的是 local x≈−5.85 的偏线（非门中心）。",
+    "trees": "structure shell trimesh 明确排除了 Vegetation_古柏古槐（30,733 tris）→ 岱庙树全部没有碰撞。用焊接顶点连通分量聚类 30,733 tris → 84 棵高≥3m 的树（冠/干同簇）；每棵加一个圆柱 collider（center=簇 bbox 中心，radius=min(w,d)/2+0.15 = 0.46–0.78 m，从地面向上 2.6 m）。",
+    "exit": "转弯平滑后 s 重索引：cut=284（full.courtyardSMax）对应的点是 (28.9,155.41,−217.3)，而 ramp 其实从 s=279.76 (25.6,154.10,−214.1) 就开始了 → cut 之后 279.76..284 这段 ramp 没有碰撞；院面 154.0 → 新 ramp 284 处 155.41 的 ~1.3m 台阶 → 出口断开。",
+    "exitFix": "在 daimiao collision 里补「exit connector ramp」：full-profile rows s 278.64→284.0（6 行，lats [−2.3,0,2.3]，dys [0,0.035,0]），最后一行与 full-001 ramp 第一行 (s=284, x28.664727, y155.323606, z−217.108322) 完全一致。"
+  },
+  "validation": {
+    "gateWalk": "spawn→正阳门→院内: W 14s: s0 (30.3,240) → (21.2,168.1) 一路 grounded、fallRespawns=0",
+    "gateStrafe": "门洞中心 (24.4,193.2) 按 D：x 24.4→26.2 后停住（local |x|≈1.9）；修改前可到 33.2",
+    "trees": "撞树 3 棵：030 r0.7 停于距心 1.12 m；038 r0.47 停 0.90；061 r0.63 停 1.04（≈ r+0.32 胶囊半径）",
+    "exitFollowGuide": "在 (24.6,−213.0) 沿指引/paving 方向 W：s 278.6 → 279.8 (y154.34) → 284.3 (155.72) → 289.8 (157.16) → 330 ✓ 无 fall",
+    "exitStraightNorth": "注意：从缺口 x 28.5–33.5 各点纯向北直走 4s 都会在斜向 ramp 边缘滑落 → exit 需要“沿铺石路的方向”走（路在这里向东北 45° 再转北）。这是原有 4.6m 宽 ramp 的形状，不是本次引入。走 paving/guide 即通。",
+    "noCarve": "真几何碰撞生效后门洞两侧砖墙 solid：门洞内横向坐标被卡住；carve 计数 0。"
+  },
+  "collision": {
+    "sha256_16": "ddf8febae5e264a9",
+    "full": "ddf8febae5e264a9a4249dfcd4b643b488e77c8c95bc3d723abca37db56f0560",
+    "bytes": 5014857,
+    "proxies": 156,
+    "breakdown": {
+      "ground": 1,
+      "trimesh": 65,
+      "boundaryWalls": 5,
+      "treeTrunk": 84,
+      "exitConnectorRamp": 1
+    },
+    "tris": 131916,
+    "oldSha16": "0012fa6239b6683e",
+    "oldBytes": 4952885,
+    "oldProxies": 71
+  },
+  "world": {
+    "contentHash": "a55922c3543c803e",
+    "worldV3Sha16": "6d441c69dafccfcc",
+    "worldV3Bytes": 969535,
+    "attractionsHash": "b9fc4d365131d854",
+    "attractionsJsonSha16": "2f3a46255d412dfb",
+    "daimiaoManifestSha16": "84ee04a93ec9b052"
+  },
+  "files": [
+    "scripts/daimiao-walkable-collision.mjs",
+    "public/data/landmarks/daimiao/collision.json",
+    "world-src/landmarks/daimiao/manifest.json",
+    "world-src/panorama/attractions.json",
+    "public/data/world.v3.json"
+  ],
+  "shots": [
+    "evidence/p2-daimiao-route/gate-tree-exit-fix/gate-arch-walk.png",
+    ".../gate-strafe-blocked.png",
+    ".../tree-collider-block.png",
+    ".../exit-connector-route.png"
+  ],
+  "notes": "Collision only change: world.v2 contentHash 不变 (a55922c3543c803e)。collision 尺寸 +~62KB（84 tree cylinders + connector ramp）。"
+}

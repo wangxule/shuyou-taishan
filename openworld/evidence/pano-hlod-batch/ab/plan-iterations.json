@@ -1,0 +1,80 @@
+{
+  "schemaVersion": "pano-hlod-batch-ab-plan-iterations-1",
+  "stationId": "bixiaci",
+  "note": "LOD0 simplification plan iterations. v1 was rejected after A/B; v2 (protection-first) adopted. Full v2 per-view metrics in metrics.json.",
+  "v1_rejected": {
+    "plan": {
+      "smallPrimMaxTris": 500,
+      "vegetationBark": 0.425,
+      "vegetationLeaf": 0.525,
+      "structureSolid": 0.765,
+      "connectedTextured": 0.865,
+      "roofYellow": 0.91,
+      "roofGrey": 0.91
+    },
+    "triangles": 198728,
+    "bytes": 13148732,
+    "sha256_16": "8ed3609d45ecfd21",
+    "views": {
+      "arrival": {
+        "ssim": 0.9351,
+        "fgIoU": 0.9993
+      },
+      "arrival_orbit_l": {
+        "ssim": 0.9981,
+        "fgIoU": 1
+      },
+      "arrival_orbit_r": {
+        "ssim": 0.9644,
+        "fgIoU": 1
+      },
+      "arrival_orbit_back": {
+        "ssim": 1,
+        "fgIoU": 1
+      },
+      "hero": {
+        "ssim": 0.9202,
+        "fgIoU": 0.9977
+      },
+      "shanmen": {
+        "ssim": 0.8021,
+        "fgIoU": 0.8502
+      },
+      "hall": {
+        "ssim": 0.8744,
+        "fgIoU": 0.9261
+      },
+      "courtyard": {
+        "ssim": 0.9416,
+        "fgIoU": 0.9981
+      }
+    },
+    "minSsim": 0.8021,
+    "minForegroundIoU": 0.8502,
+    "decision": "rejected — hall interior (statue robes/curtains/lattice) and shanmen foreground pine visibly degraded; below task-101 A/B threshold (SSIM>=0.85, fgIoU>=0.99)"
+  },
+  "v2_adopted": {
+    "plan": {
+      "smallPrimMaxTris": 500,
+      "vegetationBark": 0.6,
+      "vegetationLeaf": 0.7,
+      "structureSolid": 1,
+      "connectedTextured": 1,
+      "roofYellow": 0.9,
+      "roofGrey": 0.85,
+      "ratioOverrides": {
+        "paint_teal": 0.5,
+        "paint_blue": 0.5,
+        "roof_bronze": 0.85
+      }
+    },
+    "triangles": 196340,
+    "bytes": 13099532,
+    "sha256": "18f74dd2568111ac307e4452d452ba3a8e43f74bd5be4f8838e650596f491d93",
+    "protectedPrims": 54,
+    "protectedTris": 99158,
+    "minSsim": 0.957,
+    "minForegroundIoU": 0.9956,
+    "decision": "adopted"
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "schemaVersion": "pano-w35-final-routing-2",
+  "generatedAt": "2026-12-21T05:54:55.946Z",
+  "revision": "latest user retraction of a standalone HikePage (2026-12-21 ~13:49)",
+  "finalRouting": {
+    "legacySite": "http://127.0.0.1:4174/",
+    "legacyOwnHike": "http://127.0.0.1:4174/#/hike",
+    "legacyHikeOwner": "legacy HikePage (HikePhysicsShell; data-hike-mode=physics; .hike-page/.hike-intro; body.hike-immersive)",
+    "legacyHikeEntry": "SiteHeader desktop+mobile nav + SiteFooter 「键盘徒步」 → navigate(\"/hike\") (HIKE_ENTRY_URL redirect reverted; src/lib/entry.ts deleted)",
+    "legacyHeaderExtraEntry": {
+      "text": "进入数游泰山游览",
+      "href": "http://127.0.0.1:4180/",
+      "target": "_blank",
+      "dataEntry": "openworld"
+    },
+    "openworld": "http://127.0.0.1:4180/",
+    "openworldOwnHike": "http://127.0.0.1:4180/#/hike — direct URL only; no UI link; no auto-jump; no redirect",
+    "openworldHomeHikeLink": {
+      "id": "hike-link",
+      "text": "键盘徒步 ↗",
+      "href": "http://127.0.0.1:4174/#/hike",
+      "target": "_blank",
+      "rel": "noopener noreferrer"
+    },
+    "openworldHomeOfficialLink": {
+      "id": "official-site-link",
+      "text": "回官网 ↗",
+      "href": "http://127.0.0.1:4174/",
+      "target": "_blank",
+      "rel": "noopener noreferrer"
+    },
+    "packageScripts": {
+      "dev": "vite --host 127.0.0.1 --port 4180 --strictPort",
+      "removed": [
+        "dev:4174"
+      ]
+    },
+    "servers": {
+      "legacy4174Pid": 319420,
+      "openworld4180Pid": 202540
+    }
+  },
+  "verifiedBy": {
+    "e2e": "evidence/pano-w35/pano-hike-merge-e2e.json — 81/81 PASS (base 4180, legacyBase 4174, world 4b4daf39ae2ba9f6)",
+    "homeLinks": "hike-link href/target=_blank/rel=noopener; official-site-link href/target=_blank; sameOriginHike links (outside #hike-root)=[]",
+    "newWindowClicks": "keyboard-hike popup → 4174/#/hike with old HikePage (hasOldHike=true mode=physics hasOpenworld=false); official popup → 4174/ old home; 4180 tab stays home (no auto-jump)",
+    "legacyOwnHike": "header & footer 键盘徒步 → 4174/#/hike legacy HikePage (data-hike-mode=physics, .hike-page, .hike-intro, hasOpenworld=false)",
+    "legacyHome": "title 数游泰山 · 三维漫游登泰山, #root, 6 nav entries (全景/红门朝圣/键盘徒步/全山路线/景点志/影像志)"
+  },
+  "history": [
+    "12:51–13:22: openworld took over 4174 (dev:4174, --bypass-lock) — dev4174-takeover.json (superseded).",
+    "13:22–13:48: legacy homepage on 4174; legacy 键盘徒步 pointed to 4180/#/hike via src/lib/entry.ts — superseded.",
+    "latest (~13:49): user retracts standalone HikePage → legacy 4174 owns HikePage; 4180 homepage links out to 4174 (new window) + 回官网; 4180/#/hike retained direct-URL-only."
+  ],
+  "worldBinding": {
+    "contentHash": "4997064cd74b8e0d",
+    "worldV2Sha16": "e3bb50e0d4cd0036",
+    "worldV3Sha16": "bba552e5321ef8f7",
+    "worldV4Sha16": "01b2e7c389b3f044",
+    "union": "0a86a610cf984450",
+    "unionManifest": "ee401c17de3bd44d",
+    "graph": "25ab59c4d474125e",
+    "shoulder": "98875979d807b60b",
+    "attractionsHash": "ad9e1925a84a9366",
+    "attractionsJsonSha16": "c98e5c6a0d08f964",
+    "routeStationsSha16": "aa92bee9366293cc",
+    "inventorySha16": "1d293ac0088cc790",
+    "e2e": "81/81 PASS 19:05 CST 12-22 (W49 P1c FINAL)",
+    "overviewRegression": "51/51 19:07 CST 12-22"
+  }
+}

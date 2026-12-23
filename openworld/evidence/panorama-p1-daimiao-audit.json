@@ -1,0 +1,2677 @@
+{
+  "generatedAt": "2026-12-20T03:54:18.107Z",
+  "generator": "scripts/landmark-import.mjs",
+  "schemaVersion": "landmark-import-audit-1",
+  "stationId": "daimiao",
+  "legacy": {
+    "root": "D:\\project\\opensource\\shuyou-taishan",
+    "readOnly": true,
+    "inputs": [
+      {
+        "role": "sourceGlb",
+        "path": "public/v2/models/pilots/daimiao.glb",
+        "bytes": 31171452,
+        "sha256": "e9a866926053ba398bd15d0484df7f3e6dcb6aa8f34e11297f8f187195b95e51",
+        "mtimeMs": 1797598959538
+      },
+      {
+        "role": "legacyLayout",
+        "path": "public/v2/layout/daimiao.json",
+        "bytes": 13398,
+        "sha256": "2aa1ebfb196284efa6b74952c26d53d83f694b8907bb621a35e654c81ef460c2",
+        "mtimeMs": 1797599531766
+      },
+      {
+        "role": "legacyPlacement",
+        "path": "public/v2/data/world-placement.json",
+        "bytes": 122152,
+        "sha256": "f72df9f4cd4e9fcf85ea9a60dca33ed8474ce39a0cf6399e50d3bc35a08fbb8b",
+        "mtimeMs": 1797639532127
+      },
+      {
+        "role": "legacyManifest",
+        "path": "public/v2/world/manifest.json",
+        "bytes": 145170,
+        "sha256": "24f736c363814ff75f732535b530043f57dd2e83b446aefc3dd0def1f88747f3",
+        "mtimeMs": 1797648674390
+      },
+      {
+        "role": "legacyLod0",
+        "path": "public/v2/world/daimiao.lod0.glb",
+        "bytes": 31321916,
+        "sha256": "a8bd698a5d8846c7e7b6db31aaec0347dc87517982eb0e3d721630e3ce6671c7",
+        "mtimeMs": 1797648668606
+      },
+      {
+        "role": "legacyLod1",
+        "path": "public/v2/world/daimiao.lod1.glb",
+        "bytes": 310012,
+        "sha256": "7c432e2f5dc899d07f97e3c18958e8fc60ef04b51c3fefb8413a4d84cbfb0124",
+        "mtimeMs": 1797648668921
+      }
+    ],
+    "unchangedAfterImport": true
+  },
+  "current": {
+    "routeStationsPath": "world-src/route-stations.json",
+    "fullProfilePath": "public/data/generated/full-profile.json",
+    "profile": {
+      "sMin": 0,
+      "sMax": 9869.632718558894,
+      "rows": 13042
+    }
+  },
+  "sourceAudit": {
+    "glb": {
+      "version": 2,
+      "declaredLength": 31171452,
+      "bytes": 31171452,
+      "jsonBytes": 211172,
+      "binBytes": 30960252
+    },
+    "asset": {
+      "generator": "Khronos glTF Blender I/O v5.2.40",
+      "version": "2.0"
+    },
+    "scene": {
+      "count": 1,
+      "rootNodes": 32,
+      "nodesInScene": 32,
+      "nodesTotal": 32,
+      "meshNodes": 20,
+      "markerNodes": 12
+    },
+    "counts": {
+      "meshes": 20,
+      "primitives": 252,
+      "triangles": 467081,
+      "vertices": 652164,
+      "materials": 68,
+      "textures": 115,
+      "images": 112,
+      "accessors": 932,
+      "bufferViews": 1044,
+      "animations": 0,
+      "skins": 0,
+      "cameras": 0
+    },
+    "extensionsUsed": [
+      "KHR_materials_emissive_strength"
+    ],
+    "extensionsRequired": [],
+    "bboxLocal": {
+      "min": [
+        -118.35,
+        -0.4386,
+        -203.9
+      ],
+      "max": [
+        118.35,
+        24.2025,
+        323.4
+      ]
+    },
+    "bboxLocalAccessorMinMax": {
+      "min": [
+        -118.35,
+        -0.4386,
+        -203.9
+      ],
+      "max": [
+        118.35,
+        24.2025,
+        323.4
+      ]
+    },
+    "bboxWorldComputed": {
+      "min": [
+        -142.8406,
+        153.5614,
+        -216.0837
+      ],
+      "max": [
+        157.9495,
+        178.2025,
+        335.6831
+      ]
+    },
+    "dimensionsLocalM": {
+      "x": 236.7,
+      "y": 24.6411,
+      "z": 527.3
+    },
+    "centerLocal": [
+      0,
+      11.8819,
+      59.75
+    ],
+    "origin": {
+      "local": [
+        0,
+        0,
+        0
+      ],
+      "originNote": "本地原点 = 岱庙城垣矩形中心（中轴线 × 城垣南北中点）；y=0 为院落地坪。+X 东、+Y 上、+Z 南（north = −Z），1 unit = 1 m，无缩放、无垂直夸张。实测主轴线相对真北偏西约 7.2°（Esri World Imagery z19 量测），按合同局部轴约定把中轴对齐 −Z（场地整体纯旋转 7.2°，建筑本体尺寸不变）。",
+      "insideBBox": true,
+      "bboxCenterOffsetM": [
+        0,
+        11.882,
+        59.75
+      ],
+      "note": "local origin is the 城垣矩形中心 (per layout.originNote), NOT the bbox center: 遥参亭/岱庙坊 southern forecourt extends the bbox to z=+323.4."
+    },
+    "scale": {
+      "units": "m",
+      "unitScale": 1,
+      "meshNodesWithTransform": 0,
+      "layoutDeclaredDimensionsM": {
+        "x": 236.7,
+        "y": 24.55,
+        "z": 527.3
+      },
+      "layoutDeclaredBBox": {
+        "min": [
+          -118.35,
+          -0.35,
+          -203.9
+        ],
+        "max": [
+          118.35,
+          24.2,
+          323.4
+        ]
+      },
+      "measuredVsLayout": {
+        "dx": 0,
+        "dy": 0.091,
+        "dz": 0
+      },
+      "note": "No scale nodes; glTF units are metres. Measured bbox is authoritative; layout y is off by ~0.09 m (declared minY -0.35 vs measured -0.4386)."
+    },
+    "nodesWithTransform": [],
+    "markerNodes": [
+      {
+        "name": "Portal_配天门",
+        "translationLocal": [
+          0,
+          0.0000072704478952800855,
+          96.30000305175781
+        ],
+        "translationWorld": [
+          12.07,
+          154,
+          95.541
+        ]
+      },
+      {
+        "name": "Portal_遥参亭",
+        "translationLocal": [
+          0,
+          0.000023555345251224935,
+          312
+        ],
+        "translationWorld": [
+          39.104,
+          154,
+          309.54
+        ]
+      },
+      {
+        "name": "Portal_西华门",
+        "translationLocal": [
+          -109.4000015258789,
+          -0.000005284853159537306,
+          -70
+        ],
+        "translationWorld": [
+          -117.311,
+          154,
+          -55.737
+        ]
+      },
+      {
+        "name": "Portal_汉柏院",
+        "translationLocal": [
+          71,
+          0.000009663731361797545,
+          128
+        ],
+        "translationWorld": [
+          86.483,
+          154,
+          118.092
+        ]
+      },
+      {
+        "name": "Portal_正阳门",
+        "translationLocal": [
+          0,
+          0.000014639043001807295,
+          193.89999389648438
+        ],
+        "translationWorld": [
+          24.302,
+          154,
+          192.371
+        ]
+      },
+      {
+        "name": "Portal_岱庙坊",
+        "translationLocal": [
+          0,
+          0.00001721352236927487,
+          228
+        ],
+        "translationWorld": [
+          28.576,
+          154,
+          226.202
+        ]
+      },
+      {
+        "name": "Portal_天贶殿",
+        "translationLocal": [
+          0,
+          2.6499946117401123,
+          -72
+        ],
+        "translationWorld": [
+          -9.024,
+          156.65,
+          -71.432
+        ]
+      },
+      {
+        "name": "Portal_后寝宫",
+        "translationLocal": [
+          0,
+          -0.000009550484719511587,
+          -126.5
+        ],
+        "translationWorld": [
+          -15.855,
+          154,
+          -125.503
+        ]
+      },
+      {
+        "name": "Portal_厚载门",
+        "translationLocal": [
+          0,
+          -0.000014639043001807295,
+          -193.89999389648438
+        ],
+        "translationWorld": [
+          -24.302,
+          154,
+          -192.371
+        ]
+      },
+      {
+        "name": "Portal_仁安门",
+        "translationLocal": [
+          0,
+          0.000002710374701564433,
+          35.900001525878906
+        ],
+        "translationWorld": [
+          4.499,
+          154,
+          35.617
+        ]
+      },
+      {
+        "name": "Portal_东御座",
+        "translationLocal": [
+          77,
+          -0.000007202500000857981,
+          -95.4000015258789
+        ],
+        "translationWorld": [
+          64.436,
+          154,
+          -104.298
+        ]
+      },
+      {
+        "name": "Portal_东华门",
+        "translationLocal": [
+          109.4000015258789,
+          -0.000005284853159537306,
+          -70
+        ],
+        "translationWorld": [
+          99.764,
+          154,
+          -83.159
+        ]
+      }
+    ],
+    "perNode": [
+      {
+        "name": "Vegetation_古柏古槐",
+        "tris": 191672,
+        "verts": 207306
+      },
+      {
+        "name": "Structure_天贶殿_Exterior",
+        "tris": 40708,
+        "verts": 63241
+      },
+      {
+        "name": "Structure_遥参亭",
+        "tris": 36954,
+        "verts": 63626
+      },
+      {
+        "name": "Structure_后寝宫",
+        "tris": 25770,
+        "verts": 43550
+      },
+      {
+        "name": "Structure_东御座",
+        "tris": 19392,
+        "verts": 33936
+      },
+      {
+        "name": "Structure_雨花道院",
+        "tris": 18264,
+        "verts": 24920
+      },
+      {
+        "name": "Structure_汉柏院",
+        "tris": 16268,
+        "verts": 24100
+      },
+      {
+        "name": "Structure_角楼",
+        "tris": 15536,
+        "verts": 26432
+      },
+      {
+        "name": "Interior_天贶殿",
+        "tris": 14134,
+        "verts": 19911
+      },
+      {
+        "name": "Structure_唐槐院",
+        "tris": 13909,
+        "verts": 19371
+      },
+      {
+        "name": "Structure_正阳门_五凤楼",
+        "tris": 13398,
+        "verts": 23286
+      },
+      {
+        "name": "Structure_厚载门_望岳阁",
+        "tris": 13090,
+        "verts": 22302
+      },
+      {
+        "name": "Structure_仁安门",
+        "tris": 11852,
+        "verts": 19938
+      },
+      {
+        "name": "Structure_配天门",
+        "tris": 11716,
+        "verts": 19774
+      },
+      {
+        "name": "Structure_CityWall",
+        "tris": 9812,
+        "verts": 19336
+      },
+      {
+        "name": "Corridors_环廊",
+        "tris": 7678,
+        "verts": 9224
+      },
+      {
+        "name": "Structure_后花园_金阙铁塔",
+        "tris": 2578,
+        "verts": 4029
+      },
+      {
+        "name": "Structure_岱庙坊",
+        "tris": 2404,
+        "verts": 3990
+      },
+      {
+        "name": "Props_碑刻香炉石狮",
+        "tris": 1800,
+        "verts": 3600
+      },
+      {
+        "name": "Ground_岱庙",
+        "tris": 146,
+        "verts": 292
+      }
+    ],
+    "materials": [
+      "stone_plain",
+      "wood_red",
+      "caihua",
+      "roof_grey",
+      "ridge_grey",
+      "brick_ground",
+      "stone_paving",
+      "grass",
+      "stone_floor",
+      "robe_red",
+      "mural",
+      "gold",
+      "ceiling",
+      "paint_teal",
+      "paint_blue",
+      "wood_dark",
+      "fx_halo",
+      "fx_aura",
+      "robe_gold",
+      "skin",
+      "jade_white",
+      "white",
+      "black",
+      "jade_green",
+      "bronze",
+      "flame_glow",
+      "plaque_dadeyuesheng",
+      "plaque_peitianzuozhen",
+      "mote_glow",
+      "fx_smoke",
+      "stone_dark",
+      "stele_xuanhe",
+      "stele_weathered",
+      "brick_grey",
+      "wall_red",
+      "lattice",
+      "door_red",
+      "plaque_dongyuzuo",
+      "stele_qin",
+      "marble",
+      "roof_yellow",
+      "ridge_yellow",
+      "plaque_renan",
+      "plaque_tianxiaguiren",
+      "plaque_houzai",
+      "plaque_houqin",
+      "iron",
+      "bark",
+      "leaf_huai",
+      "leaf_cypress",
+      "plaque_tiankuang",
+      "water",
+      "stele_fengsi",
+      "relief_dragon",
+      "couplet_south_b",
+      "couplet_south_a",
+      "couplet_north_a",
+      "couplet_north_b",
+      "plaque_daimiao",
+      "plaque_zhengyang",
+      "plaque_bingling",
+      "plaque_taishanxinggong",
+      "couplet_yaocan_a",
+      "couplet_yaocan_b",
+      "plaque_zishengpurun",
+      "plaque_yaocan",
+      "plaque_peitian",
+      "leaf_pine"
+    ],
+    "images": {
+      "imageCount": 112,
+      "textureCount": 115,
+      "totalImageBytes": 6441656,
+      "maxDimension": 4096,
+      "over2048": 1,
+      "over1024": 1,
+      "dimsHistogram": {
+        "512x512": 81,
+        "512x128": 1,
+        "4096x256": 1,
+        "256x256": 1,
+        "512x256": 14,
+        "256x512": 4,
+        "384x768": 4,
+        "128x1024": 6
+      },
+      "externalImages": 0,
+      "undecoded": 0,
+      "items": [
+        {
+          "name": "stone_plain_n",
+          "mimeType": "image/jpeg",
+          "bytes": 32772,
+          "format": "jpeg",
+          "height": 512,
+          "width": 512,
+          "externalUri": null
+        },
+        {
+          "name": "stone_plain",
+          "mimeType": "image/png",
+          "bytes": 83325,
+          "format": "png",
+          "width": 512,
+          "height": 512,
+          "externalUri": null
+        },
+        {
+          "name": "stone_plain_r",
+          "mimeType": "image/jpeg",
+          "bytes": 12459,
+          "format": "jpeg",
+          "height": 512,
+          "width": 512,
+          "externalUri": null
+        },
+        {
+          "name": "wood_red_n",
+          "mimeType": "image/jpeg",
+          "bytes": 16913,
+          "format": "jpeg",
+          "height": 512,
+          "width": 512,
+          "externalUri": null
+        },
+        {
+          "name": "wood_red",
+          "mimeType": "image/png",
+          "bytes": 55320,
+          "format": "png",
+          "width": 512,
+          "height": 512,
+          "externalUri": null
+        },
+        {
+          "name": "wood_red_r",
+          "mimeType": "image/jpeg",
+          "bytes": 13528,
+          "format": "jpeg",
+          "height": 512,
+          "width": 512,
+          "externalUri": null
+        },
+        {
+          "name": "caihua_n",
+          "mimeType": "image/jpeg",
+          "bytes": 49197,
+          "format": "jpeg",
+          "height": 512,
+          "width": 512,
+          "externalUri": null
+        },
+        {
+          "name": "caihua",
+          "mimeType": "image/png",
+          "bytes": 5466,
+          "format": "png",
+          "width": 512,
+          "height": 128,
+          "externalUri": null
+        },
+        {
+          "name": "roof_grey_n",
+          "mimeType": "image/jpeg",
+          "bytes": 46424,
+          "format": "jpeg",
+          "height": 512,
+          "width": 512,
+          "externalUri": null
+        },
+        {
+          "name": "roof_grey",
+          "mimeType": "image/png",
+          "bytes": 315239,
+          "format": "png",
+          "width": 512,
+          "height": 512,
+          "externalUri": null
+        },
+        {
+          "name": "roof_grey_r",
+          "mimeType": "image/jpeg",
+          "bytes": 15042,
+          "format": "jpeg",
+          "height": 512,
+          "width": 512,
+          "externalUri": null
+        },
+        {
+          "name": "brick_ground",
+          "mimeType": "image/png",
+          "bytes": 166165,
+          "format": "png",
+          "width": 512,
+          "height": 512,
+          "externalUri": null
+        },
+        {
+          "name": "stone_paving_n",
+          "mimeType": "image/jpeg",
+          "bytes": 30834,
+          "format": "jpeg",
+          "height": 512,
+          "width": 512,
+          "externalUri": null
+        },
+        {
+          "name": "stone_paving",
+          "mimeType": "image/png",
+          "bytes": 107115,
+          "format": "png",
+          "width": 512,
+          "height": 512,
+          "externalUri": null
+        },
+        {
+          "name": "stone_paving_r",
+          "mimeType": "image/jpeg",
+          "bytes": 10903,
+          "format": "jpeg",
+          "height": 512,
+          "width": 512,
+          "externalUri": null
+        },
+        {
+          "name": "grass_n",
+          "mimeType": "image/jpeg",
+          "bytes": 33854,
+          "format": "jpeg",
+          "height": 512,
+          "width": 512,
+          "externalUri": null
+        },
+        {
+          "name": "grass",
+          "mimeType": "image/png",
+          "bytes": 80147,
+          "format": "png",
+          "width": 512,
+          "height": 512,
+          "externalUri": null
+        },
+        {
+          "name": "grass_r",
+          "mimeType": "image/jpeg",
+          "bytes": 8389,
+          "format": "jpeg",
+          "height": 512,
+          "width": 512,
+          "externalUri": null
+        },
+        {
+          "name": "stone_floor_n",
+          "mimeType": "image/jpeg",
+          "bytes": 35413,
+          "format": "jpeg",
+          "height": 512,
+          "width": 512,
+          "externalUri": null
+        },
+        {
+          "name": "stone_floor",
+          "mimeType": "image/png",
+          "bytes": 80562,
+          "format": "png",
+          "width": 512,
+          "height": 512,
+          "externalUri": null
+        },
+        {
+          "name": "stone_floor_r",
+          "mimeType": "image/jpeg",
+          "bytes": 10394,
+          "format": "jpeg",
+          "height": 512,
+          "width": 512,
+          "externalUri": null
+        },
+        {
+          "name": "mural_taishan",
+          "mimeType": "image/jpeg",
+          "bytes": 127043,
+          "format": "jpeg",
+          "height": 256,
+          "width": 4096,
+          "externalUri": null
+        },
+        {
+          "name": "gold_n",
+          "mimeType": "image/jpeg",
+          "bytes": 15404,
+          "format": "jpeg",
+          "height": 512,
+          "width": 512,
+          "externalUri": null
+        },
+        {
+          "name": "gold",
+          "mimeType": "image/png",
+          "bytes": 75909,
+          "format": "png",
+          "width": 512,
+          "height": 512,
+          "externalUri": null
+        },
+        {
+          "name": "gold_r",
+          "mimeType": "image/jpeg",
+          "bytes": 13150,
+          "format": "jpeg",
+          "height": 512,
+          "width": 512,
+          "externalUri": null
+        },
+        {
+          "name": "ceiling_n",
+          "mimeType": "image/jpeg",
+          "bytes": 57108,
+          "format": "jpeg",
+          "height": 512,
+          "width": 512,
+          "externalUri": null
+        },
+        {
+          "name": "ceiling",
+          "mimeType": "image/png",
+          "bytes": 9487,
+          "format": "png",
+          "width": 512,
+          "height": 512,
+          "externalUri": null
+        },
+        {
+          "name": "wood_dark_n",
+          "mimeType": "image/jpeg",
+          "bytes": 16801,
+          "format": "jpeg",
+          "height": 512,
+          "width": 512,
+          "externalUri": null
+        },
+        {
+          "name": "wood_dark",
+          "mimeType": "image/png",
+          "bytes": 30166,
+          "format": "png",
+          "width": 512,
+          "height": 512,
+          "externalUri": null
+        },
+        {
+          "name": "wood_dark_r",
+          "mimeType": "image/jpeg",
+          "bytes": 13164,
+          "format": "jpeg",
+          "height": 512,
+          "width": 512,
+          "externalUri": null
+        },
+        {
+          "name": "fx_halo",
+          "mimeType": "image/png",
+          "bytes": 142643,
+          "format": "png",
+          "width": 512,
+          "height": 512,
+          "externalUri": null
+        },
+        {
+          "name": "fx_aura",
+          "mimeType": "image/png",
+          "bytes": 10184,
+          "format": "png",
+          "width": 256,
+          "height": 256,
+          "externalUri": null
+        },
+        {
+          "name": "bronze_n",
+          "mimeType": "image/jpeg",
+          "bytes": 26149,
+          "format": "jpeg",
+          "height": 512,
+          "width": 512,
+          "externalUri": null
+        },
+        {
+          "name": "bronze",
+          "mimeType": "image/png",
+          "bytes": 98840,
+          "format": "png",
+          "width": 512,
+          "height": 512,
+          "externalUri": null
+        },
+        {
+          "name": "bronze_r",
+          "mimeType": "image/jpeg",
+          "bytes": 25633,
+          "format": "jpeg",
+          "height": 512,
+          "width": 512,
+          "externalUri": null
+        },
+        {
+          "name": "plaque_dadeyuesheng_n",
+          "mimeType": "image/jpeg",
+          "bytes": 37276,
+          "format": "jpeg",
+          "height": 512,
+          "width": 512,
+          "externalUri": null
+        },
+        {
+          "name": "plaque_dadeyuesheng",
+          "mimeType": "image/png",
+          "bytes": 20889,
+          "format": "png",
+          "width": 512,
+          "height": 256,
+          "externalUri": null
+        },
+        {
+          "name": "plaque_peitianzuozhen_n",
+          "mimeType": "image/jpeg",
+          "bytes": 39971,
+          "format": "jpeg",
+          "height": 512,
+          "width": 512,
+          "externalUri": null
+        },
+        {
+          "name": "plaque_peitianzuozhen",
+          "mimeType": "image/png",
+          "bytes": 24834,
+          "format": "png",
+          "width": 512,
+          "height": 256,
+          "externalUri": null
+        },
+        {
+          "name": "fx_smoke",
+          "mimeType": "image/png",
+          "bytes": 18646,
+          "format": "png",
+          "width": 256,
+          "height": 512,
+          "externalUri": null
+        },
+        {
+          "name": "stele_xuanhe_n",
+          "mimeType": "image/jpeg",
+          "bytes": 127414,
+          "format": "jpeg",
+          "height": 512,
+          "width": 512,
+          "externalUri": null
+        },
+        {
+          "name": "stele_xuanhe",
+          "mimeType": "image/png",
+          "bytes": 330296,
+          "format": "png",
+          "width": 384,
+          "height": 768,
+          "externalUri": null
+        },
+        {
+          "name": "stele_weathered_n",
+          "mimeType": "image/jpeg",
+          "bytes": 97287,
+          "format": "jpeg",
+          "height": 512,
+          "width": 512,
+          "externalUri": null
+        },
+        {
+          "name": "stele_weathered",
+          "mimeType": "image/png",
+          "bytes": 219026,
+          "format": "png",
+          "width": 384,
+          "height": 768,
+          "externalUri": null
+        },
+        {
+          "name": "brick_grey_n",
+          "mimeType": "image/jpeg",
+          "bytes": 78737,
+          "format": "jpeg",
+          "height": 512,
+          "width": 512,
+          "externalUri": null
+        },
+        {
+          "name": "brick_grey",
+          "mimeType": "image/png",
+          "bytes": 83567,
+          "format": "png",
+          "width": 512,
+          "height": 512,
+          "externalUri": null
+        },
+        {
+          "name": "brick_grey_r",
+          "mimeType": "image/jpeg",
+          "bytes": 12278,
+          "format": "jpeg",
+          "height": 512,
+          "width": 512,
+          "externalUri": null
+        },
+        {
+          "name": "wall_red_n",
+          "mimeType": "image/jpeg",
+          "bytes": 12226,
+          "format": "jpeg",
+          "height": 512,
+          "width": 512,
+          "externalUri": null
+        },
+        {
+          "name": "wall_red",
+          "mimeType": "image/png",
+          "bytes": 116204,
+          "format": "png",
+          "width": 512,
+          "height": 512,
+          "externalUri": null
+        },
+        {
+          "name": "wall_red_r",
+          "mimeType": "image/jpeg",
+          "bytes": 10402,
+          "format": "jpeg",
+          "height": 512,
+          "width": 512,
+          "externalUri": null
+        },
+        {
+          "name": "lattice_n",
+          "mimeType": "image/jpeg",
+          "bytes": 103812,
+          "format": "jpeg",
+          "height": 512,
+          "width": 512,
+          "externalUri": null
+        },
+        {
+          "name": "lattice",
+          "mimeType": "image/png",
+          "bytes": 9880,
+          "format": "png",
+          "width": 512,
+          "height": 512,
+          "externalUri": null
+        },
+        {
+          "name": "door_red_n",
+          "mimeType": "image/jpeg",
+          "bytes": 31639,
+          "format": "jpeg",
+          "height": 512,
+          "width": 512,
+          "externalUri": null
+        },
+        {
+          "name": "door_red",
+          "mimeType": "image/png",
+          "bytes": 3866,
+          "format": "png",
+          "width": 256,
+          "height": 512,
+          "externalUri": null
+        },
+        {
+          "name": "plaque_dongyuzuo_n",
+          "mimeType": "image/jpeg",
+          "bytes": 42382,
+          "format": "jpeg",
+          "height": 512,
+          "width": 512,
+          "externalUri": null
+        },
+        {
+          "name": "plaque_dongyuzuo",
+          "mimeType": "image/png",
+          "bytes": 26865,
+          "format": "png",
+          "width": 512,
+          "height": 256,
+          "externalUri": null
+        },
+        {
+          "name": "stele_qin_n",
+          "mimeType": "image/jpeg",
+          "bytes": 119738,
+          "format": "jpeg",
+          "height": 512,
+          "width": 512,
+          "externalUri": null
+        },
+        {
+          "name": "stele_qin",
+          "mimeType": "image/png",
+          "bytes": 295055,
+          "format": "png",
+          "width": 384,
+          "height": 768,
+          "externalUri": null
+        },
+        {
+          "name": "marble_n",
+          "mimeType": "image/jpeg",
+          "bytes": 12351,
+          "format": "jpeg",
+          "height": 512,
+          "width": 512,
+          "externalUri": null
+        },
+        {
+          "name": "marble",
+          "mimeType": "image/png",
+          "bytes": 65272,
+          "format": "png",
+          "width": 512,
+          "height": 512,
+          "externalUri": null
+        },
+        {
+          "name": "marble_r",
+          "mimeType": "image/jpeg",
+          "bytes": 11420,
+          "format": "jpeg",
+          "height": 512,
+          "width": 512,
+          "externalUri": null
+        },
+        {
+          "name": "roof_yellow_n",
+          "mimeType": "image/jpeg",
+          "bytes": 46547,
+          "format": "jpeg",
+          "height": 512,
+          "width": 512,
+          "externalUri": null
+        },
+        {
+          "name": "roof_yellow",
+          "mimeType": "image/png",
+          "bytes": 326094,
+          "format": "png",
+          "width": 512,
+          "height": 512,
+          "externalUri": null
+        },
+        {
+          "name": "roof_yellow_r",
+          "mimeType": "image/jpeg",
+          "bytes": 14941,
+          "format": "jpeg",
+          "height": 512,
+          "width": 512,
+          "externalUri": null
+        },
+        {
+          "name": "plaque_renan_n",
+          "mimeType": "image/jpeg",
+          "bytes": 36496,
+          "format": "jpeg",
+          "height": 512,
+          "width": 512,
+          "externalUri": null
+        },
+        {
+          "name": "plaque_renan",
+          "mimeType": "image/png",
+          "bytes": 20149,
+          "format": "png",
+          "width": 256,
+          "height": 512,
+          "externalUri": null
+        },
+        {
+          "name": "plaque_tianxiaguiren_n",
+          "mimeType": "image/jpeg",
+          "bytes": 36289,
+          "format": "jpeg",
+          "height": 512,
+          "width": 512,
+          "externalUri": null
+        },
+        {
+          "name": "plaque_tianxiaguiren",
+          "mimeType": "image/png",
+          "bytes": 19603,
+          "format": "png",
+          "width": 512,
+          "height": 256,
+          "externalUri": null
+        },
+        {
+          "name": "plaque_houzai_n",
+          "mimeType": "image/jpeg",
+          "bytes": 42562,
+          "format": "jpeg",
+          "height": 512,
+          "width": 512,
+          "externalUri": null
+        },
+        {
+          "name": "plaque_houzai",
+          "mimeType": "image/png",
+          "bytes": 26501,
+          "format": "png",
+          "width": 512,
+          "height": 256,
+          "externalUri": null
+        },
+        {
+          "name": "plaque_houqin_n",
+          "mimeType": "image/jpeg",
+          "bytes": 44272,
+          "format": "jpeg",
+          "height": 512,
+          "width": 512,
+          "externalUri": null
+        },
+        {
+          "name": "plaque_houqin",
+          "mimeType": "image/png",
+          "bytes": 29823,
+          "format": "png",
+          "width": 512,
+          "height": 256,
+          "externalUri": null
+        },
+        {
+          "name": "iron_n",
+          "mimeType": "image/jpeg",
+          "bytes": 18732,
+          "format": "jpeg",
+          "height": 512,
+          "width": 512,
+          "externalUri": null
+        },
+        {
+          "name": "iron",
+          "mimeType": "image/png",
+          "bytes": 46829,
+          "format": "png",
+          "width": 512,
+          "height": 512,
+          "externalUri": null
+        },
+        {
+          "name": "iron_r",
+          "mimeType": "image/jpeg",
+          "bytes": 14702,
+          "format": "jpeg",
+          "height": 512,
+          "width": 512,
+          "externalUri": null
+        },
+        {
+          "name": "bark_n",
+          "mimeType": "image/jpeg",
+          "bytes": 36590,
+          "format": "jpeg",
+          "height": 512,
+          "width": 512,
+          "externalUri": null
+        },
+        {
+          "name": "bark",
+          "mimeType": "image/png",
+          "bytes": 97925,
+          "format": "png",
+          "width": 512,
+          "height": 512,
+          "externalUri": null
+        },
+        {
+          "name": "bark_r",
+          "mimeType": "image/jpeg",
+          "bytes": 8027,
+          "format": "jpeg",
+          "height": 512,
+          "width": 512,
+          "externalUri": null
+        },
+        {
+          "name": "leaf_huai",
+          "mimeType": "image/png",
+          "bytes": 83181,
+          "format": "png",
+          "width": 512,
+          "height": 512,
+          "externalUri": null
+        },
+        {
+          "name": "leaf_cypress",
+          "mimeType": "image/png",
+          "bytes": 106135,
+          "format": "png",
+          "width": 512,
+          "height": 512,
+          "externalUri": null
+        },
+        {
+          "name": "plaque_tiankuang_n",
+          "mimeType": "image/jpeg",
+          "bytes": 39476,
+          "format": "jpeg",
+          "height": 512,
+          "width": 512,
+          "externalUri": null
+        },
+        {
+          "name": "plaque_tiankuang",
+          "mimeType": "image/png",
+          "bytes": 25755,
+          "format": "png",
+          "width": 256,
+          "height": 512,
+          "externalUri": null
+        },
+        {
+          "name": "stele_fengsi_n",
+          "mimeType": "image/jpeg",
+          "bytes": 120189,
+          "format": "jpeg",
+          "height": 512,
+          "width": 512,
+          "externalUri": null
+        },
+        {
+          "name": "stele_fengsi",
+          "mimeType": "image/png",
+          "bytes": 297137,
+          "format": "png",
+          "width": 384,
+          "height": 768,
+          "externalUri": null
+        },
+        {
+          "name": "relief_dragon",
+          "mimeType": "image/png",
+          "bytes": 17859,
+          "format": "png",
+          "width": 512,
+          "height": 256,
+          "externalUri": null
+        },
+        {
+          "name": "couplet_south_b_n",
+          "mimeType": "image/jpeg",
+          "bytes": 50630,
+          "format": "jpeg",
+          "height": 512,
+          "width": 512,
+          "externalUri": null
+        },
+        {
+          "name": "couplet_south_b",
+          "mimeType": "image/png",
+          "bytes": 35852,
+          "format": "png",
+          "width": 128,
+          "height": 1024,
+          "externalUri": null
+        },
+        {
+          "name": "couplet_south_a_n",
+          "mimeType": "image/jpeg",
+          "bytes": 50333,
+          "format": "jpeg",
+          "height": 512,
+          "width": 512,
+          "externalUri": null
+        },
+        {
+          "name": "couplet_south_a",
+          "mimeType": "image/png",
+          "bytes": 33628,
+          "format": "png",
+          "width": 128,
+          "height": 1024,
+          "externalUri": null
+        },
+        {
+          "name": "couplet_north_a_n",
+          "mimeType": "image/jpeg",
+          "bytes": 44445,
+          "format": "jpeg",
+          "height": 512,
+          "width": 512,
+          "externalUri": null
+        },
+        {
+          "name": "couplet_north_a",
+          "mimeType": "image/png",
+          "bytes": 31887,
+          "format": "png",
+          "width": 128,
+          "height": 1024,
+          "externalUri": null
+        },
+        {
+          "name": "couplet_north_b_n",
+          "mimeType": "image/jpeg",
+          "bytes": 44475,
+          "format": "jpeg",
+          "height": 512,
+          "width": 512,
+          "externalUri": null
+        },
+        {
+          "name": "couplet_north_b",
+          "mimeType": "image/png",
+          "bytes": 31368,
+          "format": "png",
+          "width": 128,
+          "height": 1024,
+          "externalUri": null
+        },
+        {
+          "name": "plaque_daimiao_n",
+          "mimeType": "image/jpeg",
+          "bytes": 42117,
+          "format": "jpeg",
+          "height": 512,
+          "width": 512,
+          "externalUri": null
+        },
+        {
+          "name": "plaque_daimiao",
+          "mimeType": "image/png",
+          "bytes": 25945,
+          "format": "png",
+          "width": 512,
+          "height": 256,
+          "externalUri": null
+        },
+        {
+          "name": "plaque_zhengyang_n",
+          "mimeType": "image/jpeg",
+          "bytes": 31368,
+          "format": "jpeg",
+          "height": 512,
+          "width": 512,
+          "externalUri": null
+        },
+        {
+          "name": "plaque_zhengyang",
+          "mimeType": "image/png",
+          "bytes": 16793,
+          "format": "png",
+          "width": 512,
+          "height": 256,
+          "externalUri": null
+        },
+        {
+          "name": "plaque_bingling_n",
+          "mimeType": "image/jpeg",
+          "bytes": 42567,
+          "format": "jpeg",
+          "height": 512,
+          "width": 512,
+          "externalUri": null
+        },
+        {
+          "name": "plaque_bingling",
+          "mimeType": "image/png",
+          "bytes": 27518,
+          "format": "png",
+          "width": 512,
+          "height": 256,
+          "externalUri": null
+        },
+        {
+          "name": "plaque_taishanxinggong_n",
+          "mimeType": "image/jpeg",
+          "bytes": 35381,
+          "format": "jpeg",
+          "height": 512,
+          "width": 512,
+          "externalUri": null
+        },
+        {
+          "name": "plaque_taishanxinggong",
+          "mimeType": "image/png",
+          "bytes": 18848,
+          "format": "png",
+          "width": 512,
+          "height": 256,
+          "externalUri": null
+        },
+        {
+          "name": "couplet_yaocan_a_n",
+          "mimeType": "image/jpeg",
+          "bytes": 58280,
+          "format": "jpeg",
+          "height": 512,
+          "width": 512,
+          "externalUri": null
+        },
+        {
+          "name": "couplet_yaocan_a",
+          "mimeType": "image/png",
+          "bytes": 35694,
+          "format": "png",
+          "width": 128,
+          "height": 1024,
+          "externalUri": null
+        },
+        {
+          "name": "couplet_yaocan_b_n",
+          "mimeType": "image/jpeg",
+          "bytes": 53105,
+          "format": "jpeg",
+          "height": 512,
+          "width": 512,
+          "externalUri": null
+        },
+        {
+          "name": "couplet_yaocan_b",
+          "mimeType": "image/png",
+          "bytes": 30799,
+          "format": "png",
+          "width": 128,
+          "height": 1024,
+          "externalUri": null
+        },
+        {
+          "name": "plaque_zishengpurun_n",
+          "mimeType": "image/jpeg",
+          "bytes": 40713,
+          "format": "jpeg",
+          "height": 512,
+          "width": 512,
+          "externalUri": null
+        },
+        {
+          "name": "plaque_zishengpurun",
+          "mimeType": "image/png",
+          "bytes": 25275,
+          "format": "png",
+          "width": 512,
+          "height": 256,
+          "externalUri": null
+        },
+        {
+          "name": "plaque_yaocan_n",
+          "mimeType": "image/jpeg",
+          "bytes": 42941,
+          "format": "jpeg",
+          "height": 512,
+          "width": 512,
+          "externalUri": null
+        },
+        {
+          "name": "plaque_yaocan",
+          "mimeType": "image/png",
+          "bytes": 28466,
+          "format": "png",
+          "width": 512,
+          "height": 256,
+          "externalUri": null
+        },
+        {
+          "name": "plaque_peitian_n",
+          "mimeType": "image/jpeg",
+          "bytes": 38850,
+          "format": "jpeg",
+          "height": 512,
+          "width": 512,
+          "externalUri": null
+        },
+        {
+          "name": "plaque_peitian",
+          "mimeType": "image/png",
+          "bytes": 21625,
+          "format": "png",
+          "width": 512,
+          "height": 256,
+          "externalUri": null
+        },
+        {
+          "name": "leaf_pine",
+          "mimeType": "image/png",
+          "bytes": 124464,
+          "format": "png",
+          "width": 512,
+          "height": 512,
+          "externalUri": null
+        }
+      ]
+    }
+  },
+  "legacyPlacement": {
+    "source": "public/v2/data/world-placement.json#stops.daimiao",
+    "schemaVersion": "1.0",
+    "anchor": {
+      "x": 0,
+      "z": 0,
+      "baseElevationM": 154,
+      "yawDeg": 7.2
+    },
+    "footprintM": [
+      236.7,
+      527.3
+    ],
+    "ownerZones": [
+      "daimiao"
+    ],
+    "terrainPolicy": "global",
+    "registration": {
+      "anchorXZ": "seed.local.x/z (data/v2/landmarks.seed.json)",
+      "baseElevation": "world.json origin.elevationM=154 (landmarkId daimiao) = seed.elevationM=154; originNote: y=0 = 院落地坪",
+      "yaw": "originNote: 实测主轴线相对真北偏西约 7.2°；模型整体纯旋转 7.2° 使中轴对齐 −Z → 世界还原 rotation.y=+7.2° (local −Z → N7.2°W)",
+      "footprint": "layout.dimensionsM [x,z]",
+      "confidence": {
+        "base": "medium",
+        "yaw": "high",
+        "anchorXZ": "high"
+      },
+      "centerlineStop": {
+        "distM": 0,
+        "x": 26.56,
+        "z": -4.3,
+        "elevationM": 154,
+        "demM": 158,
+        "deltaM": -4
+      },
+      "legacyAnchor": {
+        "x": 0,
+        "z": 0,
+        "yDem": 157.44
+      },
+      "newAnchorDemM": 157.44,
+      "baseMinusLegacyAnchorDemM": -3.44,
+      "baseMinusNewAnchorDemM": -3.44
+    },
+    "conventions": {
+      "anchor": "anchor.x/z = world XZ of the model local origin (0,0); anchor.baseElevationM = absolute altitude (m) at model local y=0; anchor.yawDeg = rotation about +Y from local to world.",
+      "yaw": "xw = ax + xl*cos(yaw) + zl*sin(yaw); zw = az − xl*sin(yaw) + zl*cos(yaw); yw = baseElevationM + yl. Equivalent to THREE.Object3D.rotation.y = yawDeg·π/180. Positive yaw turns local −Z (north) toward west.",
+      "geometry": "keep/drop/clip are EXACT GLB node names taken from the model JSON chunk. drop wins; clip nodes require mesh clipping to the station corridor before display (else drop → global fallback); keep = render at LOD0 as-is. keep ∪ drop ∪ clip = all nodes.",
+      "terrainPolicy": "global = drop station terrain shells, use global DEM (blend/clamp to baseElevationM at anchor); clip-corridor = geometry.clip nodes are retained only after clipping to the station footprint/stair corridor and passing a seam check against global DEM (fallback = drop → global); no-terrain = no station terrain at all (unused in this revision).",
+      "ownerZones": "ownerZones[0] = zone owner stop id whose geometry supplies this stop (self unless duplicate geometry is shared). For shared zones do not load the standalone GLB; use the owner geometry and zoneAnchor.",
+      "lod": "proposed paths relative to public/v2/models/: world/<id>.lod0.glb (near, cleaned keep+clipped terrain) and world/<id>.lod1.glb (far silhouette). Files are to be generated by the world builder; not present yet.",
+      "baseElevation": "layout.elevationM(.base) if declared; otherwise the station control altitude (seed.elevationM) is adopted at the originNote y=0 point (flagged medium/low); duisongshan is derived (centerline profile fit). Never DEM at anchor."
+    },
+    "frame": {
+      "x": "east (m)",
+      "y": "elevation above sea level (m), up",
+      "z": "south (m, north=−z)",
+      "origin": "world.json origin (岱庙 easting 511195.767 / northing 4005547.405)"
+    },
+    "units": "m"
+  },
+  "legacyManifest": {
+    "source": "public/v2/world/manifest.json#stops[id=daimiao]",
+    "anchor": {
+      "x": 0,
+      "z": 0,
+      "baseElevationM": 154,
+      "yawDeg": 7.2
+    },
+    "bounds": {
+      "center": [
+        7.55,
+        165.88,
+        59.8
+      ],
+      "radiusM": 314.46,
+      "min": [
+        -142.841,
+        153.561,
+        -216.084
+      ],
+      "max": [
+        157.95,
+        178.202,
+        335.683
+      ]
+    },
+    "lod0": {
+      "path": "v2/world/daimiao.lod0.glb",
+      "triangles": 467081,
+      "bytes": 31321916
+    },
+    "lod1": {
+      "path": "v2/world/daimiao.lod1.glb",
+      "triangles": 5056,
+      "bytes": 310012
+    },
+    "focus": {
+      "id": "hero",
+      "name": "中轴全景 · 自南向北（遥参亭→厚载门）",
+      "position": [
+        46.62,
+        216,
+        369.07
+      ],
+      "target": [
+        8.15,
+        160,
+        64.49
+      ],
+      "fov": 21.7,
+      "cameraId": "hero"
+    },
+    "stats": {
+      "sourceTris": 467081,
+      "lod0Tris": 467081,
+      "lod0Verts": 652164,
+      "lod0Prims": 252
+    }
+  },
+  "legacyLayout": {
+    "source": "public/v2/layout/daimiao.json",
+    "id": "daimiao",
+    "name": "岱庙 · M1 1:1 泰山古建筑群样板",
+    "glb": "v2/models/pilots/daimiao.glb",
+    "units": "m",
+    "dimensionsM": {
+      "x": 236.7,
+      "y": 24.55,
+      "z": 527.3
+    },
+    "bbox": {
+      "min": [
+        -118.35,
+        -0.35,
+        -203.9
+      ],
+      "max": [
+        118.35,
+        24.2,
+        323.4
+      ]
+    },
+    "originNote": "本地原点 = 岱庙城垣矩形中心（中轴线 × 城垣南北中点）；y=0 为院落地坪。+X 东、+Y 上、+Z 南（north = −Z），1 unit = 1 m，无缩放、无垂直夸张。实测主轴线相对真北偏西约 7.2°（Esri World Imagery z19 量测），按合同局部轴约定把中轴对齐 −Z（场地整体纯旋转 7.2°，建筑本体尺寸不变）。",
+    "defaultCamera": "hero",
+    "cameraCount": 17,
+    "orbit": {
+      "target": [
+        0,
+        6,
+        30
+      ],
+      "minDistance": 2,
+      "maxDistance": 900
+    },
+    "interior": {
+      "enter": [
+        0,
+        2.65,
+        -73.2
+      ],
+      "eyeHeightM": 1.65,
+      "eyePosition": [
+        0,
+        4.3,
+        -73.2
+      ],
+      "note": "天贶殿明间门洞内（中轴 x=0, z≈−73.2），内地面绝对高程 y=2.65 m；眼高 1.65 → 眼点 y=4.30。R2 室内为艺术复原：sculpted 泰山神坐像（五官/须髯/冕冠冕旒/层叠袍褶/云肩/持圭）、`配天作鎮`匾、`大德曰生`匾、3 藻井+金龙天花板、3.3 m 程序壁画带、供桌铜五供、烛焰；新增 4 尊侍从（文官 2 + 侍者 2）、金色背光（fx_halo 发光贴图 5×4.8 m）+ fx_aura 光晕、3 道香烟（fx_smoke）、46 个金色光点（mote_glow）、4 幅幡、2 盏宫灯。可经 Portal_天贶殿 [0,2.65,−72] 进入；Interior_天贶殿 独立节点。"
+    },
+    "portals": [
+      {
+        "id": "Portal_遥参亭",
+        "name": "遥参亭南山门",
+        "position": [
+          0,
+          0,
+          312
+        ],
+        "outward": "south"
+      },
+      {
+        "id": "Portal_岱庙坊",
+        "name": "岱庙坊中门",
+        "position": [
+          0,
+          0,
+          228
+        ],
+        "outward": "south"
+      },
+      {
+        "id": "Portal_正阳门",
+        "name": "正阳门中券门",
+        "position": [
+          0,
+          0,
+          193.9
+        ],
+        "outward": "south"
+      },
+      {
+        "id": "Portal_配天门",
+        "name": "配天门明间",
+        "position": [
+          0,
+          0,
+          96.3
+        ],
+        "outward": "south"
+      },
+      {
+        "id": "Portal_仁安门",
+        "name": "仁安门明间",
+        "position": [
+          0,
+          0,
+          35.9
+        ],
+        "outward": "south"
+      },
+      {
+        "id": "Portal_天贶殿",
+        "name": "天贶殿明间门洞",
+        "position": [
+          0,
+          2.65,
+          -72
+        ],
+        "outward": "south"
+      },
+      {
+        "id": "Portal_后寝宫",
+        "name": "后寝宫明间",
+        "position": [
+          0,
+          0,
+          -126.5
+        ],
+        "outward": "south"
+      },
+      {
+        "id": "Portal_厚载门",
+        "name": "厚载门券门",
+        "position": [
+          0,
+          0,
+          -193.9
+        ],
+        "outward": "north"
+      },
+      {
+        "id": "Portal_东华门",
+        "name": "东华门（青阳门）",
+        "position": [
+          109.4,
+          0,
+          -70
+        ],
+        "outward": "east"
+      },
+      {
+        "id": "Portal_西华门",
+        "name": "西华门（素景门）",
+        "position": [
+          -109.4,
+          0,
+          -70
+        ],
+        "outward": "west"
+      },
+      {
+        "id": "Portal_汉柏院",
+        "name": "汉柏院炳灵门",
+        "position": [
+          71,
+          0,
+          128
+        ],
+        "outward": "south"
+      },
+      {
+        "id": "Portal_东御座",
+        "name": "东御座垂花门",
+        "position": [
+          77,
+          0,
+          -95.4
+        ],
+        "outward": "south"
+      }
+    ]
+  },
+  "anchor": {
+    "x": 0,
+    "y": 154,
+    "z": 0,
+    "yawDeg": 7.2,
+    "elevationM": 154,
+    "source": "legacy world manifest anchor (== inventory anchor; prior=world-placement anchor)"
+  },
+  "stationAnchor": {
+    "s": 0,
+    "x": 26.56,
+    "y": 154,
+    "z": -4.3,
+    "elevationM": 154,
+    "yawDeg": 189.208,
+    "tx": -0.16,
+    "tz": -0.987,
+    "fullProfileRowIndex": 0,
+    "fullProfileRowS": 0,
+    "distanceToAnchorM": 26.906,
+    "insideWorldBounds": true,
+    "source": "world-src/route-stations.json station.s -> public/data/generated/full-profile.json (interpolated)",
+    "routeStationXZ": [
+      26.56,
+      -4.3
+    ],
+    "routeStationSnapDistM": 26.9,
+    "routeStationXZAgreementM": 0,
+    "routeStationNote": "中心线起点：sourceS=0 → arc s=0，即 x=26.56,z=-4.30；无 candidate 改线，当前 full-profile offsetCurrentM 0.00 m，offsetAtSM 0.00 m。seed 坐标到中心线 snap 26.9 m（岱庙是面状院落，s 以 snap 后步道点为准）。旧 route_km=0 只在此点与 source-s 天然一致。"
+  },
+  "navigation": {
+    "stationId": "daimiao",
+    "routeId": "full",
+    "s": 0,
+    "entry": [
+      26.56,
+      154,
+      -4.3
+    ],
+    "entryNodeId": 1,
+    "entryNodeS": 0,
+    "entryNodeDistanceM": 0.035
+  },
+  "anchorDecision": {
+    "mode": "keep-legacy-placement-anchor",
+    "prior": {
+      "placementAnchor": {
+        "x": 0,
+        "z": 0,
+        "baseElevationM": 154,
+        "yawDeg": 7.2
+      },
+      "legacyManifestAnchor": {
+        "x": 0,
+        "z": 0,
+        "baseElevationM": 154,
+        "yawDeg": 7.2
+      },
+      "anchorSource": "legacy world manifest anchor (== inventory anchor; prior=world-placement anchor)",
+      "placementEqualsManifestAnchor": true,
+      "confidence": {
+        "base": "medium",
+        "yaw": "high",
+        "anchorXZ": "high"
+      }
+    },
+    "currentConstraint": {
+      "stationId": "daimiao",
+      "s": 0,
+      "point": [
+        26.56,
+        154,
+        -4.3
+      ],
+      "tangent": [
+        -0.16,
+        -0.987
+      ]
+    },
+    "checks": {
+      "stationInsideWorldBounds": true,
+      "distanceToAnchorM": 26.906,
+      "routeStationSnapDistM": 26.9
+    },
+    "decision": "Keep legacy placement anchor {\"x\":0,\"y\":154,\"z\":0,\"yawDeg\":7.2} = model local origin (layout.originNote: 城垣矩形中心 / 院落地坪). Current station s=0 point (26.56,154,-4.3) lies inside the landmark world bounds at 26.906 m from the anchor; it is kept as stationAnchor (and as the arrival camera eye), not used to translate the model. No anchor change / no scale / no re-yaw.",
+    "yawConvention": "xw = ax + xl*cos(yaw) + zl*sin(yaw); zw = az - xl*sin(yaw) + zl*cos(yaw); yw = ay + yl; equivalent to three.js rotation.y = +yawDeg (positive yaw turns local -Z toward west)."
+  },
+  "transformValidation": {
+    "anchor": {
+      "x": 0,
+      "y": 154,
+      "z": 0,
+      "yawDeg": 7.2
+    },
+    "formula": "world = T(anchor.x, anchor.y, anchor.z) * Ry(anchor.yawDeg) * nodeWorld * local",
+    "sourceVerticesTransformed": 652164,
+    "sourceLocalBBox": {
+      "min": [
+        -118.35,
+        -0.4386,
+        -203.9
+      ],
+      "max": [
+        118.35,
+        24.2025,
+        323.4
+      ]
+    },
+    "sourceWorldBBoxComputed": {
+      "min": [
+        -142.8406,
+        153.5614,
+        -216.0837
+      ],
+      "max": [
+        157.9495,
+        178.2025,
+        335.6831
+      ]
+    },
+    "lod0WorldBBoxMeasured": {
+      "min": [
+        -142.8406,
+        153.5614,
+        -216.0837
+      ],
+      "max": [
+        157.9495,
+        178.2025,
+        335.6831
+      ]
+    },
+    "lod0AccessorMinMaxBBox": {
+      "min": [
+        -142.8406,
+        153.5614,
+        -216.0837
+      ],
+      "max": [
+        157.9495,
+        178.2025,
+        335.6831
+      ]
+    },
+    "maxAbsErrorM": 0.0000057220458984375,
+    "toleranceM": 0.01,
+    "pass": true,
+    "legacyManifestBoundsMaxAbsErrorM": 0.000499389648439319,
+    "cameraTransform": {
+      "tested": 17,
+      "matchedLegacyCamerasWorld": 17,
+      "maxPositionErrorM": 0.004930647678154543,
+      "maxFovErrorDeg": 0,
+      "toleranceM": 0.02,
+      "pass": true
+    },
+    "lod0WorldBaked": {
+      "sceneExtrasWorldBaked": true,
+      "meshNodeTransformMaxIdentityDeviation": 0
+    },
+    "note": "Exact vertex-level check: every source POSITION (node world matrix applied) was transformed by the anchor; its bbox equals the legacy world-baked LOD0 bbox to floating-point precision. No extra transform remains to be applied to lod0/lod1 (worldBaked=true)."
+  },
+  "lodAudit": {
+    "lod0": {
+      "legacyPath": "public/v2/world/daimiao.lod0.glb",
+      "bytes": 31321916,
+      "sha256": "a8bd698a5d8846c7e7b6db31aaec0347dc87517982eb0e3d721630e3ce6671c7",
+      "triangles": 467081,
+      "vertices": 652164,
+      "primitives": 252,
+      "meshes": 20,
+      "materials": 68,
+      "images": 112,
+      "bboxWorld": {
+        "min": [
+          -142.8406,
+          153.5614,
+          -216.0837
+        ],
+        "max": [
+          157.9495,
+          178.2025,
+          335.6831
+        ]
+      },
+      "accessorMinMaxBBox": {
+        "min": [
+          -142.8406,
+          153.5614,
+          -216.0837
+        ],
+        "max": [
+          157.9495,
+          178.2025,
+          335.6831
+        ]
+      },
+      "sceneExtras": {
+        "id": "daimiao",
+        "coordinateSystem": "world: x=east, y=elevation above sea level (m), z=south; root identity; placement baked",
+        "anchor": {
+          "x": 0,
+          "z": 0,
+          "baseElevationM": 154,
+          "yawDeg": 7.2
+        },
+        "worldBaked": true
+      },
+      "generator": "shuyou-taishan world-builder (clean subset, world coords baked)"
+    },
+    "lod1": {
+      "legacyPath": "public/v2/world/daimiao.lod1.glb",
+      "bytes": 310012,
+      "sha256": "7c432e2f5dc899d07f97e3c18958e8fc60ef04b51c3fefb8413a4d84cbfb0124",
+      "triangles": 5056,
+      "vertices": 6885,
+      "primitives": 1,
+      "materials": 1,
+      "images": 0,
+      "bboxWorld": {
+        "min": [
+          -141.7189,
+          154,
+          -214.9619
+        ],
+        "max": [
+          141.7189,
+          176.385,
+          316.3899
+        ]
+      },
+      "insideLod0BBox": true,
+      "sceneExtras": {
+        "id": "daimiao",
+        "lod": 1,
+        "worldBaked": true,
+        "anchor": {
+          "x": 0,
+          "z": 0,
+          "baseElevationM": 154,
+          "yawDeg": 7.2
+        },
+        "sourceTris": 274253,
+        "lod1Tris": 5056,
+        "simplificationError": 0.0399
+      },
+      "generator": "shuyou-taishan world-builder (LOD1 proxy: meshoptimizer + vertex colours)"
+    },
+    "hlod": {
+      "state": "missing",
+      "note": "not produced in P1; masterplan target <=2k tris"
+    }
+  },
+  "views": {
+    "arrival": {
+      "id": "arrival",
+      "role": "arrival",
+      "name": "到站视角 · 岱庙 s=0（站点点位，眼高 1.65 m，望天贶殿）",
+      "position": [
+        26.56,
+        155.65,
+        -4.3
+      ],
+      "lookAt": [
+        -10.13,
+        165,
+        -80.16
+      ],
+      "fovDeg": 55,
+      "source": "derived: full-profile station s=0 point + eyeHeightM 1.65; lookAt = legacy layout.cameras[tiankuang].target via anchor",
+      "derivation": {
+        "stationSample": {
+          "s": 0,
+          "x": 26.56,
+          "y": 154,
+          "z": -4.3
+        },
+        "eyeHeightM": 1.65,
+        "lookAtFromCameraId": "tiankuang"
+      }
+    },
+    "hero": {
+      "id": "hero",
+      "role": "hero",
+      "name": "中轴全景 · 自南向北（遥参亭→厚载门）",
+      "position": [
+        46.62,
+        216,
+        369.07
+      ],
+      "lookAt": [
+        8.15,
+        160,
+        64.49
+      ],
+      "fovDeg": 21.7,
+      "source": "legacy layout.cameras[hero] via anchor+yaw; equals legacy manifest camerasWorld[hero]"
+    },
+    "legacyViews": [
+      {
+        "id": "hero",
+        "name": "中轴全景 · 自南向北（遥参亭→厚载门）",
+        "position": [
+          46.62,
+          216,
+          369.07
+        ],
+        "lookAt": [
+          8.15,
+          160,
+          64.49
+        ],
+        "fovDeg": 21.7,
+        "hFovDeg": 34.1,
+        "source": "legacy layout.cameras via anchor+yaw"
+      },
+      {
+        "id": "iso",
+        "name": "东南俯瞰 · 城垣与三路院落",
+        "position": [
+          190.17,
+          234,
+          300.54
+        ],
+        "lookAt": [
+          6.89,
+          159,
+          54.57
+        ],
+        "fovDeg": 24.3,
+        "hFovDeg": 38,
+        "source": "legacy layout.cameras via anchor+yaw"
+      },
+      {
+        "id": "zhengyangmen",
+        "name": "正阳门 · 城台与五凤楼",
+        "position": [
+          55.14,
+          165.5,
+          245.02
+        ],
+        "lookAt": [
+          24.31,
+          163.2,
+          192.47
+        ],
+        "fovDeg": 24.4,
+        "hFovDeg": 42.1,
+        "source": "legacy layout.cameras via anchor+yaw"
+      },
+      {
+        "id": "tiankuang",
+        "name": "天贶殿 · 重檐庑殿正面",
+        "position": [
+          7.3,
+          166.5,
+          -14.03
+        ],
+        "lookAt": [
+          -10.13,
+          165,
+          -80.16
+        ],
+        "fovDeg": 25.6,
+        "hFovDeg": 44,
+        "source": "legacy layout.cameras via anchor+yaw"
+      },
+      {
+        "id": "tiankuang_3q",
+        "name": "天贶殿 · 东南 3/4 视角",
+        "position": [
+          33.46,
+          170,
+          -22.37
+        ],
+        "lookAt": [
+          -10.15,
+          164.5,
+          -80.36
+        ],
+        "fovDeg": 23.1,
+        "hFovDeg": 39.9,
+        "source": "legacy layout.cameras via anchor+yaw"
+      },
+      {
+        "id": "tiankuang_close",
+        "name": "天贶殿 · 檐下斗拱/彩画/匾额近景",
+        "position": [
+          5.39,
+          166.6,
+          -53.09
+        ],
+        "lookAt": [
+          -10.13,
+          165.5,
+          -80.16
+        ],
+        "fovDeg": 26.8,
+        "hFovDeg": 45.9,
+        "source": "legacy layout.cameras via anchor+yaw"
+      },
+      {
+        "id": "interior",
+        "name": "天贶殿室内 · 泰山神像/藻井/壁画",
+        "position": [
+          -9.07,
+          160.65,
+          -71.83
+        ],
+        "lookAt": [
+          -10.59,
+          160.2,
+          -83.83
+        ],
+        "fovDeg": 41.6,
+        "hFovDeg": 68.1,
+        "source": "legacy layout.cameras via anchor+yaw"
+      },
+      {
+        "id": "hanbaiyuan",
+        "name": "汉柏院 · 汉柏亭与古柏",
+        "position": [
+          78.79,
+          159.8,
+          113.02
+        ],
+        "lookAt": [
+          82.47,
+          158.8,
+          86.34
+        ],
+        "fovDeg": 27.3,
+        "hFovDeg": 46,
+        "source": "legacy layout.cameras via anchor+yaw"
+      },
+      {
+        "id": "daimiaofang",
+        "name": "岱庙坊 · 四柱三间三楼石坊",
+        "position": [
+          30.71,
+          160.8,
+          243.07
+        ],
+        "lookAt": [
+          28.58,
+          160.2,
+          226.2
+        ],
+        "fovDeg": 24.8,
+        "hFovDeg": 42.1,
+        "source": "legacy layout.cameras via anchor+yaw"
+      },
+      {
+        "id": "yaocan",
+        "name": "遥参亭前庭 · 遥参坊与山门",
+        "position": [
+          44.62,
+          162,
+          353.19
+        ],
+        "lookAt": [
+          37.6,
+          159.5,
+          297.63
+        ],
+        "fovDeg": 26,
+        "hFovDeg": 44,
+        "source": "legacy layout.cameras via anchor+yaw"
+      },
+      {
+        "id": "peitianmen",
+        "name": "配天门 · 单檐歇山",
+        "position": [
+          16.29,
+          162.2,
+          128.97
+        ],
+        "lookAt": [
+          12.07,
+          161,
+          95.54
+        ],
+        "fovDeg": 23.6,
+        "hFovDeg": 40.2,
+        "source": "legacy layout.cameras via anchor+yaw"
+      },
+      {
+        "id": "corridor",
+        "name": "环廊 · 碑刻与廊庑",
+        "position": [
+          27.31,
+          157.2,
+          20.74
+        ],
+        "lookAt": [
+          29.4,
+          156,
+          -17.83
+        ],
+        "fovDeg": 31.1,
+        "hFovDeg": 51.9,
+        "source": "legacy layout.cameras via anchor+yaw"
+      },
+      {
+        "id": "houzai",
+        "name": "厚载门 · 望岳阁（重檐歇山）",
+        "position": [
+          -30.46,
+          164.7,
+          -241.08
+        ],
+        "lookAt": [
+          -24.31,
+          163,
+          -192.47
+        ],
+        "fovDeg": 22.2,
+        "hFovDeg": 37.9,
+        "source": "legacy layout.cameras via anchor+yaw"
+      },
+      {
+        "id": "east_overview",
+        "name": "东部俯瞰 · 汉柏院/东御座/后花园",
+        "position": [
+          181.29,
+          216,
+          150.47
+        ],
+        "lookAt": [
+          22.87,
+          159,
+          37.43
+        ],
+        "fovDeg": 23.1,
+        "hFovDeg": 39.9,
+        "source": "legacy layout.cameras via anchor+yaw"
+      },
+      {
+        "id": "bronze_pavilion",
+        "name": "后花园 · 铜亭（金阙）",
+        "position": [
+          39.49,
+          159,
+          -150.13
+        ],
+        "lookAt": [
+          27.57,
+          158.4,
+          -164.75
+        ],
+        "fovDeg": 23.6,
+        "hFovDeg": 40.2,
+        "source": "legacy layout.cameras via anchor+yaw"
+      },
+      {
+        "id": "tiankuang_deity",
+        "name": "天贶殿神像近景 · 泰山神/冕冠/背光/侍从",
+        "position": [
+          -9.69,
+          161.25,
+          -76.69
+        ],
+        "lookAt": [
+          -10.59,
+          160.75,
+          -83.83
+        ],
+        "fovDeg": 29,
+        "hFovDeg": 49.4,
+        "source": "legacy layout.cameras via anchor+yaw"
+      },
+      {
+        "id": "tiankuang_deity_3q",
+        "name": "天贶殿神像 3/4 近景",
+        "position": [
+          -7.12,
+          161.2,
+          -77.92
+        ],
+        "lookAt": [
+          -10.6,
+          160.8,
+          -83.93
+        ],
+        "fovDeg": 33,
+        "hFovDeg": 55.5,
+        "source": "legacy layout.cameras via anchor+yaw"
+      }
+    ]
+  },
+  "budget": {
+    "targets": {
+      "lod0TrisMax": 200000,
+      "lod1TrisMax": 30000,
+      "hlodTrisMax": 2000,
+      "textureMaxDim": 2048
+    },
+    "actual": {
+      "lod0Triangles": 467081,
+      "lod1Triangles": 5056,
+      "hlodTriangles": null,
+      "textureMaxDimension": 4096,
+      "lod0Bytes": 31321916,
+      "lod1Bytes": 310012,
+      "imageBytes": 6441656
+    },
+    "violations": [
+      "lod0Triangles 467081 > 200000",
+      "textureMaxDimension 4096 > 2048",
+      "hlod missing",
+      "collision missing"
+    ],
+    "note": "budget is informational in P1; raw legacy LOD0 is 467,081 tris (>200k target) and one texture is 4096px. Do not call this release-ready."
+  },
+  "gameplay": {
+    "stampId": "stamp.d.daimiao",
+    "stopId": "int.d.daimiao.stop",
+    "storyId": "codex.d.station.daimiao",
+    "sealInteractionId": "int.d.daimiao.seal",
+    "talkInteractionId": "int.d.daimiao.talk",
+    "regionId": "region.d.daimiao",
+    "stageId": "stage.dmain.daimiao",
+    "questId": "dmain.ch1.shanlu",
+    "dialogueIds": [
+      "dlg.d.daimiao.stop",
+      "dlg.d.daimiao.keeper"
+    ],
+    "designLevel": true,
+    "resolved": {
+      "stampId": true,
+      "stopId": true,
+      "storyId": true,
+      "sealId": true,
+      "talkId": true,
+      "regionId": true,
+      "stageId": true,
+      "questId": "dmain.ch1.shanlu",
+      "dialogueIds": [
+        "dlg.d.daimiao.stop",
+        "dlg.d.daimiao.keeper"
+      ]
+    }
+  },
+  "checks": [
+    {
+      "id": "legacy.source.sha256",
+      "pass": true,
+      "detail": "source sha256 e9a866926053ba398bd15d0484df7f3e6dcb6aa8f34e11297f8f187195b95e51"
+    },
+    {
+      "id": "legacy.source.bytes",
+      "pass": true,
+      "detail": "31171452 B"
+    },
+    {
+      "id": "source.geometry",
+      "pass": true,
+      "detail": "source/lod0 triangles=467081/467081 vertices=652164/652164"
+    },
+    {
+      "id": "transform.sourceToLod0BBox",
+      "pass": true,
+      "detail": "max |source@anchor - lod0 bbox| = 5.722e-6 m (tol 0.01)",
+      "maxAbsErrorM": 0.0000057220458984375
+    },
+    {
+      "id": "transform.legacyBounds",
+      "pass": true,
+      "detail": "max |lod0BBox - legacy manifest bounds| = 4.994e-4 m"
+    },
+    {
+      "id": "transform.camerasWorld",
+      "pass": true,
+      "detail": "matched 17/17 cameras; max error 0.00493 m (tol 0.02)"
+    },
+    {
+      "id": "anchor.matchesLegacyManifestAnchor",
+      "pass": true,
+      "detail": "{\"chosen\":{\"x\":0,\"y\":154,\"z\":0,\"yawDeg\":7.2,\"elevationM\":154,\"source\":\"legacy world manifest anchor (== inventory anchor; prior=world-placement anchor)\"},\"manifestAnchor\":{\"x\":0,\"z\":0,\"baseElevationM\":154,\"yawDeg\":7.2}}"
+    },
+    {
+      "id": "anchor.matchesPlacement",
+      "pass": true,
+      "detail": "chosen anchor == world-placement prior"
+    },
+    {
+      "id": "anchor.yEqualsElevation",
+      "pass": true,
+      "detail": "y=154 elevationM=154"
+    },
+    {
+      "id": "anchor.stationInsideBounds",
+      "pass": true,
+      "detail": "station s=0 point [26.56,154,-4.3] inside world bounds"
+    },
+    {
+      "id": "station.routeStationsAgreement",
+      "pass": true,
+      "detail": "route-stations xz vs full-profile@0: 0 m"
+    },
+    {
+      "id": "station.snapDistAgreement",
+      "pass": true,
+      "detail": "distance anchor->station 26.906 m vs snapDistM 26.9"
+    },
+    {
+      "id": "views.arrival.eye",
+      "pass": true,
+      "detail": "arrival eye y=155.65"
+    },
+    {
+      "id": "views.arrival.insideBounds",
+      "pass": true,
+      "detail": "arrival position inside world bbox"
+    },
+    {
+      "id": "views.hero.matchesLegacy",
+      "pass": true,
+      "detail": "hero view equals legacy manifest camerasWorld[hero]"
+    },
+    {
+      "id": "lod0.worldBaked",
+      "pass": true,
+      "detail": "lod0 mesh-node transform deviation 0.00e+0; scene.extras.worldBaked=true"
+    },
+    {
+      "id": "lod1.bboxInsideLod0",
+      "pass": true,
+      "detail": "lod1 bbox [-141.72,154,-214.96]..[141.72,176.38,316.39] within lod0 bbox"
+    },
+    {
+      "id": "lod1.geometry",
+      "pass": true,
+      "detail": "lod1 triangles=5056"
+    },
+    {
+      "id": "gameplay.idsResolve",
+      "pass": true,
+      "detail": "{\"stampId\":true,\"stopId\":true,\"storyId\":true}"
+    },
+    {
+      "id": "legacy.readOnly",
+      "pass": true,
+      "detail": "6 legacy inputs: sha256 + mtime unchanged after read"
+    }
+  ],
+  "result": {
+    "ok": true,
+    "failed": [],
+    "totalChecks": 20
+  },
+  "writer": {
+    "mode": "write",
+    "wroteAt": "2026-12-20T03:54:18.482Z",
+    "actions": [
+      {
+        "role": "source",
+        "dst": "world-src/landmarks/daimiao/source.glb",
+        "action": "unchanged",
+        "sha256": "e9a866926053ba398bd15d0484df7f3e6dcb6aa8f34e11297f8f187195b95e51"
+      },
+      {
+        "role": "lod0",
+        "dst": "public/data/landmarks/daimiao/lod0.glb",
+        "action": "unchanged",
+        "sha256": "a8bd698a5d8846c7e7b6db31aaec0347dc87517982eb0e3d721630e3ce6671c7"
+      },
+      {
+        "role": "lod1",
+        "dst": "public/data/landmarks/daimiao/lod1.glb",
+        "action": "unchanged",
+        "sha256": "7c432e2f5dc899d07f97e3c18958e8fc60ef04b51c3fefb8413a4d84cbfb0124"
+      }
+    ],
+    "legacyAfter": [
+      {
+        "role": "sourceGlb",
+        "path": "public/v2/models/pilots/daimiao.glb",
+        "bytes": 31171452,
+        "sha256": "e9a866926053ba398bd15d0484df7f3e6dcb6aa8f34e11297f8f187195b95e51",
+        "mtimeMs": 1797598959538,
+        "unchanged": true
+      },
+      {
+        "role": "legacyLayout",
+        "path": "public/v2/layout/daimiao.json",
+        "bytes": 13398,
+        "sha256": "2aa1ebfb196284efa6b74952c26d53d83f694b8907bb621a35e654c81ef460c2",
+        "mtimeMs": 1797599531766,
+        "unchanged": true
+      },
+      {
+        "role": "legacyPlacement",
+        "path": "public/v2/data/world-placement.json",
+        "bytes": 122152,
+        "sha256": "f72df9f4cd4e9fcf85ea9a60dca33ed8474ce39a0cf6399e50d3bc35a08fbb8b",
+        "mtimeMs": 1797639532127,
+        "unchanged": true
+      },
+      {
+        "role": "legacyManifest",
+        "path": "public/v2/world/manifest.json",
+        "bytes": 145170,
+        "sha256": "24f736c363814ff75f732535b530043f57dd2e83b446aefc3dd0def1f88747f3",
+        "mtimeMs": 1797648674390,
+        "unchanged": true
+      },
+      {
+        "role": "legacyLod0",
+        "path": "public/v2/world/daimiao.lod0.glb",
+        "bytes": 31321916,
+        "sha256": "a8bd698a5d8846c7e7b6db31aaec0347dc87517982eb0e3d721630e3ce6671c7",
+        "mtimeMs": 1797648668606,
+        "unchanged": true
+      },
+      {
+        "role": "legacyLod1",
+        "path": "public/v2/world/daimiao.lod1.glb",
+        "bytes": 310012,
+        "sha256": "7c432e2f5dc899d07f97e3c18958e8fc60ef04b51c3fefb8413a4d84cbfb0124",
+        "mtimeMs": 1797648668921,
+        "unchanged": true
+      }
+    ],
+    "legacyUnchanged": true
+  },
+  "outputs": {
+    "source": "world-src/landmarks/daimiao/source.glb",
+    "manifest": "world-src/landmarks/daimiao/manifest.json",
+    "lod0": "public/data/landmarks/daimiao/lod0.glb",
+    "lod1": "public/data/landmarks/daimiao/lod1.glb"
+  }
+}

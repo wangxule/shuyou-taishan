@@ -1,0 +1,2565 @@
+{
+  "schemaVersion": "pano-w37-interiors-e2e-1",
+  "generatedAt": "2026-12-21T06:46:15.050Z",
+  "base": "http://127.0.0.1:4180",
+  "world": {
+    "contentHash": "b96bf9bae2acf55e",
+    "interiorsContentHash": "04d58eb556847cac",
+    "w2sha16": "bcbad992b5ba2047",
+    "w4sha16": "2d4a1df05fad5f01"
+  },
+  "checks": [
+    {
+      "id": "boot.ready",
+      "ok": true,
+      "detail": "app ready within wait window"
+    },
+    {
+      "id": "boot.interiorsSnapshot",
+      "ok": true,
+      "detail": "{\"count\":6,\"inside\":null,\"loaded\":[]}"
+    },
+    {
+      "id": "boot.noInteriorPreloaded",
+      "ok": true,
+      "detail": "loaded [] leasing []"
+    },
+    {
+      "id": "boot.unionNotPolluted",
+      "ok": true,
+      "detail": "unionDocIds contains no w37-* interior cell"
+    },
+    {
+      "id": "boot.audioExperienceInteriorNull",
+      "ok": true,
+      "detail": "audio interiorId=null"
+    },
+    {
+      "id": "w37-hongmen-tea.leaseLoadedFromRoute",
+      "ok": true,
+      "detail": "phase=ready layers={\"visual\":true,\"collision\":true,\"navigation\":true,\"gameplay\":true,\"audio\":true,\"hlod\":true} distance=5"
+    },
+    {
+      "id": "w37-hongmen-tea.leaseOwner",
+      "ok": true,
+      "detail": "leasing [\"w37-hongmen-tea\"]"
+    },
+    {
+      "id": "w37-hongmen-tea.collisionBodiesInstantiated",
+      "ok": true,
+      "detail": "{\"bodies\":15,\"proxies\":15,\"tris\":180}"
+    },
+    {
+      "id": "w37-hongmen-tea.visualLoaded",
+      "ok": true,
+      "detail": "{\"meshes\":3,\"triangles\":844,\"bytes\":113472}"
+    },
+    {
+      "id": "w37-hongmen-tea.gameplayAudioHlodLoaded",
+      "ok": true,
+      "detail": "{\"nodes\":9,\"music\":\"hongmen\",\"interiorAudio\":\"w37.audio.hongmen\",\"hlod\":16}"
+    },
+    {
+      "id": "w37-hongmen-tea.walkedInThroughDoor",
+      "ok": true,
+      "detail": "{\"ticks\":75,\"insideAt\":74,\"end\":{\"x\":-242.46,\"y\":240.41,\"z\":-1757.02,\"s\":1874.6},\"local\":{\"a\":0,\"b\":0.29}}"
+    },
+    {
+      "id": "w37-hongmen-tea.walkInGroundedNoFall",
+      "ok": true,
+      "detail": "{\"grounded\":true,\"fallDelta\":0,\"y\":240.41}"
+    },
+    {
+      "id": "w37-hongmen-tea.floorYReached",
+      "ok": true,
+      "detail": "end y 240.41 vs floorY 240.44"
+    },
+    {
+      "id": "w37-hongmen-tea.insideFlagSet",
+      "ok": true,
+      "detail": "{\"w37.inside.w37-hongmen-tea\":true}"
+    },
+    {
+      "id": "w37-hongmen-tea.promptInsideAvailable",
+      "ok": true,
+      "detail": "{\"id\":\"int.w37.hongmen.menu\",\"kind\":\"inspect\",\"label\":\"茶柜上的茶牌\",\"prompt\":\"看茶牌\",\"available\":true,\"s\":1874.6,\"radiusM\":4,\"distanceM\":0.01}"
+    },
+    {
+      "id": "w37-hongmen-tea.audioInteriorScene",
+      "ok": true,
+      "detail": "{\"interiorId\":\"w37-hongmen-tea\",\"wind\":0.091,\"temple\":0.51}"
+    },
+    {
+      "id": "w37-hongmen-tea.interact.0.menu",
+      "ok": true,
+      "detail": "{\"prompt\":\"int.w37.hongmen.menu\",\"available\":true,\"ok\":true,\"reason\":null,\"codex\":1,\"inv\":0,\"quest\":\"\\\"notStarted\\\":-\"}"
+    },
+    {
+      "id": "w37-hongmen-tea.interact.1.sign",
+      "ok": true,
+      "detail": "{\"prompt\":\"int.w37.hongmen.sign\",\"available\":true,\"ok\":true,\"reason\":null,\"codex\":1,\"inv\":0,\"quest\":\"\\\"notStarted\\\":-\"}"
+    },
+    {
+      "id": "w37-hongmen-tea.interact.2.tea",
+      "ok": true,
+      "detail": "{\"prompt\":\"int.w37.hongmen.tea\",\"available\":true,\"ok\":true,\"reason\":null,\"codex\":0,\"inv\":1,\"quest\":\"\\\"notStarted\\\":-\"}"
+    },
+    {
+      "id": "w37-hongmen-tea.interact.3.take",
+      "ok": true,
+      "detail": "{\"prompt\":\"int.w37.quest.take\",\"available\":true,\"ok\":true,\"reason\":null,\"codex\":0,\"inv\":0,\"quest\":\"\\\"active\\\":1\"}"
+    },
+    {
+      "id": "w37-hongmen-tea.interact.4.visit",
+      "ok": true,
+      "detail": "{\"prompt\":\"int.w37.hongmen.visit\",\"available\":true,\"ok\":true,\"reason\":null,\"codex\":0,\"inv\":0,\"quest\":\"\\\"active\\\":1\"}"
+    },
+    {
+      "id": "w37-hongmen-tea.usedInteractions",
+      "ok": true,
+      "detail": "used 5: int.w37.hongmen.menu,int.w37.hongmen.sign,int.w37.hongmen.tea,int.w37.quest.take,int.w37.hongmen.visit"
+    },
+    {
+      "id": "w37-hongmen-tea.w37CodexUnlocked",
+      "ok": true,
+      "detail": "w37 codex 2 / total 3"
+    },
+    {
+      "id": "w37-hongmen-tea.sideWallBlocks",
+      "ok": true,
+      "detail": "{\"maxAbsA\":1.44,\"aMax\":1.86,\"insideId\":\"w37-hongmen-tea\"}"
+    },
+    {
+      "id": "w37-hongmen-tea.backWallBlocks",
+      "ok": true,
+      "detail": "{\"maxB\":1.82,\"bMax\":5.26,\"minB\":0.95}"
+    },
+    {
+      "id": "w37-hongmen-tea.wallWalkGroundedNoFall",
+      "ok": true,
+      "detail": "{\"fallDelta\":0,\"grounded\":true}"
+    },
+    {
+      "id": "w37-hongmen-tea.walkedOutThroughDoor",
+      "ok": true,
+      "detail": "{\"ticks\":34,\"outAt\":33,\"out\":{\"x\":-242.41,\"y\":240.52,\"z\":-1757.04}}"
+    },
+    {
+      "id": "w37-hongmen-tea.exitFlagCleared",
+      "ok": true,
+      "detail": "{\"w37.inside.w37-hongmen-tea\":false}"
+    },
+    {
+      "id": "w37-hongmen-tea.exitPromptGone",
+      "ok": true,
+      "detail": "null"
+    },
+    {
+      "id": "w37-hongmen-tea.exitGroundedNoFall",
+      "ok": true,
+      "detail": "{\"fallDelta\":0,\"grounded\":true}"
+    },
+    {
+      "id": "w37-hongmen-tea.audioInteriorClearedAfterExit",
+      "ok": true,
+      "detail": "audio interiorId=null"
+    },
+    {
+      "id": "w37-hongmen-tea.releasedAndEvicted",
+      "ok": true,
+      "detail": "{\"phase\":\"idle\",\"distanceM\":29.06,\"layers\":{\"visual\":false,\"collision\":false,\"navigation\":false,\"gameplay\":false,\"audio\":false,\"hlod\":false}}"
+    },
+    {
+      "id": "w37-hongmen-tea.streamerNoLongerLoaded",
+      "ok": true,
+      "detail": "streamer.loaded includes w37-hongmen-tea? false"
+    },
+    {
+      "id": "w37-hongmen-tea.reloadAfterEvict",
+      "ok": true,
+      "detail": "lease re-acquired and six layers ready"
+    },
+    {
+      "id": "w37-hutian-tea.leaseLoadedFromRoute",
+      "ok": true,
+      "detail": "phase=ready layers={\"visual\":true,\"collision\":true,\"navigation\":true,\"gameplay\":true,\"audio\":true,\"hlod\":true} distance=5.1"
+    },
+    {
+      "id": "w37-hutian-tea.leaseOwner",
+      "ok": true,
+      "detail": "leasing [\"w37-hutian-tea\"]"
+    },
+    {
+      "id": "w37-hutian-tea.collisionBodiesInstantiated",
+      "ok": true,
+      "detail": "{\"bodies\":13,\"proxies\":13,\"tris\":156}"
+    },
+    {
+      "id": "w37-hutian-tea.visualLoaded",
+      "ok": true,
+      "detail": "{\"meshes\":3,\"triangles\":808,\"bytes\":108692}"
+    },
+    {
+      "id": "w37-hutian-tea.gameplayAudioHlodLoaded",
+      "ok": true,
+      "detail": "{\"nodes\":8,\"music\":\"shandao\",\"interiorAudio\":\"w37.audio.hutian\",\"hlod\":16}"
+    },
+    {
+      "id": "w37-hutian-tea.walkedInThroughDoor",
+      "ok": true,
+      "detail": "{\"ticks\":80,\"insideAt\":79,\"end\":{\"x\":-1391.61,\"y\":665.83,\"z\":-4410.88,\"s\":5458.4},\"local\":{\"a\":-0.1,\"b\":0.26}}"
+    },
+    {
+      "id": "w37-hutian-tea.walkInGroundedNoFall",
+      "ok": true,
+      "detail": "{\"grounded\":true,\"fallDelta\":0,\"y\":665.83}"
+    },
+    {
+      "id": "w37-hutian-tea.floorYReached",
+      "ok": true,
+      "detail": "end y 665.83 vs floorY 665.77"
+    },
+    {
+      "id": "w37-hutian-tea.insideFlagSet",
+      "ok": true,
+      "detail": "{\"w37.inside.w37-hongmen-tea\":false,\"w37.side.inners.accepted\":true,\"w37.inside.w37-hutian-tea\":true}"
+    },
+    {
+      "id": "w37-hutian-tea.promptInsideAvailable",
+      "ok": true,
+      "detail": "{\"id\":\"int.w37.hutian.sign\",\"kind\":\"inspect\",\"label\":\"壶天茶寮 · 竹匾\",\"prompt\":\"看匾\",\"available\":true,\"s\":5457.4,\"radiusM\":4,\"distanceM\":1.03}"
+    },
+    {
+      "id": "w37-hutian-tea.audioInteriorScene",
+      "ok": true,
+      "detail": "{\"interiorId\":\"w37-hutian-tea\",\"wind\":0.122,\"temple\":0.16}"
+    },
+    {
+      "id": "w37-hutian-tea.interact.0.sign",
+      "ok": true,
+      "detail": "{\"prompt\":\"int.w37.hutian.sign\",\"available\":true,\"ok\":true,\"reason\":null,\"codex\":1,\"inv\":0,\"quest\":\"\\\"active\\\":1\"}"
+    },
+    {
+      "id": "w37-hutian-tea.interact.1.spring",
+      "ok": true,
+      "detail": "{\"prompt\":\"int.w37.hutian.spring\",\"available\":true,\"ok\":true,\"reason\":null,\"codex\":1,\"inv\":0,\"quest\":\"\\\"active\\\":1\"}"
+    },
+    {
+      "id": "w37-hutian-tea.interact.2.tea",
+      "ok": true,
+      "detail": "{\"prompt\":\"int.w37.hutian.tea\",\"available\":true,\"ok\":true,\"reason\":null,\"codex\":1,\"inv\":1,\"quest\":\"\\\"active\\\":1\"}"
+    },
+    {
+      "id": "w37-hutian-tea.interact.3.visit",
+      "ok": true,
+      "detail": "{\"prompt\":\"int.w37.hutian.visit\",\"available\":true,\"ok\":true,\"reason\":null,\"codex\":0,\"inv\":0,\"quest\":\"\\\"active\\\":1\"}"
+    },
+    {
+      "id": "w37-hutian-tea.usedInteractions",
+      "ok": true,
+      "detail": "used 4: int.w37.hutian.sign,int.w37.hutian.spring,int.w37.hutian.tea,int.w37.hutian.visit"
+    },
+    {
+      "id": "w37-hutian-tea.w37CodexUnlocked",
+      "ok": true,
+      "detail": "w37 codex 5 / total 6"
+    },
+    {
+      "id": "w37-hutian-tea.sideWallBlocks",
+      "ok": true,
+      "detail": "{\"maxAbsA\":1.44,\"aMax\":1.86,\"insideId\":\"w37-hutian-tea\"}"
+    },
+    {
+      "id": "w37-hutian-tea.backWallBlocks",
+      "ok": true,
+      "detail": "{\"maxB\":1.09,\"bMax\":5.26,\"minB\":0.95}"
+    },
+    {
+      "id": "w37-hutian-tea.wallWalkGroundedNoFall",
+      "ok": true,
+      "detail": "{\"fallDelta\":0,\"grounded\":true}"
+    },
+    {
+      "id": "w37-hutian-tea.walkedOutThroughDoor",
+      "ok": true,
+      "detail": "{\"ticks\":34,\"outAt\":33,\"out\":{\"x\":-1391.69,\"y\":665.85,\"z\":-4411}}"
+    },
+    {
+      "id": "w37-hutian-tea.exitFlagCleared",
+      "ok": true,
+      "detail": "{\"w37.inside.w37-hongmen-tea\":false,\"w37.inside.w37-hutian-tea\":false}"
+    },
+    {
+      "id": "w37-hutian-tea.exitPromptGone",
+      "ok": true,
+      "detail": "null"
+    },
+    {
+      "id": "w37-hutian-tea.exitGroundedNoFall",
+      "ok": true,
+      "detail": "{\"fallDelta\":0,\"grounded\":true}"
+    },
+    {
+      "id": "w37-hutian-tea.audioInteriorClearedAfterExit",
+      "ok": true,
+      "detail": "audio interiorId=null"
+    },
+    {
+      "id": "w37-hutian-tea.releasedAndEvicted",
+      "ok": true,
+      "detail": "{\"phase\":\"idle\",\"distanceM\":31.08,\"layers\":{\"visual\":false,\"collision\":false,\"navigation\":false,\"gameplay\":false,\"audio\":false,\"hlod\":false}}"
+    },
+    {
+      "id": "w37-hutian-tea.streamerNoLongerLoaded",
+      "ok": true,
+      "detail": "streamer.loaded includes w37-hutian-tea? false"
+    },
+    {
+      "id": "w37-hutian-tea.reloadAfterEvict",
+      "ok": true,
+      "detail": "lease re-acquired and six layers ready"
+    },
+    {
+      "id": "w37-yunbu-tea.leaseLoadedFromRoute",
+      "ok": true,
+      "detail": "phase=ready layers={\"visual\":true,\"collision\":true,\"navigation\":true,\"gameplay\":true,\"audio\":true,\"hlod\":true} distance=5"
+    },
+    {
+      "id": "w37-yunbu-tea.leaseOwner",
+      "ok": true,
+      "detail": "leasing [\"w37-yunbu-tea\"]"
+    },
+    {
+      "id": "w37-yunbu-tea.collisionBodiesInstantiated",
+      "ok": true,
+      "detail": "{\"bodies\":12,\"proxies\":12,\"tris\":144}"
+    },
+    {
+      "id": "w37-yunbu-tea.visualLoaded",
+      "ok": true,
+      "detail": "{\"meshes\":3,\"triangles\":724,\"bytes\":97596}"
+    },
+    {
+      "id": "w37-yunbu-tea.gameplayAudioHlodLoaded",
+      "ok": true,
+      "detail": "{\"nodes\":8,\"music\":\"yunti\",\"interiorAudio\":\"w37.audio.yunbu\",\"hlod\":16}"
+    },
+    {
+      "id": "w37-yunbu-tea.walkedInThroughDoor",
+      "ok": true,
+      "detail": "{\"ticks\":71,\"insideAt\":70,\"end\":{\"x\":-1591.19,\"y\":897.51,\"z\":-5670.97,\"s\":7026.3},\"local\":{\"a\":0,\"b\":0.27}}"
+    },
+    {
+      "id": "w37-yunbu-tea.walkInGroundedNoFall",
+      "ok": true,
+      "detail": "{\"grounded\":true,\"fallDelta\":0,\"y\":897.51}"
+    },
+    {
+      "id": "w37-yunbu-tea.floorYReached",
+      "ok": true,
+      "detail": "end y 897.51 vs floorY 897.45"
+    },
+    {
+      "id": "w37-yunbu-tea.insideFlagSet",
+      "ok": true,
+      "detail": "{\"w37.inside.w37-hongmen-tea\":false,\"w37.side.inners.accepted\":true,\"w37.inside.w37-hutian-tea\":false,\"w37.inside.w37-yunbu-tea\":true}"
+    },
+    {
+      "id": "w37-yunbu-tea.promptInsideAvailable",
+      "ok": true,
+      "detail": "{\"id\":\"int.w37.yunbu.sign\",\"kind\":\"inspect\",\"label\":\"云步茶亭 · 木匾\",\"prompt\":\"看匾\",\"available\":true,\"s\":7026,\"radiusM\":4,\"distanceM\":0.34}"
+    },
+    {
+      "id": "w37-yunbu-tea.audioInteriorScene",
+      "ok": true,
+      "detail": "{\"interiorId\":\"w37-yunbu-tea\",\"wind\":0.152,\"temple\":0.16}"
+    },
+    {
+      "id": "w37-yunbu-tea.interact.0.sign",
+      "ok": true,
+      "detail": "{\"prompt\":\"int.w37.yunbu.sign\",\"available\":true,\"ok\":true,\"reason\":null,\"codex\":1,\"inv\":0,\"quest\":\"\\\"active\\\":1\"}"
+    },
+    {
+      "id": "w37-yunbu-tea.interact.1.tea",
+      "ok": true,
+      "detail": "{\"prompt\":\"int.w37.yunbu.tea\",\"available\":true,\"ok\":true,\"reason\":null,\"codex\":1,\"inv\":1,\"quest\":\"\\\"active\\\":1\"}"
+    },
+    {
+      "id": "w37-yunbu-tea.interact.2.view",
+      "ok": true,
+      "detail": "{\"prompt\":\"int.w37.yunbu.view\",\"available\":true,\"ok\":true,\"reason\":null,\"codex\":1,\"inv\":0,\"quest\":\"\\\"active\\\":1\"}"
+    },
+    {
+      "id": "w37-yunbu-tea.interact.3.visit",
+      "ok": true,
+      "detail": "{\"prompt\":\"int.w37.yunbu.visit\",\"available\":true,\"ok\":true,\"reason\":null,\"codex\":0,\"inv\":0,\"quest\":\"\\\"active\\\":1\"}"
+    },
+    {
+      "id": "w37-yunbu-tea.usedInteractions",
+      "ok": true,
+      "detail": "used 4: int.w37.yunbu.sign,int.w37.yunbu.tea,int.w37.yunbu.view,int.w37.yunbu.visit"
+    },
+    {
+      "id": "w37-yunbu-tea.w37CodexUnlocked",
+      "ok": true,
+      "detail": "w37 codex 8 / total 9"
+    },
+    {
+      "id": "w37-yunbu-tea.sideWallBlocks",
+      "ok": true,
+      "detail": "{\"maxAbsA\":1.44,\"aMax\":1.86,\"insideId\":\"w37-yunbu-tea\"}"
+    },
+    {
+      "id": "w37-yunbu-tea.backWallBlocks",
+      "ok": true,
+      "detail": "{\"maxB\":3.4,\"bMax\":5.26,\"minB\":0.95}"
+    },
+    {
+      "id": "w37-yunbu-tea.wallWalkGroundedNoFall",
+      "ok": true,
+      "detail": "{\"fallDelta\":0,\"grounded\":true}"
+    },
+    {
+      "id": "w37-yunbu-tea.walkedOutThroughDoor",
+      "ok": true,
+      "detail": "{\"ticks\":34,\"outAt\":33,\"out\":{\"x\":-1591.21,\"y\":897.53,\"z\":-5670.95}}"
+    },
+    {
+      "id": "w37-yunbu-tea.exitFlagCleared",
+      "ok": true,
+      "detail": "{\"w37.inside.w37-hongmen-tea\":false,\"w37.inside.w37-hutian-tea\":false,\"w37.inside.w37-yunbu-tea\":false}"
+    },
+    {
+      "id": "w37-yunbu-tea.exitPromptGone",
+      "ok": true,
+      "detail": "null"
+    },
+    {
+      "id": "w37-yunbu-tea.exitGroundedNoFall",
+      "ok": true,
+      "detail": "{\"fallDelta\":0,\"grounded\":true}"
+    },
+    {
+      "id": "w37-yunbu-tea.audioInteriorClearedAfterExit",
+      "ok": true,
+      "detail": "audio interiorId=null"
+    },
+    {
+      "id": "w37-yunbu-tea.releasedAndEvicted",
+      "ok": true,
+      "detail": "{\"phase\":\"idle\",\"distanceM\":30.85,\"layers\":{\"visual\":false,\"collision\":false,\"navigation\":false,\"gameplay\":false,\"audio\":false,\"hlod\":false}}"
+    },
+    {
+      "id": "w37-yunbu-tea.streamerNoLongerLoaded",
+      "ok": true,
+      "detail": "streamer.loaded includes w37-yunbu-tea? false"
+    },
+    {
+      "id": "w37-yunbu-tea.reloadAfterEvict",
+      "ok": true,
+      "detail": "lease re-acquired and six layers ready"
+    },
+    {
+      "id": "w37-tianjie-inn.leaseLoadedFromRoute",
+      "ok": true,
+      "detail": "phase=ready layers={\"visual\":true,\"collision\":true,\"navigation\":true,\"gameplay\":true,\"audio\":true,\"hlod\":true} distance=5"
+    },
+    {
+      "id": "w37-tianjie-inn.leaseOwner",
+      "ok": true,
+      "detail": "leasing [\"w37-tianjie-inn\"]"
+    },
+    {
+      "id": "w37-tianjie-inn.collisionBodiesInstantiated",
+      "ok": true,
+      "detail": "{\"bodies\":13,\"proxies\":13,\"tris\":156}"
+    },
+    {
+      "id": "w37-tianjie-inn.visualLoaded",
+      "ok": true,
+      "detail": "{\"meshes\":3,\"triangles\":796,\"bytes\":107120}"
+    },
+    {
+      "id": "w37-tianjie-inn.gameplayAudioHlodLoaded",
+      "ok": true,
+      "detail": "{\"nodes\":8,\"music\":\"tiandao\",\"interiorAudio\":\"w37.audio.tianjie\",\"hlod\":16}"
+    },
+    {
+      "id": "w37-tianjie-inn.walkedInThroughDoor",
+      "ok": true,
+      "detail": "{\"ticks\":71,\"insideAt\":70,\"end\":{\"x\":-2133.92,\"y\":1457.59,\"z\":-6762.17,\"s\":8849.7},\"local\":{\"a\":0,\"b\":0.26}}"
+    },
+    {
+      "id": "w37-tianjie-inn.walkInGroundedNoFall",
+      "ok": true,
+      "detail": "{\"grounded\":true,\"fallDelta\":0,\"y\":1457.59}"
+    },
+    {
+      "id": "w37-tianjie-inn.floorYReached",
+      "ok": true,
+      "detail": "end y 1457.59 vs floorY 1457.52"
+    },
+    {
+      "id": "w37-tianjie-inn.insideFlagSet",
+      "ok": true,
+      "detail": "{\"w37.inside.w37-hongmen-tea\":false,\"w37.side.inners.accepted\":true,\"w37.inside.w37-hutian-tea\":false,\"w37.inside.w37-yunbu-tea\":false,\"w37.inside.w37-tianjie-inn\":true}"
+    },
+    {
+      "id": "w37-tianjie-inn.promptInsideAvailable",
+      "ok": true,
+      "detail": "{\"id\":\"int.w37.tianjie.lantern\",\"kind\":\"inspect\",\"label\":\"檐下风灯\",\"prompt\":\"看灯\",\"available\":true,\"s\":8850,\"radiusM\":4,\"distanceM\":0.34}"
+    },
+    {
+      "id": "w37-tianjie-inn.audioInteriorScene",
+      "ok": true,
+      "detail": "{\"interiorId\":\"w37-tianjie-inn\",\"wind\":0.16,\"temple\":0.16}"
+    },
+    {
+      "id": "w37-tianjie-inn.interact.0.lantern",
+      "ok": true,
+      "detail": "{\"prompt\":\"int.w37.tianjie.lantern\",\"available\":true,\"ok\":true,\"reason\":null,\"codex\":1,\"inv\":0,\"quest\":\"\\\"active\\\":1\"}"
+    },
+    {
+      "id": "w37-tianjie-inn.interact.1.rest",
+      "ok": true,
+      "detail": "{\"prompt\":\"int.w37.tianjie.rest\",\"available\":true,\"ok\":true,\"reason\":null,\"codex\":1,\"inv\":1,\"quest\":\"\\\"active\\\":1\"}"
+    },
+    {
+      "id": "w37-tianjie-inn.interact.2.sign",
+      "ok": true,
+      "detail": "{\"prompt\":\"int.w37.tianjie.sign\",\"available\":true,\"ok\":true,\"reason\":null,\"codex\":1,\"inv\":0,\"quest\":\"\\\"active\\\":1\"}"
+    },
+    {
+      "id": "w37-tianjie-inn.interact.3.visit",
+      "ok": true,
+      "detail": "{\"prompt\":\"int.w37.tianjie.visit\",\"available\":true,\"ok\":true,\"reason\":null,\"codex\":0,\"inv\":0,\"quest\":\"\\\"active\\\":1\"}"
+    },
+    {
+      "id": "w37-tianjie-inn.usedInteractions",
+      "ok": true,
+      "detail": "used 4: int.w37.tianjie.lantern,int.w37.tianjie.rest,int.w37.tianjie.sign,int.w37.tianjie.visit"
+    },
+    {
+      "id": "w37-tianjie-inn.w37CodexUnlocked",
+      "ok": true,
+      "detail": "w37 codex 11 / total 12"
+    },
+    {
+      "id": "w37-tianjie-inn.sideWallBlocks",
+      "ok": true,
+      "detail": "{\"maxAbsA\":1.45,\"aMax\":1.86,\"insideId\":\"w37-tianjie-inn\"}"
+    },
+    {
+      "id": "w37-tianjie-inn.backWallBlocks",
+      "ok": true,
+      "detail": "{\"maxB\":3.1,\"bMax\":5.26,\"minB\":3.06}"
+    },
+    {
+      "id": "w37-tianjie-inn.wallWalkGroundedNoFall",
+      "ok": true,
+      "detail": "{\"fallDelta\":0,\"grounded\":true}"
+    },
+    {
+      "id": "w37-tianjie-inn.walkedOutThroughDoor",
+      "ok": true,
+      "detail": "{\"ticks\":34,\"outAt\":33,\"out\":{\"x\":-2133.91,\"y\":1457.6,\"z\":-6762.15}}"
+    },
+    {
+      "id": "w37-tianjie-inn.exitFlagCleared",
+      "ok": true,
+      "detail": "{\"w37.inside.w37-hongmen-tea\":false,\"w37.inside.w37-hutian-tea\":false,\"w37.inside.w37-yunbu-tea\":false,\"w37.inside.w37-tianjie-inn\":false}"
+    },
+    {
+      "id": "w37-tianjie-inn.exitPromptGone",
+      "ok": true,
+      "detail": "{\"id\":\"int.w36.see.tianjie.04\",\"available\":true}"
+    },
+    {
+      "id": "w37-tianjie-inn.exitGroundedNoFall",
+      "ok": true,
+      "detail": "{\"fallDelta\":0,\"grounded\":true}"
+    },
+    {
+      "id": "w37-tianjie-inn.audioInteriorClearedAfterExit",
+      "ok": true,
+      "detail": "audio interiorId=null"
+    },
+    {
+      "id": "w37-tianjie-inn.releasedAndEvicted",
+      "ok": true,
+      "detail": "{\"phase\":\"idle\",\"distanceM\":30.6,\"layers\":{\"visual\":false,\"collision\":false,\"navigation\":false,\"gameplay\":false,\"audio\":false,\"hlod\":false}}"
+    },
+    {
+      "id": "w37-tianjie-inn.streamerNoLongerLoaded",
+      "ok": true,
+      "detail": "streamer.loaded includes w37-tianjie-inn? false"
+    },
+    {
+      "id": "w37-tianjie-inn.reloadAfterEvict",
+      "ok": true,
+      "detail": "lease re-acquired and six layers ready"
+    },
+    {
+      "id": "w37-yuhuang-hall.leaseLoadedFromRoute",
+      "ok": true,
+      "detail": "phase=ready layers={\"visual\":true,\"collision\":true,\"navigation\":true,\"gameplay\":true,\"audio\":true,\"hlod\":true} distance=5"
+    },
+    {
+      "id": "w37-yuhuang-hall.leaseOwner",
+      "ok": true,
+      "detail": "leasing [\"w37-yuhuang-hall\"]"
+    },
+    {
+      "id": "w37-yuhuang-hall.collisionBodiesInstantiated",
+      "ok": true,
+      "detail": "{\"bodies\":13,\"proxies\":13,\"tris\":156}"
+    },
+    {
+      "id": "w37-yuhuang-hall.visualLoaded",
+      "ok": true,
+      "detail": "{\"meshes\":3,\"triangles\":764,\"bytes\":102908}"
+    },
+    {
+      "id": "w37-yuhuang-hall.gameplayAudioHlodLoaded",
+      "ok": true,
+      "detail": "{\"nodes\":9,\"music\":\"tiandao\",\"interiorAudio\":\"w37.audio.yuhuang\",\"hlod\":16}"
+    },
+    {
+      "id": "w37-yuhuang-hall.walkedInThroughDoor",
+      "ok": true,
+      "detail": "{\"ticks\":71,\"insideAt\":70,\"end\":{\"x\":-1903.71,\"y\":1532.84,\"z\":-6946.69,\"s\":9594.9},\"local\":{\"a\":0,\"b\":0.27}}"
+    },
+    {
+      "id": "w37-yuhuang-hall.walkInGroundedNoFall",
+      "ok": true,
+      "detail": "{\"grounded\":true,\"fallDelta\":0,\"y\":1532.84}"
+    },
+    {
+      "id": "w37-yuhuang-hall.floorYReached",
+      "ok": true,
+      "detail": "end y 1532.84 vs floorY 1532.77"
+    },
+    {
+      "id": "w37-yuhuang-hall.insideFlagSet",
+      "ok": true,
+      "detail": "{\"w37.inside.w37-hongmen-tea\":false,\"w37.side.inners.accepted\":true,\"w37.inside.w37-hutian-tea\":false,\"w37.inside.w37-yunbu-tea\":false,\"w37.inside.w37-tianjie-inn\":false,\"w37.inside.w37-yuhuang-hall\":true}"
+    },
+    {
+      "id": "w37-yuhuang-hall.promptInsideAvailable",
+      "ok": true,
+      "detail": "{\"id\":\"int.w37.yuhuang.incense\",\"kind\":\"use\",\"label\":\"香案 · 三炷清香\",\"prompt\":\"敬一炷香\",\"available\":true,\"s\":9595,\"radiusM\":4,\"distanceM\":0.06}"
+    },
+    {
+      "id": "w37-yuhuang-hall.audioInteriorScene",
+      "ok": true,
+      "detail": "{\"interiorId\":\"w37-yuhuang-hall\",\"wind\":0.26,\"temple\":0.458}"
+    },
+    {
+      "id": "w37-yuhuang-hall.interact.0.incense",
+      "ok": true,
+      "detail": "{\"prompt\":\"int.w37.yuhuang.incense\",\"available\":true,\"ok\":true,\"reason\":null,\"codex\":1,\"inv\":1,\"quest\":\"\\\"active\\\":1\"}"
+    },
+    {
+      "id": "w37-yuhuang-hall.interact.1.lamp",
+      "ok": true,
+      "detail": "{\"prompt\":\"int.w37.yuhuang.lamp\",\"available\":true,\"ok\":true,\"reason\":null,\"codex\":1,\"inv\":0,\"quest\":\"\\\"active\\\":1\"}"
+    },
+    {
+      "id": "w37-yuhuang-hall.interact.2.sign",
+      "ok": true,
+      "detail": "{\"prompt\":\"int.w37.yuhuang.sign\",\"available\":true,\"ok\":true,\"reason\":null,\"codex\":1,\"inv\":0,\"quest\":\"\\\"active\\\":1\"}"
+    },
+    {
+      "id": "w37-yuhuang-hall.interact.3.visit",
+      "ok": true,
+      "detail": "{\"prompt\":\"int.w37.yuhuang.visit\",\"available\":true,\"ok\":true,\"reason\":null,\"codex\":0,\"inv\":0,\"quest\":\"\\\"active\\\":2\"}"
+    },
+    {
+      "id": "w37-yuhuang-hall.interact.4.turnin",
+      "ok": true,
+      "detail": "{\"prompt\":\"int.w37.quest.turnin\",\"available\":true,\"ok\":true,\"reason\":null,\"codex\":1,\"inv\":1,\"quest\":\"\\\"completed\\\":2\"}"
+    },
+    {
+      "id": "w37-yuhuang-hall.usedInteractions",
+      "ok": true,
+      "detail": "used 5: int.w37.yuhuang.incense,int.w37.yuhuang.lamp,int.w37.yuhuang.sign,int.w37.yuhuang.visit,int.w37.quest.turnin"
+    },
+    {
+      "id": "w37-yuhuang-hall.w37CodexUnlocked",
+      "ok": true,
+      "detail": "w37 codex 15 / total 16"
+    },
+    {
+      "id": "w37-yuhuang-hall.sideWallBlocks",
+      "ok": true,
+      "detail": "{\"maxAbsA\":1.44,\"aMax\":1.86,\"insideId\":\"w37-yuhuang-hall\"}"
+    },
+    {
+      "id": "w37-yuhuang-hall.backWallBlocks",
+      "ok": true,
+      "detail": "{\"maxB\":1.9,\"bMax\":5.26,\"minB\":0.95}"
+    },
+    {
+      "id": "w37-yuhuang-hall.wallWalkGroundedNoFall",
+      "ok": true,
+      "detail": "{\"fallDelta\":0,\"grounded\":true}"
+    },
+    {
+      "id": "w37-yuhuang-hall.walkedOutThroughDoor",
+      "ok": true,
+      "detail": "{\"ticks\":34,\"outAt\":33,\"out\":{\"x\":-1903.72,\"y\":1532.85,\"z\":-6946.66}}"
+    },
+    {
+      "id": "w37-yuhuang-hall.exitFlagCleared",
+      "ok": true,
+      "detail": "{\"w37.inside.w37-hongmen-tea\":false,\"w37.inside.w37-hutian-tea\":false,\"w37.inside.w37-yunbu-tea\":false,\"w37.inside.w37-tianjie-inn\":false,\"w37.inside.w37-yuhuang-hall\":false}"
+    },
+    {
+      "id": "w37-yuhuang-hall.exitPromptGone",
+      "ok": true,
+      "detail": "null"
+    },
+    {
+      "id": "w37-yuhuang-hall.exitGroundedNoFall",
+      "ok": true,
+      "detail": "{\"fallDelta\":0,\"grounded\":true}"
+    },
+    {
+      "id": "w37-yuhuang-hall.audioInteriorClearedAfterExit",
+      "ok": true,
+      "detail": "audio interiorId=null"
+    },
+    {
+      "id": "w37-yuhuang-hall.releasedAndEvicted",
+      "ok": true,
+      "detail": "{\"phase\":\"idle\",\"distanceM\":32.58,\"layers\":{\"visual\":false,\"collision\":false,\"navigation\":false,\"gameplay\":false,\"audio\":false,\"hlod\":false}}"
+    },
+    {
+      "id": "w37-yuhuang-hall.streamerNoLongerLoaded",
+      "ok": true,
+      "detail": "streamer.loaded includes w37-yuhuang-hall? false"
+    },
+    {
+      "id": "w37-yuhuang-hall.reloadAfterEvict",
+      "ok": true,
+      "detail": "lease re-acquired and six layers ready"
+    },
+    {
+      "id": "w37-tangmoya-study.leaseLoadedFromRoute",
+      "ok": true,
+      "detail": "phase=ready layers={\"visual\":true,\"collision\":true,\"navigation\":true,\"gameplay\":true,\"audio\":true,\"hlod\":true} distance=5.08"
+    },
+    {
+      "id": "w37-tangmoya-study.leaseOwner",
+      "ok": true,
+      "detail": "leasing [\"w37-tangmoya-study\"]"
+    },
+    {
+      "id": "w37-tangmoya-study.collisionBodiesInstantiated",
+      "ok": true,
+      "detail": "{\"bodies\":12,\"proxies\":12,\"tris\":144}"
+    },
+    {
+      "id": "w37-tangmoya-study.visualLoaded",
+      "ok": true,
+      "detail": "{\"meshes\":3,\"triangles\":762,\"bytes\":102652}"
+    },
+    {
+      "id": "w37-tangmoya-study.gameplayAudioHlodLoaded",
+      "ok": true,
+      "detail": "{\"nodes\":7,\"music\":\"tiandao\",\"interiorAudio\":\"w37.audio.tangmoya\",\"hlod\":16}"
+    },
+    {
+      "id": "w37-tangmoya-study.walkedInThroughDoor",
+      "ok": true,
+      "detail": "{\"ticks\":77,\"insideAt\":76,\"end\":{\"x\":-1887.07,\"y\":1490.63,\"z\":-6790.04,\"s\":9343.9},\"local\":{\"a\":-0.13,\"b\":0.29}}"
+    },
+    {
+      "id": "w37-tangmoya-study.walkInGroundedNoFall",
+      "ok": true,
+      "detail": "{\"grounded\":true,\"fallDelta\":0,\"y\":1490.63}"
+    },
+    {
+      "id": "w37-tangmoya-study.floorYReached",
+      "ok": true,
+      "detail": "end y 1490.63 vs floorY 1490.57"
+    },
+    {
+      "id": "w37-tangmoya-study.insideFlagSet",
+      "ok": true,
+      "detail": "{\"w37.inside.w37-hongmen-tea\":false,\"w37.side.inners.accepted\":true,\"w37.inside.w37-hutian-tea\":false,\"w37.inside.w37-yunbu-tea\":false,\"w37.inside.w37-tianjie-inn\":false,\"w37.inside.w37-yuhuang-hall\":false,\"w37.side.inners.done\":true,\"w37.inside.w37-tangmoya-study\":true}"
+    },
+    {
+      "id": "w37-tangmoya-study.promptInsideAvailable",
+      "ok": true,
+      "detail": "{\"id\":\"int.w37.tangmoya.rub\",\"kind\":\"use\",\"label\":\"拓印案 · 棕刷与宣纸\",\"prompt\":\"试拓一张\",\"available\":true,\"s\":9343,\"radiusM\":4,\"distanceM\":0.87}"
+    },
+    {
+      "id": "w37-tangmoya-study.audioInteriorScene",
+      "ok": true,
+      "detail": "{\"interiorId\":\"w37-tangmoya-study\",\"wind\":0.26,\"temple\":0.344}"
+    },
+    {
+      "id": "w37-tangmoya-study.interact.0.rub",
+      "ok": true,
+      "detail": "{\"prompt\":\"int.w37.tangmoya.rub\",\"available\":true,\"ok\":true,\"reason\":null,\"codex\":1,\"inv\":1,\"quest\":\"\\\"completed\\\":2\"}"
+    },
+    {
+      "id": "w37-tangmoya-study.interact.1.sign",
+      "ok": true,
+      "detail": "{\"prompt\":\"int.w37.tangmoya.sign\",\"available\":true,\"ok\":true,\"reason\":null,\"codex\":1,\"inv\":0,\"quest\":\"\\\"completed\\\":2\"}"
+    },
+    {
+      "id": "w37-tangmoya-study.interact.2.stack",
+      "ok": true,
+      "detail": "{\"prompt\":\"int.w37.tangmoya.stack\",\"available\":true,\"ok\":true,\"reason\":null,\"codex\":1,\"inv\":0,\"quest\":\"\\\"completed\\\":2\"}"
+    },
+    {
+      "id": "w37-tangmoya-study.usedInteractions",
+      "ok": true,
+      "detail": "used 3: int.w37.tangmoya.rub,int.w37.tangmoya.sign,int.w37.tangmoya.stack"
+    },
+    {
+      "id": "w37-tangmoya-study.w37CodexUnlocked",
+      "ok": true,
+      "detail": "w37 codex 18 / total 19"
+    },
+    {
+      "id": "w37-tangmoya-study.sideWallBlocks",
+      "ok": true,
+      "detail": "{\"maxAbsA\":1.44,\"aMax\":1.86,\"insideId\":\"w37-tangmoya-study\"}"
+    },
+    {
+      "id": "w37-tangmoya-study.backWallBlocks",
+      "ok": true,
+      "detail": "{\"maxB\":1.79,\"bMax\":5.26,\"minB\":0.95}"
+    },
+    {
+      "id": "w37-tangmoya-study.wallWalkGroundedNoFall",
+      "ok": true,
+      "detail": "{\"fallDelta\":0,\"grounded\":true}"
+    },
+    {
+      "id": "w37-tangmoya-study.walkedOutThroughDoor",
+      "ok": true,
+      "detail": "{\"ticks\":34,\"outAt\":33,\"out\":{\"x\":-1887.14,\"y\":1490.65,\"z\":-6790.15}}"
+    },
+    {
+      "id": "w37-tangmoya-study.exitFlagCleared",
+      "ok": true,
+      "detail": "{\"w37.inside.w37-hongmen-tea\":false,\"w37.inside.w37-hutian-tea\":false,\"w37.inside.w37-yunbu-tea\":false,\"w37.inside.w37-tianjie-inn\":false,\"w37.inside.w37-yuhuang-hall\":false,\"w37.inside.w37-tangmoya-study\":false}"
+    },
+    {
+      "id": "w37-tangmoya-study.exitPromptGone",
+      "ok": true,
+      "detail": "null"
+    },
+    {
+      "id": "w37-tangmoya-study.exitGroundedNoFall",
+      "ok": true,
+      "detail": "{\"fallDelta\":0,\"grounded\":true}"
+    },
+    {
+      "id": "w37-tangmoya-study.audioInteriorClearedAfterExit",
+      "ok": true,
+      "detail": "audio interiorId=null"
+    },
+    {
+      "id": "w37-tangmoya-study.releasedAndEvicted",
+      "ok": true,
+      "detail": "{\"phase\":\"idle\",\"distanceM\":28.26,\"layers\":{\"visual\":false,\"collision\":false,\"navigation\":false,\"gameplay\":false,\"audio\":false,\"hlod\":false}}"
+    },
+    {
+      "id": "w37-tangmoya-study.streamerNoLongerLoaded",
+      "ok": true,
+      "detail": "streamer.loaded includes w37-tangmoya-study? false"
+    },
+    {
+      "id": "w37-tangmoya-study.reloadAfterEvict",
+      "ok": true,
+      "detail": "lease re-acquired and six layers ready"
+    },
+    {
+      "id": "quest.completed",
+      "ok": true,
+      "detail": "{\"status\":\"completed\",\"stage\":2}"
+    },
+    {
+      "id": "quest.rewardItem",
+      "ok": true,
+      "detail": "items [\"item.w37.tea_hongmen\",\"item.w37.tea_hutian\",\"item.w37.tea_yunbu\",\"item.w37.inn_note\",\"item.w37.yuhuang_fu\",\"item.w37.visit_rubbing\",\"item.w37.rubbing\"]"
+    },
+    {
+      "id": "quest.codexUnlocked",
+      "ok": true,
+      "detail": "w37 codex 18"
+    },
+    {
+      "id": "quest.w37CodexCoverage",
+      "ok": true,
+      "detail": "w37 codex 18"
+    },
+    {
+      "id": "noConsoleErrors",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "id": "noPageErrors",
+      "ok": true,
+      "detail": "[]"
+    }
+  ],
+  "perInterior": {
+    "w37-hongmen-tea": {
+      "id": "w37-hongmen-tea",
+      "hostS": 1874.611,
+      "floorY": 240.44,
+      "steps": [],
+      "interactions": {
+        "used": [
+          {
+            "prompt": "int.w37.hongmen.menu",
+            "available": true,
+            "ok": true,
+            "reason": null,
+            "codex": 1,
+            "inv": 0,
+            "quest": "\"notStarted\":-"
+          },
+          {
+            "prompt": "int.w37.hongmen.sign",
+            "available": true,
+            "ok": true,
+            "reason": null,
+            "codex": 1,
+            "inv": 0,
+            "quest": "\"notStarted\":-"
+          },
+          {
+            "prompt": "int.w37.hongmen.tea",
+            "available": true,
+            "ok": true,
+            "reason": null,
+            "codex": 0,
+            "inv": 1,
+            "quest": "\"notStarted\":-"
+          },
+          {
+            "prompt": "int.w37.quest.take",
+            "available": true,
+            "ok": true,
+            "reason": null,
+            "codex": 0,
+            "inv": 0,
+            "quest": "\"active\":1"
+          },
+          {
+            "prompt": "int.w37.hongmen.visit",
+            "available": true,
+            "ok": true,
+            "reason": null,
+            "codex": 0,
+            "inv": 0,
+            "quest": "\"active\":1"
+          }
+        ],
+        "codexCount": 3,
+        "w37codex": 2,
+        "items": {
+          "item.w37.tea_hongmen": 1
+        },
+        "quest": {
+          "status": "active",
+          "stage": 1,
+          "objectives": {
+            "o.w37.inners.take": 1,
+            "o.w37.inners.hongmen": 1,
+            "o.w37.inners.hutian": 0,
+            "o.w37.inners.yunbu": 0,
+            "o.w37.inners.tianjie": 0,
+            "o.w37.inners.yuhuang": 0,
+            "o.w37.inners.turnin": 0
+          }
+        },
+        "flags": {
+          "w37.inside.w37-hongmen-tea": true,
+          "w37.side.inners.accepted": true
+        },
+        "counters": {}
+      },
+      "checks": [],
+      "layers": {
+        "collisionBodies": 15,
+        "collisionProxies": 15,
+        "collisionGroundTriangles": 0,
+        "collisionTrimeshTriangles": 180,
+        "collisionBytes": 13430,
+        "visualMeshes": 3,
+        "visualTriangles": 844,
+        "visualBytes": 113472,
+        "navNodes": 15,
+        "navEdges": 22,
+        "audioMusic": "hongmen",
+        "audioInterior": "w37.audio.hongmen",
+        "gameplayNodes": 9,
+        "hlodTriangles": 16
+      },
+      "walkIn": {
+        "ticks": 75,
+        "insideAt": 74,
+        "yaw": -1.2347414960381855,
+        "fallDelta": 0,
+        "end": {
+          "x": -242.46,
+          "y": 240.41,
+          "z": -1757.02,
+          "s": 1874.6
+        },
+        "local": {
+          "a": 0,
+          "b": 0.29
+        },
+        "grounded": true,
+        "insideId": "w37-hongmen-tea",
+        "prompt": {
+          "id": "int.w37.hongmen.menu",
+          "kind": "inspect",
+          "label": "茶柜上的茶牌",
+          "prompt": "看茶牌",
+          "available": true,
+          "s": 1874.6,
+          "radiusM": 4,
+          "distanceM": 0.01
+        },
+        "nearby": [
+          "int.w37.hongmen.menu",
+          "int.w37.hongmen.sign",
+          "int.w37.hongmen.tea",
+          "int.w37.hongmen.visit",
+          "int.w37.quest.take"
+        ],
+        "flags": {
+          "w37.inside.w37-hongmen-tea": true
+        },
+        "trace": [
+          [
+            0,
+            240.31,
+            0,
+            -2.2,
+            0
+          ],
+          [
+            20,
+            240.34,
+            0,
+            -1.57,
+            0
+          ],
+          [
+            40,
+            240.39,
+            0,
+            -0.95,
+            0
+          ],
+          [
+            60,
+            240.4,
+            0,
+            -0.22,
+            0
+          ],
+          [
+            74,
+            240.41,
+            0,
+            0.29,
+            1
+          ]
+        ]
+      },
+      "audioInside": {
+        "interiorId": "w37-hongmen-tea",
+        "soundscape": {
+          "wind": 0.091,
+          "birds": 0.091,
+          "insects": 0.006,
+          "stream": 0,
+          "waterfall": 0,
+          "market": 0.304,
+          "temple": 0.51,
+          "rain": 0
+        },
+        "ambienceSummary": "山风 · 林鸟 · 街市人声 · 庙宇钟诵"
+      },
+      "wall": {
+        "trials": [
+          {
+            "bT": 0.95,
+            "side": 1,
+            "startA": 0,
+            "maxAbsA": 1.44,
+            "afterA": 1.44,
+            "insideAlways": true,
+            "minB": 0.95,
+            "maxB": 0.95
+          }
+        ],
+        "best": {
+          "bT": 0.95,
+          "side": 1,
+          "startA": 0,
+          "maxAbsA": 1.44,
+          "afterA": 1.44,
+          "insideAlways": true,
+          "minB": 0.95,
+          "maxB": 0.95
+        },
+        "maxAbsA": 1.44,
+        "maxB": 1.82,
+        "minB": 0.95,
+        "aMax": 1.86,
+        "bMax": 5.26,
+        "insideId": "w37-hongmen-tea",
+        "insideAfterSide": true,
+        "afterBack": {
+          "a": 1.4423219451000255,
+          "b": 1.824780615156413,
+          "y": 240.5401235862573,
+          "grounded": true
+        },
+        "fallDelta": 0,
+        "grounded": true
+      },
+      "walkOut": {
+        "ticks": 34,
+        "outAt": 33,
+        "out": {
+          "x": -242.41,
+          "y": 240.52,
+          "z": -1757.04
+        },
+        "fallDelta": 0,
+        "grounded": true,
+        "insideId": null,
+        "prompt": null,
+        "flags": {
+          "w37.inside.w37-hongmen-tea": false
+        }
+      },
+      "unload": {
+        "unloaded": true,
+        "phase": "idle",
+        "distanceM": 29.06,
+        "layers": {
+          "visual": false,
+          "collision": false,
+          "navigation": false,
+          "gameplay": false,
+          "audio": false,
+          "hlod": false
+        },
+        "loaded": []
+      },
+      "timingMs": 20481
+    },
+    "w37-hutian-tea": {
+      "id": "w37-hutian-tea",
+      "hostS": 5457.435,
+      "floorY": 665.77,
+      "steps": [],
+      "interactions": {
+        "used": [
+          {
+            "prompt": "int.w37.hutian.sign",
+            "available": true,
+            "ok": true,
+            "reason": null,
+            "codex": 1,
+            "inv": 0,
+            "quest": "\"active\":1"
+          },
+          {
+            "prompt": "int.w37.hutian.spring",
+            "available": true,
+            "ok": true,
+            "reason": null,
+            "codex": 1,
+            "inv": 0,
+            "quest": "\"active\":1"
+          },
+          {
+            "prompt": "int.w37.hutian.tea",
+            "available": true,
+            "ok": true,
+            "reason": null,
+            "codex": 1,
+            "inv": 1,
+            "quest": "\"active\":1"
+          },
+          {
+            "prompt": "int.w37.hutian.visit",
+            "available": true,
+            "ok": true,
+            "reason": null,
+            "codex": 0,
+            "inv": 0,
+            "quest": "\"active\":1"
+          }
+        ],
+        "codexCount": 6,
+        "w37codex": 5,
+        "items": {
+          "item.w37.tea_hongmen": 1,
+          "item.w37.tea_hutian": 1
+        },
+        "quest": {
+          "status": "active",
+          "stage": 1,
+          "objectives": {
+            "o.w37.inners.take": 1,
+            "o.w37.inners.hongmen": 1,
+            "o.w37.inners.hutian": 1,
+            "o.w37.inners.yunbu": 0,
+            "o.w37.inners.tianjie": 0,
+            "o.w37.inners.yuhuang": 0,
+            "o.w37.inners.turnin": 0
+          }
+        },
+        "flags": {
+          "w37.inside.w37-hongmen-tea": false,
+          "w37.side.inners.accepted": true,
+          "w37.inside.w37-hutian-tea": true
+        },
+        "counters": {}
+      },
+      "checks": [],
+      "layers": {
+        "collisionBodies": 13,
+        "collisionProxies": 13,
+        "collisionGroundTriangles": 0,
+        "collisionTrimeshTriangles": 156,
+        "collisionBytes": 12025,
+        "visualMeshes": 3,
+        "visualTriangles": 808,
+        "visualBytes": 108692,
+        "navNodes": 15,
+        "navEdges": 22,
+        "audioMusic": "shandao",
+        "audioInterior": "w37.audio.hutian",
+        "gameplayNodes": 8,
+        "hlodTriangles": 16
+      },
+      "walkIn": {
+        "ticks": 80,
+        "insideAt": 79,
+        "yaw": 1.6455203685450208,
+        "fallDelta": 0,
+        "end": {
+          "x": -1391.61,
+          "y": 665.83,
+          "z": -4410.88,
+          "s": 5458.4
+        },
+        "local": {
+          "a": -0.1,
+          "b": 0.26
+        },
+        "grounded": true,
+        "insideId": "w37-hutian-tea",
+        "prompt": {
+          "id": "int.w37.hutian.sign",
+          "kind": "inspect",
+          "label": "壶天茶寮 · 竹匾",
+          "prompt": "看匾",
+          "available": true,
+          "s": 5457.4,
+          "radiusM": 4,
+          "distanceM": 1.03
+        },
+        "nearby": [
+          "int.w37.hutian.sign",
+          "int.w37.hutian.spring",
+          "int.w37.hutian.tea",
+          "int.w37.hutian.visit"
+        ],
+        "flags": {
+          "w37.inside.w37-hongmen-tea": false,
+          "w37.side.inners.accepted": true,
+          "w37.inside.w37-hutian-tea": true
+        },
+        "trace": [
+          [
+            0,
+            665.83,
+            0.99,
+            -2.2,
+            0
+          ],
+          [
+            20,
+            665.83,
+            0.73,
+            -1.62,
+            0
+          ],
+          [
+            40,
+            665.83,
+            0.43,
+            -0.96,
+            0
+          ],
+          [
+            60,
+            665.83,
+            0.12,
+            -0.29,
+            0
+          ],
+          [
+            79,
+            665.83,
+            -0.1,
+            0.26,
+            1
+          ]
+        ]
+      },
+      "audioInside": {
+        "interiorId": "w37-hutian-tea",
+        "soundscape": {
+          "wind": 0.122,
+          "birds": 0.166,
+          "insects": 0.007,
+          "stream": 0,
+          "waterfall": 0,
+          "market": 0,
+          "temple": 0.16,
+          "rain": 0
+        },
+        "ambienceSummary": "山风 · 林鸟 · 虫鸣"
+      },
+      "wall": {
+        "trials": [
+          {
+            "bT": 0.95,
+            "side": 1,
+            "startA": 0,
+            "maxAbsA": 1.44,
+            "afterA": 1.44,
+            "insideAlways": true,
+            "minB": 0.95,
+            "maxB": 0.95
+          }
+        ],
+        "best": {
+          "bT": 0.95,
+          "side": 1,
+          "startA": 0,
+          "maxAbsA": 1.44,
+          "afterA": 1.44,
+          "insideAlways": true,
+          "minB": 0.95,
+          "maxB": 0.95
+        },
+        "maxAbsA": 1.44,
+        "maxB": 1.09,
+        "minB": 0.95,
+        "aMax": 1.86,
+        "bMax": 5.26,
+        "insideId": "w37-hutian-tea",
+        "insideAfterSide": true,
+        "afterBack": {
+          "a": 1.4421794433106643,
+          "b": 1.0931304129958146,
+          "y": 665.87,
+          "grounded": true
+        },
+        "fallDelta": 0,
+        "grounded": true
+      },
+      "walkOut": {
+        "ticks": 34,
+        "outAt": 33,
+        "out": {
+          "x": -1391.69,
+          "y": 665.85,
+          "z": -4411
+        },
+        "fallDelta": 0,
+        "grounded": true,
+        "insideId": null,
+        "prompt": null,
+        "flags": {
+          "w37.inside.w37-hongmen-tea": false,
+          "w37.inside.w37-hutian-tea": false
+        }
+      },
+      "unload": {
+        "unloaded": true,
+        "phase": "idle",
+        "distanceM": 31.08,
+        "layers": {
+          "visual": false,
+          "collision": false,
+          "navigation": false,
+          "gameplay": false,
+          "audio": false,
+          "hlod": false
+        },
+        "loaded": []
+      },
+      "timingMs": 31852
+    },
+    "w37-yunbu-tea": {
+      "id": "w37-yunbu-tea",
+      "hostS": 7026.337,
+      "floorY": 897.45,
+      "steps": [],
+      "interactions": {
+        "used": [
+          {
+            "prompt": "int.w37.yunbu.sign",
+            "available": true,
+            "ok": true,
+            "reason": null,
+            "codex": 1,
+            "inv": 0,
+            "quest": "\"active\":1"
+          },
+          {
+            "prompt": "int.w37.yunbu.tea",
+            "available": true,
+            "ok": true,
+            "reason": null,
+            "codex": 1,
+            "inv": 1,
+            "quest": "\"active\":1"
+          },
+          {
+            "prompt": "int.w37.yunbu.view",
+            "available": true,
+            "ok": true,
+            "reason": null,
+            "codex": 1,
+            "inv": 0,
+            "quest": "\"active\":1"
+          },
+          {
+            "prompt": "int.w37.yunbu.visit",
+            "available": true,
+            "ok": true,
+            "reason": null,
+            "codex": 0,
+            "inv": 0,
+            "quest": "\"active\":1"
+          }
+        ],
+        "codexCount": 9,
+        "w37codex": 8,
+        "items": {
+          "item.w37.tea_hongmen": 1,
+          "item.w37.tea_hutian": 1,
+          "item.w37.tea_yunbu": 1
+        },
+        "quest": {
+          "status": "active",
+          "stage": 1,
+          "objectives": {
+            "o.w37.inners.take": 1,
+            "o.w37.inners.hongmen": 1,
+            "o.w37.inners.hutian": 1,
+            "o.w37.inners.yunbu": 1,
+            "o.w37.inners.tianjie": 0,
+            "o.w37.inners.yuhuang": 0,
+            "o.w37.inners.turnin": 0
+          }
+        },
+        "flags": {
+          "w37.inside.w37-hongmen-tea": false,
+          "w37.side.inners.accepted": true,
+          "w37.inside.w37-hutian-tea": false,
+          "w37.inside.w37-yunbu-tea": true
+        },
+        "counters": {}
+      },
+      "checks": [],
+      "layers": {
+        "collisionBodies": 12,
+        "collisionProxies": 12,
+        "collisionGroundTriangles": 0,
+        "collisionTrimeshTriangles": 144,
+        "collisionBytes": 11225,
+        "visualMeshes": 3,
+        "visualTriangles": 724,
+        "visualBytes": 97596,
+        "navNodes": 15,
+        "navEdges": 22,
+        "audioMusic": "yunti",
+        "audioInterior": "w37.audio.yunbu",
+        "gameplayNodes": 8,
+        "hlodTriangles": 16
+      },
+      "walkIn": {
+        "ticks": 71,
+        "insideAt": 70,
+        "yaw": 2.110822499327602,
+        "fallDelta": 0,
+        "end": {
+          "x": -1591.19,
+          "y": 897.51,
+          "z": -5670.97,
+          "s": 7026.3
+        },
+        "local": {
+          "a": 0,
+          "b": 0.27
+        },
+        "grounded": true,
+        "insideId": "w37-yunbu-tea",
+        "prompt": {
+          "id": "int.w37.yunbu.sign",
+          "kind": "inspect",
+          "label": "云步茶亭 · 木匾",
+          "prompt": "看匾",
+          "available": true,
+          "s": 7026,
+          "radiusM": 4,
+          "distanceM": 0.34
+        },
+        "nearby": [
+          "int.w37.yunbu.sign",
+          "int.w37.yunbu.tea",
+          "int.w37.yunbu.view",
+          "int.w37.yunbu.visit"
+        ],
+        "flags": {
+          "w37.inside.w37-hongmen-tea": false,
+          "w37.side.inners.accepted": true,
+          "w37.inside.w37-hutian-tea": false,
+          "w37.inside.w37-yunbu-tea": true
+        },
+        "trace": [
+          [
+            0,
+            897.51,
+            0,
+            -2.2,
+            0
+          ],
+          [
+            20,
+            897.51,
+            0,
+            -1.56,
+            0
+          ],
+          [
+            40,
+            897.51,
+            0,
+            -0.83,
+            0
+          ],
+          [
+            60,
+            897.51,
+            0,
+            -0.1,
+            0
+          ],
+          [
+            70,
+            897.51,
+            0,
+            0.27,
+            1
+          ]
+        ]
+      },
+      "audioInside": {
+        "interiorId": "w37-yunbu-tea",
+        "soundscape": {
+          "wind": 0.152,
+          "birds": 0.085,
+          "insects": 0.006,
+          "stream": 0.272,
+          "waterfall": 0.304,
+          "market": 0,
+          "temple": 0.16,
+          "rain": 0
+        },
+        "ambienceSummary": "山风 · 林鸟 · 溪流 · 飞瀑"
+      },
+      "wall": {
+        "trials": [
+          {
+            "bT": 0.95,
+            "side": 1,
+            "startA": 0,
+            "maxAbsA": 1.44,
+            "afterA": 1.44,
+            "insideAlways": true,
+            "minB": 0.95,
+            "maxB": 0.95
+          }
+        ],
+        "best": {
+          "bT": 0.95,
+          "side": 1,
+          "startA": 0,
+          "maxAbsA": 1.44,
+          "afterA": 1.44,
+          "insideAlways": true,
+          "minB": 0.95,
+          "maxB": 0.95
+        },
+        "maxAbsA": 1.44,
+        "maxB": 3.4,
+        "minB": 0.95,
+        "aMax": 1.86,
+        "bMax": 5.26,
+        "insideId": "w37-yunbu-tea",
+        "insideAfterSide": true,
+        "afterBack": {
+          "a": 1.4417169955156917,
+          "b": 3.3997175690646504,
+          "y": 897.5500000000001,
+          "grounded": true
+        },
+        "fallDelta": 0,
+        "grounded": true
+      },
+      "walkOut": {
+        "ticks": 34,
+        "outAt": 33,
+        "out": {
+          "x": -1591.21,
+          "y": 897.53,
+          "z": -5670.95
+        },
+        "fallDelta": 0,
+        "grounded": true,
+        "insideId": null,
+        "prompt": null,
+        "flags": {
+          "w37.inside.w37-hongmen-tea": false,
+          "w37.inside.w37-hutian-tea": false,
+          "w37.inside.w37-yunbu-tea": false
+        }
+      },
+      "unload": {
+        "unloaded": true,
+        "phase": "idle",
+        "distanceM": 30.85,
+        "layers": {
+          "visual": false,
+          "collision": false,
+          "navigation": false,
+          "gameplay": false,
+          "audio": false,
+          "hlod": false
+        },
+        "loaded": []
+      },
+      "timingMs": 43009
+    },
+    "w37-tianjie-inn": {
+      "id": "w37-tianjie-inn",
+      "hostS": 8849.662,
+      "floorY": 1457.52,
+      "steps": [],
+      "interactions": {
+        "used": [
+          {
+            "prompt": "int.w37.tianjie.lantern",
+            "available": true,
+            "ok": true,
+            "reason": null,
+            "codex": 1,
+            "inv": 0,
+            "quest": "\"active\":1"
+          },
+          {
+            "prompt": "int.w37.tianjie.rest",
+            "available": true,
+            "ok": true,
+            "reason": null,
+            "codex": 1,
+            "inv": 1,
+            "quest": "\"active\":1"
+          },
+          {
+            "prompt": "int.w37.tianjie.sign",
+            "available": true,
+            "ok": true,
+            "reason": null,
+            "codex": 1,
+            "inv": 0,
+            "quest": "\"active\":1"
+          },
+          {
+            "prompt": "int.w37.tianjie.visit",
+            "available": true,
+            "ok": true,
+            "reason": null,
+            "codex": 0,
+            "inv": 0,
+            "quest": "\"active\":1"
+          }
+        ],
+        "codexCount": 12,
+        "w37codex": 11,
+        "items": {
+          "item.w37.tea_hongmen": 1,
+          "item.w37.tea_hutian": 1,
+          "item.w37.tea_yunbu": 1,
+          "item.w37.inn_note": 1
+        },
+        "quest": {
+          "status": "active",
+          "stage": 1,
+          "objectives": {
+            "o.w37.inners.take": 1,
+            "o.w37.inners.hongmen": 1,
+            "o.w37.inners.hutian": 1,
+            "o.w37.inners.yunbu": 1,
+            "o.w37.inners.tianjie": 1,
+            "o.w37.inners.yuhuang": 0,
+            "o.w37.inners.turnin": 0
+          }
+        },
+        "flags": {
+          "w37.inside.w37-hongmen-tea": false,
+          "w37.side.inners.accepted": true,
+          "w37.inside.w37-hutian-tea": false,
+          "w37.inside.w37-yunbu-tea": false,
+          "w37.inside.w37-tianjie-inn": true
+        },
+        "counters": {}
+      },
+      "checks": [],
+      "layers": {
+        "collisionBodies": 13,
+        "collisionProxies": 13,
+        "collisionGroundTriangles": 0,
+        "collisionTrimeshTriangles": 156,
+        "collisionBytes": 12163,
+        "visualMeshes": 3,
+        "visualTriangles": 796,
+        "visualBytes": 107120,
+        "navNodes": 15,
+        "navEdges": 22,
+        "audioMusic": "tiandao",
+        "audioInterior": "w37.audio.tianjie",
+        "gameplayNodes": 8,
+        "hlodTriangles": 16
+      },
+      "walkIn": {
+        "ticks": 71,
+        "insideAt": 70,
+        "yaw": -2.5066162494706874,
+        "fallDelta": 0,
+        "end": {
+          "x": -2133.92,
+          "y": 1457.59,
+          "z": -6762.17,
+          "s": 8849.7
+        },
+        "local": {
+          "a": 0,
+          "b": 0.26
+        },
+        "grounded": true,
+        "insideId": "w37-tianjie-inn",
+        "prompt": {
+          "id": "int.w37.tianjie.lantern",
+          "kind": "inspect",
+          "label": "檐下风灯",
+          "prompt": "看灯",
+          "available": true,
+          "s": 8850,
+          "radiusM": 4,
+          "distanceM": 0.34
+        },
+        "nearby": [
+          "int.w37.tianjie.lantern",
+          "int.w37.tianjie.rest",
+          "int.w37.tianjie.sign",
+          "int.w37.tianjie.visit"
+        ],
+        "flags": {
+          "w37.inside.w37-hongmen-tea": false,
+          "w37.side.inners.accepted": true,
+          "w37.inside.w37-hutian-tea": false,
+          "w37.inside.w37-yunbu-tea": false,
+          "w37.inside.w37-tianjie-inn": true
+        },
+        "trace": [
+          [
+            0,
+            1457.56,
+            0,
+            -2.2,
+            0
+          ],
+          [
+            20,
+            1457.56,
+            0,
+            -1.56,
+            0
+          ],
+          [
+            40,
+            1457.59,
+            0,
+            -0.84,
+            0
+          ],
+          [
+            60,
+            1457.59,
+            0,
+            -0.1,
+            0
+          ],
+          [
+            70,
+            1457.59,
+            0,
+            0.26,
+            1
+          ]
+        ]
+      },
+      "audioInside": {
+        "interiorId": "w37-tianjie-inn",
+        "soundscape": {
+          "wind": 0.16,
+          "birds": 0.053,
+          "insects": 0.002,
+          "stream": 0,
+          "waterfall": 0,
+          "market": 0.167,
+          "temple": 0.16,
+          "rain": 0
+        },
+        "ambienceSummary": "山风 · 林鸟 · 街市人声"
+      },
+      "wall": {
+        "trials": [
+          {
+            "bT": 0.95,
+            "side": 1,
+            "startA": 0,
+            "maxAbsA": 0.16,
+            "afterA": 0.16,
+            "insideAlways": true,
+            "minB": 0.95,
+            "maxB": 0.96
+          },
+          {
+            "bT": 0.95,
+            "side": -1,
+            "startA": 0,
+            "maxAbsA": 0.81,
+            "afterA": -0.81,
+            "insideAlways": true,
+            "minB": 0.73,
+            "maxB": 0.95
+          },
+          {
+            "bT": 2.8,
+            "side": 1,
+            "startA": 0,
+            "maxAbsA": 1.45,
+            "afterA": 1.45,
+            "insideAlways": true,
+            "minB": 2.8,
+            "maxB": 3.06
+          }
+        ],
+        "best": {
+          "bT": 2.8,
+          "side": 1,
+          "startA": 0,
+          "maxAbsA": 1.45,
+          "afterA": 1.45,
+          "insideAlways": true,
+          "minB": 2.8,
+          "maxB": 3.06
+        },
+        "maxAbsA": 1.45,
+        "maxB": 3.1,
+        "minB": 3.06,
+        "aMax": 1.86,
+        "bMax": 5.26,
+        "insideId": "w37-tianjie-inn",
+        "insideAfterSide": true,
+        "afterBack": {
+          "a": 1.4438456237894008,
+          "b": 3.104858011432282,
+          "y": 1457.6200000217202,
+          "grounded": true
+        },
+        "fallDelta": 0,
+        "grounded": true
+      },
+      "walkOut": {
+        "ticks": 34,
+        "outAt": 33,
+        "out": {
+          "x": -2133.91,
+          "y": 1457.6,
+          "z": -6762.15
+        },
+        "fallDelta": 0,
+        "grounded": true,
+        "insideId": null,
+        "prompt": {
+          "id": "int.w36.see.tianjie.04",
+          "available": true
+        },
+        "flags": {
+          "w37.inside.w37-hongmen-tea": false,
+          "w37.inside.w37-hutian-tea": false,
+          "w37.inside.w37-yunbu-tea": false,
+          "w37.inside.w37-tianjie-inn": false
+        }
+      },
+      "unload": {
+        "unloaded": true,
+        "phase": "idle",
+        "distanceM": 30.6,
+        "layers": {
+          "visual": false,
+          "collision": false,
+          "navigation": false,
+          "gameplay": false,
+          "audio": false,
+          "hlod": false
+        },
+        "loaded": []
+      },
+      "timingMs": 54056
+    },
+    "w37-yuhuang-hall": {
+      "id": "w37-yuhuang-hall",
+      "hostS": 9594.935,
+      "floorY": 1532.77,
+      "steps": [],
+      "interactions": {
+        "used": [
+          {
+            "prompt": "int.w37.yuhuang.incense",
+            "available": true,
+            "ok": true,
+            "reason": null,
+            "codex": 1,
+            "inv": 1,
+            "quest": "\"active\":1"
+          },
+          {
+            "prompt": "int.w37.yuhuang.lamp",
+            "available": true,
+            "ok": true,
+            "reason": null,
+            "codex": 1,
+            "inv": 0,
+            "quest": "\"active\":1"
+          },
+          {
+            "prompt": "int.w37.yuhuang.sign",
+            "available": true,
+            "ok": true,
+            "reason": null,
+            "codex": 1,
+            "inv": 0,
+            "quest": "\"active\":1"
+          },
+          {
+            "prompt": "int.w37.yuhuang.visit",
+            "available": true,
+            "ok": true,
+            "reason": null,
+            "codex": 0,
+            "inv": 0,
+            "quest": "\"active\":2"
+          },
+          {
+            "prompt": "int.w37.quest.turnin",
+            "available": true,
+            "ok": true,
+            "reason": null,
+            "codex": 1,
+            "inv": 1,
+            "quest": "\"completed\":2"
+          }
+        ],
+        "codexCount": 16,
+        "w37codex": 15,
+        "items": {
+          "item.w37.tea_hongmen": 1,
+          "item.w37.tea_hutian": 1,
+          "item.w37.tea_yunbu": 1,
+          "item.w37.inn_note": 1,
+          "item.w37.yuhuang_fu": 1,
+          "item.w37.visit_rubbing": 1
+        },
+        "quest": {
+          "status": "completed",
+          "stage": 2,
+          "objectives": {
+            "o.w37.inners.take": 1,
+            "o.w37.inners.hongmen": 1,
+            "o.w37.inners.hutian": 1,
+            "o.w37.inners.yunbu": 1,
+            "o.w37.inners.tianjie": 1,
+            "o.w37.inners.yuhuang": 1,
+            "o.w37.inners.turnin": 1
+          }
+        },
+        "flags": {
+          "w37.inside.w37-hongmen-tea": false,
+          "w37.side.inners.accepted": true,
+          "w37.inside.w37-hutian-tea": false,
+          "w37.inside.w37-yunbu-tea": false,
+          "w37.inside.w37-tianjie-inn": false,
+          "w37.inside.w37-yuhuang-hall": true,
+          "w37.side.inners.done": true
+        },
+        "counters": {
+          "w37.side.completions": 1
+        }
+      },
+      "checks": [],
+      "layers": {
+        "collisionBodies": 13,
+        "collisionProxies": 13,
+        "collisionGroundTriangles": 0,
+        "collisionTrimeshTriangles": 156,
+        "collisionBytes": 12214,
+        "visualMeshes": 3,
+        "visualTriangles": 764,
+        "visualBytes": 102908,
+        "navNodes": 15,
+        "navEdges": 22,
+        "audioMusic": "tiandao",
+        "audioInterior": "w37.audio.yuhuang",
+        "gameplayNodes": 9,
+        "hlodTriangles": 16
+      },
+      "walkIn": {
+        "ticks": 71,
+        "insideAt": 70,
+        "yaw": 2.8503109577026997,
+        "fallDelta": 0,
+        "end": {
+          "x": -1903.71,
+          "y": 1532.84,
+          "z": -6946.69,
+          "s": 9594.9
+        },
+        "local": {
+          "a": 0,
+          "b": 0.27
+        },
+        "grounded": true,
+        "insideId": "w37-yuhuang-hall",
+        "prompt": {
+          "id": "int.w37.yuhuang.incense",
+          "kind": "use",
+          "label": "香案 · 三炷清香",
+          "prompt": "敬一炷香",
+          "available": true,
+          "s": 9595,
+          "radiusM": 4,
+          "distanceM": 0.06
+        },
+        "nearby": [
+          "int.w37.quest.turnin",
+          "int.w37.yuhuang.incense",
+          "int.w37.yuhuang.lamp",
+          "int.w37.yuhuang.sign",
+          "int.w37.yuhuang.visit"
+        ],
+        "flags": {
+          "w37.inside.w37-hongmen-tea": false,
+          "w37.side.inners.accepted": true,
+          "w37.inside.w37-hutian-tea": false,
+          "w37.inside.w37-yunbu-tea": false,
+          "w37.inside.w37-tianjie-inn": false,
+          "w37.inside.w37-yuhuang-hall": true
+        },
+        "trace": [
+          [
+            0,
+            1532.83,
+            0,
+            -2.2,
+            0
+          ],
+          [
+            20,
+            1532.83,
+            0,
+            -1.56,
+            0
+          ],
+          [
+            40,
+            1532.84,
+            0,
+            -0.83,
+            0
+          ],
+          [
+            60,
+            1532.84,
+            0,
+            -0.1,
+            0
+          ],
+          [
+            70,
+            1532.84,
+            0,
+            0.27,
+            1
+          ]
+        ]
+      },
+      "audioInside": {
+        "interiorId": "w37-yuhuang-hall",
+        "soundscape": {
+          "wind": 0.26,
+          "birds": 0.008,
+          "insects": 0.001,
+          "stream": 0,
+          "waterfall": 0,
+          "market": 0,
+          "temple": 0.458,
+          "rain": 0.23
+        },
+        "ambienceSummary": "山风 · 林鸟 · 庙宇钟诵 · 雨"
+      },
+      "wall": {
+        "trials": [
+          {
+            "bT": 0.95,
+            "side": 1,
+            "startA": 0,
+            "maxAbsA": 1.44,
+            "afterA": 1.44,
+            "insideAlways": true,
+            "minB": 0.95,
+            "maxB": 0.95
+          }
+        ],
+        "best": {
+          "bT": 0.95,
+          "side": 1,
+          "startA": 0,
+          "maxAbsA": 1.44,
+          "afterA": 1.44,
+          "insideAlways": true,
+          "minB": 0.95,
+          "maxB": 0.95
+        },
+        "maxAbsA": 1.44,
+        "maxB": 1.9,
+        "minB": 0.95,
+        "aMax": 1.86,
+        "bMax": 5.26,
+        "insideId": "w37-yuhuang-hall",
+        "insideAfterSide": true,
+        "afterBack": {
+          "a": 1.4421970236699226,
+          "b": 1.8970192465237388,
+          "y": 1532.87,
+          "grounded": true
+        },
+        "fallDelta": 0,
+        "grounded": true
+      },
+      "walkOut": {
+        "ticks": 34,
+        "outAt": 33,
+        "out": {
+          "x": -1903.72,
+          "y": 1532.85,
+          "z": -6946.66
+        },
+        "fallDelta": 0,
+        "grounded": true,
+        "insideId": null,
+        "prompt": null,
+        "flags": {
+          "w37.inside.w37-hongmen-tea": false,
+          "w37.inside.w37-hutian-tea": false,
+          "w37.inside.w37-yunbu-tea": false,
+          "w37.inside.w37-tianjie-inn": false,
+          "w37.inside.w37-yuhuang-hall": false
+        }
+      },
+      "unload": {
+        "unloaded": true,
+        "phase": "idle",
+        "distanceM": 32.58,
+        "layers": {
+          "visual": false,
+          "collision": false,
+          "navigation": false,
+          "gameplay": false,
+          "audio": false,
+          "hlod": false
+        },
+        "loaded": []
+      },
+      "timingMs": 66423
+    },
+    "w37-tangmoya-study": {
+      "id": "w37-tangmoya-study",
+      "hostS": 9342.978,
+      "floorY": 1490.57,
+      "steps": [],
+      "interactions": {
+        "used": [
+          {
+            "prompt": "int.w37.tangmoya.rub",
+            "available": true,
+            "ok": true,
+            "reason": null,
+            "codex": 1,
+            "inv": 1,
+            "quest": "\"completed\":2"
+          },
+          {
+            "prompt": "int.w37.tangmoya.sign",
+            "available": true,
+            "ok": true,
+            "reason": null,
+            "codex": 1,
+            "inv": 0,
+            "quest": "\"completed\":2"
+          },
+          {
+            "prompt": "int.w37.tangmoya.stack",
+            "available": true,
+            "ok": true,
+            "reason": null,
+            "codex": 1,
+            "inv": 0,
+            "quest": "\"completed\":2"
+          }
+        ],
+        "codexCount": 19,
+        "w37codex": 18,
+        "items": {
+          "item.w37.tea_hongmen": 1,
+          "item.w37.tea_hutian": 1,
+          "item.w37.tea_yunbu": 1,
+          "item.w37.inn_note": 1,
+          "item.w37.yuhuang_fu": 1,
+          "item.w37.visit_rubbing": 1,
+          "item.w37.rubbing": 1
+        },
+        "quest": {
+          "status": "completed",
+          "stage": 2,
+          "objectives": {
+            "o.w37.inners.take": 1,
+            "o.w37.inners.hongmen": 1,
+            "o.w37.inners.hutian": 1,
+            "o.w37.inners.yunbu": 1,
+            "o.w37.inners.tianjie": 1,
+            "o.w37.inners.yuhuang": 1,
+            "o.w37.inners.turnin": 1
+          }
+        },
+        "flags": {
+          "w37.inside.w37-hongmen-tea": false,
+          "w37.side.inners.accepted": true,
+          "w37.inside.w37-hutian-tea": false,
+          "w37.inside.w37-yunbu-tea": false,
+          "w37.inside.w37-tianjie-inn": false,
+          "w37.inside.w37-yuhuang-hall": false,
+          "w37.side.inners.done": true,
+          "w37.inside.w37-tangmoya-study": true
+        },
+        "counters": {
+          "w37.side.completions": 1
+        }
+      },
+      "checks": [],
+      "layers": {
+        "collisionBodies": 12,
+        "collisionProxies": 12,
+        "collisionGroundTriangles": 0,
+        "collisionTrimeshTriangles": 144,
+        "collisionBytes": 11560,
+        "visualMeshes": 3,
+        "visualTriangles": 762,
+        "visualBytes": 102652,
+        "navNodes": 15,
+        "navEdges": 22,
+        "audioMusic": "tiandao",
+        "audioInterior": "w37.audio.tangmoya",
+        "gameplayNodes": 7,
+        "hlodTriangles": 16
+      },
+      "walkIn": {
+        "ticks": 77,
+        "insideAt": 76,
+        "yaw": 1.3301443736749246,
+        "fallDelta": 0,
+        "end": {
+          "x": -1887.07,
+          "y": 1490.63,
+          "z": -6790.04,
+          "s": 9343.9
+        },
+        "local": {
+          "a": -0.13,
+          "b": 0.29
+        },
+        "grounded": true,
+        "insideId": "w37-tangmoya-study",
+        "prompt": {
+          "id": "int.w37.tangmoya.rub",
+          "kind": "use",
+          "label": "拓印案 · 棕刷与宣纸",
+          "prompt": "试拓一张",
+          "available": true,
+          "s": 9343,
+          "radiusM": 4,
+          "distanceM": 0.87
+        },
+        "nearby": [
+          "int.w37.tangmoya.rub",
+          "int.w37.tangmoya.sign",
+          "int.w37.tangmoya.stack"
+        ],
+        "flags": {
+          "w37.inside.w37-hongmen-tea": false,
+          "w37.side.inners.accepted": true,
+          "w37.inside.w37-hutian-tea": false,
+          "w37.inside.w37-yunbu-tea": false,
+          "w37.inside.w37-tianjie-inn": false,
+          "w37.inside.w37-yuhuang-hall": false,
+          "w37.side.inners.done": true,
+          "w37.inside.w37-tangmoya-study": true
+        },
+        "trace": [
+          [
+            0,
+            1490.63,
+            0.89,
+            -2.2,
+            0
+          ],
+          [
+            20,
+            1490.63,
+            0.65,
+            -1.61,
+            0
+          ],
+          [
+            40,
+            1490.63,
+            0.37,
+            -0.93,
+            0
+          ],
+          [
+            60,
+            1490.63,
+            0.1,
+            -0.25,
+            0
+          ],
+          [
+            76,
+            1490.63,
+            -0.13,
+            0.29,
+            1
+          ]
+        ]
+      },
+      "audioInside": {
+        "interiorId": "w37-tangmoya-study",
+        "soundscape": {
+          "wind": 0.26,
+          "birds": 0.008,
+          "insects": 0.001,
+          "stream": 0,
+          "waterfall": 0,
+          "market": 0,
+          "temple": 0.344,
+          "rain": 0.23
+        },
+        "ambienceSummary": "山风 · 林鸟 · 庙宇钟诵 · 雨"
+      },
+      "wall": {
+        "trials": [
+          {
+            "bT": 0.95,
+            "side": 1,
+            "startA": 0,
+            "maxAbsA": 1.44,
+            "afterA": 1.44,
+            "insideAlways": true,
+            "minB": 0.95,
+            "maxB": 0.95
+          }
+        ],
+        "best": {
+          "bT": 0.95,
+          "side": 1,
+          "startA": 0,
+          "maxAbsA": 1.44,
+          "afterA": 1.44,
+          "insideAlways": true,
+          "minB": 0.95,
+          "maxB": 0.95
+        },
+        "maxAbsA": 1.44,
+        "maxB": 1.79,
+        "minB": 0.95,
+        "aMax": 1.86,
+        "bMax": 5.26,
+        "insideId": "w37-tangmoya-study",
+        "insideAfterSide": true,
+        "afterBack": {
+          "a": 1.4422222575917298,
+          "b": 1.7865302227154207,
+          "y": 1490.6699999999998,
+          "grounded": true
+        },
+        "fallDelta": 0,
+        "grounded": true
+      },
+      "walkOut": {
+        "ticks": 34,
+        "outAt": 33,
+        "out": {
+          "x": -1887.14,
+          "y": 1490.65,
+          "z": -6790.15
+        },
+        "fallDelta": 0,
+        "grounded": true,
+        "insideId": null,
+        "prompt": null,
+        "flags": {
+          "w37.inside.w37-hongmen-tea": false,
+          "w37.inside.w37-hutian-tea": false,
+          "w37.inside.w37-yunbu-tea": false,
+          "w37.inside.w37-tianjie-inn": false,
+          "w37.inside.w37-yuhuang-hall": false,
+          "w37.inside.w37-tangmoya-study": false
+        }
+      },
+      "unload": {
+        "unloaded": true,
+        "phase": "idle",
+        "distanceM": 28.26,
+        "layers": {
+          "visual": false,
+          "collision": false,
+          "navigation": false,
+          "gameplay": false,
+          "audio": false,
+          "hlod": false
+        },
+        "loaded": []
+      },
+      "timingMs": 78542
+    }
+  },
+  "screenshots": [
+    "evidence/pano-w37/shots/w37-hongmen-approach.png",
+    "evidence/pano-w37/shots/w37-hongmen-inside.png",
+    "evidence/pano-w37/shots/w37-hongmen-door.png",
+    "evidence/pano-w37/shots/w37-hutian-approach.png",
+    "evidence/pano-w37/shots/w37-hutian-inside.png",
+    "evidence/pano-w37/shots/w37-hutian-door.png",
+    "evidence/pano-w37/shots/w37-yunbu-approach.png",
+    "evidence/pano-w37/shots/w37-yunbu-inside.png",
+    "evidence/pano-w37/shots/w37-yunbu-door.png",
+    "evidence/pano-w37/shots/w37-tianjie-approach.png",
+    "evidence/pano-w37/shots/w37-tianjie-inside.png",
+    "evidence/pano-w37/shots/w37-tianjie-door.png",
+    "evidence/pano-w37/shots/w37-yuhuang-approach.png",
+    "evidence/pano-w37/shots/w37-yuhuang-inside.png",
+    "evidence/pano-w37/shots/w37-yuhuang-door.png",
+    "evidence/pano-w37/shots/w37-tangmoya-approach.png",
+    "evidence/pano-w37/shots/w37-tangmoya-inside.png",
+    "evidence/pano-w37/shots/w37-tangmoya-door.png"
+  ],
+  "quest": {
+    "q": {
+      "status": "completed",
+      "stage": 2,
+      "objectives": {
+        "o.w37.inners.take": 1,
+        "o.w37.inners.hongmen": 1,
+        "o.w37.inners.hutian": 1,
+        "o.w37.inners.yunbu": 1,
+        "o.w37.inners.tianjie": 1,
+        "o.w37.inners.yuhuang": 1,
+        "o.w37.inners.turnin": 1
+      }
+    },
+    "items": [
+      "item.w37.tea_hongmen",
+      "item.w37.tea_hutian",
+      "item.w37.tea_yunbu",
+      "item.w37.inn_note",
+      "item.w37.yuhuang_fu",
+      "item.w37.visit_rubbing",
+      "item.w37.rubbing"
+    ],
+    "codex": [
+      "codex.w37.tea",
+      "codex.w37.hongmen",
+      "codex.w37.hutian",
+      "codex.w37.hutian_spring",
+      "codex.w37.hutian_tea",
+      "codex.w37.yunbu",
+      "codex.w37.yunbu_spring",
+      "codex.w37.yunbu_view",
+      "codex.w37.tianjie_lantern",
+      "codex.w37.tianjie_rest",
+      "codex.w37.tianjie",
+      "codex.w37.yuhuang_altar",
+      "codex.w37.yuhuang_lamp",
+      "codex.w37.yuhuang",
+      "codex.w37.quest",
+      "codex.w37.tangmoya_rub",
+      "codex.w37.tangmoya",
+      "codex.w37.tangmoya_stack"
+    ],
+    "flags": {
+      "w37.inside.w37-hongmen-tea": false,
+      "w37.side.inners.accepted": true,
+      "w37.inside.w37-hutian-tea": false,
+      "w37.inside.w37-yunbu-tea": false,
+      "w37.inside.w37-tianjie-inn": false,
+      "w37.inside.w37-yuhuang-hall": false,
+      "w37.side.inners.done": true,
+      "w37.inside.w37-tangmoya-study": false
+    }
+  },
+  "passed": 180,
+  "failed": 0,
+  "durationMs": 78545,
+  "consoleErrors": [],
+  "pageErrors": []
+}

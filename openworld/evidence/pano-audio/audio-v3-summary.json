@@ -1,0 +1,245 @@
+{
+  "schemaVersion": "pano-audio-v3-summary-1",
+  "task": "task-116 — audio-v3 去嗡降噪（background noise / hum fix）",
+  "generatedAt": "2026-12-20 19:55",
+  "trigger": "用户反馈：「背景声有杂音，嗡嗡响。」",
+  "diagnosis": {
+    "defaultStart": "full s=0 岱庙坊: soundscape temple 0.80 + wind 0.262 + birds 0.236; music 岱庙晨钟",
+    "culprits": [
+      "temple: 持续 73Hz D2+A2 低弦 drone + choir(D3/A3/D4) + 48Hz gong; <120Hz 12.9%, 73Hz peak 32dB",
+      "music: 六首都有 D2/A2 低弦 + add_pad/add_bass (98–175Hz); <120Hz 总 50.4%",
+      "wind: 90–900Hz pink noise; <120Hz 14.6%; rms .11 (highest); highpass 90Hz 过低",
+      "waterfall <120Hz 42.7%; market 19.3%; rain 5.4%",
+      "ambience 112 kbps / music 128 kbps (低码率对噪声层不利)"
+    ],
+    "ruledOut": "无 click（>8×rms 0 次）、DC≈0、loop seam 0–0.001、peak≤0.9 → 非爆音/削波/接缝",
+    "method": "ffmpeg decode mono 44.1k f32 → mean 65536-pt Hann PSD; low120 = energy share 20–120 Hz; lowPeak = strongest 20–300 Hz narrow peak prominence vs local median"
+  },
+  "changes": {
+    "masterEq": "synthlib.tame_low_end(): zero-phase high-pass + low-shelf",
+    "music": "finish(): highpass 78 Hz + low-shelf −8 dB @220Hz then renormalize; daimiao D2 0.16→0.05, A2 0.10→0.03; 128→160 kbps",
+    "temple": "removed D2/A2 drone + 48Hz gong; choir D4/A4/D5 quieter; bells kept; airy room tone; tame hp120/−6@260; rms .06→.05; 192 kbps",
+    "wind": "body highpass 90→170Hz; air +; whistle −; tame hp160/−6@320; rms .11→.075",
+    "waterfall": "low band high 45→130 & .9→.4; tame hp100/−6@240; rms .115→.09",
+    "market": "bed highpass 70→150, .13→.07; tame hp110/−4@240; rms .07→.055",
+    "rain": "body high 260→320; low rumble .05→.02; tame hp130/−4@280; rms .085→.07",
+    "stream": "tame hp100/−4@260; rms .075→.065",
+    "audioBitrates": {
+      "musicKbps": 160,
+      "ambienceKbps": 192,
+      "before": {
+        "music": 128,
+        "ambience": 112
+      }
+    },
+    "untouched": [
+      "src/audio/soundscape.ts (weights/semantics)",
+      "src/audio/autoGuide.ts",
+      "src/game/app.ts",
+      "guide TTS",
+      "world data",
+      "all audio layer ids/loopSec"
+    ]
+  },
+  "results": {
+    "musicLow120Pct": {
+      "before": 50.4,
+      "after": 10.4
+    },
+    "ambienceLow120Pct": {
+      "before": 96.1,
+      "after": 3.6
+    },
+    "templeLow120Pct": {
+      "before": 12.9,
+      "after": 1.2
+    },
+    "windLow120Pct": {
+      "before": 14.6,
+      "after": 0.2
+    },
+    "waterfallLow120Pct": {
+      "before": 42.7,
+      "after": 0.6
+    },
+    "rmsDb": {
+      "wind": [
+        -17.5,
+        -20.7
+      ],
+      "temple": [
+        -24.4,
+        -26.1
+      ],
+      "waterfall": [
+        -19.3,
+        -21.2
+      ],
+      "market": [
+        -23.5,
+        -25.4
+      ],
+      "rain": [
+        -22.1,
+        -23.4
+      ],
+      "stream": [
+        -22.9,
+        -24
+      ]
+    },
+    "totalAudioBytes": 25729333,
+    "totalAudioMB": 24.54,
+    "musicBytes": 7428179,
+    "ambienceBytes": 4987922,
+    "guideBytes": 13313232,
+    "thresholds": {
+      "musicLow120PctMax": 5,
+      "ambienceLow120PctMax": 2,
+      "peakMax": 0.95
+    },
+    "auditOk": true
+  },
+  "assets": {
+    "audioManifestSha256": "4786d3958d858128f2607d20d6e998440e31e2573b0197cbae8e92d90509c476",
+    "musicManifestSha256": "2bd86688859db14f4fdeec76267fc5f20b3637dbb112d36014f282c8206b53d9",
+    "ambienceManifestSha256": "98231615ee044a1f7e40c9ae1fe7117d6949be0886cc79366f06784ee8453e81",
+    "audioRevision": "audio-v3",
+    "musicTracks": [
+      {
+        "id": "daimiao",
+        "bytes": 1067363,
+        "sha256": "8eea5c0903a472d80a5ef293cff56c7c6818b54c21511b14fa24dddd49a3c9a2",
+        "rms": 0.098,
+        "loopSec": 53.333
+      },
+      {
+        "id": "hongmen",
+        "bytes": 1200588,
+        "sha256": "ceecb34687c572aa9b2fdd027248fec22ee833af58fed448c6dc10e9aedb7026",
+        "rms": 0.108,
+        "loopSec": 60
+      },
+      {
+        "id": "shandao",
+        "bytes": 1371951,
+        "sha256": "fa8d5747ed740ee3997aa1d08bfab9b361267a8e593887b0c7b18fe99607a43c",
+        "rms": 0.096,
+        "loopSec": 68.571
+      },
+      {
+        "id": "yunti",
+        "bytes": 1152522,
+        "sha256": "270f089739886975572f47d0cc05e88f7db916f150d4bce08e3b6a011cac5293",
+        "rms": 0.12,
+        "loopSec": 57.6
+      },
+      {
+        "id": "tiandao",
+        "bytes": 1263804,
+        "sha256": "1ac6d2e120726ee4e4ef0b7d90635cf04fe4a48c94c89b4bc777e52090c25aa3",
+        "rms": 0.096,
+        "loopSec": 63.158
+      },
+      {
+        "id": "riguan",
+        "bytes": 1371951,
+        "sha256": "49d9bf44bd9020b64d248f8896db0ca6001f4ce08e9a97f36e36a19f4c87c4e9",
+        "rms": 0.115,
+        "loopSec": 68.571
+      }
+    ],
+    "ambienceLayers": [
+      {
+        "id": "wind",
+        "bytes": 709067,
+        "sha256": "9a1e607cf1fd01de898f344f97dbd2c47b9c5bf804746acdcda5d8293bd6b0ea",
+        "rms": 0.075,
+        "loopSec": 29.5
+      },
+      {
+        "id": "birds",
+        "bytes": 672705,
+        "sha256": "a49eb962d36770e6ebafb3af423330ca5008bf7867b16732166f9d98827b4043",
+        "rms": 0.045,
+        "loopSec": 28
+      },
+      {
+        "id": "insects",
+        "bytes": 685244,
+        "sha256": "bb7d5e4f51f54a5693dc14236a00c2778f46c4f5692a88964c165d67bbbd84d3",
+        "rms": 0.05,
+        "loopSec": 28.5
+      },
+      {
+        "id": "stream",
+        "bytes": 500297,
+        "sha256": "40556240f6b4e46a1f4136fe7a88739827fd0257104c0a25f0744f0ca220f23f",
+        "rms": 0.065,
+        "loopSec": 20.8
+      },
+      {
+        "id": "waterfall",
+        "bytes": 485877,
+        "sha256": "3fe6f5259209bc1f718d0fafea77a124b097ce667e037e2bf45f6d2f68e6beb7",
+        "rms": 0.09,
+        "loopSec": 20.2
+      },
+      {
+        "id": "market",
+        "bytes": 672705,
+        "sha256": "0fe6579802574f2c2c74b126342abd24c0a06a617d8620d2eddf05f8aa149e85",
+        "rms": 0.055,
+        "loopSec": 28
+      },
+      {
+        "id": "temple",
+        "bytes": 720979,
+        "sha256": "6b8091c9d5b70ffa99f362521c1025cc7aea7c30d10f2d427b8c800e834ca31d",
+        "rms": 0.05,
+        "loopSec": 30
+      },
+      {
+        "id": "rain",
+        "bytes": 541048,
+        "sha256": "4aee82186d4fec8b304614b720f14d87fa5c8a8ee0bc96dd31848c324d1165dd",
+        "rms": 0.07,
+        "loopSec": 22.5
+      }
+    ]
+  },
+  "tests": {
+    "auditLowEnd": "python scripts/audio/audit_low_end.py → ok=true (evidence/pano-audio/audio-noise-audit.json)",
+    "buildAudioManifest": "OK: 6 music + 8 ambience + 26 stations + 28 POIs, 24.54 MB",
+    "auditAudioAssets": "ok=true (evidence/pano-audio/audio-assets-qa.json)",
+    "unit": "npm run test:unit → 991 tests / 989 pass / 2 skipped / 0 fail (current repo; panoramaAudio 16 pass)",
+    "audioExperienceE2e": "44/44 PASS (rerun on audio-v3 assets)",
+    "audioAutoguideE2e": "39/39 PASS (rerun on audio-v3 assets)",
+    "tsc": "not changed by audio-v3; tsc was 0 at last run on current app",
+    "e2eNotRerun": "c-slice / d-mainline not rerun after audio-v3 (no TS semantics changed; full gate to be run by lead/gate-rebind)"
+  },
+  "evidence": {
+    "doc": "docs/plans/PANORAMA-AUDIO.md §14",
+    "noiseAudit": "evidence/pano-audio/audio-noise-audit.json",
+    "assetsQa": "evidence/pano-audio/audio-assets-qa.json",
+    "audioE2e": "evidence/pano-audio/audio-experience-e2e.json",
+    "autoguideE2e": "evidence/pano-audio/audio-autoguide-e2e.json",
+    "scripts": [
+      "scripts/audio/synthlib.py",
+      "scripts/audio/taishan_music.py",
+      "scripts/audio/taishan_soundscape.py",
+      "scripts/audio/audit_low_end.py",
+      "scripts/audio/build_audio_manifest.py"
+    ]
+  },
+  "app": {
+    "note": "audio-v3 did not touch app.ts; app hash changed by other agents during audio-v3 (19:53:46 → 0D7220…), not measured as part of this fix"
+  },
+  "boundaries": [
+    "Quantitative spectral QA only — no human listening available in this environment; user should confirm by ear.",
+    "temple 73 Hz now only a decaying bell 0.5× partial (steady −0.49), low band 1.2% — not a sustained drone.",
+    "soundscape mix weights unchanged by design (tests preserved); if user still wants quieter ambience, next step is volume/mix weight not asset.",
+    "music low band is cleaner/thinner (EQ); target RMS preserved so loudness stays similar."
+  ],
+  "gate": "audio-v3 task-116; no gate rebind per lead; await unified gate later"
+}

@@ -1,0 +1,37 @@
+{
+  "schemaVersion": "b2-q05-g1b-classify-2",
+  "task": "task-47",
+  "worldContentHash": "3671fb4bea54fc51",
+  "method": "analytic vertical-line triangle scan over expandRampGrid (same as B2-residual-disposition §2.1) + Node Havok re-run of the Q-05 stairs raycast to read hit.triangleIndex for all QA stairs hits; fold = hitQuadI - ownQuadI >= 2",
+  "analyticBefore": {
+    "stairsHits": 328,
+    "local": 174,
+    "fold": 154,
+    "foldClusters": {
+      "8354.25-8356.25": 11,
+      "8588.5-8595": 80,
+      "8606-8607.5": 6,
+      "8681.75-8682.5": 4,
+      "8858.75-8872": 44,
+      "8884.75-8886.5": 9
+    }
+  },
+  "analyticAfter": {
+    "stairsHits": 52,
+    "local": 52,
+    "fold": 0
+  },
+  "havokAfter": {
+    "hits": 53,
+    "local": 53,
+    "fold": 0,
+    "byCell": {
+      "stairs-10": {
+        "hits": 53,
+        "fold": 0,
+        "local": 53
+      }
+    }
+  },
+  "note": "QA Q-05 stairs hits 53 (was 331); Node Havok re-run returns 53 hits, all quadDist<=1, fold 0 (stairs-10 53, stairs-05 0). QA classes: sameStation 3 + localFold 50. Street 109 / full 322 unchanged."
+}

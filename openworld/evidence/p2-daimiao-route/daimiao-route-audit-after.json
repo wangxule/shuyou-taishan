@@ -1,0 +1,442 @@
+{
+  "schemaVersion": "p2-daimiao-route-audit-1",
+  "generatedAt": "2026-12-20T05:20:11.423Z",
+  "sources": {
+    "profileSha256_16": "a8bd698a5d8846c7",
+    "profile": "public/data/generated/full-profile.json",
+    "lod0": "public/data/landmarks/daimiao/lod0.glb",
+    "collision": "public/data/landmarks/daimiao/collision.json"
+  },
+  "route": {
+    "sMax": 9903.323787918433,
+    "auditedSM": 300,
+    "rows": 269
+  },
+  "structureOverlap": {
+    "definition": "route centreline point (x,y,z) inside structure node world AABB (y includes 154..178 range)",
+    "nodes": {
+      "Corridors_环廊": {
+        "rows": 135,
+        "sRanges": [
+          [
+            0,
+            147.8
+          ]
+        ]
+      },
+      "Structure_CityWall": {
+        "rows": 256,
+        "sRanges": [
+          [
+            0,
+            285.2
+          ]
+        ]
+      },
+      "Structure_厚载门_望岳阁": {
+        "rows": 26,
+        "sRanges": [
+          [
+            212.5,
+            240.9
+          ]
+        ]
+      },
+      "Structure_后寝宫": {
+        "rows": 45,
+        "sRanges": [
+          [
+            116.1,
+            166
+          ]
+        ]
+      },
+      "Structure_后花园_金阙铁塔": {
+        "rows": 28,
+        "sRanges": [
+          [
+            176.2,
+            206.9
+          ]
+        ]
+      },
+      "Structure_天贶殿_Exterior": {
+        "rows": 84,
+        "sRanges": [
+          [
+            9,
+            100.2
+          ]
+        ]
+      }
+    }
+  },
+  "obstacleRaster": {
+    "cellM": 2,
+    "blockedRawCells": 6500,
+    "blockedRowsRows": 130,
+    "blockedRowsRanges": [
+      [
+        15,
+        25
+      ],
+      [
+        34.3,
+        42.3
+      ],
+      [
+        48,
+        58.2
+      ],
+      [
+        66.1,
+        74.1
+      ],
+      [
+        82,
+        90
+      ],
+      [
+        95.7,
+        107
+      ],
+      [
+        111.6,
+        164.8
+      ],
+      [
+        212.5,
+        237.5
+      ],
+      [
+        239.8,
+        242
+      ]
+    ],
+    "routeCarveRadiusM": 3,
+    "carveCells": 283
+  },
+  "collisionDoc": {
+    "proxies": 298,
+    "obstacleBoxes": 292,
+    "walls": 5,
+    "groundTop": 153.97,
+    "note": [
+      "Standalone landmark courtyard collision for 岱庙 P1 (not a world.v2 cell).",
+      "Ground slab + CityWall boundary + 2 m raster structure obstacles (greedy merged boxes).",
+      "Full-route corridor carved (<= 3 m) so the existing route ramp collision stays walkable.",
+      "ESTIMATED playability proxy only: not surveyed, not validated against every building."
+    ]
+  },
+  "nodeBoxes": [
+    {
+      "name": "Corridors_环廊",
+      "tris": 7678,
+      "min": [
+        -48.29,
+        154,
+        -117.9
+      ],
+      "max": [
+        37.52,
+        158.12,
+        35.41
+      ]
+    },
+    {
+      "name": "Ground_岱庙",
+      "tris": 146,
+      "min": [
+        -142.84,
+        153.98,
+        -216.08
+      ],
+      "max": [
+        157.95,
+        154.09,
+        335.68
+      ]
+    },
+    {
+      "name": "Interior_天贶殿",
+      "tris": 14134,
+      "min": [
+        -32.61,
+        156.64,
+        -91.2
+      ],
+      "max": [
+        12.41,
+        164.57,
+        -68.73
+      ]
+    },
+    {
+      "name": "Props_碑刻香炉石狮",
+      "tris": 1800,
+      "min": [
+        -45.77,
+        154,
+        -111.95
+      ],
+      "max": [
+        67.95,
+        159.16,
+        142.43
+      ]
+    },
+    {
+      "name": "Structure_CityWall",
+      "tris": 9812,
+      "min": [
+        -141.72,
+        154,
+        -214.96
+      ],
+      "max": [
+        141.72,
+        163.6,
+        214.96
+      ]
+    },
+    {
+      "name": "Structure_东御座",
+      "tris": 19392,
+      "min": [
+        31.92,
+        154,
+        -164.2
+      ],
+      "max": [
+        90.03,
+        161.21,
+        -99.7
+      ]
+    },
+    {
+      "name": "Structure_仁安门",
+      "tris": 11852,
+      "min": [
+        -11.91,
+        154,
+        25.39
+      ],
+      "max": [
+        20.91,
+        166.2,
+        47.72
+      ]
+    },
+    {
+      "name": "Structure_厚载门_望岳阁",
+      "tris": 13090,
+      "min": [
+        -36.47,
+        154,
+        -203.67
+      ],
+      "max": [
+        -12.14,
+        171.1,
+        -181.07
+      ]
+    },
+    {
+      "name": "Structure_后寝宫",
+      "tris": 25770,
+      "min": [
+        -45.77,
+        154,
+        -136.95
+      ],
+      "max": [
+        13.81,
+        166.9,
+        -113.6
+      ]
+    },
+    {
+      "name": "Structure_后花园_金阙铁塔",
+      "tris": 2578,
+      "min": [
+        -61.42,
+        153.65,
+        -177.3
+      ],
+      "max": [
+        32.82,
+        162.15,
+        -145.56
+      ]
+    },
+    {
+      "name": "Structure_唐槐院",
+      "tris": 13909,
+      "min": [
+        -91.55,
+        153.56,
+        70.13
+      ],
+      "max": [
+        -24.76,
+        162.67,
+        141.59
+      ]
+    },
+    {
+      "name": "Structure_天贶殿_Exterior",
+      "tris": 40708,
+      "min": [
+        -38.01,
+        153.76,
+        -102.61
+      ],
+      "max": [
+        27.17,
+        178.2,
+        -12.35
+      ]
+    },
+    {
+      "name": "Structure_岱庙坊",
+      "tris": 2404,
+      "min": [
+        22.59,
+        154,
+        222.68
+      ],
+      "max": [
+        34.56,
+        167.07,
+        229.72
+      ]
+    },
+    {
+      "name": "Structure_正阳门_五凤楼",
+      "tris": 13398,
+      "min": [
+        -0.76,
+        154,
+        179.44
+      ],
+      "max": [
+        49.37,
+        174.2,
+        205.3
+      ]
+    },
+    {
+      "name": "Structure_汉柏院",
+      "tris": 16268,
+      "min": [
+        49.33,
+        153.64,
+        52.33
+      ],
+      "max": [
+        116.12,
+        165.32,
+        125.04
+      ]
+    },
+    {
+      "name": "Structure_角楼",
+      "tris": 15536,
+      "min": [
+        -138.99,
+        162.2,
+        -212.23
+      ],
+      "max": [
+        138.99,
+        175.3,
+        212.23
+      ]
+    },
+    {
+      "name": "Structure_遥参亭",
+      "tris": 36954,
+      "min": [
+        4.67,
+        154,
+        242.17
+      ],
+      "max": [
+        65.89,
+        167.1,
+        320.5
+      ]
+    },
+    {
+      "name": "Structure_配天门",
+      "tris": 11716,
+      "min": [
+        -4.35,
+        154,
+        85.63
+      ],
+      "max": [
+        28.49,
+        166.3,
+        107.64
+      ]
+    },
+    {
+      "name": "Structure_雨花道院",
+      "tris": 18264,
+      "min": [
+        -118.88,
+        153.77,
+        -144.4
+      ],
+      "max": [
+        -66.98,
+        163.53,
+        -82.63
+      ]
+    },
+    {
+      "name": "Vegetation_古柏古槐",
+      "tris": 191672,
+      "min": [
+        -105.22,
+        153.75,
+        -183.29
+      ],
+      "max": [
+        128.53,
+        166.64,
+        200.55
+      ]
+    }
+  ],
+  "summary": {
+    "structuresWithOverlap": 6,
+    "topByRows": [
+      [
+        "Structure_CityWall",
+        256
+      ],
+      [
+        "Corridors_环廊",
+        135
+      ],
+      [
+        "Structure_天贶殿_Exterior",
+        84
+      ],
+      [
+        "Structure_后寝宫",
+        45
+      ],
+      [
+        "Structure_后花园_金阙铁塔",
+        28
+      ],
+      [
+        "Structure_厚载门_望岳阁",
+        26
+      ]
+    ]
+  }
+}

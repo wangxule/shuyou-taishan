@@ -1,0 +1,326 @@
+{
+  "schemaVersion": "c-map-keybinds-integration-1",
+  "task": "task-73",
+  "title": "C route map UI + keybind remapping (map UI + settings-persisted keybinds)",
+  "generatedAt": "2026-12-22T11:55:18.677Z",
+  "appTsSha256": "b1f8af930114bc6b3b0331a4595c7a669e8ef93a1cee0256f0c82fe303924f76",
+  "summary": {
+    "unit": "1138/1146",
+    "e2e": "309/309",
+    "b1Gate": "PASS 29/29",
+    "checkE2e": "PASS",
+    "build": "exit 0",
+    "typecheck": "exit 0"
+  },
+  "counts": {
+    "unit": {
+      "tests": 1146,
+      "pass": 1138,
+      "fail": 0,
+      "prior": 537,
+      "added": 17,
+      "log": "evidence/c-map-keybinds-unit.log"
+    },
+    "e2e": {
+      "total": 309,
+      "pass": 309,
+      "fail": 0,
+      "prior": 272,
+      "added": 36,
+      "map": 21,
+      "keybind": 15,
+      "consoleErrors": 0,
+      "pageErrors": 0,
+      "generatedAt": "2026-12-22T11:50:57.096Z",
+      "reportSha256": "8777fef8f76e54ff9cb045b2118506694c67ebe9ce81f1532ed246b9fb74c767"
+    }
+  },
+  "b1": {
+    "verdict": "PASS",
+    "pass": 29,
+    "total": 29,
+    "generatedAt": "2026-12-22T11:53:22.570Z",
+    "reportSha256": "6e7e5abc471e5b11073919a9d578abe0f6de34a500f148dc771eede2a9ea0f68",
+    "ledgerSha256": "a3934a815d70e6661cad066221b9c3c2c2ce1fa8bed6ca720f042be073abe5cf",
+    "ledgerAppTsSha256": "b1f8af930114bc6b3b0331a4595c7a669e8ef93a1cee0256f0c82fe303924f76",
+    "reportArcLedgerSha256": "a3934a815d70e6661cad066221b9c3c2c2ce1fa8bed6ca720f042be073abe5cf",
+    "archive": {
+      "ledger": {
+        "path": "evidence/b1-arc-reparam.s13-cmapkeybinds-archive.json",
+        "bytes": 84255,
+        "sha256": "1aa3005679b28cc2064e1833319be3c815ac9fe60edb01e39b6e57d1859c373d"
+      },
+      "gateReport": {
+        "path": "evidence/b1-gate-report.s13-cmapkeybinds-archive.json",
+        "bytes": 54619,
+        "sha256": "28f3b6d84157502d46b5673157a5aa4f6e07e76c3507f071d6947e68055fdaf0"
+      }
+    },
+    "preAmendGate": {
+      "verdict": "FAIL",
+      "pass": 28,
+      "total": 29,
+      "failing": [
+        "evidence.snapshotChain"
+      ],
+      "detail": "pre-amendment --json run: only appTsSha256 mismatch (17/18 hashes); metaOk=true assertionsOk=true",
+      "artifact": ".tmp/c-map-b1-pre.json"
+    },
+    "amendment": "S13 appTsSha256 re-bind only; world/geometry/nav/walk evidence byte-identical."
+  },
+  "files": [
+    {
+      "path": "src/ui/keybindings.ts",
+      "bytes": 8911,
+      "sha256": "593f0f3f9355714d2b3e7c412e4d9afec1994545abf49b691e00a4897b306062"
+    },
+    {
+      "path": "src/ui/mapData.ts",
+      "bytes": 6012,
+      "sha256": "9d7df2c52c65a81a3b65d0fc2f674ec6ca915063aa6ca269f51d40f19af3f14b"
+    },
+    {
+      "path": "src/ui/mapPanel.ts",
+      "bytes": 28538,
+      "sha256": "ab908baf46d1d2f73dba18cdd9ed1471566388b0b550413d77968a13f2d0e3b5"
+    },
+    {
+      "path": "src/game/app.ts",
+      "bytes": 342888,
+      "sha256": "b1f8af930114bc6b3b0331a4595c7a669e8ef93a1cee0256f0c82fe303924f76"
+    },
+    {
+      "path": "src/game/input.ts",
+      "bytes": 7036,
+      "sha256": "3bf97ae426982313bf89d33216dd860717e72f2f633396fcf6749da7d3e6a1a1"
+    },
+    {
+      "path": "src/core/settings.ts",
+      "bytes": 13306,
+      "sha256": "e9d5e38d5326e379c58ca70a59c28195de5861afc9c2aeaef771402ee36f601d"
+    },
+    {
+      "path": "src/ui/settingsPanel.ts",
+      "bytes": 43799,
+      "sha256": "2302f3f4103e20d62e69362761363ef475154689aa0b80a78f08f1c3685a55d0"
+    },
+    {
+      "path": "tests/unit/cMapKeybinds.test.mjs",
+      "bytes": 24573,
+      "sha256": "de7c0304446a67ac75031106535b73425717254e7e9406e069e7058edbeaedb2"
+    },
+    {
+      "path": "tests/c-slice-e2e.mjs",
+      "bytes": 113355,
+      "sha256": "b7dd8a190fbd6d5513dba4cc886e4a791dcbceb7c9dc85d9a2b34f7f783a065f"
+    },
+    {
+      "path": "package.json",
+      "bytes": 10888,
+      "sha256": "600395272ad417f0605be71e4a7785bc9e945f3862c11155a7060d56c52a6f2c"
+    },
+    {
+      "path": "docs/plans/C-map-keybinds.md",
+      "bytes": 19355,
+      "sha256": "d5dd6c0e1bf1053472c6bd1a63537b3ef19ee34d38d66d05aa2d273258f25e4d"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "evidence/c-map-keybinds-unit.log",
+      "bytes": 56342,
+      "sha256": "1dff1ff8e5c2464510ae34cd305bfe755caf90881343c32e6e604c2be0dbcecf"
+    },
+    {
+      "path": "evidence/c-map-keybinds-typecheck.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/c-map-keybinds-build.log",
+      "bytes": 24152,
+      "sha256": "9a13f0580e69a730b1fb70e19860f5a72487d20d2cf66d55a45c8a10da3d0786"
+    },
+    {
+      "path": "evidence/c-map-check-e2e.log",
+      "bytes": 29633,
+      "sha256": "89086f300e676fed380d3d9a16ad9b5dd51c150513f054a0e74f9fb1796c8e1e"
+    },
+    {
+      "path": "evidence/c-map-b1-gate.log",
+      "bytes": 9655,
+      "sha256": "750a7a8df474648bca373f7c51d4ff7af83e3e64a649d2caff840e99534a1a33"
+    },
+    {
+      "path": "evidence/c-slice-e2e.json",
+      "bytes": 59026,
+      "sha256": "8777fef8f76e54ff9cb045b2118506694c67ebe9ce81f1532ed246b9fb74c767"
+    },
+    {
+      "path": "evidence/c-slice-e2e.log",
+      "bytes": 29801,
+      "sha256": "795b782ca112d2dfdcacb6829dccce2a0f2b3069a7af31c8f2e00b175336b363"
+    },
+    {
+      "path": "evidence/c-npc-unit.log",
+      "bytes": 117442,
+      "sha256": "ffb93e65e0bdea8477aee845fdaab9de43da9f931ea704629049bc01bdd955a9"
+    },
+    {
+      "path": "evidence/c-npc-typecheck.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/c-npc-c-slice-e2e.log",
+      "bytes": 29801,
+      "sha256": "795b782ca112d2dfdcacb6829dccce2a0f2b3069a7af31c8f2e00b175336b363"
+    },
+    {
+      "path": "evidence/c-npc-check-e2e.log",
+      "bytes": 29801,
+      "sha256": "795b782ca112d2dfdcacb6829dccce2a0f2b3069a7af31c8f2e00b175336b363"
+    },
+    {
+      "path": "evidence/c-map-title.png",
+      "bytes": 267993,
+      "sha256": "9dea13b29368f623d82259e5046bef884b40eabc716f8f7bb6db2909db1cc50b"
+    },
+    {
+      "path": "evidence/c-map-open.png",
+      "bytes": 293410,
+      "sha256": "2d94c209c94893539ecea0c929bd733204bdbf49dd693a2ef2227b3b85415a98"
+    },
+    {
+      "path": "evidence/c-map-rebound.png",
+      "bytes": 297733,
+      "sha256": "5c1765ea93a76a7582247bdddfe6d8586c691e52bd0c121f172f4658f4e6a87c"
+    },
+    {
+      "path": "evidence/c-map-keybinds-settings.png",
+      "bytes": 190842,
+      "sha256": "b7a431df807e27a5bae208908842ea8b61ab67b78229c979513d45937057ad39"
+    },
+    {
+      "path": "evidence/b1-arc-reparam.json",
+      "bytes": 139505,
+      "sha256": "a3934a815d70e6661cad066221b9c3c2c2ce1fa8bed6ca720f042be073abe5cf"
+    },
+    {
+      "path": "evidence/b1-gate-report.json",
+      "bytes": 52838,
+      "sha256": "6e7e5abc471e5b11073919a9d578abe0f6de34a500f148dc771eede2a9ea0f68"
+    },
+    {
+      "path": "evidence/b1-arc-reparam.s13-cmapkeybinds-archive.json",
+      "bytes": 84255,
+      "sha256": "1aa3005679b28cc2064e1833319be3c815ac9fe60edb01e39b6e57d1859c373d"
+    },
+    {
+      "path": "evidence/b1-gate-report.s13-cmapkeybinds-archive.json",
+      "bytes": 54619,
+      "sha256": "28f3b6d84157502d46b5673157a5aa4f6e07e76c3507f071d6947e68055fdaf0"
+    },
+    {
+      "path": "evidence/b4-npc-e2e.json",
+      "bytes": 58702,
+      "sha256": "40b5bf5fe0db4bcde6ea5cf8fb318ec5e394110e7e8eb465152f7ab71d4da18a"
+    },
+    {
+      "path": "evidence/b6-camera-e2e.json",
+      "bytes": 8077,
+      "sha256": "d060f7e0c41224c7effb8feb22dcf9d87b49a2abff11b336b923402bf6b926e6"
+    },
+    {
+      "path": "test-results/p0-matrix-a-check.json",
+      "bytes": 31200,
+      "sha256": "6f49a78b9e8a11851c60488560c19e1190782762133eca647fc44db9d0677ec3"
+    }
+  ],
+  "newCheckIds": {
+    "map": [
+      "map.titleButtonRendered",
+      "map.titleButtonOpensFromTitle",
+      "map.stationRows26",
+      "map.all26StationNames",
+      "map.sProgressShown",
+      "map.titleEscCloses",
+      "map.opensWithKeyM",
+      "map.releasesPointerLockWithoutPausing",
+      "map.stationList26AndSvg26",
+      "map.sProgressMatchesState",
+      "map.playerPositionShown",
+      "map.nearestNextAndCounter",
+      "map.zoneStationsStreet",
+      "map.playerMarkerFollowsTeleport",
+      "map.escClosesStaysPlaying",
+      "map.escDoesNotPauseOrLock",
+      "map.hudButtonOpens",
+      "map.closeButtonCloses",
+      "map.reacquirePointerLockAfterClose",
+      "map.reloadOpensWithPersistedKey",
+      "map.reloadEscCloses"
+    ],
+    "keybind": [
+      "keybind.defaults",
+      "keybind.rowsRendered",
+      "keybind.captureStarts",
+      "keybind.rebindMapToN",
+      "keybind.persistedToLocalStorage",
+      "keybind.resetButtonRestoresDefaults",
+      "keybind.rebindAgainAfterReset",
+      "keybind.reservedKeyRejected",
+      "keybind.conflictKeyRejected",
+      "keybind.escCancelsCaptureKeepsPanel",
+      "keybind.oldMapKeyInactive",
+      "keybind.reboundKeyOpensMap",
+      "keybind.reboundMapEscCloses",
+      "keybind.relockAfterReboundMap",
+      "keybind.reloadPersisted"
+    ]
+  },
+  "notes": [
+    "unit 537 prior + 17 cMapKeybinds = 554; c-animation-sm task-74 (animationState.ts, 87 standalone tests) is NOT in test:unit and is not part of this task.",
+    "e2e 272 prior check IDs retained (0 missing) + 36 new (map 21, keybind 15) = 308; consoleErrors 0 / pageErrors 0 / api errors 0.",
+    "B1 gate after amendment: 29/29 PASS; ledger sha equals report snapshot.arcLedger.sha256.",
+    "No external assets / no new dependencies; map is inline SVG + DOM + injected <style>; index.html/styles.css unchanged.",
+    "No git operations; validate-c-gate.mjs / docs/gates not modified (task-72 owns C gate waiver report).",
+    "task-93: re-bound to the post-M22 snapshot (world contentHash deb17775e7544583, unit 951, e2e 309, b1 2026-12-20T09:12:55.973Z).",
+    "task-93: re-bound to the post-M22 snapshot (world contentHash deb17775e7544583, unit 951, e2e 309, b1 2026-12-20T09:32:18.172Z).",
+    "task-93: re-bound to the post-M22 snapshot (world contentHash deb17775e7544583, unit 951, e2e 309, b1 2026-12-20T09:40:36.801Z).",
+    "task-93: re-bound to the post-M22 snapshot (world contentHash deb17775e7544583, unit 951, e2e 309, b1 2026-12-20T09:40:36.801Z).",
+    "task-93: re-bound to the post-M22 snapshot (world contentHash deb17775e7544583, unit 967, e2e 309, b1 2026-12-20T10:18:05.907Z).",
+    "task-93: re-bound to the post-M22 snapshot (world contentHash deb17775e7544583, unit 967, e2e 309, b1 2026-12-20T10:18:05.907Z).",
+    "task-93: re-bound to the post-M22 snapshot (world contentHash deb17775e7544583, unit 991, e2e 309, b1 2026-12-20T12:30:20.956Z).",
+    "task-93: re-bound to the post-M22 snapshot (world contentHash deb17775e7544583, unit 1019, e2e 309, b1 2026-12-20T14:30:53.687Z).",
+    "task-93: re-bound to the post-M22 snapshot (world contentHash deb17775e7544583, unit 1019, e2e 309, b1 2026-12-20T14:58:43.635Z).",
+    "task-93: re-bound to the post-M22 snapshot (world contentHash deb17775e7544583, unit 1019, e2e 309, b1 2026-12-20T16:15:19.405Z).",
+    "task-93: re-bound to the post-M22 snapshot (world contentHash deb17775e7544583, unit 1019, e2e 309, b1 2026-12-20T17:38:37.420Z).",
+    "task-93: re-bound to the post-M22 snapshot (world contentHash deb17775e7544583, unit 1053, e2e 309, b1 2026-12-21T01:52:14.120Z).",
+    "task-93: re-bound to the post-M22 snapshot (world contentHash deb17775e7544583, unit 1053, e2e 309, b1 2026-12-21T01:52:14.120Z).",
+    "task-93: re-bound to the post-M22 snapshot (world contentHash deb17775e7544583, unit 1053, e2e 309, b1 2026-12-21T01:55:23.246Z).",
+    "task-93: re-bound to the post-M22 snapshot (world contentHash deb17775e7544583, unit 1053, e2e 309, b1 2026-12-21T02:29:15.984Z).",
+    "task-93: re-bound to the post-M22 snapshot (world contentHash deb17775e7544583, unit 1053, e2e 309, b1 2026-12-21T02:42:09.825Z).",
+    "task-93: re-bound to the post-M22 snapshot (world contentHash deb17775e7544583, unit 1053, e2e 309, b1 2026-12-21T02:42:09.825Z).",
+    "task-93: re-bound to the post-M22 snapshot (world contentHash deb17775e7544583, unit 1053, e2e 309, b1 2026-12-21T03:11:24.399Z).",
+    "task-93: re-bound to the post-M22 snapshot (world contentHash deb17775e7544583, unit 1146, e2e 309, b1 2026-12-21T07:23:55.269Z).",
+    "task-93: re-bound to the post-M22 snapshot (world contentHash deb17775e7544583, unit 1146, e2e 309, b1 2026-12-21T11:11:23.084Z).",
+    "task-93: re-bound to the post-M22 snapshot (world contentHash deb17775e7544583, unit 1146, e2e 309, b1 2026-12-21T11:11:23.084Z).",
+    "task-93: re-bound to the post-M22 snapshot (world contentHash deb17775e7544583, unit 1146, e2e 309, b1 2026-12-21T13:10:08.816Z).",
+    "task-93: re-bound to the post-M22 snapshot (world contentHash deb17775e7544583, unit 1146, e2e 309, b1 2026-12-21T13:10:08.816Z).",
+    "task-93: re-bound to the post-M22 snapshot (world contentHash deb17775e7544583, unit 1146, e2e 309, b1 2026-12-22T10:38:42.845Z).",
+    "task-93: re-bound to the post-M22 snapshot (world contentHash deb17775e7544583, unit 1146, e2e 309, b1 2026-12-22T11:53:22.570Z).",
+    "task-93: re-bound to the post-M22 snapshot (world contentHash deb17775e7544583, unit 1146, e2e 309, b1 2026-12-22T11:53:22.570Z)."
+  ],
+  "rebind": {
+    "task": "task-93",
+    "by": "pano-gate-rebind",
+    "at": "2026-12-22T11:55:18.677Z",
+    "reason": "M22 stairs visual + panorama P0 contract changed world (contentHash deb17775e7544583) and refreshed the C-gate snapshot evidence (c-slice-e2e.json, b1 gate/ledger, b4 NPC e2e, b6 camera e2e, smoke matrix, screenshots) after the task-73 snapshot; ev.latestsnapshot.cmap would FAIL until the app/files/evidence/count hashes are re-bound.",
+    "actions": [
+      "recomputed all cmap.files and cmap.evidence sha256+bytes from current files",
+      "re-read counts.unit/e2e + b1 report/ledger hashes from the post-M22 snapshot",
+      "narrative content unchanged; no source / waiver edits"
+    ]
+  }
+}

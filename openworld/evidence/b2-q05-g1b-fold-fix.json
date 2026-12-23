@@ -1,0 +1,543 @@
+{
+  "schemaVersion": "b2-q05-g1b-fold-fix-2",
+  "task": "task-47",
+  "date": "2026-12-19",
+  "title": "Q05-G1b stairs ramp ground fold mitigation — v3: 5 centreline Laplacian windows (no tail window) + global tangent-field smoothing k=10",
+  "worldBefore": {
+    "contentHash": "9459335dd5ce9a7b",
+    "stagedSha256": "e80bc90701652e8ac0698ae52aaba105cdc4629691fb5747dacc74b08bb6e1b5",
+    "collisionBytes": 1525988
+  },
+  "worldAfter": {
+    "contentHash": "3671fb4bea54fc51",
+    "stagedSha256": "36a11d663dd115fd79cc30df1f27e2d872e009063bf39937443e5d04836dfa19",
+    "worldBytes": 393853,
+    "collisionBytes": 1539899
+  },
+  "controllerNote": "src/game/playerController.ts keepContactTolerance 0.12 (Q09-F1, task-48) is in place for BOTH sides: before = evidence/b2-collider-qa-kct12-after.json (world 9459335d + controller 0.12), after = evidence/b2-collider-qa.json (world 3671fb4b + controller 0.12).",
+  "change": {
+    "design": "world-src/collision-design/stairs-fold-mitigation.json",
+    "decisionId": "b2-stairs-fold-mitigation-candidate",
+    "algorithm": "part 1: 5 local centreline Laplacian windows on x,z (stairs-01 8351.61–8361.68 k5 it4; stairs-05 8586.39–8598.8 k9 it4; stairs-05 8602.24–8612.93 k7 it4; stairs-07 8678.05–8687.7 k9 it4; stairs-10 8855.15–8874.75 k7 it5) — Jacobi x_i <- x_i + 0.5*(mean(x_j, j in [i-k,i+k]) - x_i), same z; neighbourhood clamped to stairs span; x,z 6 dp; tangents central-difference over [i0-1,i1+1] after each window. part 2: global tangent-field smoothing k=10: (tx,tz) = normalize((x[i+10]-x[i-10], z[i+10]-z[i-10])) for every stairs row; 6 dp. NO tail window (the earlier 8882.59–8889.77 window was dropped: it shortened the stairs-10 tail centreline runs 0.32 -> 0.14-0.16 m and raised the actual slope to 48 deg; with tangent smoothing the 8884.75–8886.5 fold is cleared without moving the tail centreline).",
+    "windows": [
+      "stairs-01 8351.61–8361.68 rows19 k5 it4 maxShift 1.1762@8356.65",
+      "stairs-05 8586.39–8598.8 rows37 k9 it4 maxShift 1.6209@8591.56",
+      "stairs-05 8602.24–8612.93 rows32 k7 it4 maxShift 0.9378@8607.76",
+      "stairs-07 8678.05–8687.7 rows29 k9 it4 maxShift 1.1511@8682.53",
+      "stairs-10 8855.15–8874.75 rows61 k7 it5 maxShift 1.3364@8861.03"
+    ],
+    "tangentSmoothingK": 10,
+    "maxTangentTurnDeg": 40.32,
+    "maxCenterlineShiftM": 1.6209,
+    "maxShiftAtS": 8591.56,
+    "changedRows": 1634,
+    "totalRows": 1634,
+    "affectedCells": [
+      "stairs-00",
+      "stairs-01",
+      "stairs-02",
+      "stairs-03",
+      "stairs-04",
+      "stairs-05",
+      "stairs-06",
+      "stairs-07",
+      "stairs-08",
+      "stairs-09",
+      "stairs-10"
+    ],
+    "changedDocs": [
+      "stairs-00",
+      "stairs-01",
+      "stairs-02",
+      "stairs-03",
+      "stairs-04",
+      "stairs-05",
+      "stairs-06",
+      "stairs-07",
+      "stairs-08",
+      "stairs-09",
+      "stairs-10"
+    ],
+    "untouched": [
+      "x,z in stairs-10 tail s>=8882.59 (tail centreline == corridor profile)",
+      "s",
+      "y",
+      "lats",
+      "dys",
+      "row counts"
+    ],
+    "railBandReclip": {
+      "clipped": 7,
+      "conflicts": 34,
+      "ids": [
+        "stairs-05:box:guardrail-L-10",
+        "stairs-05:box:guardrail-L-11",
+        "stairs-05:box:guardrail-R-10",
+        "stairs-05:box:guardrail-R-11",
+        "stairs-07:box:guardrail-L-01",
+        "stairs-10:box:guardrail-L-08",
+        "stairs-10:box:guardrail-R-01"
+      ],
+      "perCell": {
+        "stairs-05": 4,
+        "stairs-07": 1,
+        "stairs-10": 2
+      },
+      "note": "same bandClip algorithm re-applied after the tangent field moved the Q-05 walk band: clipped 7, conflictSamples 34, 0 dropped (Q05-R1: 10, 38). Ledger updated in stairs-guardrail.json."
+    }
+  },
+  "before": {
+    "q05": {
+      "hits": 762,
+      "groundHitClasses": {
+        "sameStation": 9,
+        "localFold": 753,
+        "farGround": 0,
+        "unknown": 0
+      },
+      "bySemantic": {
+        "ground": 762,
+        "solid": 0,
+        "rail": 0,
+        "door": 0,
+        "water": 0,
+        "trigger": 0
+      },
+      "minHeadroomM": 0.0201,
+      "minBlockingHeadroomM": 2,
+      "routes": {
+        "street": {
+          "hits": 109,
+          "groundHitClasses": {
+            "sameStation": 6,
+            "localFold": 103,
+            "farGround": 0,
+            "unknown": 0
+          }
+        },
+        "stairs": {
+          "hits": 331,
+          "groundHitClasses": {
+            "sameStation": 3,
+            "localFold": 328,
+            "farGround": 0,
+            "unknown": 0
+          }
+        },
+        "full": {
+          "hits": 322,
+          "groundHitClasses": {
+            "sameStation": 0,
+            "localFold": 322,
+            "farGround": 0,
+            "unknown": 0
+          }
+        }
+      }
+    },
+    "q09": {
+      "passCount": 13,
+      "reasonsHistogram": {
+        "reverse_grounded_below_0.99": 74,
+        "down_grounded_below_0.95": 3,
+        "up_not_reached": 2,
+        "up_stuck": 2,
+        "up_grounded_below_0.95": 1
+      },
+      "stairsAggregate": {
+        "passCount": 0,
+        "upPassCount": 1,
+        "downPassCount": 0,
+        "ticks": 30971,
+        "reasonsHistogram": {
+          "down_grounded_below_0.95": 3,
+          "up_not_reached": 2,
+          "up_stuck": 2,
+          "up_grounded_below_0.95": 1
+        }
+      },
+      "stairsSections": [
+        {
+          "id": "man-shibapan",
+          "reasons": [
+            "down_grounded_below_0.95"
+          ],
+          "up": {
+            "ticks": 6285,
+            "groundedRatio": 0.994,
+            "reached": true,
+            "stuck": false,
+            "stuckAtS": null,
+            "endS": 8471.25
+          },
+          "down": {
+            "ticks": 5615,
+            "groundedRatio": 0.1763,
+            "reached": true,
+            "stuck": false,
+            "stuckAtS": null
+          }
+        },
+        {
+          "id": "bujinbuman-shibapan",
+          "reasons": [
+            "up_not_reached",
+            "up_stuck",
+            "up_grounded_below_0.95",
+            "down_grounded_below_0.95"
+          ],
+          "up": {
+            "ticks": 4076,
+            "groundedRatio": 0.9239,
+            "reached": false,
+            "stuck": true,
+            "stuckAtS": 8589,
+            "endS": 8589
+          },
+          "down": {
+            "ticks": 6718,
+            "groundedRatio": 0.1627,
+            "reached": true,
+            "stuck": false,
+            "stuckAtS": null
+          }
+        },
+        {
+          "id": "jin-shibapan",
+          "reasons": [
+            "up_not_reached",
+            "up_stuck",
+            "down_grounded_below_0.95"
+          ],
+          "up": {
+            "ticks": 4379,
+            "groundedRatio": 0.9863,
+            "reached": false,
+            "stuck": true,
+            "stuckAtS": 8860.75,
+            "endS": 8860.75
+          },
+          "down": {
+            "ticks": 3898,
+            "groundedRatio": 0.1473,
+            "reached": true,
+            "stuck": false,
+            "stuckAtS": null
+          }
+        }
+      ],
+      "seams": {
+        "street": {
+          "fixtures": 2,
+          "forwardPassCount": 2,
+          "forwardGroundedMin": 1,
+          "reverseGroundedMin": 0.6579,
+          "maxCrossSeamDeltaY": 0.002,
+          "maxSeamWindowDeltaY": 0.0054,
+          "stuck": 0,
+          "fall": 0
+        },
+        "stairs": {
+          "fixtures": 10,
+          "forwardPassCount": 10,
+          "forwardGroundedMin": 1,
+          "reverseGroundedMin": 0.2252,
+          "maxCrossSeamDeltaY": 0.0327,
+          "maxSeamWindowDeltaY": 0.0409,
+          "stuck": 0,
+          "fall": 0
+        },
+        "full": {
+          "fixtures": 65,
+          "forwardPassCount": 65,
+          "forwardGroundedMin": 1,
+          "reverseGroundedMin": 0.1845,
+          "maxCrossSeamDeltaY": 0.0436,
+          "maxSeamWindowDeltaY": 0.0545,
+          "stuck": 0,
+          "fall": 0
+        }
+      }
+    }
+  },
+  "after": {
+    "q05": {
+      "hits": 484,
+      "groundHitClasses": {
+        "sameStation": 9,
+        "localFold": 475,
+        "farGround": 0,
+        "unknown": 0
+      },
+      "bySemantic": {
+        "ground": 484,
+        "solid": 0,
+        "rail": 0,
+        "door": 0,
+        "water": 0,
+        "trigger": 0
+      },
+      "minHeadroomM": 0.0201,
+      "minBlockingHeadroomM": 2,
+      "clearanceBuckets": {
+        "lt005": 411,
+        "lt01": 65,
+        "lt02": 8,
+        "lt03": 0,
+        "lt05": 0,
+        "lt10": 0,
+        "ge10": 0
+      },
+      "routes": {
+        "street": {
+          "hits": 109,
+          "groundHitClasses": {
+            "sameStation": 6,
+            "localFold": 103,
+            "farGround": 0,
+            "unknown": 0
+          }
+        },
+        "stairs": {
+          "hits": 53,
+          "groundHitClasses": {
+            "sameStation": 3,
+            "localFold": 50,
+            "farGround": 0,
+            "unknown": 0
+          }
+        },
+        "full": {
+          "hits": 322,
+          "groundHitClasses": {
+            "sameStation": 0,
+            "localFold": 322,
+            "farGround": 0,
+            "unknown": 0
+          }
+        }
+      }
+    },
+    "q09": {
+      "passCount": 13,
+      "reasonsHistogram": {
+        "reverse_grounded_below_0.99": 74,
+        "down_grounded_below_0.95": 3,
+        "up_not_reached": 1,
+        "up_stuck": 1
+      },
+      "stairsAggregate": {
+        "passCount": 0,
+        "upPassCount": 2,
+        "downPassCount": 0,
+        "ticks": 35104,
+        "reasonsHistogram": {
+          "down_grounded_below_0.95": 3,
+          "up_not_reached": 1,
+          "up_stuck": 1
+        }
+      },
+      "stairsSections": [
+        {
+          "id": "man-shibapan",
+          "reasons": [
+            "down_grounded_below_0.95"
+          ],
+          "up": {
+            "ticks": 6220,
+            "groundedRatio": 0.9918,
+            "reached": true,
+            "stuck": false,
+            "stuckAtS": null,
+            "endS": 8471.25
+          },
+          "down": {
+            "ticks": 5593,
+            "groundedRatio": 0.175,
+            "reached": true,
+            "stuck": false,
+            "stuckAtS": null
+          }
+        },
+        {
+          "id": "bujinbuman-shibapan",
+          "reasons": [
+            "down_grounded_below_0.95"
+          ],
+          "up": {
+            "ticks": 7714,
+            "groundedRatio": 0.9924,
+            "reached": true,
+            "stuck": false,
+            "stuckAtS": null,
+            "endS": 8735.75
+          },
+          "down": {
+            "ticks": 6614,
+            "groundedRatio": 0.1462,
+            "reached": true,
+            "stuck": false,
+            "stuckAtS": null
+          }
+        },
+        {
+          "id": "jin-shibapan",
+          "reasons": [
+            "up_not_reached",
+            "up_stuck",
+            "down_grounded_below_0.95"
+          ],
+          "up": {
+            "ticks": 5149,
+            "groundedRatio": 0.9571,
+            "reached": false,
+            "stuck": true,
+            "stuckAtS": 8890,
+            "endS": 8890
+          },
+          "down": {
+            "ticks": 3814,
+            "groundedRatio": 0.1277,
+            "reached": true,
+            "stuck": false,
+            "stuckAtS": null
+          }
+        }
+      ],
+      "seams": {
+        "street": {
+          "fixtures": 2,
+          "forwardPassCount": 2,
+          "forwardGroundedMin": 1,
+          "reverseGroundedMin": 0.6579,
+          "maxCrossSeamDeltaY": 0.002,
+          "maxSeamWindowDeltaY": 0.0054,
+          "stuck": 0,
+          "fall": 0
+        },
+        "stairs": {
+          "fixtures": 10,
+          "forwardPassCount": 10,
+          "forwardGroundedMin": 1,
+          "reverseGroundedMin": 0.2136,
+          "maxCrossSeamDeltaY": 0.03,
+          "maxSeamWindowDeltaY": 0.0409,
+          "stuck": 0,
+          "fall": 0
+        },
+        "full": {
+          "fixtures": 65,
+          "forwardPassCount": 65,
+          "forwardGroundedMin": 1,
+          "reverseGroundedMin": 0.1845,
+          "maxCrossSeamDeltaY": 0.0436,
+          "maxSeamWindowDeltaY": 0.0545,
+          "stuck": 0,
+          "fall": 0
+        }
+      },
+      "portals": {
+        "passCount": 4,
+        "forwardPassCount": 4,
+        "reversePassCount": 0,
+        "stuck": 0,
+        "fall": 0,
+        "notReached": 0,
+        "targetClampedCount": 2,
+        "reasonsHistogram": {
+          "reverse_grounded_below_0.99": 4
+        }
+      },
+      "pass": false
+    },
+    "q01": true,
+    "q04": true,
+    "q06": true,
+    "q07": true,
+    "q08": true,
+    "q10": true,
+    "staticPass": true,
+    "physicsPass": false
+  },
+  "foldClassification": {
+    "method": "analytic vertical-line triangle scan over expandRampGrid (same as B2-residual-disposition §2.1) + Node Havok re-run of the Q-05 stairs raycast to read hit.triangleIndex for all QA stairs hits; fold = hitQuadI - ownQuadI >= 2",
+    "analyticBefore": {
+      "stairsHits": 328,
+      "local": 174,
+      "fold": 154,
+      "foldClusters": {
+        "8354.25-8356.25": 11,
+        "8588.5-8595": 80,
+        "8606-8607.5": 6,
+        "8681.75-8682.5": 4,
+        "8858.75-8872": 44,
+        "8884.75-8886.5": 9
+      }
+    },
+    "analyticAfter": {
+      "stairsHits": 52,
+      "local": 52,
+      "fold": 0
+    },
+    "havokAfter": {
+      "hits": 53,
+      "local": 53,
+      "fold": 0,
+      "byCell": {
+        "stairs-10": {
+          "hits": 53,
+          "fold": 0,
+          "local": 53
+        }
+      }
+    },
+    "note": "QA Q-05 stairs hits 53 (was 331); Node Havok re-run returns 53 hits, all quadDist<=1, fold 0 (stairs-10 53, stairs-05 0). QA classes: sameStation 3 + localFold 50. Street 109 / full 322 unchanged."
+  },
+  "geometryCheck": {
+    "actualSlope": {
+      "beforeMaxDeg": 36.49,
+      "afterMaxCentrelineDeg": 39.7,
+      "note": "actual centreline slope dy/run (not the Q-07f delta-s formula); 5 windows compress the centreline runs locally: min run 0.19-0.20 m at 8868.87-8870.5, more than the old tail artifact (0.14-0.16) and under the 50 deg maxSlopeCosine; tail runs are unchanged (0.32-0.35 m)."
+    },
+    "steepTrianglesNyLt02": {
+      "before": 13,
+      "after": 23,
+      "tailBefore": 3,
+      "tailAfter": 1,
+      "note": "diagnostic only (not a QA gate); corner inner-edge triangles after tangent smoothing at 8860.5-8861.4, ~8868, ~8886.5; tail (s>=8886.5) after = 1 (i=102 s=8886.51) vs 3 before. The v1 centreline-window-only candidate had 35 / tail 7 and a 1.36 m tail centreline gap; the tail window was removed (see change.algorithm)."
+    },
+    "tailCentreline": "stairs-10 s>=8882.59 centreline x,z identical to corridor profile (path length 93..113 = 6.79 m both); tangent yaw rotates smoothly from -55 to -145 (tangent-field smoothing), no gap"
+  },
+  "newBlocker": {
+    "id": "Q09-jin-up-reach-threshold",
+    "severity": "QA fixture boundary condition (not geometry)",
+    "observation": "after the fold fix jin-shibapan UP walks the whole section to the last Q-09 0.25 m path sample (s=8890.0), groundedRatio .9571 (>=.95), then is flagged stuck at 8890; reached never becomes true. Before fix: stuck@8860.75; v1 centreline-only fix: stuck@8889 with steep tail triangles (now fixed: tail is back to the corridor-profile centreline).",
+    "arithmetic": "buildPath samples s = route.sMin + k*0.25 = 8251.5 + k*0.25 -> last sample 8890.0; leg() reached test is now.s >= toS - 0.05 with toS = stairSections[2].toM = 8890.1 -> 8890.05. 8890.0 < 8890.05, so jin up can NEVER be reached. man: toM 8471.3 -> 8471.25 >= 8471.25 ok. bujinbuman: toM 8735.6 -> samples continue to 8735.75 >= 8735.55 ok (now passes).",
+    "evidence": "src/qa/b2ColliderFixture.ts:141-150 buildPath, :969 reached test, :1148-1150 runQ09Stairs uses sec.toM; corridor/profile.json stairSections[2].toM=8890.1; route.sMax=8890.1",
+    "suggestedFix": "QA fixture boundary only: append s=route.sMax to buildPath samples, or use a grid-aligned reach tolerance (now.s >= toS - 0.25 - 1e-9), or explicitly state the criterion. Owner decision — do not change silently."
+  },
+  "caveats": [
+    "Q-05 is still FAIL by the literal contract: 484 ground hits = 484 ground self-local (quadDist<=1), 0 fold, 0 farGround, 0 nonGround (classes sameStation 9 + localFold 475). These are Q05-G1a (waiver proposal in B2-residual-disposition §2.3). minHeadroomM 0.0201 (same point as before, stairs-01 s=8343.75 lambda=-0.25).",
+    "Q-09 is still FAIL 13/90: improvements = bujinbuman up now PASS (was .9239 stuck@8589); jin up no longer stuck at 8860.5 and reaches the grid end grounded .9571; remaining = 74 reverse grounded (Q09-R1 waiver), 3 down grounded (Q09-R1), 1 up_not_reached + 1 up_stuck (jin up QA reach-threshold blocker above).",
+    "Collision candidate only: corridor/profile.json is NOT edited; centreline x,z in the 5 windows deviate from the profile by up to 1.621 m at s=8591.56; tangent field re-oriented globally (max tangent turn 40.32 deg). Visual/collision reconciliation is a C-stage item; B1 data/gate untouched (canonical world.v2.json sha unchanged).",
+    "B1 gate unchanged: 26/29 pass, same 3 pre-existing blockers (world.validation, evidence.snapshotChain, stations.mapping; same as .tmp/b1-gate-current-task43.log)."
+  ],
+  "artifacts": {
+    "qa": [
+      "evidence/b2-collider-qa.json",
+      "evidence/b2-collider-physics.json"
+    ],
+    "validation": [
+      "evidence/b2-q05-g1b-validation.json",
+      "evidence/b2-collider-validation.json"
+    ],
+    "determinism": [
+      "evidence/b2-q05-g1b-determinism.json",
+      "evidence/b2-w1-determinism.json"
+    ],
+    "bake": [
+      "evidence/b2-adoption-build.json"
+    ],
+    "classify": "evidence/b2-q05-g1b-q05-classify.json"
+  }
+}

@@ -1,0 +1,711 @@
+{
+  "schemaVersion": "pano-w40-summary-1",
+  "task": "task-157",
+  "wave": "W40 living-taishan",
+  "generatedAt": "2026-12-22T10:51:29.044Z",
+  "worldContentHash": "4997064cd74b8e0d",
+  "anchorSha": "5561bbe2f13207f8",
+  "anchorsSha256": "5561bbe2f13207f8",
+  "results": {
+    "unit": {
+      "file": "tests/unit/w40Living.test.mjs",
+      "passed": 11,
+      "total": 11
+    },
+    "audit": {
+      "file": "evidence/pano-w40/living-audit.json",
+      "passed": 37,
+      "total": 37,
+      "pass": true
+    },
+    "e2e": {
+      "file": "evidence/pano-w40/pano-w40-living-e2e.json",
+      "passed": 67,
+      "total": 67,
+      "pass": true,
+      "screenshots": 15
+    },
+    "typecheck": "npx tsc --noEmit → exit 0 (after app.ts patch)"
+  },
+  "delivered": {
+    "incenseSites": 6,
+    "heroShots": 6,
+    "heroExtras": [
+      "evidence/pano-w40/shots/hero1-daimiao-axial.png",
+      "evidence/pano-w40/shots/hero4-shibapan-lookback.png",
+      "evidence/pano-w40/shots/hero5-tianjie-walk.png",
+      "evidence/pano-w40/shots/hero6-riguanfeng-corridor.png"
+    ],
+    "events": [
+      "dawnBell",
+      "sunrise",
+      "marketOpen",
+      "eveningDrum",
+      "marketClose"
+    ],
+    "audioCues": [
+      "templeBell",
+      "sunriseChime",
+      "marketOpen",
+      "eveningDrum",
+      "marketClose"
+    ],
+    "fxMeshes": 37,
+    "heroScreenshots": [
+      "evidence/pano-w40/shots/hero1-dawn-bell.png",
+      "evidence/pano-w40/shots/hero2-hongmen-market.png",
+      "evidence/pano-w40/shots/hero3-stream-bridge.png",
+      "evidence/pano-w40/shots/hero4-cloud-ladder.png",
+      "evidence/pano-w40/shots/hero5-heaven-street.png",
+      "evidence/pano-w40/shots/hero6-summit-sunrise.png"
+    ],
+    "contactSheet": "evidence/pano-w40/shots/w40-hero-contact-sheet.jpg"
+  },
+  "keyNumbers": {
+    "scheduleSpringDay0": [
+      "晨钟 05:40–06:25",
+      "日出 06:30–07:25",
+      "开市 07:15–07:55",
+      "暮鼓 16:54–17:34",
+      "收市 17:29–18:09"
+    ],
+    "scheduleSummerDay40": [
+      "晨钟 03:38",
+      "日出 04:28",
+      "开市 05:13",
+      "暮鼓 18:56",
+      "收市 19:31"
+    ],
+    "scheduleWinterDay100": [
+      "晨钟 06:01",
+      "日出 06:51",
+      "开市 07:36",
+      "暮鼓 16:33",
+      "收市 17:08"
+    ],
+    "weatherCrowd": {
+      "clear": 1,
+      "rain": 0.34,
+      "fog": 0.62,
+      "afterrain": 0.96
+    },
+    "weatherLantern": {
+      "clear": 0,
+      "rain": 0.21,
+      "fog": 0.175
+    },
+    "weatherIncense": {
+      "clear": 0.5,
+      "rain": 0.31,
+      "afterrain": 0.46
+    },
+    "cloudSeaAtShibapan": {
+      "clear": 0.4198,
+      "afterrain": 0.7633,
+      "altitudeM": 1230.44
+    },
+    "npcFullRoute": {
+      "visibleAt1000": 24,
+      "activeAt1000": 27,
+      "minVisible0900to1700": 24,
+      "nightVisible": 0,
+      "culledFar": 0
+    },
+    "abPixelDiff": {
+      "meanAbs": 1.852,
+      "changedRatio": 0.0271,
+      "pixels": 1296000
+    },
+    "livingTickCost": {
+      "avgTickMs": 0.09,
+      "maxTickMs": 3.7,
+      "tickCount": 2332
+    },
+    "fpsObservation": {
+      "fpsOn": 12.96,
+      "fpsOff": 12.5,
+      "ratio": 1.037,
+      "p50Ratio": 1.135,
+      "note": "headless 共享机器帧率噪声大；判据用 living 单帧成本 (avgTickMs) 与 mesh 预算，帧率只作观测记录"
+    },
+    "heroStaging": [
+      {
+        "id": "hero1-dawn-bell",
+        "title": "山麓晨钟",
+        "clock": "06:21",
+        "active": [
+          "dawnBell"
+        ],
+        "cloudSea": 0,
+        "incense": 0.6416,
+        "fxPuffs": 6,
+        "npc": 0
+      },
+      {
+        "id": "hero2-hongmen-market",
+        "title": "红门街市",
+        "clock": "10:02",
+        "active": [],
+        "cloudSea": 0,
+        "incense": 0.5,
+        "fxPuffs": 0,
+        "npc": 24
+      },
+      {
+        "id": "hero3-stream-bridge",
+        "title": "松石溪桥",
+        "clock": "10:01",
+        "active": [],
+        "cloudSea": 0,
+        "incense": 0.46,
+        "fxPuffs": 0,
+        "npc": 0
+      },
+      {
+        "id": "hero4-cloud-ladder",
+        "title": "云梯天险",
+        "clock": "09:02",
+        "active": [],
+        "cloudSea": 0.7644,
+        "incense": 0.46,
+        "fxPuffs": 0,
+        "npc": 0
+      },
+      {
+        "id": "hero5-heaven-street",
+        "title": "天门天街",
+        "clock": "16:47",
+        "active": [],
+        "cloudSea": 0.7757,
+        "incense": 0.4552,
+        "fxPuffs": 0,
+        "npc": 0
+      },
+      {
+        "id": "hero6-summit-sunrise",
+        "title": "岱顶日出",
+        "clock": "06:53",
+        "active": [
+          "sunrise"
+        ],
+        "cloudSea": 0.6246,
+        "incense": 0.7682,
+        "fxPuffs": 0,
+        "npc": 0
+      }
+    ],
+    "postFinal3Sync": {
+      "note": "post-FINAL#3 stationSource sync (panorama gate 31/33 → 33/33): route-stations 追加 w41/w45 字段后重跑 w23-sync-panorama；contentHash 4c379caa 不变；world.v2/v4/union/graph/attrHash 不变",
+      "worldV3Sha16": "bc01687e642b78be",
+      "attractionsSha16": "41e6cac48ca26e56",
+      "inventorySha16": "22665e731f415c24",
+      "routeStationsSha16": "085f24d49d2b4130",
+      "unchanged": [
+        "contentHash 4c379caa9a1961fb",
+        "world.v2 6f4e59fe55e79612",
+        "world.v4 3bc18dec62abe2dd",
+        "union 58aed72b75d9fc0d",
+        "graph 25ab59c4d474125e",
+        "attractionsHash c7eecebed5e8dcd4",
+        "profile 2ad6f730da7c47ac"
+      ]
+    }
+  },
+  "frozen": {
+    "worldContentHash": "4997064cd74b8e0d",
+    "worldUnchanged": true,
+    "union": "0a86a610cf984450",
+    "note": "W49 P1c FINAL → 4997064c; chain …→2933e1e9→4997064c",
+    "hashes": {
+      "worldV2Sha16": "e3bb50e0d4cd0036",
+      "worldV2Bytes": 818912,
+      "worldV3Sha16": "bba552e5321ef8f7",
+      "worldV3Bytes": 1552986,
+      "worldV4Sha16": "01b2e7c389b3f044",
+      "worldV4Bytes": 1292988,
+      "attractionsSha16": "c98e5c6a0d08f964",
+      "attractionsBytes": 549840,
+      "attractionsHash": "ad9e1925a84a9366",
+      "inventorySha16": "1d293ac0088cc790",
+      "inventoryBytes": 214165,
+      "routeStationsSha16": "aa92bee9366293cc",
+      "routeStationsBytes": 91802,
+      "unionContentHash": "0a86a610cf984450",
+      "unionManifestSha16": "ee401c17de3bd44d",
+      "shoulderManifestSha16": "98875979d807b60b",
+      "shoulderChunks": 58,
+      "spatialGraphSha16": "25ab59c4d474125e",
+      "profileSha16": "2ad6f730da7c47ac",
+      "mergedPreviewContentHash": "31c134cb4cda8e5c",
+      "interiorsContentHash": "2d00039554336e45"
+    }
+  },
+  "files": [
+    {
+      "path": "src/game/livingTaishan.ts",
+      "bytes": 19624,
+      "sha16": "a9aee0b5021b532c"
+    },
+    {
+      "path": "src/game/livingTaishanFx.ts",
+      "bytes": 14684,
+      "sha16": "965000cc2aee6cab"
+    },
+    {
+      "path": "src/ui/livingHud.ts",
+      "bytes": 6870,
+      "sha16": "a3abc139e86ee44c"
+    },
+    {
+      "path": "src/audio/audioDirector.ts",
+      "bytes": 12331,
+      "sha16": "931ef81f97355ed8"
+    },
+    {
+      "path": "src/game/app.ts",
+      "bytes": 342888,
+      "sha16": "b1f8af930114bc6b"
+    },
+    {
+      "path": "scripts/build-w40-living.mjs",
+      "bytes": 9496,
+      "sha16": "e8a909d1d5e58903"
+    },
+    {
+      "path": "scripts/audit-w40-living.mjs",
+      "bytes": 19404,
+      "sha16": "ef742f403d432495"
+    },
+    {
+      "path": "scripts/w40-contact-sheet.mjs",
+      "bytes": 2326,
+      "sha16": "9e452dafa1d3812c"
+    },
+    {
+      "path": "tests/unit/w40Living.test.mjs",
+      "bytes": 13211,
+      "sha16": "38da43b33d39b7c6"
+    },
+    {
+      "path": "tests/pano-w40-living-e2e.mjs",
+      "bytes": 37735,
+      "sha16": "1f34463a321ea8d5"
+    },
+    {
+      "path": "world-src/living/living-taishan.anchors.json",
+      "bytes": 8488,
+      "sha16": "53a0cfa6b2d37edb"
+    },
+    {
+      "path": "public/data/living/living-taishan.anchors.json",
+      "bytes": 8488,
+      "sha16": "53a0cfa6b2d37edb"
+    },
+    {
+      "path": "evidence/pano-w40/living-audit.json",
+      "bytes": 53401,
+      "sha16": "1bf2c1547c1d7228"
+    },
+    {
+      "path": "evidence/pano-w40/pano-w40-living-e2e.json",
+      "bytes": 68202,
+      "sha16": "0edbcc8b00246d13"
+    },
+    {
+      "path": "evidence/pano-w40/e2e-run.log",
+      "bytes": 7137,
+      "sha16": "4c8b059450468c90"
+    },
+    {
+      "path": "evidence/pano-w40/shots/w40-hero-contact-sheet.jpg",
+      "bytes": 352385,
+      "sha16": "b25e1e44a6df7cfd"
+    },
+    {
+      "path": "docs/plans/PANORAMA-W40-LIVING.md",
+      "bytes": 28393,
+      "sha16": "997efba928d912fd"
+    },
+    {
+      "path": "evidence/pano-w40/README.md",
+      "bytes": 17666,
+      "sha16": "87b3bb947605f9df"
+    },
+    {
+      "path": "evidence/pano-w40/rebind-d381.json",
+      "bytes": 2726,
+      "sha16": "27c850563caf994b"
+    },
+    {
+      "path": "evidence/pano-w40/rebind-final-f6e2015.json",
+      "bytes": 2874,
+      "sha16": "f0ffcd510a4365ef"
+    },
+    {
+      "path": "evidence/pano-w40/rebind-4c379caa.json",
+      "bytes": 3639,
+      "sha16": "510ebeb11213e2ce"
+    },
+    {
+      "path": "evidence/pano-w40/rebind-797d387c.json",
+      "bytes": 1971,
+      "sha16": "1303c228eae2112e"
+    },
+    {
+      "path": "evidence/pano-w40/rebind-d4d26458.json",
+      "bytes": 2457,
+      "sha16": "0f6def80c63c07f4"
+    },
+    {
+      "path": "evidence/pano-w40/rebind-2933e1e9.json",
+      "bytes": 2228,
+      "sha16": "68fca86a071aaf1a"
+    },
+    {
+      "path": "evidence/pano-w40/rebind-4997064c.json",
+      "bytes": 2237,
+      "sha16": "d3690511f1e43624"
+    }
+  ],
+  "caveats": [
+    "云海/雾/日轮仍由 sceneryFx (timeWeather + altitude) 承担，不是独立的 gameplay 事件；W40 只提供 日出 山事窗口 + 金边读数。",
+    "NPC population 仍在红门街市 s≈1652–1897 一段（W40 扩到 full 主线同一 s 窗）；岱庙/十八盘/岱顶无 roster，山客密度不是全山覆盖。",
+    "24 looks 仍是名册 + 轻量 marker mesh（是否升级为高模不在 W40）。",
+    "香火为程序化 billboard 烟 + 余烬（非粒子物理、非新增几何）；锚点 lateral 为设计级美术位，未做 ground raycast 标定。",
+    "钟/鼓为 WebAudio 合成音（无实录钟鼓素材）；只在玩家处于事件 hearing radius 内触发 toast + cue。",
+    "hero 机位 5/6 走 tour hero 机位（有导览相机），hero2 为步行视角；非独立 critic 视觉票。"
+  ],
+  "rebind": {
+    "final": "4997064cd74b8e0d",
+    "chain": [
+      {
+        "world": "4b4daf39ae2ba9f6",
+        "note": "W39 FINAL (W40 首次交付)"
+      },
+      {
+        "world": "b96bf9bae2acf55e",
+        "note": "W41 rebind"
+      },
+      {
+        "world": "d38126de356a2a8b",
+        "note": "W43/W44 first (65 shoulder records incl 6 W37-protected)"
+      },
+      {
+        "world": "7f3e49703f64a675",
+        "note": "W43/W44 + W37 interior regression fix (shoulder manifest 59; world.v4 visual records still 65)"
+      },
+      {
+        "world": "f6e2015b946a7019",
+        "note": "FINAL FREEZE: 6 stale road-shoulder visual records removed (59 records; manifest 59; 6 W37 protected excluded); union unchanged a574dcb5; lead ruling 18:0x"
+      },
+      {
+        "world": "f6e2015b946a7019",
+        "note": "FINAL FREEZE (stale shoulder visual records removed)"
+      },
+      {
+        "world": "4c379caa9a1961fb",
+        "note": "hairpin fix 18:39:55; union 58aed72b; shoulder 58"
+      },
+      {
+        "world": "4c379caa9a1961fb",
+        "note": "FINAL #3 hairpin guard"
+      },
+      {
+        "world": "797d387c5b8c8114",
+        "note": "W47 FINAL: LOD0+lod1+hlod carve + terrain cap"
+      },
+      {
+        "world": "797d387c5b8c8114",
+        "note": "W47 FINAL LOD0+lod1+hlod carve"
+      },
+      {
+        "world": "d4d2645805275576",
+        "note": "W49 P1 FINAL candidate site-first reconstruction"
+      },
+      {
+        "world": "d4d2645805275576",
+        "note": "W49 P1 FINAL candidate (superseded by P1b; WIP interiors apply)"
+      },
+      {
+        "world": "2933e1e9751910ba",
+        "note": "W49 P1b FINAL (interiors 2d000395 + boundary wall trim)"
+      },
+      {
+        "world": "2933e1e9751910ba",
+        "note": "W49 P1b FINAL"
+      },
+      {
+        "world": "4997064cd74b8e0d",
+        "note": "W49 P1c FINAL (b6 shengxianfang stairs carve)"
+      }
+    ],
+    "file": "evidence/pano-w40/rebind-4997064c.json",
+    "regressionFound": false
+  },
+  "postFinal3Sync": {
+    "note": "post-FINAL#3 stationSource sync (panorama gate 31/33 → 33/33): route-stations 追加 w41/w45 字段后重跑 w23-sync-panorama；contentHash 4c379caa 不变；world.v2/v4/union/graph/attrHash 不变",
+    "worldV3Sha16": "bc01687e642b78be",
+    "attractionsSha16": "41e6cac48ca26e56",
+    "inventorySha16": "22665e731f415c24",
+    "routeStationsSha16": "085f24d49d2b4130",
+    "unchanged": [
+      "contentHash 4c379caa9a1961fb",
+      "world.v2 6f4e59fe55e79612",
+      "world.v4 3bc18dec62abe2dd",
+      "union 58aed72b75d9fc0d",
+      "graph 25ab59c4d474125e",
+      "attractionsHash c7eecebed5e8dcd4",
+      "profile 2ad6f730da7c47ac"
+    ],
+    "e2eRerun": "e2e 67/67 PASS after sync (world 4c379caa unchanged); screenshots regenerated",
+    "supersededBy": "w47Step1"
+  },
+  "w47Step1": {
+    "note": "W47 step1 visual carve: 20 landmark LOD0 carved along W8 shell corridor (13,745 tris); lod1/hlod untouched; contentHash/routes unchanged; full-009 3-col ramp unchanged",
+    "worldV3Sha16": "50351566c02bc9f9",
+    "worldV4Sha16": "7d5a3eb95cc974d0",
+    "attractionsSha16": "6f108af7c72d66f8",
+    "attractionsHash": "3fa3cd7a9b0cb2f1",
+    "unchanged": [
+      "contentHash 4c379caa9a1961fb",
+      "world.v2 6f4e59fe55e79612",
+      "union 58aed72b75d9fc0d",
+      "graph 25ab59c4d474125e",
+      "inventory 22665e731f415c24",
+      "route-stations 085f24d49d2b4130",
+      "profile 2ad6f730da7c47ac"
+    ],
+    "carved": [
+      "doumugong 2083",
+      "shibapan 2097",
+      "bixiaci 3002",
+      "yuhuangding 1026",
+      "tianjie 1010",
+      "tangmoya 984",
+      "riguanfeng 816",
+      "shengxianfang 755",
+      "wuyueduzun 609",
+      "yitianmen 122",
+      "hongmengong 321",
+      "wanxianlou 218",
+      "… 20 landmarks total"
+    ],
+    "notDone": [
+      "s3656.7 bench/zone 岩板尚未归属定、未修",
+      "lod1/hlod 未 carve"
+    ],
+    "e2eRerun": "e2e 67/67 PASS after W47 carve (world 4c379caa unchanged); screenshots/contact sheet regenerated"
+  },
+  "w47Final": {
+    "schemaVersion": "pano-w40-rebind-1",
+    "task": "task-157 / W47 FINAL rebind",
+    "generatedAt": "2026-12-21T12:53:58.473Z",
+    "finalWorldContentHash": "797d387c5b8c8114",
+    "anchorsSha256": "be067c13c797bd74",
+    "hashes": {
+      "worldV2Sha16": "c8f479e9d193eb41",
+      "worldV2Bytes": 818559,
+      "worldV3Sha16": "f5a7a735ba0b19ce",
+      "worldV3Bytes": 1552756,
+      "worldV4Sha16": "52f5e3b2b56c836e",
+      "worldV4Bytes": 1292844,
+      "attractionsSha16": "14b43e27bb07f958",
+      "attractionsBytes": 550049,
+      "attractionsHash": "4c1fafefb2bf40aa",
+      "inventorySha16": "2bef84297ea3df29",
+      "inventoryBytes": 214165,
+      "routeStationsSha16": "da8ed2918a92bf00",
+      "routeStationsBytes": 91802,
+      "unionContentHash": "58aed72b75d9fc0d",
+      "spatialGraphSha16": "25ab59c4d474125e",
+      "shoulderManifestSha16": "82e1825a3d2bd9ca",
+      "shoulderChunks": 58,
+      "profileSha16": "2ad6f730da7c47ac"
+    },
+    "from": "4c379caa9a1961fb",
+    "note": "W47 FINAL (20 landmark LOD0 carve 13,745 tris + 19 landmark lod1/hlod carve 38 files + terrain cap s3600–3760) → contentHash 797d387c5b8c8114; union/graph/shoulder unchanged",
+    "checks": {
+      "unitPassed": 11,
+      "unitTotal": 11,
+      "auditPassed": 37,
+      "auditTotal": 37,
+      "e2ePassed": 67,
+      "e2eTotal": 67,
+      "e2eWorld": "797d387c5b8c8114",
+      "anchorsSha": "be067c13c797bd74",
+      "worldV4Hash": "797d387c5b8c8114",
+      "w44ShoulderRecords": 58,
+      "w44ShoulderManifestChunks": 58,
+      "pwaChaptersCheck": "OK",
+      "typecheck": "exit 0"
+    },
+    "changes": [
+      "build-w40-living → anchors worldContentHash=797d387c5b8c8114, anchorsSha256=be067c13c797bd74",
+      "unit(2)/audit/e2e expected world → 797d387c5b8c8114 (audit union 58aed72b, shoulder 58 unchanged)",
+      "e2e rerun 67/67 on 797d387c; screenshots + contact sheet regenerated; no visual regression",
+      "evidence/pano-w40/summary.json, README.md, doc §9 → W47 FINAL 797d387c; this rebind file"
+    ],
+    "regressionFound": false
+  },
+  "w49P1": {
+    "schemaVersion": "pano-w40-rebind-1",
+    "task": "task-157 / W49 P1 FINAL candidate rebind",
+    "generatedAt": "2026-12-22T01:41:00.594Z",
+    "finalWorldContentHash": "d4d2645805275576",
+    "anchorsSha256": "7fbfcbc17056fc31",
+    "hashes": {
+      "worldV2Sha16": "6ba8e85f8ae9f742",
+      "worldV2Bytes": 818903,
+      "worldV3Sha16": "65d3d15a60f8ddbd",
+      "worldV3Bytes": 1292981,
+      "worldV4Sha16": "0a0adece34b83015",
+      "worldV4Bytes": 1292981,
+      "attractionsSha16": "ee80ee8629b35d0b",
+      "attractionsBytes": 549842,
+      "attractionsHash": "f0ac20ac1a585f5d",
+      "inventorySha16": "fc69a1bced507aef",
+      "inventoryBytes": 214165,
+      "routeStationsSha16": "57cf1a27507bec31",
+      "routeStationsBytes": 91802,
+      "unionContentHash": "b4e808095d0ce5b3",
+      "unionManifestSha16": "67889850e0795835",
+      "shoulderManifestSha16": "603196d50eba76d3",
+      "shoulderChunks": 58,
+      "spatialGraphSha16": "25ab59c4d474125e",
+      "profileSha16": "2ad6f730da7c47ac",
+      "mergedPreviewContentHash": "06ffb8cc48ec7997"
+    },
+    "from": "797d387c5b8c8114",
+    "note": "W49 P1 FINAL candidate: site-first reconstruction (4 P0 courtyard stations shifted: doumugong +27.4 / bixiaci −10.5 / tianjie +17.9 / yuhuangding −20.4; pathside 11; shibapan railing rebuild); contentHash 797d387c → d4d26458; union→b4e80809; shoulder 58 unchanged; graph/profile unchanged; merged preview 06ffb8cc (NOTE: 09:40:55 W37 interiors apply is w49-finisher P1b WIP, not final; per lead stay on d4d26458 broadcast state and await new contentHash)",
+    "checks": {
+      "unitPassed": 11,
+      "unitTotal": 11,
+      "auditPassed": 37,
+      "auditTotal": 37,
+      "e2ePassed": 67,
+      "e2eTotal": 67,
+      "e2eWorld": "d4d2645805275576",
+      "anchorsSha": "7fbfcbc17056fc31",
+      "worldV4Hash": "d4d2645805275576",
+      "w44ShoulderRecords": 58,
+      "w44ShoulderManifestChunks": 58,
+      "pwaChaptersCheck": "OK",
+      "typecheck": "exit 0"
+    },
+    "changes": [
+      "build-w40-living → anchors worldContentHash=d4d2645805275576, anchorsSha256=7fbfcbc17056fc31",
+      "unit(2)/audit/e2e expected world → d4d2645805275576; audit union → b4e808095d0ce5b3; shoulder 58 unchanged",
+      "e2e rerun 67/67 on d4d26458; screenshots + contact sheet regenerated; hero staging/view ids all still valid; no visual regression",
+      "evidence/pano-w40/summary.json, README.md, doc §9 → W49 P1 d4d26458; this rebind file"
+    ],
+    "regressionFound": false
+  },
+  "w49P1b": {
+    "schemaVersion": "pano-w40-rebind-1",
+    "task": "task-157 / W49 P1b FINAL rebind",
+    "generatedAt": "2026-12-22T10:15:43.970Z",
+    "finalWorldContentHash": "2933e1e9751910ba",
+    "anchorsSha256": "7af9e10351e50f5c",
+    "hashes": {
+      "worldV2Sha16": "1465f345f51f7eb3",
+      "worldV2Bytes": 818912,
+      "worldV3Sha16": "d23e93b0c5e1394a",
+      "worldV3Bytes": 1292989,
+      "worldV4Sha16": "6633d7cce6fa0b20",
+      "worldV4Bytes": 1292989,
+      "attractionsSha16": "ec96a64752a67501",
+      "attractionsBytes": 549841,
+      "attractionsHash": "fce248130a950738",
+      "inventorySha16": "fc69a1bced507aef",
+      "inventoryBytes": 214165,
+      "routeStationsSha16": "39efbb87ff3764da",
+      "routeStationsBytes": 91802,
+      "unionContentHash": "031637341e804f5e",
+      "unionManifestSha16": "596b9f2c28a1fbe5",
+      "shoulderManifestSha16": "d1509c3fb9b4e22e",
+      "shoulderChunks": 58,
+      "spatialGraphSha16": "25ab59c4d474125e",
+      "profileSha16": "2ad6f730da7c47ac",
+      "mergedPreviewContentHash": "c6a6aaf899af0ae1",
+      "interiorsContentHash": "2d00039554336e45"
+    },
+    "from": "d4d2645805275576",
+    "note": "W49 P1b FINAL: rebake after W37 interiors apply (cfd8e22d → 2d000395) + trim yitianmen/hongmengong boundary walls (34–41); union→03163734; shoulder 1509c3f (58); merged c6a6aaf8; contentHash d4d26458 → 2933e1e9; v2/v3/v4 sha changed",
+    "checks": {
+      "unitPassed": 11,
+      "unitTotal": 11,
+      "auditPassed": 37,
+      "auditTotal": 37,
+      "e2ePassed": 67,
+      "e2eTotal": 67,
+      "e2eWorld": "2933e1e9751910ba",
+      "anchorsSha": "7af9e10351e50f5c",
+      "worldV4Hash": "2933e1e9751910ba",
+      "w44ShoulderRecords": 58,
+      "w44ShoulderManifestChunks": 58,
+      "pwaChaptersCheck": "OK",
+      "typecheck": "exit 0"
+    },
+    "changes": [
+      "build-w40-living → anchors worldContentHash=2933e1e9751910ba, anchorsSha256=7af9e10351e50f5c",
+      "unit(2)/audit/e2e expected world → 2933e1e9751910ba; audit union → 031637341e804f5e; shoulder 58 unchanged",
+      "e2e rerun 67/67 on 2933e1e9; screenshots + contact sheet regenerated; hero staging/view ids valid; no visual regression",
+      "evidence/pano-w40/summary.json, README.md, doc §9 → W49 P1b FINAL 2933e1e9; this rebind file"
+    ],
+    "regressionFound": false
+  },
+  "w49P1c": {
+    "schemaVersion": "pano-w40-rebind-1",
+    "task": "task-157 / W49 P1c FINAL rebind",
+    "generatedAt": "2026-12-22T10:50:02.082Z",
+    "finalWorldContentHash": "4997064cd74b8e0d",
+    "anchorsSha256": "5561bbe2f13207f8",
+    "hashes": {
+      "worldV2Sha16": "e3bb50e0d4cd0036",
+      "worldV2Bytes": 818912,
+      "worldV3Sha16": "bba552e5321ef8f7",
+      "worldV3Bytes": 1552986,
+      "worldV4Sha16": "01b2e7c389b3f044",
+      "worldV4Bytes": 1292988,
+      "attractionsSha16": "c98e5c6a0d08f964",
+      "attractionsBytes": 549840,
+      "attractionsHash": "ad9e1925a84a9366",
+      "inventorySha16": "1d293ac0088cc790",
+      "inventoryBytes": 214165,
+      "routeStationsSha16": "aa92bee9366293cc",
+      "routeStationsBytes": 91802,
+      "unionContentHash": "0a86a610cf984450",
+      "unionManifestSha16": "ee401c17de3bd44d",
+      "shoulderManifestSha16": "98875979d807b60b",
+      "shoulderChunks": 58,
+      "spatialGraphSha16": "25ab59c4d474125e",
+      "profileSha16": "2ad6f730da7c47ac",
+      "mergedPreviewContentHash": "31c134cb4cda8e5c",
+      "interiorsContentHash": "2d00039554336e45"
+    },
+    "from": "2933e1e9751910ba",
+    "note": "W49 P1c FINAL: b6 camera collision @stairs s8746.71 — shengxianfang shell tris carved (535; shell00 350 / shell01 185; |lat|<=2.4 stairs profile s8734-8794); chain rebuilt union→shoulder→world→nav→w23/pwa; contentHash 2933e1e9 → 4997064c",
+    "checks": {
+      "unitPassed": 11,
+      "unitTotal": 11,
+      "auditPassed": 37,
+      "auditTotal": 37,
+      "e2ePassed": 67,
+      "e2eTotal": 67,
+      "e2eWorld": "4997064cd74b8e0d",
+      "anchorsSha": "5561bbe2f13207f8",
+      "worldV4Hash": "4997064cd74b8e0d",
+      "w44ShoulderRecords": 58,
+      "w44ShoulderManifestChunks": 58,
+      "pwaChaptersCheck": "OK",
+      "typecheck": "exit 0"
+    },
+    "changes": [
+      "build-w40-living → anchors worldContentHash=4997064cd74b8e0d, anchorsSha256=5561bbe2f13207f8",
+      "unit(2)/audit/e2e expected world → 4997064cd74b8e0d; audit union → 0a86a610cf984450; shoulder 58 unchanged",
+      "e2e rerun 67/67 on 4997064c; screenshots + contact sheet regenerated; hero staging/view ids valid; no visual regression",
+      "evidence/pano-w40/summary.json, README.md, doc §9 → W49 P1c FINAL 4997064c; this rebind file"
+    ],
+    "regressionFound": false
+  }
+}

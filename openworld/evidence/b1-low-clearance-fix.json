@@ -1,0 +1,403 @@
+{
+  "schemaVersion": "b1-low-clearance-fix-1",
+  "generatedAt": "2026-12-19T09:04:04.940Z",
+  "author": "b1-fixer-low",
+  "task": "task-9",
+  "status": "candidate-only verification; B1 NOT passed; 4 low-clearance zones cleared, 2 high overpass zones remain (see docs/plans/B1-overpass-disposition.md)",
+  "inputs": {
+    "baseline": {
+      "fullProfileSha256": "9b205b2aabc3ecf54b706909e35cb0b28ed0a7ad7788d78f2b8abbf7389a2895",
+      "dataRepairsSha256": "a7035fe9aec4d08431c3d60af7feb505f0145dea3ab434bfc424f366e71eb854",
+      "afterBypassAuditSha256": "8f9d7c68e38dfae23657eb6fb3994348e9eea28bbe68347981dc05864354dd84",
+      "buildWorldSha256": "68fe2fe05561d15b9886d31e42c906b8a188166a22f79921c68bf8cc58c20a2b",
+      "probeFileSha256": "4f775c6606a484e424b1bc27ff0b59111e6ecbb43db90aac043d7b31c74852cb"
+    },
+    "final": {
+      "fullProfileSha256": "bfe802656399754f9caa3b4d21cd61fed8cba5ca1f5a9c7aa5fcd3d86d057cf0",
+      "dataRepairsSha256": "0055926819cb8f8de432664a9b9794870dbaf568712b0161e4a7e2cc2119cbcb",
+      "afterBypassAuditSha256": "19f88d22dcfc0f24fc8737bc3304b1868f58473936f89bc4727ecb87e35c91fa",
+      "buildWorldSha256": "53879f4241708d39534261f9fd5210727046d86b1755c368d5f1cc110cb141c5",
+      "worldV2Sha256": "1bf5362f027b97d71b4b552cf82f283c8bba01e234185f3241dd7f77c03f8878",
+      "worldV2ContentHash": "6f27c5137ccab1ed",
+      "probeFileSha256": "687f3db729edbc9db181a7354f1d616ec9bec719e1a14a63e6057ee2391c67fc"
+    }
+  },
+  "baseline": {
+    "flagged": 356,
+    "zones": [
+      {
+        "s0": 1891.6,
+        "s1": 1895.6,
+        "rows": 8,
+        "maxExcessM": 1.01
+      },
+      {
+        "s0": 3472,
+        "s1": 3476,
+        "rows": 25,
+        "maxExcessM": 62.98
+      },
+      {
+        "s0": 5935,
+        "s1": 5935,
+        "rows": 1,
+        "maxExcessM": 0.56
+      },
+      {
+        "s0": 6248,
+        "s1": 6249,
+        "rows": 2,
+        "maxExcessM": 0.7
+      },
+      {
+        "s0": 8354.4,
+        "s1": 8356.1,
+        "rows": 8,
+        "maxExcessM": 0.9
+      },
+      {
+        "s0": 10016.1,
+        "s1": 10095.1,
+        "rows": 312,
+        "maxExcessM": 25.48
+      }
+    ],
+    "audit": {
+      "badSlope": 824,
+      "badAngles": 1737,
+      "tiny": 825
+    },
+    "meaningfulGeometry": {
+      "maxNonZeroStepAngleDeg": 102.8,
+      "nonzeroStepsOver30Deg": 89,
+      "maxSlopeDeg": 36.5,
+      "zeroLengthSteps": 1648
+    },
+    "probe": {
+      "forward": {
+        "startS": 1,
+        "endS": 10412.1,
+        "reachedStopAt": true,
+        "stuck": false,
+        "stuckAtS": null,
+        "simulatedTicks": 255828,
+        "fallRespawns": 0
+      },
+      "reverse": {
+        "startS": 10412.1,
+        "endS": 1,
+        "reachedStopAt": true,
+        "stuck": false,
+        "stuckAtS": null,
+        "simulatedTicks": 244873,
+        "fallRespawns": 0
+      }
+    }
+  },
+  "final": {
+    "flagged": 337,
+    "zones": [
+      {
+        "s0": 3472,
+        "s1": 3476,
+        "rows": 25,
+        "maxExcessM": 62.98
+      },
+      {
+        "s0": 10016.1,
+        "s1": 10095.1,
+        "rows": 312,
+        "maxExcessM": 25.48
+      }
+    ],
+    "audit": {
+      "badSlope": 824,
+      "badAngles": 1733,
+      "tiny": 825
+    },
+    "meaningfulGeometry": {
+      "maxNonZeroStepAngleDeg": 88.9,
+      "nonzeroStepsOver30Deg": 85,
+      "maxSlopeDeg": 36.5,
+      "zeroLengthSteps": 1648
+    },
+    "probe": {
+      "forward": {
+        "startS": 1,
+        "endS": 10412.1,
+        "reachedStopAt": true,
+        "stuck": false,
+        "stuckAtS": null,
+        "simulatedTicks": 255332,
+        "fallRespawns": 0
+      },
+      "reverse": {
+        "startS": 10412.1,
+        "endS": 1,
+        "reachedStopAt": true,
+        "stuck": false,
+        "stuckAtS": null,
+        "simulatedTicks": 244660,
+        "fallRespawns": 0
+      }
+    },
+    "consoleErrors": 0,
+    "pageErrors": 0
+  },
+  "steps": [
+    {
+      "step": 0,
+      "name": "baseline (re-verified)",
+      "flagged": 356,
+      "zones": 6,
+      "badSlope": 824,
+      "badAngles": 1737,
+      "tiny": 825,
+      "probe": {
+        "forward": {
+          "startS": 1,
+          "endS": 10412.1,
+          "reachedStopAt": true,
+          "stuck": false,
+          "stuckAtS": null,
+          "simulatedTicks": 255828,
+          "fallRespawns": 0
+        },
+        "reverse": {
+          "startS": 10412.1,
+          "endS": 1,
+          "reachedStopAt": true,
+          "stuck": false,
+          "stuckAtS": null,
+          "simulatedTicks": 244873,
+          "fallRespawns": 0
+        }
+      }
+    },
+    {
+      "step": 1,
+      "zone": "clear-01",
+      "decisionId": "b1-1896-corner-fillet",
+      "change": "fullCurves tangentMode=geometric Hermite 1885.6→1905.6 pull0=pull1=2.83 (0.45x chord)",
+      "flagged": 348,
+      "zones": 5,
+      "badSlope": 824,
+      "badAngles": 1736,
+      "tiny": 825,
+      "localMaxStepAngleDeg": 6.3,
+      "probe": {
+        "forward": {
+          "startS": 1,
+          "endS": 10412.1,
+          "reachedStopAt": true,
+          "stuck": false,
+          "stuckAtS": null,
+          "simulatedTicks": 255618,
+          "fallRespawns": 0
+        },
+        "reverse": {
+          "startS": 10412.1,
+          "endS": 1,
+          "reachedStopAt": true,
+          "stuck": false,
+          "stuckAtS": null,
+          "simulatedTicks": 244776,
+          "fallRespawns": 0
+        }
+      },
+      "verdict": "accepted"
+    },
+    {
+      "step": 2,
+      "zone": "clear-05",
+      "decisionId": "b1-8356-stairs-centerline-smooth",
+      "change": "fullStairSmooths: x/z Laplacian 10 iterations lambda 0.5 on 8352.17→8361.12; all 34 stair rows kept (s/y/riser identical); tx/tz recomputed from geometry",
+      "flagged": 340,
+      "zones": 4,
+      "badSlope": 824,
+      "badAngles": 1736,
+      "tiny": 825,
+      "localMaxStepAngleDeg": 19.6,
+      "probe": {
+        "forward": {
+          "startS": 1,
+          "endS": 10412.1,
+          "reachedStopAt": true,
+          "stuck": false,
+          "stuckAtS": null,
+          "simulatedTicks": 255502,
+          "fallRespawns": 0
+        },
+        "reverse": {
+          "startS": 10412.1,
+          "endS": 1,
+          "reachedStopAt": true,
+          "stuck": false,
+          "stuckAtS": null,
+          "simulatedTicks": 244762,
+          "fallRespawns": 0
+        }
+      },
+      "verdict": "accepted"
+    },
+    {
+      "step": 3,
+      "zone": "clear-04",
+      "decisionId": "b1-6264-loop-entry-fillet",
+      "change": "fullCurves tangentMode=geometric Hermite 6240→6262 pull0=pull1=5.78 (0.4x chord); b1-6264-loop-bypass rows 6262→6295 unchanged",
+      "flagged": 338,
+      "zones": 3,
+      "badSlope": 824,
+      "badAngles": 1734,
+      "tiny": 825,
+      "localMaxStepAngleDeg": 4.5,
+      "probe": {
+        "forward": {
+          "startS": 1,
+          "endS": 10412.1,
+          "reachedStopAt": true,
+          "stuck": false,
+          "stuckAtS": null,
+          "simulatedTicks": 255393,
+          "fallRespawns": 0
+        },
+        "reverse": {
+          "startS": 10412.1,
+          "endS": 1,
+          "reachedStopAt": true,
+          "stuck": false,
+          "stuckAtS": null,
+          "simulatedTicks": 244661,
+          "fallRespawns": 0
+        }
+      },
+      "verdict": "accepted"
+    },
+    {
+      "step": 4,
+      "zone": "clear-03",
+      "decisionId": "b1-5936-seam-fillet",
+      "change": "fullCurves tangentMode=geometric Hermite 5930→5950 pull0=pull1=6.37 (0.4x chord) over the b1-5860/b1-5955 seam",
+      "flagged": 337,
+      "zones": 2,
+      "badSlope": 824,
+      "badAngles": 1733,
+      "tiny": 825,
+      "localMaxStepAngleDeg": 9.1,
+      "probe": {
+        "forward": {
+          "startS": 1,
+          "endS": 10412.1,
+          "reachedStopAt": true,
+          "stuck": false,
+          "stuckAtS": null,
+          "simulatedTicks": 255332,
+          "fallRespawns": 0
+        },
+        "reverse": {
+          "startS": 10412.1,
+          "endS": 1,
+          "reachedStopAt": true,
+          "stuck": false,
+          "stuckAtS": null,
+          "simulatedTicks": 244660,
+          "fallRespawns": 0
+        }
+      },
+      "verdict": "accepted"
+    }
+  ],
+  "removedZones": [
+    {
+      "zone": "clear-01",
+      "s": "1891.6–1895.6",
+      "points": 8,
+      "maxExcessM": 1.01,
+      "fixedBy": "b1-1896-corner-fillet"
+    },
+    {
+      "zone": "clear-05",
+      "s": "8354.4–8356.1",
+      "points": 8,
+      "maxExcessM": 0.9,
+      "fixedBy": "b1-8356-stairs-centerline-smooth"
+    },
+    {
+      "zone": "clear-04",
+      "s": "6248–6249",
+      "points": 2,
+      "maxExcessM": 0.7,
+      "fixedBy": "b1-6264-loop-entry-fillet"
+    },
+    {
+      "zone": "clear-03",
+      "s": "5935",
+      "points": 1,
+      "maxExcessM": 0.56,
+      "fixedBy": "b1-5936-seam-fillet"
+    }
+  ],
+  "remainingZones": [
+    {
+      "s0": 3472,
+      "s1": 3476,
+      "points": 25,
+      "maxExcessM": 62.98,
+      "disposition": "high overpass — NOT signed; see docs/plans/B1-overpass-disposition.md"
+    },
+    {
+      "s0": 10016.1,
+      "s1": 10095.1,
+      "points": 312,
+      "maxExcessM": 25.48,
+      "disposition": "high overpass — NOT signed; see docs/plans/B1-overpass-disposition.md"
+    }
+  ],
+  "assertions": {
+    "noNewFlagKeys": true,
+    "removedFlagCount": 19,
+    "remaining337IdenticalToBaseline": true,
+    "remainingAreClear02AndClear06": true,
+    "rowCountUnchanged": 11700,
+    "probeAllReachedStopAt": true,
+    "probeStuckFalseAllSteps": true,
+    "probeFall0AllSteps": true,
+    "localStepAngleBeforeAfterDeg": {
+      "clear-01": [
+        102.8,
+        6.3
+      ],
+      "clear-05": [
+        72.6,
+        19.6
+      ],
+      "clear-04": [
+        88,
+        4.5
+      ],
+      "clear-03": [
+        63.3,
+        9.1
+      ]
+    }
+  },
+  "supersededAttempt": {
+    "id": "b1-8356-stairs-corner-fillet",
+    "status": "superseded-by-stair-centerline-smooth",
+    "what": "fullCurves tangentMode=geometric Hermite 8352.17→8361.12 pull2.67; cleared clear-05 and passed bidirectional walk (F255488 / R244740, 0 fall) after clear-01 was already in place (340 flagged/4 zones)",
+    "reason": "not a regression — rejected because it replaced 34 stair rows (17 risers) with 10 1m ramp rows, losing step-rise/step-run structure; stair-preserving smoothing keeps all 34 rows and also clears, so the fillet record is kept as superseded in data-repairs.fullCurves"
+  },
+  "notes": [
+    "audit badSlope/badAngles counts include 90-degree artifacts from duplicated riser rows (zero-length xz steps); they are 1648 zero-length steps in both baseline and final. Meaningful geometry excludes zero-length steps: max step angle 102.8→88.9, >30deg steps 89→85, max slope 36.5 unchanged.",
+    "after-bypass thresholds unchanged (excess>0.35m, 5 probe lats). No change to clear-02 (25 pts, max 62.98m) or clear-06 (312 pts, max 25.48m); those remain the b1-high-analyst disposition work.",
+    "all four fixes are candidate-pending-field-validation; B1 gate is not passed."
+  ],
+  "artifacts": [
+    "world-src/route-audit/after-bypass-audit.json",
+    "evidence/b1-after-bypass-audit-final.json",
+    "evidence/b-full-route-probe.json",
+    "evidence/b-full-route-probe-bi.json",
+    "test-results/b-full-route-probe.json",
+    "test-results/b-full-route-probe-bi.json"
+  ]
+}

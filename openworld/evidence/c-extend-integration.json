@@ -1,0 +1,320 @@
+{
+  "schemaVersion": "c-extend-integration-1",
+  "task": "task-65",
+  "owner": "c-app-extend",
+  "generatedAt": "2026-12-19T19:37:10.931Z",
+  "designLevel": true,
+  "status": "C extend wired: timeWeather tick/setTime/setWeather + HUD; shop/wallet kind:'shop' UI buy/sell + initial wallet + save + condition gates. Tested (not a C gate). B gate remains waiver-aware PASS; literalVerdict NOT_PASS.",
+  "content": {
+    "path": "world-src/gameplay/c-slice-extend.json",
+    "bytes": 6237,
+    "sha256": "2756fee4a7f24e79534bac2a2e8105f0b4ef2310e897baa374c7032058551e68",
+    "designLevelComment": "DESIGN-LEVEL TEST CONTENT (设计级测试内容，非正式文案 / 非测绘实测): C 阶段延伸接线 task-65 — timeWeather + shop/wallet. This file ADDS to (never edits) world-src/gameplay/c-street-slice.content.json (task-62). s anchors are design estimates on the street arc-length axis (1652.6..1897.5), not surveyed anchors. All names/prices/quest copy are placeholder design-level test data, not production content.",
+    "counts": {
+      "walletInitial": {
+        "coin": 30,
+        "token": 2
+      },
+      "items": 3,
+      "codex": 2,
+      "quests": 1,
+      "interactions": 2,
+      "shops": 2,
+      "currencies": 2
+    },
+    "baseContentUntouched": {
+      "path": "world-src/gameplay/c-street-slice.content.json",
+      "bytes": 15372,
+      "sha256": "02a4ce523a72aae4d24f182c26270666ecdced6ab72f3e4a075513d3adecef10"
+    }
+  },
+  "files": {
+    "added": [
+      {
+        "path": "src/ui/gameplayExtend.ts",
+        "bytes": 1775,
+        "sha256": "4fe273c78138d7b230bbaf70cc714481fb507013dc8852a76e7acdd58d9de6b0"
+      },
+      {
+        "path": "world-src/gameplay/c-slice-extend.json",
+        "bytes": 6237,
+        "sha256": "2756fee4a7f24e79534bac2a2e8105f0b4ef2310e897baa374c7032058551e68"
+      },
+      {
+        "path": "tests/unit/cAppExtend.test.mjs",
+        "bytes": 28191,
+        "sha256": "fe177a52b775f428289b15cceb8b0be65c22379dcfd39a9e4e4209bdaf27ac11"
+      },
+      {
+        "path": "evidence/c-extend-integration.json",
+        "note": "this summary file"
+      }
+    ],
+    "modified": [
+      {
+        "path": "src/game/app.ts",
+        "bytes": 77453,
+        "sha256": "6eda6d8cd771073537c02e56b836c0d459bd57661e35c25a660fedb62cce6897"
+      },
+      {
+        "path": "src/ui/gameplayController.ts",
+        "bytes": 22834,
+        "sha256": "b2e5e2f75a539a190714ba64206b8cc293958e4133c50670e9ab9ee5a89e0b90"
+      },
+      {
+        "path": "src/ui/gameplayUi.ts",
+        "bytes": 36084,
+        "sha256": "1396181ce663d7ed2918682e36b42ba9e96c44c37c910e5a01e6a2796a58cb98"
+      },
+      {
+        "path": "src/core/saveService.ts",
+        "bytes": 2778,
+        "sha256": "e89c5f02fa54cea778c43a0e16b44385b2c456a05be3b73feebd2d8432362a4c"
+      },
+      {
+        "path": "tests/c-slice-e2e.mjs",
+        "bytes": 46123,
+        "sha256": "45b98bbb23a4b152cda47c4af31d1653e4b17504461ed9542727617e591c1784"
+      },
+      {
+        "path": "package.json",
+        "bytes": 4051,
+        "sha256": "62e86a1e019a5ec36136f6c44b5633f34f88b0aa2b9af489f319b8c5e4598448"
+      },
+      {
+        "path": "docs/plans/C-slice-integration.md",
+        "bytes": 47033,
+        "sha256": "cbe470f28e00395894e03e00b13061910a4a578a01ab2db0af9fcf7f0687f716"
+      }
+    ],
+    "coreModulesUnchanged": [
+      {
+        "path": "src/world/timeWeather.ts",
+        "bytes": 47453,
+        "sha256": "7a374d26ed54c1b45f998c4f87e638a875cd4d85c696af84a9615867ca60a5c1"
+      },
+      {
+        "path": "src/gameplay/shop.ts",
+        "bytes": 35920,
+        "sha256": "3f69981b40f3d553634c35050a92eab09f1d0efe9d371b6659796145d35d26e7"
+      },
+      {
+        "path": "src/gameplay/wallet.ts",
+        "bytes": 10928,
+        "sha256": "35ff513c422c4878dfd6d20d4e2c4bcbbb09ce3acba67bc19319ae1b2b39d36b"
+      }
+    ]
+  },
+  "tests": {
+    "typecheck": {
+      "command": "npm run typecheck",
+      "exitCode": 0,
+      "log": {
+        "path": "evidence/c-extend-typecheck.log",
+        "bytes": 64,
+        "sha256": "720e02b52b4fe92b5e6aaeaf8e439ce0854ad4b5a06e12ae4ea98227a4e8e68e"
+      }
+    },
+    "build": {
+      "command": "npm run build",
+      "exitCode": 0,
+      "log": {
+        "path": "evidence/c-extend-build.log",
+        "bytes": 24152,
+        "sha256": "a909efa0378dad0c391789e73c3d0a280e4cf8287c729959d2b4af2224a7559d"
+      },
+      "note": "production Vite build (HAS_E2E_ADAPTER flag off in prod)"
+    },
+    "unit": {
+      "command": "npm run test:unit",
+      "total": 429,
+      "pass": 429,
+      "fail": 0,
+      "prior": 407,
+      "added": 22,
+      "newFile": "tests/unit/cAppExtend.test.mjs",
+      "log": {
+        "path": "evidence/c-extend-unit.log",
+        "bytes": 44166,
+        "sha256": "09145f5c305116dfcc86714ddb123eddc89d055d2f38d9d9f1ceb233f10e196f"
+      }
+    },
+    "cSliceE2e": {
+      "command": "npm run c:slice:e2e",
+      "ok": true,
+      "summary": {
+        "total": 161,
+        "pass": 161,
+        "fail": 0
+      },
+      "prior": 89,
+      "addedExtend": 72,
+      "report": {
+        "path": "evidence/c-slice-e2e.json",
+        "bytes": 24877,
+        "sha256": "0406efda627c3103ca8c0ae375e5e17d9f19aa9a63c62ff51439f857fb7078bb"
+      },
+      "log": {
+        "path": "evidence/c-slice-e2e.log",
+        "bytes": 5672,
+        "sha256": "e0da176c44763b682c64fbb921aae1b286bb423434d108ea91ee84ed7e65e30b"
+      },
+      "screenshots": [
+        {
+          "path": "evidence/c-extend-shop-locked.png",
+          "bytes": 205575,
+          "sha256": "290c9c2d285b71e7702d8d988ce08e486fd243048201c5a9edb57d827f0717ef"
+        },
+        {
+          "path": "evidence/c-extend-shop.png",
+          "bytes": 269084,
+          "sha256": "0805576b5dc0ebfff376c7876e99e5e6d5c00ae34f3de7e65eba87746a1c8060"
+        }
+      ]
+    },
+    "checkE2e": {
+      "command": "npm run check:e2e",
+      "ok": true,
+      "smoke": {
+        "ok": 4,
+        "total": 4,
+        "path": "test-results/p0-matrix-a-check.json"
+      },
+      "b6CameraE2e": {
+        "ok": true,
+        "summary": {
+          "pass": 11,
+          "total": 11,
+          "poses": 288,
+          "violations": 0
+        }
+      },
+      "b4NpcE2e": {
+        "ok": true,
+        "summary": {
+          "pass": 34,
+          "total": 34
+        }
+      },
+      "log": {
+        "path": "evidence/c-slice-check-e2e.log",
+        "bytes": 13236,
+        "sha256": "bfaea1990729fff8917627553e5286e9ed1f666dc479a544c673f253f23f1e62"
+      }
+    },
+    "b1Gate": {
+      "command": "npm run check:b1",
+      "verdict": "PASS",
+      "summary": {
+        "total": 29,
+        "pass": 29,
+        "fail": 0,
+        "blockers": 0
+      },
+      "report": {
+        "path": "evidence/b1-gate-report.json",
+        "bytes": 54619,
+        "sha256": "edc5eeb2a7742b6a6677b79b9f70ff23da79290fca01c52cf3f705d66c5eb761"
+      },
+      "testResultsCopy": "test-results/b1-gate-report.json",
+      "ledgerSha256": "6b4622cf6d25d755e11e6586b47bf35feb30a641aab0446d98a4e530fc13ccfe"
+    },
+    "bGate": {
+      "command": "node scripts/validate-b-gate.mjs --report evidence/b6-b-gate-report.json --budget evidence/b6-budget-report.json",
+      "verdict": "PASS",
+      "literalVerdict": "NOT_PASS",
+      "waiverAware": true,
+      "summary": {
+        "total": 33,
+        "pass": 24,
+        "fail": 0,
+        "notDone": 5,
+        "advisory": 4,
+        "waived": 5,
+        "blocking": 29,
+        "blockers": 5,
+        "waivedBlockers": 5,
+        "activeBlockers": 0,
+        "literalBlockers": 5,
+        "exit": {
+          "total": 12,
+          "pass": 9,
+          "fail": 0,
+          "notDone": 3,
+          "advisory": 0,
+          "waived": 3
+        },
+        "exitBlockers": 3,
+        "exitWaivedBlockers": 3,
+        "exitActiveBlockers": 0,
+        "literalExitBlockers": 3,
+        "aggregate": {
+          "total": 14,
+          "pass": 14,
+          "fail": 0,
+          "notDone": 0,
+          "advisory": 0,
+          "waived": 0
+        },
+        "scope": {
+          "total": 2,
+          "pass": 0,
+          "fail": 0,
+          "notDone": 2,
+          "advisory": 0,
+          "waived": 2
+        },
+        "waiver": {
+          "total": 1,
+          "pass": 1,
+          "fail": 0,
+          "notDone": 0,
+          "advisory": 0,
+          "waived": 0
+        }
+      },
+      "liveUnit": {
+        "tests": 429,
+        "pass": 429,
+        "fail": 0
+      },
+      "report": {
+        "path": "evidence/b6-b-gate-report.json",
+        "bytes": 60208,
+        "sha256": "792159bac8c4943f32affd24b4645e75fab5d8777a190f043b9cc447139c5632"
+      },
+      "budget": {
+        "path": "evidence/b6-budget-report.json",
+        "bytes": 7754,
+        "sha256": "0e53e4e5b18bb4ced258acbe10320686d6c790f026dbe21320a47c99f80efb26"
+      }
+    }
+  },
+  "refreeze": {
+    "type": "S13 inputs.final.appTsSha256 re-bind only (no walk re-run)",
+    "before": "49019726f753dba550478d7e18df202599e2bf9011ea3a7dcdd79ad1a1cf34ab",
+    "after": "6eda6d8cd771073537c02e56b836c0d459bd57661e35c25a660fedb62cce6897",
+    "ledger": {
+      "path": "evidence/b1-arc-reparam.json",
+      "bytes": 65391,
+      "sha256": "6b4622cf6d25d755e11e6586b47bf35feb30a641aab0446d98a4e530fc13ccfe"
+    },
+    "archive": {
+      "previousLedger": "evidence/b1-arc-reparam.s13-cappextend-archive.json",
+      "previousLedgerSha256": "2c28c7c349ea09d886a63058b86e8a7b87f124fa79eab91c87a8af69559f6d77",
+      "previousGateReport": "evidence/b1-gate-report.s13-cappextend-archive.json",
+      "previousGateReportSha256": "1e7506ac82dc1e24a9b1011eec16b32572374d34b7c692ae001fa18091f8e28b"
+    },
+    "amendmentBlock": "cAppExtend",
+    "worldGeometryWalkEvidenceUnchanged": true
+  },
+  "limitations": [
+    "No timeWeather lighting/fog/material hookup (sun/ambient exposed in view only).",
+    "No time threshold event notifications (time objectives not auto-notified).",
+    "Time/weather and gameplay are street-only (stairs/full unchanged).",
+    "Shop content is design-level (2 shops / 3 offers / 2 currencies); no restock/discount/bundle; C-shop D5/D6 semantics retained.",
+    "Active shop overlay is ephemeral (not saved); state.shops unlock + counters are saved.",
+    "Not a C gate; B gate is waiver-aware PASS with literalVerdict NOT_PASS (5 waived NOT_DONE unchanged).",
+    "No git operations performed."
+  ]
+}

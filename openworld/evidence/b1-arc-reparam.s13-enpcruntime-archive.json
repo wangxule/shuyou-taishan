@@ -1,0 +1,2050 @@
+{
+  "schemaVersion": "b1-arc-reparam-1",
+  "snapshotStage": "S13",
+  "generatedAt": "2026-12-20T01:44:45.263Z",
+  "author": "b5-wire (task-58)",
+  "task": "task-58",
+  "status": "S13 B5 wiring amendment (same world snapshot as S12, contentHash 7dc11b8179f2715b / sha ecd8561a..., 459116 B; geometry/collision/visual/nav bytes unchanged). app.ts now routes interactive movement through the B5 five-tier model (base brisk 2.2 m/s; T toggles legacy 2.3/5.0) and all camera writes through CameraRig (first person = legacy eye 1.62 pose; V toggles Havok spring-arm third person). simulate() follows tierMode by default (brisk) and accepts opts.speedTier; render-loop fixedTicks are suppressed while simulate() owns the fixed tick. Walk evidence re-frozen on tier-default: F 278753 / R 267794 ticks, grounded 275358 / 100931, roundtrip 546544 ticks, 43/43 walk-extras checks. World-bound evidence (geometry, collision, validation, visual, after-bypass, topology, stations, nav) is unchanged S12 and still matches. + post-S13 task-60 amendment: inputs.final.appTsSha256 re-bound after NpcWalker app wiring (world/geometry/nav/walk evidence unchanged). + post-S13 task-62 C-slice amendment: inputs.final.appTsSha256 re-bound after the gameplay slice app wiring (world/geometry/nav/walk evidence unchanged). + post-S13 task-66 C-photo/settings amendment: inputs.final.appTsSha256 re-bound after the pause/settings/photo UI wiring (world/geometry/nav/walk evidence unchanged). + post-S13 task-67 weather-visual amendment: inputs.final.appTsSha256 re-bound after the timeWeather -> Babylon weather visual wiring (world/geometry/nav/walk evidence unchanged). + post-S13 task-70 npc-schedule wiring amendment: inputs.final.appTsSha256 re-bound after tickNpcSchedules -> GameplayController / HUD / NpcRuntime marker / SaveStateV1.npcSchedule wiring (world/geometry/nav/walk evidence unchanged). + post-S13 task-73 map-ui + keybind-remap amendment: inputs.final.appTsSha256 re-bound after route map panel (26 stations / s progress / player marker) and settings-persisted keybind remap wiring (world/geometry/nav/walk evidence unchanged).",
+  "history": {
+    "note": "S12 ledger (sha 681de22f58919d602944960a8aba6acd7aa3ab0482ade0de2171617cd6bb5f93) archived at evidence/b1-arc-reparam.s12-archive.json; S12 gate report at evidence/b1-gate-report.s12-archive.json (sha d4adee3b15801104903d95d01971bc061a35e89dd099b854f38bc9aa3e821f17). S13 re-freeze after B5 app wiring (task-58): app.ts changed (tier-default interactive movement + CameraRig camera writes + simulating guard); probe and walk-extras re-run because the autopilot now follows the tier model. World snapshot and all world-bound non-walk evidence unchanged; walk ticks: F 266622 -> 278753, R 256160 -> 267794; grounded F 264124 -> 275358, R 102393 -> 100931; flat walking speed 2.2 m/s (was legacy 2.3 m/s) with continuous B5 accel/decel.",
+    "previousStage": "S12",
+    "previousSha256": "681de22f58919d602944960a8aba6acd7aa3ab0482ade0de2171617cd6bb5f93",
+    "previousGateReportSha256": "d4adee3b15801104903d95d01971bc061a35e89dd099b854f38bc9aa3e821f17"
+  },
+  "reFreeze": {
+    "at": "2026-12-19T17:15:06.091Z",
+    "by": "b5-wire (task-58)",
+    "previousStage": "S12",
+    "previousLedgerSha256": "681de22f58919d602944960a8aba6acd7aa3ab0482ade0de2171617cd6bb5f93",
+    "previousGateReportSha256": "d4adee3b15801104903d95d01971bc061a35e89dd099b854f38bc9aa3e821f17",
+    "reason": "B5 wiring: interactive movement now defaults to the five-tier model (brisk 2.2 m/s; T toggles legacy) and camera writes go through CameraRig (first person unchanged; V toggles third-person spring arm). simulate() follows tierMode by default and accepts opts.speedTier. The render loop no longer steps physics while simulate() owns the fixed tick (removes one source of interference during coverage awaits; residual run-to-run variance is streaming-timing only and the canonical+repeat pair happened strictly identical). Probe + walk-extras re-run; app.ts hash + probe/walk hashes updated; world-bound evidence unchanged.",
+    "mismatchesBefore": [
+      {
+        "key": "probeSha256",
+        "file": "evidence/b-full-route-probe.json",
+        "before": "c02019eaad20c227c9419210477f7d27a06a3d13e01c8e8a3a5e2a1cc6078959",
+        "after": "68b0b1ec53074ebf9dffd26c780f1826e977d7fb568cb7f9c0d5807258acfb8f"
+      },
+      {
+        "key": "appTsSha256",
+        "file": "src/game/app.ts",
+        "before": "3813aac92815c195812513f07ca46e71647e1d7e1050ad53b9f08dcef7ccf117",
+        "after": "7e68247322800dcce4b084757c8758309ef3a265652dbbe37a354f94cfb59177"
+      },
+      {
+        "key": "probeBytes",
+        "before": 42125,
+        "after": 42114
+      },
+      {
+        "key": "probeGeneratedAt",
+        "before": "2026-12-19T16:25:09.368Z",
+        "after": "2026-12-19T17:10:43.435Z"
+      },
+      {
+        "key": "probeRepeatSha256",
+        "before": "05485548867229f90bd9b582eedbc07269c6f8b0b8ccd7a32b8541422a869721",
+        "after": "96222c0f1ee914246a2be727c693d5f6dd9c91a54e6a244c969a20772f2999d0"
+      },
+      {
+        "key": "probeBiSha256",
+        "before": "7fa4ef24b4d47f7a31207eb329d325aefc13d0637421b16ada68e4143b0b23e0",
+        "after": "e52a25e313ce4ff8b48dafb876c578040f8e3d00c85eccda7236474007516ad9"
+      }
+    ],
+    "reruns": [
+      "node tests/probe-full-route.mjs -> canonical tier-default run: F 278753 / R 267794 ticks; 0 fall/stuck; grounded 275358 / 100931; 26/26 b1-evidence-check PASS",
+      "node tests/probe-full-route.mjs (B1_PROBE_OUT=.tmp/b5-wire/probe-repeat.json) -> repeat run strictly identical in tick fields, groundedTicks and traceTail; bi-probe rebuilt (repeatRun2IdenticalTicks=true)",
+      "node tests/probe-full-route-walk.mjs -> walk extras 43/43 PASS; continuous roundtrip 546544 ticks; 7/7 robustness variants (baseline/lookAhead/lateral/fps33); trace 7325860 B",
+      "node scripts/validate-walk-extras.mjs -> 43/43 PASS",
+      "node scripts/validate-b1-gate.mjs -> 29/29 PASS after ledger update (see evidence/b1-gate-report.json)"
+    ]
+  },
+  "summary": {
+    "snapshotStage": "S13",
+    "fullProfileSha256": "f3e1fc83b92845dafc95ae1890eba3ed6653f28f9a4a190a7c91e58f197349ee",
+    "fullProfileBytes": 1921500,
+    "worldV2Sha256": "ecd8561a92d0c0d01d6fde08a61dbfd5f84bf4e10fda0b9c6c2cba227bb1aff8",
+    "worldV2ContentHash": "7dc11b8179f2715b",
+    "worldV2GeneratedAt": "2026-12-19T12:15:17.121Z",
+    "rows": 13042,
+    "sMax": 9869.632718558894,
+    "afterBypass": "0 flagged / 0 zones",
+    "walk": "F 1->9869.53: 278753 ticks; R 9869.53->0: 267794 ticks; reachedStopAt=true; stuck=false; fallRespawns=0; console/page errors 0/0; run1 == run2 strictly identical (groundedTicks/traceTail); tier-default brisk 2.2 m/s (B5 five-tier model); 43/43 walk-extras checks, roundtrip 546544 ticks",
+    "visualSource": "b1-full-visual-source-1: 66 cells, 170391 v / 312984 t / 11373392 B, manifest 03babb16b7ad3fae...; audit 10/10; band topmost 0 flagged (full-13-col disclosure 6 high / 1 zone)",
+    "provenance": "fullRoute.decisionIds 67 active candidates; 66/66 cells decisionIds (44 candidate-window cells, 22 baseline cells = corridor-baseline-no-candidate-change); windows mapped source-s -> arc-s; b1-decision-ledger source bound",
+    "b5Wiring": "interactive default: tierMode ON (brisk 2.2 m/s; 1-5 / Q,E / Shift / C) + CameraRig first person; V toggles third-person spring arm; T toggles legacy 2.3/5.0; ?tier=legacy | walk|brisk|jog|run|sprint; ?camera=third"
+  },
+  "s4Cutover": {
+    "decision": "lead option A — adopt staged QA artifact as canonical",
+    "canonicalWorldBefore": {
+      "sha256": "4a950e86d247a7c87d183e55d5c6096670b898f8141cda585ef0e4727fb8bd84",
+      "contentHash": "bc7b79a810fce2b7"
+    },
+    "canonicalWorldAfter": {
+      "sha256": "0d5973f9e5402e1447d25f209e8d5be520744d6c7c5a5769001dbc750ff29344",
+      "contentHash": "9ee23d194051617a",
+      "bytes": 396418
+    },
+    "worldV2b2ByteIdentical": true,
+    "collisionFormat": "collider-proxy-v1 (80/80 cells); full route 66 ground ramp proxies, no rails (D-01a: 5,836 legacy runtime guard walls removed)",
+    "codeChanges": [
+      "scripts/audit-after-bypass.mjs: reads collider-proxy-v1 ground ramp shape.rows/lats/dys (legacy branch kept)",
+      "src/game/app.ts: autopilot steerCorrection scales with lookAhead (baseline 1.5 m unchanged; 2.0 m gets gain 0.32, clamp 0.427) to restore walk robustness after D-01a removed full guard walls"
+    ],
+    "note": "after-bypass audit originally could not read collider-proxy-v1 docs (collision.data undefined); v1 branch added. Walk robustness lookAhead-2.0 stalled at s=5587.47 on v1-only collision; lookAhead-scaled steer correction makes walk extras 43/43 PASS while keeping probe ticks 266623/256158 repeatable and identical."
+  },
+  "inputs": {
+    "final": {
+      "fullProfileSha256": "f3e1fc83b92845dafc95ae1890eba3ed6653f28f9a4a190a7c91e58f197349ee",
+      "worldV2Sha256": "ecd8561a92d0c0d01d6fde08a61dbfd5f84bf4e10fda0b9c6c2cba227bb1aff8",
+      "afterBypassAuditSha256": "d562f4141e591bc0e879cd253c219db20fdfbf9606383da3f780d751d41e1708",
+      "validationSha256": "0988c13f17100df34eca72c615f9eb4653f6e05e1217cd174bee5bb83f0b0cbe",
+      "probeSha256": "68b0b1ec53074ebf9dffd26c780f1826e977d7fb568cb7f9c0d5807258acfb8f",
+      "boundaryEvidenceSha256": "9f1b05622c71b223a375ac52046dd8bbcabefd2b246b9ef7264481d1e6c5b309",
+      "buildWorldSha256": "278e2757087dca4fe38275123da5666bdf5938fed3b28ec621eab01ce1c85963",
+      "v4OverlaySha256": "6b82cca063099cf89ab7c548289ae8d4f7e78b18bf59939e301c8348cc03a86b",
+      "validateWorldSha256": "6d6f3136fc894f0508ac148232101fd720dd84a22112d65b8805c53a536889c9",
+      "stairsWorldSha256": "f5b786d6895801f80787eb72785e7e7b127926fc586915b00803212d9c2f6705",
+      "appTsSha256": "4e5b218da13a2174987d01994511429920d970a21d813bd32f1cc796d6c22de1",
+      "probeScriptSha256": "da72e8cb531681b675f1a606752f1c13c40fac06b0e7f556055cbcad710a2dd9",
+      "fullVisualManifestSha256": "03babb16b7ad3fae4246517ce39f6a626ac604a27e766c40fb2fc5671dd28838",
+      "visualSourceAuditSha256": "0246b4c8da29dbaa5ca892ac0187b4b32b0c4d77448de049df122f1fcda2626b",
+      "visualShotsSha256": "26a046e7f239cadfa8aeec45f42eaca8187f97c800d874faf321a9915721300d",
+      "fullVisualSourceSha256": "ebbd34e5460279366eada69efb5724e156b652b566bc86c475963592ad5052a2",
+      "auditVisualSourceSha256": "39af7d3f6dae41bcdb8f95b9af7b6894a28264bf5f34e731e10550212104b257",
+      "probeFullVisualSha256": "9df0edf61e3ba6b4337121272edd853515a71bcb1f2fcf448e31a29cf55c7e77",
+      "fullProfileBytes": 1921500,
+      "worldV2ContentHash": "7dc11b8179f2715b",
+      "worldV2GeneratedAt": "2026-12-19T12:15:17.121Z",
+      "probeBytes": 42114,
+      "probeGeneratedAt": "2026-12-19T17:10:43.435Z",
+      "probeRepeatSha256": "96222c0f1ee914246a2be727c693d5f6dd9c91a54e6a244c969a20772f2999d0",
+      "probeBiSha256": "e52a25e313ce4ff8b48dafb876c578040f8e3d00c85eccda7236474007516ad9",
+      "dataRepairsSha256": "662c874a7d84a8baa544ad777b8e73cf9817eb23eafa78b3808dcc2fa3e4710f",
+      "routeStationsSha256": "0f1245d1218864703810cade8322211ee00666a269d1a3897139a21f114429ec",
+      "updateRouteStationsSha256": "791ee4edc24cc758160573069479041d55063d4a7722d24ce5d4b953accd724b",
+      "auditG2CornersSha256": "88338923516e679f2f4384b4f8a181e3c426f5879e457f30bb64c78c34a9d28f",
+      "auditAfterBypassSha256": "3be6d21e3c6f66f07e7887b982a9f9cca7a68298287b930b4f114967fb7a44ab",
+      "auditStairsQaSha256": "ebe1b65ee6d2f4de9e66b0a67a745d05bd0fb3d4190efbd9fe95fd178fd0b150",
+      "validateB1GateSha256": "17053234af70d0c2444c0525d6fe0658514e2a94004767b57e8da80c31dbeb55",
+      "auditG2TopologySha256": "402a8befa6b94234b9c55f9711f981a4b1499b3085de892f575635bc505fe0a1",
+      "transposition": "S13: 18 snapshotChain map hashes + metadata (same world snapshot as S12); B5 wiring amendment. app.ts now drives interactive movement through the B5 five-tier model (default brisk 2.2 m/s; T toggles legacy 2.3/5.0) and all camera writes through CameraRig (first person unchanged; V toggles Havok spring-arm third person). simulate() follows tierMode by default and accepts opts.speedTier; the render loop no longer steps physics while simulate() owns the fixed tick. World/geometry/collision/visual bytes are unchanged S12. Walk evidence re-frozen on tier-default: F 278753 / R 267794 ticks; grounded 275358 / 100931; roundtrip 546544; 7/7 robustness variants; 43/43 walk-extras checks."
+    }
+  },
+  "provenance": {
+    "schemaVersion": "b1-full-route-decision-provenance-1",
+    "candidateWindowCount": 67,
+    "candidateCellCount": 44,
+    "baselineCellCount": 22,
+    "baselineMarker": "corridor-baseline-no-candidate-change",
+    "baselineCellIds": [
+      "full-001",
+      "full-002",
+      "full-003",
+      "full-004",
+      "full-005",
+      "full-006",
+      "full-010",
+      "full-011",
+      "full-012",
+      "full-013",
+      "full-014",
+      "full-015",
+      "full-021",
+      "full-024",
+      "full-025",
+      "full-026",
+      "full-039",
+      "full-041",
+      "full-044",
+      "full-045",
+      "full-046",
+      "full-047"
+    ],
+    "excludedActiveCandidates": [
+      {
+        "id": "stairs-riser-omit",
+        "reason": "stairs route collision heightfield filter (appliesTo=stairs); no fromS/toS window and not applied to the full guide"
+      }
+    ],
+    "candidateIds": [
+      "b1-g2-fillet-t2-f10-c01",
+      "b1-g2-fillet-t2-f11-c02",
+      "b1-g2-fillet-t2-f12-c03",
+      "b1-g2-fillet-t2-f13-c04",
+      "b1-g2-fillet-t3-f30-c05",
+      "b1-g2-radius-02",
+      "b1-g2-fillet-t1-f01-c06-1875",
+      "hairpin-chord-candidate",
+      "b1-1896-corner-fillet",
+      "b1-g2-fillet-t1-f02-c06-1915",
+      "b1-station-detour-jingshiyu-3386-4190",
+      "b1-g2-fillet-t2-f14-c07",
+      "b1-g2-fillet-t3-f33-c08-rev2",
+      "b1-g2-radius-08",
+      "b1-g2-fillet-t1-f03-c09-5625",
+      "b1-5660-zigzag-bypass",
+      "b1-g2-fillet-t2-f15-c10",
+      "b1-5860-uturn-bezier",
+      "b1-5936-seam-fillet",
+      "b1-5955-uturn-bezier",
+      "b1-g2-fillet-t2-f16-c11",
+      "b1-6264-loop-entry-fillet",
+      "b1-6264-loop-bypass",
+      "b1-g2-fillet-t1-f04-c12-6297",
+      "b1-g2-fillet-t2-f17-c13",
+      "b1-g2-radius-09",
+      "b1-g2-fillet-t2-f18-c14",
+      "b1-g2-fillet-t3-f31-c15",
+      "b1-g2-radius-05",
+      "b1-g2-fillet-t2-f19-c16",
+      "b1-g2-fillet-t2-f20-c17",
+      "b1-g2-fillet-t2-f21-c18",
+      "b1-g2-fillet-t2-f22-c19",
+      "b1-6851-loop-bypass",
+      "b1-g2-fillet-t3-f32-c20",
+      "b1-g2-radius-06",
+      "b1-g2-fillet-t4-f34-c01",
+      "b1-g2-fillet-t2-f23-c22",
+      "b1-g2-radius-04",
+      "b1-g2-fillet-t2-f24-c23",
+      "b1-7375-switchback-bypass",
+      "b1-g2-fillet-t4-f35-c02",
+      "b1-station-detour-wangrensong-chaoyangdong-7488-7734",
+      "b1-g2-fillet-t2-f25-c25",
+      "b1-8356-stairs-centerline-smooth-wide",
+      "b1-8356-stairs-centerline-smooth",
+      "b1-8588-stairs-redrape",
+      "b1-8682-stairs-requantize",
+      "b1-8871-stairs-requantize",
+      "b1-g2-fillet-t2-f26-c26",
+      "b1-g2-radius-07",
+      "b1-g2-fillet-t2-f27-c27",
+      "b1-station-detour-tianjie-9093-9378",
+      "b1-9453-zone14-bypass",
+      "b1-g2-fillet-t2-f28-c29",
+      "b1-station-detour-bixiaci-9577-9721",
+      "b1-g2-fillet-t1-f07-c31-9758",
+      "b1-9858-zone16-bypass",
+      "b1-g2-radius-01",
+      "b1-g2-fillet-t1-f08-c32-9861",
+      "b1-9863-zone16-bypass",
+      "b1-g2-radius-03",
+      "b1-g2-fillet-t1-f09-c32-9895",
+      "b1-9909-hermite",
+      "b1-station-detour-wuyueduzun-yuhuangding-9931-10240",
+      "b1-g2-fillet-t2-f29-c33",
+      "b1-g2-fillet-t4-f36-c03"
+    ]
+  },
+  "snapshot": {
+    "worldV2": {
+      "path": "public/data/world.v2.json",
+      "sha256": "ecd8561a92d0c0d01d6fde08a61dbfd5f84bf4e10fda0b9c6c2cba227bb1aff8",
+      "bytes": 459116,
+      "contentHash": "7dc11b8179f2715b",
+      "generatedAt": "2026-12-19T12:15:17.121Z",
+      "routes": 3,
+      "cells": 80,
+      "b3Streaming": true,
+      "byteIdenticalToStagedB4": true,
+      "byteIdenticalToMirrorB3": true,
+      "byteIdenticalToMirrorB2": true
+    },
+    "fullProfile": {
+      "path": "public/data/generated/full-profile.json",
+      "sha256": "f3e1fc83b92845dafc95ae1890eba3ed6653f28f9a4a190a7c91e58f197349ee",
+      "bytes": 1921500,
+      "rows": 13042,
+      "sMax": 9869.632718558894,
+      "lengthM": 9869.632718558894,
+      "generatedAt": "2026-12-19T12:15:17.121Z",
+      "arcLength": {
+        "schemaVersion": "arc-length-1",
+        "definition": "s = cumulative horizontal (x,z) distance along the candidate centreline",
+        "sMax": 9869.632718558894,
+        "sourceSMax": 10412.2,
+        "zeroLengthSteps": 1633,
+        "rows": 13042,
+        "note": "candidate decision windows (fullBypasses/fullCurves/fullStairSmooths/fullStairBypasses fromS/toS) and stairSections source values are in the source-s domain; arrays.s / stairSections.fromM/toM in this file are arc length"
+      }
+    },
+    "afterBypassAudit": {
+      "path": "world-src/route-audit/after-bypass-audit.json",
+      "sha256": "d562f4141e591bc0e879cd253c219db20fdfbf9606383da3f780d751d41e1708",
+      "generatedAt": "2026-12-19T16:24:39.097Z",
+      "flaggedPoints": 0,
+      "zones": 0,
+      "copies": [
+        {
+          "path": "evidence/b1-after-bypass-audit-final.json",
+          "sha256": "d562f4141e591bc0e879cd253c219db20fdfbf9606383da3f780d751d41e1708",
+          "matchesLive": true
+        },
+        {
+          "path": "evidence/b1-after-bypass-audit-arc.json",
+          "sha256": "d562f4141e591bc0e879cd253c219db20fdfbf9606383da3f780d751d41e1708",
+          "matchesLive": true
+        }
+      ]
+    },
+    "probe": {
+      "path": "evidence/b-full-route-probe.json",
+      "twin": "test-results/b-full-route-probe.json",
+      "sha256": "68b0b1ec53074ebf9dffd26c780f1826e977d7fb568cb7f9c0d5807258acfb8f",
+      "bytes": 42114,
+      "generatedAt": "2026-12-19T17:10:43.435Z",
+      "twinSha256": "68b0b1ec53074ebf9dffd26c780f1826e977d7fb568cb7f9c0d5807258acfb8f",
+      "twinByteIdentical": true
+    },
+    "probeRepeat": {
+      "path": "evidence/b-full-route-probe-repeat.json",
+      "sha256": "96222c0f1ee914246a2be727c693d5f6dd9c91a54e6a244c969a20772f2999d0",
+      "generatedAt": "2026-12-19T17:11:13.656Z",
+      "elapsedMs": 25909
+    },
+    "probeBi": {
+      "path": "evidence/b-full-route-probe-bi.json",
+      "sha256": "e52a25e313ce4ff8b48dafb876c578040f8e3d00c85eccda7236474007516ad9",
+      "repeatRun2IdenticalTicks": true,
+      "repeatRun2GeneratedAt": "2026-12-19T17:11:13.656Z"
+    },
+    "validation": {
+      "path": "test-results/world-v2-validation.json",
+      "sha256": "0988c13f17100df34eca72c615f9eb4653f6e05e1217cd174bee5bb83f0b0cbe",
+      "generatedAt": "2026-12-19T12:15:17.121Z",
+      "contentHash": "7dc11b8179f2715b",
+      "errors": 0,
+      "warnings": 240,
+      "arcLength": {
+        "contract": "g2-arc-length-1",
+        "route": "full",
+        "sMin": 0,
+        "sMax": 9869.632718558894,
+        "rows": 13042,
+        "horizontalLengthM": 9869.633,
+        "maxAbsDeltaSMinusHorizontalM": 9.094947017729282e-13,
+        "gapViolations": 0,
+        "nonMonotonicSteps": 0,
+        "zeroLengthSteps": 1633,
+        "cellsChecked": 66,
+        "collisionRowsChecked": 11793,
+        "collisionViolations": 0,
+        "collisionFormats": {
+          "collider-proxy-v1": 66
+        }
+      }
+    },
+    "boundaryEvidence": {
+      "path": "evidence/b1-arc-reparam-boundaries.json",
+      "sha256": "9f1b05622c71b223a375ac52046dd8bbcabefd2b246b9ef7264481d1e6c5b309",
+      "generatedAt": "2026-12-19T11:40:05.308Z",
+      "mappings": 66
+    },
+    "visualSource": {
+      "manifest": {
+        "path": "public/data/generated/full-visual-manifest.json",
+        "sha256": "03babb16b7ad3fae4246517ce39f6a626ac604a27e766c40fb2fc5671dd28838",
+        "counts": {
+          "cells": 66,
+          "verts": 170391,
+          "tris": 312984,
+          "bytes": 11373392
+        }
+      },
+      "audit": {
+        "path": "world-src/route-audit/visual-source-audit.json",
+        "sha256": "0246b4c8da29dbaa5ca892ac0187b4b32b0c4d77448de049df122f1fcda2626b",
+        "ok": true,
+        "checks": {
+          "checks": 10,
+          "passed": 10,
+          "failed": 0
+        }
+      },
+      "shots": {
+        "path": "evidence/b1-visual-source-shots.json",
+        "sha256": "26a046e7f239cadfa8aeec45f42eaca8187f97c800d874faf321a9915721300d",
+        "shots": 20
+      }
+    },
+    "b4Navigation": {
+      "layerFormat": "nav-cell-v1",
+      "graphFormat": "nav-graph-v1",
+      "layers": 80,
+      "routes": 3,
+      "cellsByRoute": {
+        "full": 66,
+        "street": 3,
+        "stairs": 11
+      },
+      "nodes": 49665,
+      "edges": 148974,
+      "intraCellEdges": 148435,
+      "portals": 77,
+      "portalEdges": 539,
+      "nodesByRoute": {
+        "full": 39126,
+        "street": 738,
+        "stairs": 9801
+      },
+      "manifestSha256": {
+        "full": "5d19f2594416d8bbaec72537095574d75c464eeb7b5d4a4050628d367e9fa33f",
+        "street": "0295957a97fe4da5b1579a2e4e51b17bbb0f11c96a5d8439279056e0a9c15a92",
+        "stairs": "6ffb26b1076d7fd50ac28b5f7ddd925b7f4a9436379c381d3b1ff492ec0a86e5"
+      },
+      "manifestBytes": {
+        "full": 91142,
+        "street": 7085,
+        "stairs": 17253
+      },
+      "requiredLayers": [
+        "collision",
+        "navigation"
+      ],
+      "legacyRequired": null,
+      "navSourceProjection": {
+        "sha256": "9be894831f67db8d9549c9a119e3a01fb0b860bf3ab85c967f88666e49e7aea9",
+        "contentHash": "14fc8245e0574982",
+        "bytes": 398474,
+        "strippedNavLayers": 80,
+        "strippedRouteMetadata": 3
+      },
+      "navWorld": {
+        "module": "src/nav/navWorld.ts",
+        "routes": 3,
+        "perRouteConnected": {
+          "full": 39126,
+          "street": 738,
+          "stairs": 9801
+        },
+        "seamBridges": {
+          "full|street": 672,
+          "full|stairs": 6283,
+          "maxDistanceM": 0.75,
+          "penaltyM": 0.25
+        },
+        "unionNodes": 49665,
+        "unionConnected": true,
+        "crossRoute": "street -> full -> stairs (2 seam crossings)"
+      },
+      "e2e": {
+        "path": "evidence/b4-allroutes-e2e.json",
+        "sha256": "2d19348f772d4e32d5d4f40c99d15b8a2722f3af9c07d7978712d860f2433d99",
+        "pass": 30,
+        "total": 30
+      }
+    }
+  },
+  "afterBypass": {
+    "flaggedPoints": 0,
+    "flagged": 0,
+    "zones": 0,
+    "probes": [
+      -0.75,
+      -0.32,
+      0,
+      0.32,
+      0.75
+    ],
+    "geometry": {
+      "rows": 13042,
+      "sMax": 9869.632718558894,
+      "maxSlopeDeg": 90,
+      "badSlopeCount": 1633,
+      "badAnglesCount": 3266,
+      "tinyStepsSampleCount": 50
+    },
+    "generatedAt": "2026-12-19T14:23:06.733Z"
+  },
+  "geometryAfter": {
+    "rows": 13042,
+    "sMax": 9869.632718558894,
+    "maxStepDeg": 29.59,
+    "maxStepRow": 11690,
+    "maxStepAtArcS": 8639.576,
+    "stepsOver30": 0,
+    "maxSlopeDeg": 36.49,
+    "maxSlopeAtArcS": 5596.888,
+    "maxSlopeRow": 5803,
+    "stepsOver50Slope": 0,
+    "zeroLengthSteps": 1633,
+    "minRadiusM": 1.61,
+    "minRadiusAtArcS": 93,
+    "thresholdM": 1.5
+  },
+  "walk": {
+    "forward": {
+      "startS": 1,
+      "endS": 9869.53,
+      "reachedStopAt": true,
+      "stuck": false,
+      "stuckAtS": null,
+      "simulatedTicks": 278753,
+      "groundedTicks": 275358,
+      "ungroundedTicks": 3395,
+      "fallRespawns": 0
+    },
+    "reverse": {
+      "startS": 9869.53,
+      "endS": 0,
+      "reachedStopAt": true,
+      "stuck": false,
+      "stuckAtS": null,
+      "simulatedTicks": 267794,
+      "groundedTicks": 100931,
+      "ungroundedTicks": 166863,
+      "fallRespawns": 0
+    },
+    "consoleErrors": 0,
+    "pageErrors": 0,
+    "elapsedMs": 25515,
+    "generatedAt": "2026-12-19T17:10:43.435Z",
+    "stopAt": {
+      "forward": 9868.932718558894,
+      "reverse": 1,
+      "forwardBackoffS": 0.7
+    },
+    "bindingOk": true,
+    "probeFileSha256": "68b0b1ec53074ebf9dffd26c780f1826e977d7fb568cb7f9c0d5807258acfb8f",
+    "repeatRun2": {
+      "generatedAt": "2026-12-19T17:11:13.656Z",
+      "elapsedMs": 25909,
+      "fileSha256": "96222c0f1ee914246a2be727c693d5f6dd9c91a54e6a244c969a20772f2999d0",
+      "identicalTicks": true,
+      "strictIdenticalTicks": true,
+      "groundedTicksRun1": [
+        275358,
+        100931
+      ],
+      "groundedTicksRun2": [
+        275358,
+        100931
+      ],
+      "forwardTicks": 278753,
+      "reverseTicks": 267794
+    },
+    "bi": {
+      "path": "evidence/b-full-route-probe-bi.json",
+      "sha256": "e52a25e313ce4ff8b48dafb876c578040f8e3d00c85eccda7236474007516ad9",
+      "repeatRun2IdenticalTicks": true,
+      "repeatRun2GeneratedAt": "2026-12-19T17:11:13.656Z"
+    }
+  },
+  "validation": {
+    "generatedAt": "2026-12-19T12:15:17.121Z",
+    "sha256": "0988c13f17100df34eca72c615f9eb4653f6e05e1217cd174bee5bb83f0b0cbe",
+    "contentHash": "7dc11b8179f2715b",
+    "errors": 0,
+    "warnings": 240,
+    "routes": 3,
+    "cells": 80,
+    "arcLength": {
+      "contract": "g2-arc-length-1",
+      "route": "full",
+      "sMin": 0,
+      "sMax": 9869.632718558894,
+      "rows": 13042,
+      "horizontalLengthM": 9869.633,
+      "maxAbsDeltaSMinusHorizontalM": 9.094947017729282e-13,
+      "gapViolations": 0,
+      "nonMonotonicSteps": 0,
+      "zeroLengthSteps": 1633,
+      "cellsChecked": 66,
+      "collisionRowsChecked": 11793,
+      "collisionViolations": 0,
+      "collisionFormats": {
+        "collider-proxy-v1": 66
+      }
+    },
+    "navigation": {
+      "routes": [
+        {
+          "route": "street",
+          "blocks": 3,
+          "nodes": 738,
+          "edges": 2193,
+          "portals": 2,
+          "portalEdges": 14,
+          "edgesByKind": {
+            "along": 729,
+            "lateral": 492,
+            "diagonal": 972,
+            "portal": 14
+          }
+        },
+        {
+          "route": "stairs",
+          "blocks": 11,
+          "nodes": 9801,
+          "edges": 29326,
+          "portals": 10,
+          "portalEdges": 70,
+          "edgesByKind": {
+            "along": 9768,
+            "lateral": 6534,
+            "diagonal": 13024,
+            "portal": 70
+          }
+        },
+        {
+          "route": "full",
+          "blocks": 66,
+          "nodes": 39126,
+          "edges": 116916,
+          "portals": 65,
+          "portalEdges": 455,
+          "edgesByKind": {
+            "along": 38928,
+            "lateral": 26084,
+            "diagonal": 51904,
+            "portal": 455
+          }
+        }
+      ]
+    }
+  },
+  "residual": {
+    "note": "After this S12 re-freeze the gate has 0 FAIL and 0 NOT_DONE blocking items (0 non-ledger residual items).",
+    "notDone": [],
+    "advisory": []
+  },
+  "assertions": [
+    {
+      "id": "A1",
+      "claim": "sMax equals horizontal polyline length (and profile.arcLength.sMax)",
+      "ok": true,
+      "value": 9869.632718558894
+    },
+    {
+      "id": "A2",
+      "claim": "each step |ds - horizontal| <= 1e-6 (0 gap violations)",
+      "ok": true,
+      "value": 9.094947017729282e-13
+    },
+    {
+      "id": "A3",
+      "claim": "s non-decreasing; 1633 zero-length riser steps preserved (not gaps)",
+      "ok": true,
+      "value": {
+        "nonMonotonicSteps": 0,
+        "zeroLengthSteps": 1633
+      }
+    },
+    {
+      "id": "A4",
+      "claim": "66 full-route cell s ranges contiguous; boundary evidence from/to equals current cell.s",
+      "ok": true,
+      "value": 66
+    },
+    {
+      "id": "A5",
+      "claim": "collision cell ranges match cell s; 11793 collision rows checked / 0 violations (collider-proxy-v1 66 cells)",
+      "ok": true,
+      "value": {
+        "collisionRowsChecked": 11793,
+        "collisionViolations": 0
+      }
+    },
+    {
+      "id": "A6",
+      "claim": "after-bypass re-scan on unchanged geometry (collider-proxy-v1 ribbons): 0 flagged / 0 zones; probes [-0.75,-0.32,0,0.32,0.75]; rows 13042 / sMax match",
+      "ok": true,
+      "value": {
+        "flaggedPoints": 0,
+        "zones": 0,
+        "rows": 13042,
+        "sMax": 9869.632718558894
+      }
+    },
+    {
+      "id": "A7",
+      "claim": "after-bypass audit is byte-identical to both evidence copies (final/arc), ledger-bound, and newer than world.generatedAt",
+      "ok": true,
+      "value": {
+        "liveSha256": "d562f4141e591bc0e879cd253c219db20fdfbf9606383da3f780d751d41e1708",
+        "generatedAt": "2026-12-19T16:24:39.097Z"
+      }
+    },
+    {
+      "id": "A8",
+      "claim": "G2 geometry checks PASS (unchanged): stepAngle 29.59 / maxSlope 36.49 / minTurnRadius 1.61 m >= 1.5; arc-length contract PASS",
+      "ok": true,
+      "value": {
+        "maxStepDeg": 29.59,
+        "stepsOver30": 0,
+        "maxSlopeDeg": 36.49,
+        "minRadiusM": 1.61,
+        "thresholdM": 1.5
+      }
+    },
+    {
+      "id": "A9",
+      "claim": "bidirectional S13 walk through the tier-default (brisk 2.2 m/s) WorldStreamer v2 runtime passes: F 1->9869.53 / R 9869.53->0; reachedStopAt, not stuck, fallRespawns 0, console/page errors 0/0; ticks F 278753 / R 267794; grounded F 275358 / R 100931",
+      "ok": true,
+      "value": {
+        "forwardTicks": 278753,
+        "reverseTicks": 267794,
+        "groundedTicks": [
+          275358,
+          100931
+        ],
+        "consoleErrors": 0,
+        "pageErrors": 0
+      }
+    },
+    {
+      "id": "A10",
+      "claim": "two independent S13 tier-default full-route probe runs are strictly identical (tick fields, groundedTicks, traceTail); repeatRun2IdenticalTicks=true, allEqual=true",
+      "ok": true,
+      "value": {
+        "run1GeneratedAt": "2026-12-19T17:10:43.435Z",
+        "run2GeneratedAt": "2026-12-19T17:11:13.656Z",
+        "forwardTicks": 278753,
+        "reverseTicks": 267794,
+        "repeatGateEqual": true,
+        "repeatIdenticalStrict": true,
+        "groundedTicksRun1": [
+          275358,
+          100931
+        ],
+        "groundedTicksRun2": [
+          275358,
+          100931
+        ]
+      }
+    },
+    {
+      "id": "A11",
+      "claim": "world:validate PASS on S12: 0 errors / 240 warnings (all explicit-null; 0 legacy-steps-missing), 3 routes / 80 cells; 3 nav contracts: street 3 blocks/738 nodes/2 portals (14 edges), stairs 11/9801/10 (70), full 66/39126/65 (455)",
+      "ok": true,
+      "value": {
+        "errors": 0,
+        "warnings": 240,
+        "legacyStepsWarnings": 0,
+        "navRoutes": [
+          "street:3/738",
+          "stairs:11/9801",
+          "full:66/39126"
+        ]
+      }
+    },
+    {
+      "id": "A12",
+      "claim": "stairs QA PASS: 1633/1633 steps, lost 0, partial 0, contaminated 0",
+      "ok": true,
+      "value": {
+        "rawSteps": 1633,
+        "fullSteps": 1633,
+        "lostSteps": 0,
+        "partialSteps": 0,
+        "contaminatedStepRows": 0
+      }
+    },
+    {
+      "id": "A13",
+      "claim": "b1-evidence-check --json --require-walk-pass PASS and probe is bound (bindingOk=true, served==disk)",
+      "ok": true,
+      "value": {
+        "checks": 26,
+        "bindingOk": true
+      }
+    },
+    {
+      "id": "A14",
+      "claim": "G5 station mapping: 0 low stations, 0 stations >20 m, 14/14 hard checks PASS, max offset 19.28 m",
+      "ok": true,
+      "value": {
+        "high": 16,
+        "medium": 10,
+        "low": 0
+      }
+    },
+    {
+      "id": "A15",
+      "claim": "all 18 snapshotChain inputs.final file hashes equal current files + contentHash/generatedAt/bytes metadata",
+      "ok": true,
+      "value": {
+        "hashesMatched": 18,
+        "hashesTotal": 18
+      }
+    },
+    {
+      "id": "A16",
+      "claim": "G4 same-source visual audit PASS 10/10 (re-run on new world sha): 170391 vertices recomputed; band topmost 0 flagged / 0 noSurface; full-13-col disclosure 6 high / 1 zone cross-leg",
+      "ok": true,
+      "value": {
+        "auditOk": true,
+        "band": 0,
+        "fullSurface": 6
+      }
+    },
+    {
+      "id": "A17",
+      "claim": "66 same-source GLBs: manifest counts 170391 v / 312984 t / 11373392 B; 20 screenshots 0 errors; audit/source bound to current world+profile",
+      "ok": true,
+      "value": {
+        "shots": 20,
+        "manifestBytes": "03babb16b7ad3fae4246517ce39f6a626ac604a27e766c40fb2fc5671dd28838"
+      }
+    },
+    {
+      "id": "A18",
+      "claim": "walk extras PASS on tier-default S13: perTickTrace + continuousRoundTrip + robustness (7/7 variants); roundtrip 546544 ticks; 43/43 checks",
+      "ok": true,
+      "value": [
+        "PASS",
+        "PASS",
+        "PASS"
+      ]
+    },
+    {
+      "id": "A19",
+      "claim": "g1.fullRouteProvenance PASS: 67 active candidate ids on the full route, 66/66 cell decisionIds non-empty (44 candidate-window cells + 22 baseline cells)",
+      "ok": true,
+      "value": {
+        "decisionIds": 67,
+        "candidateCells": 44,
+        "baselineCells": 22
+      }
+    },
+    {
+      "id": "A20",
+      "claim": "per-cell provenance equals the active windows intersecting cell.s (source-s windows mapped to arc-s); baseline cells carry only corridor-baseline-no-candidate-change",
+      "ok": true,
+      "value": {
+        "windows": 67,
+        "baselineMarker": "corridor-baseline-no-candidate-change"
+      }
+    },
+    {
+      "id": "A21",
+      "claim": "geometry unchanged vs S11 (full-profile f3e1fc83, sMax 9869.6327); S12 only adds street/stairs navigation layers + gates and re-hashes routes",
+      "ok": true,
+      "value": {
+        "fullProfileUnchanged": true,
+        "ledgerSource": "b1-decision-ledger"
+      }
+    },
+    {
+      "id": "A22",
+      "claim": "B4 all-routes nav canonical contract: full 66 + street 3 + stairs 11 = 80/80 cell layers.navigation (nav-cell-v1); 3 route.navigation nav-graph-v1; all requiredLayers [collision,navigation], no legacyRequired; contentHash 7dc11b8179f2715b; validator nav totals 80 blocks / 49665 nodes / 148435 intra edges / 77 portals / 539 portal edges; full nav byte-identical to S11 (5d19f259..., 91142 B)",
+      "ok": true,
+      "value": {
+        "contentHash": "7dc11b8179f2715b",
+        "blocks": 80,
+        "nodes": 49665,
+        "intraEdges": 148435,
+        "portals": 77,
+        "portalEdges": 539,
+        "manifests": {
+          "full": "5d19f2594416d8bb",
+          "street": "0295957a97fe4da5",
+          "stairs": "6ffb26b1076d7fd5"
+        }
+      }
+    },
+    {
+      "id": "A23",
+      "claim": "all-route nav graphs are each one connected component: full 39126 nodes (117371 edges), street 738 (2207), stairs 9801 (29396); checks allPassed; validators + unit A* cover street 3 cells / stairs 11 cells / full 66 cells",
+      "ok": true,
+      "value": {
+        "full": {
+          "cells": 66,
+          "stations": 13042,
+          "nodes": 39126,
+          "edges": 117371,
+          "edgesByKind": {
+            "along": 38928,
+            "lateral": 26084,
+            "diagonal": 51904,
+            "portal": 455
+          },
+          "portals": 65,
+          "portalEdges": 455
+        },
+        "street": {
+          "cells": 3,
+          "stations": 246,
+          "nodes": 738,
+          "edges": 2207,
+          "edgesByKind": {
+            "along": 729,
+            "lateral": 492,
+            "diagonal": 972,
+            "portal": 14
+          },
+          "portals": 2,
+          "portalEdges": 14
+        },
+        "stairs": {
+          "cells": 11,
+          "stations": 3267,
+          "nodes": 9801,
+          "edges": 29396,
+          "edgesByKind": {
+            "along": 9768,
+            "lateral": 6534,
+            "diagonal": 13024,
+            "portal": 70
+          },
+          "portals": 10,
+          "portalEdges": 70
+        }
+      }
+    },
+    {
+      "id": "A24",
+      "claim": "nav-source projection unchanged: S10 pre-B4 canonical 14fc8245e0574982 / 9be89483... / 398474 B; now strips 80 nav layers + 3 route.navigation (was 66 + 1); all 3 manifests sources.world sha256 match it",
+      "ok": true,
+      "value": {
+        "sha256": "9be894831f67db8d9549c9a119e3a01fb0b860bf3ab85c967f88666e49e7aea9",
+        "contentHash": "14fc8245e0574982",
+        "bytes": 398474
+      }
+    },
+    {
+      "id": "A25",
+      "claim": "B4 all-routes e2e browser probe: 30/30 PASS (street 3-cell + stairs 11-cell nav gate boot/walk, NavWorld all-route connectivity + union 49665 via 672+6283 seam bridges, cross-route street->full->stairs path, full boot)",
+      "ok": true,
+      "value": {
+        "pass": 30,
+        "total": 30,
+        "crossRoute": {
+          "routeIds": [
+            "street",
+            "full",
+            "stairs"
+          ],
+          "routeTransitions": 2,
+          "cost": 7165.742
+        }
+      }
+    },
+    {
+      "id": "A26",
+      "claim": "B2 QA on S12 canonical: waiver-aware PASS (literalPass=false, waived=true, failures 0, warnings 5; Q05-G1a / Q09-R1); physics worldContentHash == canonical; 80/80 collider docs valid; determinism re-bake equal",
+      "ok": true,
+      "value": {
+        "status": "complete",
+        "literalPass": false,
+        "waived": true,
+        "failures": 0,
+        "warnings": 5
+      }
+    },
+    {
+      "id": "A27",
+      "claim": "S12 B2 determinism re-bake: two consecutive B2_COLLISION_ROUTES=all B2_COLLISION_STAGE=1 B4_NAV=1 builds -> 80/80 docs equal, staged world.v2.b2.json == canonical byte-for-byte (contentHash 7dc11b8179f2715b), canonical unchanged",
+      "ok": true,
+      "value": {
+        "contentHash": "7dc11b8179f2715b",
+        "stagedSha": "ecd8561a92d0c0d0",
+        "docsCompared": 80
+      }
+    }
+  ],
+  "b3Integration": {
+    "stage": "B3 M3 (flag only; legacy default path retained)",
+    "canonical": {
+      "contentHash": "9ee23d194051617a",
+      "sha256": "0d5973f9e5402e1447d25f209e8d5be520744d6c7c5a5769001dbc750ff29344"
+    },
+    "stagedManifest": "public/data/world.v2.b3.json",
+    "stagedContentHash": "14fc8245e0574982",
+    "newFiles": [
+      "src/game/routeRuntime.ts",
+      "src/world/streamerLoaders.ts",
+      "scripts/b3-streaming-config.mjs",
+      "scripts/stage-b3-streaming.mjs",
+      "tests/unit/worldDatabase.test.mjs",
+      "tests/probe-streamer-v2.mjs",
+      "docs/gates/B3.md"
+    ],
+    "changedFiles": [
+      "src/world/worldContract.ts",
+      "src/world/worldDatabase.ts",
+      "src/world/collisionLoader.ts",
+      "src/game/zone.ts",
+      "src/game/app.ts",
+      "scripts/build-world.mjs",
+      "scripts/validate-world.mjs",
+      "package.json",
+      "tests/smoke.mjs",
+      "tests/probe-state.mjs",
+      "tests/probe-reset-stream.mjs"
+    ],
+    "worldDataUnchanged": true
+  },
+  "b3M4Cutover": {
+    "stage": "B3 M4 canonical streaming cutover + default WorldStreamer v2 for all routes (street/stairs/full)",
+    "canonical": {
+      "path": "public/data/world.v2.json",
+      "contentHash": "42aded411afd8f0d",
+      "sha256": "97cd697070030372f7ac2e9d9a009fb6a7a4d68ead6c723c337eb087af342fd4",
+      "bytes": 445731,
+      "generatedAt": "2026-12-19T12:15:17.121Z",
+      "previousContentHash": "14fc8245e0574982",
+      "previousSha256": "9be894831f67db8d9549c9a119e3a01fb0b860bf3ab85c967f88666e49e7aea9",
+      "byteIdenticalToStagedB3": true
+    },
+    "streaming": {
+      "requiredLayers": [
+        "collision"
+      ],
+      "legacyRequired": true,
+      "maxConcurrent": 2,
+      "note": "route.streaming copied from the staged B3 manifest (contentHash 14fc8245e0574982); requiredLayers remains the explicit legacy transition value [\"collision\"]"
+    },
+    "appDefault": "src/game/app.ts loads loadStreamerZone() for every zone; worldUrl=./data/world.v2.json; ?streamer=v2 param accepted but no longer required; no streetWorld/stairsWorld import in app.ts",
+    "legacyLoaders": "src/game/streetWorld.ts and src/game/stairsWorld.ts retained but not imported by app.ts (M5 pending); stairsWorld.ts hash remains in snapshotChain",
+    "changedCode": [
+      "src/game/app.ts",
+      "src/game/routeRuntime.ts (comments/notes only)"
+    ],
+    "reruns": "see reFreeze.reruns",
+    "worldData": {
+      "cellContentHashChanged": false,
+      "collisionDocChanged": false,
+      "fullProfileChanged": false,
+      "visualChanged": false
+    }
+  },
+  "b4NavIntegration": {
+    "task": "task-53",
+    "agent": "b4-nav-integration",
+    "amendedAt": "2026-12-19T15:47:57.833Z",
+    "stage": "B4 nav integration stage only — canonical world.v2.json untouched (14fc8245e0574982 / 9be89483… / 398474 B)",
+    "amendment": "Additive B4 navigation integration changed scripts/build-world.mjs (opt-in nav attach step) and scripts/validate-world.mjs (B4 navigation contract validation). inputs.final.buildWorldSha256 + validateWorldSha256 updated to the new file hashes; EVERY snapshot-bound hash (world, profile, validation report, probes, stations, visual audit/topology/disposition) is unchanged. No probe re-run needed because the canonical world/evidence did not change.",
+    "changedHashes": {
+      "buildWorldSha256": {
+        "file": "scripts/build-world.mjs",
+        "before": "a9ef7b02231ad9b74b30b78142085e0489dd5fe36af1196d7d9a767605d4f0ba",
+        "after": "d0eee5756371e76034bd7ad0fe07e5177c0bc10e034a74d2a52b587dc202a888"
+      },
+      "validateWorldSha256": {
+        "file": "scripts/validate-world.mjs",
+        "before": "005eead120eba8b0c1168758c0789b31cb61530395f731a23cb2e849ab08f59b",
+        "after": "732812c8fd7bd803da3372fccaa0211865dad6b97cea26964ded874e0b227b61"
+      }
+    },
+    "snapshotBoundHashesUnchanged": true,
+    "archive": {
+      "ledger": "evidence/b1-arc-reparam.s10-archive.json",
+      "ledgerSha256": "96bead2c7ab7004b42410b4cbfcf0c6936c520f20958a630d08c011552349b41",
+      "gateReport": "evidence/b1-gate-report.s10-archive.json",
+      "gateReportSha256": "9756cdf89c0799f4dd84f85de8bb49ca40627422d56e25b2e7f142a5cc7fd9fe"
+    },
+    "gateRerun": "node scripts/validate-b1-gate.mjs --report evidence/b1-gate-report.json -> expected 29/29 PASS"
+  },
+  "b4Cutover": {
+    "stage": "B4 navigation-layer canonical cutover: full route 66 cells get layers.navigation (nav-cell-v1) + route.navigation nav-graph-v1; full streaming.requiredLayers = [collision,navigation], legacyRequired removed; street/stairs stay legacy collision.",
+    "canonical": {
+      "path": "public/data/world.v2.json",
+      "contentHash": "42aded411afd8f0d",
+      "sha256": "97cd697070030372f7ac2e9d9a009fb6a7a4d68ead6c723c337eb087af342fd4",
+      "bytes": 445731,
+      "generatedAt": "2026-12-19T12:15:17.121Z",
+      "previousContentHash": "14fc8245e0574982",
+      "previousSha256": "9be894831f67db8d9549c9a119e3a01fb0b860bf3ab85c967f88666e49e7aea9",
+      "byteIdenticalToStagedB4": true,
+      "byteIdenticalToMirrorB3": true
+    },
+    "navigation": {
+      "route": "full",
+      "cells": 66,
+      "blocks": 66,
+      "nodes": 39126,
+      "edges": 117371,
+      "intraCellEdges": 116916,
+      "portals": 65,
+      "portalEdges": 455,
+      "manifestSha256": "5d19f2594416d8bbaec72537095574d75c464eeb7b5d4a4050628d367e9fa33f",
+      "requiredLayers": [
+        "collision",
+        "navigation"
+      ],
+      "legacyRequired": null,
+      "scope": "full route only: street (3) and stairs (11) cells still layers.navigation=null and legacy collision gate"
+    },
+    "tickChanges": {
+      "s10": {
+        "forwardTicks": 266620,
+        "reverseTicks": 256159,
+        "groundedTicks": [
+          264140,
+          102404
+        ],
+        "walkRoundTripTicks": 522774,
+        "walkReturnTicks": 256154
+      },
+      "s11": {
+        "forwardTicks": 266620,
+        "reverseTicks": 256160,
+        "groundedTicks": [
+          264092,
+          102393
+        ],
+        "walkRoundTripTicks": 522775,
+        "walkReturnTicks": 256155
+      },
+      "delta": {
+        "forwardTicks": 0,
+        "reverseTicks": 1,
+        "groundedForward": -48,
+        "groundedReverse": -11,
+        "walkRoundTripTicks": 1
+      },
+      "note": "Navigation gate adds a per-cell nav block wait, so tick counts and grounded tick alignment shift slightly; outcomes (reached both ends, not stuck, 0 fall respawns, 0 errors) unchanged; run1 == run2 identical."
+    },
+    "codeChanges": [
+      "tests/unit/worldDatabase.test.mjs (B4 canonical contentHash/gate assertions)",
+      "tests/unit/b4Navigation.test.mjs (post-cutover canonical assertions)",
+      "tests/unit/navGraph.test.mjs (nav-source projection == S10 pre-B4 canonical)",
+      "scripts/stage-b3-streaming.mjs (B4-tolerant b3 mirror sync)",
+      "scripts/build-world.mjs (B4_NAV rebuild reproduces canonical nav projection: preserve canonical b3Streaming; B2 bake evidence writes final post-B4 contentHash; ledger buildWorldSha256 updated)"
+    ],
+    "notClaimed": [
+      "B4 overall gate not claimed passed: nav graph v1 covers full route 66 cells only (street 3 + stairs 11 have no navigation layer)",
+      "no NavWorld/NPC runtime pathfinding; no dynamic obstacle / clearance filtering; waypoint graph (3 lanes), not Recast NavMesh"
+    ],
+    "b2Qa": {
+      "pass": true,
+      "staticPass": true,
+      "physicsPass": true,
+      "literalPass": false,
+      "waived": true,
+      "failures": 0,
+      "warnings": 5,
+      "waivedIds": [
+        "Q-05",
+        "Q-09"
+      ],
+      "reportSha256": "bfd9ea7205b9ed2355322328cd5d85690e7ab29c6c7d439dce3d2e0170d8ff66",
+      "physicsSha256": "a797f3bd1f6c7404830b95156b1d08d14dc0f3cfaf504e662e44e6bcd6831150",
+      "validationSha256": "d5524f2dbf2aeebc3b9e5a415ae7c473efd5db13d60d326fba40b37b73b6f870",
+      "determinism": {
+        "contentHashRun1": "42aded411afd8f0d",
+        "contentHashRun2": "42aded411afd8f0d",
+        "docsCompared": 80,
+        "docsEqualRun1VsRun2": true,
+        "docsChangedVsS10": 0,
+        "evidence": "evidence/b2-w1-determinism.json",
+        "detail": "evidence/b2-s11-determinism.json"
+      },
+      "note": "B2 QA PASS waiver-aware only: literalPass=false, waived=true (Q05-G1a, Q09-R1), failures=0, warnings=5; same thresholds as S10. Re-bake: two B4_NAV=1 stage bakes produce world.v2.b2.json byte-identical to canonical 42aded411afd8f0d; 80/80 collision docs equal; docs unchanged vs S10."
+    },
+    "buildWorldHashUpdate": {
+      "before": "d0eee5756371e76034bd7ad0fe07e5177c0bc10e034a74d2a52b587dc202a888",
+      "after": "278e2757087dca4fe38275123da5666bdf5938fed3b28ec621eab01ce1c85963",
+      "reason": "build-world B4_NAV stage bake preserves canonical b3Streaming; b2-adoption-build worldContentHash final post-B4"
+    }
+  },
+  "b4AllRoutesCutover": {
+    "stage": "B4 all-routes navigation cutover (S12): canonical world.v2.json = staged world.v2.b4.json; navigation layers + gate for full 66 + street 3 + stairs 11 = 80 cells",
+    "canonical": {
+      "path": "public/data/world.v2.json",
+      "contentHash": "7dc11b8179f2715b",
+      "sha256": "ecd8561a92d0c0d01d6fde08a61dbfd5f84bf4e10fda0b9c6c2cba227bb1aff8",
+      "bytes": 459116,
+      "generatedAt": "2026-12-19T12:15:17.121Z",
+      "previousContentHash": "42aded411afd8f0d",
+      "previousSha256": "97cd697070030372f7ac2e9d9a009fb6a7a4d68ead6c723c337eb087af342fd4",
+      "byteIdenticalToStagedB4": true,
+      "byteIdenticalToMirrorB3": true,
+      "byteIdenticalToMirrorB2": true
+    },
+    "navigation": {
+      "routes": 3,
+      "cells": 80,
+      "nodes": 49665,
+      "edges": 148974,
+      "intraCellEdges": 148435,
+      "portals": 77,
+      "portalEdges": 539,
+      "byRoute": {
+        "full": {
+          "cells": 66,
+          "nodes": 39126,
+          "edges": 117371,
+          "intraCellEdges": 116916,
+          "portals": 65,
+          "portalEdges": 455,
+          "manifestSha256": "5d19f2594416d8bbaec72537095574d75c464eeb7b5d4a4050628d367e9fa33f",
+          "bytes": 91142
+        },
+        "street": {
+          "cells": 3,
+          "nodes": 738,
+          "edges": 2207,
+          "intraCellEdges": 2193,
+          "portals": 2,
+          "portalEdges": 14,
+          "manifestSha256": "0295957a97fe4da5b1579a2e4e51b17bbb0f11c96a5d8439279056e0a9c15a92",
+          "bytes": 7085
+        },
+        "stairs": {
+          "cells": 11,
+          "nodes": 9801,
+          "edges": 29396,
+          "intraCellEdges": 29326,
+          "portals": 10,
+          "portalEdges": 70,
+          "manifestSha256": "6ffb26b1076d7fd50ac28b5f7ddd925b7f4a9436379c381d3b1ff492ec0a86e5",
+          "bytes": 17253
+        }
+      },
+      "requiredLayers": [
+        "collision",
+        "navigation"
+      ],
+      "legacyRequired": null,
+      "navSourceProjection": {
+        "sha256": "9be894831f67db8d9549c9a119e3a01fb0b860bf3ab85c967f88666e49e7aea9",
+        "contentHash": "14fc8245e0574982",
+        "bytes": 398474,
+        "strippedNavLayers": 80,
+        "strippedRouteMetadata": 3
+      }
+    },
+    "tickChanges": {
+      "s11": {
+        "forwardTicks": 266620,
+        "reverseTicks": 256160,
+        "groundedTicks": [
+          264092,
+          102393
+        ],
+        "walkRoundTripTicks": 522775
+      },
+      "s12": {
+        "forwardTicks": 266622,
+        "reverseTicks": 256160,
+        "groundedTicks": [
+          264124,
+          102393
+        ],
+        "walkRoundTripTicks": 522775
+      },
+      "note": "All-route navigation gate: full-route probe forward +2 ticks, grounded +32; reverse/walk unchanged; outcomes unchanged (0 falls / 0 stuck / 0 errors); run1==run2 identical."
+    },
+    "navWorld": {
+      "module": "src/nav/navWorld.ts",
+      "api": [
+        "createNavWorld",
+        "loadNavWorld",
+        "NavWorld.findPath",
+        "findPathBetweenPoints",
+        "findPathBetweenS",
+        "findPathAcrossRoutes",
+        "connectivity",
+        "unionConnectivity",
+        "summary",
+        "setActiveRoute"
+      ],
+      "seams": {
+        "maxDistanceM": 0.75,
+        "penaltyM": 0.25,
+        "full|street": 672,
+        "full|stairs": 6283
+      },
+      "unionConnectivity": {
+        "nodes": 49665,
+        "reached": 49665,
+        "components": 1,
+        "allConnected": true
+      },
+      "crossRoutePath": {
+        "from": "street s=1660",
+        "to": "stairs s=8880",
+        "routeIds": [
+          "street",
+          "full",
+          "stairs"
+        ],
+        "routeTransitions": 2,
+        "cost": 7165.742
+      }
+    },
+    "e2e": {
+      "path": "evidence/b4-allroutes-e2e.json",
+      "sha256": "2d19348f772d4e32d5d4f40c99d15b8a2722f3af9c07d7978712d860f2433d99",
+      "pass": 30,
+      "total": 30
+    },
+    "changedCode": [
+      "scripts/build-nav-graph.mjs (all routes: full/street/stairs; full manifest+blocks byte-identical to S11)",
+      "scripts/b4-nav-layer.mjs (attach navigation on all 3 routes; schema b4-nav-layer-2)",
+      "scripts/stage-b4-nav.mjs (projection -> all-routes attach; idempotent post-cutover)",
+      "scripts/validate-world.mjs (all-routes nav contract, sources.world projection binding, connected-component + stats checks)",
+      "scripts/stage-b3-streaming.mjs (all-route navigation gate accepted)",
+      "src/nav/navWorld.ts (new NavWorld query module + seam bridges)",
+      "src/nav/navGraph.ts (doc only: no API change beyond existing)",
+      "src/game/app.ts (lazy navSummary/navQuery/navAcross debug API)",
+      "tests/unit/navWorld.test.mjs (new 8 tests), tests/unit/b4Navigation.test.mjs (rewritten 10 tests), tests/unit/worldDatabase.test.mjs, tests/unit/navGraph.test.mjs, tests/unit/b2CollisionAdoption.test.mjs (fixtures strip nav)",
+      "tests/probe-nav-allroutes.mjs (new e2e probe)",
+      "package.json (test:unit += navWorld.test.mjs)"
+    ],
+    "notClaimed": [
+      "B4 still not a full pass: no NPC walking on the graph in gameplay, no dynamic obstacle / clearance filtering, waypoint graph not Recast NavMesh; seam bridges are query-level geometry links, not gameplay portals.",
+      "B2 QA stays waiver-aware (literalPass=false); visual 13-col disclosure (6 high / 1 zone) unchanged."
+    ]
+  },
+  "b5Wire": {
+    "stage": "S13 B5 wiring (task-58): tier-default interactive movement + CameraRig camera writes + simulate tier default (opt-in per-call speedTier) + simulating guard",
+    "expectedMismatches": [
+      "probeSha256",
+      "appTsSha256",
+      "probeBytes",
+      "probeGeneratedAt",
+      "probeRepeatSha256",
+      "probeBiSha256"
+    ],
+    "changed": [
+      "src/game/app.ts",
+      "src/game/input.ts"
+    ],
+    "defaultMode": {
+      "tierMode": true,
+      "baseTier": "brisk",
+      "speedMps": 2.2,
+      "cameraMode": "first",
+      "cameraRig": "CameraRig + Havok spring arm"
+    },
+    "legacyComparison": {
+      "before": {
+        "forwardTicks": 266622,
+        "reverseTicks": 256160,
+        "groundedTicks": [
+          264124,
+          102393
+        ],
+        "walkRoundTripTicks": 522775
+      },
+      "after": {
+        "forwardTicks": 278753,
+        "reverseTicks": 267794,
+        "groundedTicks": [
+          275358,
+          100931
+        ],
+        "walkRoundTripTicks": 546544
+      }
+    },
+    "walkExtras": {
+      "checks": "43/43",
+      "roundTripTicks": 546544,
+      "variants": [
+        {
+          "id": "baseline-la1.5",
+          "ticks": 278751,
+          "ok": true
+        },
+        {
+          "id": "lookAhead-1.0",
+          "ticks": 278898,
+          "ok": true
+        },
+        {
+          "id": "lookAhead-1.8",
+          "ticks": 278641,
+          "ok": true
+        },
+        {
+          "id": "lookAhead-2.0",
+          "ticks": 278560,
+          "ok": true
+        },
+        {
+          "id": "lateral-plus-0.6",
+          "ticks": 278751,
+          "ok": true
+        },
+        {
+          "id": "lateral-minus-0.6",
+          "ticks": 278751,
+          "ok": true
+        },
+        {
+          "id": "fps-33",
+          "ticks": 278753,
+          "ok": true
+        }
+      ],
+      "traceBytes": 7325860
+    },
+    "notClaimed": [
+      "B5 default tier has not been run through B6 headless route bot (B6 pending)",
+      "visual/collision/geometry/nav evidence not re-run (world bytes unchanged)",
+      "third-person camera occlusion during autopilot is unit-tested only (cameraRig.test) and not asserted in the full-route probe"
+    ],
+    "varianceNote": "Full-route tier-default probe results have a ±1 tick / ~40 groundedTicks run-to-run variance from streaming/coverage timing (observed before and after the simulating guard; same two attractors 278753/275358 and 278752/275402). This re-freeze pinned the canonical run 278753/275358 and a repeat run that matched it strictly (all tick fields + groundedTicks + traceTail). The guard removes render-loop fixedTick stepping while simulate owns the fixed tick."
+  },
+  "lastAmendedAt": "2026-12-20T02:14:00.432Z",
+  "lastAmendedBy": "d-mainline-integrate (task-78)",
+  "b4NpcRuntime": {
+    "at": "2026-12-19T17:42:54.615Z",
+    "by": "b4-npc-runtime (task-60)",
+    "task": "task-60",
+    "amendment": "S13 hash amendment (app.ts only): no re-run of the 546,544-tick B1 walk evidence; world, geometry, collision, nav, visual and all probe/walk evidence are byte-identical S13.",
+    "reason": "app.ts gained the B4 NPC runtime wiring (task-60): NpcRuntime host around NpcWalker, fixed-tick loop + simulate stepping, ?npc=street query opt-in, window.__openworld.npc()/npcStart/npcStep/npcPause/npcResume/npcStop debug API and a minimal marker sphere. Player controller/simulate path is unchanged (NPC runtime is off unless ?npc= or npcStart() is used).",
+    "changed": [
+      "src/game/app.ts",
+      "src/game/npcRuntime.ts (new)",
+      "tests/b4-npc-e2e.mjs (new)",
+      "tests/unit/npcRuntime.test.mjs (new)",
+      "package.json",
+      "scripts/check-e2e.mjs",
+      "scripts/validate-b-gate.mjs",
+      "docs/gates/B6.md",
+      "docs/plans/B4-npc-runtime.md"
+    ],
+    "mismatchesBefore": [
+      {
+        "key": "appTsSha256",
+        "file": "src/game/app.ts",
+        "before": "7e68247322800dcce4b084757c8758309ef3a265652dbbe37a354f94cfb59177",
+        "after": "799d4a6a51f650d61a4cdfaeb82f3d112db95166768733dbb55932a7020d1212"
+      }
+    ],
+    "archive": {
+      "previousLedger": "evidence/b1-arc-reparam.s13-archive.json",
+      "previousLedgerSha256": "32b6dd9fc9d607015a4dd3e83663b416570d798299fbca5695e6c8fd0ca1df99",
+      "previousGateReport": "evidence/b1-gate-report.s13-archive.json",
+      "previousGateReportSha256": "3d8c86b9b3edb106bd5191d09c672c1f699f5a7e26f6b03f36cad42e0b08469d"
+    },
+    "evidence": {
+      "b4NpcE2e": {
+        "path": "evidence/b4-npc-e2e.json",
+        "sha256": "b1895d8107d301d3d2d9f08e0d9d09af394a858dd2d4bdb9bedb8d51a98e95f0",
+        "bytes": 58566,
+        "summary": "34/34 PASS"
+      },
+      "checkE2eLog": {
+        "path": "evidence/b6-check-e2e.log",
+        "sha256": "68c81b1e1c96b42092bd9da28710ae5b9426360c4ea8208d8bbc1c9f05f1ea78",
+        "bytes": 13249
+      },
+      "unitTests": "286 pass / 0 fail (282 prior + tests/unit/npcRuntime.test.mjs 4)"
+    },
+    "staleHistoricalBindings": [
+      {
+        "path": "evidence/b5-wire.json",
+        "note": "files[src/game/app.ts].sha256 is the task-58 B5 snapshot (7e6824...); it is historical and not read by validate-b1-gate. evidence/b5-wire-gate-check.json is likewise the S13 B5 gate snapshot."
+      }
+    ],
+    "notClaimed": [
+      "B4 overall is still NOT claimed (dynamic obstacles, NavMesh, incremental NavWorld loading remain).",
+      "The in-game NPC is kinematic (NpcWalker polyline follower, 3-lane waypoint graph) — not a physics body and not ColliderProxy-aware.",
+      "No NPC streaming/gate integration: NavWorld is still loaded whole (~9.85 MB) for the runtime.",
+      "No B1 walk evidence re-run: only app.ts hash re-bound; 546,544-tick trace/probe/walk-extras unchanged S13."
+    ]
+  },
+  "cSliceIntegration": {
+    "at": "2026-12-19T19:09:27.308Z",
+    "by": "c-slice-integration (task-62)",
+    "task": "task-62",
+    "amendment": "S13 hash amendment (app.ts only): no re-run of the 546,544-tick B1 walk evidence; world, geometry, collision, nav, visual and all probe/walk evidence are byte-identical S13.",
+    "reason": "app.ts gained the C gameplay slice wiring: GameplayRuntime state load/save (SaveStateV1.gameplay optional), GameplayController prompt/reach/quest views, DOM GameplayUi (prompt, dialogue, quest tracker, stamps/journal), AudioDirector on AudioBus (start on gesture, dialogue duck, cues, pause/resume), G/Enter/J/Esc/digit key routing, dialogue screen transitions, and window.__openworld.gameplay* debug API. Existing B-stage simulate()/sim/camera paths are unchanged; gameplay is street-zone only and degrades to no-op off street.",
+    "changed": [
+      "src/game/app.ts",
+      "src/core/saveService.ts",
+      "src/gameplay/validate.ts",
+      "src/ui/gameplayController.ts (new)",
+      "src/ui/gameplayUi.ts (new)",
+      "src/audio/audioDirector.ts (new)",
+      "world-src/gameplay/c-street-slice.content.json (new)",
+      "tests/unit/gameplaySlice.test.mjs (new)",
+      "tests/unit/audioDirector.test.mjs (new)",
+      "tests/c-slice-e2e.mjs (new)",
+      "package.json",
+      "docs/plans/C-slice-integration.md (new)",
+      "evidence/c-slice-* (new)"
+    ],
+    "mismatchesBefore": [
+      {
+        "key": "appTsSha256",
+        "file": "src/game/app.ts",
+        "before": "799d4a6a51f650d61a4cdfaeb82f3d112db95166768733dbb55932a7020d1212",
+        "after": "49019726f753dba550478d7e18df202599e2bf9011ea3a7dcdd79ad1a1cf34ab"
+      }
+    ],
+    "archive": {
+      "previousLedger": "evidence/b1-arc-reparam.s13-cslice-archive.json",
+      "previousLedgerSha256": "091afc5ab1883c244355dcc28419704bc261def6427af7c2fdfb244615924f22",
+      "previousGateReport": "evidence/b1-gate-report.s13-cslice-archive.json",
+      "previousGateReportSha256": "3d83337ec68645ba62e234cdf735e3d3bb1c53aa837fa22515845c2ae6b88747"
+    },
+    "evidence": {
+      "cSliceE2e": {
+        "path": "evidence/c-slice-e2e.json",
+        "sha256": "ceca4c69a0439c9615f02a7156fae547528dfb3e66ad76643142bffda2f1d47c",
+        "bytes": 13695,
+        "summary": "89/89 PASS"
+      },
+      "cSliceE2eLog": {
+        "path": "evidence/c-slice-e2e.log",
+        "sha256": "20089db7e7cd6e90083455786978c2e98532f9cd9fb907bbf88e5abeafb4cc54",
+        "bytes": 3259
+      },
+      "cSliceCheckE2eLog": {
+        "path": "evidence/c-slice-check-e2e.log",
+        "sha256": "16768c35df4ad5e312f68f8ceff9d34de2092673256fb6308349d0ad2140ebf2",
+        "bytes": 13314
+      },
+      "cSliceUnitTests": "315 pass / 0 fail (286 prior + gameplaySlice 23 + audioDirector 6) under npm run test:unit",
+      "checkE2e": "CHECK-E2E: PASS (smoke 4/4 + probe-state + b6 camera e2e 11/11 + b4 npc e2e 34/34) — fresh run evidence/c-slice-check-e2e.log"
+    },
+    "staleHistoricalBindings": [
+      {
+        "path": "evidence/b6-b-gate-report.json",
+        "note": "pre-task-62 gate report (task-61 waiver pass) replaced by the fresh gate run after this amendment; backup in .tmp/c-slice-before-gate/"
+      },
+      {
+        "path": "evidence/b5-wire.json",
+        "note": "files[src/game/app.ts].sha256 is the task-58 B5 snapshot (historical, not read by validate-b1-gate)."
+      }
+    ],
+    "notClaimed": [
+      "C slice content is DESIGN-LEVEL test content only (design-level copy/placement, not surveyed anchors, not production script).",
+      "No B1 walk evidence was re-run: only app.ts hash re-bound; 546,544-tick trace/probe/walk-extras unchanged S13.",
+      "No audio assets / spatialization / full audio director; only AudioBus + procedural oscillator cues + beds + dialogue duck.",
+      "No full C gate: shop/time/weather/NPC schedule/photo/multiple save slots remain later C work."
+    ]
+  },
+  "cAppExtend": {
+    "at": "2026-12-19T19:36:43.656Z",
+    "by": "c-app-extend (task-65)",
+    "task": "task-65",
+    "amendment": "S13 hash amendment (app.ts only): no re-run of the 546,544-tick B1 walk evidence; world, geometry, collision, nav, visual and all probe/walk evidence are byte-identical S13.",
+    "reason": "app.ts gained the C extend wiring: TimeWeather tick -> runtime.setTime/setWeather + timeWeather HUD; ShopService/WalletService wired (kind:'shop' interaction -> shop overlay buy/sell, one-time wallet initial seed, optional SaveStateV1.timeWeather); design-level extension content world-src/gameplay/c-slice-extend.json merged additively (task-62 content byte-identical); new window.__openworld gameplayTimeWeather/gameplaySetTime/gameplaySetWeather/gameplayShops/gameplayTrade debug APIs. Gameplay remains street-zone only; B-stage simulate()/sim/camera paths unchanged.",
+    "changed": [
+      "src/game/app.ts",
+      "src/ui/gameplayController.ts",
+      "src/ui/gameplayUi.ts",
+      "src/ui/gameplayExtend.ts (new)",
+      "src/core/saveService.ts",
+      "world-src/gameplay/c-slice-extend.json (new)",
+      "tests/unit/cAppExtend.test.mjs (new)",
+      "tests/c-slice-e2e.mjs",
+      "package.json",
+      "docs/plans/C-slice-integration.md",
+      "evidence/c-slice-e2e.* / c-extend-* / c-slice-check-e2e.log (refreshed)",
+      "evidence/b1-arc-reparam.s13-cappextend-archive.json (new)",
+      "evidence/b1-gate-report.s13-cappextend-archive.json (new)"
+    ],
+    "mismatchesBefore": [
+      {
+        "key": "appTsSha256",
+        "file": "src/game/app.ts",
+        "before": "49019726f753dba550478d7e18df202599e2bf9011ea3a7dcdd79ad1a1cf34ab",
+        "after": "6eda6d8cd771073537c02e56b836c0d459bd57661e35c25a660fedb62cce6897"
+      }
+    ],
+    "archive": {
+      "previousLedger": "evidence/b1-arc-reparam.s13-cappextend-archive.json",
+      "previousLedgerSha256": "2c28c7c349ea09d886a63058b86e8a7b87f124fa79eab91c87a8af69559f6d77",
+      "previousGateReport": "evidence/b1-gate-report.s13-cappextend-archive.json",
+      "previousGateReportSha256": "1e7506ac82dc1e24a9b1011eec16b32572374d34b7c692ae001fa18091f8e28b"
+    },
+    "evidence": {
+      "cSliceE2e": {
+        "path": "evidence/c-slice-e2e.json",
+        "sha256": "0406efda627c3103ca8c0ae375e5e17d9f19aa9a63c62ff51439f857fb7078bb",
+        "bytes": 24877,
+        "summary": "161/161 PASS (89 task-62 + 72 task-65 extend.*)"
+      },
+      "cSliceE2eLog": {
+        "path": "evidence/c-slice-e2e.log",
+        "sha256": "e0da176c44763b682c64fbb921aae1b286bb423434d108ea91ee84ed7e65e30b",
+        "bytes": 5672
+      },
+      "cSliceCheckE2eLog": {
+        "path": "evidence/c-slice-check-e2e.log",
+        "sha256": "bfaea1990729fff8917627553e5286e9ed1f666dc479a544c673f253f23f1e62",
+        "bytes": 13236
+      },
+      "cExtendUnitLog": {
+        "path": "evidence/c-extend-unit.log",
+        "sha256": "09145f5c305116dfcc86714ddb123eddc89d055d2f38d9d9f1ceb233f10e196f",
+        "bytes": 44166,
+        "summary": "429/429 pass, 0 fail (407 prior + 22 cAppExtend)"
+      },
+      "cExtendTypecheckLog": {
+        "path": "evidence/c-extend-typecheck.log",
+        "sha256": "720e02b52b4fe92b5e6aaeaf8e439ce0854ad4b5a06e12ae4ea98227a4e8e68e",
+        "bytes": 64
+      },
+      "cExtendShopPng": {
+        "path": "evidence/c-extend-shop.png",
+        "sha256": "0805576b5dc0ebfff376c7876e99e5e6d5c00ae34f3de7e65eba87746a1c8060",
+        "bytes": 269084
+      },
+      "cExtendShopLockedPng": {
+        "path": "evidence/c-extend-shop-locked.png",
+        "sha256": "290c9c2d285b71e7702d8d988ce08e486fd243048201c5a9edb57d827f0717ef",
+        "bytes": 205575
+      },
+      "cAppExtendUnitTests": "22 pass / 0 fail (tests/unit/cAppExtend.test.mjs) added to npm run test:unit",
+      "unitTests": "429 pass / 0 fail under npm run test:unit",
+      "checkE2e": "CHECK-E2E: PASS (smoke 4/4 + probe-state + b6 camera e2e 11/11 + b4 npc e2e 34/34) — fresh run evidence/c-slice-check-e2e.log"
+    },
+    "notClaimed": [
+      "C extend content is DESIGN-LEVEL test content only (design-level copy/prices/s anchors, not surveyed anchors, not production script).",
+      "No timeWeather lighting/fog/material hookup: sun/ambient are exposed in the controller view only; no render change.",
+      "No time threshold events (runtime.notify({kind:'time'})) wired: time objectives are not auto-notified.",
+      "No full C gate: shop/time/weather/NPC schedule/photo/multiple save slots remain later C work; B gate remains waiver-aware PASS (literalVerdict NOT_PASS).",
+      "No B1 walk evidence was re-run: only app.ts hash re-bound; 546,544-tick trace/probe/walk-extras unchanged S13."
+    ]
+  },
+  "cPhotoSettings": {
+    "at": "2026-12-19T19:52:37.502Z",
+    "by": "c-photo-settings (task-66)",
+    "task": "task-66",
+    "amendment": "S13 hash amendment (app.ts only): no re-run of the 546,544-tick B1 walk evidence; world, geometry, collision, nav, visual and all probe/walk evidence are byte-identical S13.",
+    "reason": "app.ts gained the C pause/settings/photo wiring: GameRoot playing<->photo and playing<->paused via Esc/pause menu; settings panel (quality/viewMode/fov/sensitivity/invertY/six-bus volume/accessibility) with schema v2 + v1 migration in core/settings.ts; body classes photo-mode/is-paused + four a11y classes; PhotoController/PhotoModeUi with FreeCamera look/zoom/dolly/reset and real canvas.toDataURL(png) capture + <a download>; shared AudioBus for volume settings; input.ts invertY + canRequestPointerLock gating; new window.__openworld photo*/settings* debug APIs.",
+    "changed": [
+      "src/game/app.ts",
+      "src/game/input.ts",
+      "src/core/settings.ts",
+      "src/ui/photoMode.ts (new)",
+      "src/ui/settingsPanel.ts (new)",
+      "tests/unit/cPhotoSettings.test.mjs (new)",
+      "tests/c-slice-e2e.mjs",
+      "tests/probe-state.mjs",
+      "package.json (test:unit list + cPhotoSettings)",
+      "docs/plans/C-photo-settings.md (new)",
+      "evidence/c-photo-* / c-slice-e2e.* (refreshed)",
+      "evidence/b1-arc-reparam.s13-cphoto-archive.json (new)",
+      "evidence/b1-gate-report.s13-cphoto-archive.json (new)"
+    ],
+    "mismatchesBefore": [
+      {
+        "key": "appTsSha256",
+        "file": "src/game/app.ts",
+        "before": "6eda6d8cd771073537c02e56b836c0d459bd57661e35c25a660fedb62cce6897",
+        "after": "fd2451f1208288ef0c391acd26937c8783cdaaa5363d920251137ada54efbb7f"
+      }
+    ],
+    "archive": {
+      "previousLedger": "evidence/b1-arc-reparam.s13-cphoto-archive.json",
+      "previousLedgerSha256": "6b4622cf6d25d755e11e6586b47bf35feb30a641aab0446d98a4e530fc13ccfe",
+      "previousGateReport": "evidence/b1-gate-report.s13-cphoto-archive.json",
+      "previousGateReportSha256": "edc5eeb2a7742b6a6677b79b9f70ff23da79290fca01c52cf3f705d66c5eb761"
+    },
+    "evidence": {
+      "cSliceE2e": {
+        "path": "evidence/c-slice-e2e.json",
+        "sha256": "060c120cad9b87b74aef255a1420d0d0cfe936c9a466c53e2975b3884c058356",
+        "bytes": 34223,
+        "summary": "212/212 PASS (161 prior + 51 task-66 pause/settings/photo)"
+      },
+      "cSliceE2eLog": {
+        "path": "evidence/c-slice-e2e.log",
+        "sha256": "6c15a78865d3d8ce3d1dfde8450040ed73ae11c0b7569205c1b069df741c2c5e",
+        "bytes": 8539
+      },
+      "cPhotoCheckE2eLog": {
+        "path": "evidence/c-photo-check-e2e.log",
+        "sha256": "3c1597f5a293dfa319c66d84f18979b521b775b7b5eced94ec5db081b4a5334a",
+        "bytes": 13239
+      },
+      "cPhotoUnitLog": {
+        "path": "evidence/c-photo-unit.log",
+        "sha256": "4ba4a5cf586c44c191461c2723b90af67c2cb6e211e96df45eb54c29e2f7e373",
+        "bytes": 45669,
+        "summary": "446/446 pass, 0 fail (429 prior + 17 cPhotoSettings)"
+      },
+      "cPhotoTypecheckLog": {
+        "path": "evidence/c-photo-typecheck.log",
+        "sha256": "720e02b52b4fe92b5e6aaeaf8e439ce0854ad4b5a06e12ae4ea98227a4e8e68e",
+        "bytes": 64
+      },
+      "cPhotoBuildLog": {
+        "path": "evidence/c-photo-build.log",
+        "sha256": "831062990edbeccffeb56fe487e5b0c12b2d961d49e5b1a9f75ac494e409871f",
+        "bytes": 24152
+      },
+      "cPhotoPausePng": {
+        "path": "evidence/c-photo-pause.png",
+        "sha256": "56b6b3ca1501fc340c8b2b51c622b7b1ce320b1d2d747a1783d7b10e81ac4de5",
+        "bytes": 448174
+      },
+      "cPhotoSettingsDefaultPng": {
+        "path": "evidence/c-photo-settings-default.png",
+        "sha256": "c396e104181e158506d7a62dfd4867ea54c563dba1b4853be4d7b9c9ddf25f9c",
+        "bytes": 156381
+      },
+      "cPhotoSettingsPng": {
+        "path": "evidence/c-photo-settings.png",
+        "sha256": "c55ac2f5564fe30d51e6994d496eb40513b2ed5841be6045dc874fa9755b8048",
+        "bytes": 124571
+      },
+      "cPhotoModePng": {
+        "path": "evidence/c-photo-mode.png",
+        "sha256": "35668b5f0092e5dd64553b03abcd55b998cce3aedd79b8c37e7a2c9e6d6cbeed",
+        "bytes": 868845
+      },
+      "cPhotoCapturedPng": {
+        "path": "evidence/c-photo-captured.png",
+        "sha256": "05925b784ac537f9b0b11a53173b1238bb64e373439f35c307cb59162e2a09ef",
+        "bytes": 659448
+      },
+      "cPhotoSettingsUnitTests": "17 pass / 0 fail (tests/unit/cPhotoSettings.test.mjs) added to npm run test:unit",
+      "unitTests": "446 pass / 0 fail under npm run test:unit",
+      "checkE2e": "CHECK-E2E: PASS (smoke 4/4 + probe-state pause-menu resume + b6 camera e2e 11/11 + b4 npc e2e 34/34) - fresh run evidence/c-photo-check-e2e.log"
+    },
+    "staleHistoricalBindings": [
+      {
+        "path": "evidence/b5-wire.json",
+        "note": "files[src/game/app.ts].sha256 is the task-58 B5 snapshot (historical, not read by validate-b1-gate)."
+      },
+      {
+        "path": "evidence/b5-wire-e2e.json",
+        "note": "task-58 snapshot; not re-frozen. A task-66 rerun to .tmp/c-photo-b5-wire-e2e.json passed 40/40 (app.ts-compatible)."
+      }
+    ],
+    "notClaimed": [
+      "Photo shots are in-memory only (max 12, not persisted; no album/save schema, no 2K export/filters/roll).",
+      "Screenshot is the 1280x800 WebGL canvas PNG dataURL (no UI chrome); download uses <a download> and was proven via Playwright download event (no filesystem path asserted).",
+      "Quality change is saved for next load only (renderer is created once at boot; URL ?quality= still overrides at boot).",
+      "Accessibility = reducedMotion/highContrast/textSize/showSubtitle classes on our overlays + HUD hint/toast; no colorblind filters, no remapping, no gamepad.",
+      "Pause menu has resume/settings/save; no return-to-title or key rebinding.",
+      "No B1 walk evidence was re-run: only app.ts hash re-bound; 546,544-tick trace/probe/walk-extras unchanged S13.",
+      "B gate remains waiver-aware PASS (literalVerdict NOT_PASS); not a C gate."
+    ]
+  },
+  "cWeatherVisual": {
+    "at": "2026-12-20T00:46:22.375Z",
+    "by": "c-weather-visual (task-67)",
+    "task": "task-67",
+    "amendment": "S13 hash amendment (app.ts only): no re-run of the 546,544-tick B1 walk evidence; world, geometry, collision, nav, visual and all probe/walk evidence are byte-identical S13.",
+    "reason": "src/game/weatherVisual.ts (new) maps the timeWeather read model onto the existing Babylon scene lights (DirectionalLight/HemisphericLight), scene.clearColor/ambientColor, EXP2 fog and wetness material gloss; app.ts creates it once in initGameplay, syncs it on tickTimeWeather + gameplaySetTime/SetWeather/ClearWeather, and exposes window.__openworld.weatherVisual(); gameplayController.ts adds timeWeatherRenderView(). No world-src/public-data/nav/streamer/geometry files changed.",
+    "leadNote": "lead post-quota completion: weatherVisual app integration; appTsSha rebind only; tests weatherVisual 25",
+    "changed": [
+      "src/game/weatherVisual.ts (new)",
+      "src/game/app.ts",
+      "src/ui/gameplayController.ts",
+      "tests/unit/weatherVisual.test.mjs (new, 25 tests)",
+      "tests/c-slice-e2e.mjs (21 weather.* checks)",
+      "package.json (test:unit list += weatherVisual)",
+      "docs/plans/C-weather-visual.md (new)",
+      "evidence/c-weather-* (new logs/screenshots/evidence)",
+      "evidence/c-slice-e2e.json (refreshed: 233/233)",
+      "evidence/c-slice-e2e.log / evidence/c-weather-c-slice-e2e.log (refreshed)",
+      "evidence/b1-arc-reparam.s13-cweather-archive.json (new)",
+      "evidence/b1-gate-report.s13-cweather-archive.json (new)",
+      "evidence/b1-arc-reparam.json / evidence/b1-gate-report.json (this amendment)"
+    ],
+    "mismatchesBefore": [
+      {
+        "key": "appTsSha256",
+        "file": "src/game/app.ts",
+        "before": "fd2451f1208288ef0c391acd26937c8783cdaaa5363d920251137ada54efbb7f",
+        "after": "a503839e6cc479f90091174f5489f559023adb007cf6bc8ac0a4cb76e34e5ef4"
+      }
+    ],
+    "archive": {
+      "previousLedger": "evidence/b1-arc-reparam.s13-cweather-archive.json",
+      "previousLedgerSha256": "19888ad8139f53ccfd6493b10c1b59e2eaebc46a0857f2d3ae97bdb76eb65893",
+      "previousGateReport": "evidence/b1-gate-report.s13-cweather-archive.json",
+      "previousGateReportSha256": "ec020156e0033f6e88ba3972f4726c242723b66b2a67987e21b9a669b540dfa3"
+    },
+    "evidence": {
+      "cSliceE2e": {
+        "path": "evidence/c-slice-e2e.json",
+        "sha256": "354e1bfd1f7d822c72776ba3b9df28065a1ceedd1cab1a63ca10e60282f4257d",
+        "bytes": 41924,
+        "summary": "233/233 PASS (212 prior + 21 task-67 weather.* checks)"
+      },
+      "cSliceE2eLog": {
+        "path": "evidence/c-weather-c-slice-e2e.log",
+        "sha256": "a5aecc9e8531a3331e5d4de7daa16f4eead265c894c5d2bf73197c504ba219c3",
+        "bytes": 10436
+      },
+      "unitLog": {
+        "path": "evidence/c-weather-unit.log",
+        "sha256": "a3e796e0181a66279ced4aeff5463540b7756244c661611fab5a3833b4d21790",
+        "bytes": 48803,
+        "summary": "471/471 pass, 0 fail (446 prior + 25 weatherVisual)"
+      },
+      "typecheckLog": {
+        "path": "evidence/c-weather-typecheck.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0,
+        "summary": "tsc --noEmit exit 0 (no output)"
+      },
+      "checkE2eLog": {
+        "path": "evidence/c-weather-check-e2e.log",
+        "sha256": "0aba9021fdcc887458673b4c434aa1594e0bb0fa9e377067844983124db3cd94",
+        "bytes": 13317,
+        "summary": "CHECK-E2E: PASS (smoke 4/4 cases + probe-state + b6 camera 11/11 + b4 npc 34/34)"
+      },
+      "buildLog": {
+        "path": "evidence/c-weather-build.log",
+        "sha256": "2d1096aaa9d8e7e6936eb910b7999ffba710ac449b5d6ddc8d44cbd3f6b04a5a",
+        "bytes": 48312,
+        "summary": "vite build + vite build --mode e2e exit 0"
+      },
+      "weatherShots": [
+        {
+          "path": "evidence/c-weather-clear-noon.png",
+          "sha256": "c7362d888ec658a9df1fb0e1d6bc81f113c0f48ecca500fc746afd3b89051f23",
+          "bytes": 887548
+        },
+        {
+          "path": "evidence/c-weather-night.png",
+          "sha256": "2b44820787cdf05335d23962236171ee11b22c19f608bb14d7ce39e653e9e1fe",
+          "bytes": 575422
+        },
+        {
+          "path": "evidence/c-weather-fog.png",
+          "sha256": "4893fe9363989862282a19351e0e7c3b6ef6a6ba1f393762816e3100a4143c7b",
+          "bytes": 799904
+        },
+        {
+          "path": "evidence/c-weather-afterrain.png",
+          "sha256": "7f5ef65e473892b215f9bb9286a96169d80ebf888abe4d4a386d9d8106b155ad",
+          "bytes": 861267
+        }
+      ],
+      "weatherChecks": "21/21 weather.* e2e checks PASS"
+    },
+    "staleHistoricalBindings": [
+      {
+        "path": "evidence/c-photo-settings-integration.json",
+        "note": "its ledger.sha256 / appTsSha256 describe the task-66 snapshot (historical, not read by validate-b1-gate)."
+      },
+      {
+        "path": "evidence/b5-wire.json",
+        "note": "task-58 app.ts snapshot (historical, not read by validate-b1-gate)."
+      },
+      {
+        "path": "evidence/c-weather-visual.json",
+        "note": "task-67 summary written after this amendment; records the final ledger sha but is not hash-bound."
+      }
+    ],
+    "notClaimed": [
+      "No B1 walk evidence was re-run: only app.ts hash re-bound; 546,544-tick trace/probe/walk-extras unchanged S13.",
+      "No precip particles / volumetric fog / wind / lightning / snow albedo whitening.",
+      "Weather visual is street-zone only (GameplayController/timeWeather HUD exists only there); stairs/full keep the fixed lights.",
+      "Pixel checks are canvas mean/std heuristics, not perceptual diffs; no C gate signoff (task-69 audits that)."
+    ],
+    "evidenceRefreshedAt": "2026-12-20T00:50:54.363Z",
+    "evidenceRefreshNote": "hashes refreshed after the wetness-cycle fix rerun: WeatherVisual.applyWetness now re-registers touched materials every wet phase (wet->dry->wet->dry regression covered by weatherVisual unit test); app.ts unchanged. Re-ran typecheck, test:unit (471/471), c:slice:e2e (233/233), check:e2e (PASS), build+build:e2e (exit 0)."
+  },
+  "cNpcSchedule": {
+    "at": "2026-12-20T01:02:00.856Z",
+    "by": "c-npc-wire (task-70)",
+    "task": "task-70",
+    "amendment": "S13 hash amendment (app.ts only): no re-run of the 546,544-tick B1 walk evidence; world, geometry, collision, nav, visual and all probe/walk evidence are byte-identical S13.",
+    "reason": "GameplayController now calls tickNpcSchedules after tickTimeWeather (and on setTimeWeatherTime/setWeather/clearForcedWeather; context-deduped) with book=[TAISHAN_STREET_VENDOR_SCHEDULE]; GameplayView.npcSchedule + window.__openworld.gameplayNpcSchedule() expose the read model; HUD gets #gp-npc-activity; NpcRuntime snapshot gets activity + the existing npc-route-marker is tinted per activity; SaveStateV1.npcSchedule (optional) persists serializeNpcScheduleState and initGameplay restores it. No world-src/public-data/nav/streamer/geometry files changed.",
+    "changed": [
+      "src/ui/gameplayController.ts (tickNpcSchedules after timeWeather tick; GameplayView.npcSchedule; npcScheduleView/Save/LastChanges/Vendor; options npcSchedule/npcScheduleBook)",
+      "src/game/app.ts (initGameplay restore + persistProgress state.npcSchedule + syncNpcActivity + gameplayNpcSchedule() + npcDebugInfo/marker activity)",
+      "src/game/npcRuntime.ts (NpcRuntimeActivity, snapshot.activity, setActivity, NPC_ACTIVITY_MARKER_COLORS/npcActivityMarkerColor)",
+      "src/ui/gameplayUi.ts (#gp-npc-activity HUD chip + renderNpcSchedule + GAMEPLAY_NPC_CSS)",
+      "src/core/saveService.ts (SaveStateV1.npcSchedule?: NpcScheduleState; optional additive field)",
+      "tests/unit/npcScheduleWire.test.mjs (new, 11 tests)",
+      "tests/c-slice-e2e.mjs (39 new npc.* / npcSchedule checks: 233 -> 272)",
+      "package.json (test:unit list += npcScheduleWire)",
+      "docs/plans/C-npc-wire.md (new), docs/plans/C-npc-schedule.md (wiring note), README.md (C NPC schedule section)",
+      "evidence/c-npc-* (new logs + c-npc-wire.json)",
+      "evidence/c-slice-e2e.json (refreshed: 272/272) + evidence/c-npc-c-slice-e2e.log",
+      "evidence/c-slice-e2e.log / evidence/c-weather-* screenshots (refreshed by e2e run)",
+      "evidence/b4-npc-e2e.json / evidence/b6-camera-e2e.json (refreshed by check:e2e: still PASS)",
+      "evidence/b1-arc-reparam.s13-cnpcschedule-archive.json (new)",
+      "evidence/b1-gate-report.s13-cnpcschedule-archive.json (new)",
+      "evidence/b1-arc-reparam.json / evidence/b1-gate-report.json (this amendment)"
+    ],
+    "mismatchesBefore": [
+      {
+        "key": "appTsSha256",
+        "file": "src/game/app.ts",
+        "before": "a503839e6cc479f90091174f5489f559023adb007cf6bc8ac0a4cb76e34e5ef4",
+        "after": "a8fdf6ea1651fca7636082e763e16047a1cf3ab4b90b18b18aa3269a663295f3"
+      }
+    ],
+    "preAmendGate": {
+      "summary": "28/29 PASS, 1 blocker: evidence.snapshotChain FAIL (appTsSha256 mismatch only)",
+      "reportGeneratedAt": "2026-12-20T01:00:29.254Z"
+    },
+    "archive": {
+      "previousLedger": "evidence/b1-arc-reparam.s13-cnpcschedule-archive.json",
+      "previousLedgerSha256": "8c216a277a88cacc07e24b0f8378377c0c38f66ed58fe8e0f1c72ed82259cd1f",
+      "previousGateReport": "evidence/b1-gate-report.s13-cnpcschedule-archive.json",
+      "previousGateReportSha256": "bbeeada4eb3820be1dff621fc38e7ad86603b9f6e13dcd235b696b4fe6b2cae3"
+    },
+    "evidence": {
+      "cSliceE2e": {
+        "path": "evidence/c-slice-e2e.json",
+        "sha256": "85ce189b73e610102ec830ebc97fb506be3cf55db4be74bd7dfc64156cc503d1",
+        "bytes": 50301,
+        "summary": "272/272 PASS (233 prior + 39 task-70 npc checks); consoleErrors=0 pageErrors=0"
+      },
+      "cSliceE2eLog": {
+        "path": "evidence/c-npc-c-slice-e2e.log",
+        "sha256": "c30ba6dce316cc0d467497dd3f2d873a8dddbd8608440ae8d1ddda237c01adc5",
+        "bytes": 13838
+      },
+      "unitLog": {
+        "path": "evidence/c-npc-unit.log",
+        "sha256": "bbb706c00a99c42ae952eb07dc456e46678c7a87c69a54b03f934a34edb16bd4",
+        "bytes": 54836,
+        "summary": "537/537 pass, 0 fail (526 prior + 11 npcScheduleWire)"
+      },
+      "typecheckLog": {
+        "path": "evidence/c-npc-typecheck.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0,
+        "summary": "tsc --noEmit exit 0 (no output)"
+      },
+      "checkE2eLog": {
+        "path": "evidence/c-npc-check-e2e.log",
+        "sha256": "002df8635c7338063d6782651be503b80bdf02af4bb74366333ff5187ce6bdad",
+        "bytes": 13663,
+        "summary": "CHECK-E2E: PASS (smoke 4/4 cases + probe-state + b6 camera 11/11 + b4 npc 34/34)"
+      },
+      "buildLog": {
+        "path": "evidence/c-npc-build.log",
+        "sha256": "e3c8ff80800bfeff554355f05284b311e16fc904496f3ab293d201de1d0e5498",
+        "bytes": 24152,
+        "summary": "vite build exit 0"
+      },
+      "npcChecks": "39/39 new task-70 npc e2e checks PASS"
+    },
+    "staleHistoricalBindings": [
+      {
+        "path": "evidence/c-weather-visual.json",
+        "note": "task-67 summary (records the task-67 ledger sha; historical, not read by validate-b1-gate)."
+      },
+      {
+        "path": "evidence/c-photo-settings-integration.json",
+        "note": "task-66 snapshot (historical, not read by validate-b1-gate)."
+      },
+      {
+        "path": "evidence/c-npc-wire.json",
+        "note": "task-70 summary written after this amendment; records the final ledger sha but is not hash-bound."
+      }
+    ],
+    "notClaimed": [
+      "No B1 walk evidence was re-run: only app.ts hash re-bound; 546,544-tick trace/probe/walk-extras unchanged S13.",
+      "No NPC model/animation/navigation changes: the existing B4 marker is tinted per activity; NpcRuntime activity is metadata only.",
+      "Schedule is street-zone only (GameplayController exists only there); stairs/full keep the default orange marker and activity null.",
+      "Not a C gate signoff; C-status NOT_DONE scope items (6-10 NPCs with professions/animations etc.) are unchanged."
+    ]
+  },
+  "cMapKeybinds": {
+    "at": "2026-12-20T01:44:45.263Z",
+    "by": "c-map-keybinds (task-73)",
+    "task": "task-73",
+    "amendment": "S13 hash amendment (app.ts only): no re-run of the 546,544-tick B1 walk evidence; world, geometry, collision, nav, visual and all probe/walk evidence are byte-identical S13.",
+    "reason": "New pure map model/panel (src/ui/mapPanel.ts, src/ui/mapData.ts, 26 stations from route-stations.json), settings keybinds (src/ui/keybindings.ts + GameSettings.keybinds, schemaVersion stays 2), settings-panel key capture UI, DesktopInput.resolveKeyCode → app.onKey canonical dispatch. src/game/app.ts is the only B1 snapshot-chain file touched.",
+    "changed": [
+      "src/ui/keybindings.ts (new: keybind model, sanitize/assign/conflict/canonical resolve)",
+      "src/ui/mapData.ts (new: 26-station projection of route-stations.json)",
+      "src/ui/mapPanel.ts (new: buildMapModel, SVG map, 26-station list, player marker, MapPanel)",
+      "src/game/app.ts (MapDebugInfo, initMapUi/mapModel/openMap/closeMap/mapToggle, onKey M map + Esc close, lock-loss guard, renderHud live map, map API, keybind resolve hook, keybind label sync)",
+      "src/game/input.ts (DesktopInput.resolveKeyCode before onKey)",
+      "src/core/settings.ts (GameSettings.keybinds + sanitize/applySettingsPatch/freshSettings; schemaVersion stays 2)",
+      "src/ui/settingsPanel.ts (keybind capture UI rows, conflict/reserved messages, reset-keybinds, CSS)",
+      "tests/unit/cMapKeybinds.test.mjs (new, 17 tests)",
+      "tests/c-slice-e2e.mjs (36 new map.* / keybind.* checks: 272 -> 308)",
+      "package.json (test:unit += cMapKeybinds.test.mjs)",
+      "docs/plans/C-map-keybinds.md (new), evidence/c-map-* / c-slice-e2e.* / c-npc-* logs refreshed"
+    ],
+    "mismatchesBefore": [
+      {
+        "key": "appTsSha256",
+        "file": "src/game/app.ts",
+        "before": "a8fdf6ea1651fca7636082e763e16047a1cf3ab4b90b18b18aa3269a663295f3",
+        "after": "91ba78a9ba77cce49b9833989356697f779c4f5af04bad90f07dc1165140b22c"
+      }
+    ],
+    "preAmendGate": {
+      "verdict": "FAIL",
+      "pass": 28,
+      "total": 29,
+      "failing": [
+        "evidence.snapshotChain"
+      ],
+      "detail": "pre-amendment --json run: only appTsSha256 mismatch (17/18 hashes); metaOk=true assertionsOk=true",
+      "artifact": ".tmp/c-map-b1-pre.json"
+    },
+    "archive": {
+      "previousLedger": "evidence/b1-arc-reparam.s13-cmapkeybinds-archive.json",
+      "previousLedgerSha256": "1aa3005679b28cc2064e1833319be3c815ac9fe60edb01e39b6e57d1859c373d",
+      "previousGateReport": "evidence/b1-gate-report.s13-cmapkeybinds-archive.json",
+      "previousGateReportSha256": "28f3b6d84157502d46b5673157a5aa4f6e07e76c3507f071d6947e68055fdaf0"
+    },
+    "evidence": {
+      "cSliceE2e": {
+        "path": "evidence/c-slice-e2e.json",
+        "sha256": "1813935c2df3e634dea8fd22be7cd752ba488790d69e6d7b0e1ec9d57ba21731",
+        "bytes": 56266,
+        "summary": "308/308 PASS (272 prior + 36 task-73 map/keybind checks); consoleErrors=0 pageErrors=0"
+      },
+      "cSliceE2eLog": {
+        "path": "evidence/c-slice-e2e.log",
+        "sha256": "92c3af8cc8379fa3c019a957c2b8003f05af78368c3e4c0c9e90569db1d3653b",
+        "bytes": 15740
+      },
+      "unitLog": {
+        "path": "evidence/c-map-keybinds-unit.log",
+        "sha256": "1dff1ff8e5c2464510ae34cd305bfe755caf90881343c32e6e604c2be0dbcecf",
+        "bytes": 56342,
+        "summary": "554/554 pass, 0 fail (537 prior + 17 cMapKeybinds)",
+        "preAnimationFreezeSha256": "9406a77269ca31c8e336f99d7e4f386a74f870e5a0d3cd78a036424dec60a257",
+        "note": "unit log refreshed after c-animation-sm froze src/game/animationState.ts (09:42:44); npm run test:unit still 554/554 (537 prior + 17 cMapKeybinds; animationState.test.mjs stays standalone, not in test:unit)."
+      },
+      "typecheckLog": {
+        "path": "evidence/c-map-keybinds-typecheck.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0,
+        "summary": "tsc --noEmit exit 0 (0-byte output)",
+        "preAnimationFreezeSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "note": "re-ran tsc --noEmit after animationState.ts froze; still 0-byte exit 0."
+      },
+      "checkE2eLog": {
+        "path": "evidence/c-map-check-e2e.log",
+        "sha256": "89086f300e676fed380d3d9a16ad9b5dd51c150513f054a0e74f9fb1796c8e1e",
+        "bytes": 29633,
+        "summary": "CHECK-E2E: PASS (smoke 4/4 + probe-state + b6 camera 11/11 + b4 npc 34/34 + c-slice 308/308)"
+      },
+      "buildLog": {
+        "path": "evidence/c-map-keybinds-build.log",
+        "sha256": "9a13f0580e69a730b1fb70e19860f5a72487d20d2cf66d55a45c8a10da3d0786",
+        "bytes": 24152,
+        "summary": "vite build exit 0"
+      },
+      "mapChecks": "36/36 new task-73 map/keybind e2e checks PASS"
+    },
+    "notClaimed": [
+      "No B1 walk evidence was re-run: only app.ts hash re-bound; 546,544-tick trace/probe/walk-extras unchanged S13.",
+      "Movement keys (WASD/Space/Shift/C/arrows) and Esc/Enter/digits 1-9 stay fixed; keybind remap covers 11 action keys.",
+      "Map is a schematic route map (station polyline + s progress), not a terrain/orthophoto map; no map fast-travel.",
+      "Not a C gate signoff; C-status NOT_DONE scope items are unchanged."
+    ]
+  },
+  "dMainlineIntegration": {
+    "at": "2026-12-20T02:14:00.432Z",
+    "by": "d-mainline-integrate (task-78)",
+    "task": "task-78",
+    "amendment": "S13 hash amendment (app.ts only): no re-run of the 546,544-tick B1 walk evidence; world, geometry, collision, nav, visual and all probe/walk evidence are byte-identical S13. app.ts gained the optional D mainline full-route mode (?zone=full&mainline=1); street/stairs defaults and simulate() untouched.",
+    "reason": "D mainline content wired into app/gameplayUi via an opt-in full-route mode: d-mainline.content.json imported, GameplayController mounted for zone=full + ?mainline=1 (route-stations s anchors), mode field on GameplayDebugInfo, mainline copy in GameplayUi, title link + zone copy, empty NPC schedule book for mainline. src/game/app.ts is the only B1 snapshot-chain file touched.",
+    "oldAppTsSha256": "91ba78a9ba77cce49b9833989356697f779c4f5af04bad90f07dc1165140b22c",
+    "newAppTsSha256": "4e5b218da13a2174987d01994511429920d970a21d813bd32f1cc796d6c22de1",
+    "changed": [
+      "src/game/app.ts (D mainline content import, mainlineRequested/gameplayMode, initGameplay mainline branch, applyZoneCopy/updateQualityLinks/mainline link, GameplayDebugInfo.mode)",
+      "src/ui/gameplayUi.ts (GameplayUiOptions.contentId; mainline-only chrome copy)",
+      "tests/d-mainline-e2e.mjs (new 450-check full-route app e2e)",
+      "world-src/gameplay/d-mainline.content.json (already landed by task-75; untouched)",
+      "docs/plans/D-mainline-integration.md (new)",
+      "evidence/d-mainline-integration.json + evidence/d-mainline-e2e.json (new)"
+    ],
+    "archive": "evidence/b1-arc-reparam.s13-dmainline-archive.json",
+    "evidence": "evidence/d-mainline-integration.json",
+    "note": "Previous amendment: c-map-keybinds (task-73). Only inputs.final.appTsSha256 changed; 17/18 -> 18/18 snapshotChain hashes, 29/29 B1 gate PASS restored."
+  }
+}

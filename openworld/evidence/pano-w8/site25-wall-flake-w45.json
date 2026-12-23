@@ -1,0 +1,44 @@
+{
+  "schemaVersion": "pano-w25-w45-site25-wall-flake-1",
+  "generatedAt": "2026-12-21T10:36:58.386Z",
+  "world": "f6e2015b946a7019",
+  "union": "a574dcb593ac1459",
+  "status": "2 wallBlocks FAIL - flake / known limitation (not threshold-masked, not full green)",
+  "note": "After W44 the live wall push from the courtyard end pose is not reproducible in the e2e context. A controlled probe (fixed teleportAtPoint reset + 500ms settle + 5 idle ticks + 90 tick push, same yaw, 4 repeats in one page) was stable, but e2e runs with the same yaw gave different moved values. walk/courtyardReached/courtyardWalk0Fall all PASS.",
+  "items": [
+    {
+      "id": "hongmengong",
+      "yaw": 3.927,
+      "isolatedRepeatMoved": [
+        0.9,
+        0.91,
+        0.91,
+        0.91
+      ],
+      "e2eMovedHistory": [
+        0.13,
+        0.09,
+        2.36,
+        2.56
+      ],
+      "wallDistUsed": 0.91
+    },
+    {
+      "id": "riguanfeng",
+      "yaw": 0,
+      "isolatedRepeatMoved": [
+        1.56,
+        1.56,
+        1.56,
+        1.56
+      ],
+      "e2eMovedHistory": [
+        0,
+        0,
+        0.11
+      ],
+      "wallDistUsed": 1.56
+    }
+  ],
+  "thresholdsUnchanged": true
+}

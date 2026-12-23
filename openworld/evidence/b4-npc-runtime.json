@@ -1,0 +1,332 @@
+{
+  "schemaVersion": "b4-npc-runtime-1",
+  "task": "task-60",
+  "owner": "b4-npc-runtime",
+  "generatedAt": "2026-12-19T17:46:32.761Z",
+  "summary": "B4 NPC runtime wired into app: NpcRuntime(NpcWalker) on real NavWorld paths, fixed 60 Hz app tick, ?npc=street query opt-in (465 ticks, street-a->b->c, portals 161/386, loopTicks 465 apiTicks 0), deterministic API boundaries 2404/5783/6962 @2 m/s + seam path street->full 2804 ticks, minimal marker; tests/b4-npc-e2e.mjs 34/34; check:e2e PASS; B1 gate 29/29 after app.ts-only hash re-bind; B6 gate 32 checks: 23 PASS / 5 NOT_DONE / 4 ADVISORY, blockers 5, aggregate 14/14, verdict NOT_PASS (scope.b4 updated: NPC walking delivered, other gaps remain).",
+  "e2e": {
+    "path": "evidence/b4-npc-e2e.json",
+    "sha256": "b1895d8107d301d3d2d9f08e0d9d09af394a858dd2d4bdb9bedb8d51a98e95f0",
+    "bytes": 58566,
+    "summary": {
+      "ok": true,
+      "pass": 34,
+      "total": 34
+    },
+    "elapsedMs": 12942,
+    "generatedAt": "2026-12-19T17:42:42.927Z",
+    "checks": 34,
+    "failed": [],
+    "checkIds": [
+      "query.ready",
+      "query.enabledViaQuery",
+      "query.planFromNavWorld",
+      "query.loopDriveStarts",
+      "query.markerInitial",
+      "query.arrivedViaLoop",
+      "query.cellTrace",
+      "query.markerEverySample",
+      "query.eventSequence",
+      "query.portalBoundaries",
+      "query.telemetryClean",
+      "query.finalAtEnd",
+      "query.markerFinal",
+      "query.errors",
+      "api.ready",
+      "api.offByDefault",
+      "api.surface",
+      "api.startAtTick0",
+      "api.markerSyncedAfterStart",
+      "api.beforeFirstPortal",
+      "api.portal1AtTick2404",
+      "api.markerSyncedAtBoundary",
+      "api.portal2AtTick5783",
+      "api.arrivedAt6962",
+      "api.telemetryClean",
+      "api.markerFinalAtEnd",
+      "api.stopClears",
+      "api.acrossPlanFromNavWorld",
+      "api.acrossPortalAt2223",
+      "api.acrossSeamAt2804",
+      "api.acrossTelemetry",
+      "api.stopAfterAcross",
+      "api.loopResumesAfterResume",
+      "api.errors"
+    ]
+  },
+  "b1": {
+    "ledger": {
+      "sha256": "091afc5ab1883c244355dcc28419704bc261def6427af7c2fdfb244615924f22",
+      "bytes": 56629
+    },
+    "gateReport": {
+      "sha256": "3d83337ec68645ba62e234cdf735e3d3bb1c53aa837fa22515845c2ae6b88747",
+      "bytes": 54620
+    },
+    "previousLedger": {
+      "sha256": "32b6dd9fc9d607015a4dd3e83663b416570d798299fbca5695e6c8fd0ca1df99",
+      "bytes": 53422
+    },
+    "previousGateReport": {
+      "sha256": "3d8c86b9b3edb106bd5191d09c672c1f699f5a7e26f6b03f36cad42e0b08469d",
+      "bytes": 54577
+    },
+    "previousVerdict": "PASS",
+    "previousSummary": {
+      "total": 29,
+      "pass": 29,
+      "fail": 0,
+      "notDone": 0,
+      "advisory": 0,
+      "blocking": 28,
+      "blockingPass": 28,
+      "blockers": 0,
+      "core": {
+        "total": 13,
+        "pass": 13,
+        "fail": 0,
+        "notDone": 0,
+        "advisory": 0
+      },
+      "extended": {
+        "total": 16,
+        "pass": 16,
+        "fail": 0,
+        "notDone": 0,
+        "advisory": 0
+      },
+      "byGate": {
+        "G7": {
+          "total": 3,
+          "pass": 3,
+          "fail": 0,
+          "notDone": 0,
+          "advisory": 0
+        },
+        "G3": {
+          "total": 4,
+          "pass": 4,
+          "fail": 0,
+          "notDone": 0,
+          "advisory": 0
+        },
+        "G6": {
+          "total": 7,
+          "pass": 7,
+          "fail": 0,
+          "notDone": 0,
+          "advisory": 0
+        },
+        "G2": {
+          "total": 7,
+          "pass": 7,
+          "fail": 0,
+          "notDone": 0,
+          "advisory": 0
+        },
+        "G5": {
+          "total": 5,
+          "pass": 5,
+          "fail": 0,
+          "notDone": 0,
+          "advisory": 0
+        },
+        "G1": {
+          "total": 2,
+          "pass": 2,
+          "fail": 0,
+          "notDone": 0,
+          "advisory": 0
+        },
+        "G4": {
+          "total": 1,
+          "pass": 1,
+          "fail": 0,
+          "notDone": 0,
+          "advisory": 0
+        }
+      }
+    },
+    "appTsSha256Before": "7e68247322800dcce4b084757c8758309ef3a265652dbbe37a354f94cfb59177",
+    "appTsSha256After": "799d4a6a51f650d61a4cdfaeb82f3d112db95166768733dbb55932a7020d1212",
+    "amendment": "inputs.final.appTsSha256 re-bound only; world/geometry/nav/walk evidence unchanged (546,544-tick trace, probe, walk-extras, camera evidence untouched). See ledger.b4NpcRuntime.",
+    "verdict": "PASS",
+    "summary": {
+      "total": 29,
+      "pass": 29,
+      "fail": 0,
+      "notDone": 0
+    }
+  },
+  "b6": {
+    "report": {
+      "sha256": "07cbdbf5416623f70357b198bcbe8f5073df0f35ab03a8a57ef1dff6b4633ba6",
+      "bytes": 51847
+    },
+    "budget": {
+      "sha256": "f0baf0c62e26174d23e90d8306ea0646b18df55643cabce571d64fdeed6036eb",
+      "bytes": 6890
+    },
+    "generatedAt": "2026-12-19T17:46:32.651Z",
+    "verdict": "NOT_PASS",
+    "summary": {
+      "total": 32,
+      "pass": 23,
+      "fail": 0,
+      "notDone": 5,
+      "advisory": 4,
+      "blocking": 28,
+      "blockers": 5,
+      "exit": {
+        "total": 12,
+        "pass": 9,
+        "fail": 0,
+        "notDone": 3,
+        "advisory": 0
+      },
+      "exitBlockers": 3,
+      "aggregate": {
+        "total": 14,
+        "pass": 14,
+        "fail": 0,
+        "notDone": 0,
+        "advisory": 0
+      },
+      "scope": {
+        "total": 2,
+        "pass": 0,
+        "fail": 0,
+        "notDone": 2,
+        "advisory": 0
+      }
+    },
+    "blockers": [
+      "exit.portals",
+      "exit.bridges",
+      "exit.midrange",
+      "scope.b3",
+      "scope.b4"
+    ],
+    "newAggregate": "agg.b4.npcE2e",
+    "scopeB4": "NOT_DONE",
+    "task59Summary": {
+      "total": 31,
+      "pass": 22,
+      "notDone": 5,
+      "advisory": 4,
+      "aggregate": {
+        "total": 13,
+        "pass": 13
+      }
+    }
+  },
+  "regression": {
+    "typecheck": "tsc --noEmit exit 0",
+    "unit": {
+      "pass": 286,
+      "fail": 0,
+      "previous": 282
+    },
+    "checkE2e": "exit 0 CHECK-E2E: PASS (smoke 4/4 + probe-state + b6 camera e2e + b4 npc e2e 34/34)",
+    "b1Gate": "29/29 PASS",
+    "b6Gate": "NOT_PASS (exit 1, 5 blockers: exit.portals exit.bridges exit.midrange scope.b3 scope.b4)"
+  },
+  "files": {
+    "src/game/app.ts": {
+      "sha256": "799d4a6a51f650d61a4cdfaeb82f3d112db95166768733dbb55932a7020d1212",
+      "bytes": 56013
+    },
+    "src/game/npcRuntime.ts": {
+      "sha256": "1859a4876488909651d900c82be4d74ce03fcd1802baf90bc2d653a216821cbe",
+      "bytes": 12396
+    },
+    "tests/b4-npc-e2e.mjs": {
+      "sha256": "15d86dffebdd980c1cdf2bf9c24afdca0973df6423c838997cdf08d203ad5aef",
+      "bytes": 27492
+    },
+    "tests/unit/npcRuntime.test.mjs": {
+      "sha256": "873cc346b9f0df209086c07de2786c5817009ea4558b1b29299cf769a9bc2455",
+      "bytes": 15014
+    },
+    "package.json": {
+      "sha256": "e1d85c801654963e42ba59e4f05ef3805f273e16a52a60167346ea0ddac48d43",
+      "bytes": 3845
+    },
+    "scripts/check-e2e.mjs": {
+      "sha256": "399c38614d3d638719667e418847f4b80a309b4053e01ab6342729418ced9e1b",
+      "bytes": 3105
+    },
+    "scripts/validate-b-gate.mjs": {
+      "sha256": "1e148bd082ca942a987694d70f864e7fe7798b26640dd99a2b418ceb7834e8b4",
+      "bytes": 62440
+    },
+    "docs/gates/B6.md": {
+      "sha256": "d1a5f8551ab423d339039fd3be2a018801af35ee08ccf5bd3a689b07630aa945",
+      "bytes": 33970
+    },
+    "docs/gates/B4.md": {
+      "sha256": "a071fa48a06d7ff58c4049359aa6f41d7f3ae40f08893aeb44d3252ae136ed93",
+      "bytes": 46071
+    },
+    "docs/plans/B4-npc-runtime.md": {
+      "sha256": "1c8bec06f16d2c80da822a280ae2b2eb8b0faf8cc4d17252c928eebef5a32f29",
+      "bytes": 12015
+    },
+    "docs/plans/B4-npc-walker.md": {
+      "sha256": "2dac32fcc3935f7dbee7e2a86c8a15f5ecf55751089da56d10d07372ec443669",
+      "bytes": 28771
+    }
+  },
+  "evidenceFiles": {
+    "evidence/b4-npc-e2e.json": {
+      "sha256": "b1895d8107d301d3d2d9f08e0d9d09af394a858dd2d4bdb9bedb8d51a98e95f0",
+      "bytes": 58566
+    },
+    "evidence/b6-check-e2e.log": {
+      "sha256": "68c81b1e1c96b42092bd9da28710ae5b9426360c4ea8208d8bbc1c9f05f1ea78",
+      "bytes": 13249
+    },
+    "evidence/b6-b-gate-report.json": {
+      "sha256": "07cbdbf5416623f70357b198bcbe8f5073df0f35ab03a8a57ef1dff6b4633ba6",
+      "bytes": 51847
+    },
+    "evidence/b6-budget-report.json": {
+      "sha256": "f0baf0c62e26174d23e90d8306ea0646b18df55643cabce571d64fdeed6036eb",
+      "bytes": 6890
+    },
+    "evidence/b1-arc-reparam.json": {
+      "sha256": "091afc5ab1883c244355dcc28419704bc261def6427af7c2fdfb244615924f22",
+      "bytes": 56629
+    },
+    "evidence/b1-gate-report.json": {
+      "sha256": "3d83337ec68645ba62e234cdf735e3d3bb1c53aa837fa22515845c2ae6b88747",
+      "bytes": 54620
+    },
+    "evidence/b1-arc-reparam.s13-archive.json": {
+      "sha256": "32b6dd9fc9d607015a4dd3e83663b416570d798299fbca5695e6c8fd0ca1df99",
+      "bytes": 53422
+    },
+    "evidence/b1-gate-report.s13-archive.json": {
+      "sha256": "3d8c86b9b3edb106bd5191d09c672c1f699f5a7e26f6b03f36cad42e0b08469d",
+      "bytes": 54577
+    },
+    "evidence/b6-camera-e2e.json": {
+      "sha256": "8b27be550f70c8245bbde82a11751a0edf2ffcb515674c24f96684683a5b18bb",
+      "bytes": 8079
+    },
+    "test-results/p0-matrix-b6-gate.json": {
+      "sha256": "36523bd00f5636a42007ace149e05b5cafe13d83d8d8e9ccefe54d8a02795184",
+      "bytes": 26843
+    },
+    "test-results/b1-gate-report.json": {
+      "sha256": "3d83337ec68645ba62e234cdf735e3d3bb1c53aa837fa22515845c2ae6b88747",
+      "bytes": 54620
+    }
+  },
+  "notClaimed": [
+    "NPC is kinematic NpcWalker on 3-lane waypoint graph, not physics/ColliderProxy/NavMesh; 0 fall is the kinematic watchdog only.",
+    "Single NPC runtime; no scheduling/avoidance/animation; NavWorld is still loaded whole (~9.85 MB); NPC is not tied to per-cell streaming gates.",
+    "B4 overall still NOT claimed; B gate still NOT_PASS with 5 blockers (exit.portals, exit.bridges, exit.midrange, scope.b3, scope.b4).",
+    "No B1 walk evidence re-run: only app.ts hash re-bound; 546,544-tick trace and probe/walk-extras bytes unchanged S13."
+  ]
+}

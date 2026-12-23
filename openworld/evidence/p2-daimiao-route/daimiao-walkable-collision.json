@@ -1,0 +1,49 @@
+{
+  "schemaVersion": "daimiao-walkable-collision-v2",
+  "generatedAt": "2026-12-20T10:09:26.006Z",
+  "method": "structure shell trimesh from world-baked daimiao/lod0.glb (tri area >= 0.02 m2, vegetation excluded) + ground slab + outer boundary walls",
+  "counts": {
+    "tris": 131916,
+    "droppedSmallTris": 35486,
+    "carvedGateTris": 0,
+    "trimeshProxies": 65,
+    "boundaryWalls": 5,
+    "treeTrunkColliders": 84,
+    "connectorRampRows": 6,
+    "totalProxies": 156,
+    "bytes": 5014857,
+    "sha256": "ddf8febae5e264a9a4249dfcd4b643b488e77c8c95bc3d723abca37db56f0560",
+    "sha256_16": "ddf8febae5e264a9"
+  },
+  "old": {
+    "proxies": 156,
+    "bytes": 5014857,
+    "sha16": "ddf8febae5e264a9"
+  },
+  "boundaryGap": {
+    "north": [
+      20,
+      38
+    ],
+    "purpose": "full route ramp leaves courtyard at s>=284"
+  },
+  "gateCarves": [],
+  "treeColliders": {
+    "count": 84,
+    "note": "cylinder at tree cluster centre, radius from cluster bbox, top = ground + 2.6 m"
+  },
+  "exitConnector": {
+    "id": "daimiao:ramp:exit-connector",
+    "s0": 278.6361312367785,
+    "s1": 284,
+    "rows": 6,
+    "first": {
+      "y": 154
+    },
+    "last": {
+      "x": 28.664727018,
+      "y": 155.323606424,
+      "z": -217.108322102
+    }
+  }
+}

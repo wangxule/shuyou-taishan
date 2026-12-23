@@ -1,0 +1,1897 @@
+{
+  "schemaVersion": "w40-living-audit-1",
+  "task": "task-157",
+  "generatedAt": "2026-12-22T10:51:17.076Z",
+  "worldContentHash": "4997064cd74b8e0d",
+  "anchorsSha256": "5561bbe2f13207f8",
+  "pass": true,
+  "checksPassed": 37,
+  "checksTotal": 37,
+  "checks": [
+    {
+      "id": "world.contentHashFrozen",
+      "ok": true,
+      "detail": "4997064cd74b8e0d / 4997064cd74b8e0d / 4997064cd74b8e0d"
+    },
+    {
+      "id": "world.sixLayerCounts",
+      "ok": true,
+      "detail": "{\"visual\":79,\"collision\":80,\"navigation\":80,\"gameplay\":80,\"audio\":80,\"hlod\":80}"
+    },
+    {
+      "id": "world.unionCurrent",
+      "ok": true,
+      "detail": "walkableUnion 0a86a610cf984450 spatial 0a86a610cf984450"
+    },
+    {
+      "id": "world.w44ShoulderRecords",
+      "ok": true,
+      "detail": "W44 road-shoulder visual records 58 / manifest chunks 58 (after 4c379caa hairpin fix; W37 protected 6 excluded)"
+    },
+    {
+      "id": "world.geometryUntouched",
+      "ok": true,
+      "detail": "no W40 write to world.v2/v3/v4; W40 only reads them"
+    },
+    {
+      "id": "anchors.schema",
+      "ok": true,
+      "detail": "living-taishan-anchors-1"
+    },
+    {
+      "id": "anchors.samePublicAndSource",
+      "ok": true,
+      "detail": "world-src/living == public/data/living"
+    },
+    {
+      "id": "anchors.sixSites",
+      "ok": true,
+      "detail": "incense-daimiao,incense-guandimiao,incense-hongmengong,incense-doumugong,incense-bixiaci,incense-yuhuangding"
+    },
+    {
+      "id": "anchors.sixHeroShots",
+      "ok": true,
+      "detail": "hero1-dawn-bell,hero2-hongmen-market,hero3-stream-bridge,hero4-cloud-ladder,hero5-heaven-street,hero6-summit-sunrise"
+    },
+    {
+      "id": "anchors.bindFrozenWorld",
+      "ok": true,
+      "detail": "4997064cd74b8e0d"
+    },
+    {
+      "id": "anchors.worldNotModifiedByAnchors",
+      "ok": true,
+      "detail": "anchors are additive presentation data only"
+    },
+    {
+      "id": "anchors.sha",
+      "ok": true,
+      "detail": "5561bbe2f13207f8 vs 5561bbe2f13207f8"
+    },
+    {
+      "id": "anchors.sitesNearStations",
+      "ok": true,
+      "detail": "incense-daimiao@52 incense-guandimiao@1683 incense-hongmengong@1904 incense-doumugong@3175 incense-bixiaci@9168 incense-yuhuangding@9601"
+    },
+    {
+      "id": "anchors.heroTimesValid",
+      "ok": true,
+      "detail": "山麓晨钟 06:20 clear | 红门街市 10:00 clear | 松石溪桥 10:00 afterrain | 云梯天险 09:00 afterrain | 天门天街 16:45 cloud | 岱顶日出 06:52 afterrain"
+    },
+    {
+      "id": "anchors.sevenAltitudes?",
+      "ok": true,
+      "detail": "154,234,892,1228,1416,1534"
+    },
+    {
+      "id": "schedule.springRows",
+      "ok": true,
+      "detail": "晨钟 05:40-06:25 日出 06:30-07:25 开市 07:15-07:55 暮鼓 16:54-17:34 收市 17:29-18:09"
+    },
+    {
+      "id": "schedule.seasonShift",
+      "ok": true,
+      "detail": "dawnBell 03:38 / 05:40 / 06:01"
+    },
+    {
+      "id": "schedule.transition",
+      "ok": true,
+      "detail": "{\"began\":[\"sunrise\"],\"ended\":[\"dawnBell\"]}"
+    },
+    {
+      "id": "market.phases",
+      "ok": true,
+      "detail": "closed,opening,open,closing,evening,closed"
+    },
+    {
+      "id": "weather.crowdDamped",
+      "ok": true,
+      "detail": "1 / 0.34 / 0.62 / 0.96"
+    },
+    {
+      "id": "weather.incenseDamped",
+      "ok": true,
+      "detail": "0.5 -> 0.31"
+    },
+    {
+      "id": "weather.lanternsInFogRain",
+      "ok": true,
+      "detail": "0 / 0.21 / 0.175"
+    },
+    {
+      "id": "weather.nightLanterns",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "id": "hero1.dawnBell",
+      "ok": true,
+      "detail": "{\"active\":[\"dawnBell\"],\"incense\":0.6402,\"temple\":0.64}"
+    },
+    {
+      "id": "hero2.market",
+      "ok": true,
+      "detail": "{\"market\":{\"phase\":\"open\",\"label\":\"市声鼎沸\",\"open\":true,\"intensity\":1,\"baseIntensity\":1,\"openMinute\":345.4206862006785,\"closeMinute\":1104.5793137993214,\"openClock\":\"05:45\",\"closeClock\":\"18:24\"},\"voice\":1,\"sound\":0.95}"
+    },
+    {
+      "id": "hero3.afterrainWaterfall",
+      "ok": true,
+      "detail": "{\"weather\":\"afterrain\",\"layers\":{\"wind\":0.437,\"birds\":0.278,\"insects\":0.016,\"stream\":1,\"waterfall\":1,\"market\":0,\"temple\":0,\"rain\":0.12}}"
+    },
+    {
+      "id": "hero4.cloudSea",
+      "ok": true,
+      "detail": "cloudSea 0.7488 @ 1228m"
+    },
+    {
+      "id": "hero5.tianjieWindMistLamp",
+      "ok": true,
+      "detail": "{\"cloudSea\":0.7919,\"lantern\":0.0935,\"voice\":0.88}"
+    },
+    {
+      "id": "hero6.sunrise",
+      "ok": true,
+      "detail": "{\"active\":[\"sunrise\"],\"golden\":0.9752,\"cloudSea\":0.5927,\"incense\":0.7568}"
+    },
+    {
+      "id": "existing.roadsideLife",
+      "ok": true,
+      "detail": "{\"bays\":220,\"lanterns\":440,\"banners\":220}"
+    },
+    {
+      "id": "existing.npcRoster",
+      "ok": true,
+      "detail": "{\"pop\":30,\"looks\":24,\"professions\":6,\"named\":5}"
+    },
+    {
+      "id": "existing.ambienceAssets",
+      "ok": true,
+      "detail": "8 ambience mp3 present"
+    },
+    {
+      "id": "w40.audioCues",
+      "ok": true,
+      "detail": "5 synthesized cues present in audioDirector CUES"
+    },
+    {
+      "id": "w40.appWiring",
+      "ok": true,
+      "detail": "livingTaishan app wiring present in app.ts"
+    },
+    {
+      "id": "w40.npcFullRoute",
+      "ok": true,
+      "detail": "npc population enabled on full route street window"
+    },
+    {
+      "id": "w40.hud",
+      "ok": true,
+      "detail": "living HUD module present"
+    },
+    {
+      "id": "w40.fx",
+      "ok": true,
+      "detail": "incense FX module present"
+    }
+  ],
+  "schedule": {
+    "springDay0": [
+      {
+        "id": "dawnBell",
+        "title": "晨钟",
+        "place": "岱庙 · 钟楼",
+        "startClock": "05:40",
+        "endClock": "06:25",
+        "startMinute": 340.4207,
+        "endMinute": 385.4207
+      },
+      {
+        "id": "sunrise",
+        "title": "日出",
+        "place": "日观峰 · 观日台",
+        "startClock": "06:30",
+        "endClock": "07:25",
+        "startMinute": 390.4207,
+        "endMinute": 445.4207
+      },
+      {
+        "id": "marketOpen",
+        "title": "开市",
+        "place": "红门街市 · 关帝庙前",
+        "startClock": "07:15",
+        "endClock": "07:55",
+        "startMinute": 435.4207,
+        "endMinute": 475.4207
+      },
+      {
+        "id": "eveningDrum",
+        "title": "暮鼓",
+        "place": "关帝庙 · 鼓楼",
+        "startClock": "16:54",
+        "endClock": "17:34",
+        "startMinute": 1014.5793,
+        "endMinute": 1054.5793
+      },
+      {
+        "id": "marketClose",
+        "title": "收市",
+        "place": "红门街市 · 关帝庙前",
+        "startClock": "17:29",
+        "endClock": "18:09",
+        "startMinute": 1049.5793,
+        "endMinute": 1089.5793
+      }
+    ],
+    "summerDay40": [
+      {
+        "id": "dawnBell",
+        "title": "晨钟",
+        "place": "岱庙 · 钟楼",
+        "startClock": "03:38",
+        "endClock": "04:23",
+        "startMinute": 218.7665,
+        "endMinute": 263.7665
+      },
+      {
+        "id": "sunrise",
+        "title": "日出",
+        "place": "日观峰 · 观日台",
+        "startClock": "04:28",
+        "endClock": "05:23",
+        "startMinute": 268.7665,
+        "endMinute": 323.7665
+      },
+      {
+        "id": "marketOpen",
+        "title": "开市",
+        "place": "红门街市 · 关帝庙前",
+        "startClock": "05:13",
+        "endClock": "05:53",
+        "startMinute": 313.7665,
+        "endMinute": 353.7665
+      },
+      {
+        "id": "eveningDrum",
+        "title": "暮鼓",
+        "place": "关帝庙 · 鼓楼",
+        "startClock": "18:56",
+        "endClock": "19:36",
+        "startMinute": 1136.2335,
+        "endMinute": 1176.2335
+      },
+      {
+        "id": "marketClose",
+        "title": "收市",
+        "place": "红门街市 · 关帝庙前",
+        "startClock": "19:31",
+        "endClock": "20:11",
+        "startMinute": 1171.2335,
+        "endMinute": 1211.2335
+      }
+    ],
+    "winterDay100": [
+      {
+        "id": "dawnBell",
+        "title": "晨钟",
+        "place": "岱庙 · 钟楼",
+        "startClock": "06:01",
+        "endClock": "06:46",
+        "startMinute": 361.2335,
+        "endMinute": 406.2335
+      },
+      {
+        "id": "sunrise",
+        "title": "日出",
+        "place": "日观峰 · 观日台",
+        "startClock": "06:51",
+        "endClock": "07:46",
+        "startMinute": 411.2335,
+        "endMinute": 466.2335
+      },
+      {
+        "id": "marketOpen",
+        "title": "开市",
+        "place": "红门街市 · 关帝庙前",
+        "startClock": "07:36",
+        "endClock": "08:16",
+        "startMinute": 456.2335,
+        "endMinute": 496.2335
+      },
+      {
+        "id": "eveningDrum",
+        "title": "暮鼓",
+        "place": "关帝庙 · 鼓楼",
+        "startClock": "16:33",
+        "endClock": "17:13",
+        "startMinute": 993.7665,
+        "endMinute": 1033.7665
+      },
+      {
+        "id": "marketClose",
+        "title": "收市",
+        "place": "红门街市 · 关帝庙前",
+        "startClock": "17:08",
+        "endClock": "17:48",
+        "startMinute": 1028.7665,
+        "endMinute": 1068.7665
+      }
+    ]
+  },
+  "heroStaging": [
+    {
+      "id": "hero1-dawn-bell",
+      "order": 1,
+      "title": "山麓晨钟",
+      "chapter": "岱庙—岱宗坊",
+      "mode": "tour",
+      "stationId": "daimiao",
+      "viewId": "arrival",
+      "s": 0,
+      "altitudeM": 154,
+      "time": "06:20",
+      "weather": "clear",
+      "weatherLabel": "晴",
+      "living": {
+        "clockText": "06:20",
+        "dayPhase": "dawn",
+        "activeEvents": [
+          "dawnBell"
+        ],
+        "activeEvent": "晨钟",
+        "activeEventNear": true,
+        "market": {
+          "phase": "opening",
+          "label": "开市中",
+          "open": true,
+          "intensity": 0.266,
+          "baseIntensity": 0.266,
+          "openMinute": 345.4206862006785,
+          "closeMinute": 1104.5793137993214,
+          "openClock": "05:45",
+          "closeClock": "18:24"
+        },
+        "crowd": {
+          "intensity": 0.266,
+          "label": "三三两两"
+        },
+        "voice": {
+          "intensity": 0.266,
+          "label": "偶有吆喝"
+        },
+        "incense": {
+          "intensity": 0.6402,
+          "label": "香烟袅袅"
+        },
+        "lantern": {
+          "intensity": 0.9988,
+          "label": "灯火满街"
+        },
+        "steam": {
+          "intensity": 0.1729,
+          "label": "微有热气"
+        },
+        "sun": {
+          "sunriseMinute": 410.4207,
+          "sunsetMinute": 1029.5793,
+          "sunriseClock": "06:50",
+          "sunsetClock": "17:09",
+          "elevationDeg": -5.8148,
+          "phase": "dawn",
+          "goldenHour": 0.5154
+        },
+        "nextEvent": {
+          "id": "sunrise",
+          "title": "日出",
+          "place": "日观峰 · 观日台",
+          "startClock": "06:30",
+          "inMinutes": 10
+        },
+        "scheduleLine": "晨钟 05:40 · 日出 06:30 · 开市 07:15 · 暮鼓 16:54 · 收市 17:29"
+      },
+      "sceneryFx": {
+        "cloudSea": 0,
+        "mist": 0.029,
+        "sunGlow": 0,
+        "lightShafts": 0,
+        "birds": 0,
+        "leaves": 0.0894,
+        "snow": 0,
+        "weather": "clear",
+        "phase": "dawn"
+      },
+      "soundscape": {
+        "layers": {
+          "wind": 0.262,
+          "birds": 0,
+          "insects": 0.098,
+          "stream": 0,
+          "waterfall": 0,
+          "market": 0,
+          "temple": 0.64,
+          "rain": 0
+        },
+        "active": [
+          "wind",
+          "insects",
+          "temple"
+        ],
+        "summary": "山风 · 虫鸣 · 庙宇钟诵"
+      }
+    },
+    {
+      "id": "hero2-hongmen-market",
+      "order": 2,
+      "title": "红门街市",
+      "chapter": "关帝庙/一天门—红门宫",
+      "mode": "walk",
+      "stationId": null,
+      "viewId": null,
+      "s": 1780,
+      "altitudeM": 234,
+      "time": "10:00",
+      "weather": "clear",
+      "weatherLabel": "晴",
+      "living": {
+        "clockText": "10:00",
+        "dayPhase": "morning",
+        "activeEvents": [],
+        "activeEvent": null,
+        "activeEventNear": null,
+        "market": {
+          "phase": "open",
+          "label": "市声鼎沸",
+          "open": true,
+          "intensity": 1,
+          "baseIntensity": 1,
+          "openMinute": 345.4206862006785,
+          "closeMinute": 1104.5793137993214,
+          "openClock": "05:45",
+          "closeClock": "18:24"
+        },
+        "crowd": {
+          "intensity": 1,
+          "label": "人声鼎沸"
+        },
+        "voice": {
+          "intensity": 1,
+          "label": "叫卖声相闻"
+        },
+        "incense": {
+          "intensity": 0.5,
+          "label": "香烟袅袅"
+        },
+        "lantern": {
+          "intensity": 0,
+          "label": "灯未点"
+        },
+        "steam": {
+          "intensity": 0.65,
+          "label": "热气腾腾"
+        },
+        "sun": {
+          "sunriseMinute": 410.4207,
+          "sunsetMinute": 1029.5793,
+          "sunriseClock": "06:50",
+          "sunsetClock": "17:09",
+          "elevationDeg": 30.0466,
+          "phase": "day",
+          "goldenHour": 0
+        },
+        "nextEvent": {
+          "id": "eveningDrum",
+          "title": "暮鼓",
+          "place": "关帝庙 · 鼓楼",
+          "startClock": "16:54",
+          "inMinutes": 415
+        },
+        "scheduleLine": "晨钟 05:40 · 日出 06:30 · 开市 07:15 · 暮鼓 16:54 · 收市 17:29"
+      },
+      "sceneryFx": {
+        "cloudSea": 0,
+        "mist": 0.004,
+        "sunGlow": 0.9675,
+        "lightShafts": 0,
+        "birds": 0.7,
+        "leaves": 0.357,
+        "snow": 0,
+        "weather": "clear",
+        "phase": "day"
+      },
+      "soundscape": {
+        "layers": {
+          "wind": 0.286,
+          "birds": 0.227,
+          "insects": 0.018,
+          "stream": 0,
+          "waterfall": 0,
+          "market": 0.95,
+          "temple": 0,
+          "rain": 0
+        },
+        "active": [
+          "wind",
+          "birds",
+          "market"
+        ],
+        "summary": "山风 · 林鸟 · 街市人声"
+      }
+    },
+    {
+      "id": "hero3-stream-bridge",
+      "order": 3,
+      "title": "松石溪桥",
+      "chapter": "万仙楼—中天门",
+      "mode": "tour",
+      "stationId": "yunbuqiao",
+      "viewId": "waterfall",
+      "s": 7038.38,
+      "altitudeM": 892,
+      "time": "10:00",
+      "weather": "afterrain",
+      "weatherLabel": "雨后",
+      "living": {
+        "clockText": "10:00",
+        "dayPhase": "morning",
+        "activeEvents": [],
+        "activeEvent": null,
+        "activeEventNear": null,
+        "market": {
+          "phase": "open",
+          "label": "市声鼎沸",
+          "open": true,
+          "intensity": 0.96,
+          "baseIntensity": 1,
+          "openMinute": 345.4206862006785,
+          "closeMinute": 1104.5793137993214,
+          "openClock": "05:45",
+          "closeClock": "18:24"
+        },
+        "crowd": {
+          "intensity": 0.96,
+          "label": "人声鼎沸"
+        },
+        "voice": {
+          "intensity": 0.94,
+          "label": "叫卖声相闻"
+        },
+        "incense": {
+          "intensity": 0.46,
+          "label": "香烟袅袅"
+        },
+        "lantern": {
+          "intensity": 0.07,
+          "label": "灯未点"
+        },
+        "steam": {
+          "intensity": 0.75,
+          "label": "热气腾腾"
+        },
+        "sun": {
+          "sunriseMinute": 410.4207,
+          "sunsetMinute": 1029.5793,
+          "sunriseClock": "06:50",
+          "sunsetClock": "17:09",
+          "elevationDeg": 30.0466,
+          "phase": "day",
+          "goldenHour": 0
+        },
+        "nextEvent": {
+          "id": "eveningDrum",
+          "title": "暮鼓",
+          "place": "关帝庙 · 鼓楼",
+          "startClock": "16:54",
+          "inMinutes": 415
+        },
+        "scheduleLine": "晨钟 05:40 · 日出 06:30 · 开市 07:15 · 暮鼓 16:54 · 收市 17:29"
+      },
+      "sceneryFx": {
+        "cloudSea": 0,
+        "mist": 0.1026,
+        "sunGlow": 0.6277,
+        "lightShafts": 0,
+        "birds": 0.63,
+        "leaves": 0.3,
+        "snow": 0,
+        "weather": "afterrain",
+        "phase": "day"
+      },
+      "soundscape": {
+        "layers": {
+          "wind": 0.437,
+          "birds": 0.278,
+          "insects": 0.016,
+          "stream": 1,
+          "waterfall": 1,
+          "market": 0,
+          "temple": 0,
+          "rain": 0.12
+        },
+        "active": [
+          "wind",
+          "birds",
+          "stream",
+          "waterfall",
+          "rain"
+        ],
+        "summary": "山风 · 林鸟 · 溪流 · 飞瀑 · 雨"
+      }
+    },
+    {
+      "id": "hero4-cloud-ladder",
+      "order": 4,
+      "title": "云梯天险",
+      "chapter": "十八盘",
+      "mode": "tour",
+      "stationId": "shibapan",
+      "viewId": "hero",
+      "s": 8090.27,
+      "altitudeM": 1228,
+      "time": "09:00",
+      "weather": "afterrain",
+      "weatherLabel": "雨后",
+      "living": {
+        "clockText": "09:00",
+        "dayPhase": "morning",
+        "activeEvents": [],
+        "activeEvent": null,
+        "activeEventNear": null,
+        "market": {
+          "phase": "open",
+          "label": "市声鼎沸",
+          "open": true,
+          "intensity": 0.96,
+          "baseIntensity": 1,
+          "openMinute": 345.4206862006785,
+          "closeMinute": 1104.5793137993214,
+          "openClock": "05:45",
+          "closeClock": "18:24"
+        },
+        "crowd": {
+          "intensity": 0.96,
+          "label": "人声鼎沸"
+        },
+        "voice": {
+          "intensity": 0.94,
+          "label": "叫卖声相闻"
+        },
+        "incense": {
+          "intensity": 0.46,
+          "label": "香烟袅袅"
+        },
+        "lantern": {
+          "intensity": 0.07,
+          "label": "灯未点"
+        },
+        "steam": {
+          "intensity": 0.75,
+          "label": "热气腾腾"
+        },
+        "sun": {
+          "sunriseMinute": 410.4207,
+          "sunsetMinute": 1029.5793,
+          "sunriseClock": "06:50",
+          "sunsetClock": "17:09",
+          "elevationDeg": 22.2018,
+          "phase": "day",
+          "goldenHour": 0
+        },
+        "nextEvent": {
+          "id": "eveningDrum",
+          "title": "暮鼓",
+          "place": "关帝庙 · 鼓楼",
+          "startClock": "16:54",
+          "inMinutes": 475
+        },
+        "scheduleLine": "晨钟 05:40 · 日出 06:30 · 开市 07:15 · 暮鼓 16:54 · 收市 17:29"
+      },
+      "sceneryFx": {
+        "cloudSea": 0.7488,
+        "mist": 0.0757,
+        "sunGlow": 0.6277,
+        "lightShafts": 0,
+        "birds": 0.63,
+        "leaves": 0.3,
+        "snow": 0,
+        "weather": "afterrain",
+        "phase": "day"
+      },
+      "soundscape": {
+        "layers": {
+          "wind": 0.437,
+          "birds": 0.278,
+          "insects": 0.016,
+          "stream": 0,
+          "waterfall": 0,
+          "market": 0,
+          "temple": 0,
+          "rain": 0.12
+        },
+        "active": [
+          "wind",
+          "birds",
+          "rain"
+        ],
+        "summary": "山风 · 林鸟 · 雨"
+      }
+    },
+    {
+      "id": "hero5-heaven-street",
+      "order": 5,
+      "title": "天门天街",
+      "chapter": "南天门—天街",
+      "mode": "tour",
+      "stationId": "nantianmen",
+      "viewId": "hero",
+      "s": 8523.39,
+      "altitudeM": 1416,
+      "time": "16:45",
+      "weather": "cloud",
+      "weatherLabel": "阴",
+      "living": {
+        "clockText": "16:45",
+        "dayPhase": "dusk",
+        "activeEvents": [],
+        "activeEvent": null,
+        "activeEventNear": null,
+        "market": {
+          "phase": "open",
+          "label": "市声鼎沸",
+          "open": true,
+          "intensity": 0.9,
+          "baseIntensity": 1,
+          "openMinute": 345.4206862006785,
+          "closeMinute": 1104.5793137993214,
+          "openClock": "05:45",
+          "closeClock": "18:24"
+        },
+        "crowd": {
+          "intensity": 0.9,
+          "label": "人声鼎沸"
+        },
+        "voice": {
+          "intensity": 0.88,
+          "label": "叫卖声相闻"
+        },
+        "incense": {
+          "intensity": 0.4624,
+          "label": "香烟袅袅"
+        },
+        "lantern": {
+          "intensity": 0.0935,
+          "label": "一灯如豆"
+        },
+        "steam": {
+          "intensity": 0.78,
+          "label": "热气腾腾"
+        },
+        "sun": {
+          "sunriseMinute": 410.4207,
+          "sunsetMinute": 1029.5793,
+          "sunriseClock": "06:50",
+          "sunsetClock": "17:09",
+          "elevationDeg": 4.5755,
+          "phase": "dusk",
+          "goldenHour": 0.6187
+        },
+        "nextEvent": {
+          "id": "eveningDrum",
+          "title": "暮鼓",
+          "place": "关帝庙 · 鼓楼",
+          "startClock": "16:54",
+          "inMinutes": 10
+        },
+        "scheduleLine": "晨钟 05:40 · 日出 06:30 · 开市 07:15 · 暮鼓 16:54 · 收市 17:29"
+      },
+      "sceneryFx": {
+        "cloudSea": 0.7919,
+        "mist": 0.1933,
+        "sunGlow": 0.2757,
+        "lightShafts": 0.3502,
+        "birds": 0.5817,
+        "leaves": 0.3092,
+        "snow": 0,
+        "weather": "cloud",
+        "phase": "dusk"
+      },
+      "soundscape": {
+        "layers": {
+          "wind": 0.568,
+          "birds": 0.141,
+          "insects": 0.007,
+          "stream": 0,
+          "waterfall": 0,
+          "market": 0,
+          "temple": 0,
+          "rain": 0
+        },
+        "active": [
+          "wind",
+          "birds"
+        ],
+        "summary": "山风 · 林鸟"
+      }
+    },
+    {
+      "id": "hero6-summit-sunrise",
+      "order": 6,
+      "title": "岱顶日出",
+      "chapter": "碧霞祠—玉皇顶—日观峰",
+      "mode": "tour",
+      "stationId": "riguanfeng",
+      "viewId": "sunrise",
+      "s": 9887.02,
+      "altitudeM": 1534,
+      "time": "06:52",
+      "weather": "afterrain",
+      "weatherLabel": "雨后",
+      "living": {
+        "clockText": "06:52",
+        "dayPhase": "morning",
+        "activeEvents": [
+          "sunrise"
+        ],
+        "activeEvent": "日出",
+        "activeEventNear": true,
+        "market": {
+          "phase": "opening",
+          "label": "开市中",
+          "open": true,
+          "intensity": 0.4917,
+          "baseIntensity": 0.5121,
+          "openMinute": 345.4206862006785,
+          "closeMinute": 1104.5793137993214,
+          "openClock": "05:45",
+          "closeClock": "18:24"
+        },
+        "crowd": {
+          "intensity": 0.4917,
+          "label": "街市正闹"
+        },
+        "voice": {
+          "intensity": 0.4814,
+          "label": "人语低低"
+        },
+        "incense": {
+          "intensity": 0.7568,
+          "label": "香火鼎盛"
+        },
+        "lantern": {
+          "intensity": 0.2161,
+          "label": "一灯如豆"
+        },
+        "steam": {
+          "intensity": 0.3841,
+          "label": "白气袅袅"
+        },
+        "sun": {
+          "sunriseMinute": 410.4207,
+          "sunsetMinute": 1029.5793,
+          "sunriseClock": "06:50",
+          "sunsetClock": "17:09",
+          "elevationDeg": 0.2976,
+          "phase": "dawn",
+          "goldenHour": 0.9752
+        },
+        "nextEvent": {
+          "id": "marketOpen",
+          "title": "开市",
+          "place": "红门街市 · 关帝庙前",
+          "startClock": "07:15",
+          "inMinutes": 23
+        },
+        "scheduleLine": "晨钟 05:40 · 日出 06:30 · 开市 07:15 · 暮鼓 16:54 · 收市 17:29"
+      },
+      "sceneryFx": {
+        "cloudSea": 0.5927,
+        "mist": 0.1402,
+        "sunGlow": 0.2813,
+        "lightShafts": 0.2016,
+        "birds": 0.6797,
+        "leaves": 0.1959,
+        "snow": 0,
+        "weather": "afterrain",
+        "phase": "dawn"
+      },
+      "soundscape": {
+        "layers": {
+          "wind": 0.503,
+          "birds": 0.278,
+          "insects": 0.015,
+          "stream": 0,
+          "waterfall": 0,
+          "market": 0,
+          "temple": 0,
+          "rain": 0.12
+        },
+        "active": [
+          "wind",
+          "birds",
+          "rain"
+        ],
+        "summary": "山风 · 林鸟 · 雨"
+      }
+    }
+  ],
+  "weatherLinkage": {
+    "clearNoon": {
+      "version": "w40-living-1",
+      "clockText": "10:00",
+      "minuteOfDay": 600,
+      "day": 0,
+      "season": "spring",
+      "dayPhase": "morning",
+      "dayPhaseLabel": "晨间",
+      "sun": {
+        "sunriseMinute": 410.4207,
+        "sunsetMinute": 1029.5793,
+        "sunriseClock": "06:50",
+        "sunsetClock": "17:09",
+        "elevationDeg": 30.0466,
+        "phase": "day",
+        "goldenHour": 0
+      },
+      "events": [
+        {
+          "id": "dawnBell",
+          "title": "晨钟",
+          "place": "岱庙 · 钟楼",
+          "line": "岱庙晨钟叩响，山麓自薄雾中醒来。",
+          "cue": "templeBell",
+          "siteS": 30,
+          "siteRadiusM": 1150,
+          "startMinute": 340.4206862006785,
+          "endMinute": 385.4206862006785,
+          "startClock": "05:40",
+          "endClock": "06:25",
+          "status": "done",
+          "active": false,
+          "progress": 1,
+          "near": false,
+          "minutesToStart": null,
+          "minutesLeft": null
+        },
+        {
+          "id": "sunrise",
+          "title": "日出",
+          "place": "日观峰 · 观日台",
+          "line": "东方既白，云海镶上金边。",
+          "cue": "sunriseChime",
+          "siteS": 9840,
+          "siteRadiusM": 460,
+          "startMinute": 390.4206862006785,
+          "endMinute": 445.4206862006785,
+          "startClock": "06:30",
+          "endClock": "07:25",
+          "status": "done",
+          "active": false,
+          "progress": 1,
+          "near": false,
+          "minutesToStart": null,
+          "minutesLeft": null
+        },
+        {
+          "id": "marketOpen",
+          "title": "开市",
+          "place": "红门街市 · 关帝庙前",
+          "line": "红门街市开市了——香铺、茶肆、煎饼摊次第支起。",
+          "cue": "marketOpen",
+          "siteS": 1785,
+          "siteRadiusM": 280,
+          "startMinute": 435.4206862006785,
+          "endMinute": 475.4206862006785,
+          "startClock": "07:15",
+          "endClock": "07:55",
+          "status": "done",
+          "active": false,
+          "progress": 1,
+          "near": false,
+          "minutesToStart": null,
+          "minutesLeft": null
+        },
+        {
+          "id": "eveningDrum",
+          "title": "暮鼓",
+          "place": "关帝庙 · 鼓楼",
+          "line": "关帝庙暮鼓三通，山道上的脚步慢下来。",
+          "cue": "eveningDrum",
+          "siteS": 1677,
+          "siteRadiusM": 700,
+          "startMinute": 1014.5793137993214,
+          "endMinute": 1054.5793137993214,
+          "startClock": "16:54",
+          "endClock": "17:34",
+          "status": "upcoming",
+          "active": false,
+          "progress": 0,
+          "near": false,
+          "minutesToStart": 414.5793137993214,
+          "minutesLeft": null
+        },
+        {
+          "id": "marketClose",
+          "title": "收市",
+          "place": "红门街市 · 关帝庙前",
+          "line": "红门街市收摊了，最后一盏灯笼还亮着。",
+          "cue": "marketClose",
+          "siteS": 1785,
+          "siteRadiusM": 280,
+          "startMinute": 1049.5793137993214,
+          "endMinute": 1089.5793137993214,
+          "startClock": "17:29",
+          "endClock": "18:09",
+          "status": "upcoming",
+          "active": false,
+          "progress": 0,
+          "near": false,
+          "minutesToStart": 449.5793137993214,
+          "minutesLeft": null
+        }
+      ],
+      "activeEvents": [],
+      "activeEvent": null,
+      "nextEvent": {
+        "id": "eveningDrum",
+        "title": "暮鼓",
+        "place": "关帝庙 · 鼓楼",
+        "startClock": "16:54",
+        "inMinutes": 415
+      },
+      "market": {
+        "phase": "open",
+        "label": "市声鼎沸",
+        "open": true,
+        "intensity": 1,
+        "baseIntensity": 1,
+        "openMinute": 345.4206862006785,
+        "closeMinute": 1104.5793137993214,
+        "openClock": "05:45",
+        "closeClock": "18:24"
+      },
+      "crowd": {
+        "intensity": 1,
+        "label": "人声鼎沸"
+      },
+      "voice": {
+        "intensity": 1,
+        "label": "叫卖声相闻"
+      },
+      "incense": {
+        "intensity": 0.5,
+        "label": "香烟袅袅"
+      },
+      "lantern": {
+        "intensity": 0,
+        "label": "灯未点"
+      },
+      "steam": {
+        "intensity": 0.65,
+        "label": "热气腾腾"
+      },
+      "weatherLink": {
+        "weather": "clear",
+        "weatherLabel": "晴",
+        "factors": {
+          "crowd": 1,
+          "voice": 1,
+          "incense": 1,
+          "lantern": 0,
+          "steam": 0.65,
+          "note": "晴 · 山色澄明，街市人声与香火俱盛"
+        },
+        "rain": false,
+        "snow": false,
+        "foggy": false,
+        "afterrain": false,
+        "notes": [
+          "晴 · 山色澄明，街市人声与香火俱盛"
+        ]
+      },
+      "scheduleLine": "晨钟 05:40 · 日出 06:30 · 开市 07:15 · 暮鼓 16:54 · 收市 17:29",
+      "signature": "clear|morning|open||0"
+    },
+    "rainNoon": {
+      "version": "w40-living-1",
+      "clockText": "10:00",
+      "minuteOfDay": 600,
+      "day": 0,
+      "season": "spring",
+      "dayPhase": "morning",
+      "dayPhaseLabel": "晨间",
+      "sun": {
+        "sunriseMinute": 410.4207,
+        "sunsetMinute": 1029.5793,
+        "sunriseClock": "06:50",
+        "sunsetClock": "17:09",
+        "elevationDeg": 30.0466,
+        "phase": "day",
+        "goldenHour": 0
+      },
+      "events": [
+        {
+          "id": "dawnBell",
+          "title": "晨钟",
+          "place": "岱庙 · 钟楼",
+          "line": "岱庙晨钟叩响，山麓自薄雾中醒来。",
+          "cue": "templeBell",
+          "siteS": 30,
+          "siteRadiusM": 1150,
+          "startMinute": 340.4206862006785,
+          "endMinute": 385.4206862006785,
+          "startClock": "05:40",
+          "endClock": "06:25",
+          "status": "done",
+          "active": false,
+          "progress": 1,
+          "near": false,
+          "minutesToStart": null,
+          "minutesLeft": null
+        },
+        {
+          "id": "sunrise",
+          "title": "日出",
+          "place": "日观峰 · 观日台",
+          "line": "东方既白，云海镶上金边。",
+          "cue": "sunriseChime",
+          "siteS": 9840,
+          "siteRadiusM": 460,
+          "startMinute": 390.4206862006785,
+          "endMinute": 445.4206862006785,
+          "startClock": "06:30",
+          "endClock": "07:25",
+          "status": "done",
+          "active": false,
+          "progress": 1,
+          "near": false,
+          "minutesToStart": null,
+          "minutesLeft": null
+        },
+        {
+          "id": "marketOpen",
+          "title": "开市",
+          "place": "红门街市 · 关帝庙前",
+          "line": "红门街市开市了——香铺、茶肆、煎饼摊次第支起。",
+          "cue": "marketOpen",
+          "siteS": 1785,
+          "siteRadiusM": 280,
+          "startMinute": 435.4206862006785,
+          "endMinute": 475.4206862006785,
+          "startClock": "07:15",
+          "endClock": "07:55",
+          "status": "done",
+          "active": false,
+          "progress": 1,
+          "near": false,
+          "minutesToStart": null,
+          "minutesLeft": null
+        },
+        {
+          "id": "eveningDrum",
+          "title": "暮鼓",
+          "place": "关帝庙 · 鼓楼",
+          "line": "关帝庙暮鼓三通，山道上的脚步慢下来。",
+          "cue": "eveningDrum",
+          "siteS": 1677,
+          "siteRadiusM": 700,
+          "startMinute": 1014.5793137993214,
+          "endMinute": 1054.5793137993214,
+          "startClock": "16:54",
+          "endClock": "17:34",
+          "status": "upcoming",
+          "active": false,
+          "progress": 0,
+          "near": false,
+          "minutesToStart": 414.5793137993214,
+          "minutesLeft": null
+        },
+        {
+          "id": "marketClose",
+          "title": "收市",
+          "place": "红门街市 · 关帝庙前",
+          "line": "红门街市收摊了，最后一盏灯笼还亮着。",
+          "cue": "marketClose",
+          "siteS": 1785,
+          "siteRadiusM": 280,
+          "startMinute": 1049.5793137993214,
+          "endMinute": 1089.5793137993214,
+          "startClock": "17:29",
+          "endClock": "18:09",
+          "status": "upcoming",
+          "active": false,
+          "progress": 0,
+          "near": false,
+          "minutesToStart": 449.5793137993214,
+          "minutesLeft": null
+        }
+      ],
+      "activeEvents": [],
+      "activeEvent": null,
+      "nextEvent": {
+        "id": "eveningDrum",
+        "title": "暮鼓",
+        "place": "关帝庙 · 鼓楼",
+        "startClock": "16:54",
+        "inMinutes": 415
+      },
+      "market": {
+        "phase": "open",
+        "label": "市声鼎沸",
+        "open": true,
+        "intensity": 0.34,
+        "baseIntensity": 1,
+        "openMinute": 345.4206862006785,
+        "closeMinute": 1104.5793137993214,
+        "openClock": "05:45",
+        "closeClock": "18:24"
+      },
+      "crowd": {
+        "intensity": 0.34,
+        "label": "三三两两"
+      },
+      "voice": {
+        "intensity": 0.36,
+        "label": "偶有吆喝"
+      },
+      "incense": {
+        "intensity": 0.31,
+        "label": "余香未散"
+      },
+      "lantern": {
+        "intensity": 0.21,
+        "label": "一灯如豆"
+      },
+      "steam": {
+        "intensity": 0.55,
+        "label": "热气腾腾"
+      },
+      "weatherLink": {
+        "weather": "rain",
+        "weatherLabel": "雨",
+        "factors": {
+          "crowd": 0.34,
+          "voice": 0.36,
+          "incense": 0.62,
+          "lantern": 0.42,
+          "steam": 0.55,
+          "note": "雨 · 街市人声与香火减弱，灯笼与蒸汽更显"
+        },
+        "rain": true,
+        "snow": false,
+        "foggy": false,
+        "afterrain": false,
+        "notes": [
+          "雨 · 街市人声与香火减弱，灯笼与蒸汽更显"
+        ]
+      },
+      "scheduleLine": "晨钟 05:40 · 日出 06:30 · 开市 07:15 · 暮鼓 16:54 · 收市 17:29",
+      "signature": "rain|morning|open||21"
+    },
+    "fogNoon": {
+      "version": "w40-living-1",
+      "clockText": "10:00",
+      "minuteOfDay": 600,
+      "day": 0,
+      "season": "spring",
+      "dayPhase": "morning",
+      "dayPhaseLabel": "晨间",
+      "sun": {
+        "sunriseMinute": 410.4207,
+        "sunsetMinute": 1029.5793,
+        "sunriseClock": "06:50",
+        "sunsetClock": "17:09",
+        "elevationDeg": 30.0466,
+        "phase": "day",
+        "goldenHour": 0
+      },
+      "events": [
+        {
+          "id": "dawnBell",
+          "title": "晨钟",
+          "place": "岱庙 · 钟楼",
+          "line": "岱庙晨钟叩响，山麓自薄雾中醒来。",
+          "cue": "templeBell",
+          "siteS": 30,
+          "siteRadiusM": 1150,
+          "startMinute": 340.4206862006785,
+          "endMinute": 385.4206862006785,
+          "startClock": "05:40",
+          "endClock": "06:25",
+          "status": "done",
+          "active": false,
+          "progress": 1,
+          "near": false,
+          "minutesToStart": null,
+          "minutesLeft": null
+        },
+        {
+          "id": "sunrise",
+          "title": "日出",
+          "place": "日观峰 · 观日台",
+          "line": "东方既白，云海镶上金边。",
+          "cue": "sunriseChime",
+          "siteS": 9840,
+          "siteRadiusM": 460,
+          "startMinute": 390.4206862006785,
+          "endMinute": 445.4206862006785,
+          "startClock": "06:30",
+          "endClock": "07:25",
+          "status": "done",
+          "active": false,
+          "progress": 1,
+          "near": false,
+          "minutesToStart": null,
+          "minutesLeft": null
+        },
+        {
+          "id": "marketOpen",
+          "title": "开市",
+          "place": "红门街市 · 关帝庙前",
+          "line": "红门街市开市了——香铺、茶肆、煎饼摊次第支起。",
+          "cue": "marketOpen",
+          "siteS": 1785,
+          "siteRadiusM": 280,
+          "startMinute": 435.4206862006785,
+          "endMinute": 475.4206862006785,
+          "startClock": "07:15",
+          "endClock": "07:55",
+          "status": "done",
+          "active": false,
+          "progress": 1,
+          "near": false,
+          "minutesToStart": null,
+          "minutesLeft": null
+        },
+        {
+          "id": "eveningDrum",
+          "title": "暮鼓",
+          "place": "关帝庙 · 鼓楼",
+          "line": "关帝庙暮鼓三通，山道上的脚步慢下来。",
+          "cue": "eveningDrum",
+          "siteS": 1677,
+          "siteRadiusM": 700,
+          "startMinute": 1014.5793137993214,
+          "endMinute": 1054.5793137993214,
+          "startClock": "16:54",
+          "endClock": "17:34",
+          "status": "upcoming",
+          "active": false,
+          "progress": 0,
+          "near": false,
+          "minutesToStart": 414.5793137993214,
+          "minutesLeft": null
+        },
+        {
+          "id": "marketClose",
+          "title": "收市",
+          "place": "红门街市 · 关帝庙前",
+          "line": "红门街市收摊了，最后一盏灯笼还亮着。",
+          "cue": "marketClose",
+          "siteS": 1785,
+          "siteRadiusM": 280,
+          "startMinute": 1049.5793137993214,
+          "endMinute": 1089.5793137993214,
+          "startClock": "17:29",
+          "endClock": "18:09",
+          "status": "upcoming",
+          "active": false,
+          "progress": 0,
+          "near": false,
+          "minutesToStart": 449.5793137993214,
+          "minutesLeft": null
+        }
+      ],
+      "activeEvents": [],
+      "activeEvent": null,
+      "nextEvent": {
+        "id": "eveningDrum",
+        "title": "暮鼓",
+        "place": "关帝庙 · 鼓楼",
+        "startClock": "16:54",
+        "inMinutes": 415
+      },
+      "market": {
+        "phase": "open",
+        "label": "市声鼎沸",
+        "open": true,
+        "intensity": 0.62,
+        "baseIntensity": 1,
+        "openMinute": 345.4206862006785,
+        "closeMinute": 1104.5793137993214,
+        "openClock": "05:45",
+        "closeClock": "18:24"
+      },
+      "crowd": {
+        "intensity": 0.62,
+        "label": "街市正闹"
+      },
+      "voice": {
+        "intensity": 0.65,
+        "label": "人语低低"
+      },
+      "incense": {
+        "intensity": 0.41,
+        "label": "余香未散"
+      },
+      "lantern": {
+        "intensity": 0.175,
+        "label": "一灯如豆"
+      },
+      "steam": {
+        "intensity": 0.85,
+        "label": "热气腾腾"
+      },
+      "weatherLink": {
+        "weather": "fog",
+        "weatherLabel": "雾",
+        "factors": {
+          "crowd": 0.62,
+          "voice": 0.65,
+          "incense": 0.82,
+          "lantern": 0.35,
+          "steam": 0.85,
+          "note": "雾 · 山道朦胧，人声与香火低回"
+        },
+        "rain": false,
+        "snow": false,
+        "foggy": true,
+        "afterrain": false,
+        "notes": [
+          "雾 · 山道朦胧，人声与香火低回"
+        ]
+      },
+      "scheduleLine": "晨钟 05:40 · 日出 06:30 · 开市 07:15 · 暮鼓 16:54 · 收市 17:29",
+      "signature": "fog|morning|open||18"
+    },
+    "afterNoon": {
+      "version": "w40-living-1",
+      "clockText": "10:00",
+      "minuteOfDay": 600,
+      "day": 0,
+      "season": "spring",
+      "dayPhase": "morning",
+      "dayPhaseLabel": "晨间",
+      "sun": {
+        "sunriseMinute": 410.4207,
+        "sunsetMinute": 1029.5793,
+        "sunriseClock": "06:50",
+        "sunsetClock": "17:09",
+        "elevationDeg": 30.0466,
+        "phase": "day",
+        "goldenHour": 0
+      },
+      "events": [
+        {
+          "id": "dawnBell",
+          "title": "晨钟",
+          "place": "岱庙 · 钟楼",
+          "line": "岱庙晨钟叩响，山麓自薄雾中醒来。",
+          "cue": "templeBell",
+          "siteS": 30,
+          "siteRadiusM": 1150,
+          "startMinute": 340.4206862006785,
+          "endMinute": 385.4206862006785,
+          "startClock": "05:40",
+          "endClock": "06:25",
+          "status": "done",
+          "active": false,
+          "progress": 1,
+          "near": false,
+          "minutesToStart": null,
+          "minutesLeft": null
+        },
+        {
+          "id": "sunrise",
+          "title": "日出",
+          "place": "日观峰 · 观日台",
+          "line": "东方既白，云海镶上金边。",
+          "cue": "sunriseChime",
+          "siteS": 9840,
+          "siteRadiusM": 460,
+          "startMinute": 390.4206862006785,
+          "endMinute": 445.4206862006785,
+          "startClock": "06:30",
+          "endClock": "07:25",
+          "status": "done",
+          "active": false,
+          "progress": 1,
+          "near": false,
+          "minutesToStart": null,
+          "minutesLeft": null
+        },
+        {
+          "id": "marketOpen",
+          "title": "开市",
+          "place": "红门街市 · 关帝庙前",
+          "line": "红门街市开市了——香铺、茶肆、煎饼摊次第支起。",
+          "cue": "marketOpen",
+          "siteS": 1785,
+          "siteRadiusM": 280,
+          "startMinute": 435.4206862006785,
+          "endMinute": 475.4206862006785,
+          "startClock": "07:15",
+          "endClock": "07:55",
+          "status": "done",
+          "active": false,
+          "progress": 1,
+          "near": false,
+          "minutesToStart": null,
+          "minutesLeft": null
+        },
+        {
+          "id": "eveningDrum",
+          "title": "暮鼓",
+          "place": "关帝庙 · 鼓楼",
+          "line": "关帝庙暮鼓三通，山道上的脚步慢下来。",
+          "cue": "eveningDrum",
+          "siteS": 1677,
+          "siteRadiusM": 700,
+          "startMinute": 1014.5793137993214,
+          "endMinute": 1054.5793137993214,
+          "startClock": "16:54",
+          "endClock": "17:34",
+          "status": "upcoming",
+          "active": false,
+          "progress": 0,
+          "near": false,
+          "minutesToStart": 414.5793137993214,
+          "minutesLeft": null
+        },
+        {
+          "id": "marketClose",
+          "title": "收市",
+          "place": "红门街市 · 关帝庙前",
+          "line": "红门街市收摊了，最后一盏灯笼还亮着。",
+          "cue": "marketClose",
+          "siteS": 1785,
+          "siteRadiusM": 280,
+          "startMinute": 1049.5793137993214,
+          "endMinute": 1089.5793137993214,
+          "startClock": "17:29",
+          "endClock": "18:09",
+          "status": "upcoming",
+          "active": false,
+          "progress": 0,
+          "near": false,
+          "minutesToStart": 449.5793137993214,
+          "minutesLeft": null
+        }
+      ],
+      "activeEvents": [],
+      "activeEvent": null,
+      "nextEvent": {
+        "id": "eveningDrum",
+        "title": "暮鼓",
+        "place": "关帝庙 · 鼓楼",
+        "startClock": "16:54",
+        "inMinutes": 415
+      },
+      "market": {
+        "phase": "open",
+        "label": "市声鼎沸",
+        "open": true,
+        "intensity": 0.96,
+        "baseIntensity": 1,
+        "openMinute": 345.4206862006785,
+        "closeMinute": 1104.5793137993214,
+        "openClock": "05:45",
+        "closeClock": "18:24"
+      },
+      "crowd": {
+        "intensity": 0.96,
+        "label": "人声鼎沸"
+      },
+      "voice": {
+        "intensity": 0.94,
+        "label": "叫卖声相闻"
+      },
+      "incense": {
+        "intensity": 0.46,
+        "label": "香烟袅袅"
+      },
+      "lantern": {
+        "intensity": 0.07,
+        "label": "灯未点"
+      },
+      "steam": {
+        "intensity": 0.75,
+        "label": "热气腾腾"
+      },
+      "weatherLink": {
+        "weather": "afterrain",
+        "weatherLabel": "雨后",
+        "factors": {
+          "crowd": 0.96,
+          "voice": 0.94,
+          "incense": 0.92,
+          "lantern": 0.14,
+          "steam": 0.75,
+          "note": "雨后 · 云海最盛，飞瀑更响，街市人气回升"
+        },
+        "rain": false,
+        "snow": false,
+        "foggy": false,
+        "afterrain": true,
+        "notes": [
+          "雨后 · 云海最盛，飞瀑更响，街市人气回升"
+        ]
+      },
+      "scheduleLine": "晨钟 05:40 · 日出 06:30 · 开市 07:15 · 暮鼓 16:54 · 收市 17:29",
+      "signature": "afterrain|morning|open||7"
+    }
+  },
+  "existingSystems": {
+    "roadsideLife": {
+      "clusters": [
+        {
+          "id": "city-street",
+          "bays": 162,
+          "lanterns": 324,
+          "banners": 162,
+          "steam": 100,
+          "fromS": 298,
+          "toS": 646
+        },
+        {
+          "id": "street-c-mainline",
+          "bays": 58,
+          "lanterns": 116,
+          "banners": 58,
+          "steam": 28,
+          "fromS": 1723.745,
+          "toS": 1841.621
+        }
+      ],
+      "totalBays": 220,
+      "totalLanterns": 440,
+      "totalBanners": 220,
+      "totalSteam": 128,
+      "shopHourTypes": 14
+    },
+    "soundscape": {
+      "layers": [
+        "wind",
+        "birds",
+        "insects",
+        "stream",
+        "waterfall",
+        "market",
+        "temple",
+        "rain"
+      ],
+      "heroEvidence": {
+        "hero1-dawn-bell": {
+          "wind": 0.262,
+          "birds": 0,
+          "insects": 0.098,
+          "stream": 0,
+          "waterfall": 0,
+          "market": 0,
+          "temple": 0.64,
+          "rain": 0
+        },
+        "hero2-hongmen-market": {
+          "wind": 0.286,
+          "birds": 0.227,
+          "insects": 0.018,
+          "stream": 0,
+          "waterfall": 0,
+          "market": 0.95,
+          "temple": 0,
+          "rain": 0
+        },
+        "hero3-stream-bridge": {
+          "wind": 0.437,
+          "birds": 0.278,
+          "insects": 0.016,
+          "stream": 1,
+          "waterfall": 1,
+          "market": 0,
+          "temple": 0,
+          "rain": 0.12
+        },
+        "hero4-cloud-ladder": {
+          "wind": 0.437,
+          "birds": 0.278,
+          "insects": 0.016,
+          "stream": 0,
+          "waterfall": 0,
+          "market": 0,
+          "temple": 0,
+          "rain": 0.12
+        },
+        "hero5-heaven-street": {
+          "wind": 0.568,
+          "birds": 0.141,
+          "insects": 0.007,
+          "stream": 0,
+          "waterfall": 0,
+          "market": 0,
+          "temple": 0,
+          "rain": 0
+        },
+        "hero6-summit-sunrise": {
+          "wind": 0.503,
+          "birds": 0.278,
+          "insects": 0.015,
+          "stream": 0,
+          "waterfall": 0,
+          "market": 0,
+          "temple": 0,
+          "rain": 0.12
+        }
+      }
+    },
+    "sceneryFx": {
+      "cloudSeaAltitudeGateM": 1080,
+      "heroEvidence": {
+        "hero1-dawn-bell": {
+          "cloudSea": 0,
+          "mist": 0.029,
+          "sunGlow": 0,
+          "lightShafts": 0,
+          "birds": 0,
+          "leaves": 0.0894,
+          "snow": 0,
+          "weather": "clear",
+          "phase": "dawn"
+        },
+        "hero2-hongmen-market": {
+          "cloudSea": 0,
+          "mist": 0.004,
+          "sunGlow": 0.9675,
+          "lightShafts": 0,
+          "birds": 0.7,
+          "leaves": 0.357,
+          "snow": 0,
+          "weather": "clear",
+          "phase": "day"
+        },
+        "hero3-stream-bridge": {
+          "cloudSea": 0,
+          "mist": 0.1026,
+          "sunGlow": 0.6277,
+          "lightShafts": 0,
+          "birds": 0.63,
+          "leaves": 0.3,
+          "snow": 0,
+          "weather": "afterrain",
+          "phase": "day"
+        },
+        "hero4-cloud-ladder": {
+          "cloudSea": 0.7488,
+          "mist": 0.0757,
+          "sunGlow": 0.6277,
+          "lightShafts": 0,
+          "birds": 0.63,
+          "leaves": 0.3,
+          "snow": 0,
+          "weather": "afterrain",
+          "phase": "day"
+        },
+        "hero5-heaven-street": {
+          "cloudSea": 0.7919,
+          "mist": 0.1933,
+          "sunGlow": 0.2757,
+          "lightShafts": 0.3502,
+          "birds": 0.5817,
+          "leaves": 0.3092,
+          "snow": 0,
+          "weather": "cloud",
+          "phase": "dusk"
+        },
+        "hero6-summit-sunrise": {
+          "cloudSea": 0.5927,
+          "mist": 0.1402,
+          "sunGlow": 0.2813,
+          "lightShafts": 0.2016,
+          "birds": 0.6797,
+          "leaves": 0.1959,
+          "snow": 0,
+          "weather": "afterrain",
+          "phase": "dawn"
+        }
+      }
+    },
+    "npc": {
+      "population": 30,
+      "looks": 24,
+      "professions": 6,
+      "named": 5,
+      "zones": 4,
+      "shiftTemplates": 24,
+      "targets": {
+        "lookCount": 24,
+        "professionCount": 6,
+        "namedCount": 5,
+        "streetMarketMinConcurrentVisible": 12,
+        "streetMarketSustainedWindow": [
+          "09:00",
+          "17:00"
+        ]
+      },
+      "lod": {
+        "viewDistanceM": 120,
+        "maxVisible": 24,
+        "minStreetVisible": 12,
+        "hysteresisM": 2.5,
+        "tiers": [
+          {
+            "tier": "full",
+            "maxDistanceM": 14,
+            "budget": 6,
+            "description": "全模型：头身 + 主道具 + 骨骼动画（idle/walk/work）；近景。"
+          },
+          {
+            "tier": "reduced",
+            "maxDistanceM": 34,
+            "budget": 10,
+            "description": "减面：合并配件、去次要道具，半频骨骼更新；中景。"
+          },
+          {
+            "tier": "billboard",
+            "maxDistanceM": 120,
+            "budget": 20,
+            "description": "轮廓卡：主色 + 头饰剪影，无骨骼，朝向相机；远景。"
+          }
+        ],
+        "culledTier": "culled",
+        "note": "距离按 street 弧长 s 与横向位移的欧氏距离（与相机 s 的 |Δs| 近似）。超 viewDistanceM 或超预算 → culled（不渲染）。tier 间带 hysteresisM 滞回，防边界抖动。"
+      }
+    },
+    "world": {
+      "contentHash": "4997064cd74b8e0d",
+      "cells": 80,
+      "layerCounts": {
+        "visual": 79,
+        "collision": 80,
+        "navigation": 80,
+        "gameplay": 80,
+        "audio": 80,
+        "hlod": 80
+      }
+    }
+  },
+  "newInW40": [
+    "src/game/livingTaishan.ts — pure 山事 calendar (晨钟/日出/开市/暮鼓/收市) + weather-linked crowd/voice/incense/lantern/steam read model",
+    "src/game/livingTaishanFx.ts — 6 temple incense sites: smoke billboards + ember glows (≤42 pooled meshes, ≤70 m window)",
+    "src/ui/livingHud.ts — compact 山事 strip under time/weather chip (active event or next event + market + incense/lantern)",
+    "src/audio/audioDirector.ts — 5 synthesized event cues (templeBell / eveningDrum / marketOpen / marketClose / sunriseChime)",
+    "src/game/app.ts — livingWorld() snapshot API, living tick, event → toast + cue, full-route 红门街市 NPC population",
+    "world-src/living + public/data/living — additive anchors (6 incense sites, 6 hero shots, event design, npcStreet) — world hash unchanged",
+    "tests/unit/w40Living.test.mjs, scripts/audit-w40-living.mjs, tests/pano-w40-living-e2e.mjs, evidence/pano-w40/*"
+  ],
+  "gaps": [
+    "云海/雾/日轮仍由 sceneryFx (timeWeather + altitude) 承担，不是独立的 gameplay 事件；W40 只提供 日出 山事窗口 + 金边读数。",
+    "NPC population 仍在红门街市 s≈1652–1897 一段（W40 扩到 full 主线同一 s 窗）；岱庙/十八盘/岱顶无 roster，山客密度不是全山覆盖。",
+    "24 looks 仍是名册 + 轻量 marker mesh（是否升级为高模不在 W40）。",
+    "香火为程序化 billboard 烟 + 余烬（非粒子物理、非新增几何）；锚点 lateral 为设计级美术位，未做 ground raycast 标定。",
+    "钟/鼓为 WebAudio 合成音（无实录钟鼓素材）；只在玩家处于事件 hearing radius 内触发 toast + cue。",
+    "hero 机位 5/6 走 tour hero 机位（有导览相机），hero2 为步行视角；非独立 critic 视觉票。"
+  ],
+  "baseline": {
+    "note": "W40 前 (PLAN-CONFORMANCE 2026-12-21 §1.3.7): 无晨钟暮鼓定时事件系统、无节庆、无 wake；香火仅有文案；云海是 weather-weighted 视觉非事件；NPC population 仅 street zone；无 6 hero 生活世界截图。",
+    "priorAudit": [
+      "docs/audits/PLAN-CONFORMANCE-2026-12-21.md§1.3.7",
+      "docs/audits/REVIEW-GAMEPLAY-AUDIO.md"
+    ]
+  }
+}

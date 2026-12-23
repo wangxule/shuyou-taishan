@@ -1,0 +1,62 @@
+{
+  "schemaVersion": "w49-p0-overlap-1",
+  "note": "AABB overlap after shifts (bbox-level, not triangle-level). bixiaci bbox equals original bounds (shift small relative to spread) → these overlaps pre-existed.",
+  "newBBoxes": {
+    "doumugong": [
+      -746.5,
+      375.7,
+      -2989.5,
+      -672.6,
+      397.1,
+      -2877.4
+    ],
+    "bixiaci": [
+      -1992.6,
+      1476,
+      -6809.5,
+      -1882.6,
+      1491.9,
+      -6692.5
+    ],
+    "tianjie": [
+      -2195.1,
+      1436.8,
+      -6740.7,
+      -2065,
+      1465.4,
+      -6695.9
+    ],
+    "yuhuangding": [
+      -1999.4,
+      1503.3,
+      -6978.6,
+      -1856.9,
+      1541.4,
+      -6853.6
+    ]
+  },
+  "aabbOverlaps": [
+    [
+      "bixiaci",
+      "tangmoya",
+      69,
+      30,
+      12
+    ],
+    [
+      "yuhuangding",
+      "tangmoya",
+      94,
+      9,
+      12
+    ],
+    [
+      "yuhuangding",
+      "wuyueduzun",
+      87,
+      79,
+      37
+    ]
+  ],
+  "conclusion": "bbox-level only; bixiaci bbox unchanged from original → overlaps pre-existed (adjacent summit landmarks). Needs triangle-level check later."
+}

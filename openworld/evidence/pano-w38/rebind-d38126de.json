@@ -1,0 +1,47 @@
+{
+  "schemaVersion": "pano-w38-rebind-1",
+  "task": "task-155",
+  "reboundAt": "2026-12-21T09:39:28.781Z",
+  "reason": "W43/W44 new final world contentHash d38126de356a2a8b (world-unify message 2026-12-21 17:35)",
+  "world": {
+    "v4ContentHash": "d38126de356a2a8b",
+    "unionContentHash": "ff9096d9165c127a",
+    "unionManifestSha16": "a86d9655b770144e",
+    "spatialGraphSha16": "4d8808d633ad50ac",
+    "profileSha16": "2ad6f730da7c47ac",
+    "profileBytes": 3712988,
+    "attractionsHash": "d390f52959c70fd1"
+  },
+  "e2e": {
+    "path": "evidence/pano-w38/footik-e2e.json",
+    "generatedAt": "2026-12-21T09:39:05.694Z",
+    "passed": 40,
+    "failed": 0,
+    "base": "http://127.0.0.1:4198",
+    "sha16": "872e9c15764fa4fd"
+  },
+  "runsOnNewWorld": [
+    {
+      "note": "first rerun on 4198 after W43/W44 (report overwritten by later runs)",
+      "passed": 40,
+      "failed": 0
+    },
+    {
+      "generatedAt": "2026-12-21T09:38:09.381Z",
+      "passed": 40,
+      "failed": 0
+    },
+    {
+      "generatedAt": "2026-12-21T09:39:05.694Z",
+      "passed": 40,
+      "failed": 0,
+      "current": true
+    }
+  ],
+  "worldUnchangedByW38": true,
+  "notes": [
+    "W38 did not modify world/public data; only its e2e report now embeds the W43/W44 world hashes.",
+    "W44 13-column route-ground ramp and W43 portal / Guandi-temple relocation caused no W38 foot IK regression (40/40 PASS).",
+    "port 4198 was the dev server serving the W43/W44 world at rebind time (4180 was down)."
+  ]
+}

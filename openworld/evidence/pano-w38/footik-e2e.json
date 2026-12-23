@@ -1,0 +1,910 @@
+{
+  "schemaVersion": "pano-w38-footik-e2e-1",
+  "task": "task-155",
+  "generatedAt": "2026-12-22T10:58:07.846Z",
+  "base": "http://127.0.0.1:4180",
+  "world": {
+    "v4ContentHash": "4997064cd74b8e0d",
+    "unionContentHash": "0a86a610cf984450",
+    "unionManifestSha16": "ee401c17de3bd44d",
+    "spatialGraphSha16": "25ab59c4d474125e",
+    "profileSha16": "2ad6f730da7c47ac",
+    "profileBytes": 3712988,
+    "attractionsHash": "ad9e1925a84a9366",
+    "worldV2Sha16": "e3bb50e0d4cd0036",
+    "worldV3Sha16": "bba552e5321ef8f7",
+    "worldV4Sha16": "01b2e7c389b3f044",
+    "attractionsJsonSha16": "c98e5c6a0d08f964",
+    "unionManifestFileSha16": "ee401c17de3bd44d"
+  },
+  "passed": 40,
+  "failed": 0,
+  "checks": [
+    {
+      "id": "A.ready",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "A.defaultOff.enabledFalse",
+      "ok": true,
+      "detail": "{\"enabled\":false,\"frames\":0}"
+    },
+    {
+      "id": "A.defaultOff.ikIdle",
+      "ok": true,
+      "detail": "{\"frames\":0,\"state\":\"idle\",\"clip\":\"Idle\"}"
+    },
+    {
+      "id": "B.ready",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "B.idle.enabled",
+      "ok": true,
+      "detail": "{\"frames\":111,\"tf\":104,\"state\":\"idle\"}"
+    },
+    {
+      "id": "B.idle.bothStance",
+      "ok": true,
+      "detail": "[{\"st\":true,\"w\":1},{\"st\":true,\"w\":1}]"
+    },
+    {
+      "id": "B.idle.toeOnGround",
+      "ok": true,
+      "detail": "[0.004,0.00401]"
+    },
+    {
+      "id": "B.idle.noCrouchOrLift",
+      "ok": true,
+      "detail": "[{\"lift\":0.00267,\"align\":0,\"reach\":0.9929},{\"lift\":-0.00023,\"align\":0,\"reach\":0.9897}]"
+    },
+    {
+      "id": "B.idle.pelvisDropSmall",
+      "ok": true,
+      "detail": "drop 0"
+    },
+    {
+      "id": "C.flat.walkState",
+      "ok": true,
+      "detail": "{\"states\":[\"idle\",\"walk\"],\"kinds\":{\"ray\":478}}"
+    },
+    {
+      "id": "C.flat.progressNoFall",
+      "ok": true,
+      "detail": "{\"s0\":6100.27,\"s1\":6107.26,\"fall\":0,\"grounded\":1}"
+    },
+    {
+      "id": "C.flat.stanceRuns",
+      "ok": true,
+      "detail": "{\"L\":5,\"R\":6}"
+    },
+    {
+      "id": "C.flat.noSlip",
+      "ok": true,
+      "detail": "{\"L\":[0.0001,0.0035,0.0066,0.0031,0.0083],\"R\":[0,0.0022,0.0049,0.0058,0.0049,0.0015],\"baseL\":[0.151,0.0586,0.0405,0.0377,0.0321],\"baseR\":[0.4027,0.0363,0.2222,0.053,0.2732,0.0389,0.0494,0.26,0.0195]}"
+    },
+    {
+      "id": "C.flat.slipLessThanBaseline",
+      "ok": true,
+      "detail": "{\"L\":[0.0083,[0.151,0.0586,0.0405,0.0377,0.0321]],\"R\":[0.0058,[0.4027,0.0363,0.2222,0.053,0.2732,0.0389,0.0494,0.26,0.0195]]}"
+    },
+    {
+      "id": "C.flat.noPenetration",
+      "ok": true,
+      "detail": "{\"L\":[0,0,0,0],\"R\":[0,0,0,0]}"
+    },
+    {
+      "id": "C.flat.dropBounded",
+      "ok": true,
+      "detail": "drop 0.09"
+    },
+    {
+      "id": "D.slope.climbs",
+      "ok": true,
+      "detail": "0.41 m"
+    },
+    {
+      "id": "D.slope.noFall",
+      "ok": true,
+      "detail": "{\"fall\":0,\"grounded\":1}"
+    },
+    {
+      "id": "D.slope.noSlip",
+      "ok": true,
+      "detail": "{\"L\":[0.0136,0.0031,0.0045,0.004],\"R\":[0.0025,0.0026,0.0015,0.0016],\"baseL\":[0.1366,0.2341,0.0474,0.0595,0.0638],\"baseR\":[0.4193,0.0334,0.0403,0.263,0.0503,0.1922,0.0495,0.2167,0.0129]}"
+    },
+    {
+      "id": "D.slope.slipLessThanBaseline",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "D.slope.noPenetration",
+      "ok": true,
+      "detail": "{\"L\":[0,0],\"R\":[0,0]}"
+    },
+    {
+      "id": "E.stairs.usesW23TreadSurface",
+      "ok": true,
+      "detail": "{\"stair\":380} stair%=100"
+    },
+    {
+      "id": "E.stairs.climbs",
+      "ok": true,
+      "detail": "{\"s0\":8554.83,\"s1\":8561.59,\"fall\":0,\"grounded\":1}"
+    },
+    {
+      "id": "E.stairs.noSlip",
+      "ok": true,
+      "detail": "{\"L\":[0.0002,0,0.0048,0.002,0.0016,0.0068],\"R\":[0.0002,0.0015,0.0015,0.0018,0.0031,0.0005,0],\"baseL\":[0.1509,0.0887,0.0616,0.048,0.0568],\"baseR\":[0.3665,0.0472,0.2644,0.0642,0.2058,0.2789,0.0298,0.2609,0.0195]}"
+    },
+    {
+      "id": "E.stairs.slipLessThanBaseline",
+      "ok": true,
+      "detail": "{\"L\":[0.0068,[0.1509,0.0887,0.0616,0.048,0.0568]],\"R\":[0.0031,[0.3665,0.0472,0.2644,0.0642,0.2058,0.2789,0.0298,0.2609,0.0195]]}"
+    },
+    {
+      "id": "E.stairs.noPenetration",
+      "ok": true,
+      "detail": "{\"L\":[0,0,0],\"R\":[0,0,0]}"
+    },
+    {
+      "id": "E.stairs.beforePenetrationHuge",
+      "ok": true,
+      "detail": "{\"beforeFrames\":247,\"beforeMin\":-0.211}"
+    },
+    {
+      "id": "F.run.stateRun",
+      "ok": true,
+      "detail": "idle,walk,jog,run"
+    },
+    {
+      "id": "F.run.stateWeightRelaxed",
+      "ok": true,
+      "detail": "[0.8]"
+    },
+    {
+      "id": "F.run.noFall",
+      "ok": true,
+      "detail": "{\"fall\":0,\"grounded\":1}"
+    },
+    {
+      "id": "F.run.noPenetration",
+      "ok": true,
+      "detail": "{\"L\":[0,0],\"R\":[0,0]}"
+    },
+    {
+      "id": "G.jump.airborneIKOff",
+      "ok": true,
+      "detail": "{\"rows\":87,\"airFrames\":69,\"airZeroWeight\":69,\"states\":[\"idle\",\"jump\",\"fall\",\"land\"],\"endedGrounded\":true,\"endState\":\"idle\"}"
+    },
+    {
+      "id": "G.jump.landedGrounded",
+      "ok": true,
+      "detail": "{\"endState\":\"idle\",\"g\":1}"
+    },
+    {
+      "id": "H.gongbei.climbsToTop",
+      "ok": true,
+      "detail": "{\"maxY\":1537.92,\"minZ\":-6831.3}"
+    },
+    {
+      "id": "H.gongbei.noFallGrounded",
+      "ok": true,
+      "detail": "{\"fall\":0,\"endGrounded\":1}"
+    },
+    {
+      "id": "H.gongbei.ikActiveOnRamp",
+      "ok": true,
+      "detail": "{\"activeFrames\":740,\"rampFrames\":624}"
+    },
+    {
+      "id": "H.gongbei.penetrationReduced",
+      "ok": true,
+      "detail": "{\"penAfter\":4,\"penBefore\":214}"
+    },
+    {
+      "id": "I.toggle.offStopsIK",
+      "ok": true,
+      "detail": "{\"off\":{\"enabled\":false,\"frames\":2908},\"off2\":2908}"
+    },
+    {
+      "id": "I.toggle.onResumes",
+      "ok": true,
+      "detail": "{\"enabled\":true,\"frames\":2959}"
+    },
+    {
+      "id": "J.noConsolePageErrors",
+      "ok": true,
+      "detail": "{\"console\":[],\"page\":[]}"
+    }
+  ],
+  "samples": {
+    "defaultOff": {
+      "enabled": false,
+      "frames": 0,
+      "state": "idle",
+      "clip": "Idle",
+      "ay": 154.01072313129902,
+      "pose": {
+        "x": 30.319999929377868,
+        "y": 154.01072313129902,
+        "z": 239.99999944072476,
+        "yaw": -3.015868,
+        "scale": 1
+      },
+      "footIK": {
+        "enabled": false,
+        "frames": 0
+      }
+    },
+    "idle": {
+      "enabled": true,
+      "frames": 111,
+      "tf": 104,
+      "state": "idle",
+      "sw": 1,
+      "stairSurface": true,
+      "drop": 0,
+      "l": {
+        "side": "left",
+        "stance": true,
+        "weight": 1,
+        "toe": [
+          30.19036,
+          154.02148,
+          239.90129
+        ],
+        "toeBefore": [
+          30.19052,
+          154.01881,
+          239.90114
+        ],
+        "ankle": [
+          30.2299,
+          154.11726,
+          240.02861
+        ],
+        "groundY": 154.0175,
+        "groundKind": "ray",
+        "groundS": null,
+        "groundLateral": null,
+        "groundNormalY": 1,
+        "toeHeight": 0.004,
+        "toeHeightBefore": 0.00133,
+        "anchor": [
+          30.19036,
+          154.02149,
+          239.90129
+        ],
+        "targetToe": [
+          30.19036,
+          154.02149,
+          239.90129
+        ],
+        "reachRatio": 0.9929,
+        "reachClamped": false,
+        "pelvisDrop": 0,
+        "alignDeg": 0,
+        "appliedLift": 0.00267,
+        "stanceEntries": 1,
+        "targetAnkle": [
+          30.2299,
+          154.11727,
+          240.02861
+        ],
+        "dbgNWorldY": null,
+        "dbgAlignLen": 1,
+        "dbg": {
+          "hip": [
+            30.23239,
+            154.87949,
+            239.99741
+          ],
+          "kneeBefore": [
+            30.22435,
+            154.49463,
+            239.98099
+          ],
+          "ankleBefore": [
+            30.23006,
+            154.11459,
+            240.02846
+          ],
+          "solKnee": [
+            30.22169,
+            154.49544,
+            239.96836
+          ],
+          "solAnkle": [
+            30.2299,
+            154.11727,
+            240.02861
+          ],
+          "kneeNow": [
+            30.22169,
+            154.49544,
+            239.96835
+          ],
+          "ankleNow": [
+            30.22476,
+            154.11401,
+            240.00333
+          ],
+          "kneeErr": 0,
+          "qd1Deg": 1.92,
+          "qd2Deg": 3.89,
+          "qThighLen": 1,
+          "qd1": [
+            0.0164,
+            -0.0002,
+            -0.0035,
+            0.9999
+          ],
+          "qThigh": [
+            -0.5345,
+            0.5649,
+            -0.4374,
+            0.4515
+          ],
+          "qd1Norm": 1,
+          "targetDir": [
+            -0.01069,
+            -0.38405,
+            -0.02904
+          ],
+          "curDir": [
+            -0.00804,
+            -0.38486,
+            -0.01642
+          ],
+          "pqDiag": [
+            -0.4651,
+            -0.479,
+            0.5046,
+            0.5474
+          ],
+          "qWorldDiag": [
+            -0.525,
+            0.5738,
+            -0.4297,
+            0.4589
+          ],
+          "qAfterDiag": [
+            -0.525,
+            0.5738,
+            -0.4297,
+            0.4589
+          ],
+          "localAfter": [
+            0.0098,
+            0.9986,
+            0.0515,
+            0.0036
+          ]
+        }
+      },
+      "r": {
+        "side": "right",
+        "stance": true,
+        "weight": 1,
+        "toe": [
+          30.48759,
+          154.0215,
+          239.8157
+        ],
+        "toeBefore": [
+          30.48776,
+          154.02173,
+          239.81544
+        ],
+        "ankle": [
+          30.45408,
+          154.11728,
+          239.94475
+        ],
+        "groundY": 154.0175,
+        "groundKind": "ray",
+        "groundS": null,
+        "groundLateral": null,
+        "groundNormalY": 1,
+        "toeHeight": 0.00401,
+        "toeHeightBefore": 0.00424,
+        "anchor": [
+          30.4876,
+          154.02149,
+          239.8157
+        ],
+        "targetToe": [
+          30.4876,
+          154.02149,
+          239.8157
+        ],
+        "reachRatio": 0.9897,
+        "reachClamped": false,
+        "pelvisDrop": 0,
+        "alignDeg": 0,
+        "appliedLift": -0.00023,
+        "stanceEntries": 1,
+        "targetAnkle": [
+          30.45408,
+          154.11727,
+          239.94475
+        ],
+        "dbgNWorldY": null,
+        "dbgAlignLen": 1,
+        "dbg": {
+          "hip": [
+            30.40198,
+            154.87511,
+            239.97888
+          ],
+          "kneeBefore": [
+            30.43083,
+            154.49788,
+            239.90593
+          ],
+          "ankleBefore": [
+            30.45425,
+            154.11751,
+            239.94449
+          ],
+          "solKnee": [
+            30.43079,
+            154.49771,
+            239.90681
+          ],
+          "solAnkle": [
+            30.45408,
+            154.11727,
+            239.94475
+          ],
+          "kneeNow": [
+            30.43079,
+            154.49771,
+            239.90681
+          ],
+          "ankleNow": [
+            30.45417,
+            154.11743,
+            239.94626
+          ],
+          "kneeErr": 0,
+          "qd1Deg": 0.13,
+          "qd2Deg": 0.23,
+          "qThighLen": 1,
+          "qd1": [
+            -0.0012,
+            -0.0001,
+            -0.0001,
+            1
+          ],
+          "qThigh": [
+            -0.4561,
+            0.5165,
+            -0.4424,
+            0.5739
+          ],
+          "qd1Norm": 1,
+          "targetDir": [
+            0.02881,
+            -0.3774,
+            -0.07207
+          ],
+          "curDir": [
+            0.02885,
+            -0.37723,
+            -0.07295
+          ],
+          "pqDiag": [
+            -0.4651,
+            -0.479,
+            0.5046,
+            0.5474
+          ],
+          "qWorldDiag": [
+            -0.4567,
+            0.516,
+            -0.4431,
+            0.5734
+          ],
+          "qAfterDiag": [
+            -0.4567,
+            0.516,
+            -0.4431,
+            0.5734
+          ],
+          "localAfter": [
+            0.0649,
+            0.9937,
+            -0.0732,
+            0.0555
+          ]
+        }
+      },
+      "avatarState": "idle",
+      "clip": "Idle",
+      "pose": {
+        "x": 30.319999918879567,
+        "y": 154.01380371789134,
+        "z": 239.99999935758592,
+        "yaw": -3.015868,
+        "scale": 1
+      },
+      "y": 154.01380371789134
+    },
+    "flat": {
+      "rows": 239,
+      "fkRows": 239,
+      "s0": 6100.27,
+      "s1": 6107.26,
+      "dropMax": 0.09,
+      "states": [
+        "idle",
+        "walk"
+      ],
+      "groundKinds": {
+        "ray": 478
+      },
+      "fallDelta": 0,
+      "groundedFrac": 1,
+      "L": {
+        "runs": 5,
+        "drifts": [
+          0.0001,
+          0.0035,
+          0.0066,
+          0.0031,
+          0.0083
+        ],
+        "driftMax": 0.0083,
+        "baseDrifts": [
+          0.151,
+          0.0586,
+          0.0405,
+          0.0377,
+          0.0321
+        ],
+        "baseDriftMax": 0.151,
+        "nSettled": 74,
+        "penSettled": 0,
+        "penSettledMax": 0,
+        "nSwing": 129,
+        "penSwing": 0,
+        "penSwingMax": 0,
+        "beforePenFrames": 0,
+        "beforePenMin": 0,
+        "beforePenSum": 0
+      },
+      "R": {
+        "runs": 6,
+        "drifts": [
+          0,
+          0.0022,
+          0.0049,
+          0.0058,
+          0.0049,
+          0.0015
+        ],
+        "driftMax": 0.0058,
+        "baseDrifts": [
+          0.4027,
+          0.0363,
+          0.2222,
+          0.053,
+          0.2732,
+          0.0389,
+          0.0494,
+          0.26,
+          0.0195
+        ],
+        "baseDriftMax": 0.4027,
+        "nSettled": 77,
+        "penSettled": 0,
+        "penSettledMax": 0,
+        "nSwing": 98,
+        "penSwing": 0,
+        "penSwingMax": 0,
+        "beforePenFrames": 0,
+        "beforePenMin": 0,
+        "beforePenSum": 0
+      },
+      "recovered": false
+    },
+    "slope": {
+      "rows": 218,
+      "fkRows": 218,
+      "s0": 1000.62,
+      "s1": 1007.6,
+      "dropMax": 0.09,
+      "states": [
+        "idle",
+        "walk"
+      ],
+      "groundKinds": {
+        "ray": 436
+      },
+      "fallDelta": 0,
+      "groundedFrac": 1,
+      "L": {
+        "runs": 4,
+        "drifts": [
+          0.0136,
+          0.0031,
+          0.0045,
+          0.004
+        ],
+        "driftMax": 0.0136,
+        "baseDrifts": [
+          0.1366,
+          0.2341,
+          0.0474,
+          0.0595,
+          0.0638
+        ],
+        "baseDriftMax": 0.2341,
+        "nSettled": 69,
+        "penSettled": 0,
+        "penSettledMax": 0,
+        "nSwing": 118,
+        "penSwing": 0,
+        "penSwingMax": 0,
+        "beforePenFrames": 0,
+        "beforePenMin": 0,
+        "beforePenSum": 0
+      },
+      "R": {
+        "runs": 4,
+        "drifts": [
+          0.0025,
+          0.0026,
+          0.0015,
+          0.0016
+        ],
+        "driftMax": 0.0026,
+        "baseDrifts": [
+          0.4193,
+          0.0334,
+          0.0403,
+          0.263,
+          0.0503,
+          0.1922,
+          0.0495,
+          0.2167,
+          0.0129
+        ],
+        "baseDriftMax": 0.4193,
+        "nSettled": 67,
+        "penSettled": 0,
+        "penSettledMax": 0,
+        "nSwing": 100,
+        "penSwing": 0,
+        "penSwingMax": 0,
+        "beforePenFrames": 0,
+        "beforePenMin": 0,
+        "beforePenSum": 0
+      },
+      "recovered": false
+    },
+    "stairs": {
+      "rows": 190,
+      "fkRows": 190,
+      "s0": 8554.83,
+      "s1": 8561.59,
+      "dropMax": 0.09,
+      "states": [
+        "idle",
+        "walk"
+      ],
+      "groundKinds": {
+        "stair": 380
+      },
+      "fallDelta": 0,
+      "groundedFrac": 1,
+      "L": {
+        "runs": 6,
+        "drifts": [
+          0.0002,
+          0,
+          0.0048,
+          0.002,
+          0.0016,
+          0.0068
+        ],
+        "driftMax": 0.0068,
+        "baseDrifts": [
+          0.1509,
+          0.0887,
+          0.0616,
+          0.048,
+          0.0568
+        ],
+        "baseDriftMax": 0.1509,
+        "nSettled": 80,
+        "penSettled": 0,
+        "penSettledMax": 0,
+        "nSwing": 79,
+        "penSwing": 0,
+        "penSwingMax": 0,
+        "beforePenFrames": 108,
+        "beforePenMin": -0.182,
+        "beforePenSum": 9.26
+      },
+      "R": {
+        "runs": 7,
+        "drifts": [
+          0.0002,
+          0.0015,
+          0.0015,
+          0.0018,
+          0.0031,
+          0.0005,
+          0
+        ],
+        "driftMax": 0.0031,
+        "baseDrifts": [
+          0.3665,
+          0.0472,
+          0.2644,
+          0.0642,
+          0.2058,
+          0.2789,
+          0.0298,
+          0.2609,
+          0.0195
+        ],
+        "baseDriftMax": 0.3665,
+        "nSettled": 44,
+        "penSettled": 0,
+        "penSettledMax": 0,
+        "nSwing": 94,
+        "penSwing": 0,
+        "penSwingMax": 0,
+        "beforePenFrames": 139,
+        "beforePenMin": -0.211,
+        "beforePenSum": 15.72
+      },
+      "recovered": false
+    },
+    "run": {
+      "rows": 135,
+      "fkRows": 135,
+      "s0": 6100.27,
+      "s1": 6110.26,
+      "dropMax": 0.09,
+      "states": [
+        "idle",
+        "walk",
+        "jog",
+        "run"
+      ],
+      "groundKinds": {
+        "ray": 270
+      },
+      "fallDelta": 0,
+      "groundedFrac": 1,
+      "L": {
+        "runs": 1,
+        "drifts": [
+          0
+        ],
+        "driftMax": 0,
+        "baseDrifts": [
+          0.1035,
+          0.061,
+          0.0783
+        ],
+        "baseDriftMax": 0.1035,
+        "nSettled": 3,
+        "penSettled": 0,
+        "penSettledMax": 0,
+        "nSwing": 106,
+        "penSwing": 0,
+        "penSwingMax": 0,
+        "beforePenFrames": 0,
+        "beforePenMin": 0,
+        "beforePenSum": 0
+      },
+      "R": {
+        "runs": 1,
+        "drifts": [
+          0
+        ],
+        "driftMax": 0,
+        "baseDrifts": [
+          0.4534,
+          0.0849,
+          0.1143,
+          0.0708
+        ],
+        "baseDriftMax": 0.4534,
+        "nSettled": 3,
+        "penSettled": 0,
+        "penSettledMax": 0,
+        "nSwing": 92,
+        "penSwing": 0,
+        "penSwingMax": 0,
+        "beforePenFrames": 0,
+        "beforePenMin": 0,
+        "beforePenSum": 0
+      },
+      "recovered": false
+    },
+    "jump": {
+      "rows": 87,
+      "airFrames": 69,
+      "airZeroWeight": 69,
+      "states": [
+        "idle",
+        "jump",
+        "fall",
+        "land"
+      ],
+      "endedGrounded": true,
+      "endState": "idle"
+    },
+    "gongbei": {
+      "rows": 377,
+      "maxY": 1537.92,
+      "minZ": -6831.3,
+      "endY": 1537.92,
+      "endZ": -6831.3,
+      "endGrounded": 1,
+      "fallDelta": 0,
+      "activeFrames": 740,
+      "rampFrames": 624,
+      "penAfter": 4,
+      "penBefore": 214,
+      "states": [
+        "idle",
+        "walk"
+      ]
+    },
+    "toggle": {
+      "before": 2907,
+      "off": {
+        "enabled": false,
+        "frames": 2908
+      },
+      "off2": 2908,
+      "on": {
+        "enabled": true,
+        "frames": 2959
+      }
+    }
+  },
+  "shots": [
+    {
+      "name": "evidence/pano-w38/screens/01-default-off-idle.png",
+      "bytes": 725033
+    },
+    {
+      "name": "evidence/pano-w38/screens/02-footik-on-idle.png",
+      "bytes": 726549
+    },
+    {
+      "name": "evidence/pano-w38/screens/03-flat-walk-footik-on.png",
+      "bytes": 369134
+    },
+    {
+      "name": "evidence/pano-w38/screens/04-slope-walk-footik-on.png",
+      "bytes": 310008
+    },
+    {
+      "name": "evidence/pano-w38/screens/05-stairs-walk-footik-on.png",
+      "bytes": 332307
+    },
+    {
+      "name": "evidence/pano-w38/screens/06-run-footik-on.png",
+      "bytes": 376352
+    },
+    {
+      "name": "evidence/pano-w38/screens/07-gongbei-top-footik-on.png",
+      "bytes": 595338
+    }
+  ],
+  "consoleErrors": [],
+  "pageErrors": []
+}

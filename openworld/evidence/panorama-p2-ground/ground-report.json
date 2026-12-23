@@ -1,0 +1,2152 @@
+{
+  "schemaVersion": "panorama-p2-ground-report-2",
+  "generatedAt": "2026-12-22T01:25:38.555Z",
+  "task": "task-105",
+  "generator": "scripts/landmark-ground-collision.mjs",
+  "design": "nearest-centreline heightfield terrace + perimeter boundary walls (v2; v1 offset ribbon folded at hairpins)",
+  "params": {
+    "MARGIN_M": 20,
+    "GRID_STEP_M": 2,
+    "GAP_HALF_M": 4.5,
+    "WALL_T_M": 0.3,
+    "WALL_UP_M": 3,
+    "WALL_DOWN_M": 1,
+    "MAX_TRIS_PER_PROXY": 1900,
+    "MAX_WALL_SEG_M": 6,
+    "DEFAULT_HALF_LEN": 25,
+    "CLUSTERS": [
+      [
+        "yitianmen",
+        "hongmengong"
+      ],
+      [
+        "yunbuqiao",
+        "wudafusong"
+      ],
+      [
+        "wangrensong",
+        "chaoyangdong"
+      ],
+      [
+        "wuyueduzun",
+        "yuhuangding"
+      ],
+      [
+        "bixiaci",
+        "tangmoya"
+      ]
+    ],
+    "CORRIDOR_CLAMP_D": 5,
+    "CORRIDOR_CLAMP_MARGIN": 0.2
+  },
+  "task109": "corridor clamp: vertex h <= min(centreline y within D) - margin, fixes terrace-above-route rim stalls",
+  "clusters": {
+    "daizongfang": {
+      "members": [
+        "daizongfang"
+      ],
+      "sRange": [
+        669.126,
+        719.126
+      ],
+      "rect": [
+        -32.83,
+        14.57,
+        -663.95,
+        -577.24
+      ],
+      "grid": [
+        25,
+        45
+      ],
+      "gridStepM": 2,
+      "cellM": [
+        1.975,
+        1.971
+      ],
+      "triangles": 2112,
+      "groundProxies": 2,
+      "boundaryWalls": 42,
+      "gapRanges": [
+        [
+          23,
+          31.5
+        ],
+        [
+          139.5,
+          148.5
+        ]
+      ],
+      "clampedVerts": 242,
+      "stationDetails": {
+        "daizongfang": {
+          "id": "daizongfang",
+          "cluster": "daizongfang",
+          "sL": 669.126,
+          "sR": 719.126,
+          "rect": [
+            -32.83,
+            14.57,
+            -663.95,
+            -577.24
+          ],
+          "grid": [
+            25,
+            45
+          ],
+          "triangles": 2112,
+          "clampedVerts": 242,
+          "groundProxies": 2,
+          "boundaryWalls": 42,
+          "obstacles": 0,
+          "proxiesTotal": 59,
+          "bytesBefore": 562743,
+          "bytes": 562965,
+          "sha256": "56777247f8b88612f22ab2da18b630e1edbb423f2504e16a72bb3b83b68b1caa",
+          "sha256_16": "56777247f8b88612"
+        }
+      }
+    },
+    "guandimiao": {
+      "members": [
+        "guandimiao"
+      ],
+      "sRange": [
+        1652.313,
+        1702.313
+      ],
+      "rect": [
+        -221.29,
+        -178.72,
+        -1613.37,
+        -1524.6
+      ],
+      "grid": [
+        23,
+        46
+      ],
+      "gridStepM": 2,
+      "cellM": [
+        1.935,
+        1.973
+      ],
+      "triangles": 1980,
+      "groundProxies": 2,
+      "boundaryWalls": 42,
+      "gapRanges": [
+        [
+          17.5,
+          26
+        ],
+        [
+          148,
+          156.5
+        ]
+      ],
+      "clampedVerts": 244,
+      "stationDetails": {
+        "guandimiao": {
+          "id": "guandimiao",
+          "cluster": "guandimiao",
+          "sL": 1652.313,
+          "sR": 1702.313,
+          "rect": [
+            -221.29,
+            -178.72,
+            -1613.37,
+            -1524.6
+          ],
+          "grid": [
+            23,
+            46
+          ],
+          "triangles": 1980,
+          "clampedVerts": 244,
+          "groundProxies": 2,
+          "boundaryWalls": 42,
+          "obstacles": 0,
+          "proxiesTotal": 63,
+          "bytesBefore": 3652380,
+          "bytes": 3462300,
+          "sha256": "52ad502fe548de99e1f0a8d9f0b44766cc85e4be0ef881e7109962706e5e1c22",
+          "sha256_16": "52ad502fe548de99"
+        }
+      }
+    },
+    "yitianmen+hongmengong": {
+      "members": [
+        "yitianmen",
+        "hongmengong"
+      ],
+      "sRange": [
+        1871.819,
+        1927.456
+      ],
+      "rect": [
+        -343.07,
+        -219.46,
+        -1824.051,
+        -1701.18
+      ],
+      "grid": [
+        43,
+        42
+      ],
+      "gridStepM": 3,
+      "cellM": [
+        2.943,
+        2.997
+      ],
+      "triangles": 3444,
+      "groundProxies": 2,
+      "boundaryWalls": 80,
+      "gapRanges": [
+        [
+          62.5,
+          72
+        ],
+        [
+          246.5,
+          256
+        ]
+      ],
+      "clampedVerts": 158,
+      "stationDetails": {
+        "yitianmen": {
+          "id": "yitianmen",
+          "cluster": "yitianmen+hongmengong",
+          "sL": 1871.819,
+          "sR": 1927.456,
+          "rect": [
+            -343.07,
+            -219.46,
+            -1824.051,
+            -1701.18
+          ],
+          "grid": [
+            43,
+            42
+          ],
+          "triangles": 3444,
+          "clampedVerts": 158,
+          "groundProxies": 2,
+          "boundaryWalls": 80,
+          "obstacles": 0,
+          "proxiesTotal": 89,
+          "bytesBefore": 685108,
+          "bytes": 685346,
+          "sha256": "84f01c7c162535102d924c43c0fb86964c3ecf629037c17208604dd523ae330b",
+          "sha256_16": "84f01c7c16253510"
+        },
+        "hongmengong": {
+          "id": "hongmengong",
+          "cluster": "yitianmen+hongmengong",
+          "sL": 1871.819,
+          "sR": 1927.456,
+          "rect": [
+            -343.07,
+            -219.46,
+            -1824.051,
+            -1701.18
+          ],
+          "grid": [
+            43,
+            42
+          ],
+          "triangles": 3444,
+          "clampedVerts": 158,
+          "groundProxies": 2,
+          "boundaryWalls": 80,
+          "obstacles": 0,
+          "proxiesTotal": 109,
+          "bytesBefore": 4094443,
+          "bytes": 4094681,
+          "sha256": "f6bd21ecec609e12ac5c0a85de430e3f50eed8e7905a94378cb47fa6cc4db8ac",
+          "sha256_16": "f6bd21ecec609e12"
+        }
+      }
+    },
+    "wanxianlou": {
+      "members": [
+        "wanxianlou"
+      ],
+      "sRange": [
+        2274.135,
+        2324.135
+      ],
+      "rect": [
+        -419.33,
+        -368.73,
+        -2189.383,
+        -2101.82
+      ],
+      "grid": [
+        27,
+        45
+      ],
+      "gridStepM": 2,
+      "cellM": [
+        1.946,
+        1.99
+      ],
+      "triangles": 2288,
+      "groundProxies": 2,
+      "boundaryWalls": 43,
+      "gapRanges": [
+        [
+          10,
+          20.5
+        ],
+        [
+          147,
+          156
+        ]
+      ],
+      "clampedVerts": 245,
+      "stationDetails": {
+        "wanxianlou": {
+          "id": "wanxianlou",
+          "cluster": "wanxianlou",
+          "sL": 2274.135,
+          "sR": 2324.135,
+          "rect": [
+            -419.33,
+            -368.73,
+            -2189.383,
+            -2101.82
+          ],
+          "grid": [
+            27,
+            45
+          ],
+          "triangles": 2288,
+          "clampedVerts": 245,
+          "groundProxies": 2,
+          "boundaryWalls": 43,
+          "obstacles": 0,
+          "proxiesTotal": 52,
+          "bytesBefore": 643208,
+          "bytes": 643435,
+          "sha256": "701ed1fa3ebf1a8278187a9b336988f267707b89a3f521439015ee3610e98665",
+          "sha256_16": "701ed1fa3ebf1a82"
+        }
+      }
+    },
+    "doumugong": {
+      "members": [
+        "doumugong"
+      ],
+      "sRange": [
+        3149.973,
+        3199.973
+      ],
+      "rect": [
+        -775.156,
+        -670.58,
+        -2991.45,
+        -2875.43
+      ],
+      "grid": [
+        43,
+        48
+      ],
+      "gridStepM": 2.5,
+      "cellM": [
+        2.49,
+        2.469
+      ],
+      "triangles": 3948,
+      "groundProxies": 3,
+      "boundaryWalls": 70,
+      "gapRanges": [
+        [
+          0,
+          5
+        ],
+        [
+          277,
+          286
+        ],
+        [
+          427.5,
+          441
+        ]
+      ],
+      "clampedVerts": 202,
+      "stationDetails": {
+        "doumugong": {
+          "id": "doumugong",
+          "cluster": "doumugong",
+          "sL": 3149.973,
+          "sR": 3199.973,
+          "rect": [
+            -775.156,
+            -670.58,
+            -2991.45,
+            -2875.43
+          ],
+          "grid": [
+            43,
+            48
+          ],
+          "triangles": 3948,
+          "clampedVerts": 202,
+          "groundProxies": 3,
+          "boundaryWalls": 70,
+          "obstacles": 0,
+          "proxiesTotal": 108,
+          "bytesBefore": 3109549,
+          "bytes": 3109775,
+          "sha256": "75fd6a2a6e22d99680ce45d28ed8624b4693503f973f4a1daf0f9c306cb16945",
+          "sha256_16": "75fd6a2a6e22d996"
+        }
+      }
+    },
+    "jingshiyu": {
+      "members": [
+        "jingshiyu"
+      ],
+      "sRange": [
+        3713.664,
+        3763.664
+      ],
+      "rect": [
+        -676.422,
+        -600.218,
+        -3420.118,
+        -3354.082
+      ],
+      "grid": [
+        40,
+        35
+      ],
+      "gridStepM": 2,
+      "cellM": [
+        1.954,
+        1.942
+      ],
+      "triangles": 2652,
+      "groundProxies": 2,
+      "boundaryWalls": 45,
+      "gapRanges": [
+        [
+          169.5,
+          180
+        ],
+        [
+          208.5,
+          219.5
+        ]
+      ],
+      "clampedVerts": 327,
+      "stationDetails": {
+        "jingshiyu": {
+          "id": "jingshiyu",
+          "cluster": "jingshiyu",
+          "sL": 3713.664,
+          "sR": 3763.664,
+          "rect": [
+            -676.422,
+            -600.218,
+            -3420.118,
+            -3354.082
+          ],
+          "grid": [
+            40,
+            35
+          ],
+          "triangles": 2652,
+          "clampedVerts": 327,
+          "groundProxies": 2,
+          "boundaryWalls": 45,
+          "obstacles": 0,
+          "proxiesTotal": 54,
+          "bytesBefore": 687279,
+          "bytes": 497637,
+          "sha256": "bbeaafe462675d332a9117c1936607bfb59bd75ac0e3dcb82144277a902a1dff",
+          "sha256_16": "bbeaafe462675d33"
+        }
+      }
+    },
+    "hutian": {
+      "members": [
+        "hutian"
+      ],
+      "sRange": [
+        5422.938,
+        5472.938
+      ],
+      "rect": [
+        -1422.018,
+        -1357.49,
+        -4443.98,
+        -4359.95
+      ],
+      "grid": [
+        34,
+        44
+      ],
+      "gridStepM": 2,
+      "cellM": [
+        1.955,
+        1.954
+      ],
+      "triangles": 2838,
+      "groundProxies": 2,
+      "boundaryWalls": 46,
+      "gapRanges": [
+        [
+          150.5,
+          161
+        ],
+        [
+          281.5,
+          292
+        ]
+      ],
+      "clampedVerts": 262,
+      "stationDetails": {
+        "hutian": {
+          "id": "hutian",
+          "cluster": "hutian",
+          "sL": 5422.938,
+          "sR": 5472.938,
+          "rect": [
+            -1422.018,
+            -1357.49,
+            -4443.98,
+            -4359.95
+          ],
+          "grid": [
+            34,
+            44
+          ],
+          "triangles": 2838,
+          "clampedVerts": 262,
+          "groundProxies": 2,
+          "boundaryWalls": 46,
+          "obstacles": 0,
+          "proxiesTotal": 58,
+          "bytesBefore": 1032478,
+          "bytes": 1032703,
+          "sha256": "006a5dabc4a71048f8908def448eb4f29b4d1f646b6029eb03c375411acc8f19",
+          "sha256_16": "006a5dabc4a71048"
+        }
+      }
+    },
+    "huimaling": {
+      "members": [
+        "huimaling"
+      ],
+      "sRange": [
+        5569.459,
+        5619.459
+      ],
+      "rect": [
+        -1501.614,
+        -1449.42,
+        -4551.511,
+        -4467.98
+      ],
+      "grid": [
+        28,
+        43
+      ],
+      "gridStepM": 2,
+      "cellM": [
+        1.933,
+        1.989
+      ],
+      "triangles": 2268,
+      "groundProxies": 2,
+      "boundaryWalls": 43,
+      "gapRanges": [
+        [
+          44.5,
+          56.5
+        ],
+        [
+          139,
+          149
+        ]
+      ],
+      "clampedVerts": 278,
+      "stationDetails": {
+        "huimaling": {
+          "id": "huimaling",
+          "cluster": "huimaling",
+          "sL": 5569.459,
+          "sR": 5619.459,
+          "rect": [
+            -1501.614,
+            -1449.42,
+            -4551.511,
+            -4467.98
+          ],
+          "grid": [
+            28,
+            43
+          ],
+          "triangles": 2268,
+          "clampedVerts": 278,
+          "groundProxies": 2,
+          "boundaryWalls": 43,
+          "obstacles": 0,
+          "proxiesTotal": 52,
+          "bytesBefore": 929684,
+          "bytes": 682051,
+          "sha256": "fe061eb827716462a421f4672fdc14d4b86b4dde59f0597f4b1fabab26518761",
+          "sha256_16": "fe061eb827716462"
+        }
+      }
+    },
+    "zhongtianmen": {
+      "members": [
+        "zhongtianmen"
+      ],
+      "sRange": [
+        5993.695,
+        6043.695
+      ],
+      "rect": [
+        -1502.72,
+        -1385.85,
+        -4981.45,
+        -4828.13
+      ],
+      "grid": [
+        37,
+        49
+      ],
+      "gridStepM": 3.25,
+      "cellM": [
+        3.246,
+        3.194
+      ],
+      "triangles": 3456,
+      "groundProxies": 2,
+      "boundaryWalls": 88,
+      "gapRanges": [
+        [
+          54,
+          61.5
+        ],
+        [
+          309.5,
+          318
+        ]
+      ],
+      "clampedVerts": 193,
+      "stationDetails": {
+        "zhongtianmen": {
+          "id": "zhongtianmen",
+          "cluster": "zhongtianmen",
+          "sL": 5993.695,
+          "sR": 6043.695,
+          "rect": [
+            -1502.72,
+            -1385.85,
+            -4981.45,
+            -4828.13
+          ],
+          "grid": [
+            37,
+            49
+          ],
+          "triangles": 3456,
+          "clampedVerts": 193,
+          "groundProxies": 2,
+          "boundaryWalls": 88,
+          "obstacles": 0,
+          "proxiesTotal": 198,
+          "bytesBefore": 1000068,
+          "bytes": 1000298,
+          "sha256": "46a7c9a44824526197b7be6c050deba2c9e00979f68bca9e64508792d0225fb0",
+          "sha256_16": "46a7c9a448245261"
+        }
+      }
+    },
+    "kuaihuosanli": {
+      "members": [
+        "kuaihuosanli"
+      ],
+      "sRange": [
+        6547.489,
+        6597.489
+      ],
+      "rect": [
+        -1492.32,
+        -1442.486,
+        -5317.143,
+        -5232.11
+      ],
+      "grid": [
+        26,
+        44
+      ],
+      "gridStepM": 2,
+      "cellM": [
+        1.993,
+        1.978
+      ],
+      "triangles": 2150,
+      "groundProxies": 2,
+      "boundaryWalls": 42,
+      "gapRanges": [
+        [
+          13.5,
+          22
+        ],
+        [
+          144.5,
+          163.5
+        ]
+      ],
+      "clampedVerts": 243,
+      "stationDetails": {
+        "kuaihuosanli": {
+          "id": "kuaihuosanli",
+          "cluster": "kuaihuosanli",
+          "sL": 6547.489,
+          "sR": 6597.489,
+          "rect": [
+            -1492.32,
+            -1442.486,
+            -5317.143,
+            -5232.11
+          ],
+          "grid": [
+            26,
+            44
+          ],
+          "triangles": 2150,
+          "clampedVerts": 243,
+          "groundProxies": 2,
+          "boundaryWalls": 42,
+          "obstacles": 0,
+          "proxiesTotal": 68,
+          "bytesBefore": 996141,
+          "bytes": 773638,
+          "sha256": "de112945241d571b4a8845f9f673802374d17c66cbbb22010c4630fd4d2ee644",
+          "sha256_16": "de112945241d571b"
+        }
+      }
+    },
+    "yunbuqiao+wudafusong": {
+      "members": [
+        "yunbuqiao",
+        "wudafusong"
+      ],
+      "sRange": [
+        7013.379,
+        7102.476
+      ],
+      "rect": [
+        -1669.32,
+        -1567.12,
+        -5757.374,
+        -5639.05
+      ],
+      "grid": [
+        42,
+        49
+      ],
+      "gridStepM": 2.5,
+      "cellM": [
+        2.493,
+        2.465
+      ],
+      "triangles": 3936,
+      "groundProxies": 3,
+      "boundaryWalls": 64,
+      "gapRanges": [
+        [
+          4.5,
+          48.5
+        ],
+        [
+          228.5,
+          237.5
+        ],
+        [
+          428,
+          438
+        ]
+      ],
+      "clampedVerts": 267,
+      "stationDetails": {
+        "yunbuqiao": {
+          "id": "yunbuqiao",
+          "cluster": "yunbuqiao+wudafusong",
+          "sL": 7013.379,
+          "sR": 7102.476,
+          "rect": [
+            -1669.32,
+            -1567.12,
+            -5757.374,
+            -5639.05
+          ],
+          "grid": [
+            42,
+            49
+          ],
+          "triangles": 3936,
+          "clampedVerts": 267,
+          "groundProxies": 3,
+          "boundaryWalls": 64,
+          "obstacles": 0,
+          "proxiesTotal": 161,
+          "bytesBefore": 680042,
+          "bytes": 680281,
+          "sha256": "b8db9e7eff1b4feeabb7b1829e69c2c4d747a0bca8cb1a9224ef687c4a07b4e1",
+          "sha256_16": "b8db9e7eff1b4fee"
+        },
+        "wudafusong": {
+          "id": "wudafusong",
+          "cluster": "yunbuqiao+wudafusong",
+          "sL": 7013.379,
+          "sR": 7102.476,
+          "rect": [
+            -1669.32,
+            -1567.12,
+            -5757.374,
+            -5639.05
+          ],
+          "grid": [
+            42,
+            49
+          ],
+          "triangles": 3936,
+          "clampedVerts": 267,
+          "groundProxies": 3,
+          "boundaryWalls": 64,
+          "obstacles": 0,
+          "proxiesTotal": 153,
+          "bytesBefore": 1063193,
+          "bytes": 1063432,
+          "sha256": "cfefd9677d10cbefc2f8aa05756b4346bd434757f7719d40d8fa9887edf56684",
+          "sha256_16": "cfefd9677d10cbef"
+        }
+      }
+    },
+    "wangrensong+chaoyangdong": {
+      "members": [
+        "wangrensong",
+        "chaoyangdong"
+      ],
+      "sRange": [
+        7172.692,
+        7301.045
+      ],
+      "rect": [
+        -1763.898,
+        -1652.42,
+        -5811.957,
+        -5719.916
+      ],
+      "grid": [
+        46,
+        38
+      ],
+      "gridStepM": 2.5,
+      "cellM": [
+        2.477,
+        2.488
+      ],
+      "triangles": 3330,
+      "groundProxies": 2,
+      "boundaryWalls": 63,
+      "gapRanges": [
+        [
+          159.5,
+          168.5
+        ],
+        [
+          364,
+          391
+        ]
+      ],
+      "clampedVerts": 318,
+      "stationDetails": {
+        "wangrensong": {
+          "id": "wangrensong",
+          "cluster": "wangrensong+chaoyangdong",
+          "sL": 7172.692,
+          "sR": 7301.045,
+          "rect": [
+            -1763.898,
+            -1652.42,
+            -5811.957,
+            -5719.916
+          ],
+          "grid": [
+            46,
+            38
+          ],
+          "triangles": 3330,
+          "clampedVerts": 318,
+          "groundProxies": 2,
+          "boundaryWalls": 63,
+          "obstacles": 0,
+          "proxiesTotal": 81,
+          "bytesBefore": 792621,
+          "bytes": 736047,
+          "sha256": "b1daa5816fde39733087735af21bd777e327191d7a68761c587bbbd0f592374f",
+          "sha256_16": "b1daa5816fde3973"
+        },
+        "chaoyangdong": {
+          "id": "chaoyangdong",
+          "cluster": "wangrensong+chaoyangdong",
+          "sL": 7172.692,
+          "sR": 7301.045,
+          "rect": [
+            -1763.898,
+            -1652.42,
+            -5811.957,
+            -5719.916
+          ],
+          "grid": [
+            46,
+            38
+          ],
+          "triangles": 3330,
+          "clampedVerts": 318,
+          "groundProxies": 2,
+          "boundaryWalls": 63,
+          "obstacles": 0,
+          "proxiesTotal": 73,
+          "bytesBefore": 1112316,
+          "bytes": 1055742,
+          "sha256": "d4e8c05e8cb31c51299152913c3973c215f34c1d92063aeb8fa0c45b99702fd7",
+          "sha256_16": "d4e8c05e8cb31c51"
+        }
+      }
+    },
+    "duisongshan": {
+      "members": [
+        "duisongshan"
+      ],
+      "sRange": [
+        7696.936,
+        7746.936
+      ],
+      "rect": [
+        -1959.71,
+        -1897.95,
+        -6158.18,
+        -6074.82
+      ],
+      "grid": [
+        32,
+        43
+      ],
+      "gridStepM": 2,
+      "cellM": [
+        1.992,
+        1.985
+      ],
+      "triangles": 2604,
+      "groundProxies": 2,
+      "boundaryWalls": 46,
+      "gapRanges": [
+        [
+          149.5,
+          159
+        ],
+        [
+          278.5,
+          287.5
+        ]
+      ],
+      "clampedVerts": 249,
+      "stationDetails": {
+        "duisongshan": {
+          "id": "duisongshan",
+          "cluster": "duisongshan",
+          "sL": 7696.936,
+          "sR": 7746.936,
+          "rect": [
+            -1959.71,
+            -1897.95,
+            -6158.18,
+            -6074.82
+          ],
+          "grid": [
+            32,
+            43
+          ],
+          "triangles": 2604,
+          "clampedVerts": 249,
+          "groundProxies": 2,
+          "boundaryWalls": 46,
+          "obstacles": 0,
+          "proxiesTotal": 112,
+          "bytesBefore": 751647,
+          "bytes": 527657,
+          "sha256": "64de91ed61f4653231fb7d6c8fc68aceac08ab7ac8137d37ddaf35675f89bf45",
+          "sha256_16": "64de91ed61f46532"
+        }
+      }
+    },
+    "shibapan": {
+      "members": [
+        "shibapan"
+      ],
+      "sRange": [
+        8065.274,
+        8115.274
+      ],
+      "rect": [
+        -2177.45,
+        -2113.21,
+        -6433.13,
+        -6351.75
+      ],
+      "grid": [
+        34,
+        42
+      ],
+      "gridStepM": 2,
+      "cellM": [
+        1.947,
+        1.985
+      ],
+      "triangles": 2706,
+      "groundProxies": 2,
+      "boundaryWalls": 46,
+      "gapRanges": [
+        [
+          4.5,
+          15
+        ],
+        [
+          143.5,
+          155.5
+        ]
+      ],
+      "clampedVerts": 259,
+      "stationDetails": {
+        "shibapan": {
+          "id": "shibapan",
+          "cluster": "shibapan",
+          "sL": 8065.274,
+          "sR": 8115.274,
+          "rect": [
+            -2177.45,
+            -2113.21,
+            -6433.13,
+            -6351.75
+          ],
+          "grid": [
+            34,
+            42
+          ],
+          "triangles": 2706,
+          "clampedVerts": 259,
+          "groundProxies": 2,
+          "boundaryWalls": 46,
+          "obstacles": 0,
+          "proxiesTotal": 57,
+          "bytesBefore": 3919627,
+          "bytes": 3417462,
+          "sha256": "5fc9410c0c299e0fb6e34c039a0723a8ea0c4b1383c256309f2b141360080564",
+          "sha256_16": "5fc9410c0c299e0f"
+        }
+      }
+    },
+    "shengxianfang": {
+      "members": [
+        "shengxianfang"
+      ],
+      "sRange": [
+        8350.041,
+        8400.041
+      ],
+      "rect": [
+        -2301.856,
+        -2235.138,
+        -6700.06,
+        -6605.04
+      ],
+      "grid": [
+        35,
+        49
+      ],
+      "gridStepM": 2,
+      "cellM": [
+        1.962,
+        1.98
+      ],
+      "triangles": 3264,
+      "groundProxies": 2,
+      "boundaryWalls": 50,
+      "gapRanges": [
+        [
+          0,
+          2
+        ],
+        [
+          164,
+          174
+        ],
+        [
+          312,
+          323
+        ]
+      ],
+      "clampedVerts": 284,
+      "stationDetails": {
+        "shengxianfang": {
+          "id": "shengxianfang",
+          "cluster": "shengxianfang",
+          "sL": 8350.041,
+          "sR": 8400.041,
+          "rect": [
+            -2301.856,
+            -2235.138,
+            -6700.06,
+            -6605.04
+          ],
+          "grid": [
+            35,
+            49
+          ],
+          "triangles": 3264,
+          "clampedVerts": 284,
+          "groundProxies": 2,
+          "boundaryWalls": 50,
+          "obstacles": 0,
+          "proxiesTotal": 54,
+          "bytesBefore": 1055461,
+          "bytes": 1055694,
+          "sha256": "6c2cae1d2dc081ea807d85016c3f1b3ad70da2a8a400b98317c6555ad3336273",
+          "sha256_16": "6c2cae1d2dc081ea"
+        }
+      }
+    },
+    "nantianmen": {
+      "members": [
+        "nantianmen"
+      ],
+      "sRange": [
+        8498.388,
+        8548.388
+      ],
+      "rect": [
+        -2385.192,
+        -2320.122,
+        -6808.031,
+        -6726.407
+      ],
+      "grid": [
+        34,
+        42
+      ],
+      "gridStepM": 2,
+      "cellM": [
+        1.972,
+        1.991
+      ],
+      "triangles": 2706,
+      "groundProxies": 2,
+      "boundaryWalls": 47,
+      "gapRanges": [
+        [
+          103,
+          112.5
+        ],
+        [
+          147,
+          157.5
+        ]
+      ],
+      "clampedVerts": 338,
+      "stationDetails": {
+        "nantianmen": {
+          "id": "nantianmen",
+          "cluster": "nantianmen",
+          "sL": 8498.388,
+          "sR": 8548.388,
+          "rect": [
+            -2385.192,
+            -2320.122,
+            -6808.031,
+            -6726.407
+          ],
+          "grid": [
+            34,
+            42
+          ],
+          "triangles": 2706,
+          "clampedVerts": 338,
+          "groundProxies": 2,
+          "boundaryWalls": 47,
+          "obstacles": 0,
+          "proxiesTotal": 55,
+          "bytesBefore": 570340,
+          "bytes": 472540,
+          "sha256": "82930b0aa8963c8b92da3816a7274b57d7a038e710e44b0fd046139f8b45b14e",
+          "sha256_16": "82930b0aa8963c8b"
+        }
+      }
+    },
+    "tianjie": {
+      "members": [
+        "tianjie"
+      ],
+      "sRange": [
+        8787.926,
+        8837.926
+      ],
+      "rect": [
+        -2202.53,
+        -2063.02,
+        -6772.885,
+        -6693.92
+      ],
+      "grid": [
+        57,
+        33
+      ],
+      "gridStepM": 2.5,
+      "cellM": [
+        2.491,
+        2.468
+      ],
+      "triangles": 3584,
+      "groundProxies": 2,
+      "boundaryWalls": 70,
+      "gapRanges": [
+        [
+          79,
+          93
+        ],
+        [
+          427,
+          436.5
+        ]
+      ],
+      "clampedVerts": 180,
+      "stationDetails": {
+        "tianjie": {
+          "id": "tianjie",
+          "cluster": "tianjie",
+          "sL": 8787.926,
+          "sR": 8837.926,
+          "rect": [
+            -2202.53,
+            -2063.02,
+            -6772.885,
+            -6693.92
+          ],
+          "grid": [
+            57,
+            33
+          ],
+          "triangles": 3584,
+          "clampedVerts": 180,
+          "groundProxies": 2,
+          "boundaryWalls": 70,
+          "obstacles": 0,
+          "proxiesTotal": 75,
+          "bytesBefore": 1351459,
+          "bytes": 1351685,
+          "sha256": "893b38168ea7a1bd3d2037d55881eb5f124d26f13dabf0b81d7762a48e6b8a74",
+          "sha256_16": "893b38168ea7a1bd"
+        }
+      }
+    },
+    "bixiaci+tangmoya": {
+      "members": [
+        "bixiaci",
+        "tangmoya"
+      ],
+      "sRange": [
+        9143.177,
+        9392.558
+      ],
+      "rect": [
+        -1994.64,
+        -1847.69,
+        -6871.81,
+        -6690.47
+      ],
+      "grid": [
+        41,
+        50
+      ],
+      "gridStepM": 3.75,
+      "cellM": [
+        3.674,
+        3.701
+      ],
+      "triangles": 3920,
+      "groundProxies": 3,
+      "boundaryWalls": 109,
+      "gapRanges": [
+        [
+          86,
+          95
+        ]
+      ],
+      "clampedVerts": 341,
+      "stationDetails": {
+        "bixiaci": {
+          "id": "bixiaci",
+          "cluster": "bixiaci+tangmoya",
+          "sL": 9143.177,
+          "sR": 9392.558,
+          "rect": [
+            -1994.64,
+            -1847.69,
+            -6871.81,
+            -6690.47
+          ],
+          "grid": [
+            41,
+            50
+          ],
+          "triangles": 3920,
+          "clampedVerts": 341,
+          "groundProxies": 3,
+          "boundaryWalls": 109,
+          "obstacles": 0,
+          "proxiesTotal": 121,
+          "bytesBefore": 3120963,
+          "bytes": 3121198,
+          "sha256": "b9baded20ca5ac4d5596c2ee7258520c563f73cc2f019925946a5e1d4e998f90",
+          "sha256_16": "b9baded20ca5ac4d"
+        },
+        "tangmoya": {
+          "id": "tangmoya",
+          "cluster": "bixiaci+tangmoya",
+          "sL": 9143.177,
+          "sR": 9392.558,
+          "rect": [
+            -1994.64,
+            -1847.69,
+            -6871.81,
+            -6690.47
+          ],
+          "grid": [
+            41,
+            50
+          ],
+          "triangles": 3920,
+          "clampedVerts": 341,
+          "groundProxies": 3,
+          "boundaryWalls": 109,
+          "obstacles": 0,
+          "proxiesTotal": 124,
+          "bytesBefore": 1429654,
+          "bytes": 1429889,
+          "sha256": "3ad107303de0eef44926761579abb0d8110dddd1794a8cc8d4f1242221417fbf",
+          "sha256_16": "3ad107303de0eef4"
+        }
+      }
+    },
+    "wuyueduzun+yuhuangding": {
+      "members": [
+        "wuyueduzun",
+        "yuhuangding"
+      ],
+      "sRange": [
+        9504.596,
+        9626.518
+      ],
+      "rect": [
+        -2001.42,
+        -1841.84,
+        -6980.57,
+        -6836.24
+      ],
+      "grid": [
+        47,
+        43
+      ],
+      "gridStepM": 3.5,
+      "cellM": [
+        3.469,
+        3.436
+      ],
+      "triangles": 3864,
+      "groundProxies": 3,
+      "boundaryWalls": 101,
+      "gapRanges": [
+        [
+          375,
+          384
+        ]
+      ],
+      "clampedVerts": 261,
+      "stationDetails": {
+        "wuyueduzun": {
+          "id": "wuyueduzun",
+          "cluster": "wuyueduzun+yuhuangding",
+          "sL": 9504.596,
+          "sR": 9626.518,
+          "rect": [
+            -2001.42,
+            -1841.84,
+            -6980.57,
+            -6836.24
+          ],
+          "grid": [
+            47,
+            43
+          ],
+          "triangles": 3864,
+          "clampedVerts": 261,
+          "groundProxies": 3,
+          "boundaryWalls": 101,
+          "obstacles": 0,
+          "proxiesTotal": 115,
+          "bytesBefore": 1489357,
+          "bytes": 1489598,
+          "sha256": "742f838d7d55625eb1ce880fe6773b85007a24a0cfc51320e24d3ce6a8773c2a",
+          "sha256_16": "742f838d7d55625e"
+        },
+        "yuhuangding": {
+          "id": "yuhuangding",
+          "cluster": "wuyueduzun+yuhuangding",
+          "sL": 9504.596,
+          "sR": 9626.518,
+          "rect": [
+            -2001.42,
+            -1841.84,
+            -6980.57,
+            -6836.24
+          ],
+          "grid": [
+            47,
+            43
+          ],
+          "triangles": 3864,
+          "clampedVerts": 261,
+          "groundProxies": 3,
+          "boundaryWalls": 101,
+          "obstacles": 0,
+          "proxiesTotal": 123,
+          "bytesBefore": 2553173,
+          "bytes": 2553414,
+          "sha256": "35235f2c7959abdf72e468e1b5daf62b95263d29dab144672cfe18d4ccb49e8e",
+          "sha256_16": "35235f2c7959abdf"
+        }
+      }
+    },
+    "riguanfeng": {
+      "members": [
+        "riguanfeng"
+      ],
+      "sRange": [
+        9862.019,
+        9887.019
+      ],
+      "rect": [
+        -1740.67,
+        -1677.66,
+        -6849.52,
+        -6805.44
+      ],
+      "grid": [
+        33,
+        24
+      ],
+      "gridStepM": 2,
+      "cellM": [
+        1.969,
+        1.917
+      ],
+      "triangles": 1472,
+      "groundProxies": 1,
+      "boundaryWalls": 35,
+      "gapRanges": [
+        [
+          184,
+          192.5
+        ]
+      ],
+      "clampedVerts": 133,
+      "stationDetails": {
+        "riguanfeng": {
+          "id": "riguanfeng",
+          "cluster": "riguanfeng",
+          "sL": 9862.019,
+          "sR": 9887.019,
+          "rect": [
+            -1740.67,
+            -1677.66,
+            -6849.52,
+            -6805.44
+          ],
+          "grid": [
+            33,
+            24
+          ],
+          "triangles": 1472,
+          "clampedVerts": 133,
+          "groundProxies": 1,
+          "boundaryWalls": 35,
+          "obstacles": 0,
+          "proxiesTotal": 65,
+          "bytesBefore": 2097842,
+          "bytes": 1721898,
+          "sha256": "cee5e3e27be020771f40c16629a6fc00173f282304ba3fbc0b2dc3cdbafb9254",
+          "sha256_16": "cee5e3e27be02077"
+        }
+      }
+    }
+  },
+  "stations": {
+    "daizongfang": {
+      "id": "daizongfang",
+      "cluster": "daizongfang",
+      "sL": 669.126,
+      "sR": 719.126,
+      "rect": [
+        -32.83,
+        14.57,
+        -663.95,
+        -577.24
+      ],
+      "grid": [
+        25,
+        45
+      ],
+      "triangles": 2112,
+      "clampedVerts": 242,
+      "groundProxies": 2,
+      "boundaryWalls": 42,
+      "obstacles": 0,
+      "proxiesTotal": 59,
+      "bytesBefore": 562743,
+      "bytes": 562965,
+      "sha256": "56777247f8b88612f22ab2da18b630e1edbb423f2504e16a72bb3b83b68b1caa",
+      "sha256_16": "56777247f8b88612"
+    },
+    "guandimiao": {
+      "id": "guandimiao",
+      "cluster": "guandimiao",
+      "sL": 1652.313,
+      "sR": 1702.313,
+      "rect": [
+        -221.29,
+        -178.72,
+        -1613.37,
+        -1524.6
+      ],
+      "grid": [
+        23,
+        46
+      ],
+      "triangles": 1980,
+      "clampedVerts": 244,
+      "groundProxies": 2,
+      "boundaryWalls": 42,
+      "obstacles": 0,
+      "proxiesTotal": 63,
+      "bytesBefore": 3652380,
+      "bytes": 3462300,
+      "sha256": "52ad502fe548de99e1f0a8d9f0b44766cc85e4be0ef881e7109962706e5e1c22",
+      "sha256_16": "52ad502fe548de99"
+    },
+    "yitianmen": {
+      "id": "yitianmen",
+      "cluster": "yitianmen+hongmengong",
+      "sL": 1871.819,
+      "sR": 1927.456,
+      "rect": [
+        -343.07,
+        -219.46,
+        -1824.051,
+        -1701.18
+      ],
+      "grid": [
+        43,
+        42
+      ],
+      "triangles": 3444,
+      "clampedVerts": 158,
+      "groundProxies": 2,
+      "boundaryWalls": 80,
+      "obstacles": 0,
+      "proxiesTotal": 89,
+      "bytesBefore": 685108,
+      "bytes": 685346,
+      "sha256": "84f01c7c162535102d924c43c0fb86964c3ecf629037c17208604dd523ae330b",
+      "sha256_16": "84f01c7c16253510"
+    },
+    "hongmengong": {
+      "id": "hongmengong",
+      "cluster": "yitianmen+hongmengong",
+      "sL": 1871.819,
+      "sR": 1927.456,
+      "rect": [
+        -343.07,
+        -219.46,
+        -1824.051,
+        -1701.18
+      ],
+      "grid": [
+        43,
+        42
+      ],
+      "triangles": 3444,
+      "clampedVerts": 158,
+      "groundProxies": 2,
+      "boundaryWalls": 80,
+      "obstacles": 0,
+      "proxiesTotal": 109,
+      "bytesBefore": 4094443,
+      "bytes": 4094681,
+      "sha256": "f6bd21ecec609e12ac5c0a85de430e3f50eed8e7905a94378cb47fa6cc4db8ac",
+      "sha256_16": "f6bd21ecec609e12"
+    },
+    "wanxianlou": {
+      "id": "wanxianlou",
+      "cluster": "wanxianlou",
+      "sL": 2274.135,
+      "sR": 2324.135,
+      "rect": [
+        -419.33,
+        -368.73,
+        -2189.383,
+        -2101.82
+      ],
+      "grid": [
+        27,
+        45
+      ],
+      "triangles": 2288,
+      "clampedVerts": 245,
+      "groundProxies": 2,
+      "boundaryWalls": 43,
+      "obstacles": 0,
+      "proxiesTotal": 52,
+      "bytesBefore": 643208,
+      "bytes": 643435,
+      "sha256": "701ed1fa3ebf1a8278187a9b336988f267707b89a3f521439015ee3610e98665",
+      "sha256_16": "701ed1fa3ebf1a82"
+    },
+    "doumugong": {
+      "id": "doumugong",
+      "cluster": "doumugong",
+      "sL": 3149.973,
+      "sR": 3199.973,
+      "rect": [
+        -775.156,
+        -670.58,
+        -2991.45,
+        -2875.43
+      ],
+      "grid": [
+        43,
+        48
+      ],
+      "triangles": 3948,
+      "clampedVerts": 202,
+      "groundProxies": 3,
+      "boundaryWalls": 70,
+      "obstacles": 0,
+      "proxiesTotal": 108,
+      "bytesBefore": 3109549,
+      "bytes": 3109775,
+      "sha256": "75fd6a2a6e22d99680ce45d28ed8624b4693503f973f4a1daf0f9c306cb16945",
+      "sha256_16": "75fd6a2a6e22d996"
+    },
+    "jingshiyu": {
+      "id": "jingshiyu",
+      "cluster": "jingshiyu",
+      "sL": 3713.664,
+      "sR": 3763.664,
+      "rect": [
+        -676.422,
+        -600.218,
+        -3420.118,
+        -3354.082
+      ],
+      "grid": [
+        40,
+        35
+      ],
+      "triangles": 2652,
+      "clampedVerts": 327,
+      "groundProxies": 2,
+      "boundaryWalls": 45,
+      "obstacles": 0,
+      "proxiesTotal": 54,
+      "bytesBefore": 687279,
+      "bytes": 497637,
+      "sha256": "bbeaafe462675d332a9117c1936607bfb59bd75ac0e3dcb82144277a902a1dff",
+      "sha256_16": "bbeaafe462675d33"
+    },
+    "hutian": {
+      "id": "hutian",
+      "cluster": "hutian",
+      "sL": 5422.938,
+      "sR": 5472.938,
+      "rect": [
+        -1422.018,
+        -1357.49,
+        -4443.98,
+        -4359.95
+      ],
+      "grid": [
+        34,
+        44
+      ],
+      "triangles": 2838,
+      "clampedVerts": 262,
+      "groundProxies": 2,
+      "boundaryWalls": 46,
+      "obstacles": 0,
+      "proxiesTotal": 58,
+      "bytesBefore": 1032478,
+      "bytes": 1032703,
+      "sha256": "006a5dabc4a71048f8908def448eb4f29b4d1f646b6029eb03c375411acc8f19",
+      "sha256_16": "006a5dabc4a71048"
+    },
+    "huimaling": {
+      "id": "huimaling",
+      "cluster": "huimaling",
+      "sL": 5569.459,
+      "sR": 5619.459,
+      "rect": [
+        -1501.614,
+        -1449.42,
+        -4551.511,
+        -4467.98
+      ],
+      "grid": [
+        28,
+        43
+      ],
+      "triangles": 2268,
+      "clampedVerts": 278,
+      "groundProxies": 2,
+      "boundaryWalls": 43,
+      "obstacles": 0,
+      "proxiesTotal": 52,
+      "bytesBefore": 929684,
+      "bytes": 682051,
+      "sha256": "fe061eb827716462a421f4672fdc14d4b86b4dde59f0597f4b1fabab26518761",
+      "sha256_16": "fe061eb827716462"
+    },
+    "zhongtianmen": {
+      "id": "zhongtianmen",
+      "cluster": "zhongtianmen",
+      "sL": 5993.695,
+      "sR": 6043.695,
+      "rect": [
+        -1502.72,
+        -1385.85,
+        -4981.45,
+        -4828.13
+      ],
+      "grid": [
+        37,
+        49
+      ],
+      "triangles": 3456,
+      "clampedVerts": 193,
+      "groundProxies": 2,
+      "boundaryWalls": 88,
+      "obstacles": 0,
+      "proxiesTotal": 198,
+      "bytesBefore": 1000068,
+      "bytes": 1000298,
+      "sha256": "46a7c9a44824526197b7be6c050deba2c9e00979f68bca9e64508792d0225fb0",
+      "sha256_16": "46a7c9a448245261"
+    },
+    "kuaihuosanli": {
+      "id": "kuaihuosanli",
+      "cluster": "kuaihuosanli",
+      "sL": 6547.489,
+      "sR": 6597.489,
+      "rect": [
+        -1492.32,
+        -1442.486,
+        -5317.143,
+        -5232.11
+      ],
+      "grid": [
+        26,
+        44
+      ],
+      "triangles": 2150,
+      "clampedVerts": 243,
+      "groundProxies": 2,
+      "boundaryWalls": 42,
+      "obstacles": 0,
+      "proxiesTotal": 68,
+      "bytesBefore": 996141,
+      "bytes": 773638,
+      "sha256": "de112945241d571b4a8845f9f673802374d17c66cbbb22010c4630fd4d2ee644",
+      "sha256_16": "de112945241d571b"
+    },
+    "yunbuqiao": {
+      "id": "yunbuqiao",
+      "cluster": "yunbuqiao+wudafusong",
+      "sL": 7013.379,
+      "sR": 7102.476,
+      "rect": [
+        -1669.32,
+        -1567.12,
+        -5757.374,
+        -5639.05
+      ],
+      "grid": [
+        42,
+        49
+      ],
+      "triangles": 3936,
+      "clampedVerts": 267,
+      "groundProxies": 3,
+      "boundaryWalls": 64,
+      "obstacles": 0,
+      "proxiesTotal": 161,
+      "bytesBefore": 680042,
+      "bytes": 680281,
+      "sha256": "b8db9e7eff1b4feeabb7b1829e69c2c4d747a0bca8cb1a9224ef687c4a07b4e1",
+      "sha256_16": "b8db9e7eff1b4fee"
+    },
+    "wudafusong": {
+      "id": "wudafusong",
+      "cluster": "yunbuqiao+wudafusong",
+      "sL": 7013.379,
+      "sR": 7102.476,
+      "rect": [
+        -1669.32,
+        -1567.12,
+        -5757.374,
+        -5639.05
+      ],
+      "grid": [
+        42,
+        49
+      ],
+      "triangles": 3936,
+      "clampedVerts": 267,
+      "groundProxies": 3,
+      "boundaryWalls": 64,
+      "obstacles": 0,
+      "proxiesTotal": 153,
+      "bytesBefore": 1063193,
+      "bytes": 1063432,
+      "sha256": "cfefd9677d10cbefc2f8aa05756b4346bd434757f7719d40d8fa9887edf56684",
+      "sha256_16": "cfefd9677d10cbef"
+    },
+    "wangrensong": {
+      "id": "wangrensong",
+      "cluster": "wangrensong+chaoyangdong",
+      "sL": 7172.692,
+      "sR": 7301.045,
+      "rect": [
+        -1763.898,
+        -1652.42,
+        -5811.957,
+        -5719.916
+      ],
+      "grid": [
+        46,
+        38
+      ],
+      "triangles": 3330,
+      "clampedVerts": 318,
+      "groundProxies": 2,
+      "boundaryWalls": 63,
+      "obstacles": 0,
+      "proxiesTotal": 81,
+      "bytesBefore": 792621,
+      "bytes": 736047,
+      "sha256": "b1daa5816fde39733087735af21bd777e327191d7a68761c587bbbd0f592374f",
+      "sha256_16": "b1daa5816fde3973"
+    },
+    "chaoyangdong": {
+      "id": "chaoyangdong",
+      "cluster": "wangrensong+chaoyangdong",
+      "sL": 7172.692,
+      "sR": 7301.045,
+      "rect": [
+        -1763.898,
+        -1652.42,
+        -5811.957,
+        -5719.916
+      ],
+      "grid": [
+        46,
+        38
+      ],
+      "triangles": 3330,
+      "clampedVerts": 318,
+      "groundProxies": 2,
+      "boundaryWalls": 63,
+      "obstacles": 0,
+      "proxiesTotal": 73,
+      "bytesBefore": 1112316,
+      "bytes": 1055742,
+      "sha256": "d4e8c05e8cb31c51299152913c3973c215f34c1d92063aeb8fa0c45b99702fd7",
+      "sha256_16": "d4e8c05e8cb31c51"
+    },
+    "duisongshan": {
+      "id": "duisongshan",
+      "cluster": "duisongshan",
+      "sL": 7696.936,
+      "sR": 7746.936,
+      "rect": [
+        -1959.71,
+        -1897.95,
+        -6158.18,
+        -6074.82
+      ],
+      "grid": [
+        32,
+        43
+      ],
+      "triangles": 2604,
+      "clampedVerts": 249,
+      "groundProxies": 2,
+      "boundaryWalls": 46,
+      "obstacles": 0,
+      "proxiesTotal": 112,
+      "bytesBefore": 751647,
+      "bytes": 527657,
+      "sha256": "64de91ed61f4653231fb7d6c8fc68aceac08ab7ac8137d37ddaf35675f89bf45",
+      "sha256_16": "64de91ed61f46532"
+    },
+    "shibapan": {
+      "id": "shibapan",
+      "cluster": "shibapan",
+      "sL": 8065.274,
+      "sR": 8115.274,
+      "rect": [
+        -2177.45,
+        -2113.21,
+        -6433.13,
+        -6351.75
+      ],
+      "grid": [
+        34,
+        42
+      ],
+      "triangles": 2706,
+      "clampedVerts": 259,
+      "groundProxies": 2,
+      "boundaryWalls": 46,
+      "obstacles": 0,
+      "proxiesTotal": 57,
+      "bytesBefore": 3919627,
+      "bytes": 3417462,
+      "sha256": "5fc9410c0c299e0fb6e34c039a0723a8ea0c4b1383c256309f2b141360080564",
+      "sha256_16": "5fc9410c0c299e0f"
+    },
+    "shengxianfang": {
+      "id": "shengxianfang",
+      "cluster": "shengxianfang",
+      "sL": 8350.041,
+      "sR": 8400.041,
+      "rect": [
+        -2301.856,
+        -2235.138,
+        -6700.06,
+        -6605.04
+      ],
+      "grid": [
+        35,
+        49
+      ],
+      "triangles": 3264,
+      "clampedVerts": 284,
+      "groundProxies": 2,
+      "boundaryWalls": 50,
+      "obstacles": 0,
+      "proxiesTotal": 54,
+      "bytesBefore": 1055461,
+      "bytes": 1055694,
+      "sha256": "6c2cae1d2dc081ea807d85016c3f1b3ad70da2a8a400b98317c6555ad3336273",
+      "sha256_16": "6c2cae1d2dc081ea"
+    },
+    "nantianmen": {
+      "id": "nantianmen",
+      "cluster": "nantianmen",
+      "sL": 8498.388,
+      "sR": 8548.388,
+      "rect": [
+        -2385.192,
+        -2320.122,
+        -6808.031,
+        -6726.407
+      ],
+      "grid": [
+        34,
+        42
+      ],
+      "triangles": 2706,
+      "clampedVerts": 338,
+      "groundProxies": 2,
+      "boundaryWalls": 47,
+      "obstacles": 0,
+      "proxiesTotal": 55,
+      "bytesBefore": 570340,
+      "bytes": 472540,
+      "sha256": "82930b0aa8963c8b92da3816a7274b57d7a038e710e44b0fd046139f8b45b14e",
+      "sha256_16": "82930b0aa8963c8b"
+    },
+    "tianjie": {
+      "id": "tianjie",
+      "cluster": "tianjie",
+      "sL": 8787.926,
+      "sR": 8837.926,
+      "rect": [
+        -2202.53,
+        -2063.02,
+        -6772.885,
+        -6693.92
+      ],
+      "grid": [
+        57,
+        33
+      ],
+      "triangles": 3584,
+      "clampedVerts": 180,
+      "groundProxies": 2,
+      "boundaryWalls": 70,
+      "obstacles": 0,
+      "proxiesTotal": 75,
+      "bytesBefore": 1351459,
+      "bytes": 1351685,
+      "sha256": "893b38168ea7a1bd3d2037d55881eb5f124d26f13dabf0b81d7762a48e6b8a74",
+      "sha256_16": "893b38168ea7a1bd"
+    },
+    "bixiaci": {
+      "id": "bixiaci",
+      "cluster": "bixiaci+tangmoya",
+      "sL": 9143.177,
+      "sR": 9392.558,
+      "rect": [
+        -1994.64,
+        -1847.69,
+        -6871.81,
+        -6690.47
+      ],
+      "grid": [
+        41,
+        50
+      ],
+      "triangles": 3920,
+      "clampedVerts": 341,
+      "groundProxies": 3,
+      "boundaryWalls": 109,
+      "obstacles": 0,
+      "proxiesTotal": 121,
+      "bytesBefore": 3120963,
+      "bytes": 3121198,
+      "sha256": "b9baded20ca5ac4d5596c2ee7258520c563f73cc2f019925946a5e1d4e998f90",
+      "sha256_16": "b9baded20ca5ac4d"
+    },
+    "tangmoya": {
+      "id": "tangmoya",
+      "cluster": "bixiaci+tangmoya",
+      "sL": 9143.177,
+      "sR": 9392.558,
+      "rect": [
+        -1994.64,
+        -1847.69,
+        -6871.81,
+        -6690.47
+      ],
+      "grid": [
+        41,
+        50
+      ],
+      "triangles": 3920,
+      "clampedVerts": 341,
+      "groundProxies": 3,
+      "boundaryWalls": 109,
+      "obstacles": 0,
+      "proxiesTotal": 124,
+      "bytesBefore": 1429654,
+      "bytes": 1429889,
+      "sha256": "3ad107303de0eef44926761579abb0d8110dddd1794a8cc8d4f1242221417fbf",
+      "sha256_16": "3ad107303de0eef4"
+    },
+    "wuyueduzun": {
+      "id": "wuyueduzun",
+      "cluster": "wuyueduzun+yuhuangding",
+      "sL": 9504.596,
+      "sR": 9626.518,
+      "rect": [
+        -2001.42,
+        -1841.84,
+        -6980.57,
+        -6836.24
+      ],
+      "grid": [
+        47,
+        43
+      ],
+      "triangles": 3864,
+      "clampedVerts": 261,
+      "groundProxies": 3,
+      "boundaryWalls": 101,
+      "obstacles": 0,
+      "proxiesTotal": 115,
+      "bytesBefore": 1489357,
+      "bytes": 1489598,
+      "sha256": "742f838d7d55625eb1ce880fe6773b85007a24a0cfc51320e24d3ce6a8773c2a",
+      "sha256_16": "742f838d7d55625e"
+    },
+    "yuhuangding": {
+      "id": "yuhuangding",
+      "cluster": "wuyueduzun+yuhuangding",
+      "sL": 9504.596,
+      "sR": 9626.518,
+      "rect": [
+        -2001.42,
+        -1841.84,
+        -6980.57,
+        -6836.24
+      ],
+      "grid": [
+        47,
+        43
+      ],
+      "triangles": 3864,
+      "clampedVerts": 261,
+      "groundProxies": 3,
+      "boundaryWalls": 101,
+      "obstacles": 0,
+      "proxiesTotal": 123,
+      "bytesBefore": 2553173,
+      "bytes": 2553414,
+      "sha256": "35235f2c7959abdf72e468e1b5daf62b95263d29dab144672cfe18d4ccb49e8e",
+      "sha256_16": "35235f2c7959abdf"
+    },
+    "riguanfeng": {
+      "id": "riguanfeng",
+      "cluster": "riguanfeng",
+      "sL": 9862.019,
+      "sR": 9887.019,
+      "rect": [
+        -1740.67,
+        -1677.66,
+        -6849.52,
+        -6805.44
+      ],
+      "grid": [
+        33,
+        24
+      ],
+      "triangles": 1472,
+      "clampedVerts": 133,
+      "groundProxies": 1,
+      "boundaryWalls": 35,
+      "obstacles": 0,
+      "proxiesTotal": 65,
+      "bytesBefore": 2097842,
+      "bytes": 1721898,
+      "sha256": "cee5e3e27be020771f40c16629a6fc00173f282304ba3fbc0b2dc3cdbafb9254",
+      "sha256_16": "cee5e3e27be02077"
+    }
+  }
+}

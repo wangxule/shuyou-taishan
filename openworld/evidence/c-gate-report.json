@@ -1,0 +1,1026 @@
+{
+  "schemaVersion": "c-gate-report-2",
+  "generator": "scripts/validate-c-gate.mjs",
+  "generatedAt": "2026-12-22T11:55:18.849Z",
+  "durationMs": 84,
+  "planRef": "docs/development-plan.md:148",
+  "verdict": "PASS",
+  "verdictBasis": "waiver-aware",
+  "verdictLabel": "C gate waiver-aware PASS, literal blockers remain waived",
+  "literalVerdict": "NOT_PASS",
+  "waiverAware": true,
+  "literalPass": false,
+  "literalExitCriteriaMet": false,
+  "exitCriteriaMet": true,
+  "waiverApplied": true,
+  "ok": true,
+  "exitCode": 0,
+  "noWaiver": false,
+  "summary": {
+    "total": 10,
+    "pass": 5,
+    "fail": 0,
+    "notDone": 5,
+    "waived": 5,
+    "waivedBlockers": 5,
+    "activeBlockers": 0,
+    "passIds": [
+      "C-EXIT-2",
+      "C-EXIT-3b",
+      "C-EXIT-3c",
+      "C-EXIT-3d",
+      "C-EXIT-6"
+    ],
+    "failIds": [],
+    "notDoneIds": [
+      "C-EXIT-1",
+      "C-EXIT-3a",
+      "C-EXIT-4",
+      "C-EXIT-5",
+      "C-EXIT-7"
+    ],
+    "waivedIds": [
+      "C-EXIT-1",
+      "C-EXIT-3a",
+      "C-EXIT-4",
+      "C-EXIT-5",
+      "C-EXIT-7"
+    ],
+    "activeBlockerIds": [],
+    "blockers": [
+      "C-EXIT-1",
+      "C-EXIT-3a",
+      "C-EXIT-4",
+      "C-EXIT-5",
+      "C-EXIT-7"
+    ],
+    "literalBlockers": [
+      "C-EXIT-1",
+      "C-EXIT-3a",
+      "C-EXIT-4",
+      "C-EXIT-5",
+      "C-EXIT-7"
+    ],
+    "literalVerdict": "NOT_PASS",
+    "verdict": "PASS",
+    "verdictBasis": "waiver-aware",
+    "waiverAware": true,
+    "exitCriteriaMet": true,
+    "literalExitCriteriaMet": false,
+    "waiverAwareExitCriteriaMet": true,
+    "evidenceHealth": {
+      "total": 20,
+      "pass": 12,
+      "warn": 8,
+      "fail": 0
+    }
+  },
+  "waiver": {
+    "waiverId": "C-OWNER-WAIVER-2026-12-20",
+    "schemaVersion": "c-owner-waiver-1",
+    "path": "docs/gates/C-owner-waiver-2026-12-20.md",
+    "docSha256": "1d15590d30f4711f37b41b4a59d4b969af123f3056c49f3c14c2ad95344a798f",
+    "bytes": 10015,
+    "present": true,
+    "valid": true,
+    "appliedTo": [
+      "C-EXIT-1",
+      "C-EXIT-3a",
+      "C-EXIT-4",
+      "C-EXIT-5",
+      "C-EXIT-7"
+    ],
+    "notNeeded": [],
+    "problems": [],
+    "approvedOn": "2026-12-20",
+    "timezone": "Asia/Shanghai",
+    "recordedBy": "c-gate-automation",
+    "ownerQuote": "允许进入 D",
+    "blockerIds": [
+      "C-EXIT-1",
+      "C-EXIT-3a",
+      "C-EXIT-4",
+      "C-EXIT-5",
+      "C-EXIT-7"
+    ],
+    "caveats": [
+      "literal PASS is NOT claimed: the 5 waived criteria keep status NOT_DONE; literalVerdict stays NOT_PASS; literalExitCriteriaMet stays false",
+      "no data, count, evidence or threshold is deleted or relaxed (4/20 portals, 16/20 unaudited, 375 Q-05 hits, Q-09 literal 13/90, D-04 1.4323x over budget, 66012 camera poses all retained)",
+      "task-72 does not touch B1/B gate logic (B1 29/29 PASS; B6 waiver-aware PASS / literal NOT_PASS); task-73 later only re-bound appTsSha256 and refreshed the B6 snapshot; all PASS caveats retained",
+      "waiver covers exactly these 5 exit criterion ids; any FAIL/NOT_DONE outside this list, or an absent/invalid/out-of-scope waiver manifest, remains a C gate blocker",
+      "owner quote '允许进入 D' authorizes entering stage D via this scope-limited waiver; not claimed: literal C gate PASS, 20-minute playtest, target-midrange 60 fps/p95, first packet/first operable budgets, 20/20 portal audit, full stage-C scope",
+      "waived items remain carry-forward debt for D / final acceptance; owner may revoke, after which the C gate returns literal NOT_PASS (--no-waiver reproduces the literal verdict, exit 1)"
+    ],
+    "scope": "C gate (stage C exit) verdict only: waiver-aware PASS; literal NOT_DONE blockers remain waived; owner authorizes entering D; NOT a literal PASS",
+    "relayedBy": "lead",
+    "task": "task-72",
+    "noWaiver": false,
+    "applied": true,
+    "literalStatusRetained": true,
+    "note": "owner scope waiver applied: disposition/verdict only; criteria statuses stay NOT_DONE; literalVerdict NOT_PASS"
+  },
+  "waiverCheck": {
+    "id": "waiver.ownerScope",
+    "status": "PASS",
+    "detail": "owner quote verified verbatim (2026-12-20); 5/5 declared criteria waived: C-EXIT-1, C-EXIT-3a, C-EXIT-4, C-EXIT-5, C-EXIT-7; literal statuses retained NOT_DONE; 6 caveats recorded; doc sha256 1d15590d30f4711f…; manifest c-owner-waiver-1; scope-limited: literalVerdict NOT_PASS",
+    "evidence": [
+      "docs/gates/C-owner-waiver-2026-12-20.md"
+    ],
+    "data": {
+      "waiverId": "C-OWNER-WAIVER-2026-12-20",
+      "schemaVersion": "c-owner-waiver-1",
+      "path": "docs/gates/C-owner-waiver-2026-12-20.md",
+      "docSha256": "1d15590d30f4711f37b41b4a59d4b969af123f3056c49f3c14c2ad95344a798f",
+      "bytes": 10015,
+      "present": true,
+      "valid": true,
+      "appliedTo": [
+        "C-EXIT-1",
+        "C-EXIT-3a",
+        "C-EXIT-4",
+        "C-EXIT-5",
+        "C-EXIT-7"
+      ],
+      "notNeeded": [],
+      "problems": [],
+      "approvedOn": "2026-12-20",
+      "timezone": "Asia/Shanghai",
+      "recordedBy": "c-gate-automation",
+      "ownerQuote": "允许进入 D",
+      "blockerIds": [
+        "C-EXIT-1",
+        "C-EXIT-3a",
+        "C-EXIT-4",
+        "C-EXIT-5",
+        "C-EXIT-7"
+      ],
+      "caveats": [
+        "literal PASS is NOT claimed: the 5 waived criteria keep status NOT_DONE; literalVerdict stays NOT_PASS; literalExitCriteriaMet stays false",
+        "no data, count, evidence or threshold is deleted or relaxed (4/20 portals, 16/20 unaudited, 375 Q-05 hits, Q-09 literal 13/90, D-04 1.4323x over budget, 66012 camera poses all retained)",
+        "task-72 does not touch B1/B gate logic (B1 29/29 PASS; B6 waiver-aware PASS / literal NOT_PASS); task-73 later only re-bound appTsSha256 and refreshed the B6 snapshot; all PASS caveats retained",
+        "waiver covers exactly these 5 exit criterion ids; any FAIL/NOT_DONE outside this list, or an absent/invalid/out-of-scope waiver manifest, remains a C gate blocker",
+        "owner quote '允许进入 D' authorizes entering stage D via this scope-limited waiver; not claimed: literal C gate PASS, 20-minute playtest, target-midrange 60 fps/p95, first packet/first operable budgets, 20/20 portal audit, full stage-C scope",
+        "waived items remain carry-forward debt for D / final acceptance; owner may revoke, after which the C gate returns literal NOT_PASS (--no-waiver reproduces the literal verdict, exit 1)"
+      ],
+      "scope": "C gate (stage C exit) verdict only: waiver-aware PASS; literal NOT_DONE blockers remain waived; owner authorizes entering D; NOT a literal PASS",
+      "relayedBy": "lead",
+      "task": "task-72",
+      "noWaiver": false
+    }
+  },
+  "snapshot": {
+    "appTs": {
+      "path": "src/game/app.ts",
+      "exists": true,
+      "sha256": "b1f8af930114bc6b3b0331a4595c7a669e8ef93a1cee0256f0c82fe303924f76",
+      "bytes": 342888,
+      "mtime": "2026-12-21T23:57:30.077Z"
+    },
+    "worldV2": {
+      "path": "public/data/world.v2.json",
+      "exists": true,
+      "sha256": "e3bb50e0d4cd00361419b9d9ebe7bcccb50e6115d10815655b8cf6140a5846a3",
+      "bytes": 818912,
+      "mtime": "2026-12-22T10:40:22.864Z",
+      "contentHash": "4997064cd74b8e0d"
+    },
+    "cSliceE2eTest": {
+      "path": "tests/c-slice-e2e.mjs",
+      "exists": true,
+      "sha256": "b7dd8a190fbd6d5513dba4cc886e4a791dcbceb7c9dc85d9a2b34f7f783a065f",
+      "bytes": 113355,
+      "mtime": "2026-12-22T11:48:28.020Z"
+    },
+    "packageJson": {
+      "path": "package.json",
+      "exists": true,
+      "sha256": "600395272ad417f0605be71e4a7785bc9e945f3862c11155a7060d56c52a6f2c",
+      "bytes": 10888,
+      "mtime": "2026-12-21T07:01:46.445Z"
+    },
+    "checkE2eScript": {
+      "path": "scripts/check-e2e.mjs",
+      "exists": true,
+      "sha256": "0a3af431f5129b3bc94ca9373b77b9abb5169d508a64870f74a60dd82dcc04b9",
+      "bytes": 3436,
+      "mtime": "2026-12-20T01:08:22.075Z"
+    },
+    "validator": {
+      "path": "scripts/validate-c-gate.mjs",
+      "exists": true,
+      "sha256": "62634eb10bdcaaa3d320e4ea7e35acb7a9a75d67ca8f7ab1cfd0f1198134d594",
+      "bytes": 95807,
+      "mtime": "2026-12-21T07:39:09.613Z"
+    },
+    "evidence": {
+      "cSliceE2e": {
+        "path": "evidence/c-slice-e2e.json",
+        "sha256": "8777fef8f76e54ff9cb045b2118506694c67ebe9ce81f1532ed246b9fb74c767",
+        "bytes": 59026,
+        "generatedAt": "2026-12-22T11:50:57.096Z"
+      },
+      "cMapIntegration": {
+        "path": "evidence/c-map-keybinds-integration.json",
+        "sha256": "094deec8d03bda5f624675440fcc3f93383d693e77aa51c39ece2d4d215fcf99",
+        "bytes": 13978,
+        "generatedAt": "2026-12-22T11:55:18.677Z"
+      },
+      "cNpcWire": {
+        "path": "evidence/c-npc-wire.json",
+        "sha256": "10f47776c372527c18d6a62ad05430c4fdb18f34a3e296dfa9ce904228ff89c9",
+        "bytes": 8768,
+        "generatedAt": "2026-12-20T01:02:14.171Z"
+      },
+      "b1Gate": {
+        "path": "evidence/b1-gate-report.json",
+        "sha256": "6e7e5abc471e5b11073919a9d578abe0f6de34a500f148dc771eede2a9ea0f68",
+        "bytes": 52838,
+        "generatedAt": "2026-12-22T11:53:22.570Z"
+      },
+      "b1Ledger": {
+        "path": "evidence/b1-arc-reparam.json",
+        "sha256": "a3934a815d70e6661cad066221b9c3c2c2ce1fa8bed6ca720f042be073abe5cf",
+        "bytes": 139505,
+        "generatedAt": "2026-12-22T11:30:09.308Z"
+      },
+      "b6Gate": {
+        "path": "evidence/b6-b-gate-report.json",
+        "sha256": "6fe3a625af0d0751ba0e10f10d241ea75d9b1f0f9acb4c85ecf664a81189c7d4",
+        "bytes": 66383,
+        "generatedAt": "2026-12-22T11:54:35.492Z"
+      },
+      "b6Budget": {
+        "path": "evidence/b6-budget-report.json",
+        "sha256": "560368760269b390c506ef1d8e96d3aab5e6cc6daf361f79028e24bf125488f6",
+        "bytes": 7833,
+        "generatedAt": "2026-12-22T11:54:35.466Z"
+      },
+      "cameraSweep": {
+        "path": "evidence/b6-camera-collision.json",
+        "sha256": "d36d42ea922614cdff51bae1879e7496ee02c47e38240ace41f0f47b79874749",
+        "bytes": 8565,
+        "generatedAt": "2026-12-22T11:53:31.515Z"
+      },
+      "cameraE2e": {
+        "path": "evidence/b6-camera-e2e.json",
+        "sha256": "d060f7e0c41224c7effb8feb22dcf9d87b49a2abff11b336b923402bf6b926e6",
+        "bytes": 8077,
+        "generatedAt": "2026-12-22T11:50:00.881Z"
+      },
+      "b4NpcE2e": {
+        "path": "evidence/b4-npc-e2e.json",
+        "sha256": "40b5bf5fe0db4bcde6ea5cf8fb318ec5e394110e7e8eb465152f7ab71d4da18a",
+        "bytes": 58702,
+        "generatedAt": "2026-12-22T11:50:15.560Z"
+      }
+    },
+    "latestIntegration": {
+      "path": "evidence/c-map-keybinds-integration.json",
+      "sha256": "094deec8d03bda5f624675440fcc3f93383d693e77aa51c39ece2d4d215fcf99",
+      "generatedAt": "2026-12-22T11:55:18.677Z",
+      "appTsSha256": "b1f8af930114bc6b3b0331a4595c7a669e8ef93a1cee0256f0c82fe303924f76",
+      "ok": true
+    },
+    "ownerWaiver": {
+      "path": "docs/gates/C-owner-waiver-2026-12-20.md",
+      "sha256": "1d15590d30f4711f37b41b4a59d4b969af123f3056c49f3c14c2ad95344a798f",
+      "bytes": 10015,
+      "present": true,
+      "valid": true
+    }
+  },
+  "exitCriteria": [
+    {
+      "id": "C-EXIT-1",
+      "clause": "未参与开发的人可在 20 分钟试玩中认出泰山 / 红门街市并愿意再走",
+      "status": "NOT_DONE",
+      "shortEvidence": "全仓无 C 阶段 20 分钟新人试玩记录（docs/reviews 仅 b1-bypass-review.md）",
+      "detail": "未找到 C 阶段 20 分钟新人试玩记录：docs/reviews 只有 docs/reviews/b1-bypass-review.md；无参与者、时长、原话、问题清单、意愿记录。",
+      "gaps": [
+        "≥1 名未参与开发者 20 分钟试玩（建议 3+）",
+        "认出泰山 / 红门街市与「愿意再走」的记录",
+        "卡点原话 / 问题清单 → docs/reviews/C-playtest.md 或 C gate 报告"
+      ],
+      "evidence": [
+        "docs/development-plan.md:148",
+        "docs/reviews/"
+      ],
+      "data": {
+        "reviewFiles": [
+          "docs/reviews/b1-bypass-review.md"
+        ],
+        "playtestRecords": []
+      },
+      "waived": true,
+      "literalStatus": "NOT_DONE",
+      "waiverId": "C-OWNER-WAIVER-2026-12-20",
+      "waiverDisposition": "waived-for-C-gate"
+    },
+    {
+      "id": "C-EXIT-2",
+      "clause": "无软锁",
+      "status": "PASS",
+      "shortEvidence": "c:slice:e2e 309/309 PASS，consoleErrors 0 / pageErrors 0；5 条软锁相关退出/恢复检查 PASS；B6 全路线连续往返 535693 tick，0 fall / 0 stuck",
+      "detail": "c:slice:e2e 309/309 PASS；consoleErrors 0 / pageErrors 0；软锁相关检查 8/8 PASS（dialogue.leaveCloses、pause.escResumes、pause.resumeReacquiresPointerLock、photo.escExitsToPlaying、extend.shopEscKeepsPlaying、errors.*）；B6 全路线连续往返 535693 tick，fallRespawns 0 / stuck false / teleports 0（绑 world 4997064cd74b8e0d）。",
+      "gaps": [
+        "无真人 20 分钟试玩与对抗性 fuzz",
+        "dialogue.cancel 仅单测；浏览器 e2e 只测正常离开",
+        "对话结束需点一下画面重新取得 pointer lock（有提示，非软锁）"
+      ],
+      "evidence": [
+        "evidence/c-slice-e2e.json",
+        "evidence/b-full-route-walk-extras.json",
+        "tests/c-slice-e2e.mjs"
+      ],
+      "data": {
+        "e2ePass": 309,
+        "e2eTotal": 309,
+        "softlock": [
+          {
+            "id": "dialogue.leaveCloses",
+            "ok": true
+          },
+          {
+            "id": "pause.escResumes",
+            "ok": true
+          },
+          {
+            "id": "pause.resumeReacquiresPointerLock",
+            "ok": true
+          },
+          {
+            "id": "photo.escExitsToPlaying",
+            "ok": true
+          },
+          {
+            "id": "extend.shopEscKeepsPlaying",
+            "ok": true
+          },
+          {
+            "id": "errors.console",
+            "ok": true
+          },
+          {
+            "id": "errors.page",
+            "ok": true
+          },
+          {
+            "id": "errors.api",
+            "ok": true
+          }
+        ],
+        "roundTripTicks": 535693,
+        "fallRespawns": 0,
+        "stuck": false,
+        "teleports": 0
+      }
+    },
+    {
+      "id": "C-EXIT-3a",
+      "clause": "门洞问题 0",
+      "status": "NOT_DONE",
+      "shortEvidence": "4/20 source portal objects audited（4 街段门户有 clearanceS 双向走通）；16 unaudited（含红门宫 3 侧门 Portal_WestCourtGate / Portal_EastCourtGate / Portal_YuanjunHall）；「旧模型不穿模」无专项断言",
+      "detail": "portal coverage: 4/20 source portal objects audited；16 unaudited（含 C 切片红门宫侧门 Portal_WestCourtGate / Portal_EastCourtGate / Portal_YuanjunHall 等）；portalCoverageGateStatus=NOT_DONE。4 个 audited 街段门户：hongmen-arch、kongzi-denglinchu-fang、tianjie-fang、yitianmen-fang。",
+      "gaps": [
+        "16/20 未审，含 C 切片红门宫 3 侧门（Portal_WestCourtGate / Portal_EastCourtGate / Portal_YuanjunHall）",
+        "「旧模型不穿模」无专项穿模 / 接缝审计或同机位对照",
+        "B 门 exit.portals 的 owner waiver 不是 C 门验收"
+      ],
+      "evidence": [
+        "world-src/route-audit/portals-coverage.json",
+        "docs/gates/B6.md"
+      ],
+      "data": {
+        "sourcePortalObjects": 20,
+        "auditedStreetPortalObjects": 4,
+        "unauditedSourcePortalObjects": 16,
+        "auditedStreetPortalIds": [
+          "hongmen-arch",
+          "kongzi-denglinchu-fang",
+          "tianjie-fang",
+          "yitianmen-fang"
+        ],
+        "portalCoverageGateStatus": "NOT_DONE"
+      },
+      "waived": true,
+      "literalStatus": "NOT_DONE",
+      "waiverId": "C-OWNER-WAIVER-2026-12-20",
+      "waiverDisposition": "waived-for-C-gate"
+    },
+    {
+      "id": "C-EXIT-3b",
+      "clause": "台阶问题 0",
+      "status": "PASS",
+      "shortEvidence": "B6 exit.stairs PASS；3/3 段楼梯双向走过；6249/1,633 级保留；B1 stairs.qa PASS；B2 Q-07 riseMax 0.18 ≤0.2，runMin 0.32 ≥0.3",
+      "detail": "man-shibapan rows f/r 6463/5874 steps 393 rise 0.175; bujinbuman-shibapan rows f/r 7844/6749 steps 767 rise 0.13; jin-shibapan rows f/r 4985/3972 steps 473 rise 0.155; w23-u04 rows f/r 858/740 steps 61 rise 0.18; w23-u05 rows f/r 3868/3385 steps 276 rise 0.17; w23-u06 rows f/r 2886/2521 steps 208 rise 0.17; w23-u07 rows f/r 10456/9149 steps 748 rise 0.17; w23-u09 rows f/r 13322/11466 steps 978 rise 0.173; w23-u11 rows f/r 4206/3510 steps 287 rise 0.2; w23-u12 rows f/r 7519/6277 steps 514 rise 0.2; w23-u13 rows f/r 8802/7353 steps 601 rise 0.2; w23-u14 rows f/r 3996/3343 steps 272 rise 0.199; w23-u16 rows f/r 4235/3955 steps 324 rise 0.121; w23-u18 rows f/r 1256/1167 steps 96 rise 0.126; w23-u19 rows f/r 3502/3078 steps 251 rise 0.168; steps 6249 (W23 15 sections / 6249; raw 1633 retained), lost 0, partial 0 (B1 stairs.qa PASS); B2 Q-07 riseMax 0.18 m <= 0.2, runMin 0.32 m >= 0.3: pass=true B1 stairs.qa=PASS; B2 Q-07 pass=true.",
+      "gaps": [
+        "waiver-aware 口径：B2 literalPass=false；Q-09 literal 89/89；Q-05 ground self-local hits 79；D-04 stairs collision 1.4323× 预算（waived）",
+        "B 门 waiver 不是 C 门验收"
+      ],
+      "evidence": [
+        "evidence/b6-b-gate-report.json",
+        "evidence/b1-gate-report.json",
+        "evidence/b2-collider-qa-canonical.json"
+      ],
+      "data": {
+        "stairsStatus": "PASS",
+        "steps": 6249,
+        "q07Pass": true,
+        "q07StepRiseMaxM": 0.18,
+        "q07StepRunMinM": 0.32
+      }
+    },
+    {
+      "id": "C-EXIT-3c",
+      "clause": "栏杆问题 0",
+      "status": "PASS",
+      "shortEvidence": "B6 exit.rails PASS：B2 Q-09 stairsRail push pass（横向 0.172 m ≤ 0.5）；Q-08 truth table；streetSolid push pass",
+      "detail": "Q-09 stairsRail push pass=true: lateral displacement 0.172 m <= 0.5; rail inner face |lat| 2.415 m; grounded 120/120; streetSolid push pass=true; Q-08 truth table player/rail pass=true (B2 Q-08 pass=true) B2 Q-08 pass=true; Q-09 pass=true.",
+      "gaps": [
+        "同 3b 的 waiver 口径（B2 literalPass=false；Q-05 hits 79）",
+        "B 门 waiver 不是 C 门验收"
+      ],
+      "evidence": [
+        "evidence/b6-b-gate-report.json",
+        "evidence/b2-collider-qa-canonical.json"
+      ],
+      "data": {
+        "railsStatus": "PASS",
+        "railPushPass": true,
+        "lateralDisplacementM": 0.172,
+        "q08Pass": true
+      }
+    },
+    {
+      "id": "C-EXIT-3d",
+      "clause": "镜头问题 0",
+      "status": "PASS",
+      "shortEvidence": "b6-camera-collision：68700 poses / 26718 blocked / violations 0 / squeezed 9；b6-camera-e2e 11/11，24 样本 288 poses，violations 0",
+      "detail": "camera collision: 68700 poses / 26718 blocked / violations 0 / squeezed 9 / reverseRayHits 0；camera e2e: 11/11, 24 samples, 288 poses, violations 0；world binding 当前 4997064cd74b8e0d；b6 exit.camera=PASS。",
+      "gaps": [
+        "只覆盖 collider-proxy 阻挡层；单射线 + 0.22 m 碰撞半径",
+        "离线是采样不是连续证书；不覆盖纯视觉几何 / 近平面裁剪"
+      ],
+      "evidence": [
+        "evidence/b6-camera-collision.json",
+        "evidence/b6-camera-e2e.json"
+      ],
+      "data": {
+        "poses": 68700,
+        "blocked": 26718,
+        "violations": 0,
+        "e2ePass": 11,
+        "e2eTotal": 11,
+        "e2ePoses": 288,
+        "bindingOk": true
+      }
+    },
+    {
+      "id": "C-EXIT-4",
+      "clause": "目标中端机 1080p 标准档 60 fps、p95 ≤16.7 ms",
+      "status": "NOT_DONE",
+      "shortEvidence": "无目标中端机 1080p / 60 fps / p95 ≤16.7 ms 测量；b6-budget-report.status = baseline-only-target-midrange-not-measured；B6 exit.midrange = NOT_DONE",
+      "detail": "没有目标中端机 1080p / 60 fps / p95 ≤16.7 ms 的测量。b6-budget-report.status=baseline-only-target-midrange-not-measured（basis 明写 NOT a target midrange device measurement）。仅有 dev host（Intel Core Ultra X7 358H / 16 逻辑核 / 31.5 GB / headless Chromium，1440×900 非 1080p）数字：street/standard: 113.28 fps, p95 8.5 ms, droppedTicks 3; street/high: 109.22 fps, p95 8.5 ms, droppedTicks 21; stairs/standard: 105.9 fps, p95 8.5 ms, droppedTicks 12; stairs/high: 110.16 fps, p95 8.5 ms, droppedTicks 6。B 门 waiver 不改变 literal NOT_DONE，也不是 C 门验收。",
+      "gaps": [
+        "目标中端机 1080p 标准档 60 fps、p95 ≤16.7 ms 实测缺失",
+        "现有数字只是 dev host / headless Chromium / 1440×900 的 baseline candidate，不是目标机验收"
+      ],
+      "evidence": [
+        "evidence/b6-budget-report.json",
+        "test-results/p0-matrix-a-check.json"
+      ],
+      "data": {
+        "budgetStatus": "baseline-only-target-midrange-not-measured",
+        "exitStatus": "NOT_DONE",
+        "devHost": "street/standard: 113.28 fps, p95 8.5 ms, droppedTicks 3; street/high: 109.22 fps, p95 8.5 ms, droppedTicks 21; stairs/standard: 105.9 fps, p95 8.5 ms, droppedTicks 12; stairs/high: 110.16 fps, p95 8.5 ms, droppedTicks 6"
+      },
+      "waived": true,
+      "literalStatus": "NOT_DONE",
+      "waiverId": "C-OWNER-WAIVER-2026-12-20",
+      "waiverDisposition": "waived-for-C-gate"
+    },
+    {
+      "id": "C-EXIT-5",
+      "clause": "首包 / 首可操作时间 / 流式卡顿达标",
+      "status": "NOT_DONE",
+      "shortEvidence": "无 C 构建 network trace / cold+warm 首可操作 / 50 Mbps / p99 ≤50 ms / 每 10 分钟 >33 ms 卡顿 0 / 内存测量；b6-budget-report.gaps 明写 first playable set / transfer / memory budgets not measured",
+      "detail": "无 C 构建的 network/timing 测量：firstPlayable 候选证据文件 0 个；b6-budget-report.gaps 明写 first playable set / transfer / memory budgets not measured；无 network trace、无 cold/warm 首可操作、无 50 Mbps 限速、无 p99 ≤50 ms、无「每 10 分钟 >33 ms 卡顿 0」、无内存数字。b6-budget-report.streaming 只有 end-state counters（stalls 0）— 不是时延测量。旧 P0 数字不适用于当前 C 构建。",
+      "gaps": [
+        "目标：冷启动 ≤10 s、热缓存 ≤3 s（50 Mbps）",
+        "首包压缩字节 ≤15–20 MB；初始 JS ≤2–3 MB gzip",
+        "流式 p99 ≤50 ms；每 10 分钟 >33 ms 卡顿 0；内存标准档 ≤1.5–2 GB / 高画质 ≤2.5–3 GB"
+      ],
+      "evidence": [
+        "evidence/b6-budget-report.json"
+      ],
+      "data": {
+        "candidateFiles": [],
+        "budgetGaps": [
+          "target midrange device walk not measured (literal B gate exit clause NOT_DONE; waived for the B gate only by B6-OWNER-WAIVER-2026-12-20 — still not a target-device measurement)",
+          "target-device frame pacing (1080p 60 fps, p95 <= 16.7 ms) not measured; probe endState.perf is headless and not an acceptance",
+          "first playable set / transfer / memory budgets not measured in B6",
+          "B2 stairs collision is 1.4323x over its contract budget (D-04 waiver, NOT a budget PASS)",
+          "B1 G4 visual 13-col disclosure: 6 high / 1 zone at cross-leg shoulder overlap (walkable band 0 flagged)"
+        ]
+      },
+      "waived": true,
+      "literalStatus": "NOT_DONE",
+      "waiverId": "C-OWNER-WAIVER-2026-12-20",
+      "waiverDisposition": "waived-for-C-gate"
+    },
+    {
+      "id": "C-EXIT-6",
+      "clause": "存档继续正确",
+      "status": "PASS",
+      "shortEvidence": "c:slice:e2e 的 23 条 reload 检查全 PASS（reload.* + extend.reload.* + npc.reload.*）：位置 / 印章 / 不重复发奖 / 时间天气 / 钱包 / 商店库存 / NPC 日程 / HUD 等",
+      "detail": "c:slice:e2e 的 23 条 reload 检查 23/23 PASS：reload.ready、reload.gameplayRestored、reload.stampsRestored、reload.inventoryNoDoubleAward、reload.playerPositionRestored、reload.startsOnTitle、extend.reload.timeWeatherRestored、extend.reload.runtimeResynced、extend.reload.npcScheduleRestored、extend.reload.walletRestored、extend.reload.purchasesRestored、extend.reload.inventoryRestored、extend.reload.shopStockRestored、reload.trackerShowsCompleted、extend.reload.trackerHasMarketQuest、extend.reload.timeHudVisible、extend.reload.walletHudText、extend.reload.npcHudRestored、extend.reload.clockTicksAgain、reload.journalStillComplete、npc.reload.ready、npc.reload.restored、npc.reload.hudShowsRestoredActivity。位置 s 1807.60→1807.60；3 任务 completed；2/2 印章；inventory 不重复发奖；timeWeather 恢复；wallet coin 17 / token 1；purchases / shop stock / tracker / journal / HUD / clock 继续走；NPC 日程恢复。",
+      "gaps": [
+        "只有 localStorage 单槽 shuyou-ts.save.v1；无 IndexedDB / 备份 / 导出导入 / 跨版本迁移",
+        "旧 v1 档只恢复 flags / stamps / inventory / quests 四字段（C-slice-integration.md:215）"
+      ],
+      "evidence": [
+        "evidence/c-slice-e2e.json",
+        "tests/c-slice-e2e.mjs"
+      ],
+      "data": {
+        "total": 23,
+        "pass": 23,
+        "ids": [
+          "reload.ready",
+          "reload.gameplayRestored",
+          "reload.stampsRestored",
+          "reload.inventoryNoDoubleAward",
+          "reload.playerPositionRestored",
+          "reload.startsOnTitle",
+          "extend.reload.timeWeatherRestored",
+          "extend.reload.runtimeResynced",
+          "extend.reload.npcScheduleRestored",
+          "extend.reload.walletRestored",
+          "extend.reload.purchasesRestored",
+          "extend.reload.inventoryRestored",
+          "extend.reload.shopStockRestored",
+          "reload.trackerShowsCompleted",
+          "extend.reload.trackerHasMarketQuest",
+          "extend.reload.timeHudVisible",
+          "extend.reload.walletHudText",
+          "extend.reload.npcHudRestored",
+          "extend.reload.clockTicksAgain",
+          "reload.journalStillComplete",
+          "npc.reload.ready",
+          "npc.reload.restored",
+          "npc.reload.hudShowsRestoredActivity"
+        ]
+      }
+    },
+    {
+      "id": "C-EXIT-7",
+      "clause": "所有已完成功能均有自动化或人工验收记录",
+      "status": "NOT_DONE",
+      "shortEvidence": "本轮已补：c:slice:e2e 已接入 check:e2e、validate-c-gate.mjs + npm run c:gate / c:gate:report、C-status / C-qa-status 自动汇总、task-73 map/keybind 增量（e2e +36 / 单测 +17）。仍缺：人工验收 / 试玩、C QA 矩阵重跑、C 截图基线、e2e snapshot hash 绑定。",
+      "detail": "本轮已补：c:slice:e2e 已接入 check:e2e、validate-c-gate.mjs + npm run c:gate / c:gate:report、C-status / C-qa-status 自动汇总、task-73 map/keybind 增量（e2e +36 / 单测 +17）；最新 c-slice 日志 309/309。仍缺：人工验收 / 试玩记录（含 C-EXIT-1）：0 条；C QA 矩阵：限速 / WebKit / 弱算力未在当前 C 快照重跑（p1-webkit / p1-cpu-throttle 仍是 2026-12-19T06:49Z 旧证据；当前 4 象限 smoke 4/4 但 throttle=null）；C 截图基线：未建（baselines/ 只有 a/；19 张 C evidence 截图未进 baseline、无自动 diff）；c-slice-e2e.json 未内嵌 app / world / test hash 绑定（仅有 generatedAt）；音频无听感验收记录。",
+      "gaps": [
+        "人工验收 / 试玩记录（含 C-EXIT-1）：0 条",
+        "C QA 矩阵：限速 / WebKit / 弱算力未在当前 C 快照重跑（p1-webkit / p1-cpu-throttle 仍是 2026-12-19T06:49Z 旧证据；当前 4 象限 smoke 4/4 但 throttle=null）",
+        "C 截图基线：未建（baselines/ 只有 a/；19 张 C evidence 截图未进 baseline、无自动 diff）",
+        "c-slice-e2e.json 未内嵌 app / world / test hash 绑定（仅有 generatedAt）",
+        "音频无听感验收记录"
+      ],
+      "evidence": [
+        "evidence/c-slice-e2e.json",
+        "scripts/check-e2e.mjs",
+        "package.json",
+        "scripts/validate-c-gate.mjs"
+      ],
+      "data": {
+        "fixedThisRound": [
+          "c:slice:e2e 已接入 check:e2e",
+          "validate-c-gate.mjs + npm run c:gate / c:gate:report",
+          "C-status / C-qa-status 自动汇总",
+          "task-73 map/keybind 增量（e2e +36 / 单测 +17）"
+        ],
+        "remaining": [
+          "人工验收 / 试玩记录（含 C-EXIT-1）：0 条",
+          "C QA 矩阵：限速 / WebKit / 弱算力未在当前 C 快照重跑（p1-webkit / p1-cpu-throttle 仍是 2026-12-19T06:49Z 旧证据；当前 4 象限 smoke 4/4 但 throttle=null）",
+          "C 截图基线：未建（baselines/ 只有 a/；19 张 C evidence 截图未进 baseline、无自动 diff）",
+          "c-slice-e2e.json 未内嵌 app / world / test hash 绑定（仅有 generatedAt）",
+          "音频无听感验收记录"
+        ],
+        "qaMatrixCurrent": false,
+        "cBaselineExists": false,
+        "e2eBinding": false,
+        "playtestRecords": 0
+      },
+      "waived": true,
+      "literalStatus": "NOT_DONE",
+      "waiverId": "C-OWNER-WAIVER-2026-12-20",
+      "waiverDisposition": "waived-for-C-gate"
+    }
+  ],
+  "evidenceHealth": [
+    {
+      "id": "ev.cslice.result",
+      "status": "PASS",
+      "detail": "c-slice-e2e.json: ok=true; 309/309 PASS, fail 0; consoleErrors 0, pageErrors 0; generatedAt 2026-12-22T11:50:57.096Z; sha256 8777fef8f76e54ff",
+      "evidence": [
+        "evidence/c-slice-e2e.json",
+        "tests/c-slice-e2e.mjs"
+      ]
+    },
+    {
+      "id": "ev.cslice.log",
+      "status": "PASS",
+      "detail": "最新 c-slice 日志 evidence/c-slice-e2e.log: PASS 309/309 checks; 其它日志 evidence/c-npc-c-slice-e2e.log 309/309; log mtime 2026-12-22T11:50:57.491Z ≥ json generatedAt",
+      "evidence": [
+        "evidence/c-slice-e2e.log",
+        "evidence/c-npc-c-slice-e2e.log"
+      ]
+    },
+    {
+      "id": "ev.cslice.freshness",
+      "status": "PASS",
+      "detail": "c-slice-e2e generatedAt 2026-12-22T11:50:57.096Z >= 最新输入 mtime 2026-12-22T11:48:28.020Z (tests/c-slice-e2e.mjs)",
+      "evidence": [
+        "evidence/c-slice-e2e.json",
+        "src/game/app.ts",
+        "tests/c-slice-e2e.mjs"
+      ]
+    },
+    {
+      "id": "ev.cslice.binding",
+      "status": "WARN",
+      "detail": "c-slice-e2e.json 无 binding/snapshot 字段（只有 generatedAt/base）— 时间序 + task-73 c-map-keybinds-integration 的 app/test sha 绑定佐证 (cmapOk=true)；建议 e2e 报告内嵌 app/world/test sha256（C-EXIT-7 剩余项）",
+      "evidence": [
+        "evidence/c-slice-e2e.json"
+      ]
+    },
+    {
+      "id": "ev.cnpcwire.codeHashes",
+      "status": "WARN",
+      "detail": "task-70 历史快照: c-npc-wire.json code inputs 1/7 hash 匹配当前; mismatch: src/ui/gameplayController.ts, src/game/app.ts, src/ui/gameplayUi.ts, src/core/saveService.ts, tests/unit/npcScheduleWire.test.mjs, tests/c-slice-e2e.mjs → 已由 task-73 c-map-keybinds-integration 最新快照覆盖（ev.latestsnapshot.cmap）；c-npc-wire.json 未重写，不作为当前绑定; 非代码时点文件 stale 2（package.json, README.md）; evidence 时点输出 stale 6（evidence/c-slice-e2e.json, evidence/c-npc-c-slice-e2e.log, evidence/c-npc-unit.log, evidence/c-npc-check-e2e.log, evidence/b1-arc-reparam.json, evidence/b1-gate-report.json；task-71/73 重跑刷新，属时点记录）",
+      "evidence": [
+        "evidence/c-npc-wire.json"
+      ]
+    },
+    {
+      "id": "ev.b1gate.snapshot",
+      "status": "PASS",
+      "detail": "b1 gate PASS 29/29 PASS; snapshot 13/13 当前; ledger.inputs.final.appTsSha256 b1f8af930114 == app.ts; world 4997064cd74b8e0d",
+      "evidence": [
+        "evidence/b1-gate-report.json",
+        "evidence/b1-arc-reparam.json",
+        "src/game/app.ts"
+      ]
+    },
+    {
+      "id": "ev.latestsnapshot.cmap",
+      "status": "PASS",
+      "detail": "c-map-keybinds-integration.json (task-73): appTsSha256 b1f8af930114 == app.ts; files 11/11 + evidence 22/22 当前; unit 1138/1146 == log 1138/1146; e2e 309/309 == 309/309; b1 PASS 29/29 report/ledger sha 当前; generatedAt 2026-12-22T11:55:18.677Z",
+      "evidence": [
+        "evidence/c-map-keybinds-integration.json",
+        "src/game/app.ts",
+        "evidence/b1-gate-report.json",
+        "evidence/b1-arc-reparam.json",
+        "evidence/c-slice-e2e.json"
+      ]
+    },
+    {
+      "id": "ev.animation.state",
+      "status": "WARN",
+      "detail": "task-74 animationState: src/game/animationState.ts + tests/unit/animationState.test.mjs present=true; standalone 87/87 (c-gate-animation-state-unit.log); in test:unit=true → npm run test:unit 1146 不含它; 未接 app；docs/plans/C-animation-state.md",
+      "evidence": [
+        "evidence/c-gate-animation-state-unit.log",
+        "src/game/animationState.ts",
+        "tests/unit/animationState.test.mjs"
+      ]
+    },
+    {
+      "id": "ev.b6gate.snapshot",
+      "status": "PASS",
+      "detail": "b6-b-gate-report: PASS (literal NOT_PASS); 33 checks = 24 PASS / 5 NOT_DONE waived / 4 ADVISORY; snapshot 12/12 当前; waived: exit.portals, exit.bridges, exit.midrange, scope.b3, scope.b4; generatedAt 2026-12-22T11:54:35.492Z",
+      "evidence": [
+        "evidence/b6-b-gate-report.json"
+      ]
+    },
+    {
+      "id": "ev.b6budget",
+      "status": "WARN",
+      "detail": "b6-budget-report.status=baseline-only-target-midrange-not-measured; gaps 5 条: target midrange device walk not measured (literal B gate exit clause NOT_DONE; waived for the B gate only by B6-OWNER-WAIVER-2026-12-20 — still not a target-device measurement) | target-device frame pacing (1080p 60 fps, p95 <= 16.7 ms) not measured; probe endState.perf is headless and not an acceptance | first playable set / transfer / memory budgets not measured in B6 | B2 stairs collision is 1.4323x over its contract budget (D-04 waiver, NOT a budget PASS) | B1 G4 visual 13-col disclosure: 6 high / 1 zone at cross-leg shoulder overlap (walkable band 0 flagged)",
+      "evidence": [
+        "evidence/b6-budget-report.json"
+      ]
+    },
+    {
+      "id": "ev.camera.binding",
+      "status": "PASS",
+      "detail": "camera collision 68700 poses / 26718 blocked / 0 violations / squeezed 9; e2e 11/11 (24 samples, 288 poses, 0 violations); world binding 当前 4997064cd74b8e0d",
+      "evidence": [
+        "evidence/b6-camera-collision.json",
+        "evidence/b6-camera-e2e.json"
+      ]
+    },
+    {
+      "id": "ev.b4npc.binding",
+      "status": "PASS",
+      "detail": "b4-npc-e2e 34/34; binding.appTsSha256 b1f8af930114 == app.ts; worldContentHash 4997064cd74b8e0d",
+      "evidence": [
+        "evidence/b4-npc-e2e.json",
+        "src/game/app.ts"
+      ]
+    },
+    {
+      "id": "ev.unit.log",
+      "status": "PASS",
+      "detail": "c-npc-unit.log: tests 1146 / pass 1138 / fail 0; test:unit 含 npcScheduleWire + npcSchedule + cMapKeybinds: true; log mtime 2026-12-22T11:55:17.019Z >= 最新 src mtime",
+      "evidence": [
+        "evidence/c-npc-unit.log",
+        "package.json"
+      ]
+    },
+    {
+      "id": "ev.typecheck.log",
+      "status": "WARN",
+      "detail": "typecheck 日志 evidence/c-npc-typecheck.log: 0 B; mtime 2026-12-21T07:27:04.196Z; c-npc-wire.typecheck.exit=0",
+      "evidence": [
+        "evidence/c-npc-typecheck.log"
+      ]
+    },
+    {
+      "id": "ev.checke2e.log",
+      "status": "PASS",
+      "detail": "最新 check:e2e 日志 evidence/c-gate-check-e2e.log: CHECK-E2E: PASS=true, B6 CAMERA E2E: PASS=true, B4 NPC E2E: PASS=true, C-SLICE-E2E: PASS=true (309/309); smoke 4/4 (p0-matrix-a-check.json 2026-12-22T11:49:18.748Z); log mtime 2026-12-22T11:50:57.491Z",
+      "evidence": [
+        "evidence/c-gate-check-e2e.log",
+        "test-results/p0-matrix-a-check.json",
+        "evidence/c-slice-e2e.json"
+      ]
+    },
+    {
+      "id": "ev.wiring",
+      "status": "PASS",
+      "detail": "check:e2e -> tests/c-slice-e2e.mjs: true (after b4 npc: true); package c:slice:e2e=\"node tests/c-slice-e2e.mjs\"; c:gate=\"node scripts/validate-c-gate.mjs\"; c:gate:report=\"node scripts/validate-c-gate.mjs --report evidence/c-gate-report.json --write-docs\"",
+      "evidence": [
+        "scripts/check-e2e.mjs",
+        "package.json"
+      ]
+    },
+    {
+      "id": "ev.qa.matrix",
+      "status": "WARN",
+      "detail": "C QA 矩阵未重跑: 当前 4 象限 smoke 4/4（p0-matrix-a-check.json 2026-12-22T11:49:18.748Z）; throttle=null; p1-webkit 2026-12-19T06:49:20.180Z, p1-cpu-throttle 2026-12-19T06:49:55.830Z 仍是 A 阶段旧证据 (< c-slice-e2e generatedAt)",
+      "evidence": [
+        "test-results/p0-matrix-a-check.json",
+        "evidence/p1-webkit.json",
+        "evidence/p1-cpu-throttle.json"
+      ]
+    },
+    {
+      "id": "ev.qa.baseline",
+      "status": "WARN",
+      "detail": "baselines/ 只有 a/（A 阶段 12 张人工基线）; evidence/c-*.png 19 张未进 baseline; 无自动 diff",
+      "evidence": [
+        "test-results/p0-matrix-a-check.json"
+      ]
+    },
+    {
+      "id": "ev.qa.playtest",
+      "status": "WARN",
+      "detail": "未找到 C 阶段 20 分钟新人试玩记录; docs/reviews 现有: docs/reviews/b1-bypass-review.md",
+      "evidence": [
+        "docs/reviews/"
+      ]
+    },
+    {
+      "id": "waiver.ownerScope",
+      "status": "PASS",
+      "detail": "owner quote verified verbatim (2026-12-20); 5/5 declared criteria waived: C-EXIT-1, C-EXIT-3a, C-EXIT-4, C-EXIT-5, C-EXIT-7; literal statuses retained NOT_DONE; 6 caveats recorded; doc sha256 1d15590d30f4711f…; manifest c-owner-waiver-1; scope-limited: literalVerdict NOT_PASS",
+      "evidence": [
+        "docs/gates/C-owner-waiver-2026-12-20.md"
+      ],
+      "data": {
+        "waiverId": "C-OWNER-WAIVER-2026-12-20",
+        "schemaVersion": "c-owner-waiver-1",
+        "path": "docs/gates/C-owner-waiver-2026-12-20.md",
+        "docSha256": "1d15590d30f4711f37b41b4a59d4b969af123f3056c49f3c14c2ad95344a798f",
+        "bytes": 10015,
+        "present": true,
+        "valid": true,
+        "appliedTo": [
+          "C-EXIT-1",
+          "C-EXIT-3a",
+          "C-EXIT-4",
+          "C-EXIT-5",
+          "C-EXIT-7"
+        ],
+        "notNeeded": [],
+        "problems": [],
+        "approvedOn": "2026-12-20",
+        "timezone": "Asia/Shanghai",
+        "recordedBy": "c-gate-automation",
+        "ownerQuote": "允许进入 D",
+        "blockerIds": [
+          "C-EXIT-1",
+          "C-EXIT-3a",
+          "C-EXIT-4",
+          "C-EXIT-5",
+          "C-EXIT-7"
+        ],
+        "caveats": [
+          "literal PASS is NOT claimed: the 5 waived criteria keep status NOT_DONE; literalVerdict stays NOT_PASS; literalExitCriteriaMet stays false",
+          "no data, count, evidence or threshold is deleted or relaxed (4/20 portals, 16/20 unaudited, 375 Q-05 hits, Q-09 literal 13/90, D-04 1.4323x over budget, 66012 camera poses all retained)",
+          "task-72 does not touch B1/B gate logic (B1 29/29 PASS; B6 waiver-aware PASS / literal NOT_PASS); task-73 later only re-bound appTsSha256 and refreshed the B6 snapshot; all PASS caveats retained",
+          "waiver covers exactly these 5 exit criterion ids; any FAIL/NOT_DONE outside this list, or an absent/invalid/out-of-scope waiver manifest, remains a C gate blocker",
+          "owner quote '允许进入 D' authorizes entering stage D via this scope-limited waiver; not claimed: literal C gate PASS, 20-minute playtest, target-midrange 60 fps/p95, first packet/first operable budgets, 20/20 portal audit, full stage-C scope",
+          "waived items remain carry-forward debt for D / final acceptance; owner may revoke, after which the C gate returns literal NOT_PASS (--no-waiver reproduces the literal verdict, exit 1)"
+        ],
+        "scope": "C gate (stage C exit) verdict only: waiver-aware PASS; literal NOT_DONE blockers remain waived; owner authorizes entering D; NOT a literal PASS",
+        "relayedBy": "lead",
+        "task": "task-72",
+        "noWaiver": false
+      }
+    }
+  ],
+  "healthSummary": {
+    "total": 20,
+    "pass": 12,
+    "warn": 8,
+    "fail": 0
+  },
+  "wiring": {
+    "cSliceScript": "node tests/c-slice-e2e.mjs",
+    "cGateScript": "node scripts/validate-c-gate.mjs",
+    "cGateReportScript": "node scripts/validate-c-gate.mjs --report evidence/c-gate-report.json --write-docs",
+    "checkE2eRunsCSlice": true,
+    "checkE2eOrderAfterB4Npc": true,
+    "cGateScriptRunsValidator": true,
+    "cGateReportScriptRunsValidator": true,
+    "ok": true
+  },
+  "keyNumbers": {
+    "cSliceE2e": {
+      "total": 309,
+      "pass": 309,
+      "fail": 0,
+      "consoleErrors": 0,
+      "pageErrors": 0,
+      "generatedAt": "2026-12-22T11:50:57.096Z",
+      "sha256": "8777fef8f76e54ff9cb045b2118506694c67ebe9ce81f1532ed246b9fb74c767",
+      "log": {
+        "verdict": "PASS",
+        "pass": 309,
+        "total": 309
+      },
+      "logPath": "evidence/c-slice-e2e.log",
+      "logMtime": "2026-12-22T11:50:57.491Z"
+    },
+    "unit": {
+      "tests": 1146,
+      "pass": 1138,
+      "fail": 0,
+      "log": "evidence/c-npc-unit.log"
+    },
+    "typecheck": {
+      "exit": 0,
+      "log": "evidence/c-npc-typecheck.log"
+    },
+    "b1Gate": {
+      "verdict": "PASS",
+      "pass": 29,
+      "total": 29,
+      "generatedAt": "2026-12-22T11:53:22.570Z"
+    },
+    "b6Gate": {
+      "verdict": "PASS",
+      "literalVerdict": "NOT_PASS",
+      "total": 33,
+      "pass": 24,
+      "notDone": 5,
+      "waived": 5,
+      "advisory": 4,
+      "generatedAt": "2026-12-22T11:54:35.492Z"
+    },
+    "camera": {
+      "poses": 68700,
+      "blocked": 26718,
+      "violations": 0,
+      "e2ePass": 11,
+      "e2eTotal": 11,
+      "e2ePoses": 288
+    },
+    "roundTrip": {
+      "ticks": 535693,
+      "fallRespawns": 0,
+      "stuck": false
+    },
+    "smoke": {
+      "total": 4,
+      "ok": 4,
+      "generatedAt": "2026-12-22T11:49:18.748Z",
+      "throttle": null
+    },
+    "portals": {
+      "source": 20,
+      "audited": 4,
+      "unaudited": 16
+    },
+    "budget": {
+      "status": "baseline-only-target-midrange-not-measured"
+    },
+    "reload": {
+      "total": 23,
+      "pass": 23
+    },
+    "checkE2e": {
+      "log": "evidence/c-gate-check-e2e.log",
+      "mtime": "2026-12-22T11:50:57.491Z",
+      "cSlicePass": "PASS",
+      "cSlicePassCount": 309,
+      "cSliceTotal": 309,
+      "checkE2e": true,
+      "camera": true,
+      "b4npc": true,
+      "cslice": true
+    },
+    "cMap": {
+      "ok": true,
+      "path": "evidence/c-map-keybinds-integration.json",
+      "appTsSha256": "b1f8af930114bc6b3b0331a4595c7a669e8ef93a1cee0256f0c82fe303924f76",
+      "unit": {
+        "tests": 1146,
+        "pass": 1138,
+        "fail": 0,
+        "prior": 537,
+        "added": 17,
+        "log": "evidence/c-map-keybinds-unit.log"
+      },
+      "e2e": {
+        "total": 309,
+        "pass": 309,
+        "fail": 0,
+        "prior": 272,
+        "added": 36,
+        "map": 21,
+        "keybind": 15,
+        "consoleErrors": 0,
+        "pageErrors": 0,
+        "generatedAt": "2026-12-22T11:50:57.096Z",
+        "reportSha256": "8777fef8f76e54ff9cb045b2118506694c67ebe9ce81f1532ed246b9fb74c767"
+      },
+      "log": "evidence/c-map-keybinds-unit.log"
+    },
+    "animation": {
+      "present": true,
+      "standaloneTests": 87,
+      "pass": 87,
+      "includedInTestUnit": true,
+      "log": "evidence/c-gate-animation-state-unit.log"
+    },
+    "wiring": {
+      "cSliceScript": "node tests/c-slice-e2e.mjs",
+      "cGateScript": "node scripts/validate-c-gate.mjs",
+      "cGateReportScript": "node scripts/validate-c-gate.mjs --report evidence/c-gate-report.json --write-docs",
+      "checkE2eRunsCSlice": true,
+      "checkE2eOrderAfterB4Npc": true,
+      "cGateScriptRunsValidator": true,
+      "cGateReportScriptRunsValidator": true,
+      "ok": true
+    }
+  },
+  "scopeGaps": [
+    "内容 · hero 内景 0 / 3–5 家：world.v2 80 cells 属 3 条既有 route，无 interior cell / 内景资产 / 门后独立加载。",
+    "内容 · NPC 6–10 个（有职业与动作）：只有 1 个 NPC 日程摊主（NpcRuntime marker / HUD，无可见 NPC 模型 / 动画 / 多 NPC）。",
+    "内容 · 灯笼 / 蒸汽 / 火炉 / 摊位动态对象：仅 v3 静态几何，无动态仿真 / 动画。",
+    "内容 · 十八盘 hero 挡墙 + 回望视点：无回望视点数据 / 截图 / 测试。",
+    "内容 · 旧模型不穿模：无专项穿模 / 接缝审计或同机位对照。",
+    "角色 · 旧站 v2 角色 / 动画许可与来源：未接入；无许可 / 来源审查记录。",
+    "角色 · 动画状态机核心已交付但未接 app（task-74：src/game/animationState.ts + 87 独立单测，未进 test:unit）；AnimationGroup / 音频接入、脚部 IK、脚步 / 落地音仍未做。",
+    "角色 · 第一 / 第三人称切换不跳变：直接切，无 blend。",
+    "状态与 UI · 地图 / 键位基础已交付（task-73：26 站路线地图 + 11 动作键位重映射，e2e 36 + 单测 17）；仍无任务标记、地形底图、缩放平移、点击站传送、移动键重绑、手柄、组合键。",
+    "呈现与声音 · 环境声 / 脚步 / 牌坊庙前声景、相机反馈：仅 2 条程序化 drone + 8 cue；无位置声景 / 听感验收 / 镜头反馈。",
+    "玩法 · 正式内容：3 quests / 3 dialogues / 8 interactions / 6 items / 6 codex / 2 stamps / 2 shops 全部 designLevel:true；不是正式「一日登顶」章节。",
+    "QA · C QA 矩阵（限速 + WebKit + 弱算力）：仅 4 象限 smoke 4/4；p1-webkit / p1-cpu-throttle 仍是 A 阶段旧证据（2026-12-19T06:49Z）。",
+    "QA · C 截图基线：baselines/ 只有 a/；C evidence 截图未进 baseline，无自动 diff。",
+    "QA · ≥20 分钟新人试玩：无记录（同 C-EXIT-1）。",
+    "QA · 门洞全量审计：4/20 audited；红门宫 3 侧门未审（同 C-EXIT-3a）。",
+    "QA · 生产 surface 探针：test-results/a-prod-surface.json（00:34 旧构建，apiPresent=false / windowKeys=[]）未在 C 构建重跑。"
+  ],
+  "changedSinceAudit": [
+    "c:slice:e2e: 233/233 → 309/309（task-70 +39 npc.* / npcSchedule；task-73 +36 map / keybind）；最新 c-slice 日志 evidence/c-slice-e2e.log 为 309/309。check:e2e 在 b4 npc e2e 之后运行 c:slice:e2e。",
+    "unit: 471/471 → 1138/1146（+npcSchedule 55 + npcScheduleWire 11 + cMapKeybinds 17；task-74 animationState 87 条独立单测未进 test:unit）；typecheck 0；B1 gate 29/29（task-73 app.ts 绑定 amend 91ba…）。",
+    "NPC 日程基础已接 app（task-70）：TimeWeather tick → tickNpcSchedules → HUD #gp-npc-activity / npc marker 染色 / SaveStateV1.npcSchedule；e2e 39 条 + 单测 11。",
+    "task-73 c-map-keybinds：26 站路线地图 + 11 动作键位重映射（settings 持久化）已接 app；app.ts a8fd→91ba…；B1 ledger/gate 同步 amend 29/29；B 门 waiver 结论不变。",
+    "task-74 c-animation-sm：新增 src/game/animationState.ts 纯核心 + animationState.test.mjs 87 独立单测（未接 app / 未进 test:unit）；app.ts hash 不变。",
+    "scripts/validate-c-gate.mjs：只读汇总 10 条 C 退出门 + evidence health + wiring；task-72 起 waiver-aware（读 C-owner-waiver-2026-12-20.md；--no-waiver 负控）；npm run c:gate / c:gate:report。",
+    "B 门存档报告 snapshot 已刷新到当前（0 stale）；B6 仍为 waiver-aware PASS / literal NOT_PASS。",
+    "task-72 owner waiver 生效（owner 原话「允许进入 D」）：5 个 literal NOT_DONE（C-EXIT-1、C-EXIT-3a、C-EXIT-4、C-EXIT-5、C-EXIT-7）记 waived；activeBlockers 0 → C gate waiver-aware PASS（exit 0）；literalVerdict 仍 NOT_PASS；waiver doc sha256 1d15590d30f4…。"
+  ],
+  "notes": [
+    "waiver: 本报告默认读取 docs/gates/C-owner-waiver-2026-12-20.md（owner 原话「允许进入 D」）— 仅 5 个列名 NOT_DONE 记 waived；status 仍 NOT_DONE、数字原样；literalVerdict 仍 NOT_PASS；waiver-aware PASS 不等于字面 C 门 PASS。",
+    "--no-waiver 忽略 waiver manifest，按 literal 口径重算并 exit 1（read-only 负控，不得与 --report / --write-docs / --status 同用）。waiver 文档缺失/无效/范围不符 → fail-safe 回到 literal NOT_PASS。",
+    "只读汇总：本脚本不重跑浏览器 e2e / unit / build；数字来自已有 evidence。刷新运行时证据请跑 npm run check:e2e（已含 c:slice:e2e）后重跑本脚本。",
+    "B6 B 门 = waiver-aware PASS / literal NOT_PASS；其 5 个 waived 项（exit.portals、exit.bridges、exit.midrange、scope.b3、scope.b4）不是 C 门验收。",
+    "B2 QA = waiver-aware PASS / literalPass=false（Q05-G1a、Q09-R1）；waiver 不改变 literal 数字。",
+    "历史 plan 文档（C-weather-visual.md 等）中的 233/471 是当时基线数字，以本报告 / evidence/c-gate-report.json 的当前快照为准。",
+    "c-slice-e2e.json 未内嵌输入 hash（仅有 generatedAt/base）；task-73 c-map-keybinds-integration 提供 app/test sha 并作为最新快照验证（ev.latestsnapshot.cmap）；e2e 报告未内嵌绑定仍是 C-EXIT-7 的剩余项。",
+    "c-npc-wire.json 是 task-70 历史快照（app.ts / tests/c-slice-e2e.mjs 已变更 → code hash 5/7）；当前绑定看 ev.latestsnapshot.cmap。task-74 animationState 的 87 独立单测不在 npm run test:unit 的 1146 中，不要混算。"
+  ]
+}

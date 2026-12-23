@@ -1,0 +1,144 @@
+{
+  "schemaVersion": "w49-p1-final-1",
+  "generatedAt": "2026-12-22T01:36:33.034Z",
+  "contentHash": "d4d2645805275576",
+  "v2": "6ba8e85f8ae9f742",
+  "v3": "65d3d15a60f8ddbd",
+  "v4": "0a0adece34b83015",
+  "attractions": "ee80ee8629b35d0b",
+  "attrHash": "f0ac20ac1a585f5d",
+  "union": "b4e808095d0ce5b3",
+  "unionManifest": "67889850e0795835",
+  "unionManifestFile": "67889850e0795835",
+  "shoulder": "603196d50eba76d3",
+  "routeStations": "57cf1a27507bec31",
+  "spatialGraph": "25ab59c4d474125e",
+  "mergedPreview": "06ffb8cc48ec7997",
+  "merged": {
+    "contentHash": "06ffb8cc48ec7997",
+    "tris": 4327281,
+    "assets": {
+      "gltf": 1827148,
+      "bin": 367929952,
+      "textures": 153391861,
+      "total": 523148961,
+      "manifest": 21701,
+      "files": 66
+    }
+  },
+  "validators": {
+    "worldV2": "PASS",
+    "worldV3": "PASS",
+    "worldV4": "PASS",
+    "spatialAssembly": "PASS 22/22",
+    "w44": "PASS 6/6",
+    "w48Preview": "PASS",
+    "w48MergedE2E": "26/26",
+    "w37InteriorsE2E": "180/180",
+    "w31SpatialE2E": "PASS 88/88"
+  },
+  "validatorsDetail": {
+    "worldV2Errors": 0,
+    "worldV3Errors": 0,
+    "worldV4Errors": 0,
+    "allBoundToWorld": true
+  },
+  "tierBlockingAfter": {
+    "lod0": 0,
+    "lod1": 0,
+    "hlod": 0
+  },
+  "tierBlockingBefore": {
+    "daizongfang": {
+      "lod1": 350,
+      "hlod": 138
+    },
+    "wanxianlou": {
+      "lod1": 184,
+      "hlod": 91
+    },
+    "jingshiyu": {
+      "lod1": 1,
+      "hlod": 1
+    },
+    "hutian": {
+      "lod1": 149,
+      "hlod": 89
+    },
+    "zhongtianmen": {
+      "lod1": 62,
+      "hlod": 27
+    },
+    "yunbuqiao": {
+      "lod1": 3,
+      "hlod": 3
+    },
+    "wangrensong": {
+      "lod1": 21,
+      "hlod": 21
+    },
+    "shibapan": {
+      "lod1": 840,
+      "hlod": 112
+    },
+    "shengxianfang": {
+      "lod1": 185,
+      "hlod": 174
+    },
+    "nantianmen": {
+      "lod1": 15,
+      "hlod": 15
+    },
+    "wuyueduzun": {
+      "lod1": 1,
+      "hlod": 1
+    },
+    "riguanfeng": {
+      "lod1": 200,
+      "hlod": 115
+    }
+  },
+  "stations": {
+    "blockingZero": [
+      "daizongfang",
+      "guandimiao",
+      "yitianmen",
+      "hongmengong",
+      "wanxianlou",
+      "doumugong",
+      "jingshiyu",
+      "hutian",
+      "huimaling",
+      "zhongtianmen",
+      "kuaihuosanli",
+      "yunbuqiao",
+      "wudafusong",
+      "wangrensong",
+      "chaoyangdong",
+      "duisongshan",
+      "shibapan",
+      "shengxianfang",
+      "nantianmen",
+      "tianjie",
+      "bixiaci",
+      "tangmoya",
+      "wuyueduzun",
+      "yuhuangding",
+      "riguanfeng"
+    ],
+    "daimiao": "special excluded (courtyard free-walk; unchanged)"
+  },
+  "w49changes": [
+    "lod1/hlod widen: scripts/w49-channel-clean.mjs extended with tier arg (lod0|lod1|hlod|all); phase1 |lat|<2.7 -> +-2.7 + surgical 3.4/5.0/7.0/9.0/12.0 applied to lod1+hlod for 12 stations: daizongfang,hutian,shengxianfang,wanxianlou,zhongtianmen,wuyueduzun,riguanfeng,jingshiyu,wangrensong,yunbuqiao,shibapan,nantianmen -> lod0/lod1/hlod blocking 0 (25/25 non-daimiao)",
+    "bounds: 10 stations rebased to new lod0 bbox (daizongfang,hongmengong,wanxianlou,hutian,zhongtianmen,yunbuqiao,wudafusong,shengxianfang,tangmoya,wuyueduzun); P0 4 already bound; basis=W49 site-first shifted LOD0 bbox",
+    "collision: ground terrace + boundary walls rebuilt for 25 non-daimiao stations (W8_EXTEND_IDS = 13 shifted stations: P0 6 + daizongfang,hongmengong,hutian,shengxianfang,wanxianlou,wudafusong,zhongtianmen); shell + tree trunk colliders rebuilt for all 25",
+    "union -> shoulder -> world v4 --project -> rebind-w43-w44 -> attraction/manifest sha rebind -> hlod sync -> nav rebuild + nav source loop -> route-stations snapshot -> pwa-chapters -> merged all-66 preview -> validators/e2e",
+    "merged all-66 rebuilt: 4,327,281 tris; assets gltf 1,827,148 + bin 367,929,952 + textures 153,391,861 (430) + manifest 21,701 = 523,170,662 B; preview contentHash 06ffb8cc48ec7997",
+    "attempt to W8-extend all 25 stations caused spatialAssembly FAIL (ground.centerline 1.034 @s7920.7 etc) -> restricted extension to shifted stations -> PASS 22/22"
+  ],
+  "notes": [
+    "daimiao excluded (special); W47 terrain cap/W44 shoulder retained",
+    "all tier blocking measured on final lod0/lod1/hlod with W49 corridor predicate",
+    "no corridor carving used on lod0 in P1 (surgical vertex widen only)"
+  ]
+}

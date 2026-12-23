@@ -1,0 +1,378 @@
+{
+ "schemaVersion": "w18-audit-1",
+ "generatedAt": "2026-12-20T13:54:26.862Z",
+ "generator": "scripts/audit-w18-roadside.mjs",
+ "inputs": {
+  "worldContentHash": "7e4c5242ed684f3a",
+  "worldV2Sha16": "c214814abe65aaa7",
+  "worldGeneratedAt": "2026-12-20T12:48:10.790Z",
+  "fullProfileSha16": "2d09eb0687e58b28",
+  "fullProfileRows": 13042,
+  "fullProfileSMax": 9887.02
+ },
+ "before": {
+  "question": "原 street C slice/cityStreet 是否在 full mainline 显示？s 范围是否包含 关帝庙→红门？",
+  "answer": "NO. Before W18 the full mainline had only 13-column paving in s 1670–1910 (full-008/full-009); the original street C lived only in the legacy street route (street-a/b/c), not streamed or collided on full.",
+  "fullMainline": {
+   "cells": [
+    {
+     "id": "full-008",
+     "s": [
+      1624.73,
+      1824.02
+     ],
+     "visual": [
+      {
+       "url": "generated/full-visual/paving-008.glb",
+       "triangles": 4800,
+       "artSet": "b1-full-visual-source",
+       "material": "v4_paving_slab_all",
+       "bytes": 174396
+      }
+     ],
+     "collisionProxies": 1,
+     "collisionSemanticCounts": {
+      "ground": 1,
+      "solid": 0,
+      "rail": 0,
+      "door": 0,
+      "water": 0,
+      "trigger": 0
+     },
+     "triangles": 4800
+    },
+    {
+     "id": "full-009",
+     "s": [
+      1824.02,
+      1993.81
+     ],
+     "visual": [
+      {
+       "url": "generated/full-visual/paving-009.glb",
+       "triangles": 4800,
+       "artSet": "b1-full-visual-source",
+       "material": "v4_paving_slab_all",
+       "bytes": 174392
+      }
+     ],
+     "collisionProxies": 1,
+     "collisionSemanticCounts": {
+      "ground": 1,
+      "solid": 0,
+      "rail": 0,
+      "door": 0,
+      "water": 0,
+      "trigger": 0
+     },
+     "triangles": 4800
+    }
+   ],
+   "totalTriangles": 9600,
+   "solidProxies": 0
+  },
+  "legacyStreetRoute": {
+   "id": "street",
+   "kind": "street",
+   "sMin": 1652.6,
+   "sMax": 1897.5,
+   "cells": [
+    {
+     "id": "street-a",
+     "s": [
+      1652.6,
+      1733
+     ],
+     "visual": [
+      {
+       "url": "street/cells/street-a.glb",
+       "triangles": 45231,
+       "bytes": 4833184
+      }
+     ],
+     "collisionProxies": 175,
+     "colliderProxies": 1
+    },
+    {
+     "id": "street-b",
+     "s": [
+      1733,
+      1846.15
+     ],
+     "visual": [
+      {
+       "url": "street/cells/street-b.glb",
+       "triangles": 59750,
+       "bytes": 6203596
+      }
+     ],
+     "collisionProxies": 228,
+     "colliderProxies": 1
+    },
+    {
+     "id": "street-c",
+     "s": [
+      1846.15,
+      1897.5
+     ],
+     "visual": [
+      {
+       "url": "street/cells/street-c.glb",
+       "triangles": 18887,
+       "bytes": 2787260
+      }
+     ],
+     "collisionProxies": 57,
+     "colliderProxies": 1
+    }
+   ],
+   "totalTriangles": 123868,
+   "containsGuandimiaoHongmen": true
+  }
+ },
+ "alignment": {
+  "note": "Legacy M11-C1 street bays (old street route) measured against current full-profile (2d09eb06…) via constrained nearest-row search (monotonic anchors).",
+  "oldBayCount": 104,
+  "oldCenterSamples": 54,
+  "mappedFullRange": [
+   1679.71,
+   1900.57
+  ],
+  "xzDistMean": 0.59,
+  "xzDistMax": 6.4,
+  "verticalDy": {
+   "min": -2.99,
+   "max": 0.05,
+   "meanAbs": 0.67
+  },
+  "tailDivergence": {
+   "oldSStart": 1871.3,
+   "samples": [
+    {
+     "oldS": 1873.439,
+     "fullS": 1893.61,
+     "xzDist": 0.74,
+     "dy": -2.04
+    },
+    {
+     "oldS": 1877.675,
+     "fullS": 1896.37,
+     "xzDist": 2.36,
+     "dy": -1.86
+    },
+    {
+     "oldS": 1881.911,
+     "fullS": 1897.81,
+     "xzDist": 4.2,
+     "dy": -1.59
+    },
+    {
+     "oldS": 1886.146,
+     "fullS": 1898.51,
+     "xzDist": 6.4,
+     "dy": -0.83
+    },
+    {
+     "oldS": 1890.382,
+     "fullS": 1900.57,
+     "xzDist": 3.98,
+     "dy": -0.57
+    }
+   ],
+   "maxXzDist": 6.4,
+   "conclusion": "old r5 hairpin (old s>=1871.3: R-49..R-53/L-53) swings away from the current full route up to 6.4 m; full route continues SW smoothly to 红门宫 (1902.46). Tail cut."
+  },
+  "verticalMismatchConclusion": "old street was baked on a previous profile: ground −2.99..+0.05 m off current full y → cannot overlay the old GLB untouched (buried/floating)."
+ },
+ "after": {
+  "approach": "re-loft original M11-C1 street kit + original street-layout bays + original sign atlas/textures on current full-profile arc-s; 98 bays (old L-48/R-48 end), hairpin cut at old s 1871.3 → full 1891.6; 3 streaming chunks; wide ±5.5 m ground ramp reuses the kit addPaving cross-section; steps dropped from collision (like W4) so the sidewalk is walkable.",
+  "manifest": {
+   "schemaVersion": "street-c-mainline-1",
+   "range": {
+    "fromS": 1677.705,
+    "toS": 1891.607,
+    "lengthM": 213.902
+   },
+   "streetRange": {
+    "fromS": 1677.705,
+    "toS": 1891.607,
+    "groundFromS": 1673,
+    "groundToS": 1896,
+    "laneHalfM": 3.4,
+    "groundHalfM": 5.5,
+    "facadeLateralM": 5.5,
+    "clearLaneM": 6.8,
+    "groundWidthM": 11
+   },
+   "streaming": {
+    "lookBehindM": 30,
+    "lookAheadM": 70,
+    "chunkCount": 3
+   },
+   "chunks": [
+    {
+     "id": "street-c-0",
+     "fromS": 1677.705,
+     "toS": 1749.22,
+     "triangles": 41046,
+     "colliderProxies": 91,
+     "glbBytes": 5456312
+    },
+    {
+     "id": "street-c-1",
+     "fromS": 1749.22,
+     "toS": 1821.467,
+     "triangles": 40180,
+     "colliderProxies": 88,
+     "glbBytes": 5367868
+    },
+    {
+     "id": "street-c-2",
+     "fromS": 1821.467,
+     "toS": 1891.607,
+     "triangles": 36312,
+     "colliderProxies": 64,
+     "glbBytes": 4984400
+    }
+   ],
+   "ground": {
+    "url": "colliders/street-c-ground.collider-proxy.json",
+    "rows": 224,
+    "lats": 11,
+    "fromS": 1673,
+    "toS": 1896
+   },
+   "counts": {
+    "bays": 98,
+    "baysPerSide": 49,
+    "storeys": {
+     "one": 62,
+     "two": 36
+    },
+    "typeCounts": {
+     "tea": 12,
+     "suanmei": 11,
+     "inn": 13,
+     "luwei": 8,
+     "jianbing": 13,
+     "shanhuo": 13,
+     "mian": 13,
+     "xiangke": 15
+    },
+    "awnings": 43,
+    "stalls": 47,
+    "lanternStrings": 7,
+    "perBayLanterns": 196,
+    "trees": 32
+   },
+   "portals": [
+    {
+     "id": "yitianmen-fang",
+     "name": "一天门坊",
+     "s": 1847.553,
+     "clearanceS": [
+      1845.63,
+      1849.476
+     ]
+    },
+    {
+     "id": "kongzi-denglinchu-fang",
+     "name": "孔子登临处坊",
+     "s": 1864.61,
+     "clearanceS": [
+      1862.617,
+      1866.603
+     ]
+    },
+    {
+     "id": "tianjie-fang",
+     "name": "天阶坊",
+     "s": 1881.632,
+     "clearanceS": [
+      1879.778,
+      1883.486
+     ]
+    }
+   ]
+  },
+  "totals": {
+   "triangles": 117538,
+   "colliders": 244,
+   "bays": 98,
+   "baysPerSide": 49,
+   "lanternStrings": 7,
+   "trees": 32
+  },
+  "verification": {
+   "laneClear": true,
+   "laneSamples": 14980,
+   "laneHits": 0,
+   "facadeCoverage": 0.9966,
+   "facadeSamples": 294,
+   "facadeMiss": 1,
+   "minLatHit": 3.45,
+   "collidersTotal": 243,
+   "groundQaOk": true,
+   "oldBaysTotal": 104,
+   "keptBays": 98,
+   "cutOldS": 1871.3,
+   "mapMaxD": 6.4
+  },
+  "vegetationExclusion": {
+   "streetC": {
+    "fromS": 1677,
+    "toS": 1892,
+    "clearLateralM": 20,
+    "note": "W18 streetC corridor: drop roadside vegetation inside the rebuilt shop street",
+    "removed": 142
+   },
+   "cityStreet": {
+    "fromS": 298,
+    "toS": 646,
+    "clearLateralM": 24,
+    "note": "build-landscape.mjs drops roadside vegetation inside |lateral|<24 m for s298–646 so shops replace grass/trees",
+    "removed": 239
+   }
+  }
+ },
+ "life": {
+  "schemaVersion": "roadside-life-anchors-1",
+  "clusters": [
+   {
+    "id": "city-street",
+    "fromS": 298,
+    "toS": 646,
+    "bays": 162,
+    "lanternAnchors": 324,
+    "bannerAnchors": 162,
+    "steamAnchors": 100,
+    "windowGlowAnchors": 162
+   },
+   {
+    "id": "street-c-mainline",
+    "fromS": 1677.705,
+    "toS": 1891.607,
+    "bays": 98,
+    "lanternAnchors": 196,
+    "bannerAnchors": 98,
+    "steamAnchors": 47,
+    "windowGlowAnchors": 98
+   }
+  ],
+  "stairs": {
+   "fromS": 7913.993,
+   "toS": 8523.388,
+   "glintAnchors": 222
+  }
+ },
+ "w4CityStreet": {
+  "range": {
+   "fromS": 298,
+   "toS": 646,
+   "lengthM": 348
+  },
+  "chunks": 3,
+  "totalTriangles": 185870
+ },
+ "conclusion": "W18: full mainline now streams the original Guandimiao→Hongmen shop street (street-c-mainline, s 1677.7–1891.6, 117,538 tris, 243 solid colliders + 1 wide ground ramp, 3 portals) in addition to W4 cityStreet (s298–646). Both clusters have a natural-life layer driven by timeWeather (lanterns, banners, steam, shop state, wind, wet stair glints) and W11 ancient pines sway in wind."
+}

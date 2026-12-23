@@ -1,0 +1,442 @@
+{
+  "generatedAt": "2026-12-19T06:09:24.476Z",
+  "throttle": null,
+  "results": [
+    {
+      "zone": "street",
+      "quality": "standard",
+      "ok": true,
+      "wallReadyMs": 1160,
+      "appReadyMs": 282.7,
+      "locked": true,
+      "backend": "webgl2",
+      "tier": "standard",
+      "gpuAdapter": null,
+      "fallbackReason": null,
+      "stats": {
+        "zone": "street",
+        "startedAt": "2026-12-19T06:08:41.606Z",
+        "fetchMs": 4.6,
+        "glbLoadMs": 117.1,
+        "physicsMs": 28.7,
+        "totalMs": 150.6,
+        "glbBytes": 13763184,
+        "colliderBytes": 210165,
+        "glbTriangles": 123868,
+        "glbMeshes": 9,
+        "colliderBodies": 458,
+        "groundTriangles": 976,
+        "notes": [
+          "P0: one 13.76 MB GLB loaded before movement is enabled; must become 100 m cells before production.",
+          "P0 ground is an invisible trimesh from the 245-row lane centreline (5.4 m width, 3 columns).",
+          "P0 benchmark workaround: the folded Hongmen hairpin/tail ground is replaced by a 10.83 m straight chord between s=1874.6 and s=1896.6 (full 5.4 m width); colliders/source JSON unchanged. The chord clears existing OBB AABBs by 3.7 m. Fix data at source before production."
+        ]
+      },
+      "keyboard": {
+        "sBefore": 1654.6,
+        "sAfter": 1656.6,
+        "movedM": 2,
+        "locked": true,
+        "yaw": 2.975934334119565
+      },
+      "perf": {
+        "renderFrames": 1153,
+        "simTicks": 583,
+        "elapsedSec": 9.73,
+        "avgFps": 118.44,
+        "p50FrameMs": 8.3,
+        "p95FrameMs": 8.5,
+        "p99FrameMs": 8.6,
+        "droppedTicks": 0,
+        "maxFrameMs": 9.5
+      },
+      "sim": {
+        "short": {
+          "ok": true,
+          "startS": 1654.6,
+          "endS": 1660.6,
+          "simulatedTicks": 180,
+          "groundedTicks": 180,
+          "ungroundedTicks": 0
+        },
+        "walk": {
+          "ok": true,
+          "reachedStopAt": true,
+          "startS": 1660.6,
+          "endS": 1896.6,
+          "requestedSeconds": 140,
+          "simulatedTicks": 5759,
+          "minY": 229.49,
+          "maxY": 242.91,
+          "groundedTicks": 5749,
+          "ungroundedTicks": 10,
+          "fallRespawns": 0,
+          "tail": [
+            {
+              "t": 92,
+              "s": 1878.6,
+              "y": 240.47,
+              "lateral": -0.17,
+              "grounded": true,
+              "speed": 2.12
+            },
+            {
+              "t": 93,
+              "s": 1883.6,
+              "y": 241.07,
+              "lateral": -0.03,
+              "grounded": true,
+              "speed": 2.12
+            },
+            {
+              "t": 94,
+              "s": 1887.6,
+              "y": 241.69,
+              "lateral": -0.01,
+              "grounded": true,
+              "speed": 2.12
+            },
+            {
+              "t": 95,
+              "s": 1891.6,
+              "y": 242.3,
+              "lateral": -0.01,
+              "grounded": true,
+              "speed": 2.12
+            }
+          ]
+        }
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "apiErrors": []
+    },
+    {
+      "zone": "street",
+      "quality": "high",
+      "ok": true,
+      "wallReadyMs": 1203,
+      "appReadyMs": 328.9,
+      "locked": true,
+      "backend": "webgpu",
+      "tier": "high",
+      "gpuAdapter": "intel xe-3lpg",
+      "fallbackReason": null,
+      "stats": {
+        "zone": "street",
+        "startedAt": "2026-12-19T06:08:52.787Z",
+        "fetchMs": 5.3,
+        "glbLoadMs": 116.3,
+        "physicsMs": 27.4,
+        "totalMs": 149.2,
+        "glbBytes": 13763184,
+        "colliderBytes": 210165,
+        "glbTriangles": 123868,
+        "glbMeshes": 9,
+        "colliderBodies": 458,
+        "groundTriangles": 976,
+        "notes": [
+          "P0: one 13.76 MB GLB loaded before movement is enabled; must become 100 m cells before production.",
+          "P0 ground is an invisible trimesh from the 245-row lane centreline (5.4 m width, 3 columns).",
+          "P0 benchmark workaround: the folded Hongmen hairpin/tail ground is replaced by a 10.83 m straight chord between s=1874.6 and s=1896.6 (full 5.4 m width); colliders/source JSON unchanged. The chord clears existing OBB AABBs by 3.7 m. Fix data at source before production."
+        ]
+      },
+      "keyboard": {
+        "sBefore": 1654.6,
+        "sAfter": 1656.6,
+        "movedM": 2,
+        "locked": true,
+        "yaw": 2.975934334119565
+      },
+      "perf": {
+        "renderFrames": 1147,
+        "simTicks": 585,
+        "elapsedSec": 9.82,
+        "avgFps": 116.76,
+        "p50FrameMs": 8.3,
+        "p95FrameMs": 8.5,
+        "p99FrameMs": 8.6,
+        "droppedTicks": 4,
+        "maxFrameMs": 8.8
+      },
+      "sim": {
+        "short": {
+          "ok": true,
+          "startS": 1654.6,
+          "endS": 1660.6,
+          "simulatedTicks": 180,
+          "groundedTicks": 180,
+          "ungroundedTicks": 0
+        },
+        "walk": {
+          "ok": true,
+          "reachedStopAt": true,
+          "startS": 1660.6,
+          "endS": 1896.6,
+          "requestedSeconds": 140,
+          "simulatedTicks": 5761,
+          "minY": 229.48,
+          "maxY": 242.92,
+          "groundedTicks": 5754,
+          "ungroundedTicks": 7,
+          "fallRespawns": 0,
+          "tail": [
+            {
+              "t": 93,
+              "s": 1883.6,
+              "y": 241.07,
+              "lateral": -0.03,
+              "grounded": true,
+              "speed": 2.12
+            },
+            {
+              "t": 94,
+              "s": 1887.6,
+              "y": 241.68,
+              "lateral": -0.01,
+              "grounded": true,
+              "speed": 2.12
+            },
+            {
+              "t": 95,
+              "s": 1891.6,
+              "y": 242.3,
+              "lateral": -0.01,
+              "grounded": true,
+              "speed": 2.12
+            },
+            {
+              "t": 96,
+              "s": 1895.6,
+              "y": 242.91,
+              "lateral": 0,
+              "grounded": true,
+              "speed": 2.12
+            }
+          ]
+        }
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "apiErrors": []
+    },
+    {
+      "zone": "stairs",
+      "quality": "standard",
+      "ok": true,
+      "wallReadyMs": 1050,
+      "appReadyMs": 194.8,
+      "locked": true,
+      "backend": "webgl2",
+      "tier": "standard",
+      "gpuAdapter": null,
+      "fallbackReason": null,
+      "stats": {
+        "zone": "stairs",
+        "startedAt": "2026-12-19T06:09:03.903Z",
+        "fetchMs": 9.2,
+        "glbLoadMs": 46.9,
+        "physicsMs": 15.7,
+        "totalMs": 72,
+        "glbBytes": 4654920,
+        "colliderBytes": 0,
+        "glbTriangles": 79382,
+        "glbMeshes": 6,
+        "colliderBodies": 53,
+        "groundTriangles": 656,
+        "notes": [
+          "P0: 3-column profile strip collider (lat -2.3/0/+2.3) is used for stairs; rail/props collision is replaced by simple invisible side walls.",
+          "P0: visual GLBs cover s 8200–8348.8; the test walk is limited to 8250–8342. No prop colliders / no shoulder collision yet.",
+          "P0: the corridor ground is a purpose-built smooth ramp strip (riser rows dropped) rather than the render chunk trimesh; source profile is unchanged."
+        ]
+      },
+      "keyboard": {
+        "sBefore": 8252.62,
+        "sAfter": 8254.86,
+        "movedM": 2.24,
+        "locked": true,
+        "yaw": -2.4170258599484047
+      },
+      "perf": {
+        "renderFrames": 1131,
+        "simTicks": 569,
+        "elapsedSec": 9.5,
+        "avgFps": 119.09,
+        "p50FrameMs": 8.3,
+        "p95FrameMs": 8.5,
+        "p99FrameMs": 8.6,
+        "droppedTicks": 0,
+        "maxFrameMs": 10.1
+      },
+      "sim": {
+        "short": {
+          "ok": true,
+          "startS": 8252.62,
+          "endS": 8258.77,
+          "simulatedTicks": 180,
+          "groundedTicks": 180,
+          "ungroundedTicks": 0
+        },
+        "walk": {
+          "ok": true,
+          "reachedStopAt": true,
+          "startS": 8258.77,
+          "endS": 8340.43,
+          "requestedSeconds": 65,
+          "simulatedTicks": 2316,
+          "minY": 1176.69,
+          "maxY": 1202.13,
+          "groundedTicks": 2291,
+          "ungroundedTicks": 25,
+          "fallRespawns": 0,
+          "tail": [
+            {
+              "t": 35,
+              "s": 8332.6,
+              "y": 1199.77,
+              "lateral": 0.01,
+              "grounded": true,
+              "speed": 2.08
+            },
+            {
+              "t": 36,
+              "s": 8334.83,
+              "y": 1200.44,
+              "lateral": 0.02,
+              "grounded": true,
+              "speed": 2.09
+            },
+            {
+              "t": 37,
+              "s": 8337.07,
+              "y": 1201.08,
+              "lateral": 0.01,
+              "grounded": true,
+              "speed": 2.11
+            },
+            {
+              "t": 38,
+              "s": 8338.75,
+              "y": 1201.74,
+              "lateral": 0.01,
+              "grounded": true,
+              "speed": 2.08
+            }
+          ]
+        }
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "apiErrors": []
+    },
+    {
+      "zone": "stairs",
+      "quality": "high",
+      "ok": true,
+      "wallReadyMs": 1082,
+      "appReadyMs": 240.8,
+      "locked": true,
+      "backend": "webgpu",
+      "tier": "high",
+      "gpuAdapter": "intel xe-3lpg",
+      "fallbackReason": null,
+      "stats": {
+        "zone": "stairs",
+        "startedAt": "2026-12-19T06:09:14.686Z",
+        "fetchMs": 10.4,
+        "glbLoadMs": 49.3,
+        "physicsMs": 14.5,
+        "totalMs": 74.5,
+        "glbBytes": 4654920,
+        "colliderBytes": 0,
+        "glbTriangles": 79382,
+        "glbMeshes": 6,
+        "colliderBodies": 53,
+        "groundTriangles": 656,
+        "notes": [
+          "P0: 3-column profile strip collider (lat -2.3/0/+2.3) is used for stairs; rail/props collision is replaced by simple invisible side walls.",
+          "P0: visual GLBs cover s 8200–8348.8; the test walk is limited to 8250–8342. No prop colliders / no shoulder collision yet.",
+          "P0: the corridor ground is a purpose-built smooth ramp strip (riser rows dropped) rather than the render chunk trimesh; source profile is unchanged."
+        ]
+      },
+      "keyboard": {
+        "sBefore": 8252.62,
+        "sAfter": 8255.42,
+        "movedM": 2.8,
+        "locked": true,
+        "yaw": -2.4170258599484047
+      },
+      "perf": {
+        "renderFrames": 1128,
+        "simTicks": 572,
+        "elapsedSec": 9.6,
+        "avgFps": 117.46,
+        "p50FrameMs": 8.3,
+        "p95FrameMs": 8.5,
+        "p99FrameMs": 8.6,
+        "droppedTicks": 3,
+        "maxFrameMs": 12
+      },
+      "sim": {
+        "short": {
+          "ok": true,
+          "startS": 8252.62,
+          "endS": 8258.77,
+          "simulatedTicks": 180,
+          "groundedTicks": 180,
+          "ungroundedTicks": 0
+        },
+        "walk": {
+          "ok": true,
+          "reachedStopAt": true,
+          "startS": 8258.77,
+          "endS": 8340.43,
+          "requestedSeconds": 65,
+          "simulatedTicks": 2315,
+          "minY": 1176.69,
+          "maxY": 1202.13,
+          "groundedTicks": 2297,
+          "ungroundedTicks": 18,
+          "fallRespawns": 0,
+          "tail": [
+            {
+              "t": 35,
+              "s": 8332.6,
+              "y": 1199.78,
+              "lateral": 0.02,
+              "grounded": true,
+              "speed": 2.09
+            },
+            {
+              "t": 36,
+              "s": 8334.83,
+              "y": 1200.45,
+              "lateral": 0.02,
+              "grounded": true,
+              "speed": 2.09
+            },
+            {
+              "t": 37,
+              "s": 8337.07,
+              "y": 1201.1,
+              "lateral": 0.01,
+              "grounded": true,
+              "speed": 2.11
+            },
+            {
+              "t": 38,
+              "s": 8338.75,
+              "y": 1201.75,
+              "lateral": 0.01,
+              "grounded": true,
+              "speed": 2.08
+            }
+          ]
+        }
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "apiErrors": []
+    }
+  ]
+}

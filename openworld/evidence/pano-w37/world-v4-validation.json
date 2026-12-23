@@ -1,0 +1,217 @@
+{
+  "generatedAt": "2026-12-22T10:40:17.561Z",
+  "validator": "scripts/validate-world.mjs",
+  "schemaVersion": "world.v4",
+  "contentHash": "4997064cd74b8e0d",
+  "errors": [],
+  "warnings": [],
+  "summaries": [
+    {
+      "route": "street",
+      "cells": 3,
+      "visualBytes": 13824040,
+      "triangles": 123868,
+      "s": [
+        1652.6,
+        1897.5
+      ]
+    },
+    {
+      "route": "stairs",
+      "cells": 11,
+      "visualBytes": 52743060,
+      "triangles": 531526,
+      "s": [
+        8251.5,
+        8890.1
+      ]
+    },
+    {
+      "route": "full",
+      "cells": 66,
+      "visualBytes": 215365836,
+      "triangles": 2363706,
+      "s": [
+        0,
+        9887.018595794769
+      ]
+    }
+  ],
+  "arcLength": {
+    "contract": "g2-arc-length-1",
+    "route": "full",
+    "sMin": 0,
+    "sMax": 9887.018595794769,
+    "rows": 22246,
+    "horizontalLengthM": 9887.019,
+    "maxAbsDeltaSMinusHorizontalM": 9.275644141659711e-10,
+    "gapViolations": 0,
+    "nonMonotonicSteps": 0,
+    "zeroLengthSteps": 6249,
+    "cellsChecked": 65,
+    "collisionRowsChecked": 13909,
+    "collisionViolations": 0,
+    "collisionFormats": {
+      "collider-proxy-v1": 65
+    }
+  },
+  "navigation": {
+    "contract": "nav-graph-v1",
+    "routes": [
+      {
+        "route": "street",
+        "blocks": 3,
+        "nodes": 738,
+        "edges": 2193,
+        "portals": 2,
+        "portalEdges": 14,
+        "edgesByKind": {
+          "along": 729,
+          "lateral": 492,
+          "diagonal": 972,
+          "portal": 14
+        },
+        "manifest": {
+          "url": "generated/nav/street/manifest.json",
+          "bytes": 7085,
+          "sha256": "4066df6901ca9e5f",
+          "schemaVersion": "nav-graph-v1"
+        }
+      },
+      {
+        "route": "stairs",
+        "blocks": 11,
+        "nodes": 9801,
+        "edges": 29326,
+        "portals": 10,
+        "portalEdges": 70,
+        "edgesByKind": {
+          "along": 9768,
+          "lateral": 6534,
+          "diagonal": 13024,
+          "portal": 70
+        },
+        "manifest": {
+          "url": "generated/nav/stairs/manifest.json",
+          "bytes": 17253,
+          "sha256": "54bb839a2c419e7b",
+          "schemaVersion": "nav-graph-v1"
+        }
+      },
+      {
+        "route": "full",
+        "blocks": 66,
+        "nodes": 66738,
+        "edges": 199752,
+        "portals": 65,
+        "portalEdges": 455,
+        "edgesByKind": {
+          "along": 66540,
+          "lateral": 44492,
+          "diagonal": 88720,
+          "portal": 455
+        },
+        "manifest": {
+          "url": "generated/nav/manifest.json",
+          "bytes": 91323,
+          "sha256": "cfb15ec71e066e56",
+          "schemaVersion": "nav-graph-v1"
+        }
+      }
+    ]
+  },
+  "attractions": {
+    "contract": "panorama-attractions-1",
+    "count": 26,
+    "stationCount": 26,
+    "byStatus": {
+      "ready": 26
+    },
+    "lodStates": {
+      "lod0": {
+        "ready": 26
+      },
+      "lod1": {
+        "ready": 26
+      },
+      "hlod": {
+        "ready": 26
+      }
+    },
+    "collisionStates": {
+      "ready": 26
+    },
+    "views": {
+      "total": 52,
+      "arrival": 26,
+      "hero": 26
+    },
+    "audioZones": 26,
+    "navigation": {
+      "entries": 26,
+      "maxEntryNodeDistanceM": 0.5
+    },
+    "anchorGap": {
+      "maxM": 87.1
+    }
+  },
+  "layerCoverage": {
+    "contract": "six-layer-v1",
+    "sixLayerMode": true,
+    "cells": 80,
+    "layerCounts": {
+      "visual": {
+        "nonNull": 79,
+        "delegated": 1
+      },
+      "collision": {
+        "nonNull": 80
+      },
+      "navigation": {
+        "nonNull": 80
+      },
+      "gameplay": {
+        "nonNull": 80
+      },
+      "audio": {
+        "nonNull": 80
+      },
+      "hlod": {
+        "nonNull": 80
+      }
+    },
+    "nullSlots": 1,
+    "delegatedVisual": 1,
+    "coverage": {
+      "nodes": 1116,
+      "byCategory": {
+        "see": 704,
+        "hear": 119,
+        "do": 212,
+        "keep": 81
+      },
+      "questStages": 82,
+      "contentRefs": 793,
+      "audioDocs": 80,
+      "guideStations": 32,
+      "guidePois": 34,
+      "poems": 43,
+      "hlodCells": 80,
+      "hlodRecords": 106,
+      "hlodTriangles": 50920,
+      "hlodBytes": 9939272,
+      "assetRefs": 68
+    },
+    "allDelivered": true
+  },
+  "interiors": {
+    "contract": "w37-interiors-1",
+    "cells": 6,
+    "portals": 6,
+    "anchors": 24,
+    "layers": 36,
+    "contentHash": "2d00039554336e45",
+    "gameplayNodes": 49,
+    "collisionProxies": 78
+  }
+}

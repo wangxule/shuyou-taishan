@@ -1,0 +1,24 @@
+{
+ "schemaVersion": "w45-wide-ramp-validation-1",
+ "candidate": "65 full-chunk collider-proxy docs = W31 union docs with route-ground ramp lats/dys replaced by full-profile 13-col arrays (rows unchanged)",
+ "files": 65,
+ "filesSkipped": [
+  "full-000 (dai miao courtyard cut: no route-ground ramp)"
+ ],
+ "candidateBytes": 12360656,
+ "rampRows": 13909,
+ "rampTrisOld": 55376,
+ "rampTrisNew": 332256,
+ "rampTriDelta": 276880,
+ "unionFullTrisBefore": 472331,
+ "unionFullTrisAfter": 749211,
+ "unionFullProxiesBefore": 1700,
+ "structuralValidator": {
+  "function": "validateColliderProxyDocument (src/world/colliderProxy.ts)",
+  "baselineErrorCount": 896,
+  "candidateErrorCount": 896,
+  "changedDocs": 0,
+  "note": "union docs already carry 896 pre-existing strict-validator errors (trimesh_duplicate_triangle 502, pattern_mismatch 372, trimesh_cell_tri_budget_exceeded 20, too_many_items 1, trimesh_proxy_tri_budget_exceeded 1). Candidate adds ZERO new errors: identical multiset, zero changed docs."
+ },
+ "observedAcceptance": "W44 adopted 13-col wide ramp into build-walkable-union.mjs; final union (with shoulder) 943,166 tris / 2,818 proxies / 24,181,485 B, spatialAssembly 22/22 PASS, W31 e2e 87/87 PASS on d38126de."
+}

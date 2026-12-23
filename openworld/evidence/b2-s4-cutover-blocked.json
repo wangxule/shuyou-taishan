@@ -1,0 +1,116 @@
+{
+  "schemaVersion": "b2-s4-cutover-blocked-1",
+  "generatedAt": "2026-12-19T14:21:59.512Z",
+  "task": "task-50",
+  "agent": "b2-s4-cutover",
+  "status": "BLOCKED: canonical rebuild contentHash does not equal staged QA contentHash; canonical rolled back to pre-S4",
+  "preS4": {
+    "canonicalWorldV2": {
+      "sha256": "4a950e86d247a7c87d183e55d5c6096670b898f8141cda585ef0e4727fb8bd84",
+      "contentHash": "bc7b79a810fce2b7",
+      "bytes": 386389,
+      "generatedAt": "2026-12-19T12:15:17.121Z",
+      "note": "legacy collision canonical"
+    },
+    "stagedWorldV2b2": {
+      "sha256": "0d5973f9e5402e1447d25f209e8d5be520744d6c7c5a5769001dbc750ff29344",
+      "contentHash": "9ee23d194051617a",
+      "bytes": 396418,
+      "generatedAt": "2026-12-19T12:15:17.121Z",
+      "note": "B2 QA waiver-aware pass snapshot"
+    },
+    "fullVisualManifest": {
+      "sha256": "03babb16b7ad3fae4246517ce39f6a626ac604a27e766c40fb2fc5671dd28838",
+      "generatedAt": "2026-12-19T12:15:17.121Z"
+    },
+    "fullProfile": {
+      "sha256": "f3e1fc83b92845dafc95ae1890eba3ed6653f28f9a4a190a7c91e58f197349ee",
+      "bytes": 1921500
+    },
+    "b1GateAtReport": {
+      "total": 29,
+      "pass": 26,
+      "fail": 3,
+      "blockers": [
+        "world.validation",
+        "evidence.snapshotChain",
+        "stations.mapping"
+      ]
+    }
+  },
+  "attempt": {
+    "command": "B2_COLLISION_ROUTES=all node scripts/build-world.mjs (no B2_COLLISION_STAGE)",
+    "cwd": "D:/project/opensource/shuyou-taishan/openworld",
+    "log": ".tmp/b2-s4-cutover/build-canonical.log",
+    "result": {
+      "canonicalWorldV2": {
+        "sha256": "9c96d59bba1a097770fccf367e8c8253b16ca1c886616038b75ba4294ca52e31",
+        "contentHash": "c9dd2ac580143ef5",
+        "bytes": 396418,
+        "generatedAt": "2026-12-19T14:19:23.983Z"
+      },
+      "fullVisualManifest": {
+        "sha256": "127a3e83a4c61c60b913537df583e79d631249ac735893a86ebf83e7d80d250d",
+        "generatedAt": "2026-12-19T14:19:23.983Z"
+      },
+      "collisionBytes": {
+        "street": 213779,
+        "stairs": 333581,
+        "full": 993268,
+        "total": 1540628
+      },
+      "fullProfileUnchanged": true
+    },
+    "expectedContentHash": "9ee23d194051617a",
+    "actualContentHash": "c9dd2ac580143ef5",
+    "contentHashAligned": false,
+    "diffLeaves": [
+      "generatedAt: 2026-12-19T12:15:17.121Z -> 2026-12-19T14:19:23.983Z",
+      "contentHash: 9ee23d194051617a -> c9dd2ac580143ef5",
+      "routes[2].visualSource.manifest.sha256: 03babb16... -> 127a3e83...",
+      "visualSource.manifest.sha256: 03babb16... -> 127a3e83...",
+      "sources[15].sha256 (b1-full-visual-manifest): 03babb16... -> 127a3e83..."
+    ],
+    "rootCause": "applyFullVisualSource writes full-visual-manifest.generatedAt = worldV2.generatedAt. The manifest sha enters world.sources and full route visualSource.manifest.sha256, which is inside contentHash = sha(JSON.stringify(routes)). Non-stage canonical build uses new Date() for worldV2.generatedAt (docs/plans/B2-adoption-status.md §5.4 explicitly says so); B2_COLLISION_STAGE=1 pins generatedAt to canonical's old value, which is why the staged 9ee23 contentHash is only reproducible with the old generatedAt. Every route/collision/decision/v4 value is otherwise identical (byte-identical besides the manifest-sha leaves).",
+    "proof": "Setting full-visual-manifest.generatedAt back to 2026-12-19T12:15:17.121Z reproduces sha256 03babb16b7ad3fae4246517ce39f6a626ac604a27e766c40fb2fc5671dd28838 exactly (see .tmp/b2-s4-cutover/try-reconstruct-manifest.mjs). So the rebuild is deterministic; only the generatedAt->manifest sha->contentHash coupling causes the mismatch."
+  },
+  "rollback": {
+    "performed": true,
+    "restored": [
+      "public/data/world.v2.json <- pre-S4 backup (4a950e86...)",
+      "public/data/generated/full-visual-manifest.json generatedAt -> 2026-12-19T12:15:17.121Z (sha 03babb16...)",
+      "public/data/cells.manifest.json <- pre-S4 backup",
+      "evidence/b2-adoption-build.json <- pre-S4 backup",
+      "world-src/route-audit/after-bypass-audit.json <- evidence/b1-after-bypass-audit-final.json (87f1bfc5...)",
+      "world-src/route-stations.json <- pre-S4 bytes (generatedAt 12:15:25.581Z, sources[street-normalized].sha256 6eb58d20...; sha 9f73a3e4...)"
+    ],
+    "verified": {
+      "canonicalWorldSha256": "4a950e86d247a7c87d183e55d5c6096670b898f8141cda585ef0e4727fb8bd84",
+      "canonicalContentHash": "bc7b79a810fce2b7",
+      "fullVisualManifestSha256": "03babb16b7ad3fae4246517ce39f6a626ac604a27e766c40fb2fc5671dd28838",
+      "afterBypassAuditSha256": "87f1bfc5b2975dffed1a3c672c919f72ab51ea1c460ec4f6831030d443dce6ad",
+      "routeStationsSha256": "9f73a3e4a140f28e4de069630c3861fedd76254d0a7f6c946292f4d86d29c895",
+      "gateAfterRollback": ".tmp/b2-s4-cutover/gate-after-full-rollback.json",
+      "gate": "26 PASS / 3 FAIL / 0 NOT_DONE (same as pre-S4: world.validation, evidence.snapshotChain, stations.mapping)"
+    },
+    "note": "During exploration, `node scripts/update-route-stations.mjs --help` and `node scripts/audit-after-bypass.mjs --help` were invoked as if --help were read-only: these two scripts do not parse --help and ran their normal write path once (22:18:15 local). Both outputs were restored: after-bypass-audit.json from its pre-S4 byte-identical evidence copy, route-stations.json reconstructed exactly to pre-S4 sha 9f73a3e4... (verified gate back to 26/29). No evidence file was left changed."
+  },
+  "options": [
+    {
+      "id": "A",
+      "title": "Adopt the QA-tested staged build as canonical (contentHash 9ee23 preserved)",
+      "detail": "Copy public/data/world.v2.b2.json -> public/data/world.v2.json and restore full-visual-manifest.generatedAt to 12:15:17.121Z (sha 03babb16) -> canonical sha 0d5973f9, contentHash 9ee23d194051617a, identical to the QA-approved snapshot. Or add a B2_GENERATED_AT pin to build-world so the canonical build reproduces the same bytes. Then continue the planned S4 refreeze (update-route-stations, validate-world, after-bypass, probe x2, walk, visual, topology/corners, disposition, ledger, gate 29/29, b2:qa/physics, check:e2e, test:unit, typecheck, check)."
+    },
+    {
+      "id": "B",
+      "title": "Accept c9dd2ac580143ef5 as the new canonical and re-QA on it",
+      "detail": "Keep the rebuild output (world sha 9c96d59b, generatedAt 14:19:23.983Z, manifest 127a3e83). Collision/geometry data is unchanged (only manifest sha leaf); re-run b2:qa:physics against the canonical world, re-freeze all B1 evidence + ledger, rerun gate. QA numbers expected same as 9ee23 but must be re-measured rather than assumed."
+    },
+    {
+      "id": "C",
+      "title": "Make build-world pin generatedAt for canonical rebuilds (e.g. B2_GENERATED_AT=2026-12-19T12:15:17.121Z)",
+      "detail": "One small build-world change -> rebuild yields contentHash 9ee23 and sha 0d5973f9 exactly; then same refreeze path as A. Keeps the literal S4 command sequence."
+    }
+  ],
+  "next": "await lead decision; task-50 remains in_progress (not completed)"
+}

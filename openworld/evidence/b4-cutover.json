@@ -1,0 +1,418 @@
+{
+  "schemaVersion": "b4-allroutes-cutover-1",
+  "generatedAt": "2026-12-19T16:34:47.395Z",
+  "task": "task-55",
+  "agent": "b4-nav-allroutes",
+  "decision": "B4 all-routes navigation cutover (S12): canonical world.v2.json = staged world.v2.b4.json with navigation layers + navigation gate for full 66 + street 3 + stairs 11 = 80 cells; NavWorld multi-route query module + all-routes e2e probe",
+  "status": "B4 all-routes navigation layer cutover DONE (narrow). B4 overall still NOT claimed: no NPC walks the graph in gameplay, no dynamic obstacle / clearance filtering, 3-lane waypoint graph not a Recast NavMesh; seam bridges are query-level geometry links, not gameplay portals; B2 QA remains waiver-aware.",
+  "canonical": {
+    "path": "public/data/world.v2.json",
+    "contentHash": "7dc11b8179f2715b",
+    "sha256": "ecd8561a92d0c0d01d6fde08a61dbfd5f84bf4e10fda0b9c6c2cba227bb1aff8",
+    "bytes": 459116,
+    "generatedAt": "2026-12-19T12:15:17.121Z",
+    "previousContentHash": "42aded411afd8f0d",
+    "previousSha256": "97cd697070030372f7ac2e9d9a009fb6a7a4d68ead6c723c337eb087af342fd4",
+    "previousBytes": 445731,
+    "mirrorsByteIdentical": [
+      "public/data/world.v2.b3.json",
+      "public/data/world.v2.b4.json",
+      "public/data/world.v2.b2.json"
+    ]
+  },
+  "navigation": {
+    "format": "nav-cell-v1",
+    "graphFormat": "nav-graph-v1",
+    "routes": 3,
+    "cells": 80,
+    "blocks": 80,
+    "nodes": 49665,
+    "edges": 148974,
+    "intraCellEdges": 148435,
+    "portals": 77,
+    "portalEdges": 539,
+    "navBytes": 9849570,
+    "byRoute": {
+      "full": {
+        "cells": 66,
+        "stations": 13042,
+        "nodes": 39126,
+        "edges": 117371,
+        "intraCellEdges": 116916,
+        "portals": 65,
+        "portalEdges": 455,
+        "manifestSha256": "5d19f2594416d8bbaec72537095574d75c464eeb7b5d4a4050628d367e9fa33f",
+        "manifestBytes": 91142,
+        "blockBytes": 7807659,
+        "unchangedFromS11": true
+      },
+      "street": {
+        "cells": 3,
+        "stations": 246,
+        "nodes": 738,
+        "edges": 2207,
+        "intraCellEdges": 2193,
+        "portals": 2,
+        "portalEdges": 14,
+        "manifestSha256": "0295957a97fe4da5b1579a2e4e51b17bbb0f11c96a5d8439279056e0a9c15a92",
+        "manifestBytes": 7085,
+        "blockBytes": 135676,
+        "newInS12": true
+      },
+      "stairs": {
+        "cells": 11,
+        "stations": 3267,
+        "nodes": 9801,
+        "edges": 29396,
+        "intraCellEdges": 29326,
+        "portals": 10,
+        "portalEdges": 70,
+        "manifestSha256": "6ffb26b1076d7fd50ac28b5f7ddd925b7f4a9436379c381d3b1ff492ec0a86e5",
+        "manifestBytes": 17253,
+        "blockBytes": 1906235,
+        "newInS12": true
+      }
+    },
+    "requiredLayersByRoute": {
+      "full": [
+        "collision",
+        "navigation"
+      ],
+      "street": [
+        "collision",
+        "navigation"
+      ],
+      "stairs": [
+        "collision",
+        "navigation"
+      ]
+    },
+    "legacyRequired": null,
+    "navSourceProjection": {
+      "contentHash": "14fc8245e0574982",
+      "sha256": "9be894831f67db8d9549c9a119e3a01fb0b860bf3ab85c967f88666e49e7aea9",
+      "bytes": 398474,
+      "strippedNavLayers": 80,
+      "strippedRouteMetadata": 3
+    },
+    "validation": {
+      "report": "test-results/world-v2-validation.json",
+      "sha256": "0988c13f17100df34eca72c615f9eb4653f6e05e1217cd174bee5bb83f0b0cbe",
+      "errors": 0,
+      "warnings": 240,
+      "legacyStepsWarnings": 0,
+      "navRoutes": 3,
+      "blocks": 80,
+      "nodes": 49665
+    }
+  },
+  "navWorld": {
+    "module": "src/nav/navWorld.ts",
+    "schema": "nav-world-v1",
+    "methods": [
+      "createNavWorld",
+      "loadNavWorld",
+      "setActiveRoute",
+      "connectivity",
+      "unionConnectivity",
+      "nearestNode",
+      "nearestNodeAtS",
+      "findPath",
+      "findPathBetweenPoints",
+      "findPathBetweenS",
+      "findPathAcrossRoutes",
+      "summary"
+    ],
+    "perRouteConnectivity": {
+      "full": 39126,
+      "street": 738,
+      "stairs": 9801
+    },
+    "seamMaxDistanceM": 0.75,
+    "seamPenaltyM": 0.25,
+    "seams": [
+      {
+        "pair": "full|street",
+        "bridges": 672,
+        "maxBridgeDistanceM": 0.721708
+      },
+      {
+        "pair": "full|stairs",
+        "bridges": 6283,
+        "maxBridgeDistanceM": 0.749076
+      }
+    ],
+    "unionConnectivity": {
+      "nodes": 49665,
+      "reached": 49665,
+      "components": 1,
+      "allConnected": true
+    },
+    "unionWithoutSeams": {
+      "components": 3,
+      "reached": 39126,
+      "allConnected": false
+    },
+    "crossRoutePath": {
+      "from": "street s=1660",
+      "to": "stairs s=8880",
+      "routeIds": [
+        "street",
+        "full",
+        "stairs"
+      ],
+      "routeTransitions": 2,
+      "seamEdges": 2,
+      "cost": 7165.742,
+      "note": "query-level seam bridges only; not a gameplay portal"
+    }
+  },
+  "e2e": {
+    "path": "evidence/b4-allroutes-e2e.json",
+    "sha256": "2d19348f772d4e32d5d4f40c99d15b8a2722f3af9c07d7978712d860f2433d99",
+    "pass": 30,
+    "total": 30,
+    "checks": [
+      "street/stairs nav gate cell.loaded requiredLayers includes navigation",
+      "street/stairs nav layer.ready events",
+      "NavWorld 3 routes active=zone, all connected, union connected 49665 via 672+6283 seams",
+      "street navQuery 3 cells / cost 232.049 / 244 nodes; stairs navQuery 11 cells / cost 878.163 / 3263 nodes",
+      "simulate street 1654.2->1742.6 (2298 ticks), stairs 8252.2->8338.19 (2434 ticks): 0 falls / 0 stuck; next cell nav ready; no failures",
+      "navAcross street->full->stairs 2 seam crossings; seams:false null",
+      "full boot + navQuery 66 cells / 65 transitions",
+      "0 console/page errors"
+    ]
+  },
+  "tickChanges": {
+    "s11": {
+      "forwardTicks": 266620,
+      "reverseTicks": 256160,
+      "groundedTicks": [
+        264092,
+        102393
+      ],
+      "walkRoundTripTicks": 522775
+    },
+    "s12": {
+      "forwardTicks": 266622,
+      "reverseTicks": 256160,
+      "groundedTicks": [
+        264124,
+        102393
+      ],
+      "walkRoundTripTicks": 522775
+    },
+    "delta": {
+      "forwardTicks": 2,
+      "reverseTicks": 0,
+      "groundedForward": 32,
+      "groundedReverse": 0,
+      "walkRoundTrip": 0
+    },
+    "note": "all-route nav gate; outcome unchanged (reached both ends, 0 falls, 0 stuck, 0 errors); probe run1==run2 fully identical; walk extras roundtrip 522775 unchanged; variants same as S11.",
+    "variants": {
+      "baseline-la1.5": 266622,
+      "lookAhead-1.0": 266764,
+      "lookAhead-1.8": 266520,
+      "lookAhead-2.0": 266440,
+      "lateral-plus-0.6": 266626,
+      "lateral-minus-0.6": 266628,
+      "fps-33": 266622
+    }
+  },
+  "reruns": [
+    "cutover: world.v2.b4.json -> world.v2.json; b3/b2/b4 mirrors byte-identical; update-route-stations; stage-b3-streaming; stage-b4-nav (idempotent); validate-world canonical",
+    "after-bypass audit re-run: 0 flagged / 0 zones (final/arc copies)",
+    "probe-full-route run1+run2 (F 266622 / R 256160; identical) + bi",
+    "probe-full-route-walk: 43/43 PASS; roundtrip 522775; trace f358d20a...",
+    "probe-full-visual: 20 shots, 0 errors; audit-visual-source: 10/10 PASS",
+    "audit-g2-topology: 10/10 PASS; disposition rebuilt S12: 19/19 closed-by-candidate-rework",
+    "probe-nav-allroutes: 30/30 PASS",
+    "B2 re-bake x2 (B4_NAV=1): 80/80 docs equal, staged==canonical; B2 QA canonical waiver-aware PASS; collider validator 80/80 0 err/0 warn",
+    "b3:e2e 26/26; check:e2e PASS; b3:validate PASS; b4:validate PASS; npm run check exit 0",
+    "npm run build PASS; dist world == canonical; prod surface probe apiPresent=false, locked, HUD 1654.6->1655.6, errors []",
+    "ledger refreeze -> 27 assertions / 18 hash chain; gate 29/29 PASS"
+  ],
+  "refreeze": {
+    "previousStage": "S11",
+    "previousLedgerSha256": "9174e84233961b6fbf8c7b5cc90f3d2ee2e1c0b8b5267f1c11e9abe83c10d796",
+    "previousGateReportSha256": "8bb0f5df0db86d8e8c960ccc3464f31fe0c1d451d8d565218d49281f2fbe1e21",
+    "ledger": {
+      "path": "evidence/b1-arc-reparam.json",
+      "sha256": "681de22f58919d602944960a8aba6acd7aa3ab0482ade0de2171617cd6bb5f93",
+      "assertions": 27,
+      "mismatchesBefore": 14
+    },
+    "gateReport": {
+      "path": "evidence/b1-gate-report.json",
+      "sha256": "d4adee3b15801104903d95d01971bc061a35e89dd099b854f38bc9aa3e821f17",
+      "pass": 29,
+      "fail": 0,
+      "notDone": 0
+    },
+    "archives": [
+      "evidence/b1-arc-reparam.s11-archive.json",
+      "evidence/b1-gate-report.s11-archive.json",
+      "evidence/b4-cutover.s11-archive.json",
+      "evidence/b4-cutover-e2e.s11-archive.json"
+    ]
+  },
+  "codeChanges": [
+    "scripts/build-nav-graph.mjs",
+    "scripts/b4-nav-layer.mjs",
+    "scripts/stage-b4-nav.mjs",
+    "scripts/validate-world.mjs",
+    "scripts/stage-b3-streaming.mjs",
+    "src/nav/navWorld.ts (new)",
+    "src/game/app.ts",
+    "tests/unit/navWorld.test.mjs (new)",
+    "tests/unit/b4Navigation.test.mjs",
+    "tests/unit/worldDatabase.test.mjs",
+    "tests/unit/navGraph.test.mjs",
+    "tests/unit/b2CollisionAdoption.test.mjs",
+    "tests/probe-nav-allroutes.mjs (new)",
+    "package.json"
+  ],
+  "artifacts": {
+    "public/data/world.v2.json": {
+      "bytes": 459116,
+      "sha256": "ecd8561a92d0c0d01d6fde08a61dbfd5f84bf4e10fda0b9c6c2cba227bb1aff8"
+    },
+    "public/data/world.v2.b3.json": {
+      "bytes": 459116,
+      "sha256": "ecd8561a92d0c0d01d6fde08a61dbfd5f84bf4e10fda0b9c6c2cba227bb1aff8"
+    },
+    "public/data/world.v2.b4.json": {
+      "bytes": 459116,
+      "sha256": "ecd8561a92d0c0d01d6fde08a61dbfd5f84bf4e10fda0b9c6c2cba227bb1aff8"
+    },
+    "public/data/world.v2.b2.json": {
+      "bytes": 459116,
+      "sha256": "ecd8561a92d0c0d01d6fde08a61dbfd5f84bf4e10fda0b9c6c2cba227bb1aff8"
+    },
+    "public/data/generated/nav/manifest.json": {
+      "bytes": 91142,
+      "sha256": "5d19f2594416d8bbaec72537095574d75c464eeb7b5d4a4050628d367e9fa33f"
+    },
+    "public/data/generated/nav/street/manifest.json": {
+      "bytes": 7085,
+      "sha256": "0295957a97fe4da5b1579a2e4e51b17bbb0f11c96a5d8439279056e0a9c15a92"
+    },
+    "public/data/generated/nav/stairs/manifest.json": {
+      "bytes": 17253,
+      "sha256": "6ffb26b1076d7fd50ac28b5f7ddd925b7f4a9436379c381d3b1ff492ec0a86e5"
+    },
+    "evidence/b1-arc-reparam.json": {
+      "bytes": 53315,
+      "sha256": "681de22f58919d602944960a8aba6acd7aa3ab0482ade0de2171617cd6bb5f93"
+    },
+    "evidence/b1-gate-report.json": {
+      "bytes": 54575,
+      "sha256": "d4adee3b15801104903d95d01971bc061a35e89dd099b854f38bc9aa3e821f17"
+    },
+    "test-results/world-v2-validation.json": {
+      "bytes": 21986,
+      "sha256": "0988c13f17100df34eca72c615f9eb4653f6e05e1217cd174bee5bb83f0b0cbe"
+    },
+    "evidence/b-full-route-probe.json": {
+      "bytes": 42125,
+      "sha256": "c02019eaad20c227c9419210477f7d27a06a3d13e01c8e8a3a5e2a1cc6078959"
+    },
+    "evidence/b-full-route-probe-repeat.json": {
+      "bytes": 42124,
+      "sha256": "05485548867229f90bd9b582eedbc07269c6f8b0b8ccd7a32b8541422a869721"
+    },
+    "evidence/b-full-route-probe-bi.json": {
+      "bytes": 3146,
+      "sha256": "7fa4ef24b4d47f7a31207eb329d325aefc13d0637421b16ada68e4143b0b23e0"
+    },
+    "evidence/b-full-route-walk-extras.json": {
+      "bytes": 24174,
+      "sha256": "f1bd1fb16d7115a2798abaf319062a3371814bdff0040f8003208c4fe84e4317"
+    },
+    "evidence/b-full-route-walk-trace.json.gz": {
+      "bytes": 7080493,
+      "sha256": "f358d20a63837ed6e2a0544370e1d88d73a9bd4c3715fced2cc7c91b2a962b30"
+    },
+    "evidence/b1-visual-source-shots.json": {
+      "bytes": 81255,
+      "sha256": "26a046e7f239cadfa8aeec45f42eaca8187f97c800d874faf321a9915721300d"
+    },
+    "world-src/route-audit/visual-source-audit.json": {
+      "bytes": 20739,
+      "sha256": "0246b4c8da29dbaa5ca892ac0187b4b32b0c4d77448de049df122f1fcda2626b"
+    },
+    "world-src/route-audit/g2-topology-audit.json": {
+      "bytes": 45354,
+      "sha256": "d64705f17bcf1190861cedb0247d711ec9a7b9103b81eb5bf2fdbd4046aaaef4"
+    },
+    "world-src/route-audit/overpass-disposition.json": {
+      "bytes": 23612,
+      "sha256": "54c801d1e94e55e75a922405241ea0a358403e3b0c451e5ad178ddb7ef3c5696"
+    },
+    "world-src/route-audit/after-bypass-audit.json": {
+      "bytes": 449383,
+      "sha256": "d562f4141e591bc0e879cd253c219db20fdfbf9606383da3f780d751d41e1708"
+    },
+    "world-src/route-stations.json": {
+      "bytes": 90029,
+      "sha256": "0f1245d1218864703810cade8322211ee00666a269d1a3897139a21f114429ec"
+    },
+    "world-src/route-stations.b3.json": {
+      "bytes": 90241,
+      "sha256": "4487c6ab5d45da2918fe335c0c3ceafccae9c4cc95d58e143c59bf448d087919"
+    },
+    "world-src/route-stations.b4.json": {
+      "bytes": 90311,
+      "sha256": "5f83db475e3ef23f6c3d0e3b02ddc8edacbb70994aeb4b5c28df17a2c35c4cce"
+    },
+    "evidence/b4-nav-stage.json": {
+      "bytes": 8206,
+      "sha256": "67d79a5a3b46880ea904397f0a01c91585e63e813005172c8373880e8dadf01c"
+    },
+    "evidence/b4-allroutes-e2e.json": {
+      "bytes": 15904,
+      "sha256": "2d19348f772d4e32d5d4f40c99d15b8a2722f3af9c07d7978712d860f2433d99"
+    },
+    "evidence/b3-streamer-v2-e2e.json": {
+      "bytes": 13517,
+      "sha256": "9ab53c9b306814fe70ea45050464206666e112633fd86c85a13164b977b7ae84"
+    },
+    "evidence/b2-collider-qa-canonical.json": {
+      "bytes": 604802,
+      "sha256": "d783f8d446b6c003e647391fff325b98dde43115474916d9db783e688d3f7463"
+    },
+    "evidence/b2-collider-physics-canonical.json": {
+      "bytes": 250817,
+      "sha256": "dbceead2fd9e45cdd2826ea1afd66c5a9aa68f0babc4515804d8b0cee21da722"
+    },
+    "evidence/b2-collider-validation-canonical.json": {
+      "bytes": 72214,
+      "sha256": "890cf07d889c3a5ae61d84e4ca1c33b7c5775ba2c468d90b114f6223eaaa3b0b"
+    },
+    "evidence/b2-adoption-build.json": {
+      "bytes": 77741,
+      "sha256": "a0a6e8024a5b63ffd76762b43c09961bbf17c64063bdeff829a71e22b9677e2d"
+    },
+    "evidence/b2-w1-determinism.json": {
+      "bytes": 1581,
+      "sha256": "60d3821e78e32dbb4f61b2d7824da9a0001f637d4c3670373d4f5e2acb624424"
+    },
+    "evidence/b2-s12-determinism.json": {
+      "bytes": 19218,
+      "sha256": "539210baec1052f860a16fd46ea8fca176df6a0f0af4e5a96dfe7f86ba69333c"
+    },
+    "evidence/b3-streaming-stage.json": {
+      "bytes": 3447,
+      "sha256": "85c06084d5add6f52cd3a9e19473529b02e13458448aec783fd98dccc1e6738c"
+    }
+  },
+  "notClaimed": [
+    "No NPC walks the graph in gameplay (NavWorld is a query module + debug API only).",
+    "No dynamic obstacle / clearance filtering: 3-lane waypoint graph, not a Recast NavMesh; the 3-lane corridor check uses collision ground half-width (full/stairs 2.3 m, street 2.7 m).",
+    "Seam bridges (<=0.75 m node-to-node) are query-level geometry links between alternate route representations, not gameplay portals and not written to nav data/world.v2.",
+    "B2 QA is waiver-aware (literalPass=false; Q05-G1a / Q09-R1), not a literal pass.",
+    "Visual full-13-col disclosure unchanged: 6 high / 1 zone (walkable band 0 flagged).",
+    "Street nav follows street.normalized lane (repaired hairpin chord + 0.9 m tail extension, candidate-pending-field-validation); it inherits that route guide, no new geometry decision."
+  ]
+}

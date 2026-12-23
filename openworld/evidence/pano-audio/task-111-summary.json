@@ -1,0 +1,151 @@
+{
+  "schemaVersion": "task-111-summary-1",
+  "generatedAt": "2026-12-20T17:05:00+08:00",
+  "task": "task-111",
+  "title": "全景音频体验：6段原创配乐 + 山林声景 + 26站解说/典故字幕 + AI导游",
+  "appSha256": "FE357724872A172983713B1DD88899353DEDD35E89C0CDC71B92005C1D7B4813",
+  "appBytes": 208505,
+  "worldContentHash": "a55922c3543c803e",
+  "worldContentHashUnchanged": true,
+  "changedFiles": [
+    "openworld/src/game/app.ts",
+    "openworld/src/audio/audioDirector.ts",
+    "openworld/package.json",
+    "openworld/tests/c-slice-e2e.mjs"
+  ],
+  "newFiles": [
+    "openworld/src/audio/musicScore.ts",
+    "openworld/src/audio/soundscape.ts",
+    "openworld/src/audio/aiGuide.ts",
+    "openworld/src/audio/audioExperience.ts",
+    "openworld/src/ui/audioGuidePanel.ts",
+    "openworld/tests/unit/panoramaAudio.test.mjs",
+    "openworld/tests/audio-experience-e2e.mjs",
+    "openworld/scripts/audio/synthlib.py",
+    "openworld/scripts/audio/taishan_music.py",
+    "openworld/scripts/audio/taishan_soundscape.py",
+    "openworld/scripts/audio/gen_guide_tts.py",
+    "openworld/scripts/audio/build_audio_manifest.py",
+    "openworld/scripts/audio/audit_audio_assets.py",
+    "openworld/world-src/audio/taishan-guide.json",
+    "openworld/docs/plans/PANORAMA-AUDIO.md",
+    "openworld/evidence/pano-audio/audio-assets-qa.json",
+    "openworld/evidence/pano-audio/audio-experience-e2e.json",
+    "openworld/public/audio/manifest.json",
+    "openworld/public/audio/guide.json",
+    "openworld/public/audio/music/manifest.json",
+    "openworld/public/audio/ambience/manifest.json",
+    "openworld/public/audio/guide/manifest.json",
+    "openworld/public/audio/music/{daimiao,hongmen,shandao,yunti,tiandao,riguan}.mp3",
+    "openworld/public/audio/ambience/{wind,birds,insects,stream,waterfall,market,temple,rain}.mp3",
+    "openworld/public/audio/guide/<26 station ids>.mp3"
+  ],
+  "packageJson": {
+    "testUnitAddition": "tests/unit/panoramaAudio.test.mjs",
+    "newScript": "audio:e2e = node tests/audio-experience-e2e.mjs"
+  },
+  "testEvidence": {
+    "typecheck": {
+      "cmd": "npx tsc --noEmit",
+      "exit": 0
+    },
+    "unit": {
+      "cmd": "npm run test:unit",
+      "tests": 905,
+      "pass": 903,
+      "skipped": 2,
+      "fail": 0,
+      "beforeTask111": 891,
+      "delta": "+14 panoramaAudio",
+      "afterOtherAgents": {
+        "cmd": "npm run test:unit",
+        "at": "2026-12-20T17:09",
+        "tests": 951,
+        "pass": 949,
+        "skipped": 2,
+        "fail": 0,
+        "note": "other agents appended entryVista/landscapeBackdropVeg/sceneryFx unit files after task-111 wiring; panoramaAudio 14 still pass."
+      }
+    },
+    "panoramaAudio": {
+      "file": "tests/unit/panoramaAudio.test.mjs",
+      "tests": 14,
+      "pass": 14,
+      "fail": 0
+    },
+    "audioExperienceE2e": {
+      "file": "tests/audio-experience-e2e.mjs",
+      "checks": 43,
+      "pass": 43,
+      "fail": 0,
+      "evidence": "evidence/pano-audio/audio-experience-e2e.json",
+      "result": "43/43 PASS on FE3577"
+    },
+    "cSliceE2e": {
+      "file": "tests/c-slice-e2e.mjs",
+      "checks": 309,
+      "pass": 309,
+      "fail": 0,
+      "beforeTask111": 308,
+      "note": "changed start.audioStarted beds===true -> beds===false; added start.audioExperienceStarted",
+      "flakeNote": "one run after a timing change failed extend.timeHudMatchesView (game-minute boundary race, pre-existing); immediate rerun on the same app hash: 309/309 PASS.",
+      "result": "309/309 PASS on FE3577"
+    },
+    "dMainlineE2e": {
+      "file": "tests/d-mainline-e2e.mjs",
+      "checks": 450,
+      "pass": 450,
+      "fail": 0,
+      "note": "unchanged",
+      "result": "450/450 PASS on FE3577"
+    },
+    "audioAssetsQa": {
+      "ok": true,
+      "evidence": "evidence/pano-audio/audio-assets-qa.json"
+    }
+  },
+  "audioTotals": {
+    "musicTracks": 6,
+    "ambienceLayers": 8,
+    "guideStations": 26,
+    "guideTotalSec": 626.6,
+    "guideNarrationChars": 2871,
+    "guideCues": 113,
+    "guideAnecdotes": 53,
+    "guideQa": 55,
+    "faq": 12,
+    "musicBytes": 5942540,
+    "ambienceBytes": 2909620,
+    "guideBytes": 3769200,
+    "totalBytes": 12621360
+  },
+  "webAudioWiring": {
+    "oldDroneBedsDisabled": true,
+    "audioDirectorBedsFalseInApp": true,
+    "keyU": "open/close 听山 panel (playing/title)",
+    "devApi": [
+      "audioExperience()",
+      "audioGuide()",
+      "audioGuideToggle(force?)"
+    ],
+    "pointerLock": "opening guide (U) releases pointer lock; lock-loss guard includes audioGuidePanel; screen stays playing"
+  },
+  "notVerified": [
+    "real human listening/acceptance of music or ambience",
+    "cultural/historical review (pending)",
+    "real AI endpoint key (mock-tested only)"
+  ],
+  "notes": [
+    "app.ts final after pano-entry-vista + pano-avatar window; not touched by others afterwards.",
+    "world.v2/v3 contentHash unchanged: a55922c3543c803e",
+    "no gate script / gate evidence changes; gate rebind left to pano-gate-rebind"
+  ],
+  "appFrozenAt": "2026-12-20T17:06:58+08:00",
+  "appNotes": [
+    "Final app.ts = FA7ACE... + 12 B HUD hint only (hud-hint locked text adds \" · U 听山\").",
+    "After this no further app.ts / imported file changes by c-audio-bus."
+  ],
+  "otherAgentsRevalidatedOnFinalApp": {
+    "avatarAppE2e": "66/66 PASS on FE3577 (pano-avatar, evidence/p1-avatar/app-e2e.json inputs.appTsSha256=fe3577...)"
+  }
+}

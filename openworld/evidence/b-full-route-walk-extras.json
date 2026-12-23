@@ -1,0 +1,1041 @@
+{
+  "schemaVersion": "b1-walk-extras-1",
+  "probeVersion": "1.0.0",
+  "generator": "tests/probe-full-route-walk.mjs",
+  "generatedAt": "2026-12-22T11:25:31.756Z",
+  "startedAt": "2026-12-22T11:16:32.690Z",
+  "readyAt": "2026-12-22T11:16:39.581Z",
+  "finishedAt": "2026-12-22T11:25:31.756Z",
+  "elapsedMs": 532175,
+  "totalElapsedMs": 539066,
+  "baseUrl": "http://127.0.0.1:4195",
+  "ready": true,
+  "routeId": "full",
+  "route": {
+    "id": "full",
+    "sMin": 0,
+    "sMax": 9887.018595794769,
+    "cellCount": 66,
+    "guideUrl": "generated/full-profile.json",
+    "guideSchemaVersion": "full-profile-candidate-1"
+  },
+  "worldContentHash": "4997064cd74b8e0d",
+  "worldV2Sha256": "e3bb50e0d4cd00361419b9d9ebe7bcccb50e6115d10815655b8cf6140a5846a3",
+  "guideSha256": "2ad6f730da7c47ac",
+  "guideFileSha256": "2ad6f730da7c47acd60d9c71b2e78f45b7c91f717ffee3d4204a6ef395ac59cd",
+  "stopAt": {
+    "forward": 9886.318595794768,
+    "return": 284,
+    "forwardBackoffS": 0.7,
+    "courtyardStartS": 284
+  },
+  "courtyardStartS": 284,
+  "baselineLookAhead": 1.5,
+  "tickHz": 60,
+  "binding": {
+    "schemaVersion": "b1-evidence-binding-1",
+    "capturedAt": "2026-12-22T11:25:31.743Z",
+    "stableDuringProbe": true,
+    "ok": true,
+    "before": {
+      "capturedAt": "2026-12-22T11:16:32.691Z",
+      "routeId": "full",
+      "worldContentHash": "4997064cd74b8e0d",
+      "worldV2Sha256": "e3bb50e0d4cd00361419b9d9ebe7bcccb50e6115d10815655b8cf6140a5846a3",
+      "guideSha256": "2ad6f730da7c47ac",
+      "guideFileSha256": "2ad6f730da7c47acd60d9c71b2e78f45b7c91f717ffee3d4204a6ef395ac59cd"
+    },
+    "after": {
+      "capturedAt": "2026-12-22T11:25:31.743Z",
+      "routeId": "full",
+      "worldContentHash": "4997064cd74b8e0d",
+      "worldV2Sha256": "e3bb50e0d4cd00361419b9d9ebe7bcccb50e6115d10815655b8cf6140a5846a3",
+      "guideSha256": "2ad6f730da7c47ac",
+      "guideFileSha256": "2ad6f730da7c47acd60d9c71b2e78f45b7c91f717ffee3d4204a6ef395ac59cd"
+    },
+    "served": {
+      "checked": true,
+      "httpStatus": 200,
+      "contentHash": "4997064cd74b8e0d",
+      "recomputed": "4997064cd74b8e0d",
+      "selfConsistent": true,
+      "routeId": "full",
+      "routeMaxS": 9887.018595794769,
+      "courtyardSMax": 284,
+      "routeGuideSha256": "2ad6f730da7c47ac",
+      "guideUrl": "generated/full-profile.json",
+      "matchesDisk": true,
+      "matchesInitialState": true
+    },
+    "world": {
+      "path": "public/data/world.v2.json",
+      "bytes": 818912,
+      "sha256": "e3bb50e0d4cd00361419b9d9ebe7bcccb50e6115d10815655b8cf6140a5846a3",
+      "contentHash": "4997064cd74b8e0d",
+      "contentHashRecomputed": "4997064cd74b8e0d",
+      "contentHashSelfConsistent": true,
+      "worldId": "shuyou-taishan",
+      "generatedAt": "2026-12-22T10:40:17.561Z",
+      "generatedBy": "scripts/build-world-v4.mjs (W31 task-148) + world-src/spatial/spatial-graph.json",
+      "routeCount": 3
+    },
+    "guide": {
+      "path": "public/data/generated/full-profile.json",
+      "url": "generated/full-profile.json",
+      "schemaVersion": "full-profile-candidate-1",
+      "sha256": "2ad6f730da7c47ac",
+      "fileSha256": "2ad6f730da7c47acd60d9c71b2e78f45b7c91f717ffee3d4204a6ef395ac59cd",
+      "bytes": 3712988,
+      "recordBytes": 3712988
+    },
+    "route": {
+      "id": "full",
+      "title": "泰山御道 · 全路线 QA 探针",
+      "kind": "corridor-full-probe",
+      "sMin": 0,
+      "sMax": 9887.018595794769,
+      "cellCount": 66
+    }
+  },
+  "initialState": {
+    "zone": "full",
+    "s": 0,
+    "screen": "title",
+    "stats": {
+      "zone": "full",
+      "startedAt": "2026-12-22T11:16:37.698Z",
+      "fetchMs": 34.8,
+      "glbLoadMs": 0,
+      "physicsMs": 336.8,
+      "totalMs": 376.2,
+      "glbBytes": 0,
+      "colliderBytes": 4652074,
+      "glbTriangles": 0,
+      "glbMeshes": 0,
+      "colliderBodies": 116,
+      "groundTriangles": 0,
+      "colliderProxies": 116,
+      "collisionDocBytes": 4652074,
+      "notes": [
+        "B3: WorldStreamer v2 route runtime (default for all routes) — anchor-window prefetch, gate-first layer order, maxConcurrent=2, abort/retry/backoff, byte budgets.",
+        "B3/B4: route.streaming.requiredLayers = [\"gameplay\",\"collision\",\"navigation\"]; navigation is a required gate layer (nav-cell-v1 blocks, loader registered).",
+        "B4: navigation gate = verified nav-cell-v1 per-cell blocks (bytes/sha256 checked); cross-cell portal edges live in route.navigation.manifest (loadNavigationManifest).",
+        "B2: collision is instantiated from collider-proxy-v1 documents (one static Havok shape per proxy, filter masks applied); guide is navigation only."
+      ]
+    },
+    "routeMaxS": 9887.018595794769
+  },
+  "continuousRoundTrip": {
+    "ok": true,
+    "reachedStopAt": true,
+    "startS": 284.3,
+    "endS": 283.17,
+    "requestedSeconds": 10000,
+    "simulatedTicks": 535693,
+    "minY": 155.4,
+    "maxY": 1534.13,
+    "groundedTicks": 535436,
+    "ungroundedTicks": 257,
+    "fallRespawns": 0,
+    "stuck": false,
+    "stuckAtS": null,
+    "tickHz": 60,
+    "frameFps": null,
+    "frames": 535693,
+    "clockDroppedTicks": 0,
+    "roundTrip": true,
+    "reachedTurn": true,
+    "turnS": 9886.918097038557,
+    "turnTick": 273933,
+    "forwardTicks": 273933,
+    "returnTicks": 261760,
+    "speedTier": "brisk",
+    "lookAhead": 1.5,
+    "direction": 1,
+    "teleports": 0,
+    "durationMs": 126533,
+    "consoleErrorsDuring": 0,
+    "pageErrorsDuring": 0
+  },
+  "trace": {
+    "path": "evidence/b-full-route-walk-trace.json.gz",
+    "format": "jsonl+gzip (line 1: JSON header; following lines: JSON rows in header.fields order)",
+    "gzip": true,
+    "sha256": "41d586a7caaa966112d763e8298c39f66f20bda53bad4b963eaa0ac06c1ce009",
+    "bytes": 7124784,
+    "textBytes": 39612627,
+    "rows": 535693,
+    "fields": [
+      "tick",
+      "t",
+      "s",
+      "x",
+      "y",
+      "z",
+      "lateral",
+      "grounded",
+      "speed",
+      "cell"
+    ]
+  },
+  "robustness": {
+    "definition": "full-route forward walks (stopAt = sMax - 0.7, startS = courtyardSMax ~284) from a documented teleport setup (P2 courtyard cut: courtyard free-roam is covered by panorama-e2e)",
+    "baselineLookAhead": 1.5,
+    "variantCount": 7,
+    "variants": [
+      {
+        "id": "baseline-la1.5",
+        "kind": "baseline",
+        "lookAhead": 1.5,
+        "lateralOffset": 0,
+        "fps": null,
+        "description": "baseline lookAhead 1.5, 60 Hz, centred start",
+        "setup": {
+          "teleportAtS": 284,
+          "lateralOffset": 0,
+          "startS": 284.3019019694059,
+          "startLateral": 0,
+          "startX": 28.879,
+          "startZ": -217.321
+        },
+        "durationMs": 59139,
+        "consoleErrorsDuring": 0,
+        "pageErrorsDuring": 0,
+        "ok": true,
+        "reachedStopAt": true,
+        "startS": 284.3,
+        "endS": 9886.92,
+        "simulatedTicks": 273934,
+        "groundedTicks": 273698,
+        "ungroundedTicks": 236,
+        "fallRespawns": 0,
+        "stuck": false,
+        "stuckAtS": null,
+        "tickHz": 60,
+        "frameFps": null,
+        "frames": 273934,
+        "clockDroppedTicks": 0,
+        "minY": 155.49,
+        "maxY": 1534.14
+      },
+      {
+        "id": "lookAhead-1.0",
+        "kind": "lookAhead",
+        "lookAhead": 1,
+        "lateralOffset": 0,
+        "fps": null,
+        "description": "shorter look-ahead 1.0 m",
+        "setup": {
+          "teleportAtS": 284,
+          "lateralOffset": 0,
+          "startS": 284.3019019694059,
+          "startLateral": 0,
+          "startX": 28.879,
+          "startZ": -217.321
+        },
+        "durationMs": 55083,
+        "consoleErrorsDuring": 0,
+        "pageErrorsDuring": 0,
+        "ok": true,
+        "reachedStopAt": true,
+        "startS": 284.3,
+        "endS": 9886.92,
+        "simulatedTicks": 274034,
+        "groundedTicks": 273839,
+        "ungroundedTicks": 195,
+        "fallRespawns": 0,
+        "stuck": false,
+        "stuckAtS": null,
+        "tickHz": 60,
+        "frameFps": null,
+        "frames": 274034,
+        "clockDroppedTicks": 0,
+        "minY": 155.49,
+        "maxY": 1534.14
+      },
+      {
+        "id": "lookAhead-1.8",
+        "kind": "lookAhead",
+        "lookAhead": 1.8,
+        "lateralOffset": 0,
+        "fps": null,
+        "description": "longer look-ahead 1.8 m",
+        "setup": {
+          "teleportAtS": 284,
+          "lateralOffset": 0,
+          "startS": 284.3019019694059,
+          "startLateral": 0,
+          "startX": 28.879,
+          "startZ": -217.321
+        },
+        "durationMs": 57467,
+        "consoleErrorsDuring": 0,
+        "pageErrorsDuring": 0,
+        "ok": true,
+        "reachedStopAt": true,
+        "startS": 284.3,
+        "endS": 9886.92,
+        "simulatedTicks": 273848,
+        "groundedTicks": 273586,
+        "ungroundedTicks": 262,
+        "fallRespawns": 0,
+        "stuck": false,
+        "stuckAtS": null,
+        "tickHz": 60,
+        "frameFps": null,
+        "frames": 273848,
+        "clockDroppedTicks": 0,
+        "minY": 155.49,
+        "maxY": 1534.14
+      },
+      {
+        "id": "lookAhead-2.0",
+        "kind": "lookAhead",
+        "lookAhead": 2,
+        "lateralOffset": 0,
+        "fps": null,
+        "description": "longer look-ahead 2.0 m",
+        "setup": {
+          "teleportAtS": 284,
+          "lateralOffset": 0,
+          "startS": 284.3019019694059,
+          "startLateral": 0,
+          "startX": 28.879,
+          "startZ": -217.321
+        },
+        "durationMs": 58387,
+        "consoleErrorsDuring": 0,
+        "pageErrorsDuring": 0,
+        "ok": true,
+        "reachedStopAt": true,
+        "startS": 284.3,
+        "endS": 9886.92,
+        "simulatedTicks": 273745,
+        "groundedTicks": 273482,
+        "ungroundedTicks": 263,
+        "fallRespawns": 0,
+        "stuck": false,
+        "stuckAtS": null,
+        "tickHz": 60,
+        "frameFps": null,
+        "frames": 273745,
+        "clockDroppedTicks": 0,
+        "minY": 155.49,
+        "maxY": 1534.14
+      },
+      {
+        "id": "lateral-plus-0.6",
+        "kind": "lateral",
+        "lookAhead": 1.5,
+        "lateralOffset": 0.6,
+        "fps": null,
+        "description": "start 0.6 m right of the centreline",
+        "setup": {
+          "teleportAtS": 284,
+          "lateralOffset": 0.6,
+          "startS": 284.3019019694059,
+          "startLateral": 0.599997899999998,
+          "startX": 29.30158,
+          "startZ": -216.89506
+        },
+        "durationMs": 58803,
+        "consoleErrorsDuring": 0,
+        "pageErrorsDuring": 0,
+        "ok": true,
+        "reachedStopAt": true,
+        "startS": 284.3,
+        "endS": 9886.92,
+        "simulatedTicks": 273934,
+        "groundedTicks": 273691,
+        "ungroundedTicks": 243,
+        "fallRespawns": 0,
+        "stuck": false,
+        "stuckAtS": null,
+        "tickHz": 60,
+        "frameFps": null,
+        "frames": 273934,
+        "clockDroppedTicks": 0,
+        "minY": 155.49,
+        "maxY": 1534.13
+      },
+      {
+        "id": "lateral-minus-0.6",
+        "kind": "lateral",
+        "lookAhead": 1.5,
+        "lateralOffset": -0.6,
+        "fps": null,
+        "description": "start 0.6 m left of the centreline",
+        "setup": {
+          "teleportAtS": 284,
+          "lateralOffset": -0.6,
+          "startS": 284.3019019694059,
+          "startLateral": -0.599997899999998,
+          "startX": 28.45642,
+          "startZ": -217.74694
+        },
+        "durationMs": 57550,
+        "consoleErrorsDuring": 0,
+        "pageErrorsDuring": 0,
+        "ok": true,
+        "reachedStopAt": true,
+        "startS": 284.3,
+        "endS": 9886.92,
+        "simulatedTicks": 273934,
+        "groundedTicks": 273683,
+        "ungroundedTicks": 251,
+        "fallRespawns": 0,
+        "stuck": false,
+        "stuckAtS": null,
+        "tickHz": 60,
+        "frameFps": null,
+        "frames": 273934,
+        "clockDroppedTicks": 0,
+        "minY": 155.49,
+        "maxY": 1534.13
+      },
+      {
+        "id": "fps-33",
+        "kind": "fps",
+        "lookAhead": 1.5,
+        "lateralOffset": 0,
+        "fps": 33,
+        "description": "33 fps display frame pacing, fixed 60 Hz physics ticks",
+        "setup": {
+          "teleportAtS": 284,
+          "lateralOffset": 0,
+          "startS": 284.3019019694059,
+          "startLateral": 0,
+          "startX": 28.879,
+          "startZ": -217.321
+        },
+        "durationMs": 56901,
+        "consoleErrorsDuring": 0,
+        "pageErrorsDuring": 0,
+        "ok": true,
+        "reachedStopAt": true,
+        "startS": 284.3,
+        "endS": 9886.92,
+        "simulatedTicks": 273933,
+        "groundedTicks": 273688,
+        "ungroundedTicks": 245,
+        "fallRespawns": 0,
+        "stuck": false,
+        "stuckAtS": null,
+        "tickHz": 60,
+        "frameFps": 33,
+        "frames": 150664,
+        "clockDroppedTicks": 0,
+        "minY": 155.49,
+        "maxY": 1534.13
+      }
+    ],
+    "allPass": true
+  },
+  "endState": {
+    "s": 9886.918097038557,
+    "y": 1534.1335628572308,
+    "x": -1698.1321815162557,
+    "z": -6826.931212619902,
+    "screen": "title",
+    "streaming": {
+      "current": "full-065",
+      "loaded": [
+        "full-000",
+        "full-001",
+        "full-002",
+        "full-003",
+        "full-004",
+        "full-005",
+        "full-006",
+        "full-007",
+        "full-008",
+        "full-009",
+        "full-010",
+        "full-011",
+        "full-012",
+        "full-013",
+        "full-014",
+        "full-015",
+        "full-016",
+        "full-017",
+        "full-018",
+        "full-019",
+        "full-020",
+        "full-021",
+        "full-022",
+        "full-023",
+        "full-024",
+        "full-025",
+        "full-026",
+        "full-027",
+        "full-028",
+        "full-029",
+        "w37-hutian-tea",
+        "full-030",
+        "full-031",
+        "full-032",
+        "full-033",
+        "full-034",
+        "full-035",
+        "full-036",
+        "full-037",
+        "full-038",
+        "full-039",
+        "full-040",
+        "full-041",
+        "full-042",
+        "full-043",
+        "full-044",
+        "full-045",
+        "full-046",
+        "full-047",
+        "full-048",
+        "full-049",
+        "full-050",
+        "full-051",
+        "full-052",
+        "full-053",
+        "full-054",
+        "full-055",
+        "full-056",
+        "full-057",
+        "full-058",
+        "full-059",
+        "full-060",
+        "full-061",
+        "full-062",
+        "full-063",
+        "full-064",
+        "full-065"
+      ],
+      "pending": [
+        "full-064",
+        "full-065"
+      ],
+      "loadedBytes": 35723203,
+      "cells": 66,
+      "events": [
+        {
+          "t": 24196,
+          "kind": "cancel",
+          "cell": "full-048",
+          "s": 9886.9
+        },
+        {
+          "t": 24196,
+          "kind": "cancel",
+          "cell": "full-052",
+          "s": 9886.9
+        },
+        {
+          "t": 24196,
+          "kind": "cancel",
+          "cell": "full-049",
+          "s": 9886.9
+        },
+        {
+          "t": 24196,
+          "kind": "cancel",
+          "cell": "full-049",
+          "s": 9886.9
+        },
+        {
+          "t": 24196,
+          "kind": "cancel",
+          "cell": "full-053",
+          "s": 9886.9
+        },
+        {
+          "t": 24196,
+          "kind": "cancel",
+          "cell": "full-050",
+          "s": 9886.9
+        },
+        {
+          "t": 24196,
+          "kind": "cancel",
+          "cell": "full-050",
+          "s": 9886.9
+        },
+        {
+          "t": 24196,
+          "kind": "cancel",
+          "cell": "full-054",
+          "s": 9886.9
+        },
+        {
+          "t": 24196,
+          "kind": "cancel",
+          "cell": "full-051",
+          "s": 9886.9
+        },
+        {
+          "t": 24196,
+          "kind": "cancel",
+          "cell": "full-051",
+          "s": 9886.9
+        },
+        {
+          "t": 24196,
+          "kind": "load-start",
+          "cell": "full-055",
+          "s": 9886.9
+        },
+        {
+          "t": 24196,
+          "kind": "load-start",
+          "cell": "full-055",
+          "s": 9886.9
+        },
+        {
+          "t": 24196,
+          "kind": "cancel",
+          "cell": "full-055",
+          "s": 9886.9
+        },
+        {
+          "t": 24196,
+          "kind": "cancel",
+          "cell": "full-052",
+          "s": 9886.9
+        },
+        {
+          "t": 24196,
+          "kind": "cancel",
+          "cell": "full-052",
+          "s": 9886.9
+        },
+        {
+          "t": 24196,
+          "kind": "cancel",
+          "cell": "full-056",
+          "s": 9886.9
+        },
+        {
+          "t": 24196,
+          "kind": "cancel",
+          "cell": "full-053",
+          "s": 9886.9
+        },
+        {
+          "t": 24196,
+          "kind": "cancel",
+          "cell": "full-053",
+          "s": 9886.9
+        },
+        {
+          "t": 24196,
+          "kind": "cancel",
+          "cell": "full-054",
+          "s": 9886.9
+        },
+        {
+          "t": 24196,
+          "kind": "cancel",
+          "cell": "full-054",
+          "s": 9886.9
+        },
+        {
+          "t": 24196,
+          "kind": "cancel",
+          "cell": "full-057",
+          "s": 9886.9
+        },
+        {
+          "t": 24196,
+          "kind": "cancel",
+          "cell": "full-055",
+          "s": 9886.9
+        },
+        {
+          "t": 24196,
+          "kind": "cancel",
+          "cell": "full-055",
+          "s": 9886.9
+        },
+        {
+          "t": 24196,
+          "kind": "load-start",
+          "cell": "full-058",
+          "s": 9886.9
+        },
+        {
+          "t": 24196,
+          "kind": "load-start",
+          "cell": "full-058",
+          "s": 9886.9
+        },
+        {
+          "t": 24196,
+          "kind": "cancel",
+          "cell": "full-056",
+          "s": 9886.9
+        },
+        {
+          "t": 24196,
+          "kind": "cancel",
+          "cell": "full-056",
+          "s": 9886.9
+        },
+        {
+          "t": 24196,
+          "kind": "cancel",
+          "cell": "full-057",
+          "s": 9886.9
+        },
+        {
+          "t": 24196,
+          "kind": "cancel",
+          "cell": "full-057",
+          "s": 9886.9
+        },
+        {
+          "t": 24196,
+          "kind": "cancel",
+          "cell": "full-058",
+          "s": 9886.9
+        },
+        {
+          "t": 24196,
+          "kind": "cancel",
+          "cell": "full-058",
+          "s": 9886.9
+        },
+        {
+          "t": 24196,
+          "kind": "cancel",
+          "cell": "full-058",
+          "s": 9886.9
+        },
+        {
+          "t": 24196,
+          "kind": "load-start",
+          "cell": "w37-tianjie-inn",
+          "s": 9886.9
+        },
+        {
+          "t": 24196,
+          "kind": "load-start",
+          "cell": "w37-tianjie-inn",
+          "s": 9886.9
+        },
+        {
+          "t": 24196,
+          "kind": "cancel",
+          "cell": "w37-tianjie-inn",
+          "s": 9886.9
+        },
+        {
+          "t": 24196,
+          "kind": "cancel",
+          "cell": "w37-tianjie-inn",
+          "s": 9886.9
+        },
+        {
+          "t": 24196,
+          "kind": "cancel",
+          "cell": "w37-tianjie-inn",
+          "s": 9886.9
+        },
+        {
+          "t": 24196,
+          "kind": "cancel",
+          "cell": "w37-tianjie-inn",
+          "s": 9886.9
+        },
+        {
+          "t": 24196,
+          "kind": "cancel",
+          "cell": "w37-tianjie-inn",
+          "s": 9886.9
+        },
+        {
+          "t": 24196,
+          "kind": "cancel",
+          "cell": "w37-tianjie-inn",
+          "s": 9886.9
+        },
+        {
+          "t": 24196,
+          "kind": "load-start",
+          "cell": "full-059",
+          "s": 9886.9
+        },
+        {
+          "t": 24196,
+          "kind": "load-start",
+          "cell": "full-059",
+          "s": 9886.9
+        },
+        {
+          "t": 24196,
+          "kind": "cancel",
+          "cell": "full-059",
+          "s": 9886.9
+        },
+        {
+          "t": 24196,
+          "kind": "cancel",
+          "cell": "full-059",
+          "s": 9886.9
+        },
+        {
+          "t": 24196,
+          "kind": "cancel",
+          "cell": "full-059",
+          "s": 9886.9
+        },
+        {
+          "t": 24196,
+          "kind": "load-start",
+          "cell": "full-060",
+          "s": 9886.9
+        },
+        {
+          "t": 24196,
+          "kind": "load-start",
+          "cell": "full-060",
+          "s": 9886.9
+        },
+        {
+          "t": 24196,
+          "kind": "cancel",
+          "cell": "full-060",
+          "s": 9886.9
+        },
+        {
+          "t": 24196,
+          "kind": "cancel",
+          "cell": "full-060",
+          "s": 9886.9
+        },
+        {
+          "t": 24196,
+          "kind": "cancel",
+          "cell": "full-060",
+          "s": 9886.9
+        },
+        {
+          "t": 24196,
+          "kind": "load-start",
+          "cell": "full-061",
+          "s": 9886.9
+        },
+        {
+          "t": 24196,
+          "kind": "load-start",
+          "cell": "full-061",
+          "s": 9886.9
+        },
+        {
+          "t": 24196,
+          "kind": "cancel",
+          "cell": "full-061",
+          "s": 9886.9
+        },
+        {
+          "t": 24196,
+          "kind": "cancel",
+          "cell": "w37-tangmoya-study",
+          "s": 9886.9
+        },
+        {
+          "t": 24196,
+          "kind": "cancel",
+          "cell": "w37-tangmoya-study",
+          "s": 9886.9
+        },
+        {
+          "t": 24196,
+          "kind": "cancel",
+          "cell": "w37-tangmoya-study",
+          "s": 9886.9
+        },
+        {
+          "t": 24196,
+          "kind": "cancel",
+          "cell": "w37-tangmoya-study",
+          "s": 9886.9
+        },
+        {
+          "t": 24196,
+          "kind": "cancel",
+          "cell": "w37-tangmoya-study",
+          "s": 9886.9
+        },
+        {
+          "t": 24196,
+          "kind": "cancel",
+          "cell": "w37-tangmoya-study",
+          "s": 9886.9
+        },
+        {
+          "t": 24196,
+          "kind": "cancel",
+          "cell": "full-061",
+          "s": 9886.9
+        },
+        {
+          "t": 24196,
+          "kind": "cancel",
+          "cell": "full-061",
+          "s": 9886.9
+        },
+        {
+          "t": 24196,
+          "kind": "load-start",
+          "cell": "full-062",
+          "s": 9886.9
+        },
+        {
+          "t": 24196,
+          "kind": "load-start",
+          "cell": "full-062",
+          "s": 9886.9
+        },
+        {
+          "t": 24196,
+          "kind": "cancel",
+          "cell": "full-062",
+          "s": 9886.9
+        },
+        {
+          "t": 24196,
+          "kind": "cancel",
+          "cell": "full-062",
+          "s": 9886.9
+        },
+        {
+          "t": 24196,
+          "kind": "cancel",
+          "cell": "full-062",
+          "s": 9886.9
+        },
+        {
+          "t": 24196,
+          "kind": "load-start",
+          "cell": "full-063",
+          "s": 9886.9
+        },
+        {
+          "t": 24196,
+          "kind": "load-start",
+          "cell": "full-063",
+          "s": 9886.9
+        },
+        {
+          "t": 24196,
+          "kind": "cancel",
+          "cell": "w37-yuhuang-hall",
+          "s": 9886.9
+        },
+        {
+          "t": 24196,
+          "kind": "cancel",
+          "cell": "w37-yuhuang-hall",
+          "s": 9886.9
+        },
+        {
+          "t": 24196,
+          "kind": "cancel",
+          "cell": "w37-yuhuang-hall",
+          "s": 9886.9
+        },
+        {
+          "t": 24196,
+          "kind": "cancel",
+          "cell": "w37-yuhuang-hall",
+          "s": 9886.9
+        },
+        {
+          "t": 24196,
+          "kind": "cancel",
+          "cell": "w37-yuhuang-hall",
+          "s": 9886.9
+        },
+        {
+          "t": 24196,
+          "kind": "cancel",
+          "cell": "w37-yuhuang-hall",
+          "s": 9886.9
+        },
+        {
+          "t": 24196,
+          "kind": "cancel",
+          "cell": "full-063",
+          "s": 9886.9
+        },
+        {
+          "t": 24196,
+          "kind": "cancel",
+          "cell": "full-063",
+          "s": 9886.9
+        },
+        {
+          "t": 24196,
+          "kind": "cancel",
+          "cell": "full-063",
+          "s": 9886.9
+        },
+        {
+          "t": 24196,
+          "kind": "load-start",
+          "cell": "full-064",
+          "s": 9886.9
+        },
+        {
+          "t": 24196,
+          "kind": "load-start",
+          "cell": "full-064",
+          "s": 9886.9
+        },
+        {
+          "t": 24196,
+          "kind": "cancel",
+          "cell": "full-064",
+          "s": 9886.9
+        }
+      ],
+      "mode": "v2",
+      "visualLoaded": [],
+      "desired": [
+        "full-064",
+        "full-065"
+      ],
+      "active": 2,
+      "peakBytes": 50803807,
+      "budgetBytes": 201326592,
+      "failed": [],
+      "counters": {
+        "attempts": 1175,
+        "retries": 0,
+        "cancels": 3494,
+        "evictions": 3,
+        "stalls": 0,
+        "dedupeHits": 216,
+        "budgetSkips": 0,
+        "preemptions": 1,
+        "acquires": 54,
+        "releases": 54,
+        "timeouts": 0,
+        "budgetOverruns": 0,
+        "listenerErrors": 0,
+        "staleDiscards": 0
+      }
+    },
+    "errors": [],
+    "perf": {
+      "renderFrames": 512,
+      "simTicks": 2453187,
+      "elapsedSec": 532.19,
+      "avgFps": 0.96,
+      "p50FrameMs": 45.4,
+      "p95FrameMs": 250,
+      "p99FrameMs": 250,
+      "droppedTicks": 936,
+      "maxFrameMs": 250
+    }
+  },
+  "consoleErrors": [],
+  "pageErrors": []
+}

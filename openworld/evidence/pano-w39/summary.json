@@ -1,0 +1,343 @@
+{
+  "schemaVersion": "pano-w39-summary-1",
+  "generatedAt": "2026-12-22T11:14:49.929Z",
+  "task": "task-156 W39 layer-completion",
+  "status": "PASS (six-layer completion + validate-world + HLOD runtime evidence; W49 P1c FINAL world 4997064c (site-first P0+P1b+P1c) rebind done)",
+  "world": {
+    "contentHash": "4997064cd74b8e0d",
+    "worldV2": {
+      "bytes": 818912,
+      "sha256Full": "e3bb50e0d4cd00361419b9d9ebe7bcccb50e6115d10815655b8cf6140a5846a3",
+      "sha256_16": "e3bb50e0d4cd0036"
+    },
+    "worldV3": {
+      "bytes": 1552986,
+      "sha256Full": "bba552e5321ef8f71b770754b05860a7a95967c9ad72e5d6bb5aac86baa70e4f",
+      "sha256_16": "bba552e5321ef8f7"
+    },
+    "worldV4": {
+      "bytes": 1292988,
+      "sha256Full": "01b2e7c389b3f0449238310b392ede6bb38cfa5fae9acb162c874e610ae7556b",
+      "sha256_16": "01b2e7c389b3f044"
+    },
+    "unionContentHash": "0a86a610cf984450",
+    "unionManifestSha16": "ee401c17de3bd44d",
+    "spatialGraphSha16": "25ab59c4d474125e",
+    "fullProfileSha16": "2ad6f730da7c47ac",
+    "attractionsHash": "ad9e1925a84a9366",
+    "navProjection": {
+      "contentHash": "d135e527ef515fde",
+      "sha256": "86f7ceedb23b85e9fe0a4531841e42e1bb9618e171250f5ed6d172b807f90a7e",
+      "bytes": 826271
+    },
+    "navChanged": [
+      {
+        "route": "street",
+        "url": "generated/nav/street/manifest.json",
+        "bytes": 7085,
+        "sha256": "4066df6901ca9e5f",
+        "projection": "d135e527ef515fde"
+      },
+      {
+        "route": "stairs",
+        "url": "generated/nav/stairs/manifest.json",
+        "bytes": 17253,
+        "sha256": "54bb839a2c419e7b",
+        "projection": "d135e527ef515fde"
+      },
+      {
+        "route": "full",
+        "url": "generated/nav/manifest.json",
+        "bytes": 91323,
+        "sha256": "cfb15ec71e066e56",
+        "projection": "d135e527ef515fde"
+      }
+    ],
+    "routeStations": {
+      "bytes": 91802,
+      "sha256Full": "aa92bee9366293ccf8a163ec72b800a8fe55f044e7da89fa262ea9c2fa645bce",
+      "sha256_16": "aa92bee9366293cc"
+    },
+    "attractions": {
+      "bytes": 549840,
+      "sha256Full": "c98e5c6a0d08f964714d2dc132120c653b791f99c6585345918cc68417f34793",
+      "sha256_16": "c98e5c6a0d08f964"
+    },
+    "inventory": {
+      "bytes": 214165,
+      "sha256Full": "1d293ac0088cc79037e7946cd58b59256be59320ee18208b2e1934ce7dee60cf",
+      "sha256_16": "1d293ac0088cc790"
+    }
+  },
+  "layers": {
+    "gameplay": {
+      "docs": 80,
+      "nodes": 1116,
+      "byCategory": {
+        "see": 704,
+        "hear": 119,
+        "do": 212,
+        "keep": 81
+      },
+      "contentRefs": 793,
+      "questStages": 82,
+      "w36Nodes": 327
+    },
+    "audio": {
+      "docs": 80,
+      "guideStations": 32,
+      "guidePois": 34,
+      "poems": 43,
+      "sectionCounts": {
+        "hongmen": 9,
+        "yunti": 37,
+        "daimiao": 3,
+        "shandao": 22,
+        "tiandao": 7,
+        "riguan": 2
+      },
+      "distinctAssets": 68
+    },
+    "hlod": {
+      "cells": 80,
+      "records": 106,
+      "triangles": 50920,
+      "ribbonTriangles": 7284,
+      "landmarkTriangles": 43636,
+      "bytes": 9939272,
+      "landmarkCells": 23,
+      "landmarkRecords": 26,
+      "glbReadback": 106
+    },
+    "coverage": {
+      "cells": 80,
+      "layerCounts": {
+        "visual": 79,
+        "collision": 80,
+        "navigation": 80,
+        "gameplay": 80,
+        "audio": 80,
+        "hlod": 80
+      },
+      "delegatedVisual": 1,
+      "nullSlots": 0,
+      "slots": 480,
+      "delivered": 479
+    }
+  },
+  "validation": {
+    "v4": {
+      "errors": 0,
+      "warnings": 0,
+      "allDelivered": true,
+      "delegatedVisual": 1
+    },
+    "v2": {
+      "errors": 0,
+      "warnings": 0
+    },
+    "v3": {
+      "errors": 0,
+      "warnings": 0
+    }
+  },
+  "evidence": {
+    "audit": {
+      "pass": true,
+      "checks": "31/31"
+    },
+    "e2e": {
+      "pass": true,
+      "checks": "34/34",
+      "totals": {
+        "cells": 80,
+        "gameplayCells": 80,
+        "audioCells": 80,
+        "hlodCells": 80,
+        "gameplayNodes": 1116,
+        "hlodTriangles": 50920,
+        "hlodBytes": 9939272,
+        "hlodMeshes": 212,
+        "hlodRecords": 106
+      },
+      "zoneEvidence": {
+        "full": {
+          "cells": 66,
+          "ok": 66,
+          "ms": 19956
+        },
+        "street": {
+          "cells": 3,
+          "ok": 3,
+          "ms": 274
+        },
+        "stairs": {
+          "cells": 11,
+          "ok": 11,
+          "ms": 2884
+        }
+      },
+      "hlodRuntime": {
+        "residentCells": 1,
+        "residentTriangles": 1969,
+        "residentBytes": 115376,
+        "enabledMeshesWhenVisible": 4,
+        "sample": [
+          {
+            "cellId": "full-000",
+            "routeId": "full",
+            "triangles": 1969,
+            "ribbonTriangles": 132,
+            "landmarkTriangles": 1837,
+            "meshes": 4,
+            "records": 2,
+            "bytes": 115376,
+            "loadMs": 219.8
+          }
+        ],
+        "mechanism": "WorldStreamer hlod layer -> createHlodLayerLoader -> LoadAssetContainerAsync (hidden by default) -> __w39LayerRuntime.setHlodVisible(true) shows loaded meshes"
+      }
+    },
+    "landmarkHlodTier": {
+      "pass": true,
+      "checks": "6/6",
+      "measurement": {
+        "status": "ready",
+        "activeLod": "hlod",
+        "distanceM": 248.316,
+        "lod0DistanceM": 60,
+        "lod1DistanceM": 120,
+        "lods": {
+          "lod0": "ready",
+          "lod1": "ready",
+          "hlod": "ready"
+        },
+        "loadedTriangles": 36960,
+        "meshes": 31
+      }
+    }
+  },
+  "files": {
+    "public/data/world.v2.json": {
+      "sha256": "e3bb50e0d4cd00361419b9d9ebe7bcccb50e6115d10815655b8cf6140a5846a3",
+      "bytes": 818912
+    },
+    "public/data/world.v3.json": {
+      "sha256": "bba552e5321ef8f71b770754b05860a7a95967c9ad72e5d6bb5aac86baa70e4f",
+      "bytes": 1552986
+    },
+    "public/data/world.v4.json": {
+      "sha256": "01b2e7c389b3f0449238310b392ede6bb38cfa5fae9acb162c874e610ae7556b",
+      "bytes": 1292988
+    },
+    "world-src/route-stations.json": {
+      "sha256": "aa92bee9366293ccf8a163ec72b800a8fe55f044e7da89fa262ea9c2fa645bce",
+      "bytes": 91802
+    },
+    "world-src/panorama/attractions.json": {
+      "sha256": "c98e5c6a0d08f964714d2dc132120c653b791f99c6585345918cc68417f34793",
+      "bytes": 549840
+    },
+    "world-src/panorama/landmark-inventory.json": {
+      "sha256": "1d293ac0088cc79037e7946cd58b59256be59320ee18208b2e1934ce7dee60cf",
+      "bytes": 214165
+    },
+    "public/pwa-chapters.json": {
+      "sha256": "48b417f07b5965719cdf1683e66468f22c71e4dc2de242336df620d30f3ab38d",
+      "bytes": 36810
+    },
+    "world-src/layers/w39-layers.by-cell.json": {
+      "sha256": "c98e8ef0089c7852fab4f59005c81429c0b105c69dd204b788c0f2b089313586",
+      "bytes": 216051
+    },
+    "world-src/layers/w39-hlod.by-cell.json": {
+      "sha256": "c1b8080e95c59bfb267eea75ebebdd949458519d7a1ac5e38fafbafd95068492",
+      "bytes": 108819
+    },
+    "world-src/content/w36-density-ledger.json": {
+      "sha256": "deae0dad96aa6fef54e5f5b3d0f1f4bb06ff28440b961702d0847b790a50f4d8",
+      "bytes": 270957
+    },
+    "world-src/gameplay/w36-route-life.content.json": {
+      "sha256": "1f25337c260460645677a9545896e5f110ca9bd51190be1cc2c21727b496e3d2",
+      "bytes": 212608
+    },
+    "world-src/gameplay/w36-route-life.nodes.json": {
+      "sha256": "a604ae62ee7e29adad225ee1f7dba92c4e66738777a30efe675fd045d976010c",
+      "bytes": 111787
+    },
+    "evidence/pano-w39/apply-report.json": {
+      "sha256": "2be587746f1f86ec0748afdaa65217e25b96878b3fa9e1a45a5650a45916239d",
+      "bytes": 2055
+    },
+    "evidence/pano-w39/e2e-run.log": {
+      "sha256": "ebefce51785f8930d641d9a15f153ed4f727bdea40e3b45c1016a6a3107d20e8",
+      "bytes": 311
+    },
+    "evidence/pano-w39/hlod-build.json": {
+      "sha256": "0279ce25e3a43a41a4f98d957cd8543216c10f86a6e751ea0feb4b4c9dc74e79",
+      "bytes": 791
+    },
+    "evidence/pano-w39/hlod-landmark-tier.json": {
+      "sha256": "7297f17fa87a796ba561526c1b5ad3c6e10974895566aa6ac07963c3faba845a",
+      "bytes": 1485
+    },
+    "evidence/pano-w39/layers-audit.json": {
+      "sha256": "3d20b7d1873151c7540f4d8076c703e42c1dae695f68a5ec682cb2d3e524441b",
+      "bytes": 29032
+    },
+    "evidence/pano-w39/layers-build.json": {
+      "sha256": "90c404b0ee148070535279ff52e68e052000f59df8631acc585b41db02704f60",
+      "bytes": 2095
+    },
+    "evidence/pano-w39/pano-w39-layers-e2e.json": {
+      "sha256": "d6ca56331eca8271901b6b0183034d1c75885ff37ba046174fabfa96f6151917",
+      "bytes": 67586
+    },
+    "evidence/pano-w39/summary.json": {
+      "sha256": "ad867e7a0116d6ee0809e5fa004cd3c4ecd6bd473d559bca189f63f2bc3fc3de",
+      "bytes": 10990
+    },
+    "evidence/pano-w39/unit-w39Layers.log": {
+      "sha256": "2d671a2fdfcca6aca9e8c117180eac74e4c4be3c34494ae6cce53bbb79f1ee65",
+      "bytes": 884
+    },
+    "evidence/pano-w39/world-v2-validation.json": {
+      "sha256": "a39621ad4bbebd1cc214a35db387283fc6af5bb658d9540f7be7d3ee4fc1b001",
+      "bytes": 3919
+    },
+    "evidence/pano-w39/world-v3-validation.json": {
+      "sha256": "0aa825441e7e0eb05a09989b2422547ea6632420d4a89e0860bec99e682a737b",
+      "bytes": 4507
+    },
+    "evidence/pano-w39/world-v4-validation.json": {
+      "sha256": "3543d61da39cbe5fccc2075f60bba8571aacc55f64f02f86b1937035c1e1c098",
+      "bytes": 4507
+    },
+    "evidence/pano-w39/rebind-final-f6e2015.json": {
+      "sha256": "347624e7b9ca0841f24be84a8a0ee07f4a6c208932791ed413ec25020973e11d",
+      "bytes": 4883
+    },
+    "evidence/pano-w39/rebind-final-4c379caa.json": {
+      "sha256": "e15ed4b4ed9c883af149a0ac67c62ff0dbeb389e4b7b28b3270c01fc567d4b45",
+      "bytes": 4964
+    },
+    "evidence/pano-w39/rebind-final-797d387c.json": {
+      "sha256": "f43b2b369ca13ae8ca80c9fbc546123bcaf712e25868500a22d9ae4c12032065",
+      "bytes": 4935
+    },
+    "evidence/pano-w39/rebind-final-4997064c.json": {
+      "sha256": "63dcd38bf0352b969c83a7c930b27bea1e1d6d6ca390c5993916037a33b8b734",
+      "bytes": 5114
+    }
+  },
+  "caveats": [
+    "full-000 visual is delegated to daimiao landmark runtime (delegatedVisual=1); 479 real layers + 1 delegated = 480 slots",
+    "requiredLayers unchanged [collision, navigation]: gameplay is loadable via __w39Streamer.ensureLayers but not a gate layer; audio/hlod never gate (B3)",
+    "cell HLOD is a far-distance massing proxy (guide ribbon + existing landmark HLOD), hidden by default, toggle via __w39LayerRuntime.setHlodVisible; no distance-based cell-hlod switching",
+    "B1 gate / old gate evidence now stale after world contentHash change (validate-b1-gate FAIL 11 blocking) — W41 qa-gate-rebind",
+    "legacy B2 validate-collider-proxy is not W31-union-aware (pre-existing 3145 errors; none mention W39 layers)",
+    "no full unit/e2e regression rerun after world change; targeted W39 + validate + W31 spatial + panorama gate + pwa chapters + typecheck only",
+    "no git"
+  ]
+}

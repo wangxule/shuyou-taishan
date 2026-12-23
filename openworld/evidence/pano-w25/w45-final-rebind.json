@@ -1,0 +1,46 @@
+{
+  "schemaVersion": "pano-w45-final-rebind-1",
+  "generatedAt": "2026-12-21T10:33:20.688Z",
+  "world": "f6e2015b946a7019",
+  "union": "a574dcb593ac1459",
+  "results": {
+    "guard": {
+      "file": "evidence/pano-polish-travel/pano-guard-e2e.json",
+      "passed": 58,
+      "total": 58,
+      "generatedAt": "2026-12-21T10:14:38.049Z"
+    },
+    "corner": {
+      "file": "evidence/pano-w25/corner-stress.json",
+      "passed": 272,
+      "total": 272,
+      "generatedAt": "2026-12-21T10:22:04.069Z"
+    },
+    "w32": {
+      "file": "evidence/pano-w32/gongbei-climb-e2e.json",
+      "passed": 9,
+      "total": 9,
+      "world": "f6e2015b946a7019",
+      "generatedAt": "2026-12-21T10:13:13.986Z"
+    },
+    "site25": {
+      "file": "evidence/pano-w8/pano-site25-enter-e2e.json",
+      "passed": 207,
+      "total": 209,
+      "generatedAt": "2026-12-21T10:33:10.543Z",
+      "failing": [
+        "s.hongmengong.wallBlocks",
+        "s.riguanfeng.wallBlocks"
+      ]
+    }
+  },
+  "site25Flake": {
+    "file": "evidence/pano-w8/site25-wall-flake-w45.json",
+    "failing": [
+      "s.hongmengong.wallBlocks",
+      "s.riguanfeng.wallBlocks"
+    ],
+    "status": "flake / known limitation; thresholds not changed"
+  },
+  "notes": "W45 FINAL f6e2015b: guard 58/58, corner 272/272, W32 9/9, site25 207/209 (2 wallBlocks flake)."
+}

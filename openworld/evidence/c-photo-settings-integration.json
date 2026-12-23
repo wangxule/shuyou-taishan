@@ -1,0 +1,504 @@
+{
+  "schemaVersion": "c-photo-settings-integration-1",
+  "task": "task-66",
+  "owner": "c-photo-settings",
+  "generatedAt": "2026-12-19T19:53:40.216Z",
+  "designLevel": true,
+  "status": "C photo mode + pause/settings UI wired into app/input/UI: GameRoot playing<->photo and playing<->paused, HUD hiding, photo look/zoom/dolly/reset + real canvas PNG dataURL capture + <a download>, settings schema v2 (quality/viewMode/fov/sensitivity/invertY/six-bus volume/accessibility) with v1 migration, pause menu. Tested (not a C gate). B gate remains waiver-aware PASS; literalVerdict NOT_PASS.",
+  "summary": {
+    "newModules": [
+      "src/ui/photoMode.ts",
+      "src/ui/settingsPanel.ts"
+    ],
+    "newUnitTests": 17,
+    "unitTotal": 446,
+    "unitPass": 446,
+    "unitFail": 0,
+    "priorUnit": 429,
+    "e2eTotal": 212,
+    "e2ePass": 212,
+    "e2eFail": 0,
+    "priorE2e": 161,
+    "newE2eChecks": 51,
+    "newE2eGroups": {
+      "pause": 10,
+      "settings": 18,
+      "photo": 23
+    },
+    "b1Gate": {
+      "verdict": "PASS",
+      "total": 29,
+      "pass": 29,
+      "fail": 0,
+      "notDone": 0
+    },
+    "bGate": {
+      "verdict": "PASS",
+      "literalVerdict": "NOT_PASS",
+      "total": 33,
+      "pass": 24,
+      "fail": 0,
+      "notDone": 5,
+      "waived": 5,
+      "activeBlockers": 0
+    },
+    "ledger": {
+      "snapshotStage": "S13",
+      "appTsSha256": "fd2451f1208288ef0c391acd26937c8783cdaaa5363d920251137ada54efbb7f",
+      "ledgerSha256": "71682c0dab7cffe662b3af28579ac500a20877c3ed514534eb6bff8f96eb1a4e"
+    }
+  },
+  "files": {
+    "added": [
+      {
+        "path": "src/ui/photoMode.ts",
+        "bytes": 20266,
+        "sha256": "247845202e959ea131eb9f238fcaa91545666909983240a90063ba05edc5682c"
+      },
+      {
+        "path": "src/ui/settingsPanel.ts",
+        "bytes": 22777,
+        "sha256": "b126863f394ecfb6cecfc9475ad49d3d85988c12fa745f8f8df2bbcb8d065c99"
+      },
+      {
+        "path": "tests/unit/cPhotoSettings.test.mjs",
+        "bytes": 24260,
+        "sha256": "048ee25ecff96bc1c2f8c1612688e5f3260e421ced1de2aea7c256e83741ef88"
+      },
+      {
+        "path": "docs/plans/C-photo-settings.md",
+        "bytes": 21788,
+        "sha256": "884fb86c59d1fb7e19f0afb40184450d2c9499ea079af4598df22604f6e446d9"
+      }
+    ],
+    "modified": [
+      {
+        "path": "src/game/app.ts",
+        "bytes": 97909,
+        "sha256": "fd2451f1208288ef0c391acd26937c8783cdaaa5363d920251137ada54efbb7f"
+      },
+      {
+        "path": "src/game/input.ts",
+        "bytes": 5065,
+        "sha256": "f7db07224dcfbfbb6e1e8b976b055cd02c1c08187cea08ab266d2e009dd61afb"
+      },
+      {
+        "path": "src/core/settings.ts",
+        "bytes": 6322,
+        "sha256": "b50df1a936a37a44d32c5bb26138590f4fdbd00254aea78f487128d9d428e2e0"
+      },
+      {
+        "path": "tests/c-slice-e2e.mjs",
+        "bytes": 66734,
+        "sha256": "48a796332d9f18fb1b30b9b1cc5e71f5e92134975d3c90d0fe75154d39102a94"
+      },
+      {
+        "path": "tests/probe-state.mjs",
+        "bytes": 2275,
+        "sha256": "e161df739b6a11810ddcfdcaeaf59db2c3e3cbc854fa484c38511d302a24e79f"
+      },
+      {
+        "path": "package.json",
+        "bytes": 4086,
+        "sha256": "22dc339b50f8414dacf351c39ac31ae45aa5689b786846cf0e308bd423eafad3"
+      }
+    ],
+    "evidence": [
+      {
+        "path": "evidence/c-slice-e2e.json",
+        "bytes": 34223,
+        "sha256": "060c120cad9b87b74aef255a1420d0d0cfe936c9a466c53e2975b3884c058356"
+      },
+      {
+        "path": "evidence/c-slice-e2e.log",
+        "bytes": 8539,
+        "sha256": "6c15a78865d3d8ce3d1dfde8450040ed73ae11c0b7569205c1b069df741c2c5e"
+      },
+      {
+        "path": "evidence/c-photo-unit.log",
+        "bytes": 45669,
+        "sha256": "4ba4a5cf586c44c191461c2723b90af67c2cb6e211e96df45eb54c29e2f7e373"
+      },
+      {
+        "path": "evidence/c-photo-typecheck.log",
+        "bytes": 64,
+        "sha256": "720e02b52b4fe92b5e6aaeaf8e439ce0854ad4b5a06e12ae4ea98227a4e8e68e"
+      },
+      {
+        "path": "evidence/c-photo-build.log",
+        "bytes": 24152,
+        "sha256": "831062990edbeccffeb56fe487e5b0c12b2d961d49e5b1a9f75ac494e409871f"
+      },
+      {
+        "path": "evidence/c-photo-check-e2e.log",
+        "bytes": 13239,
+        "sha256": "3c1597f5a293dfa319c66d84f18979b521b775b7b5eced94ec5db081b4a5334a"
+      },
+      {
+        "path": "evidence/c-photo-b1-gate.log",
+        "bytes": 9655,
+        "sha256": "9660497f3599b4a33608830f08d2135dcbf62d9950b84fcefcb8fa5832f723f9"
+      },
+      {
+        "path": "evidence/c-photo-b-gate.log",
+        "bytes": 12221,
+        "sha256": "ed3e6fa1342f4d62fd885677ae8d9e7b43f07b8c2eec5af21b85cf2f8a94b4c4"
+      },
+      {
+        "path": "evidence/c-photo-pause.png",
+        "bytes": 448174,
+        "sha256": "56b6b3ca1501fc340c8b2b51c622b7b1ce320b1d2d747a1783d7b10e81ac4de5"
+      },
+      {
+        "path": "evidence/c-photo-settings-default.png",
+        "bytes": 156381,
+        "sha256": "c396e104181e158506d7a62dfd4867ea54c563dba1b4853be4d7b9c9ddf25f9c"
+      },
+      {
+        "path": "evidence/c-photo-settings.png",
+        "bytes": 124571,
+        "sha256": "c55ac2f5564fe30d51e6994d496eb40513b2ed5841be6045dc874fa9755b8048"
+      },
+      {
+        "path": "evidence/c-photo-mode.png",
+        "bytes": 868845,
+        "sha256": "35668b5f0092e5dd64553b03abcd55b998cce3aedd79b8c37e7a2c9e6d6cbeed"
+      },
+      {
+        "path": "evidence/c-photo-captured.png",
+        "bytes": 659448,
+        "sha256": "05925b784ac537f9b0b11a53173b1238bb64e373439f35c307cb59162e2a09ef"
+      },
+      {
+        "path": "evidence/b1-gate-report.json",
+        "bytes": 54619,
+        "sha256": "d879139dafedd50e9fb7c9cb8d9ad125186f58454939ffdc1e095cae87345b95"
+      },
+      {
+        "path": "evidence/b6-b-gate-report.json",
+        "bytes": 60208,
+        "sha256": "d8949fcf251336b79ddfd5a0eaa27806e6df8a42774f87c675dd3e491b041f35"
+      },
+      {
+        "path": "evidence/b6-budget-report.json",
+        "bytes": 7754,
+        "sha256": "5cf997fc7ffeffa1873d6763614b9a6e259da1f5b978b8286448b848e413285a"
+      },
+      {
+        "path": "evidence/b1-arc-reparam.json",
+        "bytes": 71665,
+        "sha256": "71682c0dab7cffe662b3af28579ac500a20877c3ed514534eb6bff8f96eb1a4e"
+      },
+      {
+        "path": "evidence/b1-arc-reparam.s13-cphoto-archive.json",
+        "bytes": 65391,
+        "sha256": "6b4622cf6d25d755e11e6586b47bf35feb30a641aab0446d98a4e530fc13ccfe"
+      },
+      {
+        "path": "evidence/b1-gate-report.s13-cphoto-archive.json",
+        "bytes": 54619,
+        "sha256": "edc5eeb2a7742b6a6677b79b9f70ff23da79290fca01c52cf3f705d66c5eb761"
+      },
+      {
+        "path": "evidence/b6-camera-e2e.json",
+        "bytes": 8084,
+        "sha256": "dd43cb5243f4a317faa802f7aa036070b5013eb228ced29a4bcd6f8af48ebce6"
+      },
+      {
+        "path": "evidence/b4-npc-e2e.json",
+        "bytes": 58576,
+        "sha256": "ca415ee1aed26d7d039a6f0d764b322f150cb3ca14ecab2969965a5d14af9084"
+      }
+    ],
+    "canonicalTestResults": [
+      {
+        "path": "test-results/b1-gate-report.json",
+        "bytes": 54619,
+        "sha256": "d879139dafedd50e9fb7c9cb8d9ad125186f58454939ffdc1e095cae87345b95"
+      },
+      {
+        "path": "test-results/a-state-probe.json",
+        "bytes": 836,
+        "sha256": "c280ea1c907ca3e1fafe6e251eed787724737371e23e7bc8aac543138db6c7d7"
+      },
+      {
+        "path": "test-results/p0-matrix-a-check.json",
+        "bytes": 26843,
+        "sha256": "0a1ab9f961214d494da288803a604ad7a93ba4bddbe3b5ee57e41d47c3396c28"
+      }
+    ]
+  },
+  "tests": {
+    "typecheck": {
+      "command": "npm run typecheck",
+      "exitCode": 0,
+      "log": {
+        "path": "evidence/c-photo-typecheck.log",
+        "bytes": 64,
+        "sha256": "720e02b52b4fe92b5e6aaeaf8e439ce0854ad4b5a06e12ae4ea98227a4e8e68e"
+      }
+    },
+    "unit": {
+      "command": "npm run test:unit",
+      "exitCode": 0,
+      "total": 446,
+      "pass": 446,
+      "fail": 0,
+      "prior": 429,
+      "added": 17,
+      "newFile": "tests/unit/cPhotoSettings.test.mjs",
+      "log": {
+        "path": "evidence/c-photo-unit.log",
+        "bytes": 45669,
+        "sha256": "4ba4a5cf586c44c191461c2723b90af67c2cb6e211e96df45eb54c29e2f7e373"
+      }
+    },
+    "build": {
+      "command": "npm run build",
+      "exitCode": 0,
+      "log": {
+        "path": "evidence/c-photo-build.log",
+        "bytes": 24152,
+        "sha256": "831062990edbeccffeb56fe487e5b0c12b2d961d49e5b1a9f75ac494e409871f"
+      }
+    },
+    "cSliceE2e": {
+      "command": "npm run c:slice:e2e",
+      "ok": true,
+      "summary": {
+        "total": 212,
+        "pass": 212,
+        "fail": 0
+      },
+      "prior": 161,
+      "added": 51,
+      "groups": {
+        "pause": 10,
+        "settings": 18,
+        "photo": 23
+      },
+      "report": {
+        "path": "evidence/c-slice-e2e.json",
+        "bytes": 34223,
+        "sha256": "060c120cad9b87b74aef255a1420d0d0cfe936c9a466c53e2975b3884c058356"
+      },
+      "log": {
+        "path": "evidence/c-slice-e2e.log",
+        "bytes": 8539,
+        "sha256": "6c15a78865d3d8ce3d1dfde8450040ed73ae11c0b7569205c1b069df741c2c5e"
+      },
+      "screenshots": [
+        {
+          "path": "evidence/c-photo-pause.png",
+          "bytes": 448174,
+          "sha256": "56b6b3ca1501fc340c8b2b51c622b7b1ce320b1d2d747a1783d7b10e81ac4de5"
+        },
+        {
+          "path": "evidence/c-photo-settings-default.png",
+          "bytes": 156381,
+          "sha256": "c396e104181e158506d7a62dfd4867ea54c563dba1b4853be4d7b9c9ddf25f9c"
+        },
+        {
+          "path": "evidence/c-photo-settings.png",
+          "bytes": 124571,
+          "sha256": "c55ac2f5564fe30d51e6994d496eb40513b2ed5841be6045dc874fa9755b8048"
+        },
+        {
+          "path": "evidence/c-photo-mode.png",
+          "bytes": 868845,
+          "sha256": "35668b5f0092e5dd64553b03abcd55b998cce3aedd79b8c37e7a2c9e6d6cbeed"
+        },
+        {
+          "path": "evidence/c-photo-captured.png",
+          "bytes": 659448,
+          "sha256": "05925b784ac537f9b0b11a53173b1238bb64e373439f35c307cb59162e2a09ef"
+        }
+      ]
+    },
+    "checkE2e": {
+      "command": "node scripts/check-e2e.mjs",
+      "ok": true,
+      "smoke": {
+        "ok": 4,
+        "total": 4,
+        "path": "test-results/p0-matrix-a-check.json"
+      },
+      "probeState": {
+        "ok": true,
+        "note": "pointer-lock loss -> paused pause menu -> #pause-resume-btn resumes; test-results/a-state-probe.json logged screen=paused/context=pause for unlocked",
+        "path": "test-results/a-state-probe.json"
+      },
+      "b6CameraE2e": {
+        "ok": true,
+        "summary": {
+          "pass": 11,
+          "total": 11,
+          "poses": 288,
+          "violations": 0
+        }
+      },
+      "b4NpcE2e": {
+        "ok": true,
+        "summary": {
+          "pass": 34,
+          "total": 34
+        }
+      },
+      "log": {
+        "path": "evidence/c-photo-check-e2e.log",
+        "bytes": 13239,
+        "sha256": "3c1597f5a293dfa319c66d84f18979b521b775b7b5eced94ec5db081b4a5334a"
+      }
+    },
+    "b1Gate": {
+      "command": "npm run check:b1",
+      "verdict": "PASS",
+      "summary": {
+        "total": 29,
+        "pass": 29,
+        "fail": 0,
+        "notDone": 0
+      },
+      "report": {
+        "path": "evidence/b1-gate-report.json",
+        "bytes": 54619,
+        "sha256": "d879139dafedd50e9fb7c9cb8d9ad125186f58454939ffdc1e095cae87345b95"
+      },
+      "testResultsCopy": {
+        "path": "test-results/b1-gate-report.json",
+        "bytes": 54619,
+        "sha256": "d879139dafedd50e9fb7c9cb8d9ad125186f58454939ffdc1e095cae87345b95"
+      },
+      "log": {
+        "path": "evidence/c-photo-b1-gate.log",
+        "bytes": 9655,
+        "sha256": "9660497f3599b4a33608830f08d2135dcbf62d9950b84fcefcb8fa5832f723f9"
+      }
+    },
+    "bGate": {
+      "command": "node scripts/validate-b-gate.mjs --report evidence/b6-b-gate-report.json --budget evidence/b6-budget-report.json",
+      "verdict": "PASS",
+      "literalVerdict": "NOT_PASS",
+      "waiverAware": true,
+      "summary": {
+        "total": 33,
+        "pass": 24,
+        "fail": 0,
+        "notDone": 5,
+        "advisory": 4,
+        "waived": 5,
+        "blocking": 29,
+        "blockers": 5,
+        "waivedBlockers": 5,
+        "activeBlockers": 0,
+        "literalBlockers": 5,
+        "exit": {
+          "total": 12,
+          "pass": 9,
+          "fail": 0,
+          "notDone": 3,
+          "advisory": 0,
+          "waived": 3
+        },
+        "exitBlockers": 3,
+        "exitWaivedBlockers": 3,
+        "exitActiveBlockers": 0,
+        "literalExitBlockers": 3,
+        "aggregate": {
+          "total": 14,
+          "pass": 14,
+          "fail": 0,
+          "notDone": 0,
+          "advisory": 0,
+          "waived": 0
+        },
+        "scope": {
+          "total": 2,
+          "pass": 0,
+          "fail": 0,
+          "notDone": 2,
+          "advisory": 0,
+          "waived": 2
+        },
+        "waiver": {
+          "total": 1,
+          "pass": 1,
+          "fail": 0,
+          "notDone": 0,
+          "advisory": 0,
+          "waived": 0
+        }
+      },
+      "liveUnit": {
+        "tests": 446,
+        "pass": 446,
+        "fail": 0
+      },
+      "report": {
+        "path": "evidence/b6-b-gate-report.json",
+        "bytes": 60208,
+        "sha256": "d8949fcf251336b79ddfd5a0eaa27806e6df8a42774f87c675dd3e491b041f35"
+      },
+      "budget": {
+        "path": "evidence/b6-budget-report.json",
+        "bytes": 7754,
+        "sha256": "5cf997fc7ffeffa1873d6763614b9a6e259da1f5b978b8286448b848e413285a"
+      },
+      "log": {
+        "path": "evidence/c-photo-b-gate.log",
+        "bytes": 12221,
+        "sha256": "ed3e6fa1342f4d62fd885677ae8d9e7b43f07b8c2eec5af21b85cf2f8a94b4c4"
+      }
+    },
+    "b5WireRegression": {
+      "command": "node tests/b5-wire-e2e.mjs (B5_WIRE_E2E_OUT=.tmp/c-photo-b5-wire-e2e.json)",
+      "ok": true,
+      "pass": 40,
+      "total": 40,
+      "note": "temp output only; canonical evidence/b5-wire-e2e.json left untouched (historical task-58 snapshot)"
+    }
+  },
+  "refreeze": {
+    "type": "S13 inputs.final.appTsSha256 re-bind only (no walk re-run)",
+    "before": "6eda6d8cd771073537c02e56b836c0d459bd57661e35c25a660fedb62cce6897",
+    "after": "fd2451f1208288ef0c391acd26937c8783cdaaa5363d920251137ada54efbb7f",
+    "ledger": {
+      "path": "evidence/b1-arc-reparam.json",
+      "bytes": 71665,
+      "sha256": "71682c0dab7cffe662b3af28579ac500a20877c3ed514534eb6bff8f96eb1a4e"
+    },
+    "archive": {
+      "previousLedger": {
+        "path": "evidence/b1-arc-reparam.s13-cphoto-archive.json",
+        "bytes": 65391,
+        "sha256": "6b4622cf6d25d755e11e6586b47bf35feb30a641aab0446d98a4e530fc13ccfe"
+      },
+      "previousGateReport": {
+        "path": "evidence/b1-gate-report.s13-cphoto-archive.json",
+        "bytes": 54619,
+        "sha256": "edc5eeb2a7742b6a6677b79b9f70ff23da79290fca01c52cf3f705d66c5eb761"
+      }
+    },
+    "amendmentBlock": "cPhotoSettings",
+    "worldGeometryWalkEvidenceUnchanged": true,
+    "ledgerHashMismatches": 0,
+    "ledgerHashMapChecked": 18
+  },
+  "limitations": [
+    "Photo shots are in-memory only (max 12, not persisted; no album/save schema, no 2K export/filters/roll).",
+    "Screenshot is the 1280x800 WebGL canvas PNG dataURL (no UI chrome); download uses <a download> and was proven via Playwright download event (no filesystem path asserted).",
+    "Quality change is saved for next load only (renderer is created once at boot; URL ?quality= still overrides at boot).",
+    "Accessibility = reducedMotion/highContrast/textSize/showSubtitle classes on our overlays + HUD hint/toast; no colorblind filters, no remapping, no gamepad.",
+    "Pause menu has resume/settings/save; no return-to-title or key rebinding.",
+    "No B1 walk evidence was re-run: only app.ts hash re-bound; 546,544-tick trace/probe/walk-extras unchanged S13.",
+    "B gate remains waiver-aware PASS (literalVerdict NOT_PASS); not a C gate."
+  ],
+  "notes": [
+    "New e2e checks live in tests/c-slice-e2e.mjs §15 (pause/settings) and §16 (photo) after the reload/journal section and before error budgets.",
+    "tests/probe-state.mjs updated: pointer-lock loss now opens the pause menu (#resume-tip is hidden by body.is-paused); it clicks #pause-resume-btn to resume.",
+    "DesktopInput.canRequestPointerLock (set by app to gameRoot.state === playing) fixes a real bug found during probing: a drag in photo mode fired canvas click -> requestPointerLock -> buttons unclickable.",
+    "Photo shots are in-memory only (max 12); photo() debug view excludes dataUrl, photoCapture() returns it. Screenshot is 1280x800 canvas PNG (no DOM chrome).",
+    "Quality setting only persists for next load (URL ?quality= still overrides at boot); current renderer is not rebuilt.",
+    "No git operations performed."
+  ]
+}

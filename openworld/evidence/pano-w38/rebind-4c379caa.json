@@ -1,0 +1,71 @@
+{
+  "schemaVersion": "pano-w38-rebind-4",
+  "task": "task-155",
+  "reboundAt": "2026-12-21T10:50:07.992Z",
+  "reason": "FINAL #3 world contentHash 4c379caa9a1961fb (W44 hairpin guard: full-061 back to 3-col ramp; lead + world-unify).",
+  "world": {
+    "v4ContentHash": "4c379caa9a1961fb",
+    "unionContentHash": "58aed72b75d9fc0d",
+    "unionManifestSha16": "c6870a339dfcc52d",
+    "spatialGraphSha16": "25ab59c4d474125e",
+    "profileSha16": "2ad6f730da7c47ac",
+    "profileBytes": 3712988,
+    "attractionsHash": "c7eecebed5e8dcd4"
+  },
+  "postSync": {
+    "contentHash": "4c379caa9a1961fb",
+    "worldV3Sha16": "bc01687e642b78be",
+    "attractionsJsonSha16": "41e6cac48ca26e56",
+    "inventorySha16": "22665e731f415c24",
+    "routeStationsSha16": "085f24d49d2b4130",
+    "note": "W38 evidence references only contentHash/union/graph/profile/attrHash -> unchanged; no further rebind needed."
+  },
+  "e2e": {
+    "path": "evidence/pano-w38/footik-e2e.json",
+    "generatedAt": "2026-12-21T10:49:11.026Z",
+    "passed": 40,
+    "failed": 0,
+    "base": "http://127.0.0.1:4180",
+    "sha16": "7a8fc03a4a545c38"
+  },
+  "runsOnFinal3": [
+    {
+      "generatedAt": "2026-12-21T10:46:24.792Z",
+      "passed": 39,
+      "failed": 1,
+      "note": "B.idle.enabled timing flake (10 frames in 1.2s under heavy load); fixed idle polling"
+    },
+    {
+      "generatedAt": "2026-12-21T10:47:41.226Z",
+      "passed": 40,
+      "failed": 0
+    },
+    {
+      "generatedAt": "2026-12-21T10:49:11.026Z",
+      "passed": 40,
+      "failed": 0,
+      "current": true
+    }
+  ],
+  "history": [
+    {
+      "world": "d38126de356a2a8b",
+      "note": "W43/W44",
+      "file": "rebind-d38126de.json"
+    },
+    {
+      "world": "f6e2015b946a7019",
+      "note": "FINAL (superseded by FINAL #3)",
+      "file": "rebind-f6e2015b.json"
+    },
+    {
+      "world": "4c379caa9a1961fb",
+      "note": "FINAL #3 (W44 hairpin guard)",
+      "current": true
+    }
+  ],
+  "notes": [
+    "W38 did not modify world/public data.",
+    "No W38 foot IK regression after W44 hairpin guard / 7 W37-protected chunks / nav 2.3."
+  ]
+}

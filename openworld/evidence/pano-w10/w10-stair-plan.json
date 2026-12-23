@@ -1,0 +1,680 @@
+{
+  "schemaVersion": "w10-stair-plan-1",
+  "task": "task-120 · W10 泰山台阶数据联网研究",
+  "generatedAt": "2026-12-20",
+  "status": "PROPOSAL ONLY — 未改 world；数据来自 current full-profile 读取 + 公开资料。实施留给后续 task/W12 重绑。",
+  "baseline": {
+    "fullProfile": "public/data/generated/full-profile.json",
+    "sha256": "436613883dd5ce55e6032da2457b6a2f7737a9388968f7d91cd26926d65c8989",
+    "bytes": 1724962,
+    "rows": 13042,
+    "sMax": 9887.018595795,
+    "lengthM": 9887.018595794769,
+    "stairSections": 3,
+    "steps": 1633
+  },
+  "parameters": {
+    "maxStepRiseM": 0.2,
+    "maxStepRiseBasis": "B2 Q-07 STEP_RISE_MAX_M / MAX_STEP_HEIGHT_M 0.26（硬上限）",
+    "minRunM": 0.3,
+    "minRunBasis": "B2 Q-07 STEP_RUN_MIN_M",
+    "designRunM": 0.45,
+    "designRunRangeM": [
+      0.3,
+      0.57
+    ],
+    "designMeanRiseLeg1M": 0.17,
+    "designMeanRiseMaxM": 0.1998,
+    "fixedExisting": "十八盘 3 段 (393/767/473) 的 s/y/stepIdx/zoneIdx/riser 一律不动"
+  },
+  "legs": [
+    {
+      "id": "L0",
+      "name": "岱庙→红门宫",
+      "s0": 0,
+      "s1": 1904,
+      "sourceSteps": 128,
+      "designSteps": 128,
+      "designStepsCore": 0,
+      "note": "关帝庙→红门宫 128 为 P2 可选；核心方案此段 0 阶（现 6.39% 缓坡）"
+    },
+    {
+      "id": "L1",
+      "name": "红门宫→中天门",
+      "s0": 1904,
+      "s1": 6016.7,
+      "sourceSteps": 2271,
+      "designSteps": 2271,
+      "band": [
+        2157,
+        2385
+      ],
+      "note": "= 2399 − 128；学习强国/里程表：61+276+208+748+978",
+      "designStepsCore": 2271
+    },
+    {
+      "id": "L2",
+      "name": "中天门→十八盘顶（含十八盘）",
+      "s0": 6016.7,
+      "s1": 8523.388048157478,
+      "sourceSteps": 3296,
+      "designSteps": 3307,
+      "band": [
+        3131,
+        3461
+      ],
+      "note": "= 1633 (unchanged) + 1674 new；nominal 3296 与 Δy≤0.2 下限差 +11 (+0.33%)",
+      "designStepsCore": 3307
+    },
+    {
+      "id": "L3",
+      "name": "十八盘顶→玉皇顶",
+      "s0": 8523.388048157478,
+      "s1": 9521.7,
+      "sourceSteps": 671,
+      "designSteps": 671,
+      "band": [
+        637,
+        705
+      ],
+      "note": "324 (十八盘顶→天街) + 96 (碧霞祠→唐摩崖) + 251 (唐摩崖→玉皇顶)",
+      "designStepsCore": 671
+    },
+    {
+      "id": "L4",
+      "name": "玉皇顶→日观峰",
+      "s0": 9521.7,
+      "s1": 9887.018595794769,
+      "sourceSteps": 0,
+      "designSteps": 0,
+      "note": "平路保留",
+      "designStepsCore": 0
+    }
+  ],
+  "units": [
+    {
+      "id": "U01",
+      "name": "岱庙→岱宗坊",
+      "s0": 0,
+      "s1": 694.1,
+      "lengthM": 694.1,
+      "dyM": 10.009,
+      "currentGradePct": 1.44,
+      "currentSteps": 0,
+      "action": "keep",
+      "targetSteps": 0,
+      "priority": "P0",
+      "basis": "里程表：岱庙后载门→岱宗坊 无台阶/474m；current 0 阶、1.44%。保留（平路/街）",
+      "kind": "flat"
+    },
+    {
+      "id": "U02",
+      "name": "岱宗坊→关帝庙",
+      "s0": 694.1,
+      "s1": 1677.3,
+      "lengthM": 983.2,
+      "dyM": 64.986,
+      "currentGradePct": 6.61,
+      "currentSteps": 0,
+      "action": "keep",
+      "targetSteps": 0,
+      "priority": "P0",
+      "basis": "里程表：无台阶/1020.3m；current 0 阶、6.61%。保留缓坡",
+      "kind": "ramp"
+    },
+    {
+      "id": "U03",
+      "name": "关帝庙→红门宫",
+      "s0": 1677.3,
+      "s1": 1904,
+      "lengthM": 226.7,
+      "dyM": 14.485,
+      "currentGradePct": 6.39,
+      "currentSteps": 0,
+      "action": "optional",
+      "targetSteps": 128,
+      "priority": "P2",
+      "basis": "里程表：128阶/190.5m；仅当要凑“岱庙→玉皇顶 6366/6377”名义总额时采用（P2）。当前 6.39% 缓坡本可不动。",
+      "stair": {
+        "s0": 1865.6,
+        "s1": 1904,
+        "lengthM": 38.4,
+        "steps": 128,
+        "runM": 0.3,
+        "riseM": 14.485,
+        "meanRiseM": 0.11316
+      },
+      "rest": {
+        "s0": 1677.3,
+        "s1": 1865.6,
+        "lengthM": 188.3,
+        "dyM": 0,
+        "gradePct": 0
+      },
+      "optional": true
+    },
+    {
+      "id": "U04",
+      "name": "红门宫→万仙楼",
+      "s0": 1904,
+      "s1": 2299.1,
+      "lengthM": 395.1,
+      "dyM": 51.51,
+      "currentGradePct": 13.04,
+      "currentSteps": 0,
+      "action": "stair",
+      "targetSteps": 61,
+      "priority": "P1",
+      "basis": "里程表：61阶/390.3m（红门宫→万仙楼）",
+      "stair": {
+        "s0": 1904,
+        "s1": 1931.45,
+        "lengthM": 27.45,
+        "steps": 61,
+        "runM": 0.45,
+        "riseM": 10.37,
+        "meanRiseM": 0.17
+      },
+      "rest": {
+        "s0": 1931.45,
+        "s1": 2299.1,
+        "lengthM": 367.65,
+        "dyM": 41.14,
+        "gradePct": 11.19
+      }
+    },
+    {
+      "id": "U05",
+      "name": "万仙楼→斗母宫",
+      "s0": 2299.1,
+      "s1": 3175,
+      "lengthM": 875.9,
+      "dyM": 85.018,
+      "currentGradePct": 9.71,
+      "currentSteps": 0,
+      "action": "stair",
+      "targetSteps": 276,
+      "priority": "P1",
+      "basis": "里程表：万仙楼→烈士碑 40 + 烈士碑→斗母宫 236 = 276阶",
+      "stair": {
+        "s0": 2299.1,
+        "s1": 2423.3,
+        "lengthM": 124.2,
+        "steps": 276,
+        "runM": 0.45,
+        "riseM": 46.92,
+        "meanRiseM": 0.17
+      },
+      "rest": {
+        "s0": 2423.3,
+        "s1": 3175,
+        "lengthM": 751.7,
+        "dyM": 38.098,
+        "gradePct": 5.07
+      }
+    },
+    {
+      "id": "U06",
+      "name": "斗母宫→经石峪",
+      "s0": 3175,
+      "s1": 3678.9,
+      "lengthM": 503.9,
+      "dyM": 62.15,
+      "currentGradePct": 12.33,
+      "currentSteps": 0,
+      "action": "stair",
+      "targetSteps": 208,
+      "priority": "P1",
+      "basis": "里程表：斗母宫→经石峪路口 208阶/294.3m",
+      "stair": {
+        "s0": 3175,
+        "s1": 3268.6,
+        "lengthM": 93.6,
+        "steps": 208,
+        "runM": 0.45,
+        "riseM": 35.36,
+        "meanRiseM": 0.17
+      },
+      "rest": {
+        "s0": 3268.6,
+        "s1": 3678.9,
+        "lengthM": 410.3,
+        "dyM": 26.79,
+        "gradePct": 6.53
+      }
+    },
+    {
+      "id": "U07",
+      "name": "经石峪→壶天阁",
+      "s0": 3678.9,
+      "s1": 5447.9,
+      "lengthM": 1769,
+      "dyM": 222.815,
+      "currentGradePct": 12.6,
+      "currentSteps": 0,
+      "action": "stair",
+      "targetSteps": 748,
+      "priority": "P1",
+      "basis": "里程表：163+273+91+221 = 748阶；学习强国：经石峪→壶天阁 748阶",
+      "stair": {
+        "s0": 3678.9,
+        "s1": 4015.5,
+        "lengthM": 336.6,
+        "steps": 748,
+        "runM": 0.45,
+        "riseM": 127.16,
+        "meanRiseM": 0.17
+      },
+      "rest": {
+        "s0": 4015.5,
+        "s1": 5447.9,
+        "lengthM": 1432.4,
+        "dyM": 95.655,
+        "gradePct": 6.68
+      }
+    },
+    {
+      "id": "U08",
+      "name": "壶天阁→回马岭",
+      "s0": 5447.9,
+      "s1": 5594.6,
+      "lengthM": 146.7,
+      "dyM": 4.453,
+      "currentGradePct": 3.04,
+      "currentSteps": 0,
+      "action": "keep",
+      "targetSteps": 0,
+      "priority": "P0",
+      "basis": "current 146.7m / 3.04% 台地缓坡；无可靠来源要求此段设阶 → 保留",
+      "kind": "ramp"
+    },
+    {
+      "id": "U09",
+      "name": "回马岭→中天门",
+      "s0": 5594.6,
+      "s1": 6016.7,
+      "lengthM": 422.1,
+      "dyM": 169.389,
+      "currentGradePct": 40.13,
+      "currentSteps": 0,
+      "action": "stair-full",
+      "targetSteps": 978,
+      "priority": "P0",
+      "basis": "学习强国：壶天阁→中天门 978阶；里程表 283+35+660=978；齐鲁晚报 2026：壶天阁→中天门 0.6km / 1000余级。本方案把阶数全放 回马岭→中天门（壶天阁→回马岭保持平缓）。",
+      "stair": {
+        "s0": 5594.6,
+        "s1": 6016.7,
+        "lengthM": 422.1,
+        "steps": 978,
+        "runM": 0.4316,
+        "riseM": 169.389,
+        "meanRiseM": 0.1732
+      }
+    },
+    {
+      "id": "U10",
+      "name": "中天门→快活三里",
+      "s0": 6016.7,
+      "s1": 6572.6,
+      "lengthM": 555.9,
+      "dyM": 1.234,
+      "currentGradePct": 0.22,
+      "currentSteps": 0,
+      "action": "keep",
+      "targetSteps": 0,
+      "priority": "P0",
+      "basis": "快活三里平路（搜狐·泰安日报：约180m平坦土路）；current 555.9m / 0.22% 平路，保留",
+      "kind": "flat"
+    },
+    {
+      "id": "U11",
+      "name": "快活三里→云步桥",
+      "s0": 6572.6,
+      "s1": 7038.9,
+      "lengthM": 466.3,
+      "dyM": 57.22,
+      "currentGradePct": 12.27,
+      "currentSteps": 0,
+      "action": "stair",
+      "targetSteps": 287,
+      "priority": "P1",
+      "basis": "中天门→南天门 3296 阶总预算内按几何分配（Δy/0.20 取整）；里程表 207+263=470 阶为参考（含 65 下行阶，不照搬）",
+      "stair": {
+        "s0": 6572.6,
+        "s1": 6701.75,
+        "lengthM": 129.15,
+        "steps": 287,
+        "runM": 0.45,
+        "riseM": 57.22,
+        "meanRiseM": 0.19937
+      },
+      "rest": {
+        "s0": 6701.75,
+        "s1": 7038.9,
+        "lengthM": 337.15,
+        "dyM": 0,
+        "gradePct": 0
+      }
+    },
+    {
+      "id": "U12",
+      "name": "云步桥→朝阳洞（含五大夫松/望人松）",
+      "s0": 7038.9,
+      "s1": 7307,
+      "lengthM": 268.1,
+      "dyM": 102.627,
+      "currentGradePct": 38.28,
+      "currentSteps": 0,
+      "action": "stair",
+      "targetSteps": 514,
+      "priority": "P1",
+      "basis": "里程表：云步桥→五松亭 154 + 五松亭→朝阳洞 385 = 539 阶（本段取几何下限 514）",
+      "stair": {
+        "s0": 7038.9,
+        "s1": 7270.2,
+        "lengthM": 231.3,
+        "steps": 514,
+        "runM": 0.45,
+        "riseM": 102.627,
+        "meanRiseM": 0.19966
+      },
+      "rest": {
+        "s0": 7270.2,
+        "s1": 7307,
+        "lengthM": 36.8,
+        "dyM": 0,
+        "gradePct": 0
+      }
+    },
+    {
+      "id": "U13",
+      "name": "朝阳洞→对松山",
+      "s0": 7307,
+      "s1": 7721.9,
+      "lengthM": 414.9,
+      "dyM": 120.095,
+      "currentGradePct": 28.95,
+      "currentSteps": 0,
+      "action": "stair",
+      "targetSteps": 601,
+      "priority": "P1",
+      "basis": "里程表：朝阳洞→对松亭 579 阶/315m（本段取几何下限 601）",
+      "stair": {
+        "s0": 7307,
+        "s1": 7577.45,
+        "lengthM": 270.45,
+        "steps": 601,
+        "runM": 0.45,
+        "riseM": 120.095,
+        "meanRiseM": 0.19982
+      },
+      "rest": {
+        "s0": 7577.45,
+        "s1": 7721.9,
+        "lengthM": 144.45,
+        "dyM": 0,
+        "gradePct": 0
+      }
+    },
+    {
+      "id": "U14",
+      "name": "对松山→十八盘（开山）",
+      "s0": 7721.9,
+      "s1": 7913.993299787744,
+      "lengthM": 192.093,
+      "dyM": 54.291,
+      "currentGradePct": 28.26,
+      "currentSteps": 0,
+      "action": "stair",
+      "targetSteps": 272,
+      "priority": "P1",
+      "basis": "里程表：对松亭→龙门坊 462 阶与慢十八 393 口径重叠/打架；以几何下限 272 阶（Δy=54.291）填此窗",
+      "stair": {
+        "s0": 7721.9,
+        "s1": 7844.3,
+        "lengthM": 122.4,
+        "steps": 272,
+        "runM": 0.45,
+        "riseM": 54.291,
+        "meanRiseM": 0.1996
+      },
+      "rest": {
+        "s0": 7844.3,
+        "s1": 7913.993299787744,
+        "lengthM": 69.693,
+        "dyM": 0,
+        "gradePct": 0
+      }
+    },
+    {
+      "id": "U15",
+      "name": "十八盘（慢/不紧不慢/紧）",
+      "s0": 7913.993299787744,
+      "s1": 8523.388048157478,
+      "lengthM": 609.395,
+      "dyM": 241.72,
+      "currentGradePct": 39.67,
+      "currentSteps": 1633,
+      "action": "existing-stairs",
+      "targetSteps": 1633,
+      "priority": "P0",
+      "basis": "泰山区志 393+767+473=1633（约0.8km）；景区管委会 1633阶/800m。保持原 3 zone 不动",
+      "existingStairs": [
+        {
+          "id": "man-shibapan",
+          "name": "慢十八盘",
+          "fromM": 7913.993299787744,
+          "toM": 8130.308175379844,
+          "steps": 393,
+          "riseM": 68.7,
+          "stepRiseM": 0.17470737913486026,
+          "runM": 0.5504195307687028,
+          "elevStartM": 1174.28,
+          "elevEndM": 1242.94
+        },
+        {
+          "id": "bujinbuman-shibapan",
+          "name": "不紧不慢又十八盘",
+          "fromM": 8130.308175379844,
+          "toM": 8377.74980136966,
+          "steps": 767,
+          "riseM": 99.5,
+          "stepRiseM": 0.12979139504563228,
+          "runM": 0.32260968186416716,
+          "elevStartM": 1242.94,
+          "elevEndM": 1342.49
+        },
+        {
+          "id": "jin-shibapan",
+          "name": "紧十八盘",
+          "fromM": 8377.74980136966,
+          "toM": 8523.388048157478,
+          "steps": 473,
+          "riseM": 73.5,
+          "stepRiseM": 0.15541226215644818,
+          "runM": 0.30790327016451896,
+          "elevStartM": 1342.49,
+          "elevEndM": 1416
+        }
+      ],
+      "stair": {
+        "s0": 7913.993299787744,
+        "s1": 8523.388048157478,
+        "lengthM": 609.395,
+        "steps": 1633,
+        "runM": 0.3732,
+        "riseM": 241.72,
+        "meanRiseM": 0.14802,
+        "existing": true
+      }
+    },
+    {
+      "id": "U16",
+      "name": "十八盘顶（南天门平台）→天街",
+      "s0": 8523.388048157478,
+      "s1": 8812.4,
+      "lengthM": 289.012,
+      "dyM": 35.106,
+      "currentGradePct": 12.15,
+      "currentSteps": 0,
+      "action": "stair",
+      "targetSteps": 324,
+      "priority": "P1",
+      "basis": "学习强国/知乎：南天门→碧霞祠 324 阶（放在南天门→天街段；天街站以远的碧霞祠方向保持缓坡）。current Δy 仅35.1m → meanRise 0.108（低台阶）",
+      "stair": {
+        "s0": 8523.388048157478,
+        "s1": 8669.188,
+        "lengthM": 145.8,
+        "steps": 324,
+        "runM": 0.45,
+        "riseM": 35.106,
+        "meanRiseM": 0.10835
+      },
+      "rest": {
+        "s0": 8669.188,
+        "s1": 8812.4,
+        "lengthM": 143.212,
+        "dyM": 0,
+        "gradePct": 0
+      }
+    },
+    {
+      "id": "U17",
+      "name": "天街→碧霞祠",
+      "s0": 8812.4,
+      "s1": 9161.8,
+      "lengthM": 349.4,
+      "dyM": 23.909,
+      "currentGradePct": 6.84,
+      "currentSteps": 0,
+      "action": "keep",
+      "targetSteps": 0,
+      "priority": "P0",
+      "basis": "天街为缓坡街市（携程/途牛：南天门→碧霞祠 0.6km）；current 6.84% 缓坡，保留",
+      "kind": "ramp"
+    },
+    {
+      "id": "U18",
+      "name": "碧霞祠→唐摩崖",
+      "s0": 9161.8,
+      "s1": 9367.1,
+      "lengthM": 205.3,
+      "dyM": 15.28,
+      "currentGradePct": 7.44,
+      "currentSteps": 0,
+      "action": "stair",
+      "targetSteps": 96,
+      "priority": "P1",
+      "basis": "里程表：96阶/62.4m",
+      "stair": {
+        "s0": 9161.8,
+        "s1": 9205,
+        "lengthM": 43.2,
+        "steps": 96,
+        "runM": 0.45,
+        "riseM": 15.28,
+        "meanRiseM": 0.15916
+      },
+      "rest": {
+        "s0": 9205,
+        "s1": 9367.1,
+        "lengthM": 162.1,
+        "dyM": 0,
+        "gradePct": 0
+      }
+    },
+    {
+      "id": "U19",
+      "name": "唐摩崖→玉皇顶（含五岳独尊）",
+      "s0": 9367.1,
+      "s1": 9521.7,
+      "lengthM": 154.6,
+      "dyM": 42.274,
+      "currentGradePct": 27.34,
+      "currentSteps": 0,
+      "action": "stair",
+      "targetSteps": 251,
+      "priority": "P1",
+      "basis": "学习强国：唐摩崖→玉皇顶 251 阶；里程表 82+169=251",
+      "stair": {
+        "s0": 9367.1,
+        "s1": 9480.05,
+        "lengthM": 112.95,
+        "steps": 251,
+        "runM": 0.45,
+        "riseM": 42.274,
+        "meanRiseM": 0.16842
+      },
+      "rest": {
+        "s0": 9480.05,
+        "s1": 9521.7,
+        "lengthM": 41.65,
+        "dyM": 0,
+        "gradePct": 0
+      }
+    },
+    {
+      "id": "U20",
+      "name": "玉皇顶→日观峰·拱北石",
+      "s0": 9521.7,
+      "s1": 9887.018595794769,
+      "lengthM": 365.319,
+      "dyM": 1.431,
+      "currentGradePct": 0.39,
+      "currentSteps": 0,
+      "action": "keep",
+      "targetSteps": 0,
+      "priority": "P0",
+      "basis": "current 365.3m / 0.39% 平路，保留",
+      "kind": "flat"
+    }
+  ],
+  "projected": {
+    "stepsCore": 6249,
+    "stepsWithOptional": 6377,
+    "stairSections": 15,
+    "newStairSections": 12,
+    "stairLengthM": 2668.595,
+    "newStairLengthM": 2059.2,
+    "stairRiseM": 1057.812,
+    "newStairRiseM": 816.092,
+    "stairLengthSharePct": 27,
+    "stairRiseSharePct": 76.7,
+    "rampLengthM": 7218.4,
+    "rampMaxGradePct": 11.19,
+    "flatLe3M": 2697.1,
+    "flatLe3SharePct": 27.3,
+    "rampLenLe3": 2697.074,
+    "dySumM": 1380.002
+  },
+  "acceptanceBands": {
+    "L1 红门宫→中天门": [
+      2157,
+      2385
+    ],
+    "L2 中天门→十八盘顶": [
+      3131,
+      3461
+    ],
+    "L3 十八盘顶→玉皇顶": [
+      637,
+      705
+    ],
+    "核心合计 红门宫→玉皇顶": [
+      5900,
+      6600
+    ],
+    "含可选128 岱庙→玉皇顶": [
+      6100,
+      6800
+    ]
+  },
+  "notes": [
+    "s 为 current full-profile 的 arc s（arc-length），与 world-src/route-stations.json 的 sNearestCurrent 同域。",
+    "U11–U14 的 1674 阶是在 Δy 不变、每段 meanRise≤0.20 的约束下的“几何下限”：287+514+601+272；因此 L2 比来源名义 3296 多 11 阶。",
+    "U16 的 meanRise 只有 0.108（current 南天门→天街 Δy=35.1m，却要放 324 阶）——属“低阶缓梯”，不是错误；若要 0.16 的均一台阶，只能把 324 阶拆到天街→碧霞祠（但那会改天街的 6.84% 缓坡）。",
+    "U03 可选 128 阶：只在名义总额从 6249/6238 升到 6377/6366 时使用；核心方案不加。",
+    "本方案对 full-profile 的 y 轮廓是“重排”：阶梯窗内 y 按台阶量化（rise×n），余段为平路/缓坡；所有 station 锚点 y 保持 current 值（±0.01）除非另注。",
+    "方案尚未按真实地形/视觉 GLB 验证（full-visual），实施时必须重烘 full-visual + collision 并重跑走测。"
+  ]
+}

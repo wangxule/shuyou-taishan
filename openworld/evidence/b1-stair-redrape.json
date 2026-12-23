@@ -1,0 +1,878 @@
+{
+  "schemaVersion": "b1-stair-redrape-1",
+  "generatedAt": "2026-12-19T09:58:31.144Z",
+  "author": "b1-stair-redrape",
+  "task": "task-20",
+  "status": "R1 landed on the candidate state: stairs QA PASS 7/7 (was 2/7); distinct steps 1633 -> 1633 (lost 807 -> 0); partial 5 -> 0; contamination 2894 -> 0; after-bypass 0/0; bidirectional walk passes; G2 arc-length contract PASS. B1 gate itself is NOT signed here (other G2/G4/G5/G6/G7 debts unchanged).",
+  "summary": {
+    "stairsQaChecks": [
+      "raw-stair-metadata-consistent:PASS",
+      "full-stair-metadata-consistent:PASS",
+      "no-steps-lost:PASS",
+      "no-partial-steps:PASS",
+      "step-tags-clean:PASS",
+      "step-index-contiguous-per-zone:PASS",
+      "after-bypass-zero:PASS"
+    ],
+    "baseline": {
+      "distinctSteps": 826,
+      "lostSteps": 807,
+      "partialSteps": 5,
+      "contaminatedStepRows": 2894,
+      "afterBypassFlagged": 0,
+      "walkForwardTicks": 242666,
+      "walkReverseTicks": 230805,
+      "sMax": 8902.465390980335,
+      "rows": 11700
+    },
+    "final": {
+      "distinctSteps": 1633,
+      "lostSteps": 0,
+      "partialSteps": 0,
+      "contaminatedStepRows": 0,
+      "afterBypassFlagged": 0,
+      "walkForwardTicks": 242698,
+      "walkReverseTicks": 230801,
+      "sMax": 8902.46495118527,
+      "rows": 13043,
+      "zeroLengthSteps": 1633
+    },
+    "recoveredSteps": 807,
+    "recoveredPct": 100,
+    "allStepsPreserved": "yes - each recovered row matches raw (zoneIdx,stepIdx,riser,y) signature; only x/z moved"
+  },
+  "inputs": {
+    "baseline": {
+      "fullProfile": {
+        "sha256": "b1c0a9e9ada4eb9a01e038abf4874edfef3f4757748bd191851bb7afa9154283",
+        "bytes": 1649654
+      },
+      "worldV2": {
+        "sha256": "6e675576575a4e6366d474db9588b7f8c24e221f6b4dcd1d263e288551acb9da",
+        "bytes": 195411
+      },
+      "buildWorld": {
+        "sha256": "c4672cd4b0a8e8a6a9a74ffbfaf3ab0b2c572c140efaab973cfacf484ff26a82",
+        "bytes": 37018
+      },
+      "decisions": {
+        "sha256": "afc5860a0be591a9865cfd7afcea6526cc95b29578f1026a4441534bee8274a6",
+        "bytes": 23864
+      },
+      "afterBypass": {
+        "sha256": "3a4dc2d164132f1e5150567315f250f445de2304203b0c95dc884329c5988b13",
+        "bytes": 236178
+      },
+      "validation": {
+        "sha256": "24d7337ecd243310defb7579dbc875cb2954336e9aba3214405b2723a0c6458f",
+        "bytes": 27123
+      },
+      "probe": {
+        "sha256": "8cad8742fd8b444e96535f91518a287d1124e5bef6673b0c86a6a3ad160b49a4",
+        "bytes": 36350
+      }
+    },
+    "final": {
+      "fullProfile": {
+        "sha256": "08e43c315811cee9238ea78b439d1a64f5eca7c1f718dd8a9b17863523932d52",
+        "bytes": 1887990
+      },
+      "worldV2": {
+        "sha256": "0ef14b96e0a5a5afd1905eb0b353753f70b52f951a83f7202a953ce85ecb8ec6",
+        "bytes": 199254
+      },
+      "buildWorld": {
+        "sha256": "350df1ac702af489abcb34c887a6446639db13ae917b5a6d1de2e8f5efe4d8b0",
+        "bytes": 43349
+      },
+      "decisions": {
+        "sha256": "53723ef3375209e7c8749cf2ae0ac295194312a2226172e526592fdfc30e575b",
+        "bytes": 27694
+      },
+      "afterBypass": {
+        "sha256": "54241e3b28853ef17ae69132a2c2da9d2a25003877052b629bb2f65b9ff63137",
+        "bytes": 456758
+      },
+      "validation": {
+        "sha256": "390c61f1b1dc4961b0c23baa0dabbbccf6a29b287949bd2bb8b626a5d07ac189",
+        "bytes": 27122
+      },
+      "probe": {
+        "sha256": "c2e357e80ce8aa5c650cea23802e1329e6d5ca582a8e69cd795606202e84d234",
+        "bytes": 36354
+      },
+      "stairsQa": {
+        "sha256": "b48805dfcc309e4cb75a131101b73f0c7b3d5f6c71bb140236fca636f4c6887f",
+        "bytes": 10631
+      }
+    }
+  },
+  "change": {
+    "what": "R1: add decisions.fullStairBypasses (3 active) and supersede the 3 stair-window fullBypasses (8588/8682/8871); build-world applies fullStairBypasses after fullBypasses: keep every raw row in the window (s/y/stepIdx/zoneIdx/riser untouched) and move only x/z/tx/tz onto the same chord endpoints; tag non-stair generated rows stepIdx/zoneIdx=-1; refresh full stairSections stepRiseM/runM from actual rows.",
+    "decisions": {
+      "added": [
+        "b1-8588-stairs-redrape",
+        "b1-8682-stairs-requantize",
+        "b1-8871-stairs-requantize"
+      ],
+      "superseded": [
+        "b1-8588-stairs-bypass",
+        "b1-8682-small-bypass",
+        "b1-8871-stairs-bypass"
+      ],
+      "modes": {
+        "b1-8588-stairs-redrape": "redrape (linear t=(s-fromS)/(toS-fromS) on the 77.421 m chord; 492 rows kept)",
+        "b1-8682-stairs-requantize": "requantize fill (337 runs on the 101.420 m chord -> 0.30095 m each; 676 rows kept)",
+        "b1-8871-stairs-requantize": "requantize runM=0.301 + tail spread (226 runs + 49 kept tail rows over 85.759 m chord; 500 rows kept)"
+      }
+    },
+    "buildWorld": {
+      "file": "scripts/build-world.mjs",
+      "sha256": "350df1ac702af489abcb34c887a6446639db13ae917b5a6d1de2e8f5efe4d8b0",
+      "bytes": 43349,
+      "changed": [
+        "new fullStairBypasses block (redrape|requantize) before fullCurves",
+        "all generated non-stair rows (hairpin chord/extension, fullBypasses chord, fullCurves) now stepIdx:-1, zoneIdx:-1",
+        "arcLength note mentions fullStairBypasses",
+        "world.decisions includes fullStairBypasses",
+        "stairSections stepRiseM/runM recomputed from actual rows after arc mapping"
+      ]
+    },
+    "tagCleanup": {
+      "before": {
+        "stepIdxGe0Rows": 4541,
+        "realStepRows": 1647,
+        "contaminated": 2894
+      },
+      "after": {
+        "stepIdxGe0Rows": 3266,
+        "realStepRows": 3266,
+        "contaminated": 0
+      },
+      "what": "generated non-stair rows use the raw non-stair sentinel stepIdx:-1, zoneIdx:-1 (was stepIdx:0, zoneIdx:0); no runtime consumer of stepIdx/zoneIdx exists in src/"
+    }
+  },
+  "stages": [
+    {
+      "id": "S0-baseline",
+      "state": "post-arc baseline (before task-20)",
+      "fullProfileSha16": "b1c0a9e9ada4eb9a",
+      "worldContentHash": "59c699b8617b8a6d",
+      "rows": 11700,
+      "sMax": 8902.465390980335,
+      "distinctSteps": 826,
+      "lostSteps": 807,
+      "partialSteps": 5,
+      "contaminated": 2894,
+      "afterBypassFlagged": 0,
+      "walk": {
+        "forwardTicks": 242666,
+        "reverseTicks": 230805
+      },
+      "verdict": "FAIL (2/7 checks)"
+    },
+    {
+      "id": "S1-8588-pilot",
+      "state": "fullStairBypasses[0] redrape 8588 only",
+      "fullProfileSha16": "4d22d47969707c9b",
+      "worldContentHash": "10ff9503b3c52d33",
+      "rows": 12106,
+      "sMax": 8902.465385492558,
+      "distinctSteps": 1071,
+      "lostSteps": 562,
+      "partialSteps": 3,
+      "contaminated": 0,
+      "afterBypassFlagged": 0,
+      "walk": {
+        "forward": {
+          "startS": 1,
+          "endS": 8902.36,
+          "simulatedTicks": 242659,
+          "groundedTicks": 240259,
+          "ungroundedTicks": 2400,
+          "fallRespawns": 0,
+          "reachedStopAt": true,
+          "stuck": false
+        },
+        "reverse": {
+          "startS": 8902.36,
+          "endS": 0,
+          "simulatedTicks": 230803,
+          "groundedTicks": 90747,
+          "ungroundedTicks": 140056,
+          "fallRespawns": 0,
+          "reachedStopAt": true,
+          "stuck": false
+        },
+        "consoleErrors": 0,
+        "pageErrors": 0,
+        "elapsedMs": 57298,
+        "bindingOk": true,
+        "worldContentHash": "10ff9503b3c52d33",
+        "guideSha256": "4d22d47969707c9b"
+      },
+      "verdict": "FAIL 3/7 (only 8588 recovered: +245 lost +2 partial fixed)",
+      "note": "after-bypass 0, bidirectional walk pass, G2 validation pass"
+    },
+    {
+      "id": "S2-8682-requantize",
+      "state": "+ 8682 requantize fill",
+      "fullProfileSha16": "2739b875bb867564",
+      "worldContentHash": "13806b710f121b13",
+      "rows": 12667,
+      "sMax": 8902.46538549249,
+      "distinctSteps": 1408,
+      "lostSteps": 225,
+      "partialSteps": 1,
+      "contaminated": 0,
+      "afterBypassFlagged": 0,
+      "walk": {
+        "forward": {
+          "startS": 1,
+          "endS": 8902.36,
+          "simulatedTicks": 242672,
+          "groundedTicks": 240226,
+          "ungroundedTicks": 2446,
+          "fallRespawns": 0,
+          "reachedStopAt": true,
+          "stuck": false
+        },
+        "reverse": {
+          "startS": 8902.36,
+          "endS": 0,
+          "simulatedTicks": 230805,
+          "groundedTicks": 90763,
+          "ungroundedTicks": 140042,
+          "fallRespawns": 0,
+          "reachedStopAt": true,
+          "stuck": false
+        },
+        "consoleErrors": 0,
+        "pageErrors": 0,
+        "elapsedMs": 55755,
+        "bindingOk": true,
+        "worldContentHash": "13806b710f121b13",
+        "guideSha256": "2739b875bb867564"
+      },
+      "verdict": "FAIL 3/7 (zone1 767/767; zone2 248/473)",
+      "note": "after-bypass 0, bidirectional walk pass, G2 validation pass"
+    },
+    {
+      "id": "S3-final",
+      "state": "+ 8871 stretch requantize + stairSections means refresh",
+      "fullProfileSha16": "08e43c315811cee9",
+      "worldContentHash": "5059d0fa2f1b35fb",
+      "rows": 13043,
+      "sMax": 8902.46495118527,
+      "distinctSteps": 1633,
+      "lostSteps": 0,
+      "partialSteps": 0,
+      "contaminated": 0,
+      "afterBypassFlagged": 0,
+      "walk": {
+        "forward": {
+          "startS": 1,
+          "endS": 8902.36,
+          "simulatedTicks": 242698,
+          "groundedTicks": 240240,
+          "ungroundedTicks": 2458,
+          "fallRespawns": 0,
+          "reachedStopAt": true,
+          "stuck": false
+        },
+        "reverse": {
+          "startS": 8902.36,
+          "endS": 0,
+          "simulatedTicks": 230801,
+          "groundedTicks": 90744,
+          "ungroundedTicks": 140057,
+          "fallRespawns": 0,
+          "reachedStopAt": true,
+          "stuck": false
+        },
+        "consoleErrors": 0,
+        "pageErrors": 0,
+        "elapsedMs": 53789,
+        "bindingOk": true,
+        "worldContentHash": "5059d0fa2f1b35fb",
+        "guideSha256": "08e43c315811cee9"
+      },
+      "verdict": "PASS 7/7"
+    }
+  ],
+  "stairsQa": {
+    "checks": [
+      {
+        "id": "raw-stair-metadata-consistent",
+        "pass": true,
+        "detail": "raw distinct steps 1633 == stairSections.steps 1633; raw anomalies 0"
+      },
+      {
+        "id": "full-stair-metadata-consistent",
+        "pass": true,
+        "detail": "full declared 1633 vs actual distinct 1633 (stale +0)"
+      },
+      {
+        "id": "no-steps-lost",
+        "pass": true,
+        "detail": "lost distinct steps 0/1633 (0%)"
+      },
+      {
+        "id": "no-partial-steps",
+        "pass": true,
+        "detail": "0 steps have only 1 row left: "
+      },
+      {
+        "id": "step-tags-clean",
+        "pass": true,
+        "detail": "0 non-stair rows carry stepIdx>=0 (all tagged zone 0 / step 0); stepIdx>=0 rows 3266, real 3266"
+      },
+      {
+        "id": "step-index-contiguous-per-zone",
+        "pass": true,
+        "detail": "man-shibapan: [[0,392]]; bujinbuman-shibapan: [[0,766]]; jin-shibapan: [[0,472]]"
+      },
+      {
+        "id": "after-bypass-zero",
+        "pass": true,
+        "detail": "after-bypass flaggedPoints=0 zones=0"
+      }
+    ],
+    "summary": {
+      "verdict": "PASS",
+      "lostSteps": 0,
+      "rawSteps": 1633,
+      "fullSteps": 1633,
+      "lostPct": 0,
+      "stepIdxPositiveRows": {
+        "raw": 3260,
+        "full": 3260
+      },
+      "riserRows": {
+        "raw": 1634,
+        "full": 1634
+      },
+      "partialSteps": 0,
+      "contaminatedStepRows": 0,
+      "activeStairBypasses": [],
+      "otherActiveStairEdits": [
+        "b1-8356-stairs-centerline-smooth"
+      ],
+      "afterBypassFlagged": 0
+    },
+    "geometry": {
+      "raw": {
+        "name": "raw",
+        "completeSteps": 1633,
+        "anomalies": 0,
+        "rise": {
+          "min": 0.12,
+          "max": 0.18,
+          "mean": 0.148
+        },
+        "run": {
+          "min": 0.32,
+          "max": 0.56,
+          "mean": 0.3911
+        },
+        "riseOver020": 0,
+        "runUnder030": 0
+      },
+      "fullSurvivingComplete": {
+        "name": "full-surviving-complete",
+        "completeSteps": 1633,
+        "anomalies": 0,
+        "rise": {
+          "min": 0.12,
+          "max": 0.18,
+          "mean": 0.148
+        },
+        "run": {
+          "min": 0.301,
+          "max": 0.573,
+          "mean": 0.3745
+        },
+        "riseOver020": 0,
+        "runUnder030": 0
+      }
+    },
+    "metadata": {
+      "stairSectionsFull": [
+        {
+          "id": "man-shibapan",
+          "fromM": 7302.05,
+          "toM": 7520.52,
+          "steps": 393,
+          "riseM": 68.7,
+          "stepRiseM": 0.1747,
+          "runM": 0.5559
+        },
+        {
+          "id": "bujinbuman-shibapan",
+          "fromM": 7520.52,
+          "toM": 7767.99,
+          "steps": 767,
+          "riseM": 99.5,
+          "stepRiseM": 0.1298,
+          "runM": 0.3227
+        },
+        {
+          "id": "jin-shibapan",
+          "fromM": 7767.99,
+          "toM": 7913.63,
+          "steps": 473,
+          "riseM": 73.5,
+          "stepRiseM": 0.1554,
+          "runM": 0.3079
+        }
+      ],
+      "note": "steps per section 393/767/473 = array distinct steps 1633; fromM/toM now equal the actual zone boundaries (7302.05 / 7520.52 / 7767.99 / 7913.63); stepRiseM unchanged (=raw, y untouched); runM refreshed to measured arc-space mean run (0.5559 / 0.3227 / 0.3079; was raw 0.5593 / 0.3446 / 0.3266)"
+    },
+    "bySection": [
+      {
+        "id": "man-shibapan",
+        "declaredSteps": 393,
+        "fullSteps": 393,
+        "lostSteps": 0,
+        "fullStepIdxRuns": [
+          [
+            0,
+            392
+          ]
+        ],
+        "fromArcM": 7302.05,
+        "toArcM": 7520.52,
+        "fullZoneArcS": {
+          "lo": 7302.05,
+          "hi": 7520.52
+        }
+      },
+      {
+        "id": "bujinbuman-shibapan",
+        "declaredSteps": 767,
+        "fullSteps": 767,
+        "lostSteps": 0,
+        "fullStepIdxRuns": [
+          [
+            0,
+            766
+          ]
+        ],
+        "fromArcM": 7520.52,
+        "toArcM": 7767.99,
+        "fullZoneArcS": {
+          "lo": 7520.52,
+          "hi": 7767.99
+        }
+      },
+      {
+        "id": "jin-shibapan",
+        "declaredSteps": 473,
+        "fullSteps": 473,
+        "lostSteps": 0,
+        "fullStepIdxRuns": [
+          [
+            0,
+            472
+          ]
+        ],
+        "fromArcM": 7767.99,
+        "toArcM": 7913.63,
+        "fullZoneArcS": {
+          "lo": 7767.99,
+          "hi": 7913.63
+        }
+      }
+    ],
+    "stairIslands": [
+      {
+        "rowStart": 8254,
+        "rowEnd": 11519,
+        "rows": 3266,
+        "arcS0": 7302.05,
+        "arcS1": 7913.63,
+        "zoneIdx": [
+          0,
+          1,
+          2
+        ],
+        "stepIdxFrom": 0,
+        "stepIdxTo": 766,
+        "distinctSteps": 1633,
+        "riserRows": 1633
+      }
+    ],
+    "partialSteps": [],
+    "rampBlocks": [],
+    "contamination": {
+      "stepIdxGe0Rows": 3266,
+      "realStepRows": 3266,
+      "contaminatedStepRows": 0,
+      "stepIdxZeroRows": 6,
+      "example": []
+    },
+    "activeStairBypasses": [],
+    "note": "activeStairBypasses is [] because the 3 old stair fullBypasses are superseded by fullStairBypasses (audit-stairs-qa only knows fullBypasses); the new stair edits are documented in data-repairs.json fullStairBypasses."
+  },
+  "afterBypass": {
+    "baseline": {
+      "flaggedPoints": 0,
+      "zones": 0
+    },
+    "final": {
+      "flaggedPoints": 0,
+      "zones": 0,
+      "maxExcessM": 0
+    },
+    "finalAuditSha256": "54241e3b28853ef17ae69132a2c2da9d2a25003877052b629bb2f65b9ff63137",
+    "extraChecks": {
+      "note": "audit badAngles/badSlope artefact counts rise because zero-length stair riser rows rose 824->1633 (all 1633 steps now have both rows): badAngles 1725->3343 = 2*zeroLength + 77 real >30deg; badSlope 824->1633 = zeroLength; real geometry is unchanged: max non-zero step angle 88.86deg, 77 >30deg, max slope 36.49deg, 0 >50deg slope"
+    }
+  },
+  "walk": {
+    "final": {
+      "forward": {
+        "startS": 1,
+        "endS": 8902.36,
+        "simulatedTicks": 242698,
+        "groundedTicks": 240240,
+        "ungroundedTicks": 2458,
+        "fallRespawns": 0,
+        "reachedStopAt": true,
+        "stuck": false
+      },
+      "reverse": {
+        "startS": 8902.36,
+        "endS": 0,
+        "simulatedTicks": 230801,
+        "groundedTicks": 90744,
+        "ungroundedTicks": 140057,
+        "fallRespawns": 0,
+        "reachedStopAt": true,
+        "stuck": false
+      },
+      "consoleErrors": 0,
+      "pageErrors": 0,
+      "elapsedMs": 53789,
+      "bindingOk": true,
+      "worldContentHash": "5059d0fa2f1b35fb",
+      "guideSha256": "08e43c315811cee9"
+    },
+    "repeat": {
+      "forward": {
+        "startS": 1,
+        "endS": 8902.36,
+        "simulatedTicks": 242694,
+        "groundedTicks": 240260,
+        "ungroundedTicks": 2434,
+        "fallRespawns": 0,
+        "reachedStopAt": true,
+        "stuck": false
+      },
+      "reverse": {
+        "startS": 8902.36,
+        "endS": 0,
+        "simulatedTicks": 230801,
+        "groundedTicks": 90744,
+        "ungroundedTicks": 140057,
+        "fallRespawns": 0,
+        "reachedStopAt": true,
+        "stuck": false
+      },
+      "consoleErrors": 0,
+      "pageErrors": 0,
+      "elapsedMs": 52375,
+      "bindingOk": true,
+      "worldContentHash": "5059d0fa2f1b35fb",
+      "guideSha256": "08e43c315811cee9"
+    },
+    "note": "forward ticks differ by 4 between runs (242698 vs 242694; physics tick jitter), reverse ticks identical 230801; both runs reach both ends, stuck=false, fallRespawns=0, consoleErrors=0, pageErrors=0, binding.ok=true",
+    "baseline": {
+      "forwardTicks": 242666,
+      "reverseTicks": 230805
+    }
+  },
+  "geometry": {
+    "baseline": {
+      "maxStepDeg": 88.86,
+      "stepsOver30": 77,
+      "stepsOver50": 39,
+      "maxSlopeDeg": 36.49,
+      "slopeOver50": 0,
+      "zeroLengthSteps": 824
+    },
+    "final": {
+      "maxStepDeg": 88.86,
+      "stepsOver30": 77,
+      "stepsOver50": 39,
+      "maxSlopeDeg": 36.49,
+      "slopeOver50": 0,
+      "zeroLengthSteps": 1633
+    },
+    "runs": {
+      "min": 0.301,
+      "max": 0.573,
+      "mean": 0.3745
+    },
+    "rises": {
+      "min": 0.12,
+      "max": 0.18,
+      "mean": 0.148
+    },
+    "riseOver020": 0,
+    "runUnder030": 0
+  },
+  "regressions": {
+    "worldValidate": {
+      "ok": true,
+      "errors": 0,
+      "warnings": 320,
+      "arcLength": {
+        "contract": "g2-arc-length-1",
+        "route": "full",
+        "sMin": 0,
+        "sMax": 8902.46495118527,
+        "rows": 13043,
+        "horizontalLengthM": 8902.465,
+        "maxAbsDeltaSMinusHorizontalM": 9.032774528350274e-13,
+        "gapViolations": 0,
+        "nonMonotonicSteps": 0,
+        "zeroLengthSteps": 1633,
+        "cellsChecked": 66,
+        "collisionRowsChecked": 11728,
+        "collisionViolations": 0
+      }
+    },
+    "typecheck": "PASS (tsc --noEmit exit 0)",
+    "unit": "96 pass / 0 fail",
+    "checkE2e": "PASS (smoke street+stairs quadrants + probe-state; uses 4180 dev server)",
+    "evidenceCheck": "PASS 25/25 (b1-evidence-check; probe bound to world 5059d0fa2f1b35fb / guide 08e43c315811cee9)"
+  },
+  "assertions": [
+    {
+      "id": "A1",
+      "claim": "stairs QA --check PASS 7/7",
+      "ok": true,
+      "value": 7
+    },
+    {
+      "id": "A2",
+      "claim": "distinct steps 1633 == raw 1633; lost 0; partial 0",
+      "ok": true,
+      "value": {
+        "full": 1633,
+        "lost": 0,
+        "partial": 0
+      }
+    },
+    {
+      "id": "A3",
+      "claim": "stepIdx>=0 rows 3266 == real 3266; contaminated 0",
+      "ok": true,
+      "value": 0
+    },
+    {
+      "id": "A4",
+      "claim": "per-zone stepIdx contiguous [[0,392],[0,766],[0,472]]",
+      "ok": true,
+      "value": [
+        [
+          [
+            0,
+            392
+          ]
+        ],
+        [
+          [
+            0,
+            766
+          ]
+        ],
+        [
+          [
+            0,
+            472
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "A5",
+      "claim": "all complete step runs >=0.30 (min 0.30095) and rises <=0.20 (max 0.18)",
+      "ok": true,
+      "value": {
+        "run": {
+          "min": 0.301,
+          "max": 0.573,
+          "mean": 0.3745
+        },
+        "rise": {
+          "min": 0.12,
+          "max": 0.18,
+          "mean": 0.148
+        }
+      }
+    },
+    {
+      "id": "A6",
+      "claim": "after-bypass 0 flagged / 0 zones",
+      "ok": true,
+      "value": 0
+    },
+    {
+      "id": "A7",
+      "claim": "bidirectional walk F/R reached, no stuck, fallRespawns 0",
+      "ok": true,
+      "value": {
+        "F": 242698,
+        "R": 230801
+      }
+    },
+    {
+      "id": "A8",
+      "claim": "G2 arc-length contract PASS: sMax == horizontal length; rows 13043; max|ds-h| 9.03e-13; 66 collision cells",
+      "ok": true,
+      "value": {
+        "contract": "g2-arc-length-1",
+        "route": "full",
+        "sMin": 0,
+        "sMax": 8902.46495118527,
+        "rows": 13043,
+        "horizontalLengthM": 8902.465,
+        "maxAbsDeltaSMinusHorizontalM": 9.032774528350274e-13,
+        "gapViolations": 0,
+        "nonMonotonicSteps": 0,
+        "zeroLengthSteps": 1633,
+        "cellsChecked": 66,
+        "collisionRowsChecked": 11728,
+        "collisionViolations": 0
+      }
+    },
+    {
+      "id": "A9",
+      "claim": "stairSections.steps 393/767/473 == 1633; fromM/toM == measured zone boundaries",
+      "ok": true,
+      "value": [
+        [
+          "man-shibapan",
+          7302.05,
+          7520.52,
+          393
+        ],
+        [
+          "bujinbuman-shibapan",
+          7520.52,
+          7767.99,
+          767
+        ],
+        [
+          "jin-shibapan",
+          7767.99,
+          7913.63,
+          473
+        ]
+      ]
+    },
+    {
+      "id": "A10",
+      "claim": "raw corridor/profile.json untouched (sha e3e1d6fd...)",
+      "ok": true,
+      "value": "e3e1d6fdafa69f9e"
+    },
+    {
+      "id": "A11",
+      "claim": "stairs rows keep raw (zoneIdx,stepIdx,riser,y) signature (only x/z changed)",
+      "ok": true
+    },
+    {
+      "id": "A12",
+      "claim": "world contentHash 5059d0fa2f1b35fb bound to probe (b1-evidence-check 25/25)",
+      "ok": true,
+      "value": "5059d0fa2f1b35fb"
+    }
+  ],
+  "attempts": [
+    {
+      "id": "T0",
+      "what": "linear redrape 8682 (arithmetic/sim)",
+      "result": "REJECTED: 120/337 runs <0.30 (zone2 0.2847-0.2936), min 0.285; not built"
+    },
+    {
+      "id": "T1",
+      "what": "linear redrape 8871 (arithmetic/sim)",
+      "result": "REJECTED: 225/225 runs <0.30, min 0.224; not built"
+    },
+    {
+      "id": "T2",
+      "what": "8682 requantize dropping 4 steps (QA 5.1 expected 333)",
+      "result": "NOT NEEDED: full-window uniform re-space fits 337 runs at 0.30095 m (337*0.30=101.1<=101.42 chord); all 337 kept with raw signature"
+    },
+    {
+      "id": "T3",
+      "what": "8871 requantize capped at 171 steps (stair-part chord 51.48 m)",
+      "result": "NOT USED: the full 8816.5-8939.1 window chord is 85.759 m; re-space 226 steps at 0.301 m + keep/spread the 49 trailing non-stair rows over 17.95 m -> all 225 lost steps recovered, no step dropped"
+    },
+    {
+      "id": "T4",
+      "what": "linear redrape 8871 claiming QA PASS without requantize",
+      "result": "NOT USED: audit --check would pass (signatures match) but Q-07b run>=0.30 would fail 225/225"
+    },
+    {
+      "id": "T5",
+      "what": "stage S1 (8588 only) build+audit+probe",
+      "result": "PASS gates: after-bypass 0; F 242659 / R 230803; QA 1071 steps"
+    },
+    {
+      "id": "T6",
+      "what": "stage S2 (+8682) build+audit+probe",
+      "result": "PASS gates: after-bypass 0; F 242672 / R 230805; QA 1408 steps"
+    },
+    {
+      "id": "T7",
+      "what": "stage S3 (+8871 + stairSections refresh) build+audit+probe",
+      "result": "PASS: QA 1633 steps, all 7 checks; after-bypass 0; F 242698 / R 230801; validate PASS"
+    }
+  ],
+  "caveats": [
+    "arc s changed inside the three windows only: stairSections boundaries 7520.52 / 7767.99 (was 7769.23) / 7913.63 (was 7897.30); sMax 8902.46539098 -> 8902.46495119 (-0.00044 m). world-src/route-stations.json stations 18/19 and candidateRanges 8-10 reference the old arc s (task-18 snapshot) -> needs recompute; not touched by this task.",
+    "scripts/audit-culprits.mjs and scripts/update-route-stations.mjs still replay only fullBypasses / assume 1:1 sourceS->arc rows; they were not updated and may need a follow-up.",
+    "stairSections[].runM is now the measured arc-space mean run; old raw runM values were 0.5593/0.3446/0.3266. stepRiseM unchanged (=raw means, because y untouched).",
+    "jin-shibapan (zone2) stair section now ends at arc 7913.63 instead of 7897.30: the 8871 requantize uses the whole 85.759 m window chord and keeps the 49 trailing rows (y 1416.0->1420.42) as a 17.95 m ramp-like run of non-stair rows.",
+    "zeroLengthSteps 824->1633 (all 1633 steps now have a riser row), so audit-after-bypass artifact counters badAngles 1725->3343 / badSlope 824->1633 / tiny 824->1633 rise; real geometry unchanged: maxStep 88.86deg, 77>30deg, maxSlope 36.49deg, 0>50deg slope.",
+    "activeStairBypasses in audit-stairs-qa is now [] (3 old fullBypasses superseded by fullStairBypasses, which the QA script does not read); QA report byBypass/repairFeasibility sections are empty.",
+    "B1 gate is NOT signed: this only closes the stairs QA FAIL (G2/G4/G5/G6/G7 debts remain; gate docs not edited by this task)."
+  ],
+  "rollback": {
+    "snapshotDir": ".tmp/b1-stair-redrape/baseline/",
+    "manifest": ".tmp/b1-stair-redrape/baseline/MANIFEST.sha256.txt",
+    "note": "baseline = post-arc state: full b1c0a9e9..., world 6e675576.../contentHash 59c699b8617b8a6d, build c4672cd4..., decisions afc5860a..., after-bypass 3a4dc2d1..., validation 24d7337e..., probe 8cad8742.... Intermediate stage artifacts in .tmp/b1-stair-redrape/{pilot-8588,state-8682} and evidence/*-8588/8682 files. No rollback was needed (every stage passed gates)."
+  },
+  "evidence": {
+    "ledger": "evidence/b1-stair-redrape.json",
+    "stairsQaFinal": "evidence/b1-stair-redrape-stairs-qa.json",
+    "stairsQa8588": "evidence/b1-stair-redrape-stairs-qa-8588.json",
+    "stairsQa8682": "evidence/b1-stair-redrape-stairs-qa-8682.json",
+    "probe8588": "evidence/b1-stair-redrape-probe-8588.json",
+    "probe8682": "evidence/b1-stair-redrape-probe-8682.json",
+    "probeFinalRepeat": "evidence/b1-stair-redrape-probe-final-repeat.json",
+    "afterBypass": "evidence/b1-after-bypass-audit-stairs-r1.json (same as world-src/route-audit/after-bypass-audit.json and evidence/b1-after-bypass-audit-final.json)",
+    "probe": "evidence/b-full-route-probe.json",
+    "validation": "test-results/world-v2-validation.json"
+  },
+  "changedFiles": [
+    "scripts/build-world.mjs",
+    "world-src/decisions/data-repairs.json",
+    "public/data/generated/full-profile.json",
+    "public/data/world.v2.json",
+    "public/data/generated/full/*.collision.json (66)",
+    "world-src/route-audit/after-bypass-audit.json",
+    "test-results/world-v2-validation.json",
+    "test-results/b-full-route-probe.json",
+    "evidence/b-full-route-probe.json",
+    "evidence/b1-stair-redrape*.json",
+    "evidence/b1-after-bypass-audit-stairs-r1.json",
+    "evidence/b1-after-bypass-audit-final.json",
+    "docs/plans/B1-stairs-qa.md",
+    "docs/plans/B1-route-cleanup.md"
+  ]
+}

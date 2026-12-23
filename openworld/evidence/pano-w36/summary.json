@@ -1,0 +1,550 @@
+{
+  "schemaVersion": "pano-w36-summary-1",
+  "generatedAt": "2026-12-21T05:30:12.372Z",
+  "task": "task-153 W36 content-route-life",
+  "status": "PASS (design-level content + audit + W42-03 runtime wiring)",
+  "world": {
+    "contentHash": "4997064cd74b8e0d",
+    "worldV4": "public/data/world.v4.json",
+    "worldV4Sha16": "01b2e7c389b3f044",
+    "changedByW36": false,
+    "note": "W49 P1c FINAL world (shengxianfang shell carve + b6 camera collision fix); W36 wrote no world file"
+  },
+  "files": [
+    {
+      "path": "world-src/content/w36-density-ledger.json",
+      "sha256": "deae0dad96aa6fef54e5f5b3d0f1f4bb06ff28440b961702d0847b790a50f4d8",
+      "bytes": 270957
+    },
+    {
+      "path": "world-src/gameplay/w36-route-life.content.json",
+      "sha256": "1f25337c260460645677a9545896e5f110ca9bd51190be1cc2c21727b496e3d2",
+      "bytes": 212608
+    },
+    {
+      "path": "world-src/gameplay/w36-route-life.pois.json",
+      "sha256": "e2201d841b6c665c5a9bdcc1b96905c25a66e563bac5764fd10d1eab24adf477",
+      "bytes": 90230
+    },
+    {
+      "path": "world-src/gameplay/w36-route-life.nodes.json",
+      "sha256": "a604ae62ee7e29adad225ee1f7dba92c4e66738777a30efe675fd045d976010c",
+      "bytes": 111787
+    },
+    {
+      "path": "world-src/gameplay/w36-route-life.manifest.json",
+      "sha256": "3b4e86995cf330ad8b9b54b53cbd069abdbd8e10692633375be50081d3cbecde",
+      "bytes": 6453
+    },
+    {
+      "path": "world-src/content/w36-inscription-anchors.json",
+      "sha256": "de924ab015fded897676cc62c201bf4739818526d84ac1c4f97752b2de04f4e9",
+      "bytes": 2411
+    },
+    {
+      "path": "world-src/route-audit/portal-clearance.json",
+      "sha256": "be53e05fe4e47e3f226ef3bc50c78acfafdca7c547a3b129207fca3960dd2f01",
+      "bytes": 112794
+    },
+    {
+      "path": "world-src/route-audit/route-bridges.json",
+      "sha256": "bb6628a804c0b26f5f7b7fca24763d1d6a43c5652f78a1d2c7589a7d4e872242",
+      "bytes": 4098
+    },
+    {
+      "path": "scripts/audit-content-density.mjs",
+      "sha256": "f29e0bffc588286d87ba57c098949dfaa64f3f6cd7eb80b8e411af1d83c699d7",
+      "bytes": 16219
+    },
+    {
+      "path": "scripts/build-w36-content.mjs",
+      "sha256": "ab1c18bce6e21c00b78b50aee3df90cf00406e035bdc5a6c56a7a5074a1ebe84",
+      "bytes": 28136
+    },
+    {
+      "path": "scripts/w36-route-life.seed.mjs",
+      "sha256": "1f7cb8c681bf0a6ec31f39501fc144b1086214f606995b3eee301f01ae72edbb",
+      "bytes": 30916
+    },
+    {
+      "path": "scripts/audit-portal-clearance.mjs",
+      "sha256": "f9a33eb30745b39ff1328c0cb2f02c257719fff784ea06c9e8dd5294601cf80a",
+      "bytes": 14706
+    },
+    {
+      "path": "scripts/audit-route-bridges.mjs",
+      "sha256": "0fb8fe8b447a57e574d7f03cdab6caa9d0731786c3f1316295526d549f3d37d0",
+      "bytes": 8494
+    },
+    {
+      "path": "tests/unit/w36Content.test.mjs",
+      "sha256": "7042e6c84c6a84e93d547d1bdab3bb322a493d4d78829683aa504189489b8ece",
+      "bytes": 8105
+    },
+    {
+      "path": "evidence/pano-w36/content-density-baseline.json",
+      "sha256": "86cc74551e027db4a9464f6deb115432081bef659a84a7f0b57fbc293089ae60",
+      "bytes": 51404
+    },
+    {
+      "path": "evidence/pano-w36/content-density-final.json",
+      "sha256": "a72866edd73b65897c597ce3e64e7f351faecc76264e8ead1d5b660ed7b51e57",
+      "bytes": 37991
+    },
+    {
+      "path": "evidence/pano-w36/content-density-baseline-proxy.json",
+      "sha256": "9f275033299df1f066d7291223d9cbbca6ba4a86024641b8c67fdab645a9c71b",
+      "bytes": 55032
+    },
+    {
+      "path": "evidence/pano-w36/content-density-final-proxy.json",
+      "sha256": "d3a7f39b06f672fe69258c49e2f181e0d6cd59aa48600a143563e3affdcc5e75",
+      "bytes": 37505
+    },
+    {
+      "path": "evidence/pano-w36/portal-clearance.json",
+      "sha256": "074e321de6579f5684216ef5134dbff087d05c216bab03caead59df0b7a5a37b",
+      "bytes": 18224
+    },
+    {
+      "path": "evidence/pano-w36/route-bridges.json",
+      "sha256": "bb6628a804c0b26f5f7b7fca24763d1d6a43c5652f78a1d2c7589a7d4e872242",
+      "bytes": 4098
+    },
+    {
+      "path": "tests/pano-w36-route-life-e2e.mjs",
+      "sha256": "a6b49e62cfd97f09af60426249066510052ecc8922e68e74caee41fa9a965dec",
+      "bytes": 26462
+    },
+    {
+      "path": "evidence/pano-w36/pano-w36-route-life-e2e.json",
+      "sha256": "e07b7de4b83099bb9b40a3fd181d78de78f055508160507dda5b01ea9e1bc30c",
+      "bytes": 21087
+    },
+    {
+      "path": "evidence/pano-w36/w37-regression-e2e.log",
+      "sha256": "2764822560f6239c4f3d4493e5efc473780e74e28e9ae9d359b67e808c36fe98",
+      "bytes": 524
+    },
+    {
+      "path": "evidence/pano-w36/w37-regression-e2e.json",
+      "sha256": "cce26b95516afb806fc67a48654e6e7ee1231dcc6e3218dc848d50b7a60d3c01",
+      "bytes": 73398
+    },
+    {
+      "path": "evidence/pano-w36/README.md",
+      "sha256": "f6f7ee529a028ada0b40e90f1bb0420db2ea416760db4b462b3fa7203ede307a",
+      "bytes": 2587
+    },
+    {
+      "path": "docs/plans/PANORAMA-W36-CONTENT.md",
+      "sha256": "5cef7583206211ad0111ac3871a72fd19bd5eae8c6a9ffd3edc0d54ad376308d",
+      "bytes": 37508
+    },
+    {
+      "path": "evidence/pano-w36/w43-recheck-portal-clearance.json",
+      "sha256": "84538f7257c5479e8a4b2b64f4241769e13862b388de686ecfea47574eca47b7",
+      "bytes": 14180
+    },
+    {
+      "path": "evidence/pano-w36/w43-recheck-route-bridges.json",
+      "sha256": "9b9df179e0f22e11f38fc0cf0ba44e86292e66054dc308f7c1132376d1e2d70f",
+      "bytes": 4255
+    }
+  ],
+  "metrics": {
+    "ledgerBaseline": {
+      "points": 415,
+      "per100mMean": 4.2,
+      "minWindowCount": 0,
+      "below3Windows": 282,
+      "windowCount": 393,
+      "pass": false,
+      "byCategory": {
+        "hear": 54,
+        "do": 67,
+        "keep": 33,
+        "see": 261
+      }
+    },
+    "ledgerFinal": {
+      "points": 769,
+      "per100mMean": 7.78,
+      "minWindowCount": 3,
+      "below3Windows": 0,
+      "windowCount": 393,
+      "pass": true,
+      "byCategory": {
+        "hear": 104,
+        "see": 515,
+        "do": 107,
+        "keep": 43
+      },
+      "byEvidence": {
+        "design": 732,
+        "derived": 37
+      }
+    },
+    "conformanceProxyBaseline": {
+      "points": 67,
+      "per100mMean": 0.68,
+      "pass": false
+    },
+    "conformanceProxyFinal": {
+      "points": 364,
+      "per100mMean": 3.68,
+      "minWindowCount": 3,
+      "below3Windows": 0,
+      "pass": true
+    }
+  },
+  "content": {
+    "sideQuestsTotal": 10,
+    "sideQuestsNew": 8,
+    "sideQuestsExisting": 2,
+    "pois": 259,
+    "interactions": 297,
+    "codex": 267,
+    "items": 8,
+    "regions": 2,
+    "designLevel": true,
+    "validateGameplayContentErrors": 0,
+    "unitTests": "tests/unit/w36Content.test.mjs 6/6 PASS"
+  },
+  "portals": {
+    "total": 20,
+    "staticProbePass": 20,
+    "streetAudited": 4,
+    "unionStaticProbe": 16,
+    "nearestOnRoute": 3,
+    "coverageComplete": true,
+    "caveat": "20/20 = clearance dataset rows complete + static union-collision probe pass; 4 street portals have prior street-domain audit; 3 portals lie on the walked centreline; no new walked e2e traversal was done by W36."
+  },
+  "bridges": {
+    "total": 2,
+    "pass": 2,
+    "covered": true,
+    "caveat": "static union deck probe only; no rail proxies; 漱玉桥 is 示意 (schematic)."
+  },
+  "cellCoverage": {
+    "full": {
+      "total": 66,
+      "withPoint": 66,
+      "empty": []
+    },
+    "street": {
+      "total": 3,
+      "withPoint": 3,
+      "empty": []
+    },
+    "stairs": {
+      "total": 11,
+      "withPoint": 11,
+      "empty": []
+    }
+  },
+  "caveats": [
+    "All W36 copy and s anchors are design-level (designLevel:true); not surveyed, not culturally reviewed.",
+    "portal/bridge probes are static union-collision samples, not walked e2e.",
+    "interaction count includes all new POIs (each POI is an inspect/use interaction with a codex entry).",
+    "world contentHash stays b377130bda375cf6 until W39 layer-completion rebind."
+  ],
+  "worldAtW36Snapshot": {
+    "contentHash": "8ac9896c985050c0",
+    "worldV4": "public/data/world.v4.json",
+    "changedByW36": false,
+    "note": "W36 did not write world.v4/v2/v3; W39 layer-completion owns 80-cell gameplay/audio/hlod + final contentHash/derived rebind"
+  },
+  "wiring": {
+    "closedAt": "2026-12-21T06:48:13.823Z",
+    "task": "W42-03 W36 runtime wiring",
+    "appTs": {
+      "path": "src/game/app.ts",
+      "sha256": "cb72b09b38c97bdd98851b3c9d119577fe2ae440a6d384252c1d9c8736cc8d1c",
+      "bytes": 338518
+    },
+    "worldContentHash": "b96bf9bae2acf55e",
+    "w36ContentSha256": "1f25337c260460645677a9545896e5f110ca9bd51190be1cc2c21727b496e3d2",
+    "e2e": {
+      "path": "evidence/pano-w36/pano-w36-route-life-e2e.json",
+      "sha256": "57f07210b5d964f045eb4c079df598537f1e84d1044ff0159909805e80b8ed99",
+      "ok": true,
+      "passed": 75,
+      "total": 75,
+      "worldContentHash": "b96bf9bae2acf55e"
+    },
+    "w37Regression": {
+      "path": "evidence/pano-w36/w37-regression-e2e.log",
+      "passed": 180,
+      "total": 180,
+      "ok": true
+    },
+    "playableSideQuests": 11,
+    "playableSideBreakdown": "8 w36 + 1 w37 + 2 c-slice",
+    "mainlineJournalQuests": 13,
+    "mainlineSideQuests": 9,
+    "changes": [
+      "app.ts: import w36 content; W36_ROUTE_LIFE_CONTENT; D_MAINLINE_W37_W36_CONTENT = mergeGameplayContent(D_MAINLINE_W37_CONTENT, W36_ROUTE_LIFE_CONTENT); mainline controller content",
+      "app.ts: interiorPromptVisible -> inside interior only int.w37.* visible",
+      "app.ts: mainlinePromptVisible -> hide int.d.daimiao.talk while ch1 stage>=1 && w36.side.bell not completed (so the bell take prompt is reachable)",
+      "package.json: pano:w36:unit / pano:w36:e2e; test:unit includes w36Content.test.mjs",
+      "new tests/pano-w36-route-life-e2e.mjs"
+    ],
+    "unchanged": [
+      "world-src/gameplay/w36-route-life.*",
+      "world-src/content/w36-density-ledger.json",
+      "world data (W36 did not write)"
+    ],
+    "worldNote": "W42-03 wiring ran on b96bf9bae2acf55e; re-verified on W43/W44 final d38126de356a2a8b in recheck"
+  },
+  "worldHistory": [
+    "8ac9896c985050c0",
+    "4b4daf39ae2ba9f6",
+    "b96bf9bae2acf55e",
+    "d38126de356a2a8b",
+    "f6e2015b946a7019",
+    "7f3e49703f64a675",
+    "4c379caa9a1961fb",
+    "797d387c5b8c8114",
+    "5624209596a5c45c",
+    "e9953c3ad1f1eed3",
+    "d4d2645805275576",
+    "2933e1e9751910ba",
+    "4997064cd74b8e0d"
+  ],
+  "recheck": {
+    "at": "2026-12-22T10:51:59.199Z",
+    "reason": "FINAL #3 4c379caa9a1961fb (W44 switchback guard; full-061 3-col ramp; after-bypass flagged 0)",
+    "worldContentHash": "4997064cd74b8e0d",
+    "worldV4Sha16": "01b2e7c389b3f044",
+    "appSha256": "b1f8af930114bc6b3b0331a4595c7a669e8ef93a1cee0256f0c82fe303924f76",
+    "e2e": {
+      "path": "evidence/pano-w36/pano-w36-route-life-e2e.json",
+      "sha256": "e07b7de4b83099bb9b40a3fd181d78de78f055508160507dda5b01ea9e1bc30c",
+      "ok": true,
+      "passed": 75,
+      "total": 75,
+      "worldContentHash": "4c379caa9a1961fb"
+    },
+    "portalRecheck": {
+      "path": "evidence/pano-w36/w43-recheck-portal-clearance.json",
+      "sha256": "84538f7257c5479e8a4b2b64f4241769e13862b388de686ecfea47574eca47b7",
+      "counts": {
+        "total": 20,
+        "pass": 20,
+        "fail": 0,
+        "probeIncomplete": 0,
+        "streetAudited": 4,
+        "unionStaticProbe": 16,
+        "nearestOnRoute": 7,
+        "byLevel": {
+          "street-audited+union-static-probe": 4,
+          "union-static-probe": 16
+        },
+        "coverageComplete": true
+      },
+      "streetPortalCompare": [
+        {
+          "id": "Portal_HongmenArch",
+          "name": "红门拱洞",
+          "oldS": 1905.158,
+          "newS": 1903.686,
+          "oldPass": true,
+          "newPass": true,
+          "oldClearWidthM": 1.9,
+          "newClearWidthM": 3.9,
+          "oldClearHeightM": 2.5,
+          "newClearHeightM": 2.5
+        },
+        {
+          "id": "Portal_KongziPaifang",
+          "name": "孔子登临处坊",
+          "oldS": 1861.621,
+          "newS": 1864.617,
+          "oldPass": true,
+          "newPass": true,
+          "oldClearWidthM": 4.1,
+          "newClearWidthM": 4.1,
+          "oldClearHeightM": 2.5,
+          "newClearHeightM": 2.5
+        },
+        {
+          "id": "Portal_TianjiePaifang",
+          "name": "天阶坊",
+          "oldS": 1873.605,
+          "newS": 1881.604,
+          "oldPass": true,
+          "newPass": true,
+          "oldClearWidthM": 3.5,
+          "newClearWidthM": 3.5,
+          "oldClearHeightM": 2.5,
+          "newClearHeightM": 2.5
+        },
+        {
+          "id": "Portal_YitianmenPaifang",
+          "name": "一天门坊",
+          "oldS": 1850.628,
+          "newS": 1847.631,
+          "oldPass": true,
+          "newPass": true,
+          "oldClearWidthM": 3.7,
+          "newClearWidthM": 3.7,
+          "oldClearHeightM": 2.5,
+          "newClearHeightM": 2.5
+        }
+      ]
+    },
+    "bridgeRecheck": {
+      "path": "evidence/pano-w36/w43-recheck-route-bridges.json",
+      "sha256": "9b9df179e0f22e11f38fc0cf0ba44e86292e66054dc308f7c1132376d1e2d70f",
+      "counts": {
+        "total": 2,
+        "pass": 2,
+        "byStation": [
+          "yunbuqiao",
+          "jingshiyu"
+        ],
+        "allRouteBridgeFeaturesCovered": true
+      }
+    },
+    "unit": "tests/unit/w36Content.test.mjs 6/6 PASS on 4c37",
+    "dataFilesUnchanged": {
+      "w36Content": "1f25337c260460645677a9545896e5f110ca9bd51190be1cc2c21727b496e3d2",
+      "ledger": "deae0dad96aa6fef54e5f5b3d0f1f4bb06ff28440b961702d0847b790a50f4d8",
+      "portalClearance": "be53e05fe4e47e3f226ef3bc50c78acfafdca7c547a3b129207fca3960dd2f01",
+      "routeBridges": "bb6628a804c0b26f5f7b7fca24763d1d6a43c5652f78a1d2c7589a7d4e872242"
+    },
+    "note": "4c37 FINAL #3 re-run: e2e 75/75 PASS, portal 20/20, bridges 2/2, unit 6/6. W36 world-bound data files not rewritten. History: 7f3e interim aborted mid-run; f6e was FINAL #2; 4c37 is FINAL #3. | W47 step1: v4 sha 7d5a3eb9 (contentHash unchanged), e2e re-run 75/75."
+  },
+  "postSync": {
+    "at": "2026-12-21T10:49:25.401Z",
+    "note": "post-FINAL#3 panorama sync: contentHash 4c379caa unchanged; world.v3/attractions/inventory/route-stations shas refreshed; v2/v4/union/graph unchanged",
+    "contentHash": "4c379caa9a1961fb",
+    "changed": {
+      "worldV3Sha16": "bc01687e642b78be",
+      "attractionsSha16": "41e6cac48ca26e56",
+      "inventorySha16": "22665e731f415c24",
+      "routeStationsSha16": "085f24d49d2b4130"
+    },
+    "unchanged": {
+      "worldV2Sha16": "6f4e59fe55e79612",
+      "worldV4Sha16": "3bc18dec62abe2dd",
+      "unionContentHash": "58aed72b75d9fc0d",
+      "spatialGraphSha16": "25ab59c4d474125e",
+      "contentHash": "4c379caa9a1961fb"
+    },
+    "w36EvidenceImpact": "none — W36 e2e report binds only world.contentHash + w4sha16 (both unchanged); portal/bridge rechecks bind worldContentHash only; summary world block binds contentHash + w4sha16 only. No world.v3/attractions/inventory sha is referenced by W36 evidence."
+  },
+  "w47Step1": {
+    "at": "2026-12-21T12:02:37.888Z",
+    "note": "W47 step1 LOD0 visual carve (20 landmark LOD0, 13,745 tris); contentHash unchanged; lod1/hlod unchanged",
+    "contentHash": "4c379caa9a1961fb",
+    "worldV4Sha16": "7d5a3eb95cc974d0",
+    "worldV3Sha16": "50351566c02bc9f9",
+    "attractionsSha16": "6f108af7c72d66f8",
+    "attractionsHash": "3fa3cd7a9b0cb2f1",
+    "worldV2Sha16": "6f4e59fe55e79612",
+    "inventorySha16": "22665e731f415c24",
+    "routeStationsSha16": "085f24d49d2b4130",
+    "e2e": {
+      "path": "evidence/pano-w36/pano-w36-route-life-e2e.json",
+      "sha256": "4586ce70e3516e42e2069e34bb4065392ee5f7e65d90b9bafffa7a850c2fa7e9",
+      "ok": true,
+      "passed": 75,
+      "total": 75,
+      "worldContentHash": "4c379caa9a1961fb",
+      "w4sha16": "7d5a3eb95cc974d0"
+    },
+    "portalRecheckPass": 20,
+    "bridgeRecheckPass": 2,
+    "unit": "6/6",
+    "w36DataFilesUnchanged": true
+  },
+  "w47Final": {
+    "at": "2026-12-21T12:24:38.349Z",
+    "note": "W47 FINAL: LOD0 carve + 19 landmark lod1/hlod carve 38 files + terrain cap 3656 + hlod record/sha chain; frozen",
+    "contentHash": "797d387c5b8c8114",
+    "worldV2Sha16": "c8f479e9d193eb41",
+    "worldV3Sha16": "f5a7a735ba0b19ce",
+    "worldV4Sha16": "52f5e3b2b56c836e",
+    "attractionsSha16": "14b43e27bb07f958",
+    "attractionsHash": "4c1fafefb2bf40aa",
+    "routeStationsSha16": "da8ed2918a92bf00",
+    "appSha256": "89e68938510f84c58bcd4dce3c8026966d01c9557104fcd00e17c42d834bd3cc",
+    "appNote": "app.ts changed at 20:18 (W46/W41 layerPromptVisible gating added; W36 wiring intact); e2e 75/75 PASS with gating on",
+    "e2e": {
+      "path": "evidence/pano-w36/pano-w36-route-life-e2e.json",
+      "sha256": "c99ea6a5f7fe88cff47b4a0958c48fe600e917c49865a45f09f38af5df3dd00a",
+      "ok": true,
+      "passed": 75,
+      "total": 75,
+      "worldContentHash": "797d387c5b8c8114",
+      "w4sha16": "52f5e3b2b56c836e"
+    },
+    "portalRecheckPass": 20,
+    "bridgeRecheckPass": 2,
+    "unit": "6/6",
+    "w36DataFilesUnchanged": true
+  },
+  "w49p1Final": {
+    "at": "2026-12-22T01:46:52.837Z",
+    "note": "09:42 run was on W49 P1b WIP: contentHash d4d26458 unchanged but v2/v3/v4 shas are WIP (not final). HOLD — do not treat as final.",
+    "contentHash": "d4d2645805275576",
+    "worldV2Sha16": "6d7c11b4443408ab",
+    "worldV3Sha16": "9b09849030c2955e",
+    "worldV4Sha16": "303499710f5e9718",
+    "attractionsSha16": "ee80ee8629b35d0b",
+    "attractionsHash": "f0ac20ac1a585f5d",
+    "unionContentHash": "b4e808095d0ce5b3",
+    "spatialGraphSha16": "25ab59c4d474125e",
+    "routeStationsSha16": "57cf1a27507bec31",
+    "appSha256": "b1f8af930114bc6b3b0331a4595c7a669e8ef93a1cee0256f0c82fe303924f76",
+    "appBytes": 342888,
+    "e2e": {
+      "path": "evidence/pano-w36/pano-w36-route-life-e2e.json",
+      "sha256": "5a569639f7384920d7cde284877e5734497af0a6e7c3c2f2f1818ab7b9bdffae",
+      "ok": true,
+      "passed": 75,
+      "total": 75,
+      "worldContentHash": "d4d2645805275576",
+      "w4sha16": "303499710f5e9718",
+      "generatedAt": "2026-12-22T01:42:02.565Z"
+    },
+    "portalRecheckPass": 20,
+    "bridgeRecheckPass": 2,
+    "unit": "6/6",
+    "w36DataFilesUnchanged": true,
+    "abortedAttempt": "09:37-09:40 first d4d2 attempt aborted 71/71 fatal: concurrent W37/W40 rebind writes (w37-interiors.content.json + world files at 09:40:12-55) triggered Vite HMR reload -> main page window.__openworld lost during street-step; retried after settle -> 75/75 PASS",
+    "status": "WIP (P1b) — NOT final; lead says w2/v3/v4 sha are WIP (09:40:55); awaiting w49-finisher P1b FINAL broadcast"
+  },
+  "w49p1cFinal": {
+    "at": "2026-12-22T10:51:59.168Z",
+    "status": "FINAL",
+    "note": "W49 P1c FINAL 4997064cd74b8e0d (shengxianfang shell carve 535 tris -> union->shoulder->world->nav->w23/pwa; b6 camera collision fix)",
+    "contentHash": "4997064cd74b8e0d",
+    "worldV2Sha16": "e3bb50e0d4cd0036",
+    "worldV3Sha16": "bba552e5321ef8f7",
+    "worldV4Sha16": "01b2e7c389b3f044",
+    "attractionsSha16": "c98e5c6a0d08f964",
+    "attractionsHash": "ad9e1925a84a9366",
+    "unionContentHash": "0a86a610cf984450",
+    "spatialGraphSha16": "25ab59c4d474125e",
+    "routeStationsSha16": "aa92bee9366293cc",
+    "appSha256": "b1f8af930114bc6b3b0331a4595c7a669e8ef93a1cee0256f0c82fe303924f76",
+    "appBytes": 342888,
+    "e2e": {
+      "path": "evidence/pano-w36/pano-w36-route-life-e2e.json",
+      "sha256": "e07b7de4b83099bb9b40a3fd181d78de78f055508160507dda5b01ea9e1bc30c",
+      "ok": true,
+      "passed": 75,
+      "total": 75,
+      "worldContentHash": "4997064cd74b8e0d",
+      "w4sha16": "01b2e7c389b3f044",
+      "generatedAt": "2026-12-22T10:46:15.246Z"
+    },
+    "portalRecheckPass": 20,
+    "bridgeRecheckPass": 2,
+    "unit": "6/6",
+    "w36DataFilesUnchanged": true
+  }
+}

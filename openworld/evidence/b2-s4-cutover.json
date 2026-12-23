@@ -1,0 +1,298 @@
+{
+  "schemaVersion": "b2-s4-cutover-1",
+  "generatedAt": "2026-12-19T15:04:10.542Z",
+  "task": "task-50",
+  "agent": "b2-s4-cutover",
+  "decision": "lead option A — adopt the staged QA artifact as canonical (copy world.v2.b2.json -> world.v2.json); rebuild attempt blocked/rolled back earlier",
+  "status": "COMPLETE — S4 canonical cutover done; B1 gate 29/29; B2 QA waiver-aware pass (literalPass=false)",
+  "blockedRebuildAttempt": {
+    "command": "B2_COLLISION_ROUTES=all node scripts/build-world.mjs",
+    "contentHash": "c9dd2ac580143ef5",
+    "sha256": "9c96d59bba1a097770fccf367e8c8253b16ca1c886616038b75ba4294ca52e31",
+    "expectedStagedContentHash": "9ee23d194051617a",
+    "rolledBack": true,
+    "record": "evidence/b2-s4-cutover-blocked.json",
+    "rootCause": "full-visual-manifest.generatedAt = worldV2.generatedAt -> manifest sha enters routes contentHash; non-stage rebuild used new Date()"
+  },
+  "canonical": {
+    "before": {
+      "sha256": "4a950e86d247a7c87d183e55d5c6096670b898f8141cda585ef0e4727fb8bd84",
+      "contentHash": "bc7b79a810fce2b7",
+      "bytes": 386389,
+      "generatedAt": "2026-12-19T12:15:17.121Z"
+    },
+    "after": {
+      "sha256": "0d5973f9e5402e1447d25f209e8d5be520744d6c7c5a5769001dbc750ff29344",
+      "contentHash": "9ee23d194051617a",
+      "bytes": 396418,
+      "generatedAt": "2026-12-19T12:15:17.121Z"
+    },
+    "byteIdenticalToStaged": true,
+    "collision": {
+      "format": "collider-proxy-v1",
+      "cells": 80,
+      "proxies": 897,
+      "portals": 4,
+      "bytes": 1540628,
+      "routes": {
+        "street": {
+          "cells": 3,
+          "proxies": 460,
+          "bytes": 213779
+        },
+        "stairs": {
+          "cells": 11,
+          "proxies": 371,
+          "bytes": 333581
+        },
+        "full": {
+          "cells": 66,
+          "proxies": 66,
+          "bytes": 993268
+        }
+      }
+    },
+    "fullVisualManifestSha256": "03babb16b7ad3fae4246517ce39f6a626ac604a27e766c40fb2fc5671dd28838",
+    "fullProfileSha256": "f3e1fc83b92845dafc95ae1890eba3ed6653f28f9a4a190a7c91e58f197349ee"
+  },
+  "chain": {
+    "ledger": {
+      "path": "evidence/b1-arc-reparam.json",
+      "sha256": "a77956aa70bb3f5723d0934605e43a6c0e34fb5f5e92895b3781fbf797f39492",
+      "stage": "S8",
+      "assertions": 21,
+      "inputsFinalMatched": 18
+    },
+    "ledgerArchive": "evidence/b1-arc-reparam.s7-archive.json",
+    "gateReport": {
+      "path": "evidence/b1-gate-report.json",
+      "sha256": "9c62444450fc406d4963883b6026dcc74c3a1b224d2081a5e3ed4aab36c94f0a",
+      "generatedAt": "2026-12-19T15:03:30.551Z",
+      "verdict": "PASS",
+      "summary": {
+        "total": 29,
+        "pass": 29,
+        "fail": 0,
+        "notDone": 0,
+        "advisory": 0,
+        "blocking": 28,
+        "blockingPass": 28,
+        "blockers": 0,
+        "core": {
+          "total": 13,
+          "pass": 13,
+          "fail": 0,
+          "notDone": 0,
+          "advisory": 0
+        },
+        "extended": {
+          "total": 16,
+          "pass": 16,
+          "fail": 0,
+          "notDone": 0,
+          "advisory": 0
+        },
+        "byGate": {
+          "G7": {
+            "total": 3,
+            "pass": 3,
+            "fail": 0,
+            "notDone": 0,
+            "advisory": 0
+          },
+          "G3": {
+            "total": 4,
+            "pass": 4,
+            "fail": 0,
+            "notDone": 0,
+            "advisory": 0
+          },
+          "G6": {
+            "total": 7,
+            "pass": 7,
+            "fail": 0,
+            "notDone": 0,
+            "advisory": 0
+          },
+          "G2": {
+            "total": 7,
+            "pass": 7,
+            "fail": 0,
+            "notDone": 0,
+            "advisory": 0
+          },
+          "G5": {
+            "total": 5,
+            "pass": 5,
+            "fail": 0,
+            "notDone": 0,
+            "advisory": 0
+          },
+          "G1": {
+            "total": 2,
+            "pass": 2,
+            "fail": 0,
+            "notDone": 0,
+            "advisory": 0
+          },
+          "G4": {
+            "total": 1,
+            "pass": 1,
+            "fail": 0,
+            "notDone": 0,
+            "advisory": 0
+          }
+        }
+      }
+    },
+    "gateReportArchive": "evidence/b1-gate-report.s7-archive.json",
+    "validation": {
+      "path": "test-results/world-v2-validation.json",
+      "sha256": "1e977e58b1bc01dffdb26fab705009ed6a08339bd5499a86d93fca3c6dea7feb",
+      "errors": 0,
+      "warnings": 320
+    },
+    "afterBypass": {
+      "sha256": "156bf69cdfda4b07372003cc8e0f84dc8c0cf633d57d31b07d5c64f5ffff9c06",
+      "flaggedPoints": 0,
+      "zones": 0,
+      "generatedAt": "2026-12-19T14:23:06.733Z"
+    },
+    "probe": {
+      "sha256": "82e80c22faedb78d3be3871eaef7ead94f3a5d1b5ef8058f5ad06e8b9e8c2101",
+      "generatedAt": "2026-12-19T14:58:37.251Z",
+      "forwardTicks": 266623,
+      "reverseTicks": 256158,
+      "repeatSha256": "49a91541ec9db9496554ce819e9d19ccf3580f186bc009492643c75b1814f129",
+      "biSha256": "b0238076a7cf08fd3aedc76197fa00ce0b3d23045f3bd86fd75b0425c6626100",
+      "repeatIdentical": true
+    },
+    "walkExtras": {
+      "sha256": "7f885a4ff7ce2da0d3dbc91d5fd2db1d455bc6b6c5165536990bab6e0f196bf2",
+      "traceSha256": "ce3f8b39bd7bc71866d0b8566bfe1fa5ac851ae9b9d92ad5adfdfe93d5c5b1ac",
+      "traceBytes": 7081061,
+      "traceRows": 522779,
+      "roundtripTicks": 522779,
+      "variants": 7,
+      "allPass": true
+    },
+    "visualSourceAudit": {
+      "sha256": "fbfb5acf90d059f06855f37a1c0589afb01c5eb086142b3dae8aac7a4c4cc25b",
+      "copySha256": "fbfb5acf90d059f06855f37a1c0589afb01c5eb086142b3dae8aac7a4c4cc25b",
+      "checks": "10/10 PASS"
+    },
+    "visualShots": {
+      "sha256": "a23a69986eabb37e469c348bb77226dcb8e6d1b5fc1e49e566fe6592d07d7ce3",
+      "shots": 20
+    },
+    "g2Topology": {
+      "sha256": "847f095cb709e3bd6f70aecd5f3f2994536e3f9d9555c7b9f8f997c93bba6037",
+      "checks": "10/10 PASS",
+      "checkExit": 0
+    },
+    "g2Corners": {
+      "path": "evidence/b1-s4-g2-corners.json",
+      "sha256": "661b2c2a06b62272525acb86c4c7a0c15bdbbcb38aea55415bc0d307bdbd2c1c",
+      "golden": "21/21 PASS"
+    },
+    "disposition": {
+      "sha256": "b93be2765b3fdce35f0e340eac1a56a4bdbf42adec06f50cf4aeac69ed1c368b",
+      "zones": 19,
+      "closedByCandidateRework": 19,
+      "ownerWaivers": 0
+    },
+    "routeStations": {
+      "sha256": "e999f6c5695545f786cc67378ebb4b37ca5f451f9e8a7fbd79470a355cdea627",
+      "hardChecks": "14/14",
+      "stations": 26
+    },
+    "navGraph": {
+      "rebuilt": true,
+      "cells": 66,
+      "nodes": 39126,
+      "edges": 117371,
+      "corridorHalfWidthM": 2.3
+    }
+  },
+  "b2QaOnCanonical": {
+    "report": "test-results/b2-collider-qa-canonical.json",
+    "evidenceCopy": "evidence/b2-collider-qa-canonical.json",
+    "sha256": "aeb832073e5ed38a892dc63e0b516c19fb74d8b7844d23c50c75d2c488ccaf2c",
+    "pass": true,
+    "staticPass": true,
+    "physicsPass": true,
+    "literalPass": false,
+    "waived": true,
+    "failures": 0,
+    "warnings": 5,
+    "waiversApplied": [
+      "Q05-G1a",
+      "Q09-R1"
+    ],
+    "q05": {
+      "hits": 375,
+      "minHeadroomM": 0.0201,
+      "samples": 301098,
+      "groundQuadClasses": {
+        "selfLocal": 375,
+        "fold": 0,
+        "farRamp": 0,
+        "unknown": 0
+      }
+    },
+    "q09": {
+      "literalPassCount": 13,
+      "waiverAwarePassCount": 90,
+      "fixtures": 90,
+      "reasonsHistogram": {
+        "reverse_grounded_below_0.99": 74,
+        "down_grounded_below_0.95": 3
+      }
+    },
+    "q10": {
+      "totalBytes": 1540628,
+      "overRoutes": [
+        "stairs"
+      ],
+      "waiver": "D-04"
+    },
+    "driverMs": 5862
+  },
+  "verification": {
+    "b2:qa:static": "staticPass=true",
+    "b2:qa:physics": "pass=true (waiver-aware, literalPass=false)",
+    "validate-collider-proxy --qa": "80/80 valid, 0 err / 0 warn",
+    "check:e2e": "PASS",
+    "test:unit": "216/216 pass",
+    "typecheck": "pass",
+    "npm run check": "exit 0 (world validation + unit + B1 gate 29/29)"
+  },
+  "codeChanges": [
+    {
+      "file": "scripts/audit-after-bypass.mjs",
+      "beforeSha256": "9809ba16dd3e31dcc60ae50c9a812d227e29c8e2bbcf8f49becbb59ae696fca0",
+      "afterSha256": "3be6d21e3c6f66f07e7887b982a9f9cca7a68298287b930b4f114967fb7a44ab",
+      "why": "v1-aware: reads collider-proxy-v1 ground ramp shape.rows/lats/dys (legacy branch kept); otherwise after-bypass crashed on collision.data undefined"
+    },
+    {
+      "file": "src/game/app.ts",
+      "beforeSha256": "b6e3050df409109c1c125cabc616e74612dbb654f8185e61dcabf7475b5f3027",
+      "afterSha256": "fc5a650bee9310cbb3af05843f3d14cb0a6d918392991bdd4eb005a6fdf481d6",
+      "why": "autopilot steerCorrection scales with lookAhead/1.5 (baseline 1.5m unchanged: gain 0.24 clamp 0.32; 2.0m: 0.32/0.427). D-01a removed full guard walls -> lookAhead-2.0 stalled at s=5587.47; this restores walk extras 43/43 while keeping probe ticks repeatable."
+    },
+    {
+      "file": "scripts/build-nav-graph.mjs",
+      "why": "v1-aware corridor half-width: reads collider-proxy-v1 ground ramp shape.lats (2.3m)"
+    },
+    {
+      "file": "tests/unit/navGraph.test.mjs",
+      "why": "v1-aware half-width assertion (shape.lats) + nav graph rebuilt for new world sha/contentHash"
+    }
+  ],
+  "notes": [
+    "B2 QA is waiver-aware only: literalPass=false (Q-05 hits=375 retained; Q-09 literal 13/90 retained). Waivers Q05-G1a, Q09-R1; D-04 stairs budget waiver.",
+    "D-01a: full route has no rails; legacy runtime full guard walls 5,836 -> 0.",
+    "after-bypass audit script could not read collider-proxy-v1 docs before the v1 branch was added.",
+    "walk extra lookAhead-2.0 initially failed deterministically on v1-only collision (stuck 5587.47, 147374 ticks); fixed by lookAhead-scaled autopilot steer correction (see codeChanges)."
+  ]
+}

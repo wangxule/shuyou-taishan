@@ -1,0 +1,485 @@
+{
+  "schemaVersion": "b3-m4-cutover-1",
+  "generatedAt": "2026-12-19T15:37:53.056Z",
+  "task": "task-52",
+  "agent": "b3-m4-cutover",
+  "decision": "M4 cutover complete: canonical world.v2.json carries route.streaming (byte-identical to the prior staged world.v2.b3.json, contentHash 14fc8245e0574982); src/game/app.ts defaults ALL routes to the WorldStreamer v2 route runtime. M5: legacy loaders are no longer imported by app.ts nor present in the production bundle; the legacy files were NOT deleted (B1 snapshotChain hashes src/game/stairsWorld.ts) — stop-only, disclosed.",
+  "status": "M4 PASS. B3 overall NOT claimed complete: legacy file deletion, UI retry, complete gate triad, 2D/indoor/HLOD, benchmarks remain open.",
+  "canonical": {
+    "path": "public/data/world.v2.json",
+    "contentHash": "14fc8245e0574982",
+    "sha256": "9be894831f67db8d9549c9a119e3a01fb0b860bf3ab85c967f88666e49e7aea9",
+    "bytes": 398474,
+    "generatedAt": "2026-12-19T12:15:17.121Z",
+    "before": {
+      "contentHash": "9ee23d194051617a",
+      "sha256": "0d5973f9e5402e1447d25f209e8d5be520744d6c7c5a5769001dbc750ff29344",
+      "bytes": 396418
+    },
+    "byteIdenticalToPriorStagedB3": true,
+    "topLevelB3Streaming": {
+      "stagedFromContentHash": "9ee23d194051617a",
+      "stagedFromSha256": "0d5973f9e5402e1447d25f209e8d5be520744d6c7c5a5769001dbc750ff29344",
+      "note": "B3 additive route.streaming fields staged from the frozen canonical manifest; canonical world.v2.json is untouched.",
+      "legacyRequired": true,
+      "requiredLayers": [
+        "collision"
+      ],
+      "generatedBy": "scripts/stage-b3-streaming.mjs"
+    },
+    "routeStreaming": [
+      {
+        "id": "street",
+        "cells": 3,
+        "lookaheadM": 85,
+        "keepBehindM": 40,
+        "maxConcurrent": 2,
+        "requiredLayers": [
+          "collision"
+        ],
+        "legacyRequired": true,
+        "visualLookaheadM": 85,
+        "layerTimeoutMs": 15000,
+        "retry": {
+          "maxAttempts": 3,
+          "baseMs": 400,
+          "maxMs": 8000,
+          "jitter": 0.2
+        },
+        "budgets": {
+          "maxVisualBytes": 33554432,
+          "maxTotalBytes": 50331648
+        }
+      },
+      {
+        "id": "stairs",
+        "cells": 11,
+        "lookaheadM": 70,
+        "keepBehindM": 20,
+        "maxConcurrent": 2,
+        "requiredLayers": [
+          "collision"
+        ],
+        "legacyRequired": true,
+        "visualLookaheadM": 70,
+        "layerTimeoutMs": 15000,
+        "retry": {
+          "maxAttempts": 3,
+          "baseMs": 400,
+          "maxMs": 8000,
+          "jitter": 0.2
+        },
+        "budgets": {
+          "maxVisualBytes": 33554432,
+          "maxTotalBytes": 50331648
+        }
+      },
+      {
+        "id": "full",
+        "cells": 66,
+        "lookaheadM": 300,
+        "keepBehindM": 100,
+        "maxConcurrent": 2,
+        "requiredLayers": [
+          "collision"
+        ],
+        "legacyRequired": true,
+        "visualLookaheadM": 300,
+        "layerTimeoutMs": 15000,
+        "retry": {
+          "maxAttempts": 3,
+          "baseMs": 400,
+          "maxMs": 8000,
+          "jitter": 0.2
+        },
+        "budgets": {
+          "maxVisualBytes": 33554432,
+          "maxTotalBytes": 50331648
+        }
+      }
+    ],
+    "warnings": 323,
+    "warningsBreakdown": "320 explicit-null-layer + 3 legacy-steps-missing"
+  },
+  "aliases": {
+    "public/data/world.v2.b3.json": {
+      "sha256": "9be894831f67db8d9549c9a119e3a01fb0b860bf3ab85c967f88666e49e7aea9",
+      "byteIdenticalToCanonical": true
+    },
+    "world-src/route-stations.b3.json": {
+      "sha256": "1764d560fef9238f55941d5be2abc5e163855783e4603e402994b524b920a6d2"
+    },
+    "note": "M4: world.v2.b3.json is a byte-identical mirror now; stage-b3-streaming.mjs validates canonical has route.streaming and mirrors it."
+  },
+  "code": {
+    "appTsSha256": "eee6d42e2896389f74dede0b9e50d075cd41188c4d7e3150ea4faa4e9c617373",
+    "appDefault": "loadStreamerZone(...) for street / stairs / full; loadWorldDatabase(\"./data/world.v2.json\"); ?streamer=v2 accepted but no longer required; collision=b2 preview branch removed",
+    "legacyLoaderImportsInApp": 0,
+    "legacyLoaderFiles": [
+      "src/game/streetWorld.ts",
+      "src/game/stairsWorld.ts"
+    ],
+    "legacyLoaderFilesDeleted": false,
+    "legacyInProductionBundle": false,
+    "legacyBundleCheck": "dist/assets has no streetWorld/stairsWorld chunks and no loadStreetZone/loadStairsZone strings",
+    "m5Disposition": "stop-only: legacy loaders are unreferenced by app.ts and absent from dist; files kept on disk because the B1 snapshotChain hashes src/game/stairsWorld.ts (18/18)."
+  },
+  "refreeze": {
+    "stage": "S10",
+    "ledgerPath": "evidence/b1-arc-reparam.json",
+    "ledgerSha256": "96bead2c7ab7004b42410b4cbfcf0c6936c520f20958a630d08c011552349b41",
+    "previousLedger": {
+      "sha256": "d44d56cd2b22303ffcf5f613a674d689ebaa3749c2edc2e1b9d48f9e57763314",
+      "archive": "evidence/b1-arc-reparam.s9-archive.json"
+    },
+    "gateReport": {
+      "path": "evidence/b1-gate-report.json",
+      "sha256": "9756cdf89c0799f4dd84f85de8bb49ca40627422d56e25b2e7f142a5cc7fd9fe",
+      "generatedAt": "2026-12-19T15:37:17.451Z",
+      "verdict": "PASS",
+      "summary": {
+        "total": 29,
+        "pass": 29,
+        "fail": 0,
+        "notDone": 0,
+        "advisory": 0,
+        "blocking": 28,
+        "blockingPass": 28,
+        "blockers": 0,
+        "core": {
+          "total": 13,
+          "pass": 13,
+          "fail": 0,
+          "notDone": 0,
+          "advisory": 0
+        },
+        "extended": {
+          "total": 16,
+          "pass": 16,
+          "fail": 0,
+          "notDone": 0,
+          "advisory": 0
+        },
+        "byGate": {
+          "G7": {
+            "total": 3,
+            "pass": 3,
+            "fail": 0,
+            "notDone": 0,
+            "advisory": 0
+          },
+          "G3": {
+            "total": 4,
+            "pass": 4,
+            "fail": 0,
+            "notDone": 0,
+            "advisory": 0
+          },
+          "G6": {
+            "total": 7,
+            "pass": 7,
+            "fail": 0,
+            "notDone": 0,
+            "advisory": 0
+          },
+          "G2": {
+            "total": 7,
+            "pass": 7,
+            "fail": 0,
+            "notDone": 0,
+            "advisory": 0
+          },
+          "G5": {
+            "total": 5,
+            "pass": 5,
+            "fail": 0,
+            "notDone": 0,
+            "advisory": 0
+          },
+          "G1": {
+            "total": 2,
+            "pass": 2,
+            "fail": 0,
+            "notDone": 0,
+            "advisory": 0
+          },
+          "G4": {
+            "total": 1,
+            "pass": 1,
+            "fail": 0,
+            "notDone": 0,
+            "advisory": 0
+          }
+        }
+      }
+    },
+    "previousGateReportArchive": "evidence/b1-gate-report.s9-archive.json",
+    "assertions": 21,
+    "assertionsOk": true,
+    "hashesMatched": 18,
+    "hashesTotal": 18,
+    "mismatchesBefore": [
+      {
+        "key": "worldV2Sha256",
+        "file": "public/data/world.v2.json",
+        "before": "0d5973f9e5402e1447d25f209e8d5be520744d6c7c5a5769001dbc750ff29344",
+        "after": "9be894831f67db8d9549c9a119e3a01fb0b860bf3ab85c967f88666e49e7aea9"
+      },
+      {
+        "key": "validationSha256",
+        "file": "test-results/world-v2-validation.json",
+        "before": "1e977e58b1bc01dffdb26fab705009ed6a08339bd5499a86d93fca3c6dea7feb",
+        "after": "b90cf1eef44555206d7a920c99518b5c34745b5a67ce69f7f8fcc5178272dc71"
+      },
+      {
+        "key": "probeSha256",
+        "file": "evidence/b-full-route-probe.json",
+        "before": "82e80c22faedb78d3be3871eaef7ead94f3a5d1b5ef8058f5ad06e8b9e8c2101",
+        "after": "a615214cfb74b686f7365a1c5644f11eb5138618271f6e5c97bd358b35c37f23"
+      },
+      {
+        "key": "appTsSha256",
+        "file": "src/game/app.ts",
+        "before": "028bd0296471fe2aa558f63491d6096e66e2d009cf7067128cc59497149b9067",
+        "after": "eee6d42e2896389f74dede0b9e50d075cd41188c4d7e3150ea4faa4e9c617373"
+      },
+      {
+        "key": "visualSourceAuditSha256",
+        "file": "world-src/route-audit/visual-source-audit.json",
+        "before": "fbfb5acf90d059f06855f37a1c0589afb01c5eb086142b3dae8aac7a4c4cc25b",
+        "after": "169c05d6ed4f9fbc5e2cab38b8b8f91cc0d55e483d25f97fd769c462018a5211"
+      },
+      {
+        "key": "visualShotsSha256",
+        "file": "evidence/b1-visual-source-shots.json",
+        "before": "a23a69986eabb37e469c348bb77226dcb8e6d1b5fc1e49e566fe6592d07d7ce3",
+        "after": "16b09847ddc69e4cb5465627e8fc044b8124163e04f9584fd6cf73c3ce69bf1a"
+      },
+      {
+        "key": "worldV2ContentHash",
+        "before": "9ee23d194051617a",
+        "after": "14fc8245e0574982"
+      },
+      {
+        "key": "probeBytes",
+        "before": 42303,
+        "after": 41999
+      },
+      {
+        "key": "probeGeneratedAt",
+        "before": "2026-12-19T14:58:37.251Z",
+        "after": "2026-12-19T15:26:28.764Z"
+      },
+      {
+        "key": "probeRepeatSha256",
+        "before": "49a91541ec9db9496554ce819e9d19ccf3580f186bc009492643c75b1814f129",
+        "after": "17e0e418e63380bba0ed46ab515fb90e19ca08163988ab210b16b61b0a41ffdb"
+      },
+      {
+        "key": "probeBiSha256",
+        "before": "b0238076a7cf08fd3aedc76197fa00ce0b3d23045f3bd86fd75b0425c6626100",
+        "after": "26882e183c72c24202ae3da7bd5be0f60c091f98e11e7507551c093ccf0b0b54"
+      },
+      {
+        "key": "routeStationsSha256",
+        "before": "e999f6c5695545f786cc67378ebb4b37ca5f451f9e8a7fbd79470a355cdea627",
+        "after": "470efe4a4149b331866905d21c0578e8a57ed013729ad385b8594d0ccecf2eb2"
+      },
+      {
+        "key": "buildWorldSha256",
+        "file": "scripts/build-world.mjs",
+        "before": "79eab10f3e2276c699ad14cc4eddd53121c7306f5c7970eadcf40a4e59ce575b",
+        "after": "a9ef7b02231ad9b74b30b78142085e0489dd5fe36af1196d7d9a767605d4f0ba",
+        "note": "M4 amendment: build-world now writes the FINAL post-B3 contentHash into evidence/b2-adoption-build.json (B2 Q-10 bakeHashMatch); stage rebuild reproduced canonical contentHash 14fc8245e0574982 with 80/80 docs unchanged."
+      }
+    ],
+    "note": "S10 refreeze: world contentHash changed (9ee.. -> 14fc..) so all snapshot-bound B1 evidence was re-run on the new world sha; 12 ledger entries changed + 1 build-world amendment (B2 bake evidence final contentHash)."
+  },
+  "reruns": {
+    "validation": {
+      "errors": 0,
+      "warnings": 323,
+      "sha256": "b90cf1eef44555206d7a920c99518b5c34745b5a67ce69f7f8fcc5178272dc71"
+    },
+    "stations": {
+      "sha256": "470efe4a4149b331866905d21c0578e8a57ed013729ad385b8594d0ccecf2eb2",
+      "hard": "14/14",
+      "contentHashBound": true
+    },
+    "probe": {
+      "generatedAt": "2026-12-19T15:26:28.764Z",
+      "elapsedMs": 24135,
+      "forwardTicks": 266620,
+      "reverseTicks": 256159,
+      "groundedTicks": [
+        264140,
+        102404
+      ],
+      "fallRespawns": 0,
+      "consoleErrors": 0,
+      "pageErrors": 0,
+      "sha256": "a615214cfb74b686f7365a1c5644f11eb5138618271f6e5c97bd358b35c37f23",
+      "previousTicks": [
+        266623,
+        256158
+      ]
+    },
+    "probeRepeat": {
+      "generatedAt": "2026-12-19T15:27:04.614Z",
+      "elapsedMs": 24607,
+      "identical": true,
+      "sha256": "17e0e418e63380bba0ed46ab515fb90e19ca08163988ab210b16b61b0a41ffdb"
+    },
+    "probeBi": {
+      "sha256": "26882e183c72c24202ae3da7bd5be0f60c091f98e11e7507551c093ccf0b0b54",
+      "repeatRun2IdenticalTicks": true,
+      "allEqual": true
+    },
+    "walkExtras": {
+      "generatedAt": "2026-12-19T15:29:38.268Z",
+      "elapsedMs": 131253,
+      "sha256": "cbc12433fc7fdaa9f85a2b215df9062d7fbbdd062d62f093383805f47b58b5c0",
+      "traceSha256": "8b10c03e0580e5400f9df8926b6113a73cc6beb9f42ad3d99094a8e046d0cd67",
+      "traceBytes": 7080097,
+      "roundTripTicks": 522774,
+      "turnS": 9869.532219802682,
+      "variants": [
+        {
+          "id": "baseline-la1.5",
+          "ticks": 266621,
+          "ok": true
+        },
+        {
+          "id": "lookAhead-1.0",
+          "ticks": 266764,
+          "ok": true
+        },
+        {
+          "id": "lookAhead-1.8",
+          "ticks": 266520,
+          "ok": true
+        },
+        {
+          "id": "lookAhead-2.0",
+          "ticks": 266441,
+          "ok": true
+        },
+        {
+          "id": "lateral-plus-0.6",
+          "ticks": 266626,
+          "ok": true
+        },
+        {
+          "id": "lateral-minus-0.6",
+          "ticks": 266625,
+          "ok": true
+        },
+        {
+          "id": "fps-33",
+          "ticks": 266622,
+          "ok": true
+        }
+      ]
+    },
+    "visual": {
+      "shots": 20,
+      "shotsSha256": "16b09847ddc69e4cb5465627e8fc044b8124163e04f9584fd6cf73c3ce69bf1a",
+      "auditSha256": "169c05d6ed4f9fbc5e2cab38b8b8f91cc0d55e483d25f97fd769c462018a5211",
+      "auditOk": true,
+      "auditPassed": 10,
+      "bandFlagged": 0,
+      "fullSurfaceFlagged": 6
+    },
+    "topology": {
+      "sha256": "e6d2b4e982c65d5cd612b69343934f16179004d5a2e45e427383e602295e0721",
+      "checks": "10/10 PASS"
+    },
+    "disposition": {
+      "sha256": "3e60a60f5276527628992b6adc77be788698a41caaf2019c69122469b7af5373",
+      "zones": 19,
+      "closed": 19,
+      "waivers": 0
+    },
+    "b2qa": {
+      "pass": true,
+      "staticPass": true,
+      "physicsPass": true,
+      "literalPass": false,
+      "waived": true,
+      "failures": 0,
+      "warnings": 5,
+      "waiversApplied": [
+        "Q05-G1a",
+        "Q09-R1"
+      ],
+      "reportSha256": "e27948426e5d6fc293d1e8fd55aa780e403ce91fe5d9334aa8a2d6c4fa0565e9",
+      "physicsSha256": "a463765057050a49ffe042395c34df07945047265b785eb966ce3b66ef4a2c4e",
+      "validationSha256": "44facad6f6291d22b4a3addbd59f42a98b432a1509f99233f46448d1810854f2",
+      "determinism": "14fc8245e0574982 == 14fc8245e0574982",
+      "determinismDocsEqual": true
+    },
+    "b2determinism": {
+      "note": "two stage bakes after M4: contentHash 14fc8245e0574982 both; 80/80 docs equal; canonical untouched",
+      "sha256": "bb6e1908c1fb7efa90bcf8bae00b488955ade2827a4e01bf7d05d5d8a2137aca",
+      "detail": "evidence/b2-m4-determinism.json"
+    },
+    "navGraph": {
+      "rebuilt": true,
+      "sha256": "003044264acb9cef4057729e2ebe4d41c41865242b47e2fe7066e94e4e17abb7",
+      "nodes": 39126,
+      "edges": 117371,
+      "cells": 66
+    },
+    "b2BuildWorld": {
+      "change": "build-world now writes the FINAL post-B3 contentHash (14fc..) into evidence/b2-adoption-build.json; worldContentHashBeforeB3=9ee23d194051617a",
+      "sha256": "a9ef7b02231ad9b74b30b78142085e0489dd5fe36af1196d7d9a767605d4f0ba"
+    }
+  },
+  "checks": {
+    "typecheck": "PASS",
+    "unit": "226/226",
+    "worldValidate": "PASS 0 errors / 323 warnings, 80/80 collider valid",
+    "checkE2e": "PASS (4/4 smoke on default v2 + probe-state)",
+    "b3E2e": "26/26 PASS",
+    "build": "PASS",
+    "prodSurface": {
+      "apiPresent": false,
+      "errors": 0,
+      "before": "1654.6 m / 1897.5 m",
+      "after": "1655.6 m / 1897.5 m",
+      "locked": "view"
+    },
+    "npmCheck": "exit 0 (typecheck + world:validate + test:unit + check:b1 29/29)"
+  },
+  "artifacts": {
+    "evidence/b1-arc-reparam.json": "96bead2c7ab7004b42410b4cbfcf0c6936c520f20958a630d08c011552349b41",
+    "evidence/b1-gate-report.json": "9756cdf89c0799f4dd84f85de8bb49ca40627422d56e25b2e7f142a5cc7fd9fe",
+    "evidence/b-full-route-probe.json": "a615214cfb74b686f7365a1c5644f11eb5138618271f6e5c97bd358b35c37f23",
+    "evidence/b-full-route-probe-repeat.json": "17e0e418e63380bba0ed46ab515fb90e19ca08163988ab210b16b61b0a41ffdb",
+    "evidence/b-full-route-probe-bi.json": "26882e183c72c24202ae3da7bd5be0f60c091f98e11e7507551c093ccf0b0b54",
+    "evidence/b-full-route-walk-extras.json": "cbc12433fc7fdaa9f85a2b215df9062d7fbbdd062d62f093383805f47b58b5c0",
+    "evidence/b1-visual-source-shots.json": "16b09847ddc69e4cb5465627e8fc044b8124163e04f9584fd6cf73c3ce69bf1a",
+    "world-src/route-audit/visual-source-audit.json": "169c05d6ed4f9fbc5e2cab38b8b8f91cc0d55e483d25f97fd769c462018a5211",
+    "world-src/route-audit/overpass-disposition.json": "3e60a60f5276527628992b6adc77be788698a41caaf2019c69122469b7af5373",
+    "world-src/route-audit/g2-topology-audit.json": "e6d2b4e982c65d5cd612b69343934f16179004d5a2e45e427383e602295e0721",
+    "world-src/route-stations.json": "470efe4a4149b331866905d21c0578e8a57ed013729ad385b8594d0ccecf2eb2",
+    "test-results/world-v2-validation.json": "b90cf1eef44555206d7a920c99518b5c34745b5a67ce69f7f8fcc5178272dc71",
+    "test-results/p0-matrix-a-check.json": "2dc1598baa851ba6418f57636592adaeb59da1ead8798aa372b6459f9790214b",
+    "test-results/b3-streamer-v2-e2e.json": "4feac12a69790da72149152df91c791bd2ffd7387a6653ed6bc4796e33051ddc",
+    "test-results/b2-collider-qa-canonical.json": "e27948426e5d6fc293d1e8fd55aa780e403ce91fe5d9334aa8a2d6c4fa0565e9",
+    "evidence/b2-w1-determinism.json": "bb6e1908c1fb7efa90bcf8bae00b488955ade2827a4e01bf7d05d5d8a2137aca",
+    "evidence/b2-m4-determinism.json": "d7512a7acd165fa4c70832698f4b755cfb5d7c44fa076dfb36d634e70a09582e",
+    "evidence/b3-streaming-stage.json": "7d9c9e4ac84541c2daf5fd4284cd2baa0730a1a179b057677fa6551d90521f59",
+    "public/data/generated/nav/manifest.json": "003044264acb9cef4057729e2ebe4d41c41865242b47e2fe7066e94e4e17abb7",
+    "dist/index.html": "5bcd601f75d9525346fae8bda2670ecb0b6a34689fda940f177d1864a2bcc692"
+  },
+  "notDone": [
+    "M5 hard delete of src/game/streetWorld.ts / stairsWorld.ts (only stopped; files kept because snapshotChain hashes stairsWorld.ts)",
+    "UI retry / stall indicator (dev/e2e window API only)",
+    "complete gate triad (requiredLayers still explicit legacy [\"collision\"], legacyRequired=true; gameplay/navigation loaders not implemented)",
+    "teleport two-phase rollback",
+    "2D / interior / HLOD / switchRoute / worldFetch JSON LRU",
+    "benchmark lock / throttled / 10-min soak / p99",
+    "pre-M4 legacy-path evidence is historical only (files retired)"
+  ]
+}

@@ -1,0 +1,199 @@
+{
+  "schemaVersion": "b2-d02-report-1",
+  "generatedAt": "2026-12-19T13:09:27.443Z",
+  "task": "task-42",
+  "owner": "b2-d02-fix",
+  "verdict": "D-02 FIXED (stage) + D-04 WAIVER RECORDED; canonical S4/route-stations/B1 ledger refreeze deferred to lead per instruction",
+  "decisions": [
+    "b2-street-tail-extension-candidate",
+    "b2-street-tail-extension-design"
+  ],
+  "d02": {
+    "problem": "street route.sMax=1897.5 vs street.normalized lane.points end s=1896.6 (245 rows) -> Q-04 route 21/6860, endpoint 7, street-c overlap 35 (contract §7.5-4)",
+    "fix": "append one lane row at s=1897.5 = last row + 0.9 m along the repaired hairpin-chord tangent (linear, designed candidate; NOT surveyed data)",
+    "addedRow": [
+      1897.5,
+      -259.190799712,
+      242.952127273,
+      -1777.878894168,
+      -0.9975552360077301,
+      -0.06988240918544443
+    ],
+    "tangent": [
+      -0.9975552360077301,
+      -0.06988240918544443
+    ],
+    "slopeDeg": 8.102390136214696,
+    "clearanceCheck": {
+      "sample": "s 1896.6..1897.5 step 0.1, lat [-2.7,-2.5,-1.5,0,1.5,2.5,2.7], heights [0.15,0.9,1.6]",
+      "hits": 0,
+      "minHorizontalClearanceM": 5.337,
+      "collider": "step-L-53-step-lo"
+    },
+    "rejectedAlternative": "upstream hongmen-centerline.json s=1897.5 [-258.77,243,-1788.61] = switchback apex, 55 deg kink vs chord end",
+    "files": {
+      "decisionLedger": "world-src/decisions/b2-collision.json",
+      "sourceLedger": "world-src/sources.json",
+      "design": "world-src/collision-design/street-tail-extension.json",
+      "build": "scripts/build-world.mjs",
+      "bake": "scripts/collision-proxy-bake.mjs"
+    }
+  },
+  "before": {
+    "worldContentHash": "8e5fe3b51e28f9d9",
+    "worldV2b2": {
+      "bytes": 387011,
+      "sha256": "87494b27ae1eb240b44ac7ba3c35e987601cc6211e8ccd013fcd407e389bfd19"
+    },
+    "streetNormalized": {
+      "bytes": 269546,
+      "sha256": "6eb58d20fd9e5733c30d7e02958c16169efd00f4cef027e2ab07355d6c90ed6c",
+      "rows": 245
+    },
+    "streetC": {
+      "bytes": 30301,
+      "sha16": "014999603f1b34b5"
+    },
+    "streetCollisionBytes": 212887,
+    "totalCollisionBytes": 1525281,
+    "q07fPairs": 13684,
+    "q04": {
+      "pass": false,
+      "streetRouteMissing": 21,
+      "streetRouteSamples": 6860,
+      "streetOverlapMissing": 35,
+      "streetOverlapSamples": 7028,
+      "streetEndpointMissing": 7,
+      "streetEndpointSMax": 1897.5,
+      "streetSeamMaxDeltaY": 0
+    },
+    "evidenceRef": "evidence/b2-w1-q04-audit.json"
+  },
+  "after": {
+    "worldContentHash": "0ec51dc66d802414",
+    "worldV2b2": {
+      "bytes": 389777,
+      "sha256": "7cf03412c4054c1664c37bedb571f452d1c042e3fa95ef40e822c2490047d41e"
+    },
+    "streetNormalized": {
+      "bytes": 270148,
+      "sha256": "b17e72910e68eea4bac6fa58f54aa32c151ab12c40395e0cb24dd8e27e9c60a8",
+      "rows": 246
+    },
+    "streetDocs": {
+      "street-a": {
+        "bytes": 78625,
+        "sha16": "6e7d97ed25a4882e",
+        "candidateByteIdentical": true
+      },
+      "street-b": {
+        "bytes": 103961,
+        "sha16": "7d4de8777193c572",
+        "candidateByteIdentical": true
+      },
+      "street-c": {
+        "bytes": 30464,
+        "sha16": "c5c3c936c8194080",
+        "candidateByteIdentical": false,
+        "note": "D-02 tail extension; decisionIds ['b2-street-tail-extension-candidate','hairpin-chord-candidate']"
+      }
+    },
+    "streetCollisionBytes": 213050,
+    "totalCollisionBytes": 1525444,
+    "q07fPairs": 13685,
+    "q07fMaxSlopeDeg": 36.493,
+    "proxies": 897,
+    "portals": 4,
+    "documents": 80,
+    "q04": {
+      "pass": true,
+      "streetRouteMissing": 0,
+      "streetRouteSamples": 6860,
+      "streetOverlapMissing": 0,
+      "streetOverlapSamples": 7028,
+      "streetEndpointMissing": 0,
+      "streetSeamMaxDeltaY": 0,
+      "stairsPass": true,
+      "fullPass": true
+    },
+    "validatorQa": {
+      "pass": true,
+      "valid": 80,
+      "errors": 0,
+      "warnings": 0,
+      "q01AjvErrors": 0,
+      "q07eViolations": 0,
+      "q07fViolations": 0
+    },
+    "evidenceRefs": [
+      "evidence/b2-d02-q04-audit.json",
+      "evidence/b2-d02-validation.json",
+      "evidence/b2-adoption-build.json",
+      "evidence/b2-d02-determinism.json",
+      "evidence/b2-w1-determinism.json"
+    ]
+  },
+  "afterHashes": {
+    "scripts/build-world.mjs": "23886842eeaa0371b846bfc0a9256f1223386b37c9ba0f59dfb0edc74eb2cd7a",
+    "scripts/collision-proxy-bake.mjs": "965fd2695d2c89f0f70910a94680ce6884dfe7d6eed776bdee96ff6d34b3f5ad",
+    "scripts/validate-world.mjs": "e9869c9580132b99e742005061cbe4814527e6a9ad438e5d7db4329e0cca5745",
+    "world-src/decisions/b2-collision.json": "294558b0f7689f8a9d08cc99451bca338c60c6e4f58573b742ebac59299db571",
+    "world-src/sources.json": "b3904c534292c3abe54b205d2c1f961ac713d5040d6e522ef9f931ce2085cfb0",
+    "world-src/collision-design/street-tail-extension.json": "d695d10cdd0776b399711a63c22c096fd2ae3420c8d03ddaefbbcddc51c61609",
+    "public/data/generated/street.normalized.json": "b17e72910e68eea4bac6fa58f54aa32c151ab12c40395e0cb24dd8e27e9c60a8",
+    "public/data/world.v2.b2.json": "7cf03412c4054c1664c37bedb571f452d1c042e3fa95ef40e822c2490047d41e",
+    "public/data/world.v2.json": "4a950e86d247a7c87d183e55d5c6096670b898f8141cda585ef0e4727fb8bd84"
+  },
+  "unitTests": {
+    "command": "npm run test:unit",
+    "pass": 216,
+    "fail": 0,
+    "note": "after b2-v1-validator adapted the canonical-default validate-world test to tolerate the pending S4 guide re-freeze"
+  },
+  "b1GateAtReport": {
+    "total": 29,
+    "pass": 26,
+    "fail": 3,
+    "blockers": [
+      "world.validation: canonical world.v2.json street.guide still 269546/6eb58d20 -> actual 270148/b17e7291",
+      "evidence.snapshotChain: 15/18 (validationSha256, buildWorldSha256 a5289332->23886842eeaa0371, validateWorldSha256 a23b17dc->e9869c9580132b99)",
+      "stations.mapping: route-stations sources['street-normalized'].sha256 old (1 diff; hard 14/14 ok)"
+    ],
+    "evidence": ".tmp/b2-d02/after-b1-gate.json"
+  },
+  "s4RefreezeChecklist": {
+    "note": "lead owns S4 canonical rebuild + route-stations update + B1 ledger/evidence refreeze; NOT done here. After S4 the canonical world contentHash/sha/generatedAt change -> many B1 evidence items bound to them become stale and must be regenerated.",
+    "step1_rebuildCanonical": "B2_COLLISION_ROUTES=all node scripts/build-world.mjs (no STAGE) -> expected contentHash 0ec51dc66d802414, new world.v2.json sha/generatedAt; world.sources 16, decisions 99",
+    "step2_routeStations": "node scripts/update-route-stations.mjs -> snapshot.worldV2.contentHash/sha, sources['street-normalized'].sha256 b17e7291..., etc",
+    "step3_validation": "node scripts/validate-world.mjs --report test-results/world-v2-validation.json (expect 0 errors)",
+    "step4_evidenceRebind": [
+      "tests/probe-full-route.mjs -> evidence/b-full-route-probe.json, repeat, bi (contentHash/world sha/guide sha bound)",
+      "tests/probe-full-route-walk.mjs -> evidence/b-full-route-walk-extras.json + trace (validate-walk-extras bindings)",
+      "scripts/audit-after-bypass.mjs -> world-src/route-audit/after-bypass-audit.json + evidence copies (freshness vs world.generatedAt)",
+      "scripts/audit-visual-source.mjs / tests/probe-full-visual.mjs -> visual-source-audit, b1-visual-source-shots (worldV2ContentHash bound)",
+      "scripts/audit-g2-topology.mjs / audit-g2-corners.mjs -> g2-topology-audit.json (contentHash mention)",
+      "overpass-disposition.json binding (worldV2 sha/contentHash/afterBypass/topmost sha)",
+      "evidence/b1-arc-reparam.json inputs.final (worldV2Sha256, worldV2ContentHash, worldV2GeneratedAt, buildWorldSha256, validateWorldSha256, validationSha256, routeStationsSha256, afterBypassAudit/visual probes/audit hashes as re-run)",
+      "node scripts/validate-b1-gate.mjs --report evidence/b1-gate-report.json -> expect 29/29"
+    ],
+    "predictedGateFailuresAfterNaiveS4": [
+      "evidence.snapshotChain",
+      "afterbypass.binding",
+      "afterbypass.visualTopmost",
+      "afterbypass.dispositionRegister",
+      "evidence.probeBinding",
+      "walk.repeatability",
+      "walk.perTickTrace",
+      "walk.continuousRoundTrip",
+      "walk.robustness",
+      "g4.visualSource",
+      "stations.mapping (until updated)",
+      "world.validation (until rebuild)"
+    ]
+  },
+  "otherDeliverables": {
+    "ownerDecisions": "docs/gates/B2-owner-decisions.md (D-04 waiver ACCEPT/deferred + D-01..D-15 defaults; 10997 B)",
+    "statusDoc": "docs/plans/B2-adoption-status.md (§8 D-02 addendum + banner)",
+    "w4Notes": "W4 static QA after evidence refresh fails only Q-10 budget waiver because it reads docs/gates/B.md only; waiver lives in docs/gates/B2-owner-decisions.md §1. Lead to add D-04 line in B.md or W4 to read the new doc. Determinism Q-10 now passes (evidence/b2-w1-determinism.json refreshed)."
+  }
+}

@@ -1,0 +1,412 @@
+{
+  "schemaVersion": "pano-lod-hlod-evidence-1",
+  "task": "task-101",
+  "title": "岱庙 LOD0 467k→198k；HLOD 1837 tris；A/B 验证",
+  "generatedAt": "2026-12-20T05:44:21.614Z",
+  "verdict": "PASS",
+  "budget": {
+    "targets": {
+      "lod0TrisMax": 200000,
+      "lod1TrisMax": 30000,
+      "hlodTrisMax": 2000,
+      "textureMaxDim": 2048
+    },
+    "lod0": 198135,
+    "hlod": 1837,
+    "lod0Pass": true,
+    "hlodPass": true,
+    "remainingViolation": "textureMaxDimension 4096 > 2048 (mural_taishan 4096x256; untouched by task-101)"
+  },
+  "backups": {
+    "dir": "world-src/landmarks/daimiao/backup/",
+    "lod0Original": {
+      "path": "world-src/landmarks/daimiao/backup/lod0.original.glb",
+      "bytes": 31321916,
+      "sha256Full": "a8bd698a5d8846c7e7b6db31aaec0347dc87517982eb0e3d721630e3ce6671c7"
+    },
+    "expectedOriginalSha256": "a8bd698a5d8846c7e7b6db31aaec0347dc87517982eb0e3d721630e3ce6671c7",
+    "originalMatchesExpected": true,
+    "lod1Original": {
+      "path": "world-src/landmarks/daimiao/backup/lod1.original.glb",
+      "bytes": 310012,
+      "sha256Full": "7c432e2f5dc899d07f97e3c18958e8fc60ef04b51c3fefb8413a4d84cbfb0124"
+    },
+    "manifestOriginal": {
+      "path": "world-src/landmarks/daimiao/backup/manifest.original.json",
+      "bytes": 17412,
+      "sha256Full": "5da2d20fb2489c837afe9432bbcae2ab8a8e3df47ca2e476bd4caf55baa65c4f"
+    },
+    "collisionOriginal": {
+      "path": "world-src/landmarks/daimiao/backup/collision.original.json",
+      "bytes": 242225,
+      "sha256Full": "a6c6769cd5559746ffd0c4bf88562306f863221d9c1751c77a2f0faf3bb0b410"
+    },
+    "sourceUnchanged": true
+  },
+  "artifacts": {
+    "lod0": {
+      "path": "public/data/landmarks/daimiao/lod0.glb",
+      "bytes": 17650296,
+      "sha256Full": "2f684815ac2da58c1fefbaa33b46db2e9f1a60622551e6cba42f2a80c7b603f1"
+    },
+    "hlod": {
+      "path": "public/data/landmarks/daimiao/hlod.glb",
+      "bytes": 96840,
+      "sha256Full": "da0289486234b75ad5dbc8f1fd5e788d6b9ec38d73c95663ad282bdf74c2e029"
+    },
+    "lod1": {
+      "path": "public/data/landmarks/daimiao/lod1.glb",
+      "bytes": 310012,
+      "sha256Full": "7c432e2f5dc899d07f97e3c18958e8fc60ef04b51c3fefb8413a4d84cbfb0124"
+    },
+    "collision": {
+      "path": "public/data/landmarks/daimiao/collision.json",
+      "bytes": 242225,
+      "sha256Full": "a6c6769cd5559746ffd0c4bf88562306f863221d9c1751c77a2f0faf3bb0b410"
+    },
+    "manifest": {
+      "path": "world-src/landmarks/daimiao/manifest.json",
+      "bytes": 19990,
+      "sha256Full": "12313d9863df0d040a081dc6f7b6933046c4e368145098dc25aa03c6737f3b84"
+    },
+    "worldV3": {
+      "path": "public/data/world.v3.json",
+      "bytes": 651717,
+      "sha256Full": "35eac4cef0d42ba3ba6197947a01df2cb2311cdf9c37ea51597c0a00228a08da"
+    }
+  },
+  "geometry": {
+    "lod0": {
+      "triangles": 198135,
+      "trianglesBefore": 467081,
+      "reduction": 0.5758,
+      "bytes": 17650296,
+      "bytesBefore": 31321916,
+      "byteReduction": 0.4365,
+      "vertices": 280607,
+      "prims": 252,
+      "protectedPrims": 162,
+      "protectedTris": 57160,
+      "weldedPrims": 42,
+      "nodes": 20,
+      "materials": 68,
+      "textures": 112,
+      "bbox": {
+        "min": [
+          -142.8406,
+          153.5614,
+          -216.0837
+        ],
+        "max": [
+          157.9495,
+          178.2025,
+          335.6831
+        ]
+      },
+      "bboxDeltaFromOriginal": [
+        0,
+        0,
+        0
+      ],
+      "allNodeTriCounts": {
+        "Corridors_环廊": {
+          "trisIn": 7678,
+          "trisOut": 4312,
+          "ratio": 0.5616
+        },
+        "Ground_岱庙": {
+          "trisIn": 146,
+          "trisOut": 146,
+          "ratio": 1
+        },
+        "Interior_天贶殿": {
+          "trisIn": 14134,
+          "trisOut": 8809,
+          "ratio": 0.6232
+        },
+        "Props_碑刻香炉石狮": {
+          "trisIn": 1800,
+          "trisOut": 1238,
+          "ratio": 0.6878
+        },
+        "Structure_CityWall": {
+          "trisIn": 9812,
+          "trisOut": 9812,
+          "ratio": 1
+        },
+        "Structure_东御座": {
+          "trisIn": 19392,
+          "trisOut": 10418,
+          "ratio": 0.5372
+        },
+        "Structure_仁安门": {
+          "trisIn": 11852,
+          "trisOut": 7352,
+          "ratio": 0.6203
+        },
+        "Structure_厚载门_望岳阁": {
+          "trisIn": 13090,
+          "trisOut": 7516,
+          "ratio": 0.5742
+        },
+        "Structure_后寝宫": {
+          "trisIn": 25770,
+          "trisOut": 14198,
+          "ratio": 0.551
+        },
+        "Structure_后花园_金阙铁塔": {
+          "trisIn": 2578,
+          "trisOut": 2054,
+          "ratio": 0.7967
+        },
+        "Structure_唐槐院": {
+          "trisIn": 13909,
+          "trisOut": 8145,
+          "ratio": 0.5856
+        },
+        "Structure_天贶殿_Exterior": {
+          "trisIn": 40708,
+          "trisOut": 25565,
+          "ratio": 0.628
+        },
+        "Structure_岱庙坊": {
+          "trisIn": 2404,
+          "trisOut": 2404,
+          "ratio": 1
+        },
+        "Structure_正阳门_五凤楼": {
+          "trisIn": 13398,
+          "trisOut": 8960,
+          "ratio": 0.6688
+        },
+        "Structure_汉柏院": {
+          "trisIn": 16268,
+          "trisOut": 9903,
+          "ratio": 0.6087
+        },
+        "Structure_角楼": {
+          "trisIn": 15536,
+          "trisOut": 8560,
+          "ratio": 0.551
+        },
+        "Structure_遥参亭": {
+          "trisIn": 36954,
+          "trisOut": 20347,
+          "ratio": 0.5506
+        },
+        "Structure_配天门": {
+          "trisIn": 11716,
+          "trisOut": 6865,
+          "ratio": 0.586
+        },
+        "Structure_雨花道院": {
+          "trisIn": 18264,
+          "trisOut": 10798,
+          "ratio": 0.5912
+        },
+        "Vegetation_古柏古槐": {
+          "trisIn": 191672,
+          "trisOut": 30733,
+          "ratio": 0.1603
+        }
+      }
+    },
+    "hlod": {
+      "triangles": 1837,
+      "bytes": 96840,
+      "clusters": 1375,
+      "cellM": 7.3,
+      "kind": "vertex-cluster-massing",
+      "vertexColors": true,
+      "textures": 0,
+      "bbox": {
+        "min": [
+          -142.8406,
+          153.98,
+          -209.5174
+        ],
+        "max": [
+          136.4424,
+          173.4224,
+          317.786
+        ]
+      },
+      "bboxDeltaFromOriginal": [
+        21.5071,
+        4.7801,
+        17.8971
+      ],
+      "note": "bbox shrinks because clustering averages extreme vertices and the 2-triangle brick_ground quad collapses as degenerate; HLOD is a core-buildings massing proxy, footprint fringe omitted"
+    }
+  },
+  "ab": {
+    "method": "Playwright (headless Chrome) driving real app ?panorama=1 via window.__openworld.tour; UI hidden; 1280x800; same camera poses; before captured on original lod0, after on the installed lod0; before-repeat captured via request interception serving backup original after install; repeated setView 6x for legacy tour views to converge the camera (tour snapshot camera==null for legacy views); noise floor before vs before-repeat is pixel-identical (MAE 0)",
+    "metricsFile": "evidence/pano-lod/ab/metrics.json",
+    "views": {
+      "arrival": {
+        "mae": 1.491,
+        "rmse": 10.14,
+        "psnr": 28.01,
+        "ssim": 0.9541,
+        "pct_gt16": 2.93,
+        "pct_gt32": 2.01,
+        "before_vs_after": 0.9919
+      },
+      "arrival_orbit_l": {
+        "mae": 1.189,
+        "rmse": 7.953,
+        "psnr": 30.12,
+        "ssim": 0.9615,
+        "pct_gt16": 2.26,
+        "pct_gt32": 1.18,
+        "before_vs_after": 0.9978
+      },
+      "arrival_orbit_r": {
+        "mae": 0.452,
+        "rmse": 5.836,
+        "psnr": 32.81,
+        "ssim": 0.9866,
+        "pct_gt16": 0.79,
+        "pct_gt32": 0.56,
+        "before_vs_after": 0.9956
+      },
+      "arrival_orbit_back": {
+        "mae": 0.49,
+        "rmse": 5.948,
+        "psnr": 32.64,
+        "ssim": 0.9854,
+        "pct_gt16": 0.93,
+        "pct_gt32": 0.69,
+        "before_vs_after": 0.9978
+      },
+      "tiankuang": {
+        "mae": 2.323,
+        "rmse": 11.13,
+        "psnr": 27.2,
+        "ssim": 0.9199,
+        "pct_gt16": 5.34,
+        "pct_gt32": 2.99,
+        "before_vs_after": 0.995
+      },
+      "tiankuang_3q": {
+        "mae": 4.242,
+        "rmse": 17.687,
+        "psnr": 23.18,
+        "ssim": 0.8837,
+        "pct_gt16": 8.08,
+        "pct_gt32": 5.41,
+        "before_vs_after": 0.997
+      }
+    },
+    "noiseFloor": {
+      "arrival": {
+        "mae": 0,
+        "rmse": 0,
+        "psnr": 138.13,
+        "ssim": 1,
+        "pct_gt16": 0,
+        "pct_gt32": 0
+      },
+      "arrival_orbit_l": {
+        "mae": 0,
+        "rmse": 0,
+        "psnr": 138.13,
+        "ssim": 1,
+        "pct_gt16": 0,
+        "pct_gt32": 0
+      },
+      "arrival_orbit_r": {
+        "mae": 0,
+        "rmse": 0,
+        "psnr": 138.13,
+        "ssim": 1,
+        "pct_gt16": 0,
+        "pct_gt32": 0
+      },
+      "arrival_orbit_back": {
+        "mae": 0,
+        "rmse": 0,
+        "psnr": 138.13,
+        "ssim": 1,
+        "pct_gt16": 0,
+        "pct_gt32": 0
+      },
+      "tiankuang": {
+        "mae": 0,
+        "rmse": 0,
+        "psnr": 138.13,
+        "ssim": 1,
+        "pct_gt16": 0,
+        "pct_gt32": 0
+      },
+      "tiankuang_3q": {
+        "mae": 0,
+        "rmse": 0,
+        "psnr": 138.13,
+        "ssim": 1,
+        "pct_gt16": 0,
+        "pct_gt32": 0
+      }
+    },
+    "allNoiseFloorZero": true,
+    "minSsimAmongLod0Views": 0.8837,
+    "minForegroundMaskIoU": 0.9919,
+    "unchangedLod1Views": {
+      "hero": true,
+      "zhengyangmen": true
+    },
+    "screenshots": {
+      "before": "evidence/pano-lod/ab/before/*.png",
+      "after": "evidence/pano-lod/ab/after/*.png",
+      "beforeRepeat": "evidence/pano-lod/ab/before-repeat/*.png",
+      "contactSheet": "evidence/pano-lod/ab/contact-sheet-before-after.png",
+      "hlodPreview": "evidence/pano-lod/hlod-preview/*.png"
+    },
+    "acceptance": {
+      "thresholds": "lod0<=200000 tris; hlod<=2000; all 20 nodes present; lod0 bbox delta 0; key LOD0 views SSIM>=0.85 and foreground-mask IoU>=0.99; no loss of primary structure (plaque/lattice/caihua/doors intact by visual review)",
+      "passed": true
+    }
+  },
+  "state": {
+    "manifestStatus": "ready",
+    "attractionStatus": "ready",
+    "worldV3": {
+      "attractionsHash": "0e4800ec9524829f",
+      "contentHash": "a4d255d335514a7f",
+      "sha256": "35eac4cef0d42ba3ba6197947a01df2cb2311cdf9c37ea51597c0a00228a08da",
+      "daimiaoLod0Triangles": 198135,
+      "daimiaoHlodState": "ready",
+      "daimiaoHlodTriangles": 1837,
+      "daimiaoCollisionState": "ready"
+    },
+    "collision": {
+      "state": "ready",
+      "unchanged": true,
+      "sha256Full": "a6c6769cd5559746ffd0c4bf88562306f863221d9c1751c77a2f0faf3bb0b410",
+      "bytes": 242225,
+      "schemaVersion": "collider-proxy-v1"
+    },
+    "panoramaGate": {
+      "pass": true,
+      "checks": 33,
+      "failed": 0
+    },
+    "mergeDryRun": "evidence/pano-lod/merge-dry-run.json",
+    "unitPanoramaAfterMerge": "25/25 pass (tests/unit/panoramaRuntime.test.mjs + tests/unit/attractionContract.test.mjs, after pano-batch1 rebaseline)",
+    "mergedBy": "pano-batch1 (task-100): merge-landmark-manifest daimiao + stage-world-v3; world.v3 sha 35eac4ce…"
+  },
+  "decisions": [
+    "Protected (left byte-identical): primitives <=500 tris (162 prims, 57,160 tris) incl. plaques/steles/couplets/lattice/caihua/doors/mural; and textured quad-soup prims (gold, brick_grey, wood_dark, marble, leaves ...) because welding destroys their UV islands.",
+    "Simplified with position-weld + simplify: solid-colour quad soup (paint_teal/paint_blue/ridge_*/skin/robe_*/...) at ratio 0.35.",
+    "Simplified connected textured prims: roof_yellow 0.75, roof_grey 0.70, others 0.55; vegetation bark 0.15 / leaf 0.23 (largest cut: 191,672 -> 30,733 tris).",
+    "Not adopted: gltf-transform quantize (KHR_mesh_quantization) — loads in Babylon and cuts 17.65MB -> 14.32MB, but adds a required extension; skipped to keep the asset toolchain-portable. Not done: texture 4096->2048 (mural_taishan).",
+    "HLOD = 3D vertex-cluster massing (7.3 m cells) from the new LOD0, per-face average material colour, 1 material, 0 textures, 1837 tris. Current landmarkRuntime loads lod0/lod1 only (hlod not wired at runtime; contract/budget complete)."
+  ],
+  "limitations": [
+    "A/B differences concentrate in the golden roof tile micro-pattern (roof_yellow 32,328 -> ~24,000 tris) and foreground foliage; silhhouettes/structures unchanged (foreground IoU >=0.9919).",
+    "HLOD is blocky at close range (7.3 m clusters) and its bbox shrinks vs LOD0 (x -21.5 m, y -4.8 m, z -17.9 m; ground fringe lost) — far-distance massing only.",
+    "Texture budget violation remains: textureMaxDimension 4096 (mural_taishan 4096x256); not addressed here.",
+    "world-src/panorama/landmark-inventory.json state for daimiao remains \"fix\" with old reasons (lod0-over-200k-budget) — inventory not in task-101 write scope; P0 gate still PASS (stateMatch).",
+    "HLOD not loaded by landmarkRuntime; no hlod runtime e2e (HLOD preview screenshots were taken by serving hlod.glb in place of lod0 via Playwright request interception)."
+  ]
+}

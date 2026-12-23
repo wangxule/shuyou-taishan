@@ -1,0 +1,2917 @@
+{
+  "schemaVersion": "panorama-p1-batch1-audit-1",
+  "generatedAt": "2026-12-20T05:32:58.009Z",
+  "generator": "scripts/landmark-import-batch1.mjs",
+  "stations": [
+    {
+      "schemaVersion": "panorama-p1-batch1-station-audit-1",
+      "stationId": "daizongfang",
+      "generatedAt": "2026-12-20T05:32:58.009Z",
+      "anchor": {
+        "x": -0.79,
+        "y": 164,
+        "z": -619.26,
+        "yawDeg": 0,
+        "elevationM": 164,
+        "source": "inventory:anchor(=legacy-manifest-anchor)"
+      },
+      "anchorInv": {
+        "x": -0.79,
+        "z": -619.26,
+        "baseElevationM": 164,
+        "yawDeg": 0
+      },
+      "stationAnchor": {
+        "s": 698.780328,
+        "x": -12.5,
+        "y": 164.01,
+        "z": -619.865,
+        "elevationM": 164,
+        "yawDeg": 177.049,
+        "tx": 0.051,
+        "tz": -0.999,
+        "fullProfileRowIndex": 667,
+        "fullProfileRowS": 698.274,
+        "distanceToAnchorM": 11.726,
+        "insideWorldBounds": true,
+        "source": "world-src/route-stations.json station.s -> public/data/generated/full-profile.json (interpolated)",
+        "routeStationXZ": [
+          -12.5,
+          -619.87
+        ],
+        "routeStationSnapDistM": 11.7,
+        "routeStationXZAgreementM": 0.005,
+        "routeStationNote": "无 candidate 改线，当前 full-profile 与中心线重合（offsetCurrentM 0.00 m，offsetAtSM 0.01 m）；snap 11.7 m。旧 route_km 0.621 按总量等比放大为 769.2 m，与 source-s 差 +101.7 m，不能当 s。"
+      },
+      "routeStation": {
+        "id": "daizongfang",
+        "order": 2,
+        "name": "岱宗坊",
+        "englishName": "Daizong Archway",
+        "aliases": [
+          "daizongfang",
+          "Daizong Archway"
+        ],
+        "chapter": "山麓",
+        "type": "坊门",
+        "s": 698.780328,
+        "source": "data/v2/geo/hongmen-centerline.json#stops[1].distM",
+        "confidence": "high",
+        "notes": "无 candidate 改线，当前 full-profile 与中心线重合（offsetCurrentM 0.00 m，offsetAtSM 0.01 m）；snap 11.7 m。旧 route_km 0.621 按总量等比放大为 769.2 m，与 source-s 差 +101.7 m，不能当 s。",
+        "routeKm": 0.621,
+        "lat": 36.20025,
+        "lon": 117.124528,
+        "altitudeM": 164,
+        "x": -12.5,
+        "z": -619.87,
+        "snapDistM": 11.7,
+        "sNearestCurrent": 698.8,
+        "offsetCurrentM": 0,
+        "offsetAtSM": 0.01,
+        "currentArcAtS": 698.780328,
+        "candidateRanges": [],
+        "portalIds": [],
+        "sourceS": 667.5
+      },
+      "placementStop": {
+        "anchor": {
+          "x": -0.79,
+          "z": -619.26,
+          "baseElevationM": 164,
+          "yawDeg": 0
+        },
+        "footprintM": [
+          36.89,
+          46
+        ],
+        "ownerZones": [
+          "daizongfang"
+        ],
+        "geometry": {
+          "keepCount": 11,
+          "drop": [],
+          "clip": []
+        }
+      },
+      "legacyManifestStop": {
+        "aliasOf": null,
+        "ownerZone": "daizongfang",
+        "bounds": {
+          "center": [
+            -0.79,
+            169.62,
+            -619.26
+          ],
+          "radiusM": 30.09,
+          "min": [
+            -19.231,
+            163.6,
+            -642.26
+          ],
+          "max": [
+            17.658,
+            175.646,
+            -596.26
+          ]
+        },
+        "cameraCount": 4
+      },
+      "inventoryRec": {
+        "state": "fix",
+        "stateReasons": [
+          "no-reference-photos"
+        ],
+        "licenseStatus": "claimed-not-legally-reviewed",
+        "anchor": {
+          "x": -0.79,
+          "z": -619.26,
+          "baseElevationM": 164,
+          "yawDeg": 0
+        }
+      },
+      "aliasOf": null,
+      "needBake": false,
+      "legacyInputs": [
+        {
+          "role": "sourceGlb",
+          "path": "public/v2/models/landmarks/daizongfang.glb",
+          "bytes": 6020584,
+          "sha256": "eb53702dd4de8b709deb7727e4b71bf0469bd44b532c6b870c5aa5b8680532f3",
+          "mtimeMs": 1797601973091
+        },
+        {
+          "role": "legacyLayout",
+          "path": "public/v2/layout/daizongfang.json",
+          "bytes": 4159,
+          "sha256": "19df847bc5616bcd228f54501ca442bd181500218876347e7777636ca82eab33",
+          "mtimeMs": 1797601973106
+        },
+        {
+          "role": "legacyPlacement",
+          "path": "public/v2/data/world-placement.json",
+          "bytes": 122152,
+          "sha256": "f72df9f4cd4e9fcf85ea9a60dca33ed8474ce39a0cf6399e50d3bc35a08fbb8b",
+          "mtimeMs": 1797639532127
+        },
+        {
+          "role": "legacyManifest",
+          "path": "public/v2/world/manifest.json",
+          "bytes": 145170,
+          "sha256": "24f736c363814ff75f732535b530043f57dd2e83b446aefc3dd0def1f88747f3",
+          "mtimeMs": 1797648674390
+        },
+        {
+          "role": "legacyLod0",
+          "path": "public/v2/world/daizongfang.lod0.glb",
+          "bytes": 6022976,
+          "sha256": "cc5a71c19531c3aec3ea4e4fece038864acd8816fa5cc291201ca4a81cf25b0b",
+          "mtimeMs": 1797648668965
+        },
+        {
+          "role": "legacyLod1",
+          "path": "public/v2/world/daizongfang.lod1.glb",
+          "bytes": 447272,
+          "sha256": "96e29ac02dbcd6abe1e662ce69bbd54b679e0b2626dafbd4e46cc2ec5b65d604",
+          "mtimeMs": 1797648669024
+        }
+      ],
+      "legacyInputByRole": {
+        "sourceGlb": {
+          "role": "sourceGlb",
+          "path": "public/v2/models/landmarks/daizongfang.glb",
+          "bytes": 6020584,
+          "sha256": "eb53702dd4de8b709deb7727e4b71bf0469bd44b532c6b870c5aa5b8680532f3",
+          "mtimeMs": 1797601973091
+        },
+        "legacyLayout": {
+          "role": "legacyLayout",
+          "path": "public/v2/layout/daizongfang.json",
+          "bytes": 4159,
+          "sha256": "19df847bc5616bcd228f54501ca442bd181500218876347e7777636ca82eab33",
+          "mtimeMs": 1797601973106
+        },
+        "legacyPlacement": {
+          "role": "legacyPlacement",
+          "path": "public/v2/data/world-placement.json",
+          "bytes": 122152,
+          "sha256": "f72df9f4cd4e9fcf85ea9a60dca33ed8474ce39a0cf6399e50d3bc35a08fbb8b",
+          "mtimeMs": 1797639532127
+        },
+        "legacyManifest": {
+          "role": "legacyManifest",
+          "path": "public/v2/world/manifest.json",
+          "bytes": 145170,
+          "sha256": "24f736c363814ff75f732535b530043f57dd2e83b446aefc3dd0def1f88747f3",
+          "mtimeMs": 1797648674390
+        },
+        "legacyLod0": {
+          "role": "legacyLod0",
+          "path": "public/v2/world/daizongfang.lod0.glb",
+          "bytes": 6022976,
+          "sha256": "cc5a71c19531c3aec3ea4e4fece038864acd8816fa5cc291201ca4a81cf25b0b",
+          "mtimeMs": 1797648668965
+        },
+        "legacyLod1": {
+          "role": "legacyLod1",
+          "path": "public/v2/world/daizongfang.lod1.glb",
+          "bytes": 447272,
+          "sha256": "96e29ac02dbcd6abe1e662ce69bbd54b679e0b2626dafbd4e46cc2ec5b65d604",
+          "mtimeMs": 1797648669024
+        }
+      },
+      "sourceMeasure": {
+        "tris": 29818,
+        "verts": 51473,
+        "meshes": 11,
+        "prims": 26,
+        "bbox": {
+          "min": [
+            -18.441,
+            -0.4,
+            -23
+          ],
+          "max": [
+            18.448,
+            11.646,
+            23
+          ]
+        }
+      },
+      "srcWorldFromLocal": {
+        "min": [
+          -19.231,
+          163.6,
+          -642.26
+        ],
+        "max": [
+          17.658,
+          175.646,
+          -596.26
+        ]
+      },
+      "lod0Measure": {
+        "tris": 29818,
+        "verts": 51473,
+        "meshes": 11,
+        "prims": 26,
+        "bbox": {
+          "min": [
+            -19.231,
+            163.6,
+            -642.26
+          ],
+          "max": [
+            17.658,
+            175.646,
+            -596.26
+          ]
+        }
+      },
+      "lod1Measure": {
+        "tris": 5474,
+        "verts": 10558,
+        "meshes": 1,
+        "prims": 1,
+        "bbox": {
+          "min": [
+            -7.005,
+            164,
+            -629.485
+          ],
+          "max": [
+            5.425,
+            172.9,
+            -608.56
+          ]
+        }
+      },
+      "cameras": [
+        {
+          "id": "hero",
+          "name": "岱宗坊·南面全景",
+          "position": [
+            6.01,
+            168.2,
+            -601.66
+          ],
+          "lookAt": [
+            -0.79,
+            167.4,
+            -619.26
+          ],
+          "fovDeg": 46
+        },
+        {
+          "id": "detail",
+          "name": "岱宗坊·『岱宗坊』额板与斗拱",
+          "position": [
+            0.41,
+            169.3,
+            -612.86
+          ],
+          "lookAt": [
+            -0.79,
+            169.1,
+            -619.26
+          ],
+          "fovDeg": 40
+        },
+        {
+          "id": "aerial",
+          "name": "岱宗坊·西南俯瞰",
+          "position": [
+            14.21,
+            176,
+            -603.76
+          ],
+          "lookAt": [
+            -0.79,
+            166.8,
+            -619.26
+          ],
+          "fovDeg": 46
+        },
+        {
+          "id": "north",
+          "name": "岱宗坊·北面",
+          "position": [
+            -6.99,
+            168.4,
+            -635.76
+          ],
+          "lookAt": [
+            -0.79,
+            167.6,
+            -619.26
+          ],
+          "fovDeg": 46
+        }
+      ],
+      "camMatched": 4,
+      "camTested": 4,
+      "camMaxErr": 0,
+      "heroView": {
+        "id": "hero",
+        "role": "hero",
+        "name": "岱宗坊·南面全景",
+        "position": [
+          6.01,
+          168.2,
+          -601.66
+        ],
+        "lookAt": [
+          -0.79,
+          167.4,
+          -619.26
+        ],
+        "fovDeg": 46,
+        "source": "legacy layout.cameras[hero] via anchor+yaw"
+      },
+      "arrivalView": {
+        "id": "arrival",
+        "role": "arrival",
+        "name": "到站视角 · 岱宗坊·西南俯瞰（精选旧站机位；站点点位眼高被挡）",
+        "position": [
+          14.21,
+          176,
+          -603.76
+        ],
+        "lookAt": [
+          -0.79,
+          166.8,
+          -619.26
+        ],
+        "fovDeg": 46,
+        "source": "curated legacy layout.cameras[aerial] via anchor+yaw (P1 batch1 arrival; station-derived eye rejected)",
+        "derivation": {
+          "arrivalCameraId": "aerial",
+          "stationDerivedEye": {
+            "s": 698.780328,
+            "x": -12.5,
+            "y": 165.66,
+            "z": -619.86,
+            "lookAt": [
+              -0.79,
+              167.4,
+              -619.26
+            ],
+            "fovDeg": 55,
+            "eyeHeightM": 1.65
+          },
+          "reason": "stationAnchor eye (s=698.78) sits behind the west arch column -> view blocked by the pillar in e2e screenshot"
+        }
+      },
+      "arrivalSourceId": "aerial",
+      "arrivalReason": "stationAnchor eye (s=698.78) sits behind the west arch column -> view blocked by the pillar in e2e screenshot",
+      "legacyViews": [
+        {
+          "id": "hero",
+          "name": "岱宗坊·南面全景",
+          "position": [
+            6.01,
+            168.2,
+            -601.66
+          ],
+          "lookAt": [
+            -0.79,
+            167.4,
+            -619.26
+          ],
+          "fovDeg": 46,
+          "source": "legacy layout.cameras via anchor+yaw"
+        },
+        {
+          "id": "detail",
+          "name": "岱宗坊·『岱宗坊』额板与斗拱",
+          "position": [
+            0.41,
+            169.3,
+            -612.86
+          ],
+          "lookAt": [
+            -0.79,
+            169.1,
+            -619.26
+          ],
+          "fovDeg": 40,
+          "source": "legacy layout.cameras via anchor+yaw"
+        },
+        {
+          "id": "aerial",
+          "name": "岱宗坊·西南俯瞰",
+          "position": [
+            14.21,
+            176,
+            -603.76
+          ],
+          "lookAt": [
+            -0.79,
+            166.8,
+            -619.26
+          ],
+          "fovDeg": 46,
+          "source": "legacy layout.cameras via anchor+yaw"
+        },
+        {
+          "id": "north",
+          "name": "岱宗坊·北面",
+          "position": [
+            -6.99,
+            168.4,
+            -635.76
+          ],
+          "lookAt": [
+            -0.79,
+            167.6,
+            -619.26
+          ],
+          "fovDeg": 46,
+          "source": "legacy layout.cameras via anchor+yaw"
+        }
+      ],
+      "tourExtraViewIds": [
+        "detail",
+        "north"
+      ],
+      "suggestedViewIds": [
+        "arrival",
+        "hero",
+        "detail",
+        "north"
+      ],
+      "navigation": {
+        "stationId": "daizongfang",
+        "routeId": "full",
+        "s": 698.780328,
+        "entry": [
+          -12.5,
+          164.01,
+          -619.865
+        ],
+        "entryNodeId": 2002,
+        "entryNodeS": 698.274,
+        "entryNodeDistanceM": 0.506
+      },
+      "gameplayIds": {
+        "stampId": "stamp.d.daizongfang",
+        "stopId": "int.d.daizongfang.stop",
+        "storyId": "codex.d.station.daizongfang",
+        "sealInteractionId": "int.d.daizongfang.seal",
+        "stopDialogueId": "dlg.d.daizongfang.stop",
+        "regionId": "region.d.daizongfang",
+        "stageId": "stage.dmain.daizongfang",
+        "questId": "dmain.ch1.shanlu",
+        "dialogueIds": [
+          "dlg.d.daizongfang.stop"
+        ],
+        "designLevel": true
+      },
+      "gameplayResolved": {
+        "stampId": true,
+        "stopId": true,
+        "storyId": true,
+        "sealId": true,
+        "stopDialogueId": true,
+        "talkId": null,
+        "regionId": true,
+        "stageId": true,
+        "questId": "dmain.ch1.shanlu"
+      },
+      "placeholderPrior": {
+        "note": "legacy priors only: NOT measured bounds/views. P1+ replaces bounds/views with GLB-measured values.",
+        "anchorMatchesPlacement": true,
+        "placementAnchor": {
+          "x": -0.79,
+          "z": -619.26,
+          "baseElevationM": 164,
+          "yawDeg": 0
+        },
+        "boundsPrior": {
+          "min": [
+            -19.231,
+            163.6,
+            -642.26
+          ],
+          "max": [
+            17.658,
+            175.646,
+            -596.26
+          ],
+          "center": [
+            -0.79,
+            169.62,
+            -619.26
+          ],
+          "radiusM": 30.09
+        },
+        "footprintM": [
+          36.89,
+          46
+        ],
+        "terrainPolicy": "global",
+        "ownerZone": "daizongfang",
+        "aliasOf": null,
+        "legacyLod0": {
+          "path": "v2/world/daizongfang.lod0.glb",
+          "triangles": 29818,
+          "bytes": 6022976
+        },
+        "legacyLod1": {
+          "path": "v2/world/daizongfang.lod1.glb",
+          "triangles": 5474,
+          "bytes": 447272
+        },
+        "legacyViewCount": 4,
+        "legacyHero": {
+          "id": "hero",
+          "name": "岱宗坊·南面全景",
+          "position": [
+            6.01,
+            168.2,
+            -601.66
+          ],
+          "target": [
+            -0.79,
+            167.4,
+            -619.26
+          ],
+          "fov": 46
+        }
+      },
+      "layoutMeta": {
+        "originNote": "原点=岱宗坊中门中心（石台基顶面）；+X 东、+Y 上、+Z 南；台基顶 0.45 m，y=0 为坊前红门路路面。",
+        "dimensionsM": {
+          "x": 36.89,
+          "y": 12.05,
+          "z": 46
+        },
+        "bbox": {
+          "min": [
+            -18.441,
+            -0.4,
+            -23
+          ],
+          "max": [
+            18.448,
+            11.646,
+            23
+          ]
+        },
+        "references": 0
+      },
+      "transformErr": 0,
+      "baked": null,
+      "outputs": {
+        "source": {
+          "path": "world-src/landmarks/daizongfang/source.glb",
+          "bytes": 6020584,
+          "sha256": "eb53702dd4de8b709deb7727e4b71bf0469bd44b532c6b870c5aa5b8680532f3",
+          "mtimeMs": 1797601973091
+        },
+        "lod0": {
+          "path": "public/data/landmarks/daizongfang/lod0.glb",
+          "bytes": 6022976,
+          "sha256": "cc5a71c19531c3aec3ea4e4fece038864acd8816fa5cc291201ca4a81cf25b0b",
+          "mtimeMs": 1797648668965
+        },
+        "lod1": {
+          "path": "public/data/landmarks/daizongfang/lod1.glb",
+          "bytes": 447272,
+          "sha256": "96e29ac02dbcd6abe1e662ce69bbd54b679e0b2626dafbd4e46cc2ec5b65d604",
+          "mtimeMs": 1797648669024
+        }
+      },
+      "checks": [
+        {
+          "id": "legacy.source.exists",
+          "pass": true,
+          "detail": "6020584 B"
+        },
+        {
+          "id": "anchor.inventoryMatch",
+          "pass": true,
+          "detail": "{\"x\":-0.79,\"y\":164,\"z\":-619.26,\"yawDeg\":0,\"elevationM\":164,\"source\":\"inventory:anchor(=legacy-manifest-anchor)\"}"
+        },
+        {
+          "id": "anchor.y==elevationM",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "stationAnchor.elevationM==altitudeM",
+          "pass": true,
+          "detail": "164 != 164"
+        },
+        {
+          "id": "stationAnchor.insideWorldBounds",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "transform.sourceToLod0.err",
+          "pass": true,
+          "detail": "max err 0.000e+0 m"
+        },
+        {
+          "id": "cameras.legacyManifestMatch",
+          "pass": true,
+          "detail": "4/4 max err 0"
+        },
+        {
+          "id": "views.arrivalHeroPresent",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "views.arrivalIsCuratedCamera",
+          "pass": true,
+          "detail": "aerial -> [14.21,176,-603.76]"
+        },
+        {
+          "id": "views.tourExtrasResolve",
+          "pass": true,
+          "detail": "[\"detail\",\"north\"]"
+        },
+        {
+          "id": "gameplay.idsResolve",
+          "pass": true,
+          "detail": "{\"stampId\":true,\"stopId\":true,\"storyId\":true,\"sealId\":true,\"stopDialogueId\":true,\"talkId\":null,\"regionId\":true,\"stageId\":true,\"questId\":\"dmain.ch1.shanlu\"}"
+        },
+        {
+          "id": "navigation.present",
+          "pass": true,
+          "detail": "node 2002 dist 0.506"
+        },
+        {
+          "id": "lod1.bboxWithinLod0",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "status.derivedPartial",
+          "pass": true,
+          "detail": ""
+        }
+      ],
+      "ok": true
+    },
+    {
+      "schemaVersion": "panorama-p1-batch1-station-audit-1",
+      "stationId": "guandimiao",
+      "generatedAt": "2026-12-20T05:32:58.009Z",
+      "anchor": {
+        "x": -211.82,
+        "y": 229,
+        "z": -1571,
+        "yawDeg": 0,
+        "elevationM": 229,
+        "source": "inventory:anchor(=legacy-manifest-anchor)"
+      },
+      "anchorInv": {
+        "x": -211.82,
+        "z": -1571,
+        "baseElevationM": 229,
+        "yawDeg": 0
+      },
+      "stationAnchor": {
+        "s": 1682.937845,
+        "x": -200.708,
+        "y": 228.996,
+        "z": -1569.144,
+        "elevationM": 229,
+        "yawDeg": 170.5,
+        "tx": 0.165,
+        "tz": -0.986,
+        "fullProfileRowIndex": 1652,
+        "fullProfileRowS": 1682.335,
+        "distanceToAnchorM": 11.266,
+        "insideWorldBounds": true,
+        "source": "world-src/route-stations.json station.s -> public/data/generated/full-profile.json (interpolated)",
+        "routeStationXZ": [
+          -200.71,
+          -1569.14
+        ],
+        "routeStationSnapDistM": 11.3,
+        "routeStationXZAgreementM": 0.004,
+        "routeStationNote": "无 candidate 改线，offsetCurrentM 0.00 m。sourceS=1652.6 与 street route sMin=1652.6 重合（street 段起点；street 的 s 仍是 source-s 域，arc s=1682.937845 与它不同域）；snap 11.3 m。"
+      },
+      "routeStation": {
+        "id": "guandimiao",
+        "order": 3,
+        "name": "关帝庙",
+        "englishName": "Guandi Temple",
+        "aliases": [
+          "guandimiao",
+          "Guandi Temple"
+        ],
+        "chapter": "山麓",
+        "type": "宫观",
+        "s": 1682.937845,
+        "source": "data/v2/geo/hongmen-centerline.json#stops[2].distM",
+        "confidence": "high",
+        "notes": "无 candidate 改线，offsetCurrentM 0.00 m。sourceS=1652.6 与 street route sMin=1652.6 重合（street 段起点；street 的 s 仍是 source-s 域，arc s=1682.937845 与它不同域）；snap 11.3 m。",
+        "routeKm": 1.598,
+        "lat": 36.208833,
+        "lon": 117.122194,
+        "altitudeM": 229,
+        "x": -200.71,
+        "z": -1569.14,
+        "snapDistM": 11.3,
+        "sNearestCurrent": 1682.9,
+        "offsetCurrentM": 0,
+        "offsetAtSM": 0,
+        "currentArcAtS": 1682.937845,
+        "candidateRanges": [],
+        "portalIds": [],
+        "sourceS": 1652.6
+      },
+      "placementStop": {
+        "anchor": {
+          "x": -211.82,
+          "z": -1571,
+          "baseElevationM": 229,
+          "yawDeg": 0
+        },
+        "footprintM": [
+          47.03,
+          57.89
+        ],
+        "ownerZones": [
+          "guandimiao"
+        ],
+        "geometry": {
+          "keepCount": 37,
+          "drop": [],
+          "clip": []
+        }
+      },
+      "legacyManifestStop": {
+        "aliasOf": null,
+        "ownerZone": "guandimiao",
+        "bounds": {
+          "center": [
+            -217.33,
+            235.26,
+            -1572.95
+          ],
+          "radiusM": 37.88,
+          "min": [
+            -240.845,
+            228.6,
+            -1601.89
+          ],
+          "max": [
+            -193.82,
+            241.923,
+            -1544
+          ]
+        },
+        "cameraCount": 5
+      },
+      "inventoryRec": {
+        "state": "ready",
+        "stateReasons": [],
+        "licenseStatus": "claimed-not-legally-reviewed",
+        "anchor": {
+          "x": -211.82,
+          "z": -1571,
+          "baseElevationM": 229,
+          "yawDeg": 0
+        }
+      },
+      "aliasOf": null,
+      "needBake": false,
+      "legacyInputs": [
+        {
+          "role": "sourceGlb",
+          "path": "public/v2/models/landmarks/guandimiao.glb",
+          "bytes": 13809196,
+          "sha256": "f2ce6b29e3553688f5ab1816b683138d74d4acf5295690013f3dd7ce778a9302",
+          "mtimeMs": 1797601973115
+        },
+        {
+          "role": "legacyLayout",
+          "path": "public/v2/layout/guandimiao.json",
+          "bytes": 5170,
+          "sha256": "09b48a7416dd0337f02dc396681027f6e17dc8fcef68ec2a4545d5995e78abf9",
+          "mtimeMs": 1797601973138
+        },
+        {
+          "role": "legacyPlacement",
+          "path": "public/v2/data/world-placement.json",
+          "bytes": 122152,
+          "sha256": "f72df9f4cd4e9fcf85ea9a60dca33ed8474ce39a0cf6399e50d3bc35a08fbb8b",
+          "mtimeMs": 1797639532127
+        },
+        {
+          "role": "legacyManifest",
+          "path": "public/v2/world/manifest.json",
+          "bytes": 145170,
+          "sha256": "24f736c363814ff75f732535b530043f57dd2e83b446aefc3dd0def1f88747f3",
+          "mtimeMs": 1797648674390
+        },
+        {
+          "role": "legacyLod0",
+          "path": "public/v2/world/guandimiao.lod0.glb",
+          "bytes": 13923464,
+          "sha256": "5aa34a23db4c61feb78bb70ee3f6ca1ce74774b101b0df47c4f7205153c9a970",
+          "mtimeMs": 1797648669153
+        },
+        {
+          "role": "legacyLod1",
+          "path": "public/v2/world/guandimiao.lod1.glb",
+          "bytes": 2261496,
+          "sha256": "4c47655113e770a2d5fdfbbae2abc4a392e555b396bab36da5e1007c5dc1649e",
+          "mtimeMs": 1797648669378
+        }
+      ],
+      "legacyInputByRole": {
+        "sourceGlb": {
+          "role": "sourceGlb",
+          "path": "public/v2/models/landmarks/guandimiao.glb",
+          "bytes": 13809196,
+          "sha256": "f2ce6b29e3553688f5ab1816b683138d74d4acf5295690013f3dd7ce778a9302",
+          "mtimeMs": 1797601973115
+        },
+        "legacyLayout": {
+          "role": "legacyLayout",
+          "path": "public/v2/layout/guandimiao.json",
+          "bytes": 5170,
+          "sha256": "09b48a7416dd0337f02dc396681027f6e17dc8fcef68ec2a4545d5995e78abf9",
+          "mtimeMs": 1797601973138
+        },
+        "legacyPlacement": {
+          "role": "legacyPlacement",
+          "path": "public/v2/data/world-placement.json",
+          "bytes": 122152,
+          "sha256": "f72df9f4cd4e9fcf85ea9a60dca33ed8474ce39a0cf6399e50d3bc35a08fbb8b",
+          "mtimeMs": 1797639532127
+        },
+        "legacyManifest": {
+          "role": "legacyManifest",
+          "path": "public/v2/world/manifest.json",
+          "bytes": 145170,
+          "sha256": "24f736c363814ff75f732535b530043f57dd2e83b446aefc3dd0def1f88747f3",
+          "mtimeMs": 1797648674390
+        },
+        "legacyLod0": {
+          "role": "legacyLod0",
+          "path": "public/v2/world/guandimiao.lod0.glb",
+          "bytes": 13923464,
+          "sha256": "5aa34a23db4c61feb78bb70ee3f6ca1ce74774b101b0df47c4f7205153c9a970",
+          "mtimeMs": 1797648669153
+        },
+        "legacyLod1": {
+          "role": "legacyLod1",
+          "path": "public/v2/world/guandimiao.lod1.glb",
+          "bytes": 2261496,
+          "sha256": "4c47655113e770a2d5fdfbbae2abc4a392e555b396bab36da5e1007c5dc1649e",
+          "mtimeMs": 1797648669378
+        }
+      },
+      "sourceMeasure": {
+        "tris": 117954,
+        "verts": 223077,
+        "meshes": 37,
+        "prims": 146,
+        "bbox": {
+          "min": [
+            -29.025,
+            -0.4,
+            -30.89
+          ],
+          "max": [
+            18,
+            12.923,
+            27
+          ]
+        }
+      },
+      "srcWorldFromLocal": {
+        "min": [
+          -240.845,
+          228.6,
+          -1601.89
+        ],
+        "max": [
+          -193.82,
+          241.923,
+          -1544
+        ]
+      },
+      "lod0Measure": {
+        "tris": 117954,
+        "verts": 223077,
+        "meshes": 37,
+        "prims": 146,
+        "bbox": {
+          "min": [
+            -240.845,
+            228.6,
+            -1601.89
+          ],
+          "max": [
+            -193.82,
+            241.923,
+            -1544
+          ]
+        }
+      },
+      "lod1Measure": {
+        "tris": 27136,
+        "verts": 53732,
+        "meshes": 1,
+        "prims": 1,
+        "bbox": {
+          "min": [
+            -240.71,
+            228.85,
+            -1601.89
+          ],
+          "max": [
+            -197.13,
+            239.44,
+            -1550.46
+          ]
+        }
+      },
+      "cameras": [
+        {
+          "id": "hero",
+          "name": "关帝庙·山门与露台（南望北）",
+          "position": [
+            -210.22,
+            234,
+            -1551.4
+          ],
+          "lookAt": [
+            -211.82,
+            233.6,
+            -1558.2
+          ],
+          "fovDeg": 66
+        },
+        {
+          "id": "gate",
+          "name": "山门·『關帝廟』匾与戏台",
+          "position": [
+            -216.42,
+            234,
+            -1552.8
+          ],
+          "lookAt": [
+            -211.82,
+            233.4,
+            -1558.2
+          ],
+          "fovDeg": 58
+        },
+        {
+          "id": "detail",
+          "name": "影壁·『神威巨鎮』",
+          "position": [
+            -211.02,
+            232.2,
+            -1544.4
+          ],
+          "lookAt": [
+            -211.82,
+            231.8,
+            -1550.8
+          ],
+          "fovDeg": 42
+        },
+        {
+          "id": "courtyard",
+          "name": "正殿·五脊硬山（越拜棚俯瞰）",
+          "position": [
+            -208.82,
+            237.6,
+            -1575.5
+          ],
+          "lookAt": [
+            -211.82,
+            233.8,
+            -1586.6
+          ],
+          "fovDeg": 52
+        },
+        {
+          "id": "aerial",
+          "name": "关帝庙·西南俯瞰",
+          "position": [
+            -189.82,
+            247,
+            -1546
+          ],
+          "lookAt": [
+            -211.82,
+            232,
+            -1576
+          ],
+          "fovDeg": 50
+        }
+      ],
+      "camMatched": 5,
+      "camTested": 5,
+      "camMaxErr": 0,
+      "heroView": {
+        "id": "hero",
+        "role": "hero",
+        "name": "关帝庙·山门与露台（南望北）",
+        "position": [
+          -210.22,
+          234,
+          -1551.4
+        ],
+        "lookAt": [
+          -211.82,
+          233.6,
+          -1558.2
+        ],
+        "fovDeg": 66,
+        "source": "legacy layout.cameras[hero] via anchor+yaw"
+      },
+      "arrivalView": {
+        "id": "arrival",
+        "role": "arrival",
+        "name": "到站视角 · 关帝庙·西南俯瞰（精选旧站机位；站点点位眼高被挡）",
+        "position": [
+          -189.82,
+          247,
+          -1546
+        ],
+        "lookAt": [
+          -211.82,
+          232,
+          -1576
+        ],
+        "fovDeg": 50,
+        "source": "curated legacy layout.cameras[aerial] via anchor+yaw (P1 batch1 arrival; station-derived eye rejected)",
+        "derivation": {
+          "arrivalCameraId": "aerial",
+          "stationDerivedEye": {
+            "s": 1682.937845,
+            "x": -200.71,
+            "y": 230.65,
+            "z": -1569.14,
+            "lookAt": [
+              -211.82,
+              233.6,
+              -1558.2
+            ],
+            "fovDeg": 55,
+            "eyeHeightM": 1.65
+          },
+          "reason": "stationAnchor eye (s=1682.94) is beside the east red wall -> view blocked by wall in e2e screenshot"
+        }
+      },
+      "arrivalSourceId": "aerial",
+      "arrivalReason": "stationAnchor eye (s=1682.94) is beside the east red wall -> view blocked by wall in e2e screenshot",
+      "legacyViews": [
+        {
+          "id": "hero",
+          "name": "关帝庙·山门与露台（南望北）",
+          "position": [
+            -210.22,
+            234,
+            -1551.4
+          ],
+          "lookAt": [
+            -211.82,
+            233.6,
+            -1558.2
+          ],
+          "fovDeg": 66,
+          "source": "legacy layout.cameras via anchor+yaw"
+        },
+        {
+          "id": "gate",
+          "name": "山门·『關帝廟』匾与戏台",
+          "position": [
+            -216.42,
+            234,
+            -1552.8
+          ],
+          "lookAt": [
+            -211.82,
+            233.4,
+            -1558.2
+          ],
+          "fovDeg": 58,
+          "source": "legacy layout.cameras via anchor+yaw"
+        },
+        {
+          "id": "detail",
+          "name": "影壁·『神威巨鎮』",
+          "position": [
+            -211.02,
+            232.2,
+            -1544.4
+          ],
+          "lookAt": [
+            -211.82,
+            231.8,
+            -1550.8
+          ],
+          "fovDeg": 42,
+          "source": "legacy layout.cameras via anchor+yaw"
+        },
+        {
+          "id": "courtyard",
+          "name": "正殿·五脊硬山（越拜棚俯瞰）",
+          "position": [
+            -208.82,
+            237.6,
+            -1575.5
+          ],
+          "lookAt": [
+            -211.82,
+            233.8,
+            -1586.6
+          ],
+          "fovDeg": 52,
+          "source": "legacy layout.cameras via anchor+yaw"
+        },
+        {
+          "id": "aerial",
+          "name": "关帝庙·西南俯瞰",
+          "position": [
+            -189.82,
+            247,
+            -1546
+          ],
+          "lookAt": [
+            -211.82,
+            232,
+            -1576
+          ],
+          "fovDeg": 50,
+          "source": "legacy layout.cameras via anchor+yaw"
+        }
+      ],
+      "tourExtraViewIds": [
+        "gate",
+        "detail",
+        "courtyard"
+      ],
+      "suggestedViewIds": [
+        "arrival",
+        "hero",
+        "gate",
+        "detail",
+        "courtyard"
+      ],
+      "navigation": {
+        "stationId": "guandimiao",
+        "routeId": "full",
+        "s": 1682.937845,
+        "entry": [
+          -200.708,
+          228.996,
+          -1569.144
+        ],
+        "entryNodeId": 4960,
+        "entryNodeS": 1683.34,
+        "entryNodeDistanceM": 0.406
+      },
+      "gameplayIds": {
+        "stampId": "stamp.d.guandimiao",
+        "stopId": "int.d.guandimiao.stop",
+        "storyId": "codex.d.station.guandimiao",
+        "sealInteractionId": "int.d.guandimiao.seal",
+        "stopDialogueId": "dlg.d.guandimiao.stop",
+        "regionId": "region.d.guandimiao",
+        "stageId": "stage.dmain.guandimiao",
+        "questId": "dmain.ch1.shanlu",
+        "dialogueIds": [
+          "dlg.d.guandimiao.stop"
+        ],
+        "designLevel": true
+      },
+      "gameplayResolved": {
+        "stampId": true,
+        "stopId": true,
+        "storyId": true,
+        "sealId": true,
+        "stopDialogueId": true,
+        "talkId": null,
+        "regionId": true,
+        "stageId": true,
+        "questId": "dmain.ch1.shanlu"
+      },
+      "placeholderPrior": {
+        "note": "legacy priors only: NOT measured bounds/views. P1+ replaces bounds/views with GLB-measured values.",
+        "anchorMatchesPlacement": true,
+        "placementAnchor": {
+          "x": -211.82,
+          "z": -1571,
+          "baseElevationM": 229,
+          "yawDeg": 0
+        },
+        "boundsPrior": {
+          "min": [
+            -240.845,
+            228.6,
+            -1601.89
+          ],
+          "max": [
+            -193.82,
+            241.923,
+            -1544
+          ],
+          "center": [
+            -217.33,
+            235.26,
+            -1572.95
+          ],
+          "radiusM": 37.88
+        },
+        "footprintM": [
+          47.03,
+          57.89
+        ],
+        "terrainPolicy": "global",
+        "ownerZone": "guandimiao",
+        "aliasOf": null,
+        "legacyLod0": {
+          "path": "v2/world/guandimiao.lod0.glb",
+          "triangles": 117954,
+          "bytes": 13923464
+        },
+        "legacyLod1": {
+          "path": "v2/world/guandimiao.lod1.glb",
+          "triangles": 27136,
+          "bytes": 2261496
+        },
+        "legacyViewCount": 5,
+        "legacyHero": {
+          "id": "hero",
+          "name": "关帝庙·山门与露台（南望北）",
+          "position": [
+            -210.22,
+            234,
+            -1551.4
+          ],
+          "target": [
+            -211.82,
+            233.6,
+            -1558.2
+          ],
+          "fov": 66
+        }
+      },
+      "layoutMeta": {
+        "originNote": "原点=关帝庙前院中轴铺地（拜棚前，y=0 场地地面）；+X 东、+Y 上、+Z 南（山门/影壁在南，正殿/后院在北）。",
+        "dimensionsM": {
+          "x": 47.03,
+          "y": 13.32,
+          "z": 57.89
+        },
+        "bbox": {
+          "min": [
+            -29.025,
+            -0.4,
+            -30.89
+          ],
+          "max": [
+            18,
+            12.923,
+            27
+          ]
+        },
+        "references": 2
+      },
+      "transformErr": 0,
+      "baked": null,
+      "outputs": {
+        "source": {
+          "path": "world-src/landmarks/guandimiao/source.glb",
+          "bytes": 13809196,
+          "sha256": "f2ce6b29e3553688f5ab1816b683138d74d4acf5295690013f3dd7ce778a9302",
+          "mtimeMs": 1797601973115
+        },
+        "lod0": {
+          "path": "public/data/landmarks/guandimiao/lod0.glb",
+          "bytes": 13923464,
+          "sha256": "5aa34a23db4c61feb78bb70ee3f6ca1ce74774b101b0df47c4f7205153c9a970",
+          "mtimeMs": 1797648669153
+        },
+        "lod1": {
+          "path": "public/data/landmarks/guandimiao/lod1.glb",
+          "bytes": 2261496,
+          "sha256": "4c47655113e770a2d5fdfbbae2abc4a392e555b396bab36da5e1007c5dc1649e",
+          "mtimeMs": 1797648669378
+        }
+      },
+      "checks": [
+        {
+          "id": "legacy.source.exists",
+          "pass": true,
+          "detail": "13809196 B"
+        },
+        {
+          "id": "anchor.inventoryMatch",
+          "pass": true,
+          "detail": "{\"x\":-211.82,\"y\":229,\"z\":-1571,\"yawDeg\":0,\"elevationM\":229,\"source\":\"inventory:anchor(=legacy-manifest-anchor)\"}"
+        },
+        {
+          "id": "anchor.y==elevationM",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "stationAnchor.elevationM==altitudeM",
+          "pass": true,
+          "detail": "229 != 229"
+        },
+        {
+          "id": "stationAnchor.insideWorldBounds",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "transform.sourceToLod0.err",
+          "pass": true,
+          "detail": "max err 0.000e+0 m"
+        },
+        {
+          "id": "cameras.legacyManifestMatch",
+          "pass": true,
+          "detail": "5/5 max err 0"
+        },
+        {
+          "id": "views.arrivalHeroPresent",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "views.arrivalIsCuratedCamera",
+          "pass": true,
+          "detail": "aerial -> [-189.82,247,-1546]"
+        },
+        {
+          "id": "views.tourExtrasResolve",
+          "pass": true,
+          "detail": "[\"gate\",\"detail\",\"courtyard\"]"
+        },
+        {
+          "id": "gameplay.idsResolve",
+          "pass": true,
+          "detail": "{\"stampId\":true,\"stopId\":true,\"storyId\":true,\"sealId\":true,\"stopDialogueId\":true,\"talkId\":null,\"regionId\":true,\"stageId\":true,\"questId\":\"dmain.ch1.shanlu\"}"
+        },
+        {
+          "id": "navigation.present",
+          "pass": true,
+          "detail": "node 4960 dist 0.406"
+        },
+        {
+          "id": "lod1.bboxWithinLod0",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "status.derivedPartial",
+          "pass": true,
+          "detail": ""
+        }
+      ],
+      "ok": true
+    },
+    {
+      "schemaVersion": "panorama-p1-batch1-station-audit-1",
+      "stationId": "yitianmen",
+      "generatedAt": "2026-12-20T05:32:58.009Z",
+      "anchor": {
+        "x": -246.96,
+        "y": 240,
+        "z": -1783.59,
+        "yawDeg": 0,
+        "elevationM": 240,
+        "source": "inventory:anchor(=legacy-manifest-anchor)"
+      },
+      "anchorInv": {
+        "x": -246.96,
+        "z": -1783.59,
+        "baseElevationM": 240,
+        "yawDeg": 0
+      },
+      "stationAnchor": {
+        "s": 1902.472889,
+        "x": -248.54,
+        "y": 240.708,
+        "z": -1778.318,
+        "elevationM": 240,
+        "yawDeg": 220.081,
+        "tx": -0.644,
+        "tz": -0.765,
+        "fullProfileRowIndex": 1881,
+        "fullProfileRowS": 1902.386,
+        "distanceToAnchorM": 5.504,
+        "insideWorldBounds": true,
+        "source": "world-src/route-stations.json station.s -> public/data/generated/full-profile.json (interpolated)",
+        "routeStationXZ": [
+          -245.9,
+          -1781.77
+        ],
+        "routeStationSnapDistM": 2.1,
+        "routeStationXZAgreementM": 4.346,
+        "routeStationNote": "落在 hairpin-chord-candidate union（arc s 1899.26–1915.44；source-s 1873–1916，含 b1-1896-corner-fillet）内；最近当前走廊 s=1903.1（offsetCurrentM 4.27 m），同 s 处 offsetAtSM 4.35 m → medium。名称对应的 3 个坊 portal（一天门坊 1827 / 孔子登临处坊 1844 / 天阶坊 1861，source-s 域）都早于本站 sourceS=1881.2；站点 anchor 在 天阶坊 之后、红门拱洞 1898 之前（M11 计划亦记 yitianmen anchor s=1881.2，source-s 域）。"
+      },
+      "routeStation": {
+        "id": "yitianmen",
+        "order": 4,
+        "name": "一天门·孔子登临处",
+        "englishName": "First Gate · Confucius Landing Place",
+        "aliases": [
+          "yitianmen",
+          "一天门",
+          "孔子登临处",
+          "一天门坊",
+          "孔子登临处坊",
+          "天阶坊",
+          "First Gate · Confucius Landing Place"
+        ],
+        "chapter": "山麓",
+        "type": "坊门",
+        "s": 1902.472889,
+        "source": "data/v2/geo/hongmen-centerline.json#stops[3].distM",
+        "confidence": "medium",
+        "notes": "落在 hairpin-chord-candidate union（arc s 1899.26–1915.44；source-s 1873–1916，含 b1-1896-corner-fillet）内；最近当前走廊 s=1903.1（offsetCurrentM 4.27 m），同 s 处 offsetAtSM 4.35 m → medium。名称对应的 3 个坊 portal（一天门坊 1827 / 孔子登临处坊 1844 / 天阶坊 1861，source-s 域）都早于本站 sourceS=1881.2；站点 anchor 在 天阶坊 之后、红门拱洞 1898 之前（M11 计划亦记 yitianmen anchor s=1881.2，source-s 域）。",
+        "routeKm": 1.814,
+        "lat": 36.21075,
+        "lon": 117.121806,
+        "altitudeM": 240,
+        "x": -245.9,
+        "z": -1781.77,
+        "snapDistM": 2.1,
+        "sNearestCurrent": 1903.1,
+        "offsetCurrentM": 4.27,
+        "offsetAtSM": 4.35,
+        "currentArcAtS": 1902.472889,
+        "candidateRanges": [
+          {
+            "id": "b1-g2-radius-02",
+            "fromS": 1899.262474,
+            "toS": 1915.442166,
+            "ids": [
+              "b1-g2-radius-02",
+              "hairpin-chord-candidate",
+              "b1-1896-corner-fillet",
+              "b1-g2-fillet-t1-f01-c06-1875",
+              "b1-g2-fillet-t1-f02-c06-1915"
+            ],
+            "sourceFromS": 1873,
+            "sourceToS": 1916
+          }
+        ],
+        "portalIds": [
+          "yitianmen-fang",
+          "kongzi-denglinchu-fang",
+          "tianjie-fang"
+        ],
+        "sourceS": 1881.2
+      },
+      "placementStop": {
+        "anchor": {
+          "x": -246.96,
+          "z": -1783.59,
+          "baseElevationM": 240,
+          "yawDeg": 0
+        },
+        "footprintM": [
+          34.81,
+          56.32
+        ],
+        "ownerZones": [
+          "hongmengong"
+        ],
+        "geometry": {
+          "keepCount": 21,
+          "drop": [
+            "Site_Yitianmen_Terrain"
+          ],
+          "clip": []
+        }
+      },
+      "legacyManifestStop": {
+        "aliasOf": "hongmengong",
+        "ownerZone": "hongmengong",
+        "bounds": {
+          "center": [
+            -259.45,
+            246.55,
+            -1736.27
+          ],
+          "radiusM": 28,
+          "min": [
+            -287.45,
+            235.55,
+            -1764.27
+          ],
+          "max": [
+            -231.45,
+            265.55,
+            -1708.27
+          ]
+        },
+        "cameraCount": 1
+      },
+      "inventoryRec": {
+        "state": "fix",
+        "stateReasons": [
+          "alias-no-own-lod"
+        ],
+        "licenseStatus": "claimed-not-legally-reviewed",
+        "anchor": {
+          "x": -246.96,
+          "z": -1783.59,
+          "baseElevationM": 240,
+          "yawDeg": 0
+        }
+      },
+      "aliasOf": "hongmengong",
+      "needBake": true,
+      "legacyInputs": [
+        {
+          "role": "sourceGlb",
+          "path": "public/v2/models/landmarks/yitianmen.glb",
+          "bytes": 7116572,
+          "sha256": "72600a92306f26d62aa4c73408bedc0d050dcd5ea733118325f78abe5d89a15e",
+          "mtimeMs": 1797601973145
+        },
+        {
+          "role": "legacyLayout",
+          "path": "public/v2/layout/yitianmen.json",
+          "bytes": 5317,
+          "sha256": "e4ec6b9c61336992441ae9ccbf36ce06a3cc54d119f538639255bdb60e0ebcf8",
+          "mtimeMs": 1797601973161
+        },
+        {
+          "role": "legacyPlacement",
+          "path": "public/v2/data/world-placement.json",
+          "bytes": 122152,
+          "sha256": "f72df9f4cd4e9fcf85ea9a60dca33ed8474ce39a0cf6399e50d3bc35a08fbb8b",
+          "mtimeMs": 1797639532127
+        },
+        {
+          "role": "legacyManifest",
+          "path": "public/v2/world/manifest.json",
+          "bytes": 145170,
+          "sha256": "24f736c363814ff75f732535b530043f57dd2e83b446aefc3dd0def1f88747f3",
+          "mtimeMs": 1797648674390
+        }
+      ],
+      "legacyInputByRole": {
+        "sourceGlb": {
+          "role": "sourceGlb",
+          "path": "public/v2/models/landmarks/yitianmen.glb",
+          "bytes": 7116572,
+          "sha256": "72600a92306f26d62aa4c73408bedc0d050dcd5ea733118325f78abe5d89a15e",
+          "mtimeMs": 1797601973145
+        },
+        "legacyLayout": {
+          "role": "legacyLayout",
+          "path": "public/v2/layout/yitianmen.json",
+          "bytes": 5317,
+          "sha256": "e4ec6b9c61336992441ae9ccbf36ce06a3cc54d119f538639255bdb60e0ebcf8",
+          "mtimeMs": 1797601973161
+        },
+        "legacyPlacement": {
+          "role": "legacyPlacement",
+          "path": "public/v2/data/world-placement.json",
+          "bytes": 122152,
+          "sha256": "f72df9f4cd4e9fcf85ea9a60dca33ed8474ce39a0cf6399e50d3bc35a08fbb8b",
+          "mtimeMs": 1797639532127
+        },
+        "legacyManifest": {
+          "role": "legacyManifest",
+          "path": "public/v2/world/manifest.json",
+          "bytes": 145170,
+          "sha256": "24f736c363814ff75f732535b530043f57dd2e83b446aefc3dd0def1f88747f3",
+          "mtimeMs": 1797648674390
+        }
+      },
+      "sourceMeasure": {
+        "tris": 32356,
+        "verts": 55557,
+        "meshes": 22,
+        "prims": 46,
+        "bbox": {
+          "min": [
+            -17.399,
+            -2.1,
+            -32.317
+          ],
+          "max": [
+            17.415,
+            11.839,
+            24
+          ]
+        }
+      },
+      "srcWorldFromLocal": {
+        "min": [
+          -264.359,
+          238.23,
+          -1815.907
+        ],
+        "max": [
+          -229.545,
+          251.839,
+          -1763.577
+        ]
+      },
+      "lod0Measure": {
+        "tris": 30100,
+        "verts": 51045,
+        "meshes": 21,
+        "prims": 39,
+        "bbox": {
+          "min": [
+            -264.359,
+            238.23,
+            -1815.906
+          ],
+          "max": [
+            -229.545,
+            251.839,
+            -1763.577
+          ]
+        }
+      },
+      "lod1Measure": {
+        "tris": 730,
+        "verts": 1444,
+        "meshes": 1,
+        "prims": 1,
+        "bbox": {
+          "min": [
+            -253.7,
+            238.23,
+            -1798.39
+          ],
+          "max": [
+            -240.22,
+            248.24,
+            -1771.17
+          ]
+        }
+      },
+      "cameras": [
+        {
+          "id": "hero",
+          "name": "一天门—孔子登临处石坊群（南望北）",
+          "position": [
+            -246.16,
+            241.6,
+            -1766.39
+          ],
+          "lookAt": [
+            -246.96,
+            240,
+            -1782.09
+          ],
+          "fovDeg": 60
+        },
+        {
+          "id": "detail",
+          "name": "孔子登临处坊·『孔子登臨處』额板与柱联",
+          "position": [
+            -245.76,
+            241.6,
+            -1777.79
+          ],
+          "lookAt": [
+            -246.96,
+            241.6,
+            -1783.59
+          ],
+          "fovDeg": 52
+        },
+        {
+          "id": "tianjie",
+          "name": "天阶坊与北段石阶",
+          "position": [
+            -245.96,
+            243.9,
+            -1790.39
+          ],
+          "lookAt": [
+            -246.96,
+            243.4,
+            -1797.79
+          ],
+          "fovDeg": 55
+        },
+        {
+          "id": "aerial",
+          "name": "一天门石坊群·西南俯瞰",
+          "position": [
+            -224.96,
+            258,
+            -1762.59
+          ],
+          "lookAt": [
+            -246.96,
+            240.5,
+            -1785.59
+          ],
+          "fovDeg": 45
+        }
+      ],
+      "camMatched": 0,
+      "camTested": 0,
+      "camMaxErr": 0,
+      "heroView": {
+        "id": "hero",
+        "role": "hero",
+        "name": "一天门—孔子登临处石坊群（南望北）",
+        "position": [
+          -246.16,
+          241.6,
+          -1766.39
+        ],
+        "lookAt": [
+          -246.96,
+          240,
+          -1782.09
+        ],
+        "fovDeg": 60,
+        "source": "legacy layout.cameras[hero] via anchor+yaw"
+      },
+      "arrivalView": {
+        "id": "arrival",
+        "role": "arrival",
+        "name": "到站视角 · 孔子登临处坊·『孔子登臨處』额板与柱联（精选旧站机位；站点点位眼高被挡）",
+        "position": [
+          -245.76,
+          241.6,
+          -1777.79
+        ],
+        "lookAt": [
+          -246.96,
+          241.6,
+          -1783.59
+        ],
+        "fovDeg": 52,
+        "source": "curated legacy layout.cameras[detail] via anchor+yaw (P1 batch1 arrival; station-derived eye rejected)",
+        "derivation": {
+          "arrivalCameraId": "detail",
+          "stationDerivedEye": {
+            "s": 1902.472889,
+            "x": -248.54,
+            "y": 242.36,
+            "z": -1778.32,
+            "lookAt": [
+              -246.96,
+              240,
+              -1782.09
+            ],
+            "fovDeg": 55,
+            "eyeHeightM": 1.65
+          },
+          "reason": "stationAnchor eye (s=1902.47) is above the arch top on the slope -> looks down onto the wall cap, arch out of frame"
+        }
+      },
+      "arrivalSourceId": "detail",
+      "arrivalReason": "stationAnchor eye (s=1902.47) is above the arch top on the slope -> looks down onto the wall cap, arch out of frame",
+      "legacyViews": [
+        {
+          "id": "hero",
+          "name": "一天门—孔子登临处石坊群（南望北）",
+          "position": [
+            -246.16,
+            241.6,
+            -1766.39
+          ],
+          "lookAt": [
+            -246.96,
+            240,
+            -1782.09
+          ],
+          "fovDeg": 60,
+          "source": "legacy layout.cameras via anchor+yaw"
+        },
+        {
+          "id": "detail",
+          "name": "孔子登临处坊·『孔子登臨處』额板与柱联",
+          "position": [
+            -245.76,
+            241.6,
+            -1777.79
+          ],
+          "lookAt": [
+            -246.96,
+            241.6,
+            -1783.59
+          ],
+          "fovDeg": 52,
+          "source": "legacy layout.cameras via anchor+yaw"
+        },
+        {
+          "id": "tianjie",
+          "name": "天阶坊与北段石阶",
+          "position": [
+            -245.96,
+            243.9,
+            -1790.39
+          ],
+          "lookAt": [
+            -246.96,
+            243.4,
+            -1797.79
+          ],
+          "fovDeg": 55,
+          "source": "legacy layout.cameras via anchor+yaw"
+        },
+        {
+          "id": "aerial",
+          "name": "一天门石坊群·西南俯瞰",
+          "position": [
+            -224.96,
+            258,
+            -1762.59
+          ],
+          "lookAt": [
+            -246.96,
+            240.5,
+            -1785.59
+          ],
+          "fovDeg": 45,
+          "source": "legacy layout.cameras via anchor+yaw"
+        }
+      ],
+      "tourExtraViewIds": [
+        "tianjie",
+        "aerial"
+      ],
+      "suggestedViewIds": [
+        "arrival",
+        "hero",
+        "tianjie",
+        "aerial"
+      ],
+      "navigation": {
+        "stationId": "yitianmen",
+        "routeId": "full",
+        "s": 1902.472889,
+        "entry": [
+          -248.54,
+          240.708,
+          -1778.318
+        ],
+        "entryNodeId": 5644,
+        "entryNodeS": 1902.386,
+        "entryNodeDistanceM": 0.087
+      },
+      "gameplayIds": {
+        "stampId": "stamp.d.yitianmen",
+        "stopId": "int.d.yitianmen.stop",
+        "storyId": "codex.d.station.yitianmen",
+        "sealInteractionId": "int.d.yitianmen.seal",
+        "stopDialogueId": "dlg.d.yitianmen.stop",
+        "regionId": "region.d.yitianmen",
+        "stageId": "stage.dmain.yitianmen",
+        "questId": "dmain.ch1.shanlu",
+        "dialogueIds": [
+          "dlg.d.yitianmen.stop"
+        ],
+        "designLevel": true
+      },
+      "gameplayResolved": {
+        "stampId": true,
+        "stopId": true,
+        "storyId": true,
+        "sealId": true,
+        "stopDialogueId": true,
+        "talkId": null,
+        "regionId": true,
+        "stageId": true,
+        "questId": "dmain.ch1.shanlu"
+      },
+      "placeholderPrior": {
+        "note": "legacy priors only: NOT measured bounds/views. P1+ replaces bounds/views with GLB-measured values.",
+        "anchorMatchesPlacement": true,
+        "placementAnchor": {
+          "x": -246.96,
+          "z": -1783.59,
+          "baseElevationM": 240,
+          "yawDeg": 0
+        },
+        "boundsPrior": {
+          "min": [
+            -287.45,
+            235.55,
+            -1764.27
+          ],
+          "max": [
+            -231.45,
+            265.55,
+            -1708.27
+          ],
+          "center": [
+            -259.45,
+            246.55,
+            -1736.27
+          ],
+          "radiusM": 28
+        },
+        "footprintM": [
+          34.81,
+          56.32
+        ],
+        "terrainPolicy": "global",
+        "ownerZone": "hongmengong",
+        "aliasOf": "hongmengong",
+        "legacyLod0": null,
+        "legacyLod1": null,
+        "legacyViewCount": 1,
+        "legacyHero": {
+          "id": "archways",
+          "name": "一天门—孔子登临处石坊群",
+          "position": [
+            -258.65,
+            244.5,
+            -1719.67
+          ],
+          "target": [
+            -259.45,
+            242.3,
+            -1734.97
+          ],
+          "fov": 60
+        }
+      },
+      "layoutMeta": {
+        "originNote": "原点=孔子登临处坊中心、平台顶（y=0）；+X 东、+Y 上、+Z 南。一天门坊在南 +11.8 m（地面 −1.65 m），天阶坊在北 −14.2 m（地面 +1.8 m）；石阶高差 −1.65→0→1.8→2.45 m。",
+        "dimensionsM": {
+          "x": 34.81,
+          "y": 13.94,
+          "z": 56.32
+        },
+        "bbox": {
+          "min": [
+            -17.399,
+            -2.1,
+            -32.317
+          ],
+          "max": [
+            17.415,
+            11.839,
+            24
+          ]
+        },
+        "references": 1
+      },
+      "transformErr": 0,
+      "baked": {
+        "method": "legacy world-builder buildWorldSubset + buildLod1",
+        "keepNodes": 21,
+        "lod1KeepNodes": 17,
+        "excludedLod1": 4,
+        "lod0Tris": 30100,
+        "lod1Tris": 730,
+        "lod1TargetTris": 700,
+        "lod1SourceTris": 6136,
+        "lod1Error": 0.0383,
+        "lod0Bbox": {
+          "min": [
+            -264.359,
+            238.23,
+            -1815.907
+          ],
+          "max": [
+            -229.545,
+            251.839,
+            -1763.577
+          ]
+        },
+        "lod1Bbox": {
+          "min": [
+            -253.7,
+            238.23,
+            -1798.39
+          ],
+          "max": [
+            -240.22,
+            248.24,
+            -1771.17
+          ]
+        },
+        "droppedTerrainShell": "Site_Yitianmen_Terrain",
+        "note": "legacy world manifest aliased yitianmen->hongmengong (no own LOD); own world-baked LODs baked from its own source GLB + placement keep list (terrain shell dropped as declared)."
+      },
+      "outputs": {
+        "source": {
+          "path": "world-src/landmarks/yitianmen/source.glb",
+          "bytes": 7116572,
+          "sha256": "72600a92306f26d62aa4c73408bedc0d050dcd5ea733118325f78abe5d89a15e",
+          "mtimeMs": 1797601973145
+        },
+        "lod0": {
+          "path": "public/data/landmarks/yitianmen/lod0.glb",
+          "bytes": 5618384,
+          "sha256": "8097286aebd331b7047b3bfa76ed6013409bca943100a6cca97a3dd46ecd0fcf",
+          "mtimeMs": 1797744778577
+        },
+        "lod1": {
+          "path": "public/data/landmarks/yitianmen/lod1.glb",
+          "bytes": 62240,
+          "sha256": "1229b404f480adec77be2eb4abd3e630732887f67485e92585cb6380b5ddfcbe",
+          "mtimeMs": 1797744778578
+        }
+      },
+      "checks": [
+        {
+          "id": "legacy.source.exists",
+          "pass": true,
+          "detail": "7116572 B"
+        },
+        {
+          "id": "anchor.inventoryMatch",
+          "pass": true,
+          "detail": "{\"x\":-246.96,\"y\":240,\"z\":-1783.59,\"yawDeg\":0,\"elevationM\":240,\"source\":\"inventory:anchor(=legacy-manifest-anchor)\"}"
+        },
+        {
+          "id": "anchor.y==elevationM",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "stationAnchor.elevationM==altitudeM",
+          "pass": true,
+          "detail": "240 != 240"
+        },
+        {
+          "id": "stationAnchor.insideWorldBounds",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "transform.sourceToLod0.err",
+          "pass": true,
+          "detail": "baked from source (exact by construction)"
+        },
+        {
+          "id": "cameras.legacyManifestMatch",
+          "pass": true,
+          "detail": "aliased legacy camerasWorld (hongmengong) not used; layout cameras transformed"
+        },
+        {
+          "id": "views.arrivalHeroPresent",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "views.arrivalIsCuratedCamera",
+          "pass": true,
+          "detail": "detail -> [-245.76,241.6,-1777.79]"
+        },
+        {
+          "id": "views.tourExtrasResolve",
+          "pass": true,
+          "detail": "[\"tianjie\",\"aerial\"]"
+        },
+        {
+          "id": "gameplay.idsResolve",
+          "pass": true,
+          "detail": "{\"stampId\":true,\"stopId\":true,\"storyId\":true,\"sealId\":true,\"stopDialogueId\":true,\"talkId\":null,\"regionId\":true,\"stageId\":true,\"questId\":\"dmain.ch1.shanlu\"}"
+        },
+        {
+          "id": "navigation.present",
+          "pass": true,
+          "detail": "node 5644 dist 0.087"
+        },
+        {
+          "id": "lod1.bboxWithinLod0",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "status.derivedPartial",
+          "pass": true,
+          "detail": ""
+        }
+      ],
+      "ok": true
+    },
+    {
+      "schemaVersion": "panorama-p1-batch1-station-audit-1",
+      "stationId": "hongmengong",
+      "generatedAt": "2026-12-20T05:32:58.009Z",
+      "anchor": {
+        "x": -259.45,
+        "y": 243,
+        "z": -1780.47,
+        "yawDeg": 0,
+        "elevationM": 243,
+        "source": "inventory:anchor(=legacy-manifest-anchor)"
+      },
+      "anchorInv": {
+        "x": -259.45,
+        "z": -1780.47,
+        "baseElevationM": 243,
+        "yawDeg": 0
+      },
+      "stationAnchor": {
+        "s": 1908.109861,
+        "x": -252.75,
+        "y": 242.87,
+        "z": -1782.053,
+        "elevationM": 243,
+        "yawDeg": 229.086,
+        "tx": -0.756,
+        "tz": -0.655,
+        "fullProfileRowIndex": 1897,
+        "fullProfileRowS": 1907.904,
+        "distanceToAnchorM": 6.884,
+        "insideWorldBounds": true,
+        "source": "world-src/route-stations.json station.s -> public/data/generated/full-profile.json (interpolated)",
+        "routeStationXZ": [
+          -258.77,
+          -1778.61
+        ],
+        "routeStationSnapDistM": 2,
+        "routeStationXZAgreementM": 6.935,
+        "routeStationNote": "落在 hairpin-chord-candidate union（arc s 1899.26–1915.44；source-s 1873–1916，含 b1-1896-corner-fillet）内；最近当前走廊 s=1909.6（offsetCurrentM 6.66 m），同 s 处 offsetAtSM 6.93 m → medium（旧 9b205b 快照为 high 0.69；163a0a 快照起 medium）。sourceS=1897.5 等于 street route sMax；红门拱洞 portal s=1898（clearanceS 1892.5–1897.5，source-s 域）距 0.5 m。"
+      },
+      "routeStation": {
+        "id": "hongmengong",
+        "order": 5,
+        "name": "红门宫",
+        "englishName": "Hongmen Palace",
+        "aliases": [
+          "hongmengong",
+          "红门",
+          "红门拱洞",
+          "Hongmen Palace"
+        ],
+        "chapter": "红门幽境",
+        "type": "宫观",
+        "s": 1908.109861,
+        "source": "data/v2/geo/hongmen-centerline.json#stops[4].distM",
+        "confidence": "medium",
+        "notes": "落在 hairpin-chord-candidate union（arc s 1899.26–1915.44；source-s 1873–1916，含 b1-1896-corner-fillet）内；最近当前走廊 s=1909.6（offsetCurrentM 6.66 m），同 s 处 offsetAtSM 6.93 m → medium（旧 9b205b 快照为 high 0.69；163a0a 快照起 medium）。sourceS=1897.5 等于 street route sMax；红门拱洞 portal s=1898（clearanceS 1892.5–1897.5，source-s 域）距 0.5 m。",
+        "routeKm": 1.827,
+        "lat": 36.210722,
+        "lon": 117.121667,
+        "altitudeM": 243,
+        "x": -258.77,
+        "z": -1778.61,
+        "snapDistM": 2,
+        "sNearestCurrent": 1909.6,
+        "offsetCurrentM": 6.66,
+        "offsetAtSM": 6.93,
+        "currentArcAtS": 1908.109861,
+        "candidateRanges": [
+          {
+            "id": "b1-g2-radius-02",
+            "fromS": 1899.262474,
+            "toS": 1915.442166,
+            "ids": [
+              "b1-g2-radius-02",
+              "hairpin-chord-candidate",
+              "b1-1896-corner-fillet",
+              "b1-g2-fillet-t1-f01-c06-1875",
+              "b1-g2-fillet-t1-f02-c06-1915"
+            ],
+            "sourceFromS": 1873,
+            "sourceToS": 1916
+          }
+        ],
+        "portalIds": [
+          "hongmen-arch"
+        ],
+        "sourceS": 1897.5
+      },
+      "placementStop": {
+        "anchor": {
+          "x": -259.45,
+          "z": -1780.47,
+          "baseElevationM": 243,
+          "yawDeg": 0
+        },
+        "footprintM": [
+          86,
+          116
+        ],
+        "ownerZones": [
+          "hongmengong"
+        ],
+        "geometry": {
+          "keepCount": 110,
+          "drop": [
+            "Site_Hillside"
+          ],
+          "clip": []
+        }
+      },
+      "legacyManifestStop": {
+        "aliasOf": null,
+        "ownerZone": "hongmengong",
+        "bounds": {
+          "center": [
+            -261.82,
+            246.19,
+            -1767.47
+          ],
+          "radiusM": 68.12,
+          "min": [
+            -302.184,
+            236.422,
+            -1821.47
+          ],
+          "max": [
+            -221.45,
+            255.957,
+            -1713.47
+          ]
+        },
+        "cameraCount": 6
+      },
+      "inventoryRec": {
+        "state": "ready",
+        "stateReasons": [],
+        "licenseStatus": "claimed-not-legally-reviewed",
+        "anchor": {
+          "x": -259.45,
+          "z": -1780.47,
+          "baseElevationM": 243,
+          "yawDeg": 0
+        }
+      },
+      "aliasOf": null,
+      "needBake": false,
+      "legacyInputs": [
+        {
+          "role": "sourceGlb",
+          "path": "public/v2/models/pilots/hongmengong.glb",
+          "bytes": 22721980,
+          "sha256": "14f9eec98474006fb09552ce39dbc213473c7b069f7eaae0a817e300f32cd8da",
+          "mtimeMs": 1797598996466
+        },
+        {
+          "role": "legacyLayout",
+          "path": "public/v2/layout/hongmengong.json",
+          "bytes": 10293,
+          "sha256": "f1e6e39da1770a98cd4913125fd666ed69148c9fbcbfbf4f225fed3c3e8f851b",
+          "mtimeMs": 1797599531768
+        },
+        {
+          "role": "legacyPlacement",
+          "path": "public/v2/data/world-placement.json",
+          "bytes": 122152,
+          "sha256": "f72df9f4cd4e9fcf85ea9a60dca33ed8474ce39a0cf6399e50d3bc35a08fbb8b",
+          "mtimeMs": 1797639532127
+        },
+        {
+          "role": "legacyManifest",
+          "path": "public/v2/world/manifest.json",
+          "bytes": 145170,
+          "sha256": "24f736c363814ff75f732535b530043f57dd2e83b446aefc3dd0def1f88747f3",
+          "mtimeMs": 1797648674390
+        },
+        {
+          "role": "legacyLod0",
+          "path": "public/v2/world/hongmengong.lod0.glb",
+          "bytes": 22510576,
+          "sha256": "5c160bb8a073e4c80361dfa9d4c0c593a8ff2534589cdbdbeae1dac419592c56",
+          "mtimeMs": 1797648669654
+        },
+        {
+          "role": "legacyLod1",
+          "path": "public/v2/world/hongmengong.lod1.glb",
+          "bytes": 1349384,
+          "sha256": "2d01dd54b06e2ef4d837c717c1dbf0abe057d38d5bf21bf89f28b997022b383c",
+          "mtimeMs": 1797648669940
+        }
+      ],
+      "legacyInputByRole": {
+        "sourceGlb": {
+          "role": "sourceGlb",
+          "path": "public/v2/models/pilots/hongmengong.glb",
+          "bytes": 22721980,
+          "sha256": "14f9eec98474006fb09552ce39dbc213473c7b069f7eaae0a817e300f32cd8da",
+          "mtimeMs": 1797598996466
+        },
+        "legacyLayout": {
+          "role": "legacyLayout",
+          "path": "public/v2/layout/hongmengong.json",
+          "bytes": 10293,
+          "sha256": "f1e6e39da1770a98cd4913125fd666ed69148c9fbcbfbf4f225fed3c3e8f851b",
+          "mtimeMs": 1797599531768
+        },
+        "legacyPlacement": {
+          "role": "legacyPlacement",
+          "path": "public/v2/data/world-placement.json",
+          "bytes": 122152,
+          "sha256": "f72df9f4cd4e9fcf85ea9a60dca33ed8474ce39a0cf6399e50d3bc35a08fbb8b",
+          "mtimeMs": 1797639532127
+        },
+        "legacyManifest": {
+          "role": "legacyManifest",
+          "path": "public/v2/world/manifest.json",
+          "bytes": 145170,
+          "sha256": "24f736c363814ff75f732535b530043f57dd2e83b446aefc3dd0def1f88747f3",
+          "mtimeMs": 1797648674390
+        },
+        "legacyLod0": {
+          "role": "legacyLod0",
+          "path": "public/v2/world/hongmengong.lod0.glb",
+          "bytes": 22510576,
+          "sha256": "5c160bb8a073e4c80361dfa9d4c0c593a8ff2534589cdbdbeae1dac419592c56",
+          "mtimeMs": 1797648669654
+        },
+        "legacyLod1": {
+          "role": "legacyLod1",
+          "path": "public/v2/world/hongmengong.lod1.glb",
+          "bytes": 1349384,
+          "sha256": "2d01dd54b06e2ef4d837c717c1dbf0abe057d38d5bf21bf89f28b997022b383c",
+          "mtimeMs": 1797648669940
+        }
+      },
+      "sourceMeasure": {
+        "tris": 176938,
+        "verts": 308438,
+        "meshes": 99,
+        "prims": 291,
+        "bbox": {
+          "min": [
+            -46,
+            -7.947,
+            -46
+          ],
+          "max": [
+            40,
+            12.957,
+            70
+          ]
+        }
+      },
+      "srcWorldFromLocal": {
+        "min": [
+          -302.184,
+          236.422,
+          -1821.47
+        ],
+        "max": [
+          -221.45,
+          255.957,
+          -1713.47
+        ]
+      },
+      "lod0Measure": {
+        "tris": 175170,
+        "verts": 307493,
+        "meshes": 98,
+        "prims": 290,
+        "bbox": {
+          "min": [
+            -302.184,
+            236.422,
+            -1821.47
+          ],
+          "max": [
+            -221.45,
+            255.957,
+            -1713.47
+          ]
+        }
+      },
+      "lod1Measure": {
+        "tris": 16304,
+        "verts": 32006,
+        "meshes": 1,
+        "prims": 1,
+        "bbox": {
+          "min": [
+            -302.184,
+            236.422,
+            -1810.47
+          ],
+          "max": [
+            -221.45,
+            254.94,
+            -1725.47
+          ]
+        }
+      },
+      "cameras": [
+        {
+          "id": "hero",
+          "name": "飞云阁·红门中轴（人视）",
+          "position": [
+            -258.55,
+            245,
+            -1759.97
+          ],
+          "lookAt": [
+            -259.45,
+            247.4,
+            -1780.47
+          ],
+          "fovDeg": 56
+        },
+        {
+          "id": "detail",
+          "name": "飞云阁·红门拱洞与匾额（近景）",
+          "position": [
+            -258.15,
+            244.68,
+            -1768.07
+          ],
+          "lookAt": [
+            -259.45,
+            247.1,
+            -1780.47
+          ],
+          "fovDeg": 53
+        },
+        {
+          "id": "overview",
+          "name": "红门宫全景·西南俯瞰",
+          "position": [
+            -284.95,
+            260.5,
+            -1748.47
+          ],
+          "lookAt": [
+            -259.45,
+            246.2,
+            -1777.47
+          ],
+          "fovDeg": 46
+        },
+        {
+          "id": "archways",
+          "name": "一天门—孔子登临处石坊群",
+          "position": [
+            -258.65,
+            244.5,
+            -1719.67
+          ],
+          "lookAt": [
+            -259.45,
+            242.3,
+            -1734.97
+          ],
+          "fovDeg": 60
+        },
+        {
+          "id": "aerial",
+          "name": "东西两院鸟瞰",
+          "position": [
+            -217.45,
+            281,
+            -1736.47
+          ],
+          "lookAt": [
+            -259.45,
+            245,
+            -1780.47
+          ],
+          "fovDeg": 45
+        },
+        {
+          "id": "interior",
+          "name": "元君殿室内·碧霞元君（艺术复原）",
+          "position": [
+            -279.45,
+            245.45,
+            -1782.02
+          ],
+          "lookAt": [
+            -279.45,
+            246.55,
+            -1789.27
+          ],
+          "fovDeg": 68
+        }
+      ],
+      "camMatched": 6,
+      "camTested": 6,
+      "camMaxErr": 0,
+      "heroView": {
+        "id": "hero",
+        "role": "hero",
+        "name": "飞云阁·红门中轴（人视）",
+        "position": [
+          -258.55,
+          245,
+          -1759.97
+        ],
+        "lookAt": [
+          -259.45,
+          247.4,
+          -1780.47
+        ],
+        "fovDeg": 56,
+        "source": "legacy layout.cameras[hero] via anchor+yaw"
+      },
+      "arrivalView": {
+        "id": "arrival",
+        "role": "arrival",
+        "name": "到站视角 · 红门宫全景·西南俯瞰（精选旧站机位；站点点位眼高被挡）",
+        "position": [
+          -284.95,
+          260.5,
+          -1748.47
+        ],
+        "lookAt": [
+          -259.45,
+          246.2,
+          -1777.47
+        ],
+        "fovDeg": 46,
+        "source": "curated legacy layout.cameras[overview] via anchor+yaw (P1 batch1 arrival; station-derived eye rejected)",
+        "derivation": {
+          "arrivalCameraId": "overview",
+          "stationDerivedEye": {
+            "s": 1908.109861,
+            "x": -252.75,
+            "y": 244.52,
+            "z": -1782.05,
+            "lookAt": [
+              -259.45,
+              247.4,
+              -1780.47
+            ],
+            "fovDeg": 55,
+            "eyeHeightM": 1.65
+          },
+          "reason": "stationAnchor eye (s=1908.11) is inside a red wall -> full-red frame in e2e screenshot"
+        }
+      },
+      "arrivalSourceId": "overview",
+      "arrivalReason": "stationAnchor eye (s=1908.11) is inside a red wall -> full-red frame in e2e screenshot",
+      "legacyViews": [
+        {
+          "id": "hero",
+          "name": "飞云阁·红门中轴（人视）",
+          "position": [
+            -258.55,
+            245,
+            -1759.97
+          ],
+          "lookAt": [
+            -259.45,
+            247.4,
+            -1780.47
+          ],
+          "fovDeg": 56,
+          "source": "legacy layout.cameras via anchor+yaw"
+        },
+        {
+          "id": "detail",
+          "name": "飞云阁·红门拱洞与匾额（近景）",
+          "position": [
+            -258.15,
+            244.68,
+            -1768.07
+          ],
+          "lookAt": [
+            -259.45,
+            247.1,
+            -1780.47
+          ],
+          "fovDeg": 53,
+          "source": "legacy layout.cameras via anchor+yaw"
+        },
+        {
+          "id": "overview",
+          "name": "红门宫全景·西南俯瞰",
+          "position": [
+            -284.95,
+            260.5,
+            -1748.47
+          ],
+          "lookAt": [
+            -259.45,
+            246.2,
+            -1777.47
+          ],
+          "fovDeg": 46,
+          "source": "legacy layout.cameras via anchor+yaw"
+        },
+        {
+          "id": "archways",
+          "name": "一天门—孔子登临处石坊群",
+          "position": [
+            -258.65,
+            244.5,
+            -1719.67
+          ],
+          "lookAt": [
+            -259.45,
+            242.3,
+            -1734.97
+          ],
+          "fovDeg": 60,
+          "source": "legacy layout.cameras via anchor+yaw"
+        },
+        {
+          "id": "aerial",
+          "name": "东西两院鸟瞰",
+          "position": [
+            -217.45,
+            281,
+            -1736.47
+          ],
+          "lookAt": [
+            -259.45,
+            245,
+            -1780.47
+          ],
+          "fovDeg": 45,
+          "source": "legacy layout.cameras via anchor+yaw"
+        },
+        {
+          "id": "interior",
+          "name": "元君殿室内·碧霞元君（艺术复原）",
+          "position": [
+            -279.45,
+            245.45,
+            -1782.02
+          ],
+          "lookAt": [
+            -279.45,
+            246.55,
+            -1789.27
+          ],
+          "fovDeg": 68,
+          "source": "legacy layout.cameras via anchor+yaw"
+        }
+      ],
+      "tourExtraViewIds": [
+        "detail",
+        "archways",
+        "aerial",
+        "interior"
+      ],
+      "suggestedViewIds": [
+        "arrival",
+        "hero",
+        "detail",
+        "archways",
+        "aerial",
+        "interior"
+      ],
+      "navigation": {
+        "stationId": "hongmengong",
+        "routeId": "full",
+        "s": 1908.109861,
+        "entry": [
+          -252.75,
+          242.87,
+          -1782.053
+        ],
+        "entryNodeId": 5695,
+        "entryNodeS": 1908.238,
+        "entryNodeDistanceM": 0.154
+      },
+      "gameplayIds": {
+        "stampId": "stamp.d.hongmengong",
+        "stopId": "int.d.hongmengong.stop",
+        "storyId": "codex.d.station.hongmengong",
+        "sealInteractionId": "int.d.hongmengong.seal",
+        "stopDialogueId": "dlg.d.hongmengong.stop",
+        "regionId": "region.d.hongmengong",
+        "stageId": "stage.dmain.hongmengong",
+        "questId": "dmain.ch2.hongmen",
+        "dialogueIds": [
+          "dlg.d.hongmengong.stop"
+        ],
+        "designLevel": true
+      },
+      "gameplayResolved": {
+        "stampId": true,
+        "stopId": true,
+        "storyId": true,
+        "sealId": true,
+        "stopDialogueId": true,
+        "talkId": null,
+        "regionId": true,
+        "stageId": true,
+        "questId": "dmain.ch2.hongmen"
+      },
+      "placeholderPrior": {
+        "note": "legacy priors only: NOT measured bounds/views. P1+ replaces bounds/views with GLB-measured values.",
+        "anchorMatchesPlacement": true,
+        "placementAnchor": {
+          "x": -259.45,
+          "z": -1780.47,
+          "baseElevationM": 243,
+          "yawDeg": 0
+        },
+        "boundsPrior": {
+          "min": [
+            -302.184,
+            236.422,
+            -1821.47
+          ],
+          "max": [
+            -221.45,
+            255.957,
+            -1713.47
+          ],
+          "center": [
+            -261.82,
+            246.19,
+            -1767.47
+          ],
+          "radiusM": 68.12
+        },
+        "footprintM": [
+          86,
+          116
+        ],
+        "terrainPolicy": "global",
+        "ownerZone": "hongmengong",
+        "aliasOf": null,
+        "legacyLod0": {
+          "path": "v2/world/hongmengong.lod0.glb",
+          "triangles": 175170,
+          "bytes": 22510576
+        },
+        "legacyLod1": {
+          "path": "v2/world/hongmengong.lod1.glb",
+          "triangles": 16304,
+          "bytes": 1349384
+        },
+        "legacyViewCount": 6,
+        "legacyHero": {
+          "id": "hero",
+          "name": "飞云阁·红门中轴（人视）",
+          "position": [
+            -258.55,
+            245,
+            -1759.97
+          ],
+          "target": [
+            -259.45,
+            247.4,
+            -1780.47
+          ],
+          "fov": 56
+        }
+      },
+      "layoutMeta": {
+        "originNote": "本地原点 = 飞云阁红门拱洞中心，y=0 为拱前盘道地面；+X 东、+Y 上、+Z 南（north = −Z）。1 单位 = 1 m，无缩放、无垂直夸张。南端一天门地面 y=−4.10 m，北端出红门后盘道 y=+2.40 m；东西两院院面分别 +0.50 / +0.35 m。",
+        "dimensionsM": {
+          "x": 86,
+          "y": 20.9,
+          "z": 116
+        },
+        "bbox": {
+          "min": [
+            -46,
+            -7.95,
+            -46
+          ],
+          "max": [
+            40,
+            12.96,
+            70
+          ]
+        },
+        "references": 3
+      },
+      "transformErr": 0,
+      "baked": null,
+      "outputs": {
+        "source": {
+          "path": "world-src/landmarks/hongmengong/source.glb",
+          "bytes": 22721980,
+          "sha256": "14f9eec98474006fb09552ce39dbc213473c7b069f7eaae0a817e300f32cd8da",
+          "mtimeMs": 1797598996466
+        },
+        "lod0": {
+          "path": "public/data/landmarks/hongmengong/lod0.glb",
+          "bytes": 22510576,
+          "sha256": "5c160bb8a073e4c80361dfa9d4c0c593a8ff2534589cdbdbeae1dac419592c56",
+          "mtimeMs": 1797648669654
+        },
+        "lod1": {
+          "path": "public/data/landmarks/hongmengong/lod1.glb",
+          "bytes": 1349384,
+          "sha256": "2d01dd54b06e2ef4d837c717c1dbf0abe057d38d5bf21bf89f28b997022b383c",
+          "mtimeMs": 1797648669940
+        }
+      },
+      "checks": [
+        {
+          "id": "legacy.source.exists",
+          "pass": true,
+          "detail": "22721980 B"
+        },
+        {
+          "id": "anchor.inventoryMatch",
+          "pass": true,
+          "detail": "{\"x\":-259.45,\"y\":243,\"z\":-1780.47,\"yawDeg\":0,\"elevationM\":243,\"source\":\"inventory:anchor(=legacy-manifest-anchor)\"}"
+        },
+        {
+          "id": "anchor.y==elevationM",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "stationAnchor.elevationM==altitudeM",
+          "pass": true,
+          "detail": "243 != 243"
+        },
+        {
+          "id": "stationAnchor.insideWorldBounds",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "transform.sourceToLod0.err",
+          "pass": true,
+          "detail": "max err 0.000e+0 m"
+        },
+        {
+          "id": "cameras.legacyManifestMatch",
+          "pass": true,
+          "detail": "6/6 max err 0"
+        },
+        {
+          "id": "views.arrivalHeroPresent",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "views.arrivalIsCuratedCamera",
+          "pass": true,
+          "detail": "overview -> [-284.95,260.5,-1748.47]"
+        },
+        {
+          "id": "views.tourExtrasResolve",
+          "pass": true,
+          "detail": "[\"detail\",\"archways\",\"aerial\",\"interior\"]"
+        },
+        {
+          "id": "gameplay.idsResolve",
+          "pass": true,
+          "detail": "{\"stampId\":true,\"stopId\":true,\"storyId\":true,\"sealId\":true,\"stopDialogueId\":true,\"talkId\":null,\"regionId\":true,\"stageId\":true,\"questId\":\"dmain.ch2.hongmen\"}"
+        },
+        {
+          "id": "navigation.present",
+          "pass": true,
+          "detail": "node 5695 dist 0.154"
+        },
+        {
+          "id": "lod1.bboxWithinLod0",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "id": "status.derivedPartial",
+          "pass": true,
+          "detail": ""
+        }
+      ],
+      "ok": true
+    }
+  ]
+}

@@ -1,0 +1,169 @@
+{
+ "schemaVersion": "taishan-terrain-fusion-e2e-1",
+ "generatedAt": "2026-12-21T02:14:57.747Z",
+ "base": "http://127.0.0.1:4180",
+ "worldContentHash": "2012082d530306d1",
+ "passed": 18,
+ "total": 18,
+ "ok": true,
+ "checks": [
+  {
+   "id": "static.manifest.terrainFusion",
+   "ok": true,
+   "detail": "{\"schemaVersion\":\"taishan-terrain-fusion-1\",\"generator\":\"scripts/terrain-fusion-lib.mjs\",\"params\":{\"dropM\":1.15,\"transitionM\":24,\"erosionMarginM\":0.18,\"maxErosionIters\":18,\"sampleStepM\":1.6},\"benchCount\":20,\"benchVertexCount\":30065,\"benchTriangleCount\":57046,\"note\":\"W9 site benches: exact collision-"
+  },
+  {
+   "id": "static.tier.benches20",
+   "ok": true,
+   "detail": "high=20 standard=20"
+  },
+  {
+   "id": "static.tier.benchCountsMatchManifest",
+   "ok": true,
+   "detail": "{\"v\":30065,\"t\":57046}"
+  },
+  {
+   "id": "static.benchAlignedGroundMinusDrop",
+   "ok": true,
+   "detail": "worstAbove=0.0000 loweredVerts=4 loweredWorst=-1.979 gridMismatch=0"
+  },
+  {
+   "id": "static.rimDepths",
+   "ok": true,
+   "detail": "n=3044 max=50 deep>5=633"
+  },
+  {
+   "id": "static.beforeHadTerrainIntrusions",
+   "ok": true,
+   "detail": "beforeOver05=3912 worst=84.012"
+  },
+  {
+   "id": "static.afterNoTerrainAboveGround",
+   "ok": true,
+   "detail": "afterOver05=0 worst=-1.143"
+  },
+  {
+   "id": "static.hiddenDemBelowBench",
+   "ok": true,
+   "detail": "underOver05=0 worst=-1.304"
+  },
+  {
+   "id": "static.routeClearance",
+   "ok": true,
+   "detail": "worst=-0.220 bad=0"
+  },
+  {
+   "id": "static.groundAlignedToRoute",
+   "ok": true,
+   "detail": "n=1961 worstUp=-0.20 worstDown=-2.86"
+  },
+  {
+   "id": "runtime.ready",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "runtime.benchSnapshot",
+   "ok": true,
+   "detail": "{\"benchMeshCount\":20,\"benchVertexCount\":30065,\"benchTriangleCount\":57046,\"rimMeshCount\":20,\"meshCount\":6,\"zoneMeshCount\":5,\"vertexCount\":85544,\"triangleCount\":165670,\"sceneBench\":20,\"sceneRim\":20,\"benchEnabled\":20,\"rimEnabled\":20,\"landscapePrefix\":20,\"terrainPrefix\":6,\"mats\":[\"landscape:terrain-mate"
+  },
+  {
+   "id": "runtime.benchScene",
+   "ok": true,
+   "detail": "{\"b\":20,\"r\":20,\"be\":20,\"re\":20}"
+  },
+  {
+   "id": "runtime.legacyCountersUnchanged",
+   "ok": true,
+   "detail": "{\"mc\":6,\"zc\":5,\"vc\":85544}"
+  },
+  {
+   "id": "runtime.setEnabledFalseHidesBenches",
+   "ok": true,
+   "detail": "enabled fusion meshes=0"
+  },
+  {
+   "id": "runtime.setEnabledTrueShowsBenches",
+   "ok": true,
+   "detail": "enabled fusion meshes=40"
+  },
+  {
+   "id": "runtime.arrivalShots25",
+   "ok": true,
+   "detail": "25/25"
+  },
+  {
+   "id": "runtime.noPageErrors",
+   "ok": true,
+   "detail": "[]"
+  }
+ ],
+ "samples": {
+  "shots": [
+   "evidence/pano-w9/shots/after/daizongfang-arrival.png",
+   "evidence/pano-w9/shots/after/guandimiao-arrival.png",
+   "evidence/pano-w9/shots/after/yitianmen-arrival.png",
+   "evidence/pano-w9/shots/after/hongmengong-arrival.png",
+   "evidence/pano-w9/shots/after/wanxianlou-arrival.png",
+   "evidence/pano-w9/shots/after/doumugong-arrival.png",
+   "evidence/pano-w9/shots/after/jingshiyu-arrival.png",
+   "evidence/pano-w9/shots/after/hutian-arrival.png",
+   "evidence/pano-w9/shots/after/huimaling-arrival.png",
+   "evidence/pano-w9/shots/after/zhongtianmen-arrival.png",
+   "evidence/pano-w9/shots/after/kuaihuosanli-arrival.png",
+   "evidence/pano-w9/shots/after/yunbuqiao-arrival.png",
+   "evidence/pano-w9/shots/after/wudafusong-arrival.png",
+   "evidence/pano-w9/shots/after/wangrensong-arrival.png",
+   "evidence/pano-w9/shots/after/chaoyangdong-arrival.png",
+   "evidence/pano-w9/shots/after/duisongshan-arrival.png",
+   "evidence/pano-w9/shots/after/shibapan-arrival.png",
+   "evidence/pano-w9/shots/after/shengxianfang-arrival.png",
+   "evidence/pano-w9/shots/after/nantianmen-arrival.png",
+   "evidence/pano-w9/shots/after/tianjie-arrival.png",
+   "evidence/pano-w9/shots/after/bixiaci-arrival.png",
+   "evidence/pano-w9/shots/after/tangmoya-arrival.png",
+   "evidence/pano-w9/shots/after/wuyueduzun-arrival.png",
+   "evidence/pano-w9/shots/after/yuhuangding-arrival.png",
+   "evidence/pano-w9/shots/after/riguanfeng-arrival.png"
+  ],
+  "static": {
+   "benchCount": 20,
+   "benchVertexCount": 30065,
+   "benchTriangleCount": 57046,
+   "agg": {
+    "n": 17140,
+    "beforeOver05": 3912,
+    "beforeWorstOver": 84.012,
+    "beforeWorstGap": -41.834,
+    "afterOver05": 0,
+    "afterWorstOver": -1.143,
+    "afterWorstGap": -8.953,
+    "underOver05": 0,
+    "underWorstOver": -1.304,
+    "underWorstGap": -41.834
+   },
+   "worldContentHash": "2012082d530306d1"
+  },
+  "runtime": {
+   "benchMeshCount": 20,
+   "benchVertexCount": 30065,
+   "benchTriangleCount": 57046,
+   "rimMeshCount": 20,
+   "meshCount": 6,
+   "zoneMeshCount": 5,
+   "vertexCount": 85544,
+   "triangleCount": 165670,
+   "sceneBench": 20,
+   "sceneRim": 20,
+   "benchEnabled": 20,
+   "rimEnabled": 20,
+   "landscapePrefix": 20,
+   "terrainPrefix": 6,
+   "mats": [
+    "landscape:terrain-material",
+    "landscape:vegetation-material",
+    "terrain-fusion:rim-material"
+   ]
+  }
+ }
+}

@@ -1,0 +1,279 @@
+{
+  "schemaVersion": "b6-budget-report-1",
+  "generatedAt": "2026-12-22T11:54:35.466Z",
+  "basis": "B6 baseline candidate from this dev host (headless Chromium); NOT a target midrange device measurement. Do not read these numbers as a 60 fps / p95 <= 16.7 ms acceptance.",
+  "status": "baseline-only-target-midrange-not-measured",
+  "gateDisposition": "B gate waiver-aware PASS, literal blockers remain waived",
+  "host": {
+    "platform": "win32",
+    "arch": "x64",
+    "cpuCount": 16,
+    "cpuModel": "Intel(R) Core(TM) Ultra X7 358H",
+    "totalMemGB": 31.5,
+    "node": "v24.15.0"
+  },
+  "snapshot": {
+    "worldContentHash": "4997064cd74b8e0d",
+    "worldV2Sha256": "e3bb50e0d4cd00361419b9d9ebe7bcccb50e6115d10815655b8cf6140a5846a3",
+    "sMax": 9887.018595794769,
+    "sourceSMax": 10412.2,
+    "fullProfileSha256": "d6f6b39f6eb9404d"
+  },
+  "walk": {
+    "forwardTicks": 273933,
+    "returnTicks": 261760,
+    "roundTripTicks": 535693,
+    "continuousRoundTripDurationMs": 126533,
+    "probeElapsedMs": 130362,
+    "probeTotalElapsedMs": 138055,
+    "probeReadyMs": 7693,
+    "walkExtrasElapsedMs": 532175,
+    "simTicksPerWallSecond": 4234,
+    "note": "simulate() runs fixed 60 Hz ticks without display frame pacing; wall time is this dev host, headless Chromium. Probe endState.perf is a headless-render observation, not a realtime fps acceptance.",
+    "probePerfObserved": {
+      "renderFrames": 398,
+      "simTicks": 273974,
+      "elapsedSec": 56.6,
+      "avgFps": 7.03,
+      "p50FrameMs": 19.8,
+      "p95FrameMs": 250,
+      "p99FrameMs": 250,
+      "droppedTicks": 736,
+      "maxFrameMs": 250
+    },
+    "smokeStartup": [
+      {
+        "zone": "street",
+        "quality": "standard",
+        "ok": true,
+        "wallReadyMs": 1521,
+        "appReadyMs": 1079.3,
+        "backend": "webgl2"
+      },
+      {
+        "zone": "street",
+        "quality": "high",
+        "ok": true,
+        "wallReadyMs": 1403,
+        "appReadyMs": 1107.2,
+        "backend": "webgpu"
+      },
+      {
+        "zone": "stairs",
+        "quality": "standard",
+        "ok": true,
+        "wallReadyMs": 1255,
+        "appReadyMs": 987.6,
+        "backend": "webgl2"
+      },
+      {
+        "zone": "stairs",
+        "quality": "high",
+        "ok": true,
+        "wallReadyMs": 1074,
+        "appReadyMs": 791.8,
+        "backend": "webgpu"
+      }
+    ]
+  },
+  "streaming": {
+    "policy": [
+      {
+        "id": "street",
+        "lookaheadM": 85,
+        "keepBehindM": 40,
+        "maxConcurrent": 2,
+        "requiredLayers": [
+          "gameplay",
+          "collision",
+          "navigation"
+        ],
+        "maxTotalBytes": 50331648,
+        "maxVisualBytes": 33554432
+      },
+      {
+        "id": "stairs",
+        "lookaheadM": 70,
+        "keepBehindM": 20,
+        "maxConcurrent": 2,
+        "requiredLayers": [
+          "gameplay",
+          "collision",
+          "navigation"
+        ],
+        "maxTotalBytes": 50331648,
+        "maxVisualBytes": 33554432
+      },
+      {
+        "id": "full",
+        "lookaheadM": 300,
+        "keepBehindM": 100,
+        "maxConcurrent": 2,
+        "requiredLayers": [
+          "gameplay",
+          "collision",
+          "navigation"
+        ],
+        "maxTotalBytes": 201326592,
+        "maxVisualBytes": 134217728
+      }
+    ],
+    "observedEndState": {
+      "loaded": 64,
+      "loadedBytes": 35380572,
+      "peakBytes": 37914740,
+      "budgetBytes": 201326592,
+      "peakToBudgetRatio": 0.1883,
+      "active": 2,
+      "failed": 0,
+      "counters": {
+        "attempts": 304,
+        "retries": 0,
+        "cancels": 1423,
+        "evictions": 7,
+        "stalls": 0,
+        "dedupeHits": 192,
+        "budgetSkips": 0,
+        "preemptions": 1,
+        "acquires": 6,
+        "releases": 6,
+        "timeouts": 0,
+        "budgetOverruns": 0,
+        "listenerErrors": 0,
+        "staleDiscards": 0
+      }
+    },
+    "note": "End-state of the full-route probe run (chunked streaming, budgets enforced by WorldStreamer v2). Peak 2.45 MB vs 50.33 MB total budget (4.9%) on this run."
+  },
+  "collision": {
+    "totalBytes": 1887787,
+    "totalBudgetBytes": 2426147,
+    "totalRatioToBudget": 0.7781,
+    "singleCellLimitBytes": 250000,
+    "maxCellBytes": 104499,
+    "singleCellPass": true,
+    "routes": [
+      {
+        "id": "street",
+        "cells": 3,
+        "proxies": 460,
+        "collisionBytes": 213779,
+        "budgetBytes": 621639,
+        "ratioToBudget": 0.3439,
+        "withinBudget": true,
+        "maxCellBytes": 104499,
+        "maxCell": "street-b"
+      },
+      {
+        "id": "stairs",
+        "cells": 11,
+        "proxies": 371,
+        "collisionBytes": 333581,
+        "budgetBytes": 232891,
+        "ratioToBudget": 1.4323,
+        "withinBudget": false,
+        "maxCellBytes": 33047,
+        "maxCell": "stairs-05"
+      },
+      {
+        "id": "full",
+        "cells": 66,
+        "proxies": 65,
+        "collisionBytes": 1340427,
+        "budgetBytes": 1571617,
+        "ratioToBudget": 0.8529,
+        "withinBudget": true,
+        "maxCellBytes": 54774,
+        "maxCell": "full-030"
+      }
+    ],
+    "overBudgetRoutes": [
+      "stairs"
+    ],
+    "waiver": {
+      "id": "D-04",
+      "recordedIn": "docs/gates/B.md",
+      "quote": "## B2 owner-delegated decision — D-04 waiver (2026-12-19)"
+    },
+    "status": "over-budget-waived (stairs D-04: 333,581 B vs 232,891 B = 1.4323x; NOT a budget PASS)"
+  },
+  "navigation": {
+    "cells": 80,
+    "nodes": 77277,
+    "edges": 231810,
+    "portals": 77,
+    "portalEdges": 539,
+    "routeBlocks": [
+      {
+        "id": "street",
+        "cells": 3,
+        "nodes": 738
+      },
+      {
+        "id": "stairs",
+        "cells": 11,
+        "nodes": 9801
+      },
+      {
+        "id": "full",
+        "cells": 66,
+        "nodes": 66738
+      }
+    ]
+  },
+  "visual": {
+    "fullVisualGlbBytes": null,
+    "verts": null,
+    "tris": null,
+    "cells": 66,
+    "note": "full route 66 same-source paving GLBs; walkable band topmost 0 flagged (13-col disclosure: 6 high / 1 zone)."
+  },
+  "camera": {
+    "sweepPoses": 68700,
+    "sweepBlocked": 26718,
+    "sweepViolations": 0,
+    "sweepDurationMs": 3214,
+    "e2ePoses": 288,
+    "e2eViolations": 0,
+    "e2eElapsedMs": 36429
+  },
+  "freshValidators": {
+    "typecheckMs": 981,
+    "unitMs": 23938,
+    "unitTests": 1146,
+    "worldValidateMs": 4661,
+    "b1GateMs": 8432
+  },
+  "gaps": [
+    "target midrange device walk not measured (literal B gate exit clause NOT_DONE; waived for the B gate only by B6-OWNER-WAIVER-2026-12-20 — still not a target-device measurement)",
+    "target-device frame pacing (1080p 60 fps, p95 <= 16.7 ms) not measured; probe endState.perf is headless and not an acceptance",
+    "first playable set / transfer / memory budgets not measured in B6",
+    "B2 stairs collision is 1.4323x over its contract budget (D-04 waiver, NOT a budget PASS)",
+    "B1 G4 visual 13-col disclosure: 6 high / 1 zone at cross-leg shoulder overlap (walkable band 0 flagged)"
+  ],
+  "waiver": {
+    "waiverId": "B6-OWNER-WAIVER-2026-12-20",
+    "path": "docs/gates/B6-owner-waiver-2026-12-20.md",
+    "docSha256": "1c812bf13ebf31ef7a26a5ebe3b02081b01c93db56d8b33f3dd4aedaa1649377",
+    "applied": true,
+    "appliedTo": [
+      "exit.portals",
+      "exit.bridges",
+      "exit.midrange",
+      "scope.b3",
+      "scope.b4"
+    ],
+    "literalStatusRetained": true,
+    "note": "owner scope waiver (task-61) applies to the B gate verdict only; literal NOT_DONE blockers remain; budget is still a dev-host baseline candidate"
+  },
+  "gates": {
+    "b1": "PASS",
+    "b1Pass": 29,
+    "b1Total": 29,
+    "b2WaiverAware": true,
+    "b2Literal": false,
+    "b6": "B gate waiver-aware PASS, literal blockers remain waived",
+    "b6WaiverAware": true,
+    "b6LiteralVerdict": "NOT_PASS"
+  }
+}

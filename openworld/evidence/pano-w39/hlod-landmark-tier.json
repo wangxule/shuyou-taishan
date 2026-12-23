@@ -1,0 +1,56 @@
+{
+  "schemaVersion": "w39-hlod-landmark-tier-1",
+  "generatedAt": "2026-12-22T11:14:29.605Z",
+  "worldContentHash": "4997064cd74b8e0d",
+  "scenario": "full boot s=0 -> teleportAtS(440) -> daizongfang at ~248 m",
+  "measurement": {
+    "status": "ready",
+    "activeLod": "hlod",
+    "distanceM": 248.316,
+    "lod0DistanceM": 60,
+    "lod1DistanceM": 120,
+    "lods": {
+      "lod0": "ready",
+      "lod1": "ready",
+      "hlod": "ready"
+    },
+    "loadedTriangles": 36960,
+    "meshes": 31
+  },
+  "pass": true,
+  "checksPassed": 6,
+  "checksTotal": 6,
+  "checks": [
+    {
+      "id": "boot.ready",
+      "ok": true,
+      "detail": "14870 ms"
+    },
+    {
+      "id": "world.contentHash",
+      "ok": true,
+      "detail": "4997064cd74b8e0d vs 4997064cd74b8e0d"
+    },
+    {
+      "id": "landmark.daizongfang.hlodActive",
+      "ok": true,
+      "detail": "{\"status\":\"ready\",\"activeLod\":\"hlod\",\"distanceM\":248.316,\"lod0DistanceM\":60,\"lod1DistanceM\":120,\"lods\":{\"lod0\":\"ready\",\"lod1\":\"ready\",\"hlod\":\"ready\"},\"loadedTriangles\":36960,\"meshes\":31}"
+    },
+    {
+      "id": "landmark.daizongfang.farTier",
+      "ok": true,
+      "detail": "{\"d\":248.316,\"t0\":60,\"t1\":120}"
+    },
+    {
+      "id": "landmark.hlodTriangles",
+      "ok": true,
+      "detail": "{\"tris\":36960,\"meshes\":31}"
+    },
+    {
+      "id": "noErrors",
+      "ok": true,
+      "detail": "[]"
+    }
+  ],
+  "screenshot": "evidence/pano-w39/shots/w39-landmark-hlod-tier.png"
+}

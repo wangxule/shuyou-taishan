@@ -1,0 +1,167 @@
+{
+  "schemaVersion": "pano-w31-source-audit-1",
+  "generatedAt": "2026-12-21T05:06:15.105Z",
+  "generator": "scripts/audit-w31-source-coverage.mjs",
+  "unionContentHash": "790d038a56d15c2f",
+  "legacySources": {
+    "routeCollision": {
+      "docs": 80,
+      "proxies": 896,
+      "bytes": 1899611
+    },
+    "terrain": {
+      "docs": 15,
+      "proxies": 29,
+      "bytes": 1908512
+    },
+    "landmark": {
+      "docs": 26,
+      "proxies": 2180,
+      "bytes": 38223389
+    },
+    "cityStreet": {
+      "docs": 4,
+      "proxies": 448,
+      "bytes": 229980
+    },
+    "streetCMainline": {
+      "docs": 4,
+      "proxies": 151,
+      "bytes": 77955
+    },
+    "boundaryWallProxies": 1378
+  },
+  "union": {
+    "chunks": 80,
+    "zones": {
+      "street": {
+        "chunks": 3,
+        "proxies": 631,
+        "triangles": 1004,
+        "bytes": 241418
+      },
+      "stairs": {
+        "chunks": 11,
+        "proxies": 422,
+        "triangles": 30390,
+        "bytes": 1221665
+      },
+      "full": {
+        "chunks": 66,
+        "proxies": 1700,
+        "triangles": 472331,
+        "bytes": 16930103
+      }
+    },
+    "proxies": 2753,
+    "triangles": 503725,
+    "bytes": 18393186,
+    "byFamily": {
+      "route": 896,
+      "landmark": 902,
+      "streetc": 311,
+      "terrain": 183,
+      "city": 459,
+      "patch": 2
+    },
+    "bySemantic": {
+      "ground": 377,
+      "solid": 2016,
+      "rail": 360,
+      "door": 0,
+      "water": 0,
+      "trigger": 0
+    }
+  },
+  "unionSources": {
+    "city": {
+      "docs": 4,
+      "bytes": 229980
+    },
+    "route": {
+      "docs": 79,
+      "bytes": 1899278
+    },
+    "landmark": {
+      "docs": 26,
+      "bytes": 38223389
+    },
+    "terrain": {
+      "docs": 15,
+      "bytes": 1908512
+    },
+    "streetc": {
+      "docs": 4,
+      "bytes": 77955
+    }
+  },
+  "kinds": {
+    "bay": 397,
+    "post": 352,
+    "stall": 204,
+    "step": 208,
+    "street-ground": 3,
+    "landmark-tree-trunk": 536,
+    "tree": 28,
+    "bollard": 12,
+    "guardrail": 360,
+    "stair-ramp": 11,
+    "landscape-terrain-corridor": 183,
+    "landmark-ground-terrace": 106,
+    "landmark-structure-trimesh": 118,
+    "courtyard-boundary-wall": 4,
+    "courtyard-ground": 2,
+    "daimiao-tree-trunk": 53,
+    "daimiao-structure-trimesh": 82,
+    "route-ground": 65,
+    "lamp": 10,
+    "planter": 9,
+    "stele": 2,
+    "city-street-ground": 3,
+    "exit-connector-ramp": 1,
+    "street-c-ground": 2,
+    "w32-gongbei-climb-tread": 1,
+    "w32-gongbei-rock": 1
+  },
+  "exclusions": {
+    "landmarkBoundaryWall": {
+      "excluded": true,
+      "reason": "W25 physicalRoam retired invisible walls; terrain + union geometry decide edges",
+      "countedAtBuild": 1378
+    },
+    "collisionCandidate": {
+      "excluded": true,
+      "reason": "collision-candidate/ is a design candidate, not canonical world"
+    }
+  },
+  "patches": [
+    {
+      "file": "w32-gongbei-climb.json",
+      "id": "w32:gongbei-climb",
+      "schema": "collider-proxy-v1"
+    }
+  ],
+  "portalMasks": {
+    "total": 14,
+    "street": 4,
+    "gates": 10
+  },
+  "portalMaskCuts": {
+    "triangles": 0,
+    "boxes": 0,
+    "cylinders": 0,
+    "byMask": {},
+    "affectedChunks": []
+  },
+  "coverage": {
+    "fullChunks": 66,
+    "streetChunks": 3,
+    "stairsChunks": 11
+  },
+  "notes": [
+    "Canonical collision sources replaced by union: route collision docs (80 incl. street/stairs), W9 terrain corridor, 26 landmark collisions, W4 city-street, W18 street-C mainline.",
+    "landmark-boundary-wall (1378 proxies, W25 retired invisible walls) is excluded from the union.",
+    "collision-candidate/ is design candidate data, not read.",
+    "Legacy street zone union = street route docs + street-C mainline only (full-alignment terrain/landmark excluded: they lift the old street guide 0.65-1.12 m and stalled autopilot)."
+  ]
+}

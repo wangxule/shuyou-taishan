@@ -1,0 +1,254 @@
+{
+  "schemaVersion": "pano-w32-gongbei-climb-e2e-1",
+  "generatedAt": "2026-12-21T04:53:29.280Z",
+  "base": "http://127.0.0.1:4180",
+  "patch": {
+    "path": "world-src/spatial/patches/w32-gongbei-climb.json",
+    "sha16": "e6f879db7ce46c7c",
+    "proxies": [
+      "w32:gongbei:rock:trimesh",
+      "w32:gongbei:climb-ramp:trimesh"
+    ]
+  },
+  "injected": true,
+  "unionSeam": false,
+  "injectedSource": "union-full-065",
+  "union": {
+    "path": "public/data/spatial/union/full-065.collider-proxy.json",
+    "sha16": "9ba7680a85ef7e65"
+  },
+  "passed": 9,
+  "failed": 0,
+  "checks": [
+    {
+      "id": "w32.injectedMode",
+      "ok": true,
+      "detail": "{\"injected\":true,\"note\":\"W31 union full-065 doc injection (union seam not yet wired to app)\"}"
+    },
+    {
+      "id": "w32.rockColliderPresent",
+      "ok": true,
+      "detail": "{\"y\":1538.28,\"name\":\"col:full-065:u:patch-w32-gongbei-climb:w32:gongbei:rock:trimesh\"}"
+    },
+    {
+      "id": "w32.rampColliderPresent",
+      "ok": true,
+      "detail": "{\"ramp\":{\"y\":1535.71,\"name\":\"col:full-065:u:patch-w32-gongbei-climb:w32:gongbei:climb-ramp:trimesh\"},\"ground\":{\"y\":1533.79,\"name\":\"col:landmark:riguanfeng:riguanfeng:ground:terrace:00\"}}"
+    },
+    {
+      "id": "w32.anchorClear",
+      "ok": true,
+      "detail": "{\"y\":1533.78,\"name\":\"col:full-065:u:landmark-riguanfeng:riguanfeng:ground:terrace:00#0\"}"
+    },
+    {
+      "id": "w32.climbFromPlatform",
+      "ok": true,
+      "detail": "{\"reached\":280,\"ticks\":281,\"end\":{\"x\":-1696.5,\"y\":1537.98,\"z\":-6831.8},\"fall\":0}"
+    },
+    {
+      "id": "w32.stand120Grounded",
+      "ok": true,
+      "detail": "{\"grounded\":120,\"ticks\":120,\"y\":[1537.98,1537.98],\"fall\":0}"
+    },
+    {
+      "id": "w32.solid.-1699.-6828",
+      "ok": true,
+      "detail": "{\"start\":[-1699,-6828],\"maxY\":1534.24,\"end\":[-1698.9,1534.1,-6827.8],\"fallDelta\":0}"
+    },
+    {
+      "id": "w32.solid.-1695.-6827.5",
+      "ok": true,
+      "detail": "{\"start\":[-1695,-6827.5],\"maxY\":1534.04,\"end\":[-1693.3,1534,-6832.7],\"fallDelta\":0}"
+    },
+    {
+      "id": "w32.noConsolePageErrors",
+      "ok": true,
+      "detail": "{\"console\":[],\"page\":[]}"
+    }
+  ],
+  "samples": {
+    "pre": {
+      "injected": true,
+      "anchor": {
+        "y": 1533.78,
+        "name": "col:full-065:u:landmark-riguanfeng:riguanfeng:ground:terrace:00#0"
+      },
+      "rockTop": {
+        "y": 1538.28,
+        "name": "col:full-065:u:patch-w32-gongbei-climb:w32:gongbei:rock:trimesh"
+      },
+      "rockTop2": {
+        "y": 1537.75,
+        "name": "col:full-065:u:patch-w32-gongbei-climb:w32:gongbei:climb-ramp:trimesh"
+      },
+      "ramp": {
+        "y": 1535.71,
+        "name": "col:full-065:u:patch-w32-gongbei-climb:w32:gongbei:climb-ramp:trimesh"
+      },
+      "groundNear": {
+        "y": 1533.79,
+        "name": "col:landmark:riguanfeng:riguanfeng:ground:terrace:00"
+      }
+    },
+    "climb": {
+      "reached": 280,
+      "ticks": 281,
+      "maxY": 1537.98,
+      "end": {
+        "x": -1696.5,
+        "y": 1537.98,
+        "z": -6831.8
+      },
+      "grounded": true,
+      "fallDelta": 0,
+      "trace": [
+        [
+          0,
+          1533.83,
+          0
+        ],
+        [
+          0,
+          1533.83,
+          1,
+          -6824.5
+        ],
+        [
+          30,
+          1534.11,
+          1,
+          -6825.3
+        ],
+        [
+          60,
+          1534.65,
+          1,
+          -6826
+        ],
+        [
+          90,
+          1535.18,
+          1,
+          -6826.7
+        ],
+        [
+          120,
+          1535.71,
+          1,
+          -6827.3
+        ],
+        [
+          150,
+          1536.24,
+          1,
+          -6828
+        ],
+        [
+          180,
+          1536.77,
+          1,
+          -6828.7
+        ],
+        [
+          210,
+          1537.16,
+          1,
+          -6829.6
+        ],
+        [
+          240,
+          1537.6,
+          1,
+          -6830.5
+        ],
+        [
+          270,
+          1537.97,
+          1,
+          -6831.4
+        ]
+      ]
+    },
+    "stand": {
+      "grounded": 120,
+      "ticks": 120,
+      "minY": 1537.98,
+      "maxY": 1537.98,
+      "end": {
+        "x": -1696.5,
+        "y": 1537.98,
+        "z": -6831.9
+      },
+      "fallDelta": 0,
+      "trace": [
+        [
+          0,
+          1537.98,
+          1,
+          -6831.9
+        ],
+        [
+          20,
+          1537.98,
+          1,
+          -6831.9
+        ],
+        [
+          40,
+          1537.98,
+          1,
+          -6831.9
+        ],
+        [
+          60,
+          1537.98,
+          1,
+          -6831.9
+        ],
+        [
+          80,
+          1537.98,
+          1,
+          -6831.9
+        ],
+        [
+          100,
+          1537.98,
+          1,
+          -6831.9
+        ]
+      ]
+    },
+    "solid": [
+      {
+        "start": [
+          -1699,
+          -6828
+        ],
+        "maxY": 1534.24,
+        "end": [
+          -1698.9,
+          1534.1,
+          -6827.8
+        ],
+        "fallDelta": 0
+      },
+      {
+        "start": [
+          -1695,
+          -6827.5
+        ],
+        "maxY": 1534.04,
+        "end": [
+          -1693.3,
+          1534,
+          -6832.7
+        ],
+        "fallDelta": 0
+      }
+    ]
+  },
+  "consoleErrors": [],
+  "pageErrors": [],
+  "world": "bc70ee9871ba5b3c"
+}

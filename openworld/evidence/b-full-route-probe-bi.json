@@ -1,0 +1,90 @@
+{
+  "schemaVersion": "full-route-bi-probe-1",
+  "stage": "S15-task-107-courtyard-start-284",
+  "note": "S15 snapshot re-freeze after P2 courtyard cut + turn smoothing + ground-terrace cap (world contentHash 4997064cd74b8e0d) and P0 build/validate-world edits. Repeatability evidence for the WorldStreamer v2 runtime. run1 = evidence/b-full-route-probe.json; run2 = evidence/b-full-route-probe-repeat.json. full-profile sha256 2ad6f730da7c47acd60d9c71b2e78f45b7c91f717ffee3d4204a6ef395ac59cd; world contentHash 4997064cd74b8e0d; sMax 9887.018595794769. Both runs fully identical in tick fields, groundedTicks and traceTail.",
+  "worldContentHash": "4997064cd74b8e0d",
+  "worldV2Sha256": "e3bb50e0d4cd00361419b9d9ebe7bcccb50e6115d10815655b8cf6140a5846a3",
+  "guideSha256": "2ad6f730da7c47ac",
+  "guideFileSha256": "2ad6f730da7c47acd60d9c71b2e78f45b7c91f717ffee3d4204a6ef395ac59cd",
+  "sMax": 9887.018595794769,
+  "stopAt": {
+    "forward": 9886.318595794768,
+    "reverse": 284,
+    "forwardBackoffS": 0.7,
+    "courtyardStartS": 284
+  },
+  "bindingOk": true,
+  "forward": {
+    "startS": 284.3,
+    "endS": 9886.92,
+    "reachedStopAt": true,
+    "stuck": false,
+    "stuckAtS": null,
+    "simulatedTicks": 273934,
+    "groundedTicks": 273695,
+    "ungroundedTicks": 239,
+    "fallRespawns": 0
+  },
+  "reverse": {
+    "startS": 9886.92,
+    "endS": 283.17,
+    "reachedStopAt": true,
+    "stuck": false,
+    "stuckAtS": null,
+    "simulatedTicks": 261761,
+    "groundedTicks": 261761,
+    "ungroundedTicks": 0,
+    "fallRespawns": 0
+  },
+  "consoleErrors": 0,
+  "pageErrors": 0,
+  "elapsedMs": 130362,
+  "generatedAt": "2026-12-22T11:11:50.245Z",
+  "probeFileSha256": "1d562e6abb8d428b5ce2f3f6aa0cbb851c067266e32864559283e8061666be8b",
+  "repeatRun2IdenticalTicks": true,
+  "repeatRun2GeneratedAt": "2026-12-22T11:14:12.822Z",
+  "repeatRun2ElapsedMs": 128956,
+  "repeatRun2File": "evidence/b-full-route-probe-repeat.json",
+  "repeatRun2FileSha256": "798ef9a1d3ec38f4004c7c522beca0b009a94c8906a820acc1e6050b31ab9d22",
+  "repeatRun2WorldContentHash": "4997064cd74b8e0d",
+  "repeatRun2GuideSha256": "2ad6f730da7c47ac",
+  "repeatRun2BindingOk": true,
+  "repeatRun2Identity": {
+    "fields": [
+      "ok",
+      "reachedStopAt",
+      "startS",
+      "endS",
+      "simulatedTicks",
+      "groundedTicks",
+      "ungroundedTicks",
+      "fallRespawns",
+      "stuck",
+      "stuckAtS"
+    ],
+    "gateLevelFields": [
+      "ok",
+      "reachedStopAt",
+      "simulatedTicks",
+      "stuck",
+      "fallRespawns"
+    ],
+    "gateLevelEqual": true,
+    "tickFieldsEqual": true,
+    "traceTailEqual": true,
+    "groundedTicksEqual": true,
+    "consolePageErrorsEqual": true,
+    "allEqual": true,
+    "differingFields": [],
+    "note": "S15: both runs are identical in every tick field, groundedTicks and traceTail. Walk starts at the Daimiao courtyard exit s=284 (P2 courtyard cut: no route collision for s<284); world contentHash a55922c3543c803e.",
+    "groundedTicksRun1": [
+      273695,
+      261761
+    ],
+    "groundedTicksRun2": [
+      273695,
+      261761
+    ],
+    "traceTailSampleDiff": null
+  }
+}

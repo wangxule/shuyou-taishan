@@ -1,0 +1,230 @@
+{
+  "generatedAt": "2026-12-19T06:49:20.180Z",
+  "note": "Playwright WebKit on Windows; directional Safari-family evidence only",
+  "results": [
+    {
+      "engine": "webkit-playwright",
+      "zone": "street",
+      "quality": "standard",
+      "ready": true,
+      "wallReadyMs": 1106,
+      "backend": "webgl2",
+      "tier": "standard",
+      "fallbackReason": null,
+      "stats": {
+        "zone": "street",
+        "startedAt": "2026-12-19T06:49:07.090Z",
+        "fetchMs": 11,
+        "glbLoadMs": 0,
+        "physicsMs": 0,
+        "totalMs": 205,
+        "glbBytes": 4833184,
+        "colliderBytes": 149186,
+        "glbTriangles": 45231,
+        "glbMeshes": 10,
+        "colliderBodies": 175,
+        "groundTriangles": 324,
+        "notes": [
+          "P1: street loads one spatial cell (a/b/c) at a time; next cell is warmed in the background and the old cell is disposed after 40 m hysteresis.",
+          "P1: cells are generated in scripts/build-world.mjs from the source GLB; materials/textures are cloned per cell.",
+          "P1: the hairpin chord and smooth stair ramp are now produced by scripts/build-world.mjs (not runtime patches); they remain candidate data repairs needing field validation."
+        ]
+      },
+      "perf": {
+        "renderFrames": 74,
+        "simTicks": 129,
+        "elapsedSec": 2.25,
+        "avgFps": 32.86,
+        "p50FrameMs": 27,
+        "p95FrameMs": 43,
+        "p99FrameMs": 77,
+        "droppedTicks": 5,
+        "maxFrameMs": 169
+      },
+      "short": {
+        "ok": true,
+        "endS": 1660.6
+      },
+      "walk": {
+        "ok": true,
+        "reachedStopAt": true,
+        "startS": 1660.6,
+        "endS": 1896.6,
+        "fallRespawns": 0,
+        "groundedTicks": 5751,
+        "ungroundedTicks": 8
+      },
+      "apiErrors": [],
+      "consoleErrors": [],
+      "pageErrors": []
+    },
+    {
+      "engine": "webkit-playwright",
+      "zone": "street",
+      "quality": "high",
+      "ready": true,
+      "wallReadyMs": 761,
+      "backend": "webgl2",
+      "tier": "high",
+      "fallbackReason": "navigator.gpu is unavailable",
+      "stats": {
+        "zone": "street",
+        "startedAt": "2026-12-19T06:49:10.751Z",
+        "fetchMs": 17,
+        "glbLoadMs": 0,
+        "physicsMs": 0,
+        "totalMs": 191,
+        "glbBytes": 4833184,
+        "colliderBytes": 149186,
+        "glbTriangles": 45231,
+        "glbMeshes": 10,
+        "colliderBodies": 175,
+        "groundTriangles": 324,
+        "notes": [
+          "P1: street loads one spatial cell (a/b/c) at a time; next cell is warmed in the background and the old cell is disposed after 40 m hysteresis.",
+          "P1: cells are generated in scripts/build-world.mjs from the source GLB; materials/textures are cloned per cell.",
+          "P1: the hairpin chord and smooth stair ramp are now produced by scripts/build-world.mjs (not runtime patches); they remain candidate data repairs needing field validation."
+        ]
+      },
+      "perf": {
+        "renderFrames": 75,
+        "simTicks": 129,
+        "elapsedSec": 2.26,
+        "avgFps": 33.24,
+        "p50FrameMs": 26,
+        "p95FrameMs": 41,
+        "p99FrameMs": 89,
+        "droppedTicks": 5,
+        "maxFrameMs": 143
+      },
+      "short": {
+        "ok": true,
+        "endS": 1660.6
+      },
+      "walk": {
+        "ok": true,
+        "reachedStopAt": true,
+        "startS": 1660.6,
+        "endS": 1896.6,
+        "fallRespawns": 0,
+        "groundedTicks": 5757,
+        "ungroundedTicks": 4
+      },
+      "apiErrors": [],
+      "consoleErrors": [],
+      "pageErrors": []
+    },
+    {
+      "engine": "webkit-playwright",
+      "zone": "stairs",
+      "quality": "standard",
+      "ready": true,
+      "wallReadyMs": 765,
+      "backend": "webgl2",
+      "tier": "standard",
+      "fallbackReason": null,
+      "stats": {
+        "zone": "stairs",
+        "startedAt": "2026-12-19T06:49:14.333Z",
+        "fetchMs": 16,
+        "glbLoadMs": 0,
+        "physicsMs": 0,
+        "totalMs": 126,
+        "glbBytes": 292380,
+        "colliderBytes": 0,
+        "glbTriangles": 9846,
+        "glbMeshes": 4,
+        "colliderBodies": 25,
+        "groundTriangles": 316,
+        "notes": [
+          "P1: stairs now streams 2 cells (corridor chunk + spatially filtered props + per-cell 3-column ramp collision).",
+          "P1: collision is generated at build time from profile non-riser rows; visual steps remain intact.",
+          "P1: rails/props still use 52 simple invisible boundary walls, not per-prop collision."
+        ]
+      },
+      "perf": {
+        "renderFrames": 81,
+        "simTicks": 135,
+        "elapsedSec": 2.3,
+        "avgFps": 35.22,
+        "p50FrameMs": 28,
+        "p95FrameMs": 40,
+        "p99FrameMs": 69,
+        "droppedTicks": 2,
+        "maxFrameMs": 118
+      },
+      "short": {
+        "ok": true,
+        "endS": 8258.77
+      },
+      "walk": {
+        "ok": true,
+        "reachedStopAt": true,
+        "startS": 8258.77,
+        "endS": 8340.43,
+        "fallRespawns": 0,
+        "groundedTicks": 2291,
+        "ungroundedTicks": 26
+      },
+      "apiErrors": [],
+      "consoleErrors": [],
+      "pageErrors": []
+    },
+    {
+      "engine": "webkit-playwright",
+      "zone": "stairs",
+      "quality": "high",
+      "ready": true,
+      "wallReadyMs": 755,
+      "backend": "webgl2",
+      "tier": "high",
+      "fallbackReason": "navigator.gpu is unavailable",
+      "stats": {
+        "zone": "stairs",
+        "startedAt": "2026-12-19T06:49:17.662Z",
+        "fetchMs": 13,
+        "glbLoadMs": 0,
+        "physicsMs": 0,
+        "totalMs": 120,
+        "glbBytes": 292380,
+        "colliderBytes": 0,
+        "glbTriangles": 9846,
+        "glbMeshes": 4,
+        "colliderBodies": 25,
+        "groundTriangles": 316,
+        "notes": [
+          "P1: stairs now streams 2 cells (corridor chunk + spatially filtered props + per-cell 3-column ramp collision).",
+          "P1: collision is generated at build time from profile non-riser rows; visual steps remain intact.",
+          "P1: rails/props still use 52 simple invisible boundary walls, not per-prop collision."
+        ]
+      },
+      "perf": {
+        "renderFrames": 81,
+        "simTicks": 135,
+        "elapsedSec": 2.31,
+        "avgFps": 35.02,
+        "p50FrameMs": 29,
+        "p95FrameMs": 38,
+        "p99FrameMs": 62,
+        "droppedTicks": 2,
+        "maxFrameMs": 108
+      },
+      "short": {
+        "ok": true,
+        "endS": 8258.77
+      },
+      "walk": {
+        "ok": true,
+        "reachedStopAt": true,
+        "startS": 8258.77,
+        "endS": 8340.43,
+        "fallRespawns": 0,
+        "groundedTicks": 2291,
+        "ungroundedTicks": 25
+      },
+      "apiErrors": [],
+      "consoleErrors": [],
+      "pageErrors": []
+    }
+  ]
+}

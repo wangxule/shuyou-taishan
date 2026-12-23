@@ -1,0 +1,2240 @@
+{
+  "schemaVersion": "panorama-p1-runtime-e2e-2",
+  "task": "task-94 + task-100 (P1 batch1)",
+  "generatedAt": "2026-12-20T05:43:44.609Z",
+  "url": "http://127.0.0.1:4195/?panorama=1",
+  "verdict": "PASS",
+  "summary": {
+    "total": 144,
+    "pass": 144,
+    "fail": 0,
+    "consoleErrors": 0,
+    "pageErrors": 0
+  },
+  "inputs": {
+    "worldV3Sha256": "35eac4cef0d42ba3ba6197947a01df2cb2311cdf9c37ea51597c0a00228a08da",
+    "attractionsHash": "0e4800ec9524829f",
+    "contentHash": "a4d255d335514a7f",
+    "lod0": {
+      "url": "landmarks/daimiao/lod0.glb",
+      "sha256": "2f684815ac2da58c1fefbaa33b46db2e9f1a60622551e6cba42f2a80c7b603f1",
+      "bytes": 17650296,
+      "triangles": 198135
+    },
+    "lod1": {
+      "url": "landmarks/daimiao/lod1.glb",
+      "sha256": "7c432e2f5dc899d07f97e3c18958e8fc60ef04b51c3fefb8413a4d84cbfb0124",
+      "bytes": 310012,
+      "triangles": 5056
+    },
+    "appTsSha256": "ce30fc4498b42742c937ac5397d4e8c99342b1e208888af05f886fee198b793b",
+    "collision": {
+      "url": "landmarks/daimiao/collision.json",
+      "sha256": "a6c6769cd5559746ffd0c4bf88562306f863221d9c1751c77a2f0faf3bb0b410",
+      "bytes": 242225,
+      "proxies": 298
+    },
+    "expected": {
+      "arrivalDistM": 26.956,
+      "heroDistM": 377.134,
+      "lod0DistanceM": 60,
+      "stationS": 0
+    },
+    "batch1": {
+      "ids": [
+        "daizongfang",
+        "guandimiao",
+        "yitianmen",
+        "hongmengong"
+      ],
+      "collisionProxies": {
+        "daimiao": 298,
+        "daizongfang": 7,
+        "guandimiao": 23,
+        "yitianmen": 3,
+        "hongmengong": 49
+      },
+      "collisionTotal": 380,
+      "tourViewIds": {
+        "daizongfang": [
+          "arrival",
+          "hero",
+          "detail",
+          "north"
+        ],
+        "guandimiao": [
+          "arrival",
+          "hero",
+          "gate",
+          "detail",
+          "courtyard"
+        ],
+        "yitianmen": [
+          "arrival",
+          "hero",
+          "tianjie",
+          "aerial"
+        ],
+        "hongmengong": [
+          "arrival",
+          "hero",
+          "detail",
+          "archways",
+          "aerial",
+          "interior"
+        ]
+      },
+      "lod0Triangles": {
+        "daizongfang": 29818,
+        "guandimiao": 117954,
+        "yitianmen": 30100,
+        "hongmengong": 175170
+      },
+      "lod1Triangles": {
+        "daizongfang": 5474,
+        "guandimiao": 27136,
+        "yitianmen": 730,
+        "hongmengong": 16304
+      }
+    }
+  },
+  "checks": [
+    {
+      "id": "optout.ready",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "optout.noTourState",
+      "ok": true,
+      "detail": "{\"zone\":\"street\",\"screen\":\"title\",\"snap\":null}"
+    },
+    {
+      "id": "optout.noTourDom",
+      "ok": true,
+      "detail": "{\"zone\":\"street\",\"screen\":\"title\",\"tourApi\":\"function\",\"tourSnapshot\":null,\"openBtn\":false,\"overview\":false,\"bar\":false,\"tourActive\":false}"
+    },
+    {
+      "id": "optout.noPageErrors",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "id": "boot.ready",
+      "ok": true,
+      "detail": "1032 ms"
+    },
+    {
+      "id": "boot.panoramaImpliesFullRoute",
+      "ok": true,
+      "detail": "full sMax=9903.323787918433"
+    },
+    {
+      "id": "boot.startsInWalk",
+      "ok": true,
+      "detail": "walk / null / title"
+    },
+    {
+      "id": "boot.registry26",
+      "ok": true,
+      "detail": "{\"total\":26,\"visitable\":5,\"byStatus\":{\"ready\":1,\"partial\":4,\"contract-only\":21},\"byArea\":{\"山麓\":4,\"红门幽境\":6,\"中天云梯\":10,\"岱顶天街\":6},\"lod0Ready\":5,\"lod1Ready\":5,\"hlodReady\":1,\"collisionReady\":5,\"views\":10}"
+    },
+    {
+      "id": "boot.registryMatchesWorldV3",
+      "ok": true,
+      "detail": "26 stations"
+    },
+    {
+      "id": "boot.collisionLoaded",
+      "ok": true,
+      "detail": "{\"loaded\":true,\"proxies\":380,\"error\":null,\"stations\":[{\"stationId\":\"daimiao\",\"loaded\":true,\"proxies\":298,\"error\":null},{\"stationId\":\"daizongfang\",\"loaded\":true,\"proxies\":7,\"error\":null},{\"stationId\":\"guandimiao\",\"loaded\":true,\"proxies\":23,\"error\":null},{\"stationId\":\"yitianmen\",\"loaded\":true,\"proxies\":3,\"error\":null},{\"stationId\":\"hongmengong\",\"loaded\":true,\"proxies\":49,\"error\":null}],\"loadedStations\":5,\"expectedStations\":5}"
+    },
+    {
+      "id": "boot.collisionDocBound",
+      "ok": true,
+      "detail": "{\"perStation\":{\"daimiao\":298,\"daizongfang\":7,\"guandimiao\":23,\"yitianmen\":3,\"hongmengong\":49},\"total\":380}"
+    },
+    {
+      "id": "boot.list26FiveVisitable",
+      "ok": true,
+      "detail": "daimiao,daizongfang,guandimiao,yitianmen,hongmengong"
+    },
+    {
+      "id": "boot.tourApiSurface",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "boot.overlayMounted",
+      "ok": true,
+      "detail": "open button visible, overview/bar hidden"
+    },
+    {
+      "id": "start.playing",
+      "ok": true,
+      "detail": "playing"
+    },
+    {
+      "id": "overview.openViaO",
+      "ok": true,
+      "detail": "overview"
+    },
+    {
+      "id": "overview.noAutoPauseOnPointerUnlock",
+      "ok": true,
+      "detail": "screen=playing locked=false"
+    },
+    {
+      "id": "overview.dom26FiveEnabled",
+      "ok": true,
+      "detail": "{\"total\":26,\"enabled\":[\"daimiao\",\"daizongfang\",\"guandimiao\",\"yitianmen\",\"hongmengong\"]}"
+    },
+    {
+      "id": "overview.domSummary",
+      "ok": true,
+      "detail": "共 26 站 · 可进入 5（partial 4 / ready 1）· 契约占位 21 · 点击金色站点进入导览"
+    },
+    {
+      "id": "overview.barHiddenTourActive",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "enter.guidedArrival",
+      "ok": true,
+      "detail": "guided arrival"
+    },
+    {
+      "id": "enter.arrivalSettled",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "arrival.cameraIsArrivalView",
+      "ok": true,
+      "detail": "{\"x\":26.56,\"y\":155.65,\"z\":-4.3}"
+    },
+    {
+      "id": "arrival.viewIdsAndIndex",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "arrival.landmarksReady",
+      "ok": true,
+      "detail": "{\"lod0\":198135,\"lod1\":5056,\"meshes\":255}"
+    },
+    {
+      "id": "arrival.landmarkMeshesLoaded",
+      "ok": true,
+      "detail": "255 meshes"
+    },
+    {
+      "id": "arrival.lod0Active",
+      "ok": true,
+      "detail": "active=lod0 d=26.956 threshold=60"
+    },
+    {
+      "id": "arrival.noLandmarkErrors",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "id": "arrival.teleportedToStationAnchor",
+      "ok": true,
+      "detail": "{\"s\":0,\"x\":26.56,\"y\":154.08,\"z\":-4.3}"
+    },
+    {
+      "id": "arrival.barVisibleActive",
+      "ok": true,
+      "detail": "bar=true"
+    },
+    {
+      "id": "hero.settled",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "hero.cameraIsHeroView",
+      "ok": true,
+      "detail": "{\"x\":46.62,\"y\":216,\"z\":369.07}"
+    },
+    {
+      "id": "hero.lod1Active",
+      "ok": true,
+      "detail": "active=lod1 d=377.134"
+    },
+    {
+      "id": "hero.lodMeshToggle",
+      "ok": true,
+      "detail": "loadedTriangles=203191"
+    },
+    {
+      "id": "hero.playerUnchanged",
+      "ok": true,
+      "detail": "s=0 tick=132 vs 132"
+    },
+    {
+      "id": "guided.setViewArrivalViaApi",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "guided.lod0BackAfterReturn",
+      "ok": true,
+      "detail": "lod0"
+    },
+    {
+      "id": "guided.startTourResetsArrival",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "guided.nextViewHero",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "guided.prevViewArrival",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "guided.nextViewOldSiteViews",
+      "ok": true,
+      "detail": "tiankuang,tiankuang_3q,zhengyangmen"
+    },
+    {
+      "id": "guided.nextTokenWraps",
+      "ok": true,
+      "detail": "after zhengyangmen -> arrival"
+    },
+    {
+      "id": "guided.playerStillUnchanged",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "orbit.modeEntered",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "orbit.lookAroundYawPitch",
+      "ok": true,
+      "detail": "{\"yawDeg\":30,\"pitchDeg\":10,\"yawLimitDeg\":110,\"pitchMinDeg\":-28,\"pitchMaxDeg\":34}"
+    },
+    {
+      "id": "orbit.eyeFixed",
+      "ok": true,
+      "detail": "{\"x\":26.56,\"y\":155.65,\"z\":-4.3}"
+    },
+    {
+      "id": "orbit.targetRotated",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "orbit.clamped",
+      "ok": true,
+      "detail": "{\"yaw\":110,\"pitch\":-28,\"lim\":110,\"pmin\":-28}"
+    },
+    {
+      "id": "photo.enteredFromTour",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "photo.seededFromTourView",
+      "ok": true,
+      "detail": "{\"yaw\":-2.168,\"tourYaw\":-2.167508292171835}"
+    },
+    {
+      "id": "photo.barHiddenInPhoto",
+      "ok": true,
+      "detail": "bar hidden by body.photo-mode"
+    },
+    {
+      "id": "photo.capturedRealPng",
+      "ok": true,
+      "detail": "{\"w\":1280,\"h\":800,\"bytes\":817599}"
+    },
+    {
+      "id": "photo.exitRestoresTourView",
+      "ok": true,
+      "detail": "{\"mode\":\"orbit\",\"viewId\":\"arrival\",\"active\":false,\"camera\":{\"position\":{\"x\":26.56,\"y\":155.65,\"z\":-4.3},\"target\":{\"x\":-40.742473883032986,\"y\":179.49073093051643,\"z\":-50.01996016973745},\"yaw\":-2.167508292171835,\"pitch\":0.28503799741192837,\"fov\":0.9599310885968813,\"fovDeg\":55}}"
+    },
+    {
+      "id": "orbit.backToGuided",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "exit.backToWalk",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "exit.cameraReturnsToPlayer",
+      "ok": true,
+      "detail": "{\"x\":26.56,\"y\":155.70000000000002,\"z\":-4.3} feet=26.56,154.08,-4.3"
+    },
+    {
+      "id": "exit.overlayHidden",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "exit.resumeTipVisibleAgain",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "walk.simulateAfterExit",
+      "ok": true,
+      "detail": "{\"start\":0,\"end\":2.01,\"ticks\":45}"
+    },
+    {
+      "id": "courtyard.pointerLockForKeyboard",
+      "ok": true,
+      "detail": "locked=true"
+    },
+    {
+      "id": "courtyard.wallBlocksPlayer",
+      "ok": true,
+      "detail": "x 26.4 -> 29.56095855080973"
+    },
+    {
+      "id": "courtyard.wallStopsFurtherAdvance",
+      "ok": true,
+      "detail": "x 29.56095855080973 -> 29.560958784162118"
+    },
+    {
+      "id": "courtyard.walkBackFromWall",
+      "ok": true,
+      "detail": "x 26.572048614750727"
+    },
+    {
+      "id": "courtyard.leaveRouteNoDeath",
+      "ok": true,
+      "detail": "{\"zone\":\"full\",\"ready\":true,\"started\":true,\"locked\":true,\"x\":38.165,\"y\":154.10295,\"z\":-26.459999999999997,\"s\":20.017436512473918,\"lateral\":14.996535,\"speed\":0,\"grounded\":true,\"yaw\":-2.9808832761806427,\"pitch\":-0.02,\"tick\":558,\"fallRespawns\":0,\"quality\":{\"requested\":\"standard\",\"tier\":\"standard\",\"backend\":\"webgl2\",\"devicePixelRatio\":1,\"basePixelRatio\":1,\"renderScale\":1,\"effectivePixelRatio\":1,\"hardwareScaling\":1,\"userAgent\":\"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36\"},\"stats\":{\"zone\":\"full\",\"startedAt\":\"2026-12-20T05:42:45.743Z\",\"fetchMs\":49.5,\"glbLoadMs\":579.8,\"physicsMs\":19.6,\"totalMs\":75.9,\"glbBytes\":174384,\"colli"
+    },
+    {
+      "id": "courtyard.keyboardWalkInCourtyard",
+      "ok": true,
+      "detail": "moved 3.05 m"
+    },
+    {
+      "id": "courtyard.farSideNoDeath",
+      "ok": true,
+      "detail": "{\"zone\":\"full\",\"ready\":true,\"started\":true,\"locked\":true,\"x\":57.905,\"y\":154.10295,\"z\":-29.66,\"s\":35.47814488167656,\"lateral\":33.85912599841252,\"speed\":0,\"grounded\":true,\"yaw\":-2.9808832761806427,\"pitch\":-0.02,\"tick\":724,\"fallRespawns\":0,\"quality\":{\"requested\":\"standard\",\"tier\":\"standard\",\"backend\":\"webgl2\",\"devicePixelRatio\":1,\"basePixelRatio\":1,\"renderScale\":1,\"effectivePixelRatio\":1,\"hardwareScaling\":1,\"userAgent\":\"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36\"},\"stats\":{\"zone\":\"full\",\"startedAt\":\"2026-12-20T05:42:45.743Z\",\"fetchMs\":49.5,\"glbLoadMs\":579.8,\"physicsMs\":19.6,\"totalMs\":75.9,\"glbBytes\":174384,\"colliderByt"
+    },
+    {
+      "id": "courtyard.guidedBeforeInterrupt",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "courtyard.wasdInterruptsGuidedToWalk",
+      "ok": true,
+      "detail": "{\"mode\":\"walk\",\"s\":1.0028459502834923,\"x\":26.354156225150323,\"z\":-5.569607190970637}"
+    },
+    {
+      "id": "api.enterStationTopLevel",
+      "ok": true,
+      "detail": "{\"mode\":\"guided\",\"stationId\":\"daimiao\",\"viewId\":\"arrival\"}"
+    },
+    {
+      "id": "key.escapeExitsTourNoPause",
+      "ok": true,
+      "detail": "mode=walk"
+    },
+    {
+      "id": "overview.closeRestoresGuidedHero",
+      "ok": true,
+      "detail": "hero"
+    },
+    {
+      "id": "guided.apiPhotoExitPhoto",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "api.tourExit",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "api.contractOnlyRejected",
+      "ok": true,
+      "detail": "attraction-not-visitable: wanxianlou has no authored views (status contract-only)"
+    },
+    {
+      "id": "api.walkAfterRejected",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "mainline.ready",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "mainline.siteRuntimeOnMainline",
+      "ok": true,
+      "detail": "{\"loaded\":true,\"proxies\":380,\"error\":null,\"stations\":[{\"stationId\":\"daimiao\",\"loaded\":true,\"proxies\":298,\"error\":null},{\"stationId\":\"daizongfang\",\"loaded\":true,\"proxies\":7,\"error\":null},{\"stationId\":\"guandimiao\",\"loaded\":true,\"proxies\":23,\"error\":null},{\"stationId\":\"yitianmen\",\"loaded\":true,\"proxies\":3,\"error\":null},{\"stationId\":\"hongmengong\",\"loaded\":true,\"proxies\":49,\"error\":null}],\"loadedStations\":5,\"expectedStations\":5}"
+    },
+    {
+      "id": "mainline.dmainCopyPreserved",
+      "ok": true,
+      "detail": "{\"eyebrow\":\"TAISHAN YUDAO · D MAINLINE · 一日登顶\",\"hud\":\"岱庙 · 一日登顶\"}"
+    },
+    {
+      "id": "mainline.overlayMounted",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "mainline.landmarkPreloads",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "mainline.walkAtDaimiao",
+      "ok": true,
+      "detail": "{\"s\":1.0028459502834923,\"screen\":\"playing\",\"mode\":\"walk\",\"activeLod\":\"lod0\"}"
+    },
+    {
+      "id": "mainline.OOpensOverview",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "mainline.clickDaimiaoGuidedArrival",
+      "ok": true,
+      "detail": "{\"x\":26.56,\"y\":155.65,\"z\":-4.3}"
+    },
+    {
+      "id": "b1.daizongfang.enterGuidedArrival",
+      "ok": true,
+      "detail": "{\"mode\":\"guided\",\"stationId\":\"daizongfang\",\"viewId\":\"arrival\",\"viewIds\":[\"arrival\",\"hero\",\"detail\",\"north\"]}"
+    },
+    {
+      "id": "b1.daizongfang.arrivalSettled",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "b1.daizongfang.arrivalCamera",
+      "ok": true,
+      "detail": "{\"x\":14.21,\"y\":176,\"z\":-603.76}"
+    },
+    {
+      "id": "b1.daizongfang.tourViewIds",
+      "ok": true,
+      "detail": "arrival,hero,detail,north"
+    },
+    {
+      "id": "b1.daizongfang.landmarksReady",
+      "ok": true,
+      "detail": "{\"status\":\"ready\",\"lod0\":29818,\"lod1\":5474,\"meshes\":29}"
+    },
+    {
+      "id": "b1.daizongfang.lod0Arrival",
+      "ok": true,
+      "detail": "active=lod0 d=24.683 want 24.68"
+    },
+    {
+      "id": "b1.daizongfang.collisionStationLoaded",
+      "ok": true,
+      "detail": "{\"stationId\":\"daizongfang\",\"loaded\":true,\"proxies\":7,\"error\":null}"
+    },
+    {
+      "id": "b1.daizongfang.teleportedToStation",
+      "ok": true,
+      "detail": "{\"s\":699.2862187170012,\"px\":-12.47,\"pz\":-620.37,\"wantS\":698.780328}"
+    },
+    {
+      "id": "b1.daizongfang.heroView",
+      "ok": true,
+      "detail": "{\"x\":6.01,\"y\":168.2,\"z\":-601.66}"
+    },
+    {
+      "id": "b1.daizongfang.curatedExtraViews",
+      "ok": true,
+      "detail": "detail,north"
+    },
+    {
+      "id": "b1.daizongfang.nextWrapsToArrival",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "b1.daizongfang.playerUnchangedDuringTour",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "b1.daizongfang.walkRouteAfterTour",
+      "ok": true,
+      "detail": "{\"startS\":699.29,\"endS\":702.28,\"stuck\":false,\"fall\":0,\"grounded\":72}"
+    },
+    {
+      "id": "b1.daizongfang.lodSwitchFarNear",
+      "ok": true,
+      "detail": "{\"far\":{\"activeLod\":\"lod1\",\"distanceM\":120.704},\"near\":{\"activeLod\":\"lod0\",\"distanceM\":11.859}}"
+    },
+    {
+      "id": "b1.guandimiao.enterGuidedArrival",
+      "ok": true,
+      "detail": "{\"mode\":\"guided\",\"stationId\":\"guandimiao\",\"viewId\":\"arrival\",\"viewIds\":[\"arrival\",\"hero\",\"gate\",\"detail\",\"courtyard\"]}"
+    },
+    {
+      "id": "b1.guandimiao.arrivalSettled",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "b1.guandimiao.arrivalCamera",
+      "ok": true,
+      "detail": "{\"x\":-189.82,\"y\":247,\"z\":-1546}"
+    },
+    {
+      "id": "b1.guandimiao.tourViewIds",
+      "ok": true,
+      "detail": "arrival,hero,gate,detail,courtyard"
+    },
+    {
+      "id": "b1.guandimiao.landmarksReady",
+      "ok": true,
+      "detail": "{\"status\":\"ready\",\"lod0\":117954,\"lod1\":27136,\"meshes\":149}"
+    },
+    {
+      "id": "b1.guandimiao.lod0Arrival",
+      "ok": true,
+      "detail": "active=lod0 d=37.855 want 37.85"
+    },
+    {
+      "id": "b1.guandimiao.collisionStationLoaded",
+      "ok": true,
+      "detail": "{\"stationId\":\"guandimiao\",\"loaded\":true,\"proxies\":23,\"error\":null}"
+    },
+    {
+      "id": "b1.guandimiao.teleportedToStation",
+      "ok": true,
+      "detail": "{\"s\":1683.3396408680994,\"px\":-200.64,\"pz\":-1569.54,\"wantS\":1682.937845}"
+    },
+    {
+      "id": "b1.guandimiao.heroView",
+      "ok": true,
+      "detail": "{\"x\":-210.22,\"y\":234,\"z\":-1551.4}"
+    },
+    {
+      "id": "b1.guandimiao.curatedExtraViews",
+      "ok": true,
+      "detail": "gate,detail,courtyard"
+    },
+    {
+      "id": "b1.guandimiao.nextWrapsToArrival",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "b1.guandimiao.playerUnchangedDuringTour",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "b1.guandimiao.walkRouteAfterTour",
+      "ok": true,
+      "detail": "{\"startS\":1683.34,\"endS\":1686.34,\"stuck\":false,\"fall\":0,\"grounded\":72}"
+    },
+    {
+      "id": "b1.guandimiao.lodSwitchFarNear",
+      "ok": true,
+      "detail": "{\"far\":{\"activeLod\":\"lod1\",\"distanceM\":115.085},\"near\":{\"activeLod\":\"lod0\",\"distanceM\":11.405}}"
+    },
+    {
+      "id": "b1.yitianmen.enterGuidedArrival",
+      "ok": true,
+      "detail": "{\"mode\":\"guided\",\"stationId\":\"yitianmen\",\"viewId\":\"arrival\",\"viewIds\":[\"arrival\",\"hero\",\"tianjie\",\"aerial\"]}"
+    },
+    {
+      "id": "b1.yitianmen.arrivalSettled",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "b1.yitianmen.arrivalCamera",
+      "ok": true,
+      "detail": "{\"x\":-245.76,\"y\":241.6,\"z\":-1777.79}"
+    },
+    {
+      "id": "b1.yitianmen.tourViewIds",
+      "ok": true,
+      "detail": "arrival,hero,tianjie,aerial"
+    },
+    {
+      "id": "b1.yitianmen.landmarksReady",
+      "ok": true,
+      "detail": "{\"status\":\"ready\",\"lod0\":30100,\"lod1\":730,\"meshes\":42}"
+    },
+    {
+      "id": "b1.yitianmen.lod0Arrival",
+      "ok": true,
+      "detail": "active=lod0 d=6.135 want 6.14"
+    },
+    {
+      "id": "b1.yitianmen.collisionStationLoaded",
+      "ok": true,
+      "detail": "{\"stationId\":\"yitianmen\",\"loaded\":true,\"proxies\":3,\"error\":null}"
+    },
+    {
+      "id": "b1.yitianmen.teleportedToStation",
+      "ok": true,
+      "detail": "{\"s\":1902.7478247700064,\"px\":-248.71921691419763,\"pz\":-1778.5265002770823,\"wantS\":1902.472889}"
+    },
+    {
+      "id": "b1.yitianmen.heroView",
+      "ok": true,
+      "detail": "{\"x\":-246.16,\"y\":241.6,\"z\":-1766.39}"
+    },
+    {
+      "id": "b1.yitianmen.curatedExtraViews",
+      "ok": true,
+      "detail": "tianjie,aerial"
+    },
+    {
+      "id": "b1.yitianmen.nextWrapsToArrival",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "b1.yitianmen.playerUnchangedDuringTour",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "b1.yitianmen.walkRouteAfterTour",
+      "ok": true,
+      "detail": "{\"startS\":1902.75,\"endS\":1905.54,\"stuck\":false,\"fall\":0,\"grounded\":86}"
+    },
+    {
+      "id": "b1.yitianmen.lodSwitchFarNear",
+      "ok": true,
+      "detail": "{\"far\":{\"activeLod\":\"lod1\",\"distanceM\":118.442},\"near\":{\"activeLod\":\"lod0\",\"distanceM\":5.918}}"
+    },
+    {
+      "id": "b1.hongmengong.enterGuidedArrival",
+      "ok": true,
+      "detail": "{\"mode\":\"guided\",\"stationId\":\"hongmengong\",\"viewId\":\"arrival\",\"viewIds\":[\"arrival\",\"hero\",\"detail\",\"archways\",\"aerial\",\"interior\"]}"
+    },
+    {
+      "id": "b1.hongmengong.arrivalSettled",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "b1.hongmengong.arrivalCamera",
+      "ok": true,
+      "detail": "{\"x\":-284.95,\"y\":260.5,\"z\":-1748.47}"
+    },
+    {
+      "id": "b1.hongmengong.tourViewIds",
+      "ok": true,
+      "detail": "arrival,hero,detail,archways,aerial,interior"
+    },
+    {
+      "id": "b1.hongmengong.landmarksReady",
+      "ok": true,
+      "detail": "{\"status\":\"ready\",\"lod0\":175170,\"lod1\":16304,\"meshes\":293}"
+    },
+    {
+      "id": "b1.hongmengong.lod0Arrival",
+      "ok": true,
+      "detail": "active=lod0 d=44.503 want 44.50"
+    },
+    {
+      "id": "b1.hongmengong.collisionStationLoaded",
+      "ok": true,
+      "detail": "{\"stationId\":\"hongmengong\",\"loaded\":true,\"proxies\":49,\"error\":null}"
+    },
+    {
+      "id": "b1.hongmengong.teleportedToStation",
+      "ok": true,
+      "detail": "{\"s\":1908.237779366163,\"px\":-252.84688258708508,\"pz\":-1782.1365433506471,\"wantS\":1908.109861}"
+    },
+    {
+      "id": "b1.hongmengong.heroView",
+      "ok": true,
+      "detail": "{\"x\":-258.55,\"y\":245,\"z\":-1759.97}"
+    },
+    {
+      "id": "b1.hongmengong.curatedExtraViews",
+      "ok": true,
+      "detail": "detail,archways,aerial,interior"
+    },
+    {
+      "id": "b1.hongmengong.nextWrapsToArrival",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "b1.hongmengong.playerUnchangedDuringTour",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "b1.hongmengong.walkRouteAfterTour",
+      "ok": true,
+      "detail": "{\"startS\":1908.24,\"endS\":1911.27,\"stuck\":false,\"fall\":0,\"grounded\":93}"
+    },
+    {
+      "id": "b1.hongmengong.lodSwitchFarNear",
+      "ok": true,
+      "detail": "{\"far\":{\"activeLod\":\"lod1\",\"distanceM\":119.817},\"near\":{\"activeLod\":\"lod0\",\"distanceM\":7}}"
+    },
+    {
+      "id": "final.consoleErrorsZero",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "id": "final.pageErrorsZero",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "id": "final.apiErrorsZero",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "id": "final.noFallRespawns",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "id": "final.backToWalkScreenPlaying",
+      "ok": true,
+      "detail": ""
+    }
+  ],
+  "samples": {
+    "shots": [
+      "evidence/panorama-p1-batch1/shots/01-title.png",
+      "evidence/panorama-p1-batch1/shots/02-overview.png",
+      "evidence/panorama-p1-batch1/shots/03-arrival.png",
+      "evidence/panorama-p1-batch1/shots/04-hero.png",
+      "evidence/panorama-p1-batch1/shots/04b-tiankuang.png",
+      "evidence/panorama-p1-batch1/shots/05-orbit.png",
+      "evidence/panorama-p1-batch1/shots/06-photo.png",
+      "evidence/panorama-p1-batch1/shots/07-courtyard-walk.png",
+      "evidence/p1-panorama-runtime/shots/08-mainline-daimiao.png",
+      "evidence/p1-panorama-runtime/shots/09-mainline-arrival.png",
+      "evidence/panorama-p1-batch1/shots/b1-daizongfang-arrival.png",
+      "evidence/panorama-p1-batch1/shots/b1-daizongfang-hero.png",
+      "evidence/panorama-p1-batch1/shots/b1-daizongfang-extra.png",
+      "evidence/panorama-p1-batch1/shots/b1-guandimiao-arrival.png",
+      "evidence/panorama-p1-batch1/shots/b1-guandimiao-hero.png",
+      "evidence/panorama-p1-batch1/shots/b1-guandimiao-extra.png",
+      "evidence/panorama-p1-batch1/shots/b1-yitianmen-arrival.png",
+      "evidence/panorama-p1-batch1/shots/b1-yitianmen-hero.png",
+      "evidence/panorama-p1-batch1/shots/b1-yitianmen-extra.png",
+      "evidence/panorama-p1-batch1/shots/b1-hongmengong-arrival.png",
+      "evidence/panorama-p1-batch1/shots/b1-hongmengong-hero.png",
+      "evidence/panorama-p1-batch1/shots/b1-hongmengong-extra.png"
+    ],
+    "timings": {
+      "bootMs": 1032,
+      "enterStationMs": 50,
+      "batch1_daizongfang_enterMs": 165,
+      "batch1_guandimiao_enterMs": 230,
+      "batch1_yitianmen_enterMs": 164,
+      "batch1_hongmengong_enterMs": 399
+    },
+    "optOut": {
+      "zone": "street",
+      "screen": "title",
+      "tourApi": "function",
+      "tourSnapshot": null,
+      "openBtn": false,
+      "overview": false,
+      "bar": false,
+      "tourActive": false
+    },
+    "boot": {
+      "zone": "full",
+      "routeMaxS": 9903.323787918433,
+      "s": 1.0028459502834923,
+      "screen": "title",
+      "mode": "walk",
+      "registry": {
+        "total": 26,
+        "visitable": 5,
+        "byStatus": {
+          "ready": 1,
+          "partial": 4,
+          "contract-only": 21
+        },
+        "byArea": {
+          "山麓": 4,
+          "红门幽境": 6,
+          "中天云梯": 10,
+          "岱顶天街": 6
+        },
+        "lod0Ready": 5,
+        "lod1Ready": 5,
+        "hlodReady": 1,
+        "collisionReady": 5,
+        "views": 10
+      },
+      "landmark": {
+        "lod0DistanceM": 60,
+        "loadedStations": 0,
+        "stations": [
+          {
+            "id": "daimiao",
+            "status": "loading"
+          }
+        ]
+      }
+    },
+    "start": {
+      "screen": "playing",
+      "locked": true
+    },
+    "overview": {
+      "visible": true,
+      "total": 26,
+      "enabled": 5,
+      "enabledIds": [
+        "daimiao",
+        "daizongfang",
+        "guandimiao",
+        "yitianmen",
+        "hongmengong"
+      ],
+      "summary": "共 26 站 · 可进入 5（partial 4 / ready 1）· 契约占位 21 · 点击金色站点进入导览",
+      "barHidden": true,
+      "tourActive": true
+    },
+    "arrival": {
+      "mode": "guided",
+      "viewId": "arrival",
+      "viewIndex": 0,
+      "camera": {
+        "position": {
+          "x": 26.56,
+          "y": 155.65,
+          "z": -4.3
+        },
+        "target": {
+          "x": -10.13,
+          "y": 165,
+          "z": -80.16
+        },
+        "yaw": -2.6911070677701336,
+        "pitch": 0.11050507221249542,
+        "fov": 0.9599310885968813,
+        "fovDeg": 55
+      },
+      "player": {
+        "s": 0,
+        "x": 26.56,
+        "y": 154.08,
+        "z": -4.3
+      },
+      "stateS": 0,
+      "landmark": {
+        "status": "ready",
+        "activeLod": "lod0",
+        "distanceM": 26.956,
+        "meshes": 255,
+        "loadedTriangles": 203191,
+        "lod0": {
+          "state": "ready",
+          "url": "landmarks/daimiao/lod0.glb",
+          "manifestState": "ready",
+          "declaredTriangles": 198135,
+          "loadedTriangles": 198135,
+          "bytes": 17650296,
+          "meshes": 253,
+          "error": null,
+          "loadMs": 1031.3
+        },
+        "lod1": {
+          "state": "ready",
+          "url": "landmarks/daimiao/lod1.glb",
+          "manifestState": "ready",
+          "declaredTriangles": 5056,
+          "loadedTriangles": 5056,
+          "bytes": 310012,
+          "meshes": 2,
+          "error": null,
+          "loadMs": 162.3
+        }
+      }
+    },
+    "hero": {
+      "viewId": "hero",
+      "viewIndex": 1,
+      "camera": {
+        "position": {
+          "x": 46.62,
+          "y": 216,
+          "z": 369.07
+        },
+        "target": {
+          "x": 8.15,
+          "y": 160,
+          "z": 64.49
+        },
+        "yaw": -3.015952868366952,
+        "pitch": -0.1804268073337298,
+        "fov": 0.3787364476827695,
+        "fovDeg": 21.7
+      },
+      "player": {
+        "s": 0,
+        "x": 26.56,
+        "y": 154.08,
+        "z": -4.3
+      },
+      "stateS": 0,
+      "tick": 132,
+      "activeLod": "lod1",
+      "distanceM": 377.134
+    },
+    "orbit": {
+      "orbit": {
+        "yawDeg": 30,
+        "pitchDeg": 10,
+        "yawLimitDeg": 110,
+        "pitchMinDeg": -28,
+        "pitchMaxDeg": 34
+      },
+      "camera": {
+        "position": {
+          "x": 26.56,
+          "y": 155.65,
+          "z": -4.3
+        },
+        "target": {
+          "x": -40.742473883032986,
+          "y": 179.49073093051643,
+          "z": -50.01996016973745
+        },
+        "yaw": -2.167508292171835,
+        "pitch": 0.28503799741192837,
+        "fov": 0.9599310885968813,
+        "fovDeg": 55
+      }
+    },
+    "photo": {
+      "active": true,
+      "view": {
+        "yaw": -2.168,
+        "pitch": 0.285,
+        "fov": 0.96,
+        "position": {
+          "x": 26.56,
+          "y": 155.65,
+          "z": -4.3
+        },
+        "shots": 0
+      },
+      "tourPhotoActive": true,
+      "lastShot": {
+        "id": 1,
+        "width": 1280,
+        "height": 800,
+        "bytes": 817599,
+        "takenAt": 1797745377137,
+        "yaw": -2.168,
+        "pitch": 0.285,
+        "fov": 0.96,
+        "fileName": "shuyou-taishan-photo-001-1797745377137.png"
+      }
+    },
+    "photoAfterExit": {
+      "mode": "orbit",
+      "viewId": "arrival",
+      "photoActive": false,
+      "camera": {
+        "position": {
+          "x": 26.56,
+          "y": 155.65,
+          "z": -4.3
+        },
+        "target": {
+          "x": -40.742473883032986,
+          "y": 179.49073093051643,
+          "z": -50.01996016973745
+        },
+        "yaw": -2.167508292171835,
+        "pitch": 0.28503799741192837,
+        "fov": 0.9599310885968813,
+        "fovDeg": 55
+      }
+    },
+    "exit": {
+      "state": {
+        "s": 0,
+        "x": 26.56,
+        "y": 154.08,
+        "z": -4.3,
+        "tick": 133
+      },
+      "camera": {
+        "x": 26.56,
+        "y": 155.70000000000002,
+        "z": -4.3
+      },
+      "tourActive": false,
+      "bar": false
+    },
+    "walkAfterExit": {
+      "ok": true,
+      "startS": 0,
+      "endS": 2.01,
+      "simulatedTicks": 45,
+      "stuck": false,
+      "fallRespawns": 0,
+      "groundedTicks": 45
+    },
+    "courtyard": {
+      "start": {
+        "zone": "full",
+        "ready": true,
+        "started": true,
+        "locked": true,
+        "x": 26.4,
+        "y": 154.09,
+        "z": -5.29,
+        "s": 1.0028459502834923,
+        "lateral": 0,
+        "speed": 0,
+        "grounded": true,
+        "yaw": -2.9808832761806427,
+        "pitch": -0.02,
+        "tick": 208,
+        "fallRespawns": 0,
+        "quality": {
+          "requested": "standard",
+          "tier": "standard",
+          "backend": "webgl2",
+          "devicePixelRatio": 1,
+          "basePixelRatio": 1,
+          "renderScale": 1,
+          "effectivePixelRatio": 1,
+          "hardwareScaling": 1,
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36"
+        },
+        "stats": {
+          "zone": "full",
+          "startedAt": "2026-12-20T05:42:45.743Z",
+          "fetchMs": 49.5,
+          "glbLoadMs": 579.8,
+          "physicsMs": 19.6,
+          "totalMs": 75.9,
+          "glbBytes": 174384,
+          "colliderBytes": 21440,
+          "glbTriangles": 4800,
+          "glbMeshes": 2,
+          "colliderBodies": 1,
+          "groundTriangles": 808,
+          "colliderProxies": 1,
+          "collisionDocBytes": 21440,
+          "notes": [
+            "B3: WorldStreamer v2 route runtime (default for all routes) — anchor-window prefetch, gate-first layer order, maxConcurrent=2, abort/retry/backoff, byte budgets.",
+            "B3/B4: route.streaming.requiredLayers = [\"collision\",\"navigation\"]; navigation is a required gate layer (nav-cell-v1 blocks, loader registered).",
+            "B4: navigation gate = verified nav-cell-v1 per-cell blocks (bytes/sha256 checked); cross-cell portal edges live in route.navigation.manifest (loadNavigationManifest).",
+            "B2: collision is instantiated from collider-proxy-v1 documents (one static Havok shape per proxy, filter masks applied); guide is navigation only."
+          ]
+        },
+        "timeToReadyMs": 828.7,
+        "timeToFirstInteractiveMs": 2257.5,
+        "routeMaxS": 9903.323787918433,
+        "streaming": {
+          "current": "full-000",
+          "loaded": [
+            "full-000",
+            "full-001"
+          ],
+          "pending": [],
+          "loadedBytes": 605532,
+          "cells": 66,
+          "events": [
+            {
+              "t": 16,
+              "kind": "load-start",
+              "cell": "full-000",
+              "s": 1
+            },
+            {
+              "t": 16,
+              "kind": "load-start",
+              "cell": "full-000",
+              "s": 1
+            },
+            {
+              "t": 128,
+              "kind": "load-start",
+              "cell": "full-001",
+              "s": 1
+            },
+            {
+              "t": 128,
+              "kind": "load-end",
+              "cell": "full-000",
+              "s": 1
+            },
+            {
+              "t": 128,
+              "kind": "load-start",
+              "cell": "full-001",
+              "s": 1
+            },
+            {
+              "t": 128,
+              "kind": "load-end",
+              "cell": "full-001",
+              "s": 1
+            },
+            {
+              "t": 128,
+              "kind": "load-start",
+              "cell": "full-000",
+              "s": 1
+            },
+            {
+              "t": 128,
+              "kind": "load-start",
+              "cell": "full-001",
+              "s": 1
+            },
+            {
+              "t": 644,
+              "kind": "visual-ready",
+              "cell": "full-000",
+              "s": 1
+            },
+            {
+              "t": 644,
+              "kind": "visual-ready",
+              "cell": "full-001",
+              "s": 1
+            }
+          ],
+          "mode": "v2",
+          "visualLoaded": [
+            "full-000",
+            "full-001"
+          ],
+          "desired": [
+            "full-000"
+          ],
+          "active": 0,
+          "peakBytes": 605532,
+          "budgetBytes": 50331648,
+          "failed": [],
+          "counters": {
+            "attempts": 6,
+            "retries": 0,
+            "cancels": 0,
+            "evictions": 0,
+            "stalls": 0,
+            "dedupeHits": 2,
+            "budgetSkips": 0,
+            "preemptions": 0,
+            "acquires": 0,
+            "releases": 0,
+            "timeouts": 0,
+            "budgetOverruns": 0,
+            "listenerErrors": 0,
+            "staleDiscards": 0
+          }
+        },
+        "screen": "playing",
+        "inputContext": "gameplay",
+        "speedTier": "brisk",
+        "tierMode": true,
+        "cameraMode": "first",
+        "jumpCount": 0,
+        "landed": false,
+        "landingCount": 0
+      },
+      "wallHit": {
+        "zone": "full",
+        "ready": true,
+        "started": true,
+        "locked": true,
+        "x": 29.56095855080973,
+        "y": 154.09000654387472,
+        "z": -5.924162012389443,
+        "s": 1.0028459502834923,
+        "lateral": 3.2213320116315156,
+        "speed": 0,
+        "grounded": true,
+        "yaw": -2.9808832761806427,
+        "pitch": -0.02,
+        "tick": 332,
+        "fallRespawns": 0,
+        "quality": {
+          "requested": "standard",
+          "tier": "standard",
+          "backend": "webgl2",
+          "devicePixelRatio": 1,
+          "basePixelRatio": 1,
+          "renderScale": 1,
+          "effectivePixelRatio": 1,
+          "hardwareScaling": 1,
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36"
+        },
+        "stats": {
+          "zone": "full",
+          "startedAt": "2026-12-20T05:42:45.743Z",
+          "fetchMs": 49.5,
+          "glbLoadMs": 579.8,
+          "physicsMs": 19.6,
+          "totalMs": 75.9,
+          "glbBytes": 174384,
+          "colliderBytes": 21440,
+          "glbTriangles": 4800,
+          "glbMeshes": 2,
+          "colliderBodies": 1,
+          "groundTriangles": 808,
+          "colliderProxies": 1,
+          "collisionDocBytes": 21440,
+          "notes": [
+            "B3: WorldStreamer v2 route runtime (default for all routes) — anchor-window prefetch, gate-first layer order, maxConcurrent=2, abort/retry/backoff, byte budgets.",
+            "B3/B4: route.streaming.requiredLayers = [\"collision\",\"navigation\"]; navigation is a required gate layer (nav-cell-v1 blocks, loader registered).",
+            "B4: navigation gate = verified nav-cell-v1 per-cell blocks (bytes/sha256 checked); cross-cell portal edges live in route.navigation.manifest (loadNavigationManifest).",
+            "B2: collision is instantiated from collider-proxy-v1 documents (one static Havok shape per proxy, filter masks applied); guide is navigation only."
+          ]
+        },
+        "timeToReadyMs": 828.7,
+        "timeToFirstInteractiveMs": 2257.5,
+        "routeMaxS": 9903.323787918433,
+        "streaming": {
+          "current": "full-000",
+          "loaded": [
+            "full-000"
+          ],
+          "pending": [],
+          "loadedBytes": 304307,
+          "cells": 66,
+          "events": [
+            {
+              "t": 16,
+              "kind": "load-start",
+              "cell": "full-000",
+              "s": 1
+            },
+            {
+              "t": 16,
+              "kind": "load-start",
+              "cell": "full-000",
+              "s": 1
+            },
+            {
+              "t": 128,
+              "kind": "load-start",
+              "cell": "full-001",
+              "s": 1
+            },
+            {
+              "t": 128,
+              "kind": "load-end",
+              "cell": "full-000",
+              "s": 1
+            },
+            {
+              "t": 128,
+              "kind": "load-start",
+              "cell": "full-001",
+              "s": 1
+            },
+            {
+              "t": 128,
+              "kind": "load-end",
+              "cell": "full-001",
+              "s": 1
+            },
+            {
+              "t": 128,
+              "kind": "load-start",
+              "cell": "full-000",
+              "s": 1
+            },
+            {
+              "t": 128,
+              "kind": "load-start",
+              "cell": "full-001",
+              "s": 1
+            },
+            {
+              "t": 644,
+              "kind": "visual-ready",
+              "cell": "full-000",
+              "s": 1
+            },
+            {
+              "t": 644,
+              "kind": "visual-ready",
+              "cell": "full-001",
+              "s": 1
+            },
+            {
+              "t": 13290,
+              "kind": "unload",
+              "cell": "full-001",
+              "s": 1
+            }
+          ],
+          "mode": "v2",
+          "visualLoaded": [
+            "full-000"
+          ],
+          "desired": [
+            "full-000"
+          ],
+          "active": 0,
+          "peakBytes": 605532,
+          "budgetBytes": 50331648,
+          "failed": [],
+          "counters": {
+            "attempts": 6,
+            "retries": 0,
+            "cancels": 0,
+            "evictions": 1,
+            "stalls": 0,
+            "dedupeHits": 2,
+            "budgetSkips": 0,
+            "preemptions": 0,
+            "acquires": 0,
+            "releases": 0,
+            "timeouts": 0,
+            "budgetOverruns": 0,
+            "listenerErrors": 0,
+            "staleDiscards": 0
+          }
+        },
+        "screen": "playing",
+        "inputContext": "gameplay",
+        "speedTier": "brisk",
+        "tierMode": true,
+        "cameraMode": "first",
+        "jumpCount": 0,
+        "landed": false,
+        "landingCount": 0
+      },
+      "lateral15": {
+        "zone": "full",
+        "ready": true,
+        "started": true,
+        "locked": true,
+        "x": 38.165,
+        "y": 154.10295,
+        "z": -26.459999999999997,
+        "s": 20.017436512473918,
+        "lateral": 14.996535,
+        "speed": 0,
+        "grounded": true,
+        "yaw": -2.9808832761806427,
+        "pitch": -0.02,
+        "tick": 558,
+        "fallRespawns": 0,
+        "quality": {
+          "requested": "standard",
+          "tier": "standard",
+          "backend": "webgl2",
+          "devicePixelRatio": 1,
+          "basePixelRatio": 1,
+          "renderScale": 1,
+          "effectivePixelRatio": 1,
+          "hardwareScaling": 1,
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36"
+        },
+        "stats": {
+          "zone": "full",
+          "startedAt": "2026-12-20T05:42:45.743Z",
+          "fetchMs": 49.5,
+          "glbLoadMs": 579.8,
+          "physicsMs": 19.6,
+          "totalMs": 75.9,
+          "glbBytes": 174384,
+          "colliderBytes": 21440,
+          "glbTriangles": 4800,
+          "glbMeshes": 2,
+          "colliderBodies": 1,
+          "groundTriangles": 808,
+          "colliderProxies": 1,
+          "collisionDocBytes": 21440,
+          "notes": [
+            "B3: WorldStreamer v2 route runtime (default for all routes) — anchor-window prefetch, gate-first layer order, maxConcurrent=2, abort/retry/backoff, byte budgets.",
+            "B3/B4: route.streaming.requiredLayers = [\"collision\",\"navigation\"]; navigation is a required gate layer (nav-cell-v1 blocks, loader registered).",
+            "B4: navigation gate = verified nav-cell-v1 per-cell blocks (bytes/sha256 checked); cross-cell portal edges live in route.navigation.manifest (loadNavigationManifest).",
+            "B2: collision is instantiated from collider-proxy-v1 documents (one static Havok shape per proxy, filter masks applied); guide is navigation only."
+          ]
+        },
+        "timeToReadyMs": 828.7,
+        "timeToFirstInteractiveMs": 2257.5,
+        "routeMaxS": 9903.323787918433,
+        "streaming": {
+          "current": "full-000",
+          "loaded": [
+            "full-000",
+            "full-001"
+          ],
+          "pending": [],
+          "loadedBytes": 605532,
+          "cells": 66,
+          "events": [
+            {
+              "t": 16,
+              "kind": "load-start",
+              "cell": "full-000",
+              "s": 20
+            },
+            {
+              "t": 16,
+              "kind": "load-start",
+              "cell": "full-000",
+              "s": 20
+            },
+            {
+              "t": 128,
+              "kind": "load-start",
+              "cell": "full-001",
+              "s": 20
+            },
+            {
+              "t": 128,
+              "kind": "load-end",
+              "cell": "full-000",
+              "s": 20
+            },
+            {
+              "t": 128,
+              "kind": "load-start",
+              "cell": "full-001",
+              "s": 20
+            },
+            {
+              "t": 128,
+              "kind": "load-end",
+              "cell": "full-001",
+              "s": 20
+            },
+            {
+              "t": 128,
+              "kind": "load-start",
+              "cell": "full-000",
+              "s": 20
+            },
+            {
+              "t": 128,
+              "kind": "load-start",
+              "cell": "full-001",
+              "s": 20
+            },
+            {
+              "t": 644,
+              "kind": "visual-ready",
+              "cell": "full-000",
+              "s": 20
+            },
+            {
+              "t": 644,
+              "kind": "visual-ready",
+              "cell": "full-001",
+              "s": 20
+            },
+            {
+              "t": 13290,
+              "kind": "unload",
+              "cell": "full-001",
+              "s": 20
+            },
+            {
+              "t": 16515,
+              "kind": "load-start",
+              "cell": "full-001",
+              "s": 20
+            },
+            {
+              "t": 16515,
+              "kind": "load-start",
+              "cell": "full-001",
+              "s": 20
+            },
+            {
+              "t": 16523,
+              "kind": "load-end",
+              "cell": "full-001",
+              "s": 20
+            },
+            {
+              "t": 16532,
+              "kind": "load-start",
+              "cell": "full-001",
+              "s": 20
+            },
+            {
+              "t": 16720,
+              "kind": "visual-ready",
+              "cell": "full-001",
+              "s": 20
+            }
+          ],
+          "mode": "v2",
+          "visualLoaded": [
+            "full-000",
+            "full-001"
+          ],
+          "desired": [
+            "full-000",
+            "full-001"
+          ],
+          "active": 0,
+          "peakBytes": 605532,
+          "budgetBytes": 50331648,
+          "failed": [],
+          "counters": {
+            "attempts": 9,
+            "retries": 0,
+            "cancels": 0,
+            "evictions": 1,
+            "stalls": 0,
+            "dedupeHits": 2,
+            "budgetSkips": 0,
+            "preemptions": 0,
+            "acquires": 0,
+            "releases": 0,
+            "timeouts": 0,
+            "budgetOverruns": 0,
+            "listenerErrors": 0,
+            "staleDiscards": 0
+          }
+        },
+        "screen": "playing",
+        "inputContext": "gameplay",
+        "speedTier": "brisk",
+        "tierMode": true,
+        "cameraMode": "first",
+        "jumpCount": 0,
+        "landed": false,
+        "landingCount": 1
+      },
+      "lateral15Walk": {
+        "zone": "full",
+        "ready": true,
+        "started": true,
+        "locked": true,
+        "x": 37.67752147075554,
+        "y": 154.10295,
+        "z": -29.46713317727566,
+        "s": 22.99636249342746,
+        "lateral": 14.999894999999828,
+        "speed": 0,
+        "grounded": true,
+        "yaw": -2.9808832761806427,
+        "pitch": -0.02,
+        "tick": 655,
+        "fallRespawns": 0,
+        "quality": {
+          "requested": "standard",
+          "tier": "standard",
+          "backend": "webgl2",
+          "devicePixelRatio": 1,
+          "basePixelRatio": 1,
+          "renderScale": 1,
+          "effectivePixelRatio": 1,
+          "hardwareScaling": 1,
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36"
+        },
+        "stats": {
+          "zone": "full",
+          "startedAt": "2026-12-20T05:42:45.743Z",
+          "fetchMs": 49.5,
+          "glbLoadMs": 579.8,
+          "physicsMs": 19.6,
+          "totalMs": 75.9,
+          "glbBytes": 174384,
+          "colliderBytes": 21440,
+          "glbTriangles": 4800,
+          "glbMeshes": 2,
+          "colliderBodies": 1,
+          "groundTriangles": 808,
+          "colliderProxies": 1,
+          "collisionDocBytes": 21440,
+          "notes": [
+            "B3: WorldStreamer v2 route runtime (default for all routes) — anchor-window prefetch, gate-first layer order, maxConcurrent=2, abort/retry/backoff, byte budgets.",
+            "B3/B4: route.streaming.requiredLayers = [\"collision\",\"navigation\"]; navigation is a required gate layer (nav-cell-v1 blocks, loader registered).",
+            "B4: navigation gate = verified nav-cell-v1 per-cell blocks (bytes/sha256 checked); cross-cell portal edges live in route.navigation.manifest (loadNavigationManifest).",
+            "B2: collision is instantiated from collider-proxy-v1 documents (one static Havok shape per proxy, filter masks applied); guide is navigation only."
+          ]
+        },
+        "timeToReadyMs": 828.7,
+        "timeToFirstInteractiveMs": 2257.5,
+        "routeMaxS": 9903.323787918433,
+        "streaming": {
+          "current": "full-000",
+          "loaded": [
+            "full-000",
+            "full-001"
+          ],
+          "pending": [],
+          "loadedBytes": 605532,
+          "cells": 66,
+          "events": [
+            {
+              "t": 16,
+              "kind": "load-start",
+              "cell": "full-000",
+              "s": 23
+            },
+            {
+              "t": 16,
+              "kind": "load-start",
+              "cell": "full-000",
+              "s": 23
+            },
+            {
+              "t": 128,
+              "kind": "load-start",
+              "cell": "full-001",
+              "s": 23
+            },
+            {
+              "t": 128,
+              "kind": "load-end",
+              "cell": "full-000",
+              "s": 23
+            },
+            {
+              "t": 128,
+              "kind": "load-start",
+              "cell": "full-001",
+              "s": 23
+            },
+            {
+              "t": 128,
+              "kind": "load-end",
+              "cell": "full-001",
+              "s": 23
+            },
+            {
+              "t": 128,
+              "kind": "load-start",
+              "cell": "full-000",
+              "s": 23
+            },
+            {
+              "t": 128,
+              "kind": "load-start",
+              "cell": "full-001",
+              "s": 23
+            },
+            {
+              "t": 644,
+              "kind": "visual-ready",
+              "cell": "full-000",
+              "s": 23
+            },
+            {
+              "t": 644,
+              "kind": "visual-ready",
+              "cell": "full-001",
+              "s": 23
+            },
+            {
+              "t": 13290,
+              "kind": "unload",
+              "cell": "full-001",
+              "s": 23
+            },
+            {
+              "t": 16515,
+              "kind": "load-start",
+              "cell": "full-001",
+              "s": 23
+            },
+            {
+              "t": 16515,
+              "kind": "load-start",
+              "cell": "full-001",
+              "s": 23
+            },
+            {
+              "t": 16523,
+              "kind": "load-end",
+              "cell": "full-001",
+              "s": 23
+            },
+            {
+              "t": 16532,
+              "kind": "load-start",
+              "cell": "full-001",
+              "s": 23
+            },
+            {
+              "t": 16720,
+              "kind": "visual-ready",
+              "cell": "full-001",
+              "s": 23
+            }
+          ],
+          "mode": "v2",
+          "visualLoaded": [
+            "full-000",
+            "full-001"
+          ],
+          "desired": [
+            "full-000",
+            "full-001"
+          ],
+          "active": 0,
+          "peakBytes": 605532,
+          "budgetBytes": 50331648,
+          "failed": [],
+          "counters": {
+            "attempts": 9,
+            "retries": 0,
+            "cancels": 0,
+            "evictions": 1,
+            "stalls": 0,
+            "dedupeHits": 2,
+            "budgetSkips": 0,
+            "preemptions": 0,
+            "acquires": 0,
+            "releases": 0,
+            "timeouts": 0,
+            "budgetOverruns": 0,
+            "listenerErrors": 0,
+            "staleDiscards": 0
+          }
+        },
+        "screen": "playing",
+        "inputContext": "gameplay",
+        "speedTier": "brisk",
+        "tierMode": true,
+        "cameraMode": "first",
+        "jumpCount": 0,
+        "landed": false,
+        "landingCount": 1
+      },
+      "lateral35": {
+        "zone": "full",
+        "ready": true,
+        "started": true,
+        "locked": true,
+        "x": 57.905,
+        "y": 154.10295,
+        "z": -29.66,
+        "s": 35.47814488167656,
+        "lateral": 33.85912599841252,
+        "speed": 0,
+        "grounded": true,
+        "yaw": -2.9808832761806427,
+        "pitch": -0.02,
+        "tick": 724,
+        "fallRespawns": 0,
+        "quality": {
+          "requested": "standard",
+          "tier": "standard",
+          "backend": "webgl2",
+          "devicePixelRatio": 1,
+          "basePixelRatio": 1,
+          "renderScale": 1,
+          "effectivePixelRatio": 1,
+          "hardwareScaling": 1,
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36"
+        },
+        "stats": {
+          "zone": "full",
+          "startedAt": "2026-12-20T05:42:45.743Z",
+          "fetchMs": 49.5,
+          "glbLoadMs": 579.8,
+          "physicsMs": 19.6,
+          "totalMs": 75.9,
+          "glbBytes": 174384,
+          "colliderBytes": 21440,
+          "glbTriangles": 4800,
+          "glbMeshes": 2,
+          "colliderBodies": 1,
+          "groundTriangles": 808,
+          "colliderProxies": 1,
+          "collisionDocBytes": 21440,
+          "notes": [
+            "B3: WorldStreamer v2 route runtime (default for all routes) — anchor-window prefetch, gate-first layer order, maxConcurrent=2, abort/retry/backoff, byte budgets.",
+            "B3/B4: route.streaming.requiredLayers = [\"collision\",\"navigation\"]; navigation is a required gate layer (nav-cell-v1 blocks, loader registered).",
+            "B4: navigation gate = verified nav-cell-v1 per-cell blocks (bytes/sha256 checked); cross-cell portal edges live in route.navigation.manifest (loadNavigationManifest).",
+            "B2: collision is instantiated from collider-proxy-v1 documents (one static Havok shape per proxy, filter masks applied); guide is navigation only."
+          ]
+        },
+        "timeToReadyMs": 828.7,
+        "timeToFirstInteractiveMs": 2257.5,
+        "routeMaxS": 9903.323787918433,
+        "streaming": {
+          "current": "full-000",
+          "loaded": [
+            "full-000",
+            "full-001"
+          ],
+          "pending": [],
+          "loadedBytes": 605532,
+          "cells": 66,
+          "events": [
+            {
+              "t": 16,
+              "kind": "load-start",
+              "cell": "full-000",
+              "s": 35.5
+            },
+            {
+              "t": 16,
+              "kind": "load-start",
+              "cell": "full-000",
+              "s": 35.5
+            },
+            {
+              "t": 128,
+              "kind": "load-start",
+              "cell": "full-001",
+              "s": 35.5
+            },
+            {
+              "t": 128,
+              "kind": "load-end",
+              "cell": "full-000",
+              "s": 35.5
+            },
+            {
+              "t": 128,
+              "kind": "load-start",
+              "cell": "full-001",
+              "s": 35.5
+            },
+            {
+              "t": 128,
+              "kind": "load-end",
+              "cell": "full-001",
+              "s": 35.5
+            },
+            {
+              "t": 128,
+              "kind": "load-start",
+              "cell": "full-000",
+              "s": 35.5
+            },
+            {
+              "t": 128,
+              "kind": "load-start",
+              "cell": "full-001",
+              "s": 35.5
+            },
+            {
+              "t": 644,
+              "kind": "visual-ready",
+              "cell": "full-000",
+              "s": 35.5
+            },
+            {
+              "t": 644,
+              "kind": "visual-ready",
+              "cell": "full-001",
+              "s": 35.5
+            },
+            {
+              "t": 13290,
+              "kind": "unload",
+              "cell": "full-001",
+              "s": 35.5
+            },
+            {
+              "t": 16515,
+              "kind": "load-start",
+              "cell": "full-001",
+              "s": 35.5
+            },
+            {
+              "t": 16515,
+              "kind": "load-start",
+              "cell": "full-001",
+              "s": 35.5
+            },
+            {
+              "t": 16523,
+              "kind": "load-end",
+              "cell": "full-001",
+              "s": 35.5
+            },
+            {
+              "t": 16532,
+              "kind": "load-start",
+              "cell": "full-001",
+              "s": 35.5
+            },
+            {
+              "t": 16720,
+              "kind": "visual-ready",
+              "cell": "full-001",
+              "s": 35.5
+            }
+          ],
+          "mode": "v2",
+          "visualLoaded": [
+            "full-000",
+            "full-001"
+          ],
+          "desired": [
+            "full-000",
+            "full-001"
+          ],
+          "active": 0,
+          "peakBytes": 605532,
+          "budgetBytes": 50331648,
+          "failed": [],
+          "counters": {
+            "attempts": 9,
+            "retries": 0,
+            "cancels": 0,
+            "evictions": 1,
+            "stalls": 0,
+            "dedupeHits": 2,
+            "budgetSkips": 0,
+            "preemptions": 0,
+            "acquires": 0,
+            "releases": 0,
+            "timeouts": 0,
+            "budgetOverruns": 0,
+            "listenerErrors": 0,
+            "staleDiscards": 0
+          }
+        },
+        "screen": "playing",
+        "inputContext": "gameplay",
+        "speedTier": "brisk",
+        "tierMode": true,
+        "cameraMode": "first",
+        "jumpCount": 0,
+        "landed": false,
+        "landingCount": 2
+      },
+      "wasdInterrupt": {
+        "mode": "walk",
+        "s": 1.0028459502834923,
+        "x": 26.354156225150323,
+        "z": -5.569607190970637
+      }
+    },
+    "mainline": {
+      "boot": {
+        "zone": "full",
+        "screen": "title",
+        "tour": true,
+        "mode": "walk",
+        "collision": {
+          "loaded": true,
+          "proxies": 380,
+          "error": null,
+          "stations": [
+            {
+              "stationId": "daimiao",
+              "loaded": true,
+              "proxies": 298,
+              "error": null
+            },
+            {
+              "stationId": "daizongfang",
+              "loaded": true,
+              "proxies": 7,
+              "error": null
+            },
+            {
+              "stationId": "guandimiao",
+              "loaded": true,
+              "proxies": 23,
+              "error": null
+            },
+            {
+              "stationId": "yitianmen",
+              "loaded": true,
+              "proxies": 3,
+              "error": null
+            },
+            {
+              "stationId": "hongmengong",
+              "loaded": true,
+              "proxies": 49,
+              "error": null
+            }
+          ],
+          "loadedStations": 5,
+          "expectedStations": 5
+        },
+        "hud": "岱庙 · 一日登顶",
+        "eyebrow": "TAISHAN YUDAO · D MAINLINE · 一日登顶",
+        "chip": "一日登顶 · 四章主线 · 26 站（设计级）· 全御道 0 → 9903.3 m",
+        "lead": "一日登顶 · 四章主线 · 26 站停点与印章（设计级）全路线 arc s 0 → 9903.3 m · G 驻足 / 盖印 / 交谈 · J 行记 · M 地图",
+        "openBtn": true,
+        "overview": true,
+        "landmark": [
+          "daimiao:loading"
+        ]
+      }
+    },
+    "batch1": {
+      "daizongfang": {
+        "enterMs": 165,
+        "viewIds": [
+          "arrival",
+          "hero",
+          "detail",
+          "north"
+        ],
+        "arrival": [
+          14.21,
+          176,
+          -603.76
+        ],
+        "hero": [
+          6.01,
+          168.2,
+          -601.66
+        ],
+        "far": {
+          "activeLod": "lod1",
+          "distanceM": 120.704
+        },
+        "near": {
+          "activeLod": "lod0",
+          "distanceM": 11.859
+        },
+        "walk": {
+          "startS": 699.29,
+          "endS": 702.28,
+          "groundedTicks": 72,
+          "fallRespawns": 0
+        }
+      },
+      "guandimiao": {
+        "enterMs": 230,
+        "viewIds": [
+          "arrival",
+          "hero",
+          "gate",
+          "detail",
+          "courtyard"
+        ],
+        "arrival": [
+          -189.82,
+          247,
+          -1546
+        ],
+        "hero": [
+          -210.22,
+          234,
+          -1551.4
+        ],
+        "far": {
+          "activeLod": "lod1",
+          "distanceM": 115.085
+        },
+        "near": {
+          "activeLod": "lod0",
+          "distanceM": 11.405
+        },
+        "walk": {
+          "startS": 1683.34,
+          "endS": 1686.34,
+          "groundedTicks": 72,
+          "fallRespawns": 0
+        }
+      },
+      "yitianmen": {
+        "enterMs": 164,
+        "viewIds": [
+          "arrival",
+          "hero",
+          "tianjie",
+          "aerial"
+        ],
+        "arrival": [
+          -245.76,
+          241.6,
+          -1777.79
+        ],
+        "hero": [
+          -246.16,
+          241.6,
+          -1766.39
+        ],
+        "far": {
+          "activeLod": "lod1",
+          "distanceM": 118.442
+        },
+        "near": {
+          "activeLod": "lod0",
+          "distanceM": 5.918
+        },
+        "walk": {
+          "startS": 1902.75,
+          "endS": 1905.54,
+          "groundedTicks": 86,
+          "fallRespawns": 0
+        }
+      },
+      "hongmengong": {
+        "enterMs": 399,
+        "viewIds": [
+          "arrival",
+          "hero",
+          "detail",
+          "archways",
+          "aerial",
+          "interior"
+        ],
+        "arrival": [
+          -284.95,
+          260.5,
+          -1748.47
+        ],
+        "hero": [
+          -258.55,
+          245,
+          -1759.97
+        ],
+        "far": {
+          "activeLod": "lod1",
+          "distanceM": 119.817
+        },
+        "near": {
+          "activeLod": "lod0",
+          "distanceM": 7
+        },
+        "walk": {
+          "startS": 1908.24,
+          "endS": 1911.27,
+          "groundedTicks": 93,
+          "fallRespawns": 0
+        }
+      }
+    },
+    "final": {
+      "consoleErrors": 0,
+      "pageErrors": 0,
+      "consoleWarnings": [],
+      "apiErrors": [],
+      "state": {
+        "zone": "full",
+        "s": 1908.237779366163,
+        "fallRespawns": 0,
+        "screen": "playing"
+      }
+    }
+  }
+}

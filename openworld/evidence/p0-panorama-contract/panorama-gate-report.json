@@ -1,0 +1,283 @@
+{
+  "gate": "panorama-p0-contract",
+  "generatedAt": "2026-12-22T10:48:07.630Z",
+  "validator": "scripts/validate-panorama-gate.mjs",
+  "pass": true,
+  "world": {
+    "path": "public/data/world.v3.json",
+    "bytes": 1552986,
+    "sha256": "bba552e5321ef8f71b770754b05860a7a95967c9ad72e5d6bb5aac86baa70e4f",
+    "schemaVersion": "world.v3",
+    "contentHash": "4997064cd74b8e0d",
+    "attractionsHash": "ad9e1925a84a9366",
+    "generatedAt": "2026-12-22T10:40:17.561Z",
+    "attractionCount": 26
+  },
+  "checks": [
+    {
+      "id": "world.schemaVersion",
+      "ok": true,
+      "detail": "must be world.v3, got \"world.v3\""
+    },
+    {
+      "id": "world.contentHash",
+      "ok": true,
+      "detail": "contentHash != sha16(routes)"
+    },
+    {
+      "id": "world.attractionsHash",
+      "ok": true,
+      "detail": "attractionsHash != sha16(JSON.stringify(attractions))"
+    },
+    {
+      "id": "schema.ajv",
+      "ok": true,
+      "detail": "0 Ajv error(s); first: none"
+    },
+    {
+      "id": "contract.crossField",
+      "ok": true,
+      "detail": "0 error(s)"
+    },
+    {
+      "id": "contract.bijection26",
+      "ok": true,
+      "detail": "26/26 stationId<->attraction 1:1"
+    },
+    {
+      "id": "contract.identity",
+      "ok": true,
+      "detail": "26/26 stationId unique; one attraction per route station"
+    },
+    {
+      "id": "panorama.contract",
+      "ok": true,
+      "detail": "panorama.contract must be panorama-attractions-1"
+    },
+    {
+      "id": "panorama.source",
+      "ok": true,
+      "detail": "sha256/bytes binding ok world-src/panorama/attractions.json"
+    },
+    {
+      "id": "panorama.source.attractionsEqual",
+      "ok": true,
+      "detail": "world.attractions != attractions.json attractions (restage)"
+    },
+    {
+      "id": "panorama.stationSource",
+      "ok": true,
+      "detail": "sha256/bytes binding ok world-src/route-stations.json"
+    },
+    {
+      "id": "panorama.anchorPrior",
+      "ok": true,
+      "detail": "sha256/bytes binding ok world-src/panorama/attraction-anchor-prior.json"
+    },
+    {
+      "id": "panorama.inventory",
+      "ok": true,
+      "detail": "sha256/bytes binding ok world-src/panorama/landmark-inventory.json"
+    },
+    {
+      "id": "additive.contentHashEqual",
+      "ok": true,
+      "detail": "world.v3 contentHash != canonical world.v2 contentHash"
+    },
+    {
+      "id": "additive.routesEqual",
+      "ok": true,
+      "detail": "world.v3 routes != canonical world.v2 routes"
+    },
+    {
+      "id": "additive.onlyAdditiveKeys",
+      "ok": true,
+      "detail": "added=[\"attractions\",\"attractionsHash\",\"panorama\"] removed=[] changed=[]"
+    },
+    {
+      "id": "additive.canonicalIsV2",
+      "ok": true,
+      "detail": "canonical world.v2 must stay v2 with no attractions"
+    },
+    {
+      "id": "attractions.stationAnchors",
+      "ok": true,
+      "detail": "0 stationAnchor(s) differ from full-profile@station.s (max delta 3.00e-6)"
+    },
+    {
+      "id": "attractions.navigation",
+      "ok": true,
+      "detail": "0 nav entry binding(s) bad; max |entryNodeS - s| = 0.506 m"
+    },
+    {
+      "id": "inventory.file",
+      "ok": true,
+      "detail": "world-src/panorama/landmark-inventory.json 214165 bytes sha256 1d293ac0088cc790…"
+    },
+    {
+      "id": "inventory.schemaVersion",
+      "ok": true,
+      "detail": "got \"panorama-landmark-inventory-1\""
+    },
+    {
+      "id": "inventory.count26",
+      "ok": true,
+      "detail": "26 landmarks vs 26 stations"
+    },
+    {
+      "id": "inventory.ids",
+      "ok": true,
+      "detail": "inventory landmarks must follow route-stations order exactly"
+    },
+    {
+      "id": "inventory.states",
+      "ok": true,
+      "detail": "0 landmark(s) with unknown state: "
+    },
+    {
+      "id": "inventory.stateCounts",
+      "ok": true,
+      "detail": "stateCounts {\"ready\":12,\"fix\":12,\"rebuild\":2,\"unknown\":0} != computed {\"ready\":12,\"fix\":12,\"rebuild\":2}"
+    },
+    {
+      "id": "inventory.zeroUnknown",
+      "ok": true,
+      "detail": "P0 exit requires 0 unknown; stateCounts.unknown=0"
+    },
+    {
+      "id": "inventory.canonical26",
+      "ok": true,
+      "detail": "canonical stationCount=26 hotspotCount=26 idsMatch=true"
+    },
+    {
+      "id": "inventory.stationSourceSha",
+      "ok": true,
+      "detail": "inventory canonical.stationSourceSha256 != sha256(route-stations.json)"
+    },
+    {
+      "id": "inventory.boundToWorld",
+      "ok": true,
+      "detail": "world.panorama.inventorySha256 != inventory sha256 (restage world.v3)"
+    },
+    {
+      "id": "inventory.anchorMatch",
+      "ok": true,
+      "detail": "0 inventory.anchor(s) differ from attraction.anchor"
+    },
+    {
+      "id": "inventory.stateMatch",
+      "ok": true,
+      "detail": "0 attraction.source.inventoryState != inventory.state"
+    },
+    {
+      "id": "inventory.licenseMatch",
+      "ok": true,
+      "detail": "0 attraction.license.status != inventory.provenance.licenseStatus"
+    },
+    {
+      "id": "inventory.licenseKnown",
+      "ok": true,
+      "detail": "0 landmark(s) with unknown/unreviewed licenseStatus"
+    }
+  ],
+  "errors": [],
+  "warnings": [
+    "inventory: 26/26 licenseStatus is claimed-not-legally-reviewed (claim recorded, not legal clearance; not a P0 schema blocker)"
+  ],
+  "schema": {
+    "engine": "ajv",
+    "ajvVersion": "8.20.0",
+    "schemaFiles": [
+      "world-src/schema/attraction.schema.json",
+      "world-src/schema/world.v3.schema.json"
+    ],
+    "schemasValid": true,
+    "valid": true,
+    "errorCount": 0,
+    "errors": []
+  },
+  "contract": {
+    "summary": {
+      "contract": "panorama-attractions-1",
+      "count": 26,
+      "stationCount": 26,
+      "byStatus": {
+        "ready": 26
+      },
+      "lodStates": {
+        "lod0": {
+          "ready": 26
+        },
+        "lod1": {
+          "ready": 26
+        },
+        "hlod": {
+          "ready": 26
+        }
+      },
+      "collisionStates": {
+        "ready": 26
+      },
+      "views": {
+        "total": 52,
+        "arrival": 26,
+        "hero": 26
+      },
+      "audioZones": 26,
+      "navigation": {
+        "entries": 26,
+        "maxEntryNodeDistanceM": 0.5
+      },
+      "anchorGap": {
+        "maxM": 87.1
+      }
+    },
+    "errorCount": 0,
+    "warningCount": 0
+  },
+  "inventory": {
+    "path": "world-src/panorama/landmark-inventory.json",
+    "sha256": "1d293ac0088cc79037e7946cd58b59256be59320ee18208b2e1934ce7dee60cf",
+    "bytes": 214165,
+    "schemaVersion": "panorama-landmark-inventory-1",
+    "status": "p0-desk-audit",
+    "count": 26,
+    "stateCounts": {
+      "ready": 12,
+      "fix": 12,
+      "rebuild": 2,
+      "unknown": 0
+    },
+    "unknownCount": 0,
+    "licenseUnknownCount": 0,
+    "claimedNotReviewed": 26,
+    "anchorMatch": true,
+    "stateMatch": true,
+    "licenseMatch": true,
+    "boundToWorld": true
+  },
+  "additive": {
+    "canonical": {
+      "path": "public/data/world.v2.json",
+      "sha256": "e3bb50e0d4cd00361419b9d9ebe7bcccb50e6115d10815655b8cf6140a5846a3",
+      "bytes": 818912,
+      "schemaVersion": "world.v2",
+      "contentHash": "4997064cd74b8e0d"
+    },
+    "contentHashEqual": true,
+    "routesEqual": true,
+    "added": [
+      "attractions",
+      "attractionsHash",
+      "panorama"
+    ],
+    "removed": [],
+    "changed": [],
+    "expectedAdded": [
+      "attractions",
+      "attractionsHash",
+      "panorama"
+    ],
+    "canonicalHasAttractions": false
+  }
+}

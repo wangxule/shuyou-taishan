@@ -1,0 +1,211 @@
+{
+ "generatedAt": "2026-12-20T11:39:50.621Z",
+ "task": "task-114 / W5 pano-loco-smooth",
+ "worldContentHash": "a55922c3543c803e",
+ "sourceHashes": {
+  "playerController": "e3d4949a114fc90f4ad95a75bdfc371336377ec31e42cd1cb373bec4b0996948",
+  "avatarVisual": "0081eb3d0da48181f174b45c39fdd3cbf84a57ae27cb514c01003d3d86841afb",
+  "animationState": "4a33d47ef2620e5a1e64cf6ff4ba9f270ebb9f7093eb0599c5ee5515d0375604",
+  "app": "04788493412918f2c6618c7b9c83fb3f95057dbef5c9e9109ad6613b483607e6",
+  "avatarVisualTest": "c5f0b9c6a3e0f0e5d1495abf648494d523c7205b9fd3b4b5b7be83205766e224",
+  "w5E2e": "ce099fc6dc8ed098cb47063b06f56df7a63e05c84bf6d9c10c688a8b341433e1"
+ },
+ "scansRun": {
+  "baseline": {
+   "file": "scan-full-run-baseline.json",
+   "totalTicks": 119205,
+   "stateTicks": {
+    "land": 5044,
+    "walk": 238,
+    "jog": 6135,
+    "run": 105629,
+    "fall": 2028,
+    "idle": 131
+   },
+   "ungroundedTicks": 2028,
+   "ungroundedRuns": 820,
+   "animFallLandTransitions": 1641,
+   "playerLandingCount": 820
+  },
+  "fixed": {
+   "file": "scan-full-run-fix4-final.json",
+   "totalTicks": 119224,
+   "stateTicks": {
+    "idle": 141,
+    "walk": 204,
+    "jog": 5530,
+    "run": 113345,
+    "land": 4
+   },
+   "ungroundedTicks": 90,
+   "ungroundedRuns": 48,
+   "animFallLandTransitions": 0,
+   "playerLandingCount": 48
+  },
+  "fixedSteepSkipIntermediate": {
+   "file": "scan-full-run-fix2-steepskip.json",
+   "totalTicks": 119267,
+   "stateTicks": {
+    "land": 370,
+    "walk": 248,
+    "jog": 5649,
+    "run": 112757,
+    "idle": 152,
+    "fall": 91
+   },
+   "ungroundedTicks": 91,
+   "ungroundedRuns": 46,
+   "animFallLandTransitions": 92,
+   "playerLandingCount": 46
+  },
+  "fixedBeforeAvatarTolerance": {
+   "file": "scan-full-run-fix3-final.json",
+   "totalTicks": 119271,
+   "stateTicks": {
+    "idle": 146,
+    "walk": 278,
+    "jog": 5554,
+    "run": 113287,
+    "land": 6
+   },
+   "ungroundedTicks": 89,
+   "ungroundedRuns": 46,
+   "animFallLandTransitions": 0,
+   "playerLandingCount": 46
+  },
+  "briskFixed": {
+   "file": "scan-full-brisk-fix4-final.json",
+   "totalTicks": 271220,
+   "stateTicks": {
+    "idle": 332,
+    "walk": 270888
+   },
+   "ungroundedTicks": 108,
+   "ungroundedRuns": 57,
+   "animFallLandTransitions": 0,
+   "playerLandingCount": 57
+  },
+  "sprintFixed": {
+   "file": "scan-full-sprint-fix4-final.json",
+   "totalTicks": 99386,
+   "stateTicks": {
+    "land": 7,
+    "walk": 164,
+    "jog": 158,
+    "run": 13560,
+    "sprint": 85360,
+    "idle": 137
+   },
+   "ungroundedTicks": 74,
+   "ungroundedRuns": 38,
+   "animFallLandTransitions": 0,
+   "playerLandingCount": 38
+  }
+ },
+ "qa": {
+  "before": {
+   "report": "evidence/b2-collider-qa-canonical.json",
+   "q09": {
+    "passCount": 12,
+    "failedCount": 77,
+    "literalPass": false,
+    "reasonsHistogram": {
+     "reverse_grounded_below_0.99": 74,
+     "down_grounded_below_0.95": 3
+    },
+    "waived": true
+   }
+  },
+  "after": {
+   "report": "evidence/pano-polish-loco/b2-qa-after-w5-downhill.json",
+   "q09": {
+    "passCount": 89,
+    "failedCount": 0,
+    "literalPass": true,
+    "reasonsHistogram": {}
+   },
+   "onlyWaiver": "Q05-G1a"
+  },
+  "attempts": [
+   [
+    "full follow (vertical gap) — Q09 jin-shibapan up stuck at 8860.25",
+    88,
+    false
+   ],
+   [
+    "surface-gap follow — Q09 jin up stuck at 8860.5",
+    88,
+    false
+   ],
+   [
+    "narrow hysteresis (0.14/0.13) — jin up stuck",
+    88,
+    false
+   ],
+   [
+    "climb-skip follow — jin up stuck at 8886.25",
+    88,
+    false
+   ],
+   [
+    "steep-surface skip — QA pass waiver-aware literal 59/89",
+    59,
+    false
+   ],
+   [
+    "rescue-only uncapped — dt y > 0.05 failures",
+    79,
+    false
+   ],
+   [
+    "rescue-only capped 2.9 m/s — jin stuck + one seam",
+    87,
+    false
+   ],
+   [
+    "final: flat+gentle follow, steep only downhill — literal 89/89 PASS",
+    89,
+    true
+   ]
+  ]
+ },
+ "unit": {
+  "total": 981,
+  "pass": 979,
+  "fail": 0,
+  "skipped": 2
+ },
+ "e2e": {
+  "w5LocoSmooth": {
+   "ok": true,
+   "checks": 21,
+   "pass": 21
+  },
+  "b5Wire": {
+   "note": "40/40 from run log",
+   "output": "evidence/pano-polish-loco/b5-wire-e2e-after-w5.json"
+  },
+  "checkE2E": {
+   "result": "PASS",
+   "b6Camera": "11/11 ok",
+   "b4Npc": "34/34 ok",
+   "cSlice": "309/309 ok",
+   "smoke": "PASS",
+   "probeState": "PASS"
+  }
+ },
+ "typecheck": "PASS",
+ "screenshots": [
+  "shots/w5-A-flat-bumpy-run.png",
+  "shots/w5-B-steep-uphill-run.png",
+  "shots/w5-C-steep-downhill-run.png",
+  "shots/w5-D-real-jump.png"
+ ],
+ "caveats": [
+  "steep uphill (normal.y<0.95) keeps raw physics: residual 1-5 tick grounded blips (48 run runs) are absorbed by AvatarVisual grounding tolerance (0 fall/land transitions)",
+  "grounding grace delays fall entry by up to 0.1 s on small ledges",
+  "jump animation starts 1 tick (17 ms) later due to sustained-rise gate",
+  "s<330 Daimiao courtyard has no collision under ?vista=0 without mainline (travel-guard W3) — scan starts at 330",
+  "no gate run; no git"
+ ]
+}

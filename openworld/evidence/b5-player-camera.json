@@ -1,0 +1,267 @@
+{
+  "schemaVersion": "b5-player-camera-evidence-v1",
+  "taskId": "task-56",
+  "owner": "b5-player-camera",
+  "generatedAt": "2026-12-19T16:50:36.089Z",
+  "plan": "docs/plans/B5-player-camera.md",
+  "summary": "B5 player-controller speed tiers/acceleration/coyote/jump-buffer/landing + first/third-person spring-arm camera with Havok collision; 23 new unit tests; legacy walk regressions re-verified (full route forward+reverse, street).",
+  "files": {
+    "src/game/playerController.ts": {
+      "sha256": "4427120d0c1a18a1bd5b28b41d53abf29d2b7e3ee9cfc7a9d00a9c0891567fd1",
+      "bytes": 16033
+    },
+    "src/game/camera.ts": {
+      "sha256": "cc36571241138f6f89fe6de9ca527772ce3bd91bafe2b8a4075094d9269b78be",
+      "bytes": 7062
+    },
+    "src/game/cameraRig.ts": {
+      "sha256": "73d9dcd06eec3b18592eb7c61720dfcc26dcdf8b0fd64aa1767532df80f0e5fa",
+      "bytes": 6502
+    },
+    "tests/unit/playerB5.test.mjs": {
+      "sha256": "ecddaa4e7ed9ba1c51d8f9f163cb8c752728a8af11e698c8e3c5b60933d8c397",
+      "bytes": 24739
+    },
+    "tests/unit/cameraRig.test.mjs": {
+      "sha256": "198ba5bc44a9a6985db389ad166ccf37d18156828da71576c8ed6b7d0912d158",
+      "bytes": 19047
+    },
+    "package.json": {
+      "sha256": "1e3831691487ea1db3fb266a09acb65d6f3a867374e3c2172ccef67f1913319f",
+      "bytes": 3337
+    },
+    "docs/plans/B5-player-camera.md": {
+      "sha256": "8335eaac76cf87471423cc8c6e7ae9c1ba1d1dacf76e7e6c4610808a4137c5f4",
+      "bytes": 17165
+    },
+    "evidence/b5-typecheck.log": {
+      "sha256": "720e02b52b4fe92b5e6aaeaf8e439ce0854ad4b5a06e12ae4ea98227a4e8e68e",
+      "bytes": 64
+    },
+    "evidence/b5-unit-test.log": {
+      "sha256": "2663d8d38e1b4024d2b3aa37e817d5330fde8885babd507836aa3af9abb78d1f",
+      "bytes": 28494
+    },
+    "evidence/b5-test.log": {
+      "sha256": "702d27c2ea33864fbb56e8013eeffb451479333a131d90512eeefa351e3ae99a",
+      "bytes": 3441
+    },
+    "evidence/b5-e2e-walk.log": {
+      "sha256": "a17100fbe11bb6936a461417746e61bdf0a008e2613a1e911f6faa8aa8fc4799",
+      "bytes": 350
+    },
+    "evidence/b5-e2e-street.log": {
+      "sha256": "2bf2249e01cfe6a13b750ae511388c78b5a6d3cdfbdbf6ed6787db0693a4e4d4",
+      "bytes": 330
+    },
+    "evidence/b5-b1-gate-check.json": {
+      "sha256": "59258fdbad86f80847a0b0f6c85e2c8ab2c1ccd027ab492fe833c80c170aaf26",
+      "bytes": 54575
+    },
+    "evidence/b5-e2e-walk.mjs": {
+      "sha256": "bef9dfeaf2769387788f01b197dfc8a6b4a4db2f11d4d835a42ef508baccbce0",
+      "bytes": 2078
+    },
+    "evidence/b5-e2e-street.mjs": {
+      "sha256": "7fcfa118e71de0a58c56be17c78ed473d438cb5b91641b1e770c50d9b9dd1e3f",
+      "bytes": 3045
+    }
+  },
+  "baselineBefore": {
+    "src/game/playerController.ts": "59d0af13c34e9cc750cb3821e975de228d3472e9e114e9183765f197c3fe6a68",
+    "package.json": "3ab2b935a4405df752b9259d454a87ebc726d7751b4973862cad4534e8a2681a",
+    "note": "sha256 before this task; only playerController.ts, package.json (test script wiring) + new files changed"
+  },
+  "constants": {
+    "speedTiers": {
+      "walk": 1.35,
+      "brisk": 2.2,
+      "jog": 3.4,
+      "run": 5,
+      "sprint": 6
+    },
+    "player": {
+      "height": 1.72,
+      "radius": 0.32,
+      "eyeHeight": 1.62
+    },
+    "tuning": {
+      "groundAcceleration": 18,
+      "groundDeceleration": 24,
+      "airAcceleration": 5,
+      "airDeceleration": 2,
+      "jumpSpeed": 5.2,
+      "gravity": 9.81,
+      "terminalSpeed": 30,
+      "coyoteTime": 0.12,
+      "jumpBufferTime": 0.12
+    },
+    "legacy": {
+      "walk": 2.3,
+      "run": 5,
+      "groundAcceleration": 26,
+      "airAcceleration": 5
+    },
+    "camera": {
+      "pivotHeight": 1.55,
+      "armLength": 4.2,
+      "shoulderOffset": 0.3,
+      "collisionRadius": 0.22,
+      "recoverSpeed": 6,
+      "lookAhead": 8,
+      "minSpringArm": 0.02,
+      "modeDefault": "first"
+    }
+  },
+  "unit": {
+    "typecheck": {
+      "command": "npm run typecheck",
+      "exitCode": 0,
+      "log": "evidence/b5-typecheck.log"
+    },
+    "full": {
+      "command": "npm run test:unit",
+      "tests": 267,
+      "pass": 267,
+      "fail": 0,
+      "before": 244,
+      "log": "evidence/b5-unit-test.log"
+    },
+    "b5Only": {
+      "command": "npm run test:b5",
+      "tests": 23,
+      "pass": 23,
+      "fail": 0,
+      "log": "evidence/b5-test.log"
+    },
+    "b5TestNames": [
+      "B5 camera math: forward/right match the app convention",
+      "B5 first-person pose: eye = feet + 1.62 m, target = position + forward",
+      "B5 CameraRig: first → third → first toggle, unobstructed third person at full 4.2 m arm",
+      "B5 third-person target: pitch/yaw orbit behind the view direction",
+      "B5 spring arm: clamps to hit − collisionRadius, pulls in instantly, recovers at recoverSpeed, never clips",
+      "B5 spring arm squeeze: a hit closer than collisionRadius collapses to the pivot, never past the wall",
+      "B5 camera ray query: CAMERA membership + RAY_MASK, sensors excluded",
+      "B5 spring arm + real Havok: wall clamps the arm, camera stays >= collisionRadius in front, clears after wall removal",
+      "B5 spring arm + real Havok: camera ignores water/trigger sensors but solid blocks",
+      "B5 spring arm + real Havok: looking up clamps the arm before it sinks into the ground",
+      "B5 applyCameraPose writes position + target onto a real FreeCamera",
+      "B5 constants: five ordered speed tiers 1.35 / 2.2 / 3.4 / 5.0 / 6.0 m/s + body dims",
+      "B5 tiers: each tier converges to its exact steady speed with no overshoot",
+      "B5 continuous accel/decel: multi-tick ramps, bounded per-tick delta, exact stop distance",
+      "B5 tier switch: walk → sprint accelerates and sprint → walk decelerates continuously",
+      "B5 legacy compatibility: no speedTier keeps run ? 5.0 : 2.3 m/s",
+      "B5 coyote time: jump fires within the window after walking off a ledge, not after expiry",
+      "B5 coyote time: window is time-based at 30 Hz and 120 Hz too",
+      "B5 jump input buffer: a press just before landing fires on the landing tick",
+      "B5 jump input buffer: works at 30 Hz and 120 Hz",
+      "B5 landing: ledge drop reports landed/landingSpeed once, grounded stays, onLand fires",
+      "B5 fixed tick 30/60/120 Hz: same time-indexed input path gives same position, jump height and landing time",
+      "B5 tunable: constructor speedTiers + tuning overrides change the tier model"
+    ],
+    "b2RuntimeUnchanged": {
+      "tests": 16,
+      "pass": 16
+    }
+  },
+  "fixedTickConsistency": {
+    "script": "t=0.5s forward jog; t=1.5s jump press; t=3.0s release; t=4.0s end (time-indexed, tick-boundary aligned)",
+    "rates": [
+      30,
+      60,
+      120
+    ],
+    "tolerance": {
+      "position": 0.000001,
+      "jumpHeight": 0.001,
+      "landingTime": 0.033334,
+      "landingSpeed": 0.327,
+      "settleHeight": 0.06
+    },
+    "measuredFromTest": {
+      "jumpHeightAnalytic": 1.378133,
+      "positionAt1sDiffMax": "<1e-6 m",
+      "positionAt3sDiffMax": "<1e-6 m",
+      "finalPositionDiffMax": "<1e-6 m",
+      "jumpHeightDiff": "<1e-12 m",
+      "landingTimeDiffMax": 0.033334,
+      "landingSpeedDiffMax": 0.1635,
+      "settledYDiffMax": 0.0435
+    }
+  },
+  "regression": {
+    "b1Gate": {
+      "command": "node scripts/validate-b1-gate.mjs --report .tmp/b5-b1-gate-check.json",
+      "verdict": "PASS",
+      "total": 29,
+      "pass": 29,
+      "fail": 0,
+      "notDone": 0,
+      "blockers": 0,
+      "canonicalReportUntouched": true,
+      "report": "evidence/b5-b1-gate-check.json"
+    },
+    "e2e": {
+      "server": "vite dev http://127.0.0.1:4180",
+      "street": {
+        "log": "evidence/b5-e2e-street.log",
+        "ok": true,
+        "reachedStopAt": true,
+        "startS": 1660.6,
+        "endS": 1896.6,
+        "simulatedTicks": 5806,
+        "groundedTicks": 5806,
+        "ungroundedTicks": 0,
+        "fallRespawns": 0,
+        "stuck": false,
+        "consoleErrors": 0
+      },
+      "fullForward": {
+        "ok": true,
+        "reachedStopAt": true,
+        "startS": 1,
+        "endS": 9869.53,
+        "simulatedTicks": 266620,
+        "groundedTicks": 264092,
+        "ungroundedTicks": 2528,
+        "fallRespawns": 0,
+        "stuck": false
+      },
+      "fullReverse": {
+        "ok": true,
+        "reachedStopAt": true,
+        "startS": 9869.53,
+        "endS": 0,
+        "simulatedTicks": 256160,
+        "groundedTicks": 102393,
+        "ungroundedTicks": 153767,
+        "fallRespawns": 0,
+        "stuck": false
+      },
+      "consoleErrors": 0,
+      "canonicalProbe": {
+        "simulatedTicks": 266622,
+        "groundedTicks": 264124,
+        "ungroundedTicks": 2498,
+        "reverseTicks": 256160,
+        "reverseGroundedTicks": 102393,
+        "reverseUngroundedTicks": 153767
+      },
+      "note": "legacy no-speedTier path only; full forward ticks vary 266620-266622 across runs (pre-existing simulate/streaming real-time interleaving); reverse exactly matches canonical. No stuck/fall.",
+      "log": "evidence/b5-e2e-walk.log",
+      "script": "evidence/b5-e2e-walk.mjs",
+      "streetScript": "evidence/b5-e2e-street.mjs"
+    },
+    "canonicalEvidenceTouched": false,
+    "refreezeNeeded": false
+  },
+  "handoff": {
+    "notWired": [
+      "src/game/app.ts",
+      "src/game/input.ts",
+      "src/app.ts simulate options"
+    ],
+    "cameraIntegration": "createHavokCameraRig(scene,{mode}) → rig.update({feet,yaw,pitch},dt) → applyCameraPose(camera,pose)",
+    "tierIntegration": "pass PlayerStepInput.speedTier from input layer; omitted ⇒ pre-B5 2.3/5.0 legacy path (route walks unchanged)"
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "generatedAt": "2026-12-20T03:54:55.662Z",
+  "generator": "ad-hoc node call: validateAttractions(world.v2 + attractions placeholders with daimiao replaced by manifest, station doc, gameplay, dataDir=public/data)",
+  "stationId": "daimiao",
+  "method": "import { validateAttractions, attractionsHash } from './scripts/attraction-contract.mjs'; list = attractions.json placeholders with [0] = world-src/landmarks/daimiao/manifest.json; world = {...world.v2, attractions:list, attractionsHash:attractionsHash(list)}; validateAttractions(world, route-stations, {dataDir:'public/data', gameplay, checkAssetFiles:true})",
+  "errors": [],
+  "warnings": [],
+  "summary": {
+    "contract": "panorama-attractions-1",
+    "count": 26,
+    "stationCount": 26,
+    "byStatus": {
+      "partial": 1,
+      "contract-only": 25
+    },
+    "lodStates": {
+      "lod0": {
+        "ready": 1,
+        "missing": 25
+      },
+      "lod1": {
+        "ready": 1,
+        "missing": 25
+      },
+      "hlod": {
+        "missing": 26
+      }
+    },
+    "collisionStates": {
+      "missing": 26
+    },
+    "views": {
+      "total": 2,
+      "arrival": 1,
+      "hero": 1
+    },
+    "audioZones": 26,
+    "navigation": {
+      "entries": 26,
+      "maxEntryNodeDistanceM": 0.6
+    },
+    "anchorGap": {
+      "maxM": 87.1
+    }
+  },
+  "note": "0 errors / 0 warnings — daimiao manifest is a valid world.v3 attraction record when merged into the 26-station list (daimiao replaced, other 25 keep contract-only placeholders). This validates asset files/hashes, views, gameplay refs, navigation entry, status derivation and source/license requirements."
+}

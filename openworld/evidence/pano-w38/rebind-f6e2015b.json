@@ -1,0 +1,60 @@
+{
+  "schemaVersion": "pano-w38-rebind-2",
+  "task": "task-155",
+  "reboundAt": "2026-12-21T10:08:38.358Z",
+  "reason": "FINAL FREEZE 7f3e49703f64a675 -> lead adjudication f6e2015b946a7019 (18:03:37, after deleting 6 stale shoulder records); no more world changes.",
+  "world": {
+    "v4ContentHash": "f6e2015b946a7019",
+    "unionContentHash": "a574dcb593ac1459",
+    "unionManifestSha16": "bf21c8c1ed493af5",
+    "spatialGraphSha16": "5e4bf06b0d75a01c",
+    "profileSha16": "2ad6f730da7c47ac",
+    "profileBytes": 3712988,
+    "attractionsHash": "c7eecebed5e8dcd4"
+  },
+  "e2e": {
+    "path": "evidence/pano-w38/footik-e2e.json",
+    "generatedAt": "2026-12-21T10:10:59.139Z",
+    "passed": 40,
+    "failed": 0,
+    "base": "http://127.0.0.1:4180",
+    "sha16": "923b7bf5fa3e3463"
+  },
+  "history": [
+    {
+      "label": "W43/W44",
+      "world": "d38126de356a2a8b",
+      "e2e": "40/40 x3 (09:39:05Z)",
+      "file": "rebind-d38126de.json"
+    },
+    {
+      "label": "interim freeze (superseded)",
+      "world": "7f3e49703f64a675",
+      "e2e": "not separately recorded (superseded before a clean run)"
+    },
+    {
+      "label": "FINAL (lead adjudicated)",
+      "world": "f6e2015b946a7019",
+      "e2e": "40/40 (10:07:00Z)",
+      "current": true
+    }
+  ],
+  "notes": [
+    "W38 did not modify world/public data.",
+    "f6e2015b946a7019 = 7f3e4970 minus 6 stale shoulder records (world.v4 18:03:37); union/graph/profile/attractions unchanged.",
+    "W43/W44 + W37 interior ramp rollback + W26 boundary-wall retirement + nav half-width 2.3 caused no W38 foot IK regression."
+  ],
+  "runsOnFinal": [
+    {
+      "generatedAt": "2026-12-21T10:07:00.724Z",
+      "passed": 40,
+      "failed": 0
+    },
+    {
+      "generatedAt": "2026-12-21T10:10:59.139Z",
+      "passed": 40,
+      "failed": 0,
+      "current": true
+    }
+  ]
+}

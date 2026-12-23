@@ -1,0 +1,420 @@
+{
+  "schemaVersion": "pano-hlod-batch-verification-1",
+  "task": "task-103",
+  "generatedAt": "2026-12-20T06:41:46.545Z",
+  "pass": true,
+  "errors": [],
+  "warnings": [
+    "attractionsHash changed as expected: 3b77edeebb08b7d3 -> b9aa4b9310279b1b"
+  ],
+  "world": {
+    "contentHashBefore": "a4d255d335514a7f",
+    "contentHashAfter": "a4d255d335514a7f",
+    "contentHashUnchanged": true,
+    "contentHashFromRoutes": "a4d255d335514a7f",
+    "worldV2Sha": "29451dc168bcd6f3899993da3d15af5fb9fd980abbc3184deb59e232968d4392",
+    "worldV2Unchanged": true,
+    "worldV3": {
+      "sha256": "e041167cf687e07cd90843b059a4b1fcc230f438bae9bd38cbef22d22fc33d40",
+      "bytes": 944536,
+      "shaBefore": "b623c0a892dc6e0ffa793d5c73254a7be20fb0f866f4c7c1e1e1b321c139ef75",
+      "attractionsHashBefore": "3b77edeebb08b7d3",
+      "attractionsHashAfter": "b9aa4b9310279b1b"
+    },
+    "addedKeys": [
+      "attractions",
+      "attractionsHash",
+      "panorama"
+    ],
+    "changedKeys": []
+  },
+  "attractions": {
+    "count": 26,
+    "byStatus": {
+      "ready": 26
+    },
+    "lodStates": {
+      "lod0": "ready 26",
+      "lod1": "ready 26",
+      "hlod": "ready 26"
+    },
+    "collision": "ready 26"
+  },
+  "registryOverview": {
+    "total": 26,
+    "visitable": 26,
+    "byStatus": {
+      "ready": 26
+    },
+    "byArea": {
+      "山麓": 4,
+      "红门幽境": 6,
+      "中天云梯": 10,
+      "岱顶天街": 6
+    },
+    "lod0Ready": 26,
+    "lod1Ready": 26,
+    "hlodReady": 26,
+    "collisionReady": 26,
+    "views": 52
+  },
+  "hlod": {
+    "count": 26,
+    "maxTriangles": 1975,
+    "minTriangles": 605,
+    "totalTriangles": 43667,
+    "totalBytes": 5646444,
+    "glbReadbackChecked": 26,
+    "allWithin2000": true
+  },
+  "lod0": {
+    "totalTriangles": 1963697,
+    "totalBytes": 276441420,
+    "maxTriangles": 198135,
+    "allWithin200000": true
+  },
+  "budget": {
+    "violationCount": 4,
+    "violationStations": [
+      {
+        "stationId": "daimiao",
+        "violations": [
+          "textureMaxDimension 4096 > 2048"
+        ]
+      },
+      {
+        "stationId": "jingshiyu",
+        "violations": [
+          "textureMaxDimension 4096 > 2048"
+        ]
+      },
+      {
+        "stationId": "tangmoya",
+        "violations": [
+          "textureMaxDimension 2552 > 2048"
+        ]
+      },
+      {
+        "stationId": "wuyueduzun",
+        "violations": [
+          "textureMaxDimension 2304 > 2048"
+        ]
+      }
+    ],
+    "zeroViolationStations": 22
+  },
+  "backups": {
+    "manifests": 25,
+    "bixiaciLod0BackupSha": "82b692d18c52849ce3ac9ff3009b82ae949f04249bf384fb5d250fab2540a82f"
+  },
+  "gate": {
+    "pass": true,
+    "checks": 33,
+    "errors": 0,
+    "warnings": 1,
+    "report": "evidence/pano-hlod-batch/panorama-gate-after.json"
+  },
+  "e2e": {
+    "verdict": "PASS",
+    "total": 438,
+    "pass": 438,
+    "fail": 0,
+    "report": "evidence/pano-hlod-batch/panorama-e2e.json"
+  },
+  "rows": [
+    {
+      "order": 1,
+      "stationId": "daimiao",
+      "status": "ready",
+      "lod0": 198135,
+      "lod1": 5056,
+      "hlod": 1837,
+      "hlodBytes": 96840,
+      "hlodCellM": 7.3,
+      "budgetViolations": [
+        "textureMaxDimension 4096 > 2048"
+      ]
+    },
+    {
+      "order": 2,
+      "stationId": "daizongfang",
+      "status": "ready",
+      "lod0": 29818,
+      "lod1": 5474,
+      "hlod": 1668,
+      "hlodBytes": 221308,
+      "hlodCellM": 0.4,
+      "budgetViolations": []
+    },
+    {
+      "order": 3,
+      "stationId": "guandimiao",
+      "status": "ready",
+      "lod0": 117954,
+      "lod1": 27136,
+      "hlod": 1809,
+      "hlodBytes": 239920,
+      "hlodCellM": 1.5,
+      "budgetViolations": []
+    },
+    {
+      "order": 4,
+      "stationId": "yitianmen",
+      "status": "ready",
+      "lod0": 30100,
+      "lod1": 730,
+      "hlod": 668,
+      "hlodBytes": 89304,
+      "hlodCellM": 0.1,
+      "budgetViolations": []
+    },
+    {
+      "order": 5,
+      "stationId": "hongmengong",
+      "status": "ready",
+      "lod0": 175170,
+      "lod1": 16304,
+      "hlod": 1820,
+      "hlodBytes": 241376,
+      "hlodCellM": 1.5,
+      "budgetViolations": []
+    },
+    {
+      "order": 6,
+      "stationId": "wanxianlou",
+      "status": "ready",
+      "lod0": 31756,
+      "lod1": 11784,
+      "hlod": 1950,
+      "hlodBytes": 258512,
+      "hlodCellM": 0.7,
+      "budgetViolations": []
+    },
+    {
+      "order": 7,
+      "stationId": "doumugong",
+      "status": "ready",
+      "lod0": 133050,
+      "lod1": 6636,
+      "hlod": 1842,
+      "hlodBytes": 244264,
+      "hlodCellM": 0.6,
+      "budgetViolations": []
+    },
+    {
+      "order": 8,
+      "stationId": "jingshiyu",
+      "status": "ready",
+      "lod0": 77570,
+      "lod1": 1652,
+      "hlod": 1602,
+      "hlodBytes": 212592,
+      "hlodCellM": 0.1,
+      "budgetViolations": [
+        "textureMaxDimension 4096 > 2048"
+      ]
+    },
+    {
+      "order": 9,
+      "stationId": "hutian",
+      "status": "ready",
+      "lod0": 42784,
+      "lod1": 3912,
+      "hlod": 1972,
+      "hlodBytes": 261412,
+      "hlodCellM": 0.3,
+      "budgetViolations": []
+    },
+    {
+      "order": 10,
+      "stationId": "huimaling",
+      "status": "ready",
+      "lod0": 60090,
+      "lod1": 5798,
+      "hlod": 1688,
+      "hlodBytes": 223940,
+      "hlodCellM": 1.6,
+      "budgetViolations": []
+    },
+    {
+      "order": 11,
+      "stationId": "zhongtianmen",
+      "status": "ready",
+      "lod0": 87838,
+      "lod1": 5424,
+      "hlod": 1921,
+      "hlodBytes": 254704,
+      "hlodCellM": 0.5,
+      "budgetViolations": []
+    },
+    {
+      "order": 12,
+      "stationId": "kuaihuosanli",
+      "status": "ready",
+      "lod0": 53174,
+      "lod1": 668,
+      "hlod": 658,
+      "hlodBytes": 87976,
+      "hlodCellM": 0.1,
+      "budgetViolations": []
+    },
+    {
+      "order": 13,
+      "stationId": "yunbuqiao",
+      "status": "ready",
+      "lod0": 60050,
+      "lod1": 2848,
+      "hlod": 1829,
+      "hlodBytes": 242548,
+      "hlodCellM": 0.6,
+      "budgetViolations": []
+    },
+    {
+      "order": 14,
+      "stationId": "wudafusong",
+      "status": "ready",
+      "lod0": 75322,
+      "lod1": 3402,
+      "hlod": 1893,
+      "hlodBytes": 251004,
+      "hlodCellM": 0.5,
+      "budgetViolations": []
+    },
+    {
+      "order": 15,
+      "stationId": "wangrensong",
+      "status": "ready",
+      "lod0": 19648,
+      "lod1": 2000,
+      "hlod": 1909,
+      "hlodBytes": 253116,
+      "hlodCellM": 0.1,
+      "budgetViolations": []
+    },
+    {
+      "order": 16,
+      "stationId": "chaoyangdong",
+      "status": "ready",
+      "lod0": 95994,
+      "lod1": 9180,
+      "hlod": 1571,
+      "hlodBytes": 208504,
+      "hlodCellM": 2.1,
+      "budgetViolations": []
+    },
+    {
+      "order": 17,
+      "stationId": "duisongshan",
+      "status": "ready",
+      "lod0": 86834,
+      "lod1": 644,
+      "hlod": 605,
+      "hlodBytes": 80976,
+      "hlodCellM": 0.1,
+      "budgetViolations": []
+    },
+    {
+      "order": 18,
+      "stationId": "shibapan",
+      "status": "ready",
+      "lod0": 114595,
+      "lod1": 13680,
+      "hlod": 1975,
+      "hlodBytes": 261816,
+      "hlodCellM": 1.7,
+      "budgetViolations": []
+    },
+    {
+      "order": 19,
+      "stationId": "shengxianfang",
+      "status": "ready",
+      "lod0": 34816,
+      "lod1": 2208,
+      "hlod": 1919,
+      "hlodBytes": 254440,
+      "hlodCellM": 0.1,
+      "budgetViolations": []
+    },
+    {
+      "order": 20,
+      "stationId": "nantianmen",
+      "status": "ready",
+      "lod0": 38501,
+      "lod1": 5548,
+      "hlod": 1890,
+      "hlodBytes": 250604,
+      "hlodCellM": 1.1,
+      "budgetViolations": []
+    },
+    {
+      "order": 21,
+      "stationId": "tianjie",
+      "status": "ready",
+      "lod0": 65192,
+      "lod1": 4544,
+      "hlod": 1837,
+      "hlodBytes": 243596,
+      "hlodCellM": 1.6,
+      "budgetViolations": []
+    },
+    {
+      "order": 22,
+      "stationId": "bixiaci",
+      "status": "ready",
+      "lod0": 196340,
+      "lod1": 18436,
+      "hlod": 1814,
+      "hlodBytes": 240552,
+      "hlodCellM": 1.5,
+      "budgetViolations": []
+    },
+    {
+      "order": 23,
+      "stationId": "tangmoya",
+      "status": "ready",
+      "lod0": 45324,
+      "lod1": 1602,
+      "hlod": 1594,
+      "hlodBytes": 211516,
+      "hlodCellM": 0.1,
+      "budgetViolations": [
+        "textureMaxDimension 2552 > 2048"
+      ]
+    },
+    {
+      "order": 24,
+      "stationId": "wuyueduzun",
+      "status": "ready",
+      "lod0": 15706,
+      "lod1": 7184,
+      "hlod": 1645,
+      "hlodBytes": 218256,
+      "hlodCellM": 0.7,
+      "budgetViolations": [
+        "textureMaxDimension 2304 > 2048"
+      ]
+    },
+    {
+      "order": 25,
+      "stationId": "yuhuangding",
+      "status": "ready",
+      "lod0": 42266,
+      "lod1": 2206,
+      "hlod": 1917,
+      "hlodBytes": 254164,
+      "hlodCellM": 0.1,
+      "budgetViolations": []
+    },
+    {
+      "order": 26,
+      "stationId": "riguanfeng",
+      "status": "ready",
+      "lod0": 35670,
+      "lod1": 2812,
+      "hlod": 1834,
+      "hlodBytes": 243204,
+      "hlodCellM": 0.4,
+      "budgetViolations": []
+    }
+  ]
+}

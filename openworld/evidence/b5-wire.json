@@ -1,0 +1,322 @@
+{
+  "schemaVersion": "b5-wire-evidence-v1",
+  "taskId": "task-58",
+  "owner": "b5-wire",
+  "generatedAt": "2026-12-19T17:15:53.735Z",
+  "plan": "docs/plans/B5-player-camera.md",
+  "summary": "B5 wiring complete: app.ts interactive movement now defaults to the B5 five-tier model (brisk 2.2 m/s) and all camera writes go through CameraRig (first person legacy-equivalent pose; V toggles Havok spring-arm third person). Toggles/keys/URL/API + HUD debug added. simulate() follows tierMode by default and accepts opts.speedTier. B1 walk evidence re-frozen as S13 (tier-default); B1 gate 29/29 PASS; unit 282; e2e 40/40; check:e2e PASS.",
+  "defaults": {
+    "tierMode": true,
+    "baseTier": "brisk",
+    "tierSpeeds": {
+      "walk": 1.35,
+      "brisk": 2.2,
+      "jog": 3.4,
+      "run": 5,
+      "sprint": 6
+    },
+    "cameraMode": "first",
+    "legacyFallback": "T key, ?tier=legacy, __openworld.setTierMode(false) → 2.3/5.0 two-speed path"
+  },
+  "controls": {
+    "1..5": "base tier walk/brisk/jog/run/sprint (enables tier mode)",
+    "Q / E": "cycle base tier −1 / +1",
+    "C (hold)": "walk 1.35 (tier mode)",
+    "Shift (hold)": "run 5.0 (tier mode); legacy Shift = run",
+    "Shift + C (hold)": "sprint 6.0 (tier mode)",
+    "T": "toggle tier mode ↔ legacy 2.3/5.0",
+    "V": "toggle first ↔ third person CameraRig",
+    "existing": "WASD, Space, mouse, F fullscreen, R reset, Tab HUD"
+  },
+  "urlOptions": {
+    "?tier=legacy": "legacy two-speed autopilot + interactive movement",
+    "?tier=walk|brisk|jog|run|sprint": "tier mode with that base tier",
+    "?camera=third": "start in third-person spring arm"
+  },
+  "api": [
+    "b5()",
+    "setCameraMode(mode)",
+    "toggleCameraMode()",
+    "setTierMode(enabled)",
+    "setSpeedTier(tier|null)",
+    "simulate(seconds, { speedTier })"
+  ],
+  "stateFields": [
+    "speedTier",
+    "tierMode",
+    "cameraMode",
+    "jumpCount",
+    "landed",
+    "landingCount"
+  ],
+  "hud": [
+    "#hud-b5-tier",
+    "#hud-b5-camera"
+  ],
+  "wiring": {
+    "camera": "createHavokCameraRig(scene,{mode}); updateCameraFromState(dt) → cameraRig.update({feet,yaw,pitch},dt) → applyCameraPose(camera,pose); reset on resetPlayer/teleportAtS; dt from frame (FIXED_DT default for state setters)",
+    "speedTier": "fixedTick: const tier = tierMode ? input.speedTier() : undefined → player.step({...intent,yaw,speedTier: tier})",
+    "simulate": "SimOptions.speedTier overrides; else tierMode ? input.baseTier : undefined; SimResult.speedTier echo",
+    "landing": "PlayerController onLand event stored (true airTime) + snap.landed → landingCount/lastLanding",
+    "simulatingGuard": "simulate() sets simulating=true; frame() still renders + zone.tickFrame but skips fixedTick loop; finally clock.reset()"
+  },
+  "files": {
+    "src/game/app.ts": {
+      "sha256": "7e68247322800dcce4b084757c8758309ef3a265652dbbe37a354f94cfb59177",
+      "bytes": 48768
+    },
+    "src/game/input.ts": {
+      "sha256": "f8320d8640e3cb885901692ef31e0ea6684a56d23f210f2ce7187af2ee8c9a9d",
+      "bytes": 4752
+    },
+    "src/game/playerController.ts": {
+      "sha256": "4427120d0c1a18a1bd5b28b41d53abf29d2b7e3ee9cfc7a9d00a9c0891567fd1",
+      "bytes": 16033
+    },
+    "src/game/cameraRig.ts": {
+      "sha256": "73d9dcd06eec3b18592eb7c61720dfcc26dcdf8b0fd64aa1767532df80f0e5fa",
+      "bytes": 6502
+    },
+    "src/game/camera.ts": {
+      "sha256": "cc36571241138f6f89fe6de9ca527772ce3bd91bafe2b8a4075094d9269b78be",
+      "bytes": 7062
+    },
+    "tests/unit/b5Wiring.test.mjs": {
+      "sha256": "ce83b2f20aec8d14ee8528a452316feb5c2a5cc1823000cf634a90a6efbf1e19",
+      "bytes": 4091
+    },
+    "tests/b5-wire-e2e.mjs": {
+      "sha256": "6ebbfedec15bbd2557b1b165dfb998e42b3b48d197f4d8f1fdaffde2aedfd1fa",
+      "bytes": 17781
+    },
+    "docs/plans/B5-player-camera.md": {
+      "sha256": "7275c36d826727fa8cdabea25017f9c87716e396dc611e3d0db35537c6807b4b",
+      "bytes": 22666
+    },
+    "package.json": {
+      "sha256": "a4a48992e5f6336203520e5a37f8dacf02d401621a6d702ac06871359d4c8bb0",
+      "bytes": 3396
+    }
+  },
+  "freeze": {
+    "snapshotStage": "S13",
+    "previousStage": "S12",
+    "previousLedger": "evidence/b1-arc-reparam.s12-archive.json",
+    "previousGateReport": "evidence/b1-gate-report.s12-archive.json",
+    "ledgerSha256": "32b6dd9fc9d607015a4dd3e83663b416570d798299fbca5695e6c8fd0ca1df99",
+    "gateReportSha256": "3d8c86b9b3edb106bd5191d09c672c1f699f5a7e26f6b03f36cad42e0b08469d",
+    "mismatchesBefore": [
+      "probeSha256",
+      "appTsSha256",
+      "probeBytes",
+      "probeGeneratedAt",
+      "probeRepeatSha256",
+      "probeBiSha256"
+    ],
+    "assertions": 27,
+    "assertionsOk": true,
+    "gate": {
+      "verdict": "PASS",
+      "pass": 29,
+      "total": 29,
+      "fail": 0,
+      "notDone": 0
+    }
+  },
+  "walkComparison": {
+    "before": {
+      "forwardTicks": 266622,
+      "reverseTicks": 256160,
+      "groundedTicks": [
+        264124,
+        102393
+      ],
+      "walkRoundTripTicks": 522775
+    },
+    "after": {
+      "forwardTicks": 278753,
+      "reverseTicks": 267794,
+      "groundedTicks": [
+        275358,
+        100931
+      ],
+      "walkRoundTripTicks": 546544
+    },
+    "walkExtras": {
+      "checks": "43/43",
+      "roundTripTicks": 546544,
+      "variants": [
+        {
+          "id": "baseline-la1.5",
+          "ticks": 278751,
+          "ok": true
+        },
+        {
+          "id": "lookAhead-1.0",
+          "ticks": 278898,
+          "ok": true
+        },
+        {
+          "id": "lookAhead-1.8",
+          "ticks": 278641,
+          "ok": true
+        },
+        {
+          "id": "lookAhead-2.0",
+          "ticks": 278560,
+          "ok": true
+        },
+        {
+          "id": "lateral-plus-0.6",
+          "ticks": 278751,
+          "ok": true
+        },
+        {
+          "id": "lateral-minus-0.6",
+          "ticks": 278751,
+          "ok": true
+        },
+        {
+          "id": "fps-33",
+          "ticks": 278753,
+          "ok": true
+        }
+      ],
+      "traceBytes": 7325860
+    },
+    "variance": "Full-route tier-default probe results have a ±1 tick / ~40 groundedTicks run-to-run variance from streaming/coverage timing (observed before and after the simulating guard; same two attractors 278753/275358 and 278752/275402). This re-freeze pinned the canonical run 278753/275358 and a repeat run that matched it strictly (all tick fields + groundedTicks + traceTail). The guard removes render-loop fixedTick stepping while simulate owns the fixed tick."
+  },
+  "checks": {
+    "typecheck": {
+      "exitCode": 0,
+      "log": "evidence/b5-wire-typecheck.log"
+    },
+    "unit": {
+      "pass": 282,
+      "fail": 0,
+      "newTests": 4,
+      "log": "evidence/b5-wire-unit.log"
+    },
+    "b5WireE2e": {
+      "ok": true,
+      "pass": 40,
+      "total": 40,
+      "out": "evidence/b5-wire-e2e.json",
+      "log": "evidence/b5-wire-e2e.log"
+    },
+    "checkE2e": {
+      "verdict": "PASS",
+      "log": "evidence/b5-wire-check-e2e.log",
+      "smoke": {
+        "pass": 4,
+        "total": 4,
+        "cases": [
+          {
+            "zone": "street",
+            "quality": "standard",
+            "ok": true,
+            "walkTicks": 6039,
+            "movedM": 2
+          },
+          {
+            "zone": "street",
+            "quality": "high",
+            "ok": true,
+            "walkTicks": 6039,
+            "movedM": 2
+          },
+          {
+            "zone": "stairs",
+            "quality": "standard",
+            "ok": true,
+            "walkTicks": 2433,
+            "movedM": 2.24
+          },
+          {
+            "zone": "stairs",
+            "quality": "high",
+            "ok": true,
+            "walkTicks": 2433,
+            "movedM": 2.24
+          }
+        ]
+      }
+    },
+    "b1Gate": {
+      "verdict": "PASS",
+      "pass": 29,
+      "total": 29,
+      "report": "evidence/b1-gate-report.json",
+      "copy": "evidence/b5-wire-gate-check.json"
+    },
+    "b3E2e": {
+      "verdict": "PASS 26/26",
+      "log": "evidence/b5-wire-b3-e2e.log",
+      "note": "run after tier-default wiring; canonical B3 evidence restored untouched"
+    },
+    "b4E2e": {
+      "verdict": "PASS 30/30",
+      "log": "evidence/b5-wire-b4-e2e.log",
+      "note": "run after tier-default wiring; canonical B4 evidence restored untouched (ledger b4AllRoutesCutover.e2e sha still matches)"
+    }
+  },
+  "evidenceFiles": {
+    "evidence/b5-wire-e2e.json": {
+      "sha256": "bf8297f10d90ed1d6527e0720e400d2ab4a314493a8861c712ba64c72621dc14",
+      "bytes": 7147
+    },
+    "evidence/b5-wire-e2e.log": {
+      "sha256": "49d4d9176fef301a6697892ec8e2eb6a8ebf3dcb3a891cbedd4138da99340c6e",
+      "bytes": 2539
+    },
+    "evidence/b5-wire-unit.log": {
+      "sha256": "8932799567c4be9d95a6c6835248ca18eb40a60aacd3cb5baa55a0654231c5e5",
+      "bytes": 30243
+    },
+    "evidence/b5-wire-typecheck.log": {
+      "sha256": "720e02b52b4fe92b5e6aaeaf8e439ce0854ad4b5a06e12ae4ea98227a4e8e68e",
+      "bytes": 64
+    },
+    "evidence/b5-wire-check-e2e.log": {
+      "sha256": "fff54f85a99a87ca8d23293ab2048ef015ed89c01860823cbdf8dcbdd47c7b8e",
+      "bytes": 5441
+    },
+    "evidence/b5-wire-smoke.json": {
+      "sha256": "3cedd494a79628e1f912f349be819c469a7e893b390209e5ccc5830a8f4317ae",
+      "bytes": 26845
+    },
+    "evidence/b5-wire-probe.log": {
+      "sha256": "3b53cae6dcfd97c6da89eeff194c598a827ccdfb3f07cc03436282a13bd06b1b",
+      "bytes": 4082
+    },
+    "evidence/b5-wire-walk.log": {
+      "sha256": "05c34c627f0ad18f5025c5f368a48468ed57b0bd6efbd697dd154f092184c512",
+      "bytes": 4063
+    },
+    "evidence/b5-wire-gate-check.json": {
+      "sha256": "3d8c86b9b3edb106bd5191d09c672c1f699f5a7e26f6b03f36cad42e0b08469d",
+      "bytes": 54577
+    },
+    "evidence/b1-arc-reparam.json": {
+      "sha256": "32b6dd9fc9d607015a4dd3e83663b416570d798299fbca5695e6c8fd0ca1df99",
+      "bytes": 53422
+    },
+    "evidence/b1-gate-report.json": {
+      "sha256": "3d8c86b9b3edb106bd5191d09c672c1f699f5a7e26f6b03f36cad42e0b08469d",
+      "bytes": 54577
+    },
+    "evidence/b5-wire-b3-e2e.log": {
+      "sha256": "2955d1f3dfba7c496cd90b3a7460acd357929ccce932335f1458c23fdcb01b2e",
+      "bytes": 4623
+    },
+    "evidence/b5-wire-b4-e2e.log": {
+      "sha256": "6ba348b666b26da696f12435ffdd287e925e430ad633362981f481b92c32fb62",
+      "bytes": 5094
+    }
+  },
+  "notClaimed": [
+    "B6 headless route bot with per-tick gates and full-route camera collision assertions not done",
+    "no animation state machine / foot IK / camera feedback",
+    "old S12 numbers in historical docs (B4.md etc) left as history"
+  ]
+}

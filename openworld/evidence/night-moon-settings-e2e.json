@@ -1,0 +1,477 @@
+{
+  "ok": true,
+  "generatedAt": "2026-12-21T02:20:11.864Z",
+  "base": "http://127.0.0.1:4180",
+  "summary": {
+    "total": 26,
+    "pass": 26,
+    "fail": 0
+  },
+  "checks": [
+    {
+      "id": "boot.ready",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "boot.toggleDefaults",
+      "ok": true,
+      "detail": "{\"tc\":true,\"w\":true,\"m\":true}"
+    },
+    {
+      "id": "settings.togglesPresentAndChecked",
+      "ok": true,
+      "detail": "{\"ids\":[true,true,true,true],\"checked\":[true,true,true,true],\"visible\":true,\"jumps\":7}"
+    },
+    {
+      "id": "settings.toggleLabelsAndLiveLine",
+      "ok": true,
+      "detail": "{\"labels\":[\"昼夜流转（关：定格白昼 10:00，天色长明）\",\"天气变化（关：常晴，不再雨雾雪）\",\"夜间月光（关：回归旧暗夜）\",\"界面显示节气 · 天气状态条\"],\"live\":\"此刻生效 · 画面 1280×800 · 精细 1.00× · 远山 1400 m · 近景 60 m · 山客 120 m · 节气天气 开 · 昼夜 流转 · 天气 流转 · 月光 开\"}"
+    },
+    {
+      "id": "settings.toggleDataAttrs",
+      "ok": true,
+      "detail": "{\"time\":\"true\",\"weather\":\"true\",\"moon\":\"true\"}"
+    },
+    {
+      "id": "start.playing",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "noon.baselineUnchanged",
+      "ok": true,
+      "detail": "{\"pixel\":{\"mean\":134.99,\"std\":57.37,\"r\":131.3,\"g\":138.8,\"b\":134.9,\"bytes\":1924326},\"wv\":{\"sunIntensity\":2.6,\"hemiIntensity\":0.85,\"lightSource\":\"sun\",\"solarIntensity\":2.6,\"moonAmount\":0,\"clearColor\":[0.3914,0.5876,0.7448,1]}}"
+    },
+    {
+      "id": "night.moonParams",
+      "ok": true,
+      "detail": "{\"sunIntensity\":1.43,\"solarIntensity\":0,\"moonIntensity\":1.43,\"moonAmount\":1,\"lightSource\":\"moon\",\"moonElevationDeg\":66.3195,\"moonAzimuthDeg\":142.2948,\"hemiIntensity\":0.425,\"clearColor\":[0.0688,0.1276,0.2556,1],\"ambient\":[0.1375,0.1736,0.24],\"daylight\":0,\"moonlightEnabled\":true}"
+    },
+    {
+      "id": "night.pixelsReadable",
+      "ok": true,
+      "detail": "134.99 -> 78.8 std 42.29 rgb 73.1/78.2/85.1"
+    },
+    {
+      "id": "moonOff.immediateState",
+      "ok": true,
+      "detail": "{\"moonlightEnabled\":false,\"lightSource\":\"none\",\"sunIntensity\":0,\"moonAmount\":0,\"hemiIntensity\":0.1939,\"clearColor\":[0.0331,0.0538,0.1046,1]}"
+    },
+    {
+      "id": "moonOff.pixelDarkAgain",
+      "ok": true,
+      "detail": "78.8 -> 30.71"
+    },
+    {
+      "id": "moonOn.restored",
+      "ok": true,
+      "detail": "{\"pixel\":{\"mean\":78.79,\"std\":42.32,\"r\":73.1,\"g\":78.2,\"b\":85.1,\"bytes\":1801694},\"lightSource\":\"moon\",\"moonAmount\":1,\"sunIntensity\":1.43}"
+    },
+    {
+      "id": "weatherOn.rainWorks",
+      "ok": true,
+      "detail": "{\"weather\":\"rain\",\"moonAmount\":0.42}"
+    },
+    {
+      "id": "weatherOff.forcesClear",
+      "ok": true,
+      "detail": "{\"settings\":{\"weatherEnabled\":false},\"effective\":{\"weatherSettingForcedClear\":true},\"tw\":{\"weather\":\"clear\",\"forced\":true},\"wv\":{\"weather\":\"clear\",\"moonAmount\":1}}"
+    },
+    {
+      "id": "weatherOff.staysClearWhileClockTicks",
+      "ok": true,
+      "detail": "{\"clockBefore\":1383,\"clockAfter\":1384,\"weather\":\"clear\",\"forced\":true}"
+    },
+    {
+      "id": "weatherOn.releases",
+      "ok": true,
+      "detail": "{\"weatherEnabled\":true,\"flag\":false,\"weather\":\"clear\",\"forced\":false}"
+    },
+    {
+      "id": "timeOff.pinsTenOClock",
+      "ok": true,
+      "detail": "{\"settings\":{\"timeCycleEnabled\":false},\"effective\":{\"timeCyclePinned\":true},\"tw\":{\"clockText\":\"10:00\",\"minuteOfDay\":600,\"day\":0},\"wv\":{\"clockText\":\"10:00\",\"lightSource\":\"sun\",\"sunIntensity\":2.6,\"hemiIntensity\":0.85}}"
+    },
+    {
+      "id": "timeOff.clockStaysPinned",
+      "ok": true,
+      "detail": "{\"minuteOfDay\":600,\"clockText\":\"10:00\",\"pixel\":{\"mean\":132.56,\"std\":56.68,\"r\":131.3,\"g\":135.9,\"b\":130.5,\"bytes\":1817138}}"
+    },
+    {
+      "id": "timeOn.resumesTicking",
+      "ok": true,
+      "detail": "{\"minuteOfDay\":601,\"clockText\":\"10:01\",\"pinned\":false,\"timeCycleEnabled\":true}"
+    },
+    {
+      "id": "persist.beforeReload",
+      "ok": true,
+      "detail": "{\"tc\":false,\"w\":false,\"m\":false,\"clock\":\"10:00\",\"weather\":\"clear\"}"
+    },
+    {
+      "id": "persist.reloadRestoresToggles",
+      "ok": true,
+      "detail": "{\"tc\":false,\"w\":false,\"m\":false}"
+    },
+    {
+      "id": "persist.reloadAppliesTimeWeather",
+      "ok": true,
+      "detail": "{\"settings\":{\"tc\":false,\"w\":false,\"m\":false},\"effective\":{\"pinned\":true,\"flag\":true},\"clockText\":\"10:00\",\"weather\":\"clear\",\"forced\":true,\"wvClock\":\"10:00\",\"wvMoonEnabled\":false,\"wvLight\":\"sun\",\"wvMoonAmount\":0}"
+    },
+    {
+      "id": "persist.reloadPinnedClockStillFrozen",
+      "ok": true,
+      "detail": "{\"playing\":true,\"clockText\":\"10:00\",\"minuteOfDay\":600,\"weather\":\"clear\"}"
+    },
+    {
+      "id": "reset.restoresDefaultsAndTicking",
+      "ok": true,
+      "detail": "{\"tc\":true,\"w\":true,\"m\":true,\"pinned\":false,\"flag\":false,\"minuteOfDay\":601,\"clockText\":\"10:01\",\"wvMoonEnabled\":true,\"forced\":false}"
+    },
+    {
+      "id": "errors.console",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "id": "errors.page",
+      "ok": true,
+      "detail": "[]"
+    }
+  ],
+  "samples": {
+    "shots": [
+      "evidence/night-moon-settings/01-settings-toggles-default.png",
+      "evidence/night-moon-settings/02-clear-noon.png",
+      "evidence/night-moon-settings/03-night-moon-on.png",
+      "evidence/night-moon-settings/04-settings-moonlight-off.png",
+      "evidence/night-moon-settings/05-night-moon-off.png",
+      "evidence/night-moon-settings/06-settings-moonlight-on-again.png",
+      "evidence/night-moon-settings/07-settings-weather-off.png",
+      "evidence/night-moon-settings/08-settings-time-cycle-off.png",
+      "evidence/night-moon-settings/09-time-cycle-off-daylight.png",
+      "evidence/night-moon-settings/10-after-reset.png"
+    ],
+    "boot": {
+      "settings": {
+        "schemaVersion": 2,
+        "sensitivity": 1,
+        "fov": 1.18,
+        "viewMode": "first",
+        "invertY": false,
+        "reducedMotion": false,
+        "showSubtitle": true,
+        "textSize": "normal",
+        "highContrast": false,
+        "quality": "auto",
+        "renderScale": 1,
+        "viewDistanceM": 1400,
+        "landmarkLodDistanceM": 60,
+        "npcViewDistanceM": 120,
+        "showTimeWeatherHud": true,
+        "timeCycleEnabled": true,
+        "weatherEnabled": true,
+        "moonlightEnabled": true,
+        "autoGuide": true,
+        "guideSubtitles": true,
+        "volume": {
+          "master": 0.8,
+          "music": 0.6,
+          "ambience": 0.8,
+          "sfx": 0.9,
+          "voice": 1,
+          "ui": 0.8,
+          "muted": false
+        },
+        "keybinds": {
+          "map": "KeyM",
+          "journal": "KeyJ",
+          "interact": "KeyG",
+          "photo": "KeyP",
+          "camera": "KeyV",
+          "tierMode": "KeyT",
+          "tierPrev": "KeyQ",
+          "tierNext": "KeyE",
+          "reset": "KeyR",
+          "hud": "Tab",
+          "fullscreen": "KeyF"
+        }
+      },
+      "effective": {
+        "cameraMode": "first",
+        "cameraFov": 1.18,
+        "inputSensitivity": 0.0022,
+        "invertY": false,
+        "qualityRequested": "standard",
+        "qualityTier": "standard",
+        "qualityBackend": "webgl2",
+        "qualityNote": "画境档位将在下次载入时生效（此刻的档位来自网址参数）。",
+        "volume": {
+          "schemaVersion": 1,
+          "master": 0.8,
+          "music": 0.6,
+          "ambience": 0.8,
+          "sfx": 0.9,
+          "voice": 1,
+          "ui": 0.8,
+          "muted": false
+        },
+        "accessibilityClasses": [],
+        "qualityPreset": "balanced",
+        "renderScale": 1,
+        "basePixelRatio": 1,
+        "effectivePixelRatio": 1,
+        "hardwareScaling": 1,
+        "renderWidth": 1280,
+        "renderHeight": 800,
+        "cameraMaxZ": 1400,
+        "landmarkLodDistanceM": null,
+        "npcViewDistanceM": 120,
+        "showTimeWeatherHud": true,
+        "timeWeatherHudVisible": false,
+        "timeCycleEnabled": true,
+        "weatherEnabled": true,
+        "moonlightEnabled": true,
+        "timeCyclePinned": false,
+        "weatherSettingForcedClear": false
+      }
+    },
+    "toggleDom": {
+      "opened": true,
+      "ids": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "checked": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "visible": true,
+      "labels": [
+        "昼夜流转（关：定格白昼 10:00，天色长明）",
+        "天气变化（关：常晴，不再雨雾雪）",
+        "夜间月光（关：回归旧暗夜）",
+        "界面显示节气 · 天气状态条"
+      ],
+      "live": "此刻生效 · 画面 1280×800 · 精细 1.00× · 远山 1400 m · 近景 60 m · 山客 120 m · 节气天气 开 · 昼夜 流转 · 天气 流转 · 月光 开",
+      "attrs": {
+        "time": "true",
+        "weather": "true",
+        "moon": "true"
+      },
+      "jumps": 7
+    },
+    "noon": {
+      "pixel": {
+        "mean": 134.99,
+        "std": 57.37,
+        "r": 131.3,
+        "g": 138.8,
+        "b": 134.9,
+        "bytes": 1924326
+      },
+      "wv": {
+        "sunIntensity": 2.6,
+        "hemiIntensity": 0.85,
+        "lightSource": "sun",
+        "solarIntensity": 2.6,
+        "moonAmount": 0,
+        "clearColor": [
+          0.3914,
+          0.5876,
+          0.7448,
+          1
+        ]
+      }
+    },
+    "nightOn": {
+      "pixel": {
+        "mean": 78.8,
+        "std": 42.29,
+        "r": 73.1,
+        "g": 78.2,
+        "b": 85.1,
+        "bytes": 1802118
+      },
+      "wv": {
+        "sunIntensity": 1.43,
+        "solarIntensity": 0,
+        "moonIntensity": 1.43,
+        "moonAmount": 1,
+        "lightSource": "moon",
+        "moonElevationDeg": 66.3195,
+        "moonAzimuthDeg": 142.2948,
+        "hemiIntensity": 0.425,
+        "clearColor": [
+          0.0688,
+          0.1276,
+          0.2556,
+          1
+        ],
+        "ambient": [
+          0.1375,
+          0.1736,
+          0.24
+        ],
+        "daylight": 0,
+        "moonlightEnabled": true
+      }
+    },
+    "moonOff": {
+      "settings": {
+        "moonlightEnabled": false
+      },
+      "wv": {
+        "moonlightEnabled": false,
+        "lightSource": "none",
+        "sunIntensity": 0,
+        "moonAmount": 0,
+        "hemiIntensity": 0.1939,
+        "clearColor": [
+          0.0331,
+          0.0538,
+          0.1046,
+          1
+        ]
+      },
+      "pixel": {
+        "mean": 30.71,
+        "std": 20.42,
+        "r": 29.5,
+        "g": 30.1,
+        "b": 32.5,
+        "bytes": 1402142
+      }
+    },
+    "nightOnAgain": {
+      "pixel": {
+        "mean": 78.79,
+        "std": 42.32,
+        "r": 73.1,
+        "g": 78.2,
+        "b": 85.1,
+        "bytes": 1801694
+      },
+      "lightSource": "moon",
+      "moonAmount": 1,
+      "sunIntensity": 1.43
+    },
+    "weatherOff": {
+      "settings": {
+        "weatherEnabled": false
+      },
+      "effective": {
+        "weatherSettingForcedClear": true
+      },
+      "tw": {
+        "weather": "clear",
+        "forced": true
+      },
+      "wv": {
+        "weather": "clear",
+        "moonAmount": 1
+      },
+      "afterWait": {
+        "clockBefore": 1383,
+        "clockAfter": 1384,
+        "weather": "clear",
+        "forced": true
+      }
+    },
+    "weatherOnAgain": {
+      "weatherEnabled": true,
+      "flag": false,
+      "weather": "clear",
+      "forced": false
+    },
+    "timeOff": {
+      "settings": {
+        "timeCycleEnabled": false
+      },
+      "effective": {
+        "timeCyclePinned": true
+      },
+      "tw": {
+        "clockText": "10:00",
+        "minuteOfDay": 600,
+        "day": 0
+      },
+      "wv": {
+        "clockText": "10:00",
+        "lightSource": "sun",
+        "sunIntensity": 2.6,
+        "hemiIntensity": 0.85
+      },
+      "afterWait": {
+        "minuteOfDay": 600,
+        "clockText": "10:00",
+        "pixel": {
+          "mean": 132.56,
+          "std": 56.68,
+          "r": 131.3,
+          "g": 135.9,
+          "b": 130.5,
+          "bytes": 1817138
+        }
+      }
+    },
+    "timeOnAgain": {
+      "minuteOfDay": 601,
+      "clockText": "10:01",
+      "pinned": false,
+      "timeCycleEnabled": true
+    },
+    "beforeReload": {
+      "tc": false,
+      "w": false,
+      "m": false,
+      "clock": "10:00",
+      "weather": "clear"
+    },
+    "reload": {
+      "settings": {
+        "tc": false,
+        "w": false,
+        "m": false
+      },
+      "effective": {
+        "pinned": true,
+        "flag": true
+      },
+      "clockText": "10:00",
+      "weather": "clear",
+      "forced": true,
+      "wvClock": "10:00",
+      "wvMoonEnabled": false,
+      "wvLight": "sun",
+      "wvMoonAmount": 0
+    },
+    "reloadPlaying": {
+      "playing": true,
+      "clockText": "10:00",
+      "minuteOfDay": 600,
+      "weather": "clear"
+    },
+    "reset": {
+      "tc": true,
+      "w": true,
+      "m": true,
+      "pinned": false,
+      "flag": false,
+      "minuteOfDay": 601,
+      "clockText": "10:01",
+      "wvMoonEnabled": true,
+      "forced": false
+    },
+    "navEvents": [
+      1797819590258,
+      1797819607232
+    ]
+  },
+  "consoleErrors": [],
+  "pageErrors": []
+}

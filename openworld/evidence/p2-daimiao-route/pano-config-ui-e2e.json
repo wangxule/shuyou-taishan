@@ -1,0 +1,733 @@
+{
+  "schemaVersion": "panorama-config-ui-e2e-1",
+  "task": "task-99",
+  "generatedAt": "2026-12-20T08:20:45.011Z",
+  "url": "http://127.0.0.1:4197",
+  "verdict": "PASS",
+  "summary": {
+    "total": 53,
+    "pass": 53,
+    "fail": 0,
+    "consoleErrors": 0,
+    "pageErrors": 0
+  },
+  "inputs": {
+    "appTsSha256": "b4fb5366e11f974509bfd57513aa61fd959a08b2121c1cdcbace42028376ba2c",
+    "settingsTsSha256": "ccb502899e8a2efd42703aa255d47b8e5ef949b27ec6c1c0a13fda523130f377",
+    "settingsPanelTsSha256": "208f36da00ee9601240f9e95ce87cf27639808753e1296008c2f6eb26b35b43f",
+    "qualityTsSha256": "4ce2a72931278aa1825ab96bb78f9410ed7ac61881a4fc171184bd537ec4e0fc",
+    "landmarkRuntimeTsSha256": "e259385af55d89d0c85a5b8197c3495d7f2b74a6cda2331bdb81a50ff224bce1"
+  },
+  "checks": [
+    {
+      "id": "boot.ready",
+      "ok": true,
+      "detail": "1464 ms"
+    },
+    {
+      "id": "boot.newDefaults",
+      "ok": true,
+      "detail": "{\"renderScale\":1,\"viewDistanceM\":1400,\"landmark\":60,\"npc\":120,\"twhud\":true}"
+    },
+    {
+      "id": "boot.effectiveDefaults",
+      "ok": true,
+      "detail": "{\"preset\":\"balanced\",\"dpr\":1,\"far\":1400,\"npc\":120,\"rw\":1280}"
+    },
+    {
+      "id": "boot.canvasBaseline",
+      "ok": true,
+      "detail": "{\"w\":1280,\"h\":800}"
+    },
+    {
+      "id": "titleSettings.open",
+      "ok": true,
+      "detail": "panelOpen=true"
+    },
+    {
+      "id": "pano.sectionPresent",
+      "ok": true,
+      "detail": "{\"section\":true,\"controls\":true,\"jumps\":7}"
+    },
+    {
+      "id": "pano.initialValues",
+      "ok": true,
+      "detail": "{\"activeId\":\"settings-close\",\"role\":\"dialog\",\"ariaModal\":\"true\",\"preset\":\"balanced\",\"options\":[\"cinematic\",\"balanced\",\"performance\",\"custom\"],\"renderScale\":\"1\",\"renderOut\":\"100%\",\"view\":\"1400\",\"viewOut\":\"1400 m\",\"lod\":\"60\",\"lodOut\":\"60 m\",\"npc\":\"120\",\"npcOut\":\"120 m\",\"twhud\":true,\"hint\":\"默认均衡 · 自动画质 · 100% 渲染 · 视距 1400m · 地标 LOD0 60m · NPC 视距 120m\",\"live\":\"当前生效 · 渲染 1280×800 · DPR 1.00 · 视距 1400 m"
+    },
+    {
+      "id": "pano.presetHintAndLiveReadout",
+      "ok": true,
+      "detail": "当前生效 · 渲染 1280×800 · DPR 1.00 · 视距 1400 m · 地标 LOD0 60 m · NPC 视距 120 m · 时间天气 HUD 开"
+    },
+    {
+      "id": "a11y.dialogFocusAndAria",
+      "ok": true,
+      "detail": "{\"active\":\"settings-close\",\"role\":\"dialog\",\"ariaModal\":\"true\",\"ariaRender\":\"100%\",\"ariaFov\":\"68°\"}"
+    },
+    {
+      "id": "index.jumpToKeys",
+      "ok": true,
+      "detail": "scrollTop=571"
+    },
+    {
+      "id": "index.jumpBackToPanorama",
+      "ok": true,
+      "detail": "scrollTop=168"
+    },
+    {
+      "id": "preset.performance.settings",
+      "ok": true,
+      "detail": "{\"q\":\"standard\",\"rs\":0.7,\"vd\":600,\"lod\":30,\"npc\":70,\"p\":\"performance\"}"
+    },
+    {
+      "id": "preset.performance.renderScaleImmediate",
+      "ok": true,
+      "detail": "{\"eff\":0.7,\"rw\":896,\"canvas\":{\"w\":896,\"h\":560}}"
+    },
+    {
+      "id": "preset.performance.viewDistanceImmediate",
+      "ok": true,
+      "detail": "cameraMaxZ=600"
+    },
+    {
+      "id": "preset.performance.npcDistanceImmediate",
+      "ok": true,
+      "detail": "{\"eff\":70,\"lod\":70,\"override\":70}"
+    },
+    {
+      "id": "preset.performance.dom",
+      "ok": true,
+      "detail": "{\"preset\":\"performance\",\"hint\":\"节约 GPU · 标准画质 · 70% 渲染 · 视距 600m · 地标 LOD0 30m · NPC 视距 70m\",\"renderOut\":\"70%\",\"viewOut\":\"600 m\",\"lodOut\":\"30 m\",\"npcOut\":\"70 m\",\"live\":\"当前生效 · 渲染 896×560 · DPR 0.70 · 视距 600 m · 地标 LOD0 30 m · NPC 视距 70 m · 时间天气 HUD 开\"}"
+    },
+    {
+      "id": "preset.cinematic.settings",
+      "ok": true,
+      "detail": "{\"q\":\"high\",\"preset\":\"cinematic\",\"far\":1400,\"dpr\":1,\"canvas\":{\"w\":1280,\"h\":800}}"
+    },
+    {
+      "id": "preset.cinematic.qualityNextLoadHonest",
+      "ok": true,
+      "detail": "{\"requested\":\"standard\",\"tier\":\"standard\",\"note\":\"当前 WEBGL2 · standard；画质档在下次载入时生效（当前由 URL ?quality=standard 指定）。\"}"
+    },
+    {
+      "id": "custom.renderScaleImmediate",
+      "ok": true,
+      "detail": "{\"eff\":1.25,\"hw\":0.8,\"rw\":1600,\"canvas\":{\"w\":1600,\"h\":1000}}"
+    },
+    {
+      "id": "custom.deriveCustomAndKeepRest",
+      "ok": true,
+      "detail": "{\"preset\":\"custom\",\"domPreset\":\"custom\",\"hint\":\"自定义：已偏离预设；可继续单项微调，或重新选择预设。\",\"live\":\"当前生效 · 渲染 1600×1000 · DPR 1.25 · 视距 1400 m · 地标 LOD0 90 m · NPC 视距 120 m · 时间天气 HUD 开\"}"
+    },
+    {
+      "id": "custom.viewDistanceImmediate",
+      "ok": true,
+      "detail": "cameraMaxZ=900"
+    },
+    {
+      "id": "custom.landmarkLodSetting",
+      "ok": true,
+      "detail": "{\"setting\":45,\"effective\":null,\"why\":\"street has no landmark runtime\"}"
+    },
+    {
+      "id": "custom.npcDistanceImmediate",
+      "ok": true,
+      "detail": "{\"eff\":60,\"pop\":60,\"override\":60}"
+    },
+    {
+      "id": "custom.persistedToLocalStorage",
+      "ok": true,
+      "detail": "{\"schemaVersion\":2,\"renderScale\":1.25,\"viewDistanceM\":900,\"landmarkLodDistanceM\":45,\"npcViewDistanceM\":60,\"showTimeWeatherHud\":true,\"quality\":\"high\"}"
+    },
+    {
+      "id": "hud.visibleBeforeToggle",
+      "ok": true,
+      "detail": "{\"screen\":\"playing\",\"visible\":true,\"display\":\"flex\",\"cls\":\"\"}"
+    },
+    {
+      "id": "pauseSettings.open",
+      "ok": true,
+      "detail": "screen paused + panel open"
+    },
+    {
+      "id": "hud.toggleOffHidesStrip",
+      "ok": true,
+      "detail": "{\"setting\":false,\"visible\":false,\"display\":\"none\",\"bodyClass\":\"is-playing is-paused hud-no-timeweather\",\"stored\":false}"
+    },
+    {
+      "id": "hud.hiddenStripClockStillRuns",
+      "ok": true,
+      "detail": "{\"clock0\":480,\"clock1\":482,\"afterResume\":{\"screen\":\"playing\",\"visible\":false,\"display\":\"none\",\"bodyClass\":\"is-playing hud-no-timeweather is-locked is-playing-locked\"}}"
+    },
+    {
+      "id": "reload.ready",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "reload.settingsPersisted",
+      "ok": true,
+      "detail": "{\"rs\":1.25,\"vd\":900,\"lod\":45,\"npc\":60,\"tw\":false,\"preset\":\"custom\"}"
+    },
+    {
+      "id": "reload.bootAppliedBeforePanel",
+      "ok": true,
+      "detail": "{\"dpr\":1.25,\"far\":900,\"npc\":60,\"rw\":1600,\"canvas\":{\"w\":1600,\"h\":1000}}"
+    },
+    {
+      "id": "reload.qualityHonestAfterReload",
+      "ok": true,
+      "detail": "{\"requested\":\"standard\",\"note\":\"当前 WEBGL2 · standard；画质档在下次载入时生效（当前由 URL ?quality=standard 指定）。\"}"
+    },
+    {
+      "id": "reload.hiddenHudStaysHiddenInPlay",
+      "ok": true,
+      "detail": "{\"screen\":\"playing\",\"visible\":false,\"display\":\"none\",\"bodyClass\":\"hud-no-timeweather is-playing is-locked is-playing-locked\"}"
+    },
+    {
+      "id": "reset.settingsEqualDefaults",
+      "ok": true,
+      "detail": "{\"schemaVersion\":2,\"sensitivity\":1,\"fov\":1.18,\"viewMode\":\"first\",\"invertY\":false,\"reducedMotion\":false,\"showSubtitle\":true,\"textSize\":\"normal\",\"highContrast\":false,\"quality\":\"auto\",\"renderScale\":1,\"viewDistanceM\":1400,\"landmarkLodDistanceM\":60,\"npcViewDistanceM\":120,\"showTimeWeatherHud\":true,\"volume"
+    },
+    {
+      "id": "reset.effectiveRestored",
+      "ok": true,
+      "detail": "{\"preset\":\"balanced\",\"dpr\":1,\"far\":1400,\"npc\":120,\"canvas\":{\"w\":1280,\"h\":800}}"
+    },
+    {
+      "id": "reset.domAndStorageRestored",
+      "ok": true,
+      "detail": "{\"preset\":\"balanced\",\"renderOut\":\"100%\",\"viewOut\":\"1400 m\",\"lodOut\":\"60 m\",\"npcOut\":\"120 m\",\"twhud\":true,\"live\":\"当前生效 · 渲染 1280×800 · DPR 1.00 · 视距 1400 m · 地标 LOD0 60 m · NPC 视距 120 m · 时间天气 HUD 开\",\"bodyClass\":\"is-playing is-paused\"}"
+    },
+    {
+      "id": "reset.hudVisibleAfterResume",
+      "ok": true,
+      "detail": "{\"screen\":\"playing\",\"visible\":true,\"display\":\"flex\"}"
+    },
+    {
+      "id": "street.apiErrorsZero",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "id": "street.consoleErrorsZero",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "id": "street.pageErrorsZero",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "id": "panoPage.ready",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "panoPage.defaultLod60",
+      "ok": true,
+      "detail": "{\"tour\":60,\"eff\":60}"
+    },
+    {
+      "id": "panoPage.lodSliderImmediate",
+      "ok": true,
+      "detail": "{\"setting\":90,\"eff\":90,\"tour\":90,\"preset\":\"custom\"}"
+    },
+    {
+      "id": "panoPage.enterStationArrival",
+      "ok": true,
+      "detail": "guided / arrival"
+    },
+    {
+      "id": "panoPage.arrivalLod0At90",
+      "ok": true,
+      "detail": "{\"mode\":\"guided\",\"viewId\":\"arrival\",\"activeLod\":\"lod0\",\"distanceM\":26.956,\"threshold\":90}"
+    },
+    {
+      "id": "panoPage.liveLod0ToLod1",
+      "ok": true,
+      "detail": "{\"low\":20,\"distanceM\":26.956,\"activeLod\":\"lod0\",\"threshold\":20} override=400"
+    },
+    {
+      "id": "panoPage.liveLod1ToLod0",
+      "ok": true,
+      "detail": "{\"high\":40,\"activeLod\":\"lod0\",\"threshold\":40}"
+    },
+    {
+      "id": "panoPage.landmarkNoErrors",
+      "ok": true,
+      "detail": "{\"errs\":[],\"pano\":null}"
+    },
+    {
+      "id": "panoPage.reloadReady",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "panoPage.reloadPersistsThreshold",
+      "ok": true,
+      "detail": "{\"setting\":40,\"tour\":40,\"eff\":40}"
+    },
+    {
+      "id": "panoPage.apiErrorsZero",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "id": "final.consoleErrorsZero",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "id": "final.pageErrorsZero",
+      "ok": true,
+      "detail": "[]"
+    }
+  ],
+  "samples": {
+    "shots": [
+      "evidence/pano-config-ui/shots/01-title-settings-default.png",
+      "evidence/pano-config-ui/shots/02-preset-performance.png",
+      "evidence/pano-config-ui/shots/03-custom-tuned.png",
+      "evidence/pano-config-ui/shots/04-hud-hidden-settings.png",
+      "evidence/pano-config-ui/shots/05-playing-hud-hidden.png",
+      "evidence/pano-config-ui/shots/06-reset-restored.png",
+      "evidence/pano-config-ui/shots/07-panorama-lod-live.png"
+    ],
+    "timings": {
+      "bootMs": 1464,
+      "enterStationMs": 721
+    },
+    "boot": {
+      "settings": {
+        "schemaVersion": 2,
+        "sensitivity": 1,
+        "fov": 1.18,
+        "viewMode": "first",
+        "invertY": false,
+        "reducedMotion": false,
+        "showSubtitle": true,
+        "textSize": "normal",
+        "highContrast": false,
+        "quality": "auto",
+        "renderScale": 1,
+        "viewDistanceM": 1400,
+        "landmarkLodDistanceM": 60,
+        "npcViewDistanceM": 120,
+        "showTimeWeatherHud": true,
+        "volume": {
+          "master": 0.8,
+          "music": 0.6,
+          "ambience": 0.8,
+          "sfx": 0.9,
+          "voice": 1,
+          "ui": 0.8,
+          "muted": false
+        },
+        "keybinds": {
+          "map": "KeyM",
+          "journal": "KeyJ",
+          "interact": "KeyG",
+          "photo": "KeyP",
+          "camera": "KeyV",
+          "tierMode": "KeyT",
+          "tierPrev": "KeyQ",
+          "tierNext": "KeyE",
+          "reset": "KeyR",
+          "hud": "Tab",
+          "fullscreen": "KeyF"
+        }
+      },
+      "effective": {
+        "cameraMode": "first",
+        "cameraFov": 1.18,
+        "inputSensitivity": 0.0022,
+        "invertY": false,
+        "qualityRequested": "standard",
+        "qualityTier": "standard",
+        "qualityBackend": "webgl2",
+        "qualityNote": "当前 WEBGL2 · standard；画质档在下次载入时生效（当前由 URL ?quality=standard 指定）。",
+        "volume": {
+          "schemaVersion": 1,
+          "master": 0.8,
+          "music": 0.6,
+          "ambience": 0.8,
+          "sfx": 0.9,
+          "voice": 1,
+          "ui": 0.8,
+          "muted": false
+        },
+        "accessibilityClasses": [],
+        "qualityPreset": "balanced",
+        "renderScale": 1,
+        "basePixelRatio": 1,
+        "effectivePixelRatio": 1,
+        "hardwareScaling": 1,
+        "renderWidth": 1280,
+        "renderHeight": 800,
+        "cameraMaxZ": 1400,
+        "landmarkLodDistanceM": null,
+        "npcViewDistanceM": 120,
+        "showTimeWeatherHud": true,
+        "timeWeatherHudVisible": false
+      }
+    },
+    "initialDom": {
+      "activeId": "settings-close",
+      "role": "dialog",
+      "ariaModal": "true",
+      "preset": "balanced",
+      "options": [
+        "cinematic",
+        "balanced",
+        "performance",
+        "custom"
+      ],
+      "renderScale": "1",
+      "renderOut": "100%",
+      "view": "1400",
+      "viewOut": "1400 m",
+      "lod": "60",
+      "lodOut": "60 m",
+      "npc": "120",
+      "npcOut": "120 m",
+      "twhud": true,
+      "hint": "默认均衡 · 自动画质 · 100% 渲染 · 视距 1400m · 地标 LOD0 60m · NPC 视距 120m",
+      "live": "当前生效 · 渲染 1280×800 · DPR 1.00 · 视距 1400 m · 地标 LOD0 60 m · NPC 视距 120 m · 时间天气 HUD 开",
+      "ariaRender": "100%",
+      "ariaFov": "68°",
+      "jumps": 7,
+      "jumpTargets": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "sectionPresent": true,
+      "controlsVisible": true
+    },
+    "performance": {
+      "settings": {
+        "schemaVersion": 2,
+        "sensitivity": 1,
+        "fov": 1.18,
+        "viewMode": "first",
+        "invertY": false,
+        "reducedMotion": false,
+        "showSubtitle": true,
+        "textSize": "normal",
+        "highContrast": false,
+        "quality": "standard",
+        "renderScale": 0.7,
+        "viewDistanceM": 600,
+        "landmarkLodDistanceM": 30,
+        "npcViewDistanceM": 70,
+        "showTimeWeatherHud": true,
+        "volume": {
+          "master": 0.8,
+          "music": 0.6,
+          "ambience": 0.8,
+          "sfx": 0.9,
+          "voice": 1,
+          "ui": 0.8,
+          "muted": false
+        },
+        "keybinds": {
+          "map": "KeyM",
+          "journal": "KeyJ",
+          "interact": "KeyG",
+          "photo": "KeyP",
+          "camera": "KeyV",
+          "tierMode": "KeyT",
+          "tierPrev": "KeyQ",
+          "tierNext": "KeyE",
+          "reset": "KeyR",
+          "hud": "Tab",
+          "fullscreen": "KeyF"
+        }
+      },
+      "effective": {
+        "cameraMode": "first",
+        "cameraFov": 1.18,
+        "inputSensitivity": 0.0022,
+        "invertY": false,
+        "qualityRequested": "standard",
+        "qualityTier": "standard",
+        "qualityBackend": "webgl2",
+        "qualityNote": "当前 WEBGL2 · standard；画质档在下次载入时生效（当前由 URL ?quality=standard 指定）。",
+        "volume": {
+          "schemaVersion": 1,
+          "master": 0.8,
+          "music": 0.6,
+          "ambience": 0.8,
+          "sfx": 0.9,
+          "voice": 1,
+          "ui": 0.8,
+          "muted": false
+        },
+        "accessibilityClasses": [],
+        "qualityPreset": "performance",
+        "renderScale": 0.7,
+        "basePixelRatio": 1,
+        "effectivePixelRatio": 0.7,
+        "hardwareScaling": 1.4285714285714286,
+        "renderWidth": 896,
+        "renderHeight": 560,
+        "cameraMaxZ": 600,
+        "landmarkLodDistanceM": null,
+        "npcViewDistanceM": 70,
+        "showTimeWeatherHud": true,
+        "timeWeatherHudVisible": false
+      },
+      "dom": {
+        "preset": "performance",
+        "hint": "节约 GPU · 标准画质 · 70% 渲染 · 视距 600m · 地标 LOD0 30m · NPC 视距 70m",
+        "renderOut": "70%",
+        "viewOut": "600 m",
+        "lodOut": "30 m",
+        "npcOut": "70 m",
+        "live": "当前生效 · 渲染 896×560 · DPR 0.70 · 视距 600 m · 地标 LOD0 30 m · NPC 视距 70 m · 时间天气 HUD 开"
+      },
+      "canvas": {
+        "w": 896,
+        "h": 560
+      },
+      "npc": {
+        "viewDistanceM": 70,
+        "override": 70,
+        "visible": 6
+      }
+    },
+    "cinematic": {
+      "quality": "high",
+      "qualityRequested": "standard",
+      "qualityNote": "当前 WEBGL2 · standard；画质档在下次载入时生效（当前由 URL ?quality=standard 指定）。",
+      "preset": "cinematic",
+      "cameraMaxZ": 1400,
+      "eff": 1,
+      "canvas": {
+        "w": 1280,
+        "h": 800
+      }
+    },
+    "customScale": {
+      "renderScale": 1.25,
+      "effectivePixelRatio": 1.25,
+      "hardwareScaling": 0.8,
+      "renderWidth": 1600,
+      "canvas": {
+        "w": 1600,
+        "h": 1000
+      },
+      "preset": "custom",
+      "dom": {
+        "preset": "custom",
+        "hint": "自定义：已偏离预设；可继续单项微调，或重新选择预设。",
+        "live": "当前生效 · 渲染 1600×1000 · DPR 1.25 · 视距 1400 m · 地标 LOD0 90 m · NPC 视距 120 m · 时间天气 HUD 开",
+        "attr": "custom"
+      }
+    },
+    "storedAfterTune": {
+      "schemaVersion": 2,
+      "renderScale": 1.25,
+      "viewDistanceM": 900,
+      "landmarkLodDistanceM": 45,
+      "npcViewDistanceM": 60,
+      "showTimeWeatherHud": true,
+      "quality": "high"
+    },
+    "hudOff": {
+      "setting": false,
+      "visible": false,
+      "display": "none",
+      "bodyClass": "is-playing is-paused hud-no-timeweather",
+      "stored": false
+    },
+    "hudHiddenClock": {
+      "clock0": 480,
+      "clock1": 482,
+      "afterResume": {
+        "screen": "playing",
+        "visible": false,
+        "display": "none",
+        "bodyClass": "is-playing hud-no-timeweather is-locked is-playing-locked"
+      }
+    },
+    "reload": {
+      "settings": {
+        "schemaVersion": 2,
+        "sensitivity": 1,
+        "fov": 1.18,
+        "viewMode": "first",
+        "invertY": false,
+        "reducedMotion": false,
+        "showSubtitle": true,
+        "textSize": "normal",
+        "highContrast": false,
+        "quality": "high",
+        "renderScale": 1.25,
+        "viewDistanceM": 900,
+        "landmarkLodDistanceM": 45,
+        "npcViewDistanceM": 60,
+        "showTimeWeatherHud": false,
+        "volume": {
+          "master": 0.8,
+          "music": 0.6,
+          "ambience": 0.8,
+          "sfx": 0.9,
+          "voice": 1,
+          "ui": 0.8,
+          "muted": false
+        },
+        "keybinds": {
+          "map": "KeyM",
+          "journal": "KeyJ",
+          "interact": "KeyG",
+          "photo": "KeyP",
+          "camera": "KeyV",
+          "tierMode": "KeyT",
+          "tierPrev": "KeyQ",
+          "tierNext": "KeyE",
+          "reset": "KeyR",
+          "hud": "Tab",
+          "fullscreen": "KeyF"
+        }
+      },
+      "effective": {
+        "cameraMode": "first",
+        "cameraFov": 1.18,
+        "inputSensitivity": 0.0022,
+        "invertY": false,
+        "qualityRequested": "standard",
+        "qualityTier": "standard",
+        "qualityBackend": "webgl2",
+        "qualityNote": "当前 WEBGL2 · standard；画质档在下次载入时生效（当前由 URL ?quality=standard 指定）。",
+        "volume": {
+          "schemaVersion": 1,
+          "master": 0.8,
+          "music": 0.6,
+          "ambience": 0.8,
+          "sfx": 0.9,
+          "voice": 1,
+          "ui": 0.8,
+          "muted": false
+        },
+        "accessibilityClasses": [],
+        "qualityPreset": "custom",
+        "renderScale": 1.25,
+        "basePixelRatio": 1,
+        "effectivePixelRatio": 1.25,
+        "hardwareScaling": 0.8,
+        "renderWidth": 1600,
+        "renderHeight": 1000,
+        "cameraMaxZ": 900,
+        "landmarkLodDistanceM": null,
+        "npcViewDistanceM": 60,
+        "showTimeWeatherHud": false,
+        "timeWeatherHudVisible": false
+      },
+      "canvas": {
+        "w": 1600,
+        "h": 1000
+      }
+    },
+    "reset": {
+      "settings": {
+        "schemaVersion": 2,
+        "sensitivity": 1,
+        "fov": 1.18,
+        "viewMode": "first",
+        "invertY": false,
+        "reducedMotion": false,
+        "showSubtitle": true,
+        "textSize": "normal",
+        "highContrast": false,
+        "quality": "auto",
+        "renderScale": 1,
+        "viewDistanceM": 1400,
+        "landmarkLodDistanceM": 60,
+        "npcViewDistanceM": 120,
+        "showTimeWeatherHud": true,
+        "volume": {
+          "master": 0.8,
+          "music": 0.6,
+          "ambience": 0.8,
+          "sfx": 0.9,
+          "voice": 1,
+          "ui": 0.8,
+          "muted": false
+        },
+        "keybinds": {
+          "map": "KeyM",
+          "journal": "KeyJ",
+          "interact": "KeyG",
+          "photo": "KeyP",
+          "camera": "KeyV",
+          "tierMode": "KeyT",
+          "tierPrev": "KeyQ",
+          "tierNext": "KeyE",
+          "reset": "KeyR",
+          "hud": "Tab",
+          "fullscreen": "KeyF"
+        }
+      },
+      "effective": {
+        "preset": "balanced",
+        "renderScale": 1,
+        "eff": 1,
+        "far": 1400,
+        "npc": 120,
+        "tw": true
+      },
+      "resetDom": {
+        "preset": "balanced",
+        "renderOut": "100%",
+        "viewOut": "1400 m",
+        "lodOut": "60 m",
+        "npcOut": "120 m",
+        "twhud": true,
+        "live": "当前生效 · 渲染 1280×800 · DPR 1.00 · 视距 1400 m · 地标 LOD0 60 m · NPC 视距 120 m · 时间天气 HUD 开",
+        "bodyClass": "is-playing is-paused"
+      },
+      "canvas": {
+        "w": 1280,
+        "h": 800
+      }
+    },
+    "streetFinal": {
+      "state": {
+        "screen": "playing",
+        "zone": "street",
+        "s": 1654.6
+      },
+      "apiErrors": []
+    },
+    "arrival": {
+      "mode": "guided",
+      "viewId": "arrival",
+      "activeLod": "lod0",
+      "distanceM": 26.956,
+      "threshold": 90
+    },
+    "lodLow": {
+      "low": 20,
+      "distanceM": 26.956,
+      "activeLod": "lod0",
+      "threshold": 20
+    },
+    "lodHigh": {
+      "high": 40,
+      "activeLod": "lod0",
+      "threshold": 40
+    },
+    "panoReload": {
+      "setting": 40,
+      "tour": 40,
+      "eff": 40
+    }
+  }
+}

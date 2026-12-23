@@ -1,0 +1,1461 @@
+{
+  "schemaVersion": "w10-stairs-audit-1",
+  "task": "task-120 · W10 泰山台阶数据联网研究",
+  "generatedAt": "2026-12-20T12:39:22.788Z",
+  "readOnly": true,
+  "note": "只读审计：输入 full-profile/route-stations/plan；未改 world。plan 是提案，本审计的 planValidation 只验证提案的数字可行性。",
+  "inputs": {
+    "fullProfile": {
+      "path": "public/data/generated/full-profile.json",
+      "sha256": "436613883dd5ce55e6032da2457b6a2f7737a9388968f7d91cd26926d65c8989",
+      "sha16": "436613883dd5ce55",
+      "bytes": 1724962,
+      "rows": 13042,
+      "sMax": 9887.018595795,
+      "lengthM": 9887.018595794769,
+      "schemaVersion": "m11-corridor-profile-1.0"
+    },
+    "routeStations": {
+      "path": "world-src/route-stations.json",
+      "sha256": "003f0a6a4b9ae164635378761d853596e4562e4a7792adf40c7064a81e0a523c",
+      "bytes": 89750,
+      "generatedAt": "2026-12-20T07:39:45.568Z"
+    },
+    "plan": {
+      "path": "evidence/pano-w10/w10-stair-plan.json",
+      "sha256": "355ecd37061ad34b3f53b3c09657723fa9dd9154eefe46d870d7ac3803e2300f",
+      "bytes": 18417
+    }
+  },
+  "summary": {
+    "sMax": 9887.019,
+    "rows": 13042,
+    "yStart": 154,
+    "yEnd": 1534,
+    "grossAscentM": 1384.49,
+    "grossDescentM": 4.49,
+    "stairSteps": 1633,
+    "stairLengthM": 609.395,
+    "stairRiseM": 241.72,
+    "stairLengthSharePct": 6.2,
+    "stairRiseSharePct": 17.5,
+    "stairSections": 3,
+    "stairZones": [
+      "man-shibapan",
+      "bujinbuman-shibapan",
+      "jin-shibapan"
+    ],
+    "rampLengthM": 9277.6,
+    "rampMaxGradePct": 74,
+    "rampMaxGradeAtS": 5623.91,
+    "rampMaxGradeDeg": 36.5,
+    "rampGe25LengthM": 1266.6,
+    "rampGe40LengthM": 309.3,
+    "flatLe3LengthM": 1716.9,
+    "flatRuns30": 7,
+    "descTotalM": 4.49,
+    "descRuns": 19,
+    "missingStepsVsRef6366": 4733,
+    "meanRiseAllExistingSteps": 0.148,
+    "refImpliedRise6366": 0.2166
+  },
+  "stairs": {
+    "totals": {
+      "sections": 3,
+      "steps": 1633,
+      "stepRows": 3266,
+      "riserStepRows": 1633,
+      "treadRows": 1633,
+      "fromM": 7913.993,
+      "toM": 8523.388,
+      "lengthM": 609.395,
+      "riseM": 241.72,
+      "boundaryRisers": [
+        {
+          "row": 11519,
+          "s": 8523.754,
+          "y": 1416.09
+        }
+      ],
+      "zeroDsRows": 1633,
+      "lengthSharePct": 6.2,
+      "riseSharePct": 17.5
+    },
+    "sections": [
+      {
+        "zone": 0,
+        "id": "man-shibapan",
+        "name": "慢十八盘",
+        "declared": {
+          "fromM": 7913.993,
+          "toM": 8130.308,
+          "steps": 393,
+          "riseM": 68.7,
+          "stepRiseM": 0.1747,
+          "runM": 0.5504
+        },
+        "actual": {
+          "fromM": 7913.993,
+          "toM": 8130.308,
+          "lengthM": 216.315,
+          "distinctSteps": 393,
+          "stepRows": 786,
+          "riserRows": 393,
+          "treadRows": 393,
+          "riseM": 68.66,
+          "meanRiseM": 0.1747,
+          "minRiseM": 0.17,
+          "maxRiseM": 0.18,
+          "runMinM": 0.411,
+          "runMaxM": 0.57,
+          "meanRunM": 0.5504
+        },
+        "checks": {
+          "declaredStepsEqActual": true,
+          "declaredRiseDelta": -0.04,
+          "meanRiseDelta": 0,
+          "runMinGe030": true,
+          "maxRiseLe020": true
+        }
+      },
+      {
+        "zone": 1,
+        "id": "bujinbuman-shibapan",
+        "name": "不紧不慢又十八盘",
+        "declared": {
+          "fromM": 8130.308,
+          "toM": 8377.75,
+          "steps": 767,
+          "riseM": 99.5,
+          "stepRiseM": 0.1298,
+          "runM": 0.3226
+        },
+        "actual": {
+          "fromM": 8130.308,
+          "toM": 8377.75,
+          "lengthM": 247.442,
+          "distinctSteps": 767,
+          "stepRows": 1534,
+          "riserRows": 767,
+          "treadRows": 767,
+          "riseM": 99.55,
+          "meanRiseM": 0.1298,
+          "minRiseM": 0.12,
+          "maxRiseM": 0.13,
+          "runMinM": 0.3,
+          "runMaxM": 0.364,
+          "meanRunM": 0.3226
+        },
+        "checks": {
+          "declaredStepsEqActual": true,
+          "declaredRiseDelta": 0.05,
+          "meanRiseDelta": 0,
+          "runMinGe030": true,
+          "maxRiseLe020": true
+        }
+      },
+      {
+        "zone": 2,
+        "id": "jin-shibapan",
+        "name": "紧十八盘",
+        "declared": {
+          "fromM": 8377.75,
+          "toM": 8523.388,
+          "steps": 473,
+          "riseM": 73.5,
+          "stepRiseM": 0.1554,
+          "runM": 0.3079
+        },
+        "actual": {
+          "fromM": 8377.75,
+          "toM": 8523.388,
+          "lengthM": 145.638,
+          "distinctSteps": 473,
+          "stepRows": 946,
+          "riserRows": 473,
+          "treadRows": 473,
+          "riseM": 73.51,
+          "meanRiseM": 0.1554,
+          "minRiseM": 0.15,
+          "maxRiseM": 0.16,
+          "runMinM": 0.3,
+          "runMaxM": 0.336,
+          "meanRunM": 0.3079
+        },
+        "checks": {
+          "declaredStepsEqActual": true,
+          "declaredRiseDelta": 0.01,
+          "meanRiseDelta": 0,
+          "runMinGe030": true,
+          "maxRiseLe020": true
+        }
+      }
+    ],
+    "boundaryRisers": [
+      {
+        "row": 11519,
+        "s": 8523.754,
+        "y": 1416.09
+      }
+    ]
+  },
+  "ramp": {
+    "lengthM": 9277.6,
+    "bands": [
+      {
+        "rangePct": "0+3",
+        "lengthM": 1716.9,
+        "sharePct": 18.5
+      },
+      {
+        "rangePct": "3+8",
+        "lengthM": 1741.7,
+        "sharePct": 18.8
+      },
+      {
+        "rangePct": "8+15",
+        "lengthM": 4285.8,
+        "sharePct": 46.2
+      },
+      {
+        "rangePct": "15+25",
+        "lengthM": 266.6,
+        "sharePct": 2.9
+      },
+      {
+        "rangePct": "25+40",
+        "lengthM": 957.3,
+        "sharePct": 10.3
+      },
+      {
+        "rangePct": "40+",
+        "lengthM": 309.3,
+        "sharePct": 3.3
+      }
+    ],
+    "thresholds": [
+      {
+        "thresholdPct": 3,
+        "lengthM": 7560.7
+      },
+      {
+        "thresholdPct": 5,
+        "lengthM": 7249.9
+      },
+      {
+        "thresholdPct": 8,
+        "lengthM": 5819
+      },
+      {
+        "thresholdPct": 10,
+        "lengthM": 5070.8
+      },
+      {
+        "thresholdPct": 15,
+        "lengthM": 1533.2
+      },
+      {
+        "thresholdPct": 20,
+        "lengthM": 1357.2
+      },
+      {
+        "thresholdPct": 25,
+        "lengthM": 1266.6
+      },
+      {
+        "thresholdPct": 30,
+        "lengthM": 796.7
+      },
+      {
+        "thresholdPct": 40,
+        "lengthM": 309.3
+      }
+    ],
+    "maxGrade": {
+      "pct": 74,
+      "deg": 36.5,
+      "atS": 5623.91,
+      "dyM": 0.333,
+      "dsM": 0.449
+    },
+    "steepClusters25": [
+      {
+        "s0": 279.8,
+        "s1": 289.8,
+        "lengthM": 10,
+        "dyM": 3,
+        "avgGradePct": 29.5,
+        "maxAbsGradePct": 33
+      },
+      {
+        "s0": 1893.6,
+        "s1": 1908.7,
+        "lengthM": 15.1,
+        "dyM": 5.5,
+        "avgGradePct": 36.8,
+        "maxAbsGradePct": 39.6
+      },
+      {
+        "s0": 5593.4,
+        "s1": 6012.5,
+        "lengthM": 414.9,
+        "dyM": 168.2,
+        "avgGradePct": 40.5,
+        "maxAbsGradePct": 74
+      },
+      {
+        "s0": 7004.7,
+        "s1": 7078.9,
+        "lengthM": 58.2,
+        "dyM": 24.5,
+        "avgGradePct": 42,
+        "maxAbsGradePct": 42.1
+      },
+      {
+        "s0": 7189.8,
+        "s1": 7914,
+        "lengthM": 712.1,
+        "dyM": 251.3,
+        "avgGradePct": 35.3,
+        "maxAbsGradePct": 68.7
+      },
+      {
+        "s0": 8523.8,
+        "s1": 8536.9,
+        "lengthM": 5.1,
+        "dyM": 1.4,
+        "avgGradePct": 27.3,
+        "maxAbsGradePct": 27.4
+      },
+      {
+        "s0": 9473.2,
+        "s1": 9522.1,
+        "lengthM": 48.9,
+        "dyM": 21.9,
+        "avgGradePct": 44.8,
+        "maxAbsGradePct": 45.6
+      }
+    ],
+    "steepClusters15": [
+      {
+        "s0": 279.8,
+        "s1": 289.8,
+        "lengthM": 10,
+        "dyM": 3,
+        "avgGradePct": 29.5,
+        "maxAbsGradePct": 33
+      },
+      {
+        "s0": 1893.6,
+        "s1": 1908.7,
+        "lengthM": 15.1,
+        "dyM": 5.5,
+        "avgGradePct": 36.8,
+        "maxAbsGradePct": 39.6
+      },
+      {
+        "s0": 4423.3,
+        "s1": 4432.2,
+        "lengthM": 4,
+        "dyM": 0.6,
+        "avgGradePct": 15.1,
+        "maxAbsGradePct": 15.4
+      },
+      {
+        "s0": 4569.7,
+        "s1": 4593.7,
+        "lengthM": 6,
+        "dyM": 0.9,
+        "avgGradePct": 15.1,
+        "maxAbsGradePct": 15.1
+      },
+      {
+        "s0": 4762.7,
+        "s1": 4818.6,
+        "lengthM": 13.9,
+        "dyM": 2.1,
+        "avgGradePct": 15.1,
+        "maxAbsGradePct": 15.1
+      },
+      {
+        "s0": 4848.7,
+        "s1": 4900.7,
+        "lengthM": 47,
+        "dyM": 7.6,
+        "avgGradePct": 16.1,
+        "maxAbsGradePct": 17.1
+      },
+      {
+        "s0": 4964.6,
+        "s1": 4982.7,
+        "lengthM": 7,
+        "dyM": 1,
+        "avgGradePct": 15,
+        "maxAbsGradePct": 15
+      },
+      {
+        "s0": 5593.4,
+        "s1": 6039.2,
+        "lengthM": 445.8,
+        "dyM": 173.8,
+        "avgGradePct": 39,
+        "maxAbsGradePct": 74
+      },
+      {
+        "s0": 6678.3,
+        "s1": 6710.3,
+        "lengthM": 5.4,
+        "dyM": 1,
+        "avgGradePct": 18.2,
+        "maxAbsGradePct": 26.3
+      },
+      {
+        "s0": 6765.9,
+        "s1": 6844.5,
+        "lengthM": 16.4,
+        "dyM": 2.7,
+        "avgGradePct": 16.2,
+        "maxAbsGradePct": 18.4
+      },
+      {
+        "s0": 6964.6,
+        "s1": 6967.7,
+        "lengthM": 3.1,
+        "dyM": 0.6,
+        "avgGradePct": 19.1,
+        "maxAbsGradePct": 23.7
+      },
+      {
+        "s0": 7002.7,
+        "s1": 7078.9,
+        "lengthM": 60.3,
+        "dyM": 24.9,
+        "avgGradePct": 41.2,
+        "maxAbsGradePct": 42.1
+      },
+      {
+        "s0": 7189.8,
+        "s1": 8541.1,
+        "lengthM": 741.9,
+        "dyM": 258.7,
+        "avgGradePct": 34.9,
+        "maxAbsGradePct": 68.7
+      },
+      {
+        "s0": 8659.7,
+        "s1": 8688.7,
+        "lengthM": 10.9,
+        "dyM": 1.6,
+        "avgGradePct": 15.1,
+        "maxAbsGradePct": 15.7
+      },
+      {
+        "s0": 9353.5,
+        "s1": 9522.1,
+        "lengthM": 135.2,
+        "dyM": 40.2,
+        "avgGradePct": 29.8,
+        "maxAbsGradePct": 45.6
+      }
+    ],
+    "smoothClusters15": [
+      {
+        "s0": 1880,
+        "s1": 1930,
+        "lengthM": 50,
+        "dyM": 8.9,
+        "avgGradePct": 17.8
+      },
+      {
+        "s0": 4840,
+        "s1": 4905,
+        "lengthM": 65,
+        "dyM": 10.1,
+        "avgGradePct": 15.6
+      },
+      {
+        "s0": 5580,
+        "s1": 6040,
+        "lengthM": 460,
+        "dyM": 174.2,
+        "avgGradePct": 37.9
+      },
+      {
+        "s0": 7000,
+        "s1": 7095,
+        "lengthM": 95,
+        "dyM": 27.3,
+        "avgGradePct": 28.7
+      },
+      {
+        "s0": 7170,
+        "s1": 8555,
+        "lengthM": 1385,
+        "dyM": 503.3,
+        "avgGradePct": 36.3
+      },
+      {
+        "s0": 9385,
+        "s1": 9535,
+        "lengthM": 150,
+        "dyM": 40.4,
+        "avgGradePct": 26.9
+      }
+    ],
+    "smoothClusters25": [
+      {
+        "s0": 1890,
+        "s1": 1920,
+        "lengthM": 30,
+        "dyM": 7.2,
+        "avgGradePct": 23.9
+      },
+      {
+        "s0": 5590,
+        "s1": 6020,
+        "lengthM": 430,
+        "dyM": 170.5,
+        "avgGradePct": 39.7
+      },
+      {
+        "s0": 7010,
+        "s1": 7085,
+        "lengthM": 75,
+        "dyM": 25.6,
+        "avgGradePct": 34.2
+      },
+      {
+        "s0": 7175,
+        "s1": 8545,
+        "lengthM": 1370,
+        "dyM": 501.9,
+        "avgGradePct": 36.6
+      },
+      {
+        "s0": 9455,
+        "s1": 9530,
+        "lengthM": 75,
+        "dyM": 26.3,
+        "avgGradePct": 35
+      }
+    ]
+  },
+  "flat": {
+    "runs": [
+      {
+        "s0": 33.4,
+        "s1": 140.6,
+        "lengthM": 107.2,
+        "dyM": 0,
+        "avgGradePct": 0,
+        "maxAbsGradePct": 0,
+        "flat": true
+      },
+      {
+        "s0": 176.1,
+        "s1": 278.6,
+        "lengthM": 102.6,
+        "dyM": -0.1,
+        "avgGradePct": -0.1,
+        "maxAbsGradePct": 0.7,
+        "flat": true
+      },
+      {
+        "s0": 289.8,
+        "s1": 693.6,
+        "lengthM": 398.9,
+        "dyM": 6.8,
+        "avgGradePct": 1.7,
+        "maxAbsGradePct": 3,
+        "flat": true
+      },
+      {
+        "s0": 5495.3,
+        "s1": 5545.6,
+        "lengthM": 50.3,
+        "dyM": 0.7,
+        "avgGradePct": 1.3,
+        "maxAbsGradePct": 2,
+        "flat": true
+      },
+      {
+        "s0": 6039.2,
+        "s1": 6572.2,
+        "lengthM": 525.8,
+        "dyM": -2.5,
+        "avgGradePct": -0.5,
+        "maxAbsGradePct": 3,
+        "flat": true
+      },
+      {
+        "s0": 9522.1,
+        "s1": 9817.6,
+        "lengthM": 295.5,
+        "dyM": 0.3,
+        "avgGradePct": 0.1,
+        "maxAbsGradePct": 2,
+        "flat": true
+      },
+      {
+        "s0": 9824.6,
+        "s1": 9887,
+        "lengthM": 58.5,
+        "dyM": 0.7,
+        "avgGradePct": 1.1,
+        "maxAbsGradePct": 3,
+        "flat": true
+      }
+    ],
+    "totalLe3LengthM": 1716.9
+  },
+  "descents": {
+    "totalM": 4.49,
+    "quads": 276,
+    "worst": [
+      {
+        "s0": 6068.5,
+        "s1": 6154.2,
+        "dyM": -1.27,
+        "gradePct": -1.48
+      },
+      {
+        "s0": 161.3,
+        "s1": 176.1,
+        "dyM": -1.11,
+        "gradePct": -7.5
+      },
+      {
+        "s0": 6268,
+        "s1": 6353.2,
+        "dyM": -1,
+        "gradePct": -1.17
+      },
+      {
+        "s0": 29.5,
+        "s1": 33.4,
+        "dyM": -0.42,
+        "gradePct": -10.89
+      },
+      {
+        "s0": 6186.2,
+        "s1": 6221.9,
+        "dyM": -0.33,
+        "gradePct": -0.92
+      },
+      {
+        "s0": 213.5,
+        "s1": 227.9,
+        "dyM": -0.09,
+        "gradePct": -0.62
+      },
+      {
+        "s0": 6060.4,
+        "s1": 6067.5,
+        "dyM": -0.06,
+        "gradePct": -0.85
+      },
+      {
+        "s0": 6155.2,
+        "s1": 6160.2,
+        "dyM": -0.05,
+        "gradePct": -1
+      },
+      {
+        "s0": 6161.2,
+        "s1": 6168.2,
+        "dyM": -0.05,
+        "gradePct": -0.72
+      },
+      {
+        "s0": 6169.2,
+        "s1": 6171.2,
+        "dyM": -0.02,
+        "gradePct": -1.01
+      },
+      {
+        "s0": 6048.5,
+        "s1": 6049.5,
+        "dyM": -0.01,
+        "gradePct": -1
+      },
+      {
+        "s0": 6052.5,
+        "s1": 6053.5,
+        "dyM": -0.01,
+        "gradePct": -1
+      }
+    ]
+  },
+  "stations": [
+    {
+      "id": "daimiao",
+      "name": "岱庙",
+      "s": 0,
+      "y": 154,
+      "confidence": "high"
+    },
+    {
+      "id": "daizongfang",
+      "name": "岱宗坊",
+      "s": 694.1,
+      "y": 164.01,
+      "confidence": "high"
+    },
+    {
+      "id": "guandimiao",
+      "name": "关帝庙",
+      "s": 1677.3,
+      "y": 229,
+      "confidence": "high"
+    },
+    {
+      "id": "yitianmen",
+      "name": "一天门·孔子登临处",
+      "s": 1897.5,
+      "y": 240.96,
+      "confidence": "medium"
+    },
+    {
+      "id": "hongmengong",
+      "name": "红门宫",
+      "s": 1904,
+      "y": 243.48,
+      "confidence": "medium"
+    },
+    {
+      "id": "wanxianlou",
+      "name": "万仙楼",
+      "s": 2299.1,
+      "y": 294.99,
+      "confidence": "high"
+    },
+    {
+      "id": "doumugong",
+      "name": "斗母宫",
+      "s": 3175,
+      "y": 380.01,
+      "confidence": "high"
+    },
+    {
+      "id": "jingshiyu",
+      "name": "经石峪",
+      "s": 3678.9,
+      "y": 442.16,
+      "confidence": "high"
+    },
+    {
+      "id": "hutian",
+      "name": "壶天阁",
+      "s": 5447.9,
+      "y": 664.97,
+      "confidence": "high"
+    },
+    {
+      "id": "huimaling",
+      "name": "回马岭",
+      "s": 5594.6,
+      "y": 669.43,
+      "confidence": "high"
+    },
+    {
+      "id": "zhongtianmen",
+      "name": "中天门",
+      "s": 6016.7,
+      "y": 838.81,
+      "confidence": "medium"
+    },
+    {
+      "id": "kuaihuosanli",
+      "name": "快活三里",
+      "s": 6572.6,
+      "y": 840.05,
+      "confidence": "high"
+    },
+    {
+      "id": "yunbuqiao",
+      "name": "云步桥",
+      "s": 7038.9,
+      "y": 897.27,
+      "confidence": "medium"
+    },
+    {
+      "id": "wudafusong",
+      "name": "五大夫松",
+      "s": 7077,
+      "y": 913.29,
+      "confidence": "high"
+    },
+    {
+      "id": "wangrensong",
+      "name": "望人松",
+      "s": 7190.5,
+      "y": 920.2,
+      "confidence": "medium"
+    },
+    {
+      "id": "chaoyangdong",
+      "name": "朝阳洞",
+      "s": 7307,
+      "y": 999.89,
+      "confidence": "medium"
+    },
+    {
+      "id": "duisongshan",
+      "name": "对松山",
+      "s": 7721.9,
+      "y": 1119.99,
+      "confidence": "high"
+    },
+    {
+      "id": "shibapan",
+      "name": "十八盘",
+      "s": 8090.3,
+      "y": 1230.54,
+      "confidence": "high"
+    },
+    {
+      "id": "shengxianfang",
+      "name": "升仙坊",
+      "s": 8373.3,
+      "y": 1340.67,
+      "confidence": "medium"
+    },
+    {
+      "id": "nantianmen",
+      "name": "南天门",
+      "s": 8505.8,
+      "y": 1406.99,
+      "confidence": "medium"
+    },
+    {
+      "id": "tianjie",
+      "name": "天街",
+      "s": 8812.4,
+      "y": 1451.11,
+      "confidence": "medium"
+    },
+    {
+      "id": "bixiaci",
+      "name": "碧霞祠",
+      "s": 9161.8,
+      "y": 1475.01,
+      "confidence": "high"
+    },
+    {
+      "id": "tangmoya",
+      "name": "唐摩崖",
+      "s": 9367.1,
+      "y": 1490.29,
+      "confidence": "high"
+    },
+    {
+      "id": "wuyueduzun",
+      "name": "五岳独尊",
+      "s": 9474.2,
+      "y": 1511.02,
+      "confidence": "medium"
+    },
+    {
+      "id": "yuhuangding",
+      "name": "玉皇顶",
+      "s": 9521.7,
+      "y": 1532.57,
+      "confidence": "high"
+    },
+    {
+      "id": "riguanfeng",
+      "name": "日观峰·拱北石",
+      "s": 9887,
+      "y": 1534,
+      "confidence": "high"
+    }
+  ],
+  "stationLegs": [
+    {
+      "from": "岱庙",
+      "to": "岱宗坊",
+      "s0": 0,
+      "s1": 694.1,
+      "lengthM": 694.1,
+      "dyM": 10,
+      "gradePct": 1.4,
+      "steps": 0
+    },
+    {
+      "from": "岱宗坊",
+      "to": "关帝庙",
+      "s0": 694.1,
+      "s1": 1677.3,
+      "lengthM": 983.2,
+      "dyM": 65,
+      "gradePct": 6.6,
+      "steps": 0
+    },
+    {
+      "from": "关帝庙",
+      "to": "一天门·孔子登临处",
+      "s0": 1677.3,
+      "s1": 1897.5,
+      "lengthM": 220.2,
+      "dyM": 12,
+      "gradePct": 5.4,
+      "steps": 0
+    },
+    {
+      "from": "一天门·孔子登临处",
+      "to": "红门宫",
+      "s0": 1897.5,
+      "s1": 1904,
+      "lengthM": 6.5,
+      "dyM": 2.5,
+      "gradePct": 38.8,
+      "steps": 0
+    },
+    {
+      "from": "红门宫",
+      "to": "万仙楼",
+      "s0": 1904,
+      "s1": 2299.1,
+      "lengthM": 395.1,
+      "dyM": 51.5,
+      "gradePct": 13,
+      "steps": 0
+    },
+    {
+      "from": "万仙楼",
+      "to": "斗母宫",
+      "s0": 2299.1,
+      "s1": 3175,
+      "lengthM": 875.9,
+      "dyM": 85,
+      "gradePct": 9.7,
+      "steps": 0
+    },
+    {
+      "from": "斗母宫",
+      "to": "经石峪",
+      "s0": 3175,
+      "s1": 3678.9,
+      "lengthM": 503.9,
+      "dyM": 62.2,
+      "gradePct": 12.3,
+      "steps": 0
+    },
+    {
+      "from": "经石峪",
+      "to": "壶天阁",
+      "s0": 3678.9,
+      "s1": 5447.9,
+      "lengthM": 1769,
+      "dyM": 222.8,
+      "gradePct": 12.6,
+      "steps": 0
+    },
+    {
+      "from": "壶天阁",
+      "to": "回马岭",
+      "s0": 5447.9,
+      "s1": 5594.6,
+      "lengthM": 146.7,
+      "dyM": 4.5,
+      "gradePct": 3,
+      "steps": 0
+    },
+    {
+      "from": "回马岭",
+      "to": "中天门",
+      "s0": 5594.6,
+      "s1": 6016.7,
+      "lengthM": 422.1,
+      "dyM": 169.4,
+      "gradePct": 40.1,
+      "steps": 0
+    },
+    {
+      "from": "中天门",
+      "to": "快活三里",
+      "s0": 6016.7,
+      "s1": 6572.6,
+      "lengthM": 555.9,
+      "dyM": 1.2,
+      "gradePct": 0.2,
+      "steps": 0
+    },
+    {
+      "from": "快活三里",
+      "to": "云步桥",
+      "s0": 6572.6,
+      "s1": 7038.9,
+      "lengthM": 466.3,
+      "dyM": 57.2,
+      "gradePct": 12.3,
+      "steps": 0
+    },
+    {
+      "from": "云步桥",
+      "to": "五大夫松",
+      "s0": 7038.9,
+      "s1": 7077,
+      "lengthM": 38.1,
+      "dyM": 16,
+      "gradePct": 42,
+      "steps": 0
+    },
+    {
+      "from": "五大夫松",
+      "to": "望人松",
+      "s0": 7077,
+      "s1": 7190.5,
+      "lengthM": 113.5,
+      "dyM": 6.9,
+      "gradePct": 6.1,
+      "steps": 0
+    },
+    {
+      "from": "望人松",
+      "to": "朝阳洞",
+      "s0": 7190.5,
+      "s1": 7307,
+      "lengthM": 116.5,
+      "dyM": 79.7,
+      "gradePct": 68.4,
+      "steps": 0
+    },
+    {
+      "from": "朝阳洞",
+      "to": "对松山",
+      "s0": 7307,
+      "s1": 7721.9,
+      "lengthM": 414.9,
+      "dyM": 120.1,
+      "gradePct": 28.9,
+      "steps": 0
+    },
+    {
+      "from": "对松山",
+      "to": "十八盘",
+      "s0": 7721.9,
+      "s1": 8090.3,
+      "lengthM": 368.4,
+      "dyM": 110.5,
+      "gradePct": 30,
+      "steps": 322
+    },
+    {
+      "from": "十八盘",
+      "to": "升仙坊",
+      "s0": 8090.3,
+      "s1": 8373.3,
+      "lengthM": 283,
+      "dyM": 110.1,
+      "gradePct": 38.9,
+      "steps": 824
+    },
+    {
+      "from": "升仙坊",
+      "to": "南天门",
+      "s0": 8373.3,
+      "s1": 8505.8,
+      "lengthM": 132.5,
+      "dyM": 66.3,
+      "gradePct": 50.1,
+      "steps": 429
+    },
+    {
+      "from": "南天门",
+      "to": "天街",
+      "s0": 8505.8,
+      "s1": 8812.4,
+      "lengthM": 306.6,
+      "dyM": 44.1,
+      "gradePct": 14.4,
+      "steps": 58
+    },
+    {
+      "from": "天街",
+      "to": "碧霞祠",
+      "s0": 8812.4,
+      "s1": 9161.8,
+      "lengthM": 349.4,
+      "dyM": 23.9,
+      "gradePct": 6.8,
+      "steps": 0
+    },
+    {
+      "from": "碧霞祠",
+      "to": "唐摩崖",
+      "s0": 9161.8,
+      "s1": 9367.1,
+      "lengthM": 205.3,
+      "dyM": 15.3,
+      "gradePct": 7.4,
+      "steps": 0
+    },
+    {
+      "from": "唐摩崖",
+      "to": "五岳独尊",
+      "s0": 9367.1,
+      "s1": 9474.2,
+      "lengthM": 107.1,
+      "dyM": 20.7,
+      "gradePct": 19.4,
+      "steps": 0
+    },
+    {
+      "from": "五岳独尊",
+      "to": "玉皇顶",
+      "s0": 9474.2,
+      "s1": 9521.7,
+      "lengthM": 47.5,
+      "dyM": 21.5,
+      "gradePct": 45.4,
+      "steps": 0
+    },
+    {
+      "from": "玉皇顶",
+      "to": "日观峰·拱北石",
+      "s0": 9521.7,
+      "s1": 9887,
+      "lengthM": 365.3,
+      "dyM": 1.4,
+      "gradePct": 0.4,
+      "steps": 0
+    }
+  ],
+  "referenceReconciliation": [
+    {
+      "id": "R0",
+      "name": "岱庙→中天门",
+      "s0": 0,
+      "s1": 6016.7,
+      "refSteps": 2399,
+      "refDistM": 5484.4,
+      "source": "学习强国 2021 / 里程表 第一段 小计",
+      "curSteps": 0,
+      "curLengthM": 6016.7,
+      "curDyM": 684.8,
+      "curGradePct": 11.4,
+      "stepGap": 2399,
+      "distDeltaPct": 9.7,
+      "sourceImpliedRisePerStep": 0.2855
+    },
+    {
+      "id": "R1",
+      "name": "红门宫→中天门",
+      "s0": 1904,
+      "s1": 6016.7,
+      "refSteps": 2271,
+      "refDistM": 3799.6,
+      "source": "里程表 2399−128=2271；学习强国 2399（含关帝庙→红门宫 128）",
+      "curSteps": 0,
+      "curLengthM": 4112.7,
+      "curDyM": 595.3,
+      "curGradePct": 14.5,
+      "stepGap": 2271,
+      "distDeltaPct": 8.2,
+      "sourceImpliedRisePerStep": 0.2621
+    },
+    {
+      "id": "R2",
+      "name": "中天门→十八盘顶",
+      "s0": 6016.7,
+      "s1": 8523.388048157478,
+      "refSteps": 3296,
+      "refDistM": 2630.5,
+      "source": "齐鲁晚报 2024 / 里程表：中天门→南天门 3296；边界取十八盘顶 8523.388（南天门站 8505.8 在阶内）",
+      "curSteps": 1633,
+      "curLengthM": 2506.7,
+      "curDyM": 577.2,
+      "curGradePct": 23,
+      "stepGap": 1663,
+      "distDeltaPct": -4.7,
+      "sourceImpliedRisePerStep": 0.1751
+    },
+    {
+      "id": "R3",
+      "name": "十八盘顶→玉皇顶",
+      "s0": 8523.388048157478,
+      "s1": 9521.7,
+      "refSteps": 671,
+      "refDistM": 870,
+      "source": "学习强国 324+96+251=671；知乎：南天门→玉皇顶 671阶/870m",
+      "curSteps": 0,
+      "curLengthM": 998.3,
+      "curDyM": 116.6,
+      "curGradePct": 11.7,
+      "stepGap": 671,
+      "distDeltaPct": 14.7,
+      "sourceImpliedRisePerStep": 0.1737
+    },
+    {
+      "id": "R4",
+      "name": "岱庙→玉皇顶（总）",
+      "s0": 0,
+      "s1": 9521.7,
+      "refSteps": 6366,
+      "refDistM": 8938.7,
+      "source": "学习强国 6366；里程表 合计 6366 / 8938.7m",
+      "curSteps": 1633,
+      "curLengthM": 9521.7,
+      "curDyM": 1378.6,
+      "curGradePct": 14.5,
+      "stepGap": 4733,
+      "distDeltaPct": 6.5,
+      "sourceImpliedRisePerStep": 0.2166
+    }
+  ],
+  "planValidation": {
+    "checks": [
+      {
+        "id": "PV-01",
+        "pass": true,
+        "detail": "units 20 覆盖 0→9887.019；gaps 0 / overlaps 0"
+      },
+      {
+        "id": "PV-02",
+        "pass": true,
+        "detail": "unit dy/length 与 current yAt 的最大误差：dy 0.0005 m / len 0.0004 m"
+      },
+      {
+        "id": "PV-03",
+        "pass": true,
+        "detail": "核心阶数合计 6249 vs plan.projected.stepsCore 6249（含可选 6377）"
+      },
+      {
+        "id": "PV-04",
+        "pass": true,
+        "detail": "新阶梯窗 meanRise ∈ [0.10,0.20]（含可选）：U03 0.11316, U04 0.17, U05 0.17, U06 0.17, U07 0.17, U09 0.1732, U11 0.19937, U12 0.19966, U13 0.19982, U14 0.1996, U16 0.10835, U18 0.15916, U19 0.16842；越界 0"
+      },
+      {
+        "id": "PV-05",
+        "pass": true,
+        "detail": "新阶梯窗 run ∈ [0.30,0.60]：0.3, 0.45, 0.4316；越界 0"
+      },
+      {
+        "id": "PV-06",
+        "pass": true,
+        "detail": "设计后非阶梯余段 max grade 11.19% (≤12%)；>15% 段数 0"
+      },
+      {
+        "id": "PV-07",
+        "pass": true,
+        "detail": "Σunit.dy 1380.002 vs yEnd−yStart 1380"
+      },
+      {
+        "id": "PV-08",
+        "pass": true,
+        "detail": "leg totals(core): L0=0; L1=2271 in [2157,2385]; L2=3307 in [3131,3461]; L3=671 in [637,705]; L4=0"
+      },
+      {
+        "id": "PV-09",
+        "pass": true,
+        "detail": "U15 十八盘 1633 阶保持（existing-stairs，不改 Z0/Z1/Z2）"
+      },
+      {
+        "id": "PV-10",
+        "pass": true,
+        "detail": "projected.rampMaxGradePct 11.19 == recomputed 11.19"
+      }
+    ],
+    "legChecks": [
+      {
+        "id": "L0",
+        "sumCore": 0,
+        "sumAll": 128,
+        "designCore": 0,
+        "band": null,
+        "pass": true
+      },
+      {
+        "id": "L1",
+        "sumCore": 2271,
+        "sumAll": 2271,
+        "designCore": 2271,
+        "band": [
+          2157,
+          2385
+        ],
+        "pass": true
+      },
+      {
+        "id": "L2",
+        "sumCore": 3307,
+        "sumAll": 3307,
+        "designCore": 3307,
+        "band": [
+          3131,
+          3461
+        ],
+        "pass": true
+      },
+      {
+        "id": "L3",
+        "sumCore": 671,
+        "sumAll": 671,
+        "designCore": 671,
+        "band": [
+          637,
+          705
+        ],
+        "pass": true
+      },
+      {
+        "id": "L4",
+        "sumCore": 0,
+        "sumAll": 0,
+        "designCore": 0,
+        "band": null,
+        "pass": true
+      }
+    ],
+    "maxRampPct": 11.19,
+    "stairWindows": [
+      {
+        "id": "U04",
+        "name": "红门宫→万仙楼",
+        "s0": 1904,
+        "s1": 1931.45,
+        "steps": 61,
+        "meanRiseM": 0.17,
+        "runM": 0.45
+      },
+      {
+        "id": "U05",
+        "name": "万仙楼→斗母宫",
+        "s0": 2299.1,
+        "s1": 2423.3,
+        "steps": 276,
+        "meanRiseM": 0.17,
+        "runM": 0.45
+      },
+      {
+        "id": "U06",
+        "name": "斗母宫→经石峪",
+        "s0": 3175,
+        "s1": 3268.6,
+        "steps": 208,
+        "meanRiseM": 0.17,
+        "runM": 0.45
+      },
+      {
+        "id": "U07",
+        "name": "经石峪→壶天阁",
+        "s0": 3678.9,
+        "s1": 4015.5,
+        "steps": 748,
+        "meanRiseM": 0.17,
+        "runM": 0.45
+      },
+      {
+        "id": "U09",
+        "name": "回马岭→中天门",
+        "s0": 5594.6,
+        "s1": 6016.7,
+        "steps": 978,
+        "meanRiseM": 0.1732,
+        "runM": 0.4316
+      },
+      {
+        "id": "U11",
+        "name": "快活三里→云步桥",
+        "s0": 6572.6,
+        "s1": 6701.75,
+        "steps": 287,
+        "meanRiseM": 0.19937,
+        "runM": 0.45
+      },
+      {
+        "id": "U12",
+        "name": "云步桥→朝阳洞（含五大夫松/望人松）",
+        "s0": 7038.9,
+        "s1": 7270.2,
+        "steps": 514,
+        "meanRiseM": 0.19966,
+        "runM": 0.45
+      },
+      {
+        "id": "U13",
+        "name": "朝阳洞→对松山",
+        "s0": 7307,
+        "s1": 7577.45,
+        "steps": 601,
+        "meanRiseM": 0.19982,
+        "runM": 0.45
+      },
+      {
+        "id": "U14",
+        "name": "对松山→十八盘（开山）",
+        "s0": 7721.9,
+        "s1": 7844.3,
+        "steps": 272,
+        "meanRiseM": 0.1996,
+        "runM": 0.45
+      },
+      {
+        "id": "U16",
+        "name": "十八盘顶（南天门平台）→天街",
+        "s0": 8523.388048157478,
+        "s1": 8669.188,
+        "steps": 324,
+        "meanRiseM": 0.10835,
+        "runM": 0.45
+      },
+      {
+        "id": "U18",
+        "name": "碧霞祠→唐摩崖",
+        "s0": 9161.8,
+        "s1": 9205,
+        "steps": 96,
+        "meanRiseM": 0.15916,
+        "runM": 0.45
+      },
+      {
+        "id": "U19",
+        "name": "唐摩崖→玉皇顶（含五岳独尊）",
+        "s0": 9367.1,
+        "s1": 9480.05,
+        "steps": 251,
+        "meanRiseM": 0.16842,
+        "runM": 0.45
+      }
+    ]
+  },
+  "findings": [
+    {
+      "id": "F1",
+      "text": "台阶只在十八盘：1633/1633 阶全部落在 s 7913.993→8523.388（609.395 m，占全程 6.2%）；占净爬升 17.5%。其余 0 阶。"
+    },
+    {
+      "id": "F2",
+      "text": "十八盘之外是平滑坡：ramp 9277.6 m 中，≥25% 有 1266.6 m、≥40% 有 309.3 m，最大 74% @ s 5623.9（36.5°）。"
+    },
+    {
+      "id": "F3",
+      "text": "逐腿对账：红门宫→中天门 0/2271 阶；中天门→十八盘顶 1633/3296 阶；十八盘顶→玉皇顶 0/671 阶；合计 1633/6366。缺 4733 阶（不含关帝庙→红门宫 128）。"
+    },
+    {
+      "id": "F4",
+      "text": "十八盘与来源一致：393/767/473 = 1633；meanRise 0.1747/0.1298/0.1554；run 0.5504/0.3226/0.3079；runMin 0.300 / riseMax 0.180。arc 长 609.4 m 比方志/官微“约 0.8 km”短 24%（历史 fullStairBypasses 重排所致）。"
+    },
+    {
+      "id": "F5",
+      "text": "现状平路：|grade|≤3% 的 ramp 共 1716.9 m（占 ramp 18.5%）；最长平路 快活三里 6039.2–6572.2（525.8 m，来源仅约 180 m → 被拉长）、玉皇顶→日观峰 9522.1–9817.6（295.5 m）。"
+    },
+    {
+      "id": "F6",
+      "text": "现状非单调：总下降 4.49 m / 276 个下行 quad（主因 中天门→快活三里 −0.9…−1.2 m 量级），因此“全上坡”需先决定是否把这段摊平。"
+    },
+    {
+      "id": "F7",
+      "text": "来源 6366 阶 / 1378.6 m 净升 → 每阶平均 0.217 m，高于 Q-07 的 0.20 m rise 上限；来源阶数与几何约束不是同一口径（含平台/复算/带坡），必须用 ±5% 带而不是硬等式。"
+    },
+    {
+      "id": "F8",
+      "text": "总距离对得上：current s 0→玉皇顶 9521.7 m = 9.52 km ≈ 官方红门游览路“9.5 公里”；官方“盘道7000余级 / 7863 级”为无分段总述，未采纳为硬目标。"
+    },
+    {
+      "id": "F9",
+      "text": "十八盘边界细节：riser=1 且 stepIdx<0 的边界 riser 1 行 @s 8523.754（非 step，不计 1633）；南天门站 s=8505.8 位于紧十八盘内，离十八盘顶 8523.388 还有 17.6 m / 58 阶。"
+    }
+  ]
+}

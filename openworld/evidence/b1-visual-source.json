@@ -1,0 +1,296 @@
+{
+  "schemaVersion": "b1-visual-source-summary-1",
+  "generatedAt": "2026-12-19T12:10:52.499Z",
+  "task": "task-32",
+  "author": "b1-visual-reloft",
+  "result": "S6 candidate-level G4 same-source visual re-loft: 66/66 full cells rebuilt from generated/full-profile.json; audit V1-V10 PASS; gate 27 PASS / 0 FAIL / 2 NOT_DONE; B1 still FAIL (candidate-level, not design acceptance).",
+  "snapshot": {
+    "worldV2Sha256": "fa52b793e970307086ff5020e1fe70c72b9485d1c26e8bab1137ce62fc546196",
+    "worldContentHash": "bb500b2a8ce54973",
+    "worldV2GeneratedAt": "2026-12-19T12:03:28.118Z",
+    "fullProfileSha256": "f3e1fc83b92845dafc95ae1890eba3ed6653f28f9a4a190a7c91e58f197349ee",
+    "manifestSha256": "26e6fb4284173485779e65090f762bf6cb92828bc4171f3e9fa11d18baaa5229",
+    "manifestBytes": 49722,
+    "ledgerSha256": "5089cf73a1cf63ef6cf75b3fdcfdc5afed98d2f555579f68d49eb55afcc80c82",
+    "gateReportSha256": "13d735beb6a8a5d9e5970de81fc58db3301e9e4f2cb7ff93b8d455bcad027c41",
+    "visualAuditSha256": "6320228965bf94bad261b1119bb575c6bf061e12aa0cab02cca93bd54ab808c6",
+    "shotsSha256": "9b293455d82f99d329cb53632efdc2f4f49911a0afe9ded9a1082536b69f7f59"
+  },
+  "visualSource": {
+    "schemaVersion": "b1-full-visual-source-1",
+    "mode": "reloft-13col-from-full-profile",
+    "artSet": "b1-full-visual-source",
+    "sourceIds": [
+      "corridor-profile",
+      "corridor-manifest",
+      "v4-textures-manifest",
+      "b1-full-visual-manifest"
+    ],
+    "counts": {
+      "cells": 66,
+      "verts": 170391,
+      "tris": 312984,
+      "bytes": 11373392
+    },
+    "material": "v4_paving_slab_all",
+    "chunkRows": 200,
+    "columns": 13,
+    "generatorSha256": "ebbd34e5460279366eada69efb5724e156b652b566bc86c475963592ad5052a2"
+  },
+  "audit": {
+    "ok": true,
+    "summary": {
+      "checks": 10,
+      "passed": 10,
+      "failed": 0
+    },
+    "checks": [
+      {
+        "id": "V1",
+        "pass": true
+      },
+      {
+        "id": "V2",
+        "pass": true
+      },
+      {
+        "id": "V3",
+        "pass": true
+      },
+      {
+        "id": "V4",
+        "pass": true
+      },
+      {
+        "id": "V5",
+        "pass": true
+      },
+      {
+        "id": "V6",
+        "pass": true
+      },
+      {
+        "id": "V7",
+        "pass": true
+      },
+      {
+        "id": "V8",
+        "pass": true
+      },
+      {
+        "id": "V9",
+        "pass": true
+      },
+      {
+        "id": "V10",
+        "pass": true
+      }
+    ],
+    "recompute": {
+      "position": {
+        "compared": 170391,
+        "maxPosErr": 0.00024413633400399704,
+        "maxPosErrAt": {
+          "cell": "full-059",
+          "row": 11822,
+          "col": 8,
+          "axis": 2,
+          "glb": -6761.9775390625,
+          "expected": -6761.977294926166
+        }
+      },
+      "uv": {
+        "maxUvErr": 0.00012199270440760301,
+        "maxUvRel": 5.920999831084898e-8,
+        "uvBad": 0
+      },
+      "normal": {
+        "maxNormalErr": 2.9802022294411756e-8,
+        "maxUnitDev": 4.6397383046681284e-8,
+        "badUnit": 0
+      },
+      "colour": {
+        "maxColErr": 2.9802075030005426e-8
+      },
+      "index": {
+        "minIndex": 0,
+        "maxIndex": 2612,
+        "idxMismatch": 0
+      }
+    },
+    "seam": {
+      "boundaries": 65,
+      "seamMismatch": 0,
+      "seamMaxGap": 0
+    },
+    "boundaryLabels": {
+      "maxBoundaryDeltaM": 0.04564897243108135,
+      "maxBoundaryCell": "full-049",
+      "toleranceM": 0.05,
+      "overTolerance": 0,
+      "cellsOver1e4": 17,
+      "contiguityBad": 0,
+      "sMinOk": true,
+      "sMaxOk": true
+    }
+  },
+  "topmost": {
+    "primary": "walkable band (core cols 4..8, lats -2.3..2.3)",
+    "fullSurfaceDisclosure": {
+      "flaggedPoints": 6,
+      "high": 6,
+      "zones": 1,
+      "sameLegHigh": 0,
+      "crossLegHigh": 6,
+      "culpritRows": [
+        12342,
+        12343,
+        12341,
+        12340
+      ]
+    },
+    "disclosureNote": "Auxiliary full 13-col surface scan (DISCLOSURE ONLY, not the clearance pass criterion): if any high/low points exist see flagged[].culprit for row/col/sameLeg attribution. Cross-leg flag = topmost triangle comes from another leg of the route (|deltaS| > 5 m); e.g. shoulder columns 11-12 of rows 12341-12342 (s ~9208.7) overhang rows 12229-12233 (s 9096.6-9100.6). Centerline separation 6.18 m > G2 near threshold 4.6 m; not a walkable-band clearance failure."
+  },
+  "shots": {
+    "path": "evidence/b1-visual-source-shots.json",
+    "count": 20,
+    "ok": true,
+    "summary": {
+      "shots": 20,
+      "expected": 20,
+      "consoleErrors": 0,
+      "pageErrors": 0,
+      "requestFailed": 0,
+      "noStreaming": 0,
+      "badStatuses": 0,
+      "distinctVisualGlbsLoaded": 28,
+      "distinctTexturesLoaded": 9,
+      "errorTotal": 0,
+      "otherRequestFailedCount": 0,
+      "abortedDataRequests": 1,
+      "ok": true
+    },
+    "dir": "evidence/b1-visual-source-shots"
+  },
+  "gate": {
+    "summary": {
+      "total": 29,
+      "pass": 27,
+      "fail": 0,
+      "notDone": 2,
+      "advisory": 0,
+      "blocking": 28,
+      "blockingPass": 26,
+      "blockers": 2,
+      "core": {
+        "total": 13,
+        "pass": 13,
+        "fail": 0,
+        "notDone": 0,
+        "advisory": 0
+      },
+      "extended": {
+        "total": 16,
+        "pass": 14,
+        "fail": 0,
+        "notDone": 2,
+        "advisory": 0
+      },
+      "byGate": {
+        "G7": {
+          "total": 3,
+          "pass": 3,
+          "fail": 0,
+          "notDone": 0,
+          "advisory": 0
+        },
+        "G3": {
+          "total": 4,
+          "pass": 4,
+          "fail": 0,
+          "notDone": 0,
+          "advisory": 0
+        },
+        "G6": {
+          "total": 7,
+          "pass": 7,
+          "fail": 0,
+          "notDone": 0,
+          "advisory": 0
+        },
+        "G2": {
+          "total": 7,
+          "pass": 7,
+          "fail": 0,
+          "notDone": 0,
+          "advisory": 0
+        },
+        "G5": {
+          "total": 5,
+          "pass": 4,
+          "fail": 0,
+          "notDone": 1,
+          "advisory": 0
+        },
+        "G1": {
+          "total": 2,
+          "pass": 1,
+          "fail": 0,
+          "notDone": 1,
+          "advisory": 0
+        },
+        "G4": {
+          "total": 1,
+          "pass": 1,
+          "fail": 0,
+          "notDone": 0,
+          "advisory": 0
+        }
+      }
+    },
+    "blockers": [
+      "portals.coverage",
+      "g1.fullRouteProvenance"
+    ],
+    "verdict": "FAIL",
+    "report": "evidence/b1-visual-source-gate-report.json"
+  },
+  "caveats": [
+    "visual topmost PASS criterion = walkable band; whole-13-col surface scan flags 6 high samples / 1 zone (cross-leg shoulder overlap at G2 min non-local approach rows 12230<->12340, d 6.734 m). Not claimed as 0 flagged on the full 13-col surface.",
+    "candidate-level evidence only; not design acceptance; draw-call QA not measured.",
+    "B1 gate still FAIL: 2 NOT_DONE = portals.coverage, g1.fullRouteProvenance."
+  ],
+  "addedFiles": [
+    "scripts/full-visual-source.mjs",
+    "scripts/audit-visual-source.mjs",
+    "tests/probe-full-visual.mjs",
+    "public/data/generated/full-visual-manifest.json",
+    "public/data/generated/full-visual/paving-000..065.glb",
+    "world-src/route-audit/visual-source-audit.json",
+    "evidence/b1-visual-source-audit.json",
+    "evidence/b1-visual-source-shots.json",
+    "evidence/b1-visual-source-shots/*.png",
+    "docs/gates/B1-s6-snapshot.md"
+  ],
+  "modifiedFiles": [
+    "scripts/build-world.mjs",
+    "scripts/validate-b1-gate.mjs",
+    "world-src/sources.json",
+    "world-src/route-stations.json",
+    "world-src/route-audit/after-bypass-audit.json",
+    "world-src/route-audit/g2-topology-audit.json",
+    "world-src/route-audit/overpass-disposition.json",
+    "public/data/world.v2.json",
+    "evidence/b1-arc-reparam.json",
+    "evidence/b1-after-bypass-audit-final.json",
+    "evidence/b1-after-bypass-audit-arc.json",
+    "evidence/b-full-route-probe*.json",
+    "test-results/world-v2-validation.json",
+    "docs/plans/B1-route-cleanup.md",
+    "docs/plans/B1-visual-source-plan.md"
+  ],
+  "archives": {
+    "ledgerS5": "evidence/b1-arc-reparam.s5-archive.json",
+    "gateS5": "evidence/b1-gate-report.s5-archive.json"
+  }
+}

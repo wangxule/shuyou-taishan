@@ -1,0 +1,113 @@
+{
+  "generatedAt": "2026-12-19T15:19:54.352Z",
+  "source": {
+    "path": "public/data/world.v2.json",
+    "contentHash": "9ee23d194051617a",
+    "sha256": "0d5973f9e5402e1447d25f209e8d5be520744d6c7c5a5769001dbc750ff29344",
+    "bytes": 396418
+  },
+  "staged": {
+    "path": "public/data/world.v2.b3.json",
+    "contentHash": "14fc8245e0574982",
+    "sha256": "9be894831f67db8d9549c9a119e3a01fb0b860bf3ab85c967f88666e49e7aea9",
+    "bytes": 398474
+  },
+  "stations": "world-src/route-stations.b3.json",
+  "routes": [
+    {
+      "id": "street",
+      "cells": 3,
+      "streaming": {
+        "lookaheadM": 85,
+        "unloadBehindM": 40,
+        "groundOverlapM": 1.2,
+        "requiredLayers": [
+          "collision"
+        ],
+        "legacyRequired": true,
+        "keepBehindM": 40,
+        "maxConcurrent": 2,
+        "visualLookaheadM": 85,
+        "layerTimeoutMs": 15000,
+        "stallAfterMs": 3000,
+        "evictGraceMs": 2000,
+        "teleportHoldMs": 5000,
+        "retry": {
+          "maxAttempts": 3,
+          "baseMs": 400,
+          "maxMs": 8000,
+          "jitter": 0.2
+        },
+        "budgets": {
+          "maxVisualBytes": 33554432,
+          "maxTotalBytes": 50331648
+        }
+      }
+    },
+    {
+      "id": "stairs",
+      "cells": 11,
+      "streaming": {
+        "lookaheadM": 70,
+        "unloadBehindM": 20,
+        "groundOverlapM": 1.2,
+        "requiredLayers": [
+          "collision"
+        ],
+        "legacyRequired": true,
+        "keepBehindM": 20,
+        "maxConcurrent": 2,
+        "visualLookaheadM": 70,
+        "layerTimeoutMs": 15000,
+        "stallAfterMs": 3000,
+        "evictGraceMs": 2000,
+        "teleportHoldMs": 5000,
+        "retry": {
+          "maxAttempts": 3,
+          "baseMs": 400,
+          "maxMs": 8000,
+          "jitter": 0.2
+        },
+        "budgets": {
+          "maxVisualBytes": 33554432,
+          "maxTotalBytes": 50331648
+        }
+      }
+    },
+    {
+      "id": "full",
+      "cells": 66,
+      "streaming": {
+        "lookaheadM": 300,
+        "unloadBehindM": 100,
+        "groundOverlapM": 1.2,
+        "requiredLayers": [
+          "collision"
+        ],
+        "legacyRequired": true,
+        "keepBehindM": 100,
+        "maxConcurrent": 2,
+        "visualLookaheadM": 300,
+        "layerTimeoutMs": 15000,
+        "stallAfterMs": 3000,
+        "evictGraceMs": 2000,
+        "teleportHoldMs": 5000,
+        "retry": {
+          "maxAttempts": 3,
+          "baseMs": 400,
+          "maxMs": 8000,
+          "jitter": 0.2
+        },
+        "budgets": {
+          "maxVisualBytes": 33554432,
+          "maxTotalBytes": 50331648
+        }
+      }
+    }
+  ],
+  "warnings": [
+    "legacy-steps-missing: route street requiredLayers=[\"collision\"] legacyRequired=true",
+    "legacy-steps-missing: route stairs requiredLayers=[\"collision\"] legacyRequired=true",
+    "legacy-steps-missing: route full requiredLayers=[\"collision\"] legacyRequired=true"
+  ]
+}

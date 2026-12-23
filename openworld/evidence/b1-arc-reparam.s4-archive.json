@@ -1,0 +1,509 @@
+{
+  "schemaVersion": "b1-arc-reparam-1",
+  "snapshotStage": "S4",
+  "generatedAt": "2026-12-19T10:50:02.269Z",
+  "author": "b1-s4-refreeze",
+  "task": "task-26",
+  "status": "S4 snapshot evidence re-frozen: inputs.final + assertions describe the current S4 snapshot. after-bypass 0 flagged / 0 zones; bidirectional walk F 241150 / R 228916 with identical repeat; boundary map = current 66 cell s. B1 gate after re-freeze: 13 PASS / 2 FAIL / 13 NOT_DONE / 1 ADVISORY (15 blockers; g2.minTurnRadius and stations.reachability remain FAIL). B1 NOT passed.",
+  "history": {
+    "note": "This path was the S1 arc-length reparameterization ledger (task-16). For S4 (task-26) it was re-frozen as the S4 snapshot hash-chain ledger: inputs.final and assertions now describe S4 measurements; the verbatim S1 ledger is archived at evidence/b1-arc-reparam.s1-archive.json. The S1 boundary map is archived at evidence/b1-arc-reparam-boundaries.s1-archive.json.",
+    "arcReparamLedger": {
+      "archive": "evidence/b1-arc-reparam.s1-archive.json",
+      "sha256": "e3aefcc5e4b5ed67e00032dec2e4964a9096b084f2151defd810b330a831091b",
+      "generatedAt": "2026-12-19T09:42:04.808Z",
+      "schemaVersion": "b1-arc-reparam-1"
+    },
+    "boundaryMapping": {
+      "archive": "evidence/b1-arc-reparam-boundaries.s1-archive.json",
+      "sha256": "a0fd998d9fca51b1e7f80fec9c051ee7f132ba4621e6f4c93bb80184cd787169",
+      "generatedAt": "2026-12-19T09:41:30.509Z",
+      "schemaVersion": "b1-arc-reparam-boundaries-1"
+    }
+  },
+  "reFreeze": {
+    "at": "2026-12-19T10:50:02.270Z",
+    "by": "b1-s4-refreeze (task-26)",
+    "previousStage": "S1",
+    "previousLedgerSha256": "e3aefcc5e4b5ed67e00032dec2e4964a9096b084f2151defd810b330a831091b",
+    "changedHashFields": [
+      "fullProfileSha256",
+      "worldV2Sha256",
+      "afterBypassAuditSha256",
+      "validationSha256",
+      "probeSha256",
+      "boundaryEvidenceSha256",
+      "buildWorldSha256"
+    ],
+    "reruns": [
+      "node scripts/audit-after-bypass.mjs -> world-src/route-audit/after-bypass-audit.json generatedAt 2026-12-19T10:45:58.250Z (0 flagged / 0 zones); byte copies to evidence/b1-after-bypass-audit-final.json and evidence/b1-after-bypass-audit-arc.json",
+      "node scripts/validate-world.mjs --report test-results/world-v2-validation.json -> 0 errors / 320 warnings, contentHash a61a04952840217d, generatedAt 2026-12-19T10:46:03.734Z",
+      "node tests/probe-full-route.mjs (run 1) -> evidence/b-full-route-probe.json + test-results/b-full-route-probe.json (byte-identical twin), sha256 bc75daa7bd143c4ddd511fbfe858003302706fc96143824eca5399170b32326c, generatedAt 2026-12-19T10:47:28.962Z",
+      "B1_PROBE_OUT=.tmp/b1-s4-refreeze/probe-repeat.json node tests/probe-full-route.mjs (run 2) -> evidence/b-full-route-probe-repeat.json, sha256 dc9305bdad1b92b67cffd76ad29b0faf8c230dfa3d6bbe8e81b1d00449e0ea9f, generatedAt 2026-12-19T10:48:27.593Z",
+      "boundary evidence rebuilt from current world.v2 full cells: 66 mappings from/to = cell.s[0]/cell.s[1], contiguous; prevFrom/prevTo kept for S1 comparison"
+    ],
+    "untouched": [
+      "public/data/generated/full-profile.json",
+      "public/data/world.v2.json",
+      "public/data/generated/full/* (collision)",
+      "world-src/decisions/data-repairs.json",
+      "scripts/build-world.mjs",
+      "scripts/validate-world.mjs",
+      "src/game/stairsWorld.ts",
+      "src/game/app.ts",
+      "tests/probe-full-route.mjs",
+      "docs/gates/B1-waiver-request.md"
+    ],
+    "note": "No build was run and no route/decision/data file changed. world generatedAt 2026-12-19T10:39:50.588Z and full-profile sha 4e013c96... are the S4 snapshot produced by task-25. All numbers below are from the re-runs above."
+  },
+  "summary": {
+    "snapshotStage": "S4",
+    "fullProfileSha256": "4e013c96c7c8668b518e7b4f55b1d2116587d8eaa3a62770abbf1ad302797896",
+    "fullProfileBytes": 1925013,
+    "worldV2Sha256": "b1188e556559d499e4bda668264ece725c3cb8f21f51de990b824ea844214d2c",
+    "worldV2ContentHash": "a61a04952840217d",
+    "worldV2GeneratedAt": "2026-12-19T10:39:50.588Z",
+    "rows": 13042,
+    "sMax": 8821.601574565528,
+    "afterBypass": "0 flagged / 0 zones",
+    "walk": "F 1->8821.5: 241150 ticks; R 8821.5->0: 228916 ticks; reachedStopAt=true; stuck=false; fallRespawns=0; console/page errors 0/0; run1==run2",
+    "gates": "13 PASS / 2 FAIL / 13 NOT_DONE / 1 ADVISORY; 15 blockers (g2.minTurnRadius, stations.reachability)"
+  },
+  "inputs": {
+    "final": {
+      "fullProfileSha256": "4e013c96c7c8668b518e7b4f55b1d2116587d8eaa3a62770abbf1ad302797896",
+      "fullProfileBytes": 1925013,
+      "worldV2Sha256": "b1188e556559d499e4bda668264ece725c3cb8f21f51de990b824ea844214d2c",
+      "worldV2ContentHash": "a61a04952840217d",
+      "worldV2GeneratedAt": "2026-12-19T10:39:50.588Z",
+      "afterBypassAuditSha256": "64ad6a4947c4d544c5370baaa007f4691dfe0e416453ca86a22ade52f189dcbd",
+      "afterBypassAuditGeneratedAt": "2026-12-19T10:45:58.250Z",
+      "validationSha256": "c85d547f13eb0ed3292d2fdff397fe7abb2cab66e4379163abbf8d4534b2ec7b",
+      "probeSha256": "bc75daa7bd143c4ddd511fbfe858003302706fc96143824eca5399170b32326c",
+      "probeBytes": 36378,
+      "probeGeneratedAt": "2026-12-19T10:47:28.962Z",
+      "probeRepeatSha256": "dc9305bdad1b92b67cffd76ad29b0faf8c230dfa3d6bbe8e81b1d00449e0ea9f",
+      "probeBiSha256": "2b0d8c6917de1056ecf448d07ed62063bfca12c97d9268b57d138b2a0fee8536",
+      "boundaryEvidenceSha256": "c63ff409eb5576f9a4a0ba9ce995679c5b3a497c3b9ca25414e8651cf7978cab",
+      "buildWorldSha256": "350df1ac702af489abcb34c887a6446639db13ae917b5a6d1de2e8f5efe4d8b0",
+      "v4OverlaySha256": "6b82cca063099cf89ab7c548289ae8d4f7e78b18bf59939e301c8348cc03a86b",
+      "validateWorldSha256": "44128bc84f520420f9e7a544df1c4a5e898ab1732fb9b96f5f5b741ffa4a466c",
+      "stairsWorldSha256": "476e1730dd99264d93f207225ec7f777a619afbb1f489becd19a209e6fd07c35",
+      "appTsSha256": "3845f8759a67ebb26f534fd697f52a38b40fb9a1c479ec985aee1c333ad8f673",
+      "probeScriptSha256": "da72e8cb531681b675f1a606752f1c13c40fac06b0e7f556055cbcad710a2dd9",
+      "dataRepairsSha256": "dbc7022259bb4bce3dcf8a8d90d243c47c7aed2acbbe6b0e237ddbca0bf5ed64",
+      "routeStationsSha256": "389dfc9b253a3f857303a72c51e79faeb3ad752171b9af4d358127bc02c14b06"
+    },
+    "previousFinalS1": {
+      "fullProfileSha256": "b1c0a9e9ada4eb9a01e038abf4874edfef3f4757748bd191851bb7afa9154283",
+      "fullProfileBytes": 1649654,
+      "worldV2Sha256": "6e675576575a4e6366d474db9588b7f8c24e221f6b4dcd1d263e288551acb9da",
+      "worldV2ContentHash": "59c699b8617b8a6d",
+      "worldV2GeneratedAt": "2026-12-19T09:37:30.241Z",
+      "afterBypassAuditSha256": "3a4dc2d164132f1e5150567315f250f445de2304203b0c95dc884329c5988b13",
+      "validationSha256": "24d7337ecd243310defb7579dbc875cb2954336e9aba3214405b2723a0c6458f",
+      "probeSha256": "8cad8742fd8b444e96535f91518a287d1124e5bef6673b0c86a6a3ad160b49a4",
+      "probeBytes": 36350,
+      "boundaryEvidenceSha256": "a0fd998d9fca51b1e7f80fec9c051ee7f132ba4621e6f4c93bb80184cd787169",
+      "buildWorldSha256": "c4672cd4b0a8e8a6a9a74ffbfaf3ab0b2c572c140efaab973cfacf484ff26a82",
+      "v4OverlaySha256": "6b82cca063099cf89ab7c548289ae8d4f7e78b18bf59939e301c8348cc03a86b",
+      "validateWorldSha256": "43b177648c0ddc2474d0670012c3df7b1bcc791d493c87908740efe644610b12",
+      "stairsWorldSha256": "476e1730dd99264d93f207225ec7f777a619afbb1f489becd19a209e6fd07c35",
+      "appTsSha256": "3845f8759a67ebb26f534fd697f52a38b40fb9a1c479ec985aee1c333ad8f673",
+      "probeScriptSha256": "da72e8cb531681b675f1a606752f1c13c40fac06b0e7f556055cbcad710a2dd9"
+    }
+  },
+  "snapshot": {
+    "worldV2": {
+      "path": "public/data/world.v2.json",
+      "sha256": "b1188e556559d499e4bda668264ece725c3cb8f21f51de990b824ea844214d2c",
+      "bytes": 239057,
+      "contentHash": "a61a04952840217d",
+      "generatedAt": "2026-12-19T10:39:50.588Z",
+      "routes": 3,
+      "cells": 80
+    },
+    "fullProfile": {
+      "path": "public/data/generated/full-profile.json",
+      "sha256": "4e013c96c7c8668b518e7b4f55b1d2116587d8eaa3a62770abbf1ad302797896",
+      "bytes": 1925013,
+      "rows": 13042,
+      "sMax": 8821.601574565528,
+      "lengthM": 8821.601574565528,
+      "generatedAt": "2026-12-19T10:39:50.588Z",
+      "arcLength": {
+        "schemaVersion": "arc-length-1",
+        "definition": "s = cumulative horizontal (x,z) distance along the candidate centreline",
+        "sMax": 8821.601574565528,
+        "sourceSMax": 10412.2,
+        "zeroLengthSteps": 1633,
+        "rows": 13042,
+        "note": "candidate decision windows (fullBypasses/fullCurves/fullStairSmooths/fullStairBypasses fromS/toS) and stairSections source values are in the source-s domain; arrays.s / stairSections.fromM/toM in this file are arc length"
+      }
+    },
+    "afterBypassAudit": {
+      "path": "world-src/route-audit/after-bypass-audit.json",
+      "sha256": "64ad6a4947c4d544c5370baaa007f4691dfe0e416453ca86a22ade52f189dcbd",
+      "generatedAt": "2026-12-19T10:45:58.250Z",
+      "flaggedPoints": 0,
+      "zones": 0,
+      "copies": [
+        {
+          "path": "evidence/b1-after-bypass-audit-final.json",
+          "sha256": "64ad6a4947c4d544c5370baaa007f4691dfe0e416453ca86a22ade52f189dcbd",
+          "bytes": 449998,
+          "matchesLive": true
+        },
+        {
+          "path": "evidence/b1-after-bypass-audit-arc.json",
+          "sha256": "64ad6a4947c4d544c5370baaa007f4691dfe0e416453ca86a22ade52f189dcbd",
+          "bytes": 449998,
+          "matchesLive": true
+        }
+      ]
+    },
+    "probe": {
+      "path": "evidence/b-full-route-probe.json",
+      "twin": "test-results/b-full-route-probe.json",
+      "sha256": "bc75daa7bd143c4ddd511fbfe858003302706fc96143824eca5399170b32326c",
+      "bytes": 36378,
+      "generatedAt": "2026-12-19T10:47:28.962Z",
+      "twinSha256": "bc75daa7bd143c4ddd511fbfe858003302706fc96143824eca5399170b32326c",
+      "twinByteIdentical": true
+    },
+    "probeRepeat": {
+      "path": "evidence/b-full-route-probe-repeat.json",
+      "sha256": "dc9305bdad1b92b67cffd76ad29b0faf8c230dfa3d6bbe8e81b1d00449e0ea9f",
+      "generatedAt": "2026-12-19T10:48:27.593Z",
+      "elapsedMs": 53425
+    },
+    "probeBi": {
+      "path": "evidence/b-full-route-probe-bi.json",
+      "sha256": "2b0d8c6917de1056ecf448d07ed62063bfca12c97d9268b57d138b2a0fee8536",
+      "repeatRun2IdenticalTicks": true,
+      "repeatRun2GeneratedAt": "2026-12-19T10:48:27.593Z"
+    },
+    "validation": {
+      "path": "test-results/world-v2-validation.json",
+      "sha256": "102ca2a1f8a0a941a99247a6413d376f852da27699fb15863c312c64f889cf10",
+      "generatedAt": "2026-12-19T10:46:03.734Z",
+      "contentHash": "a61a04952840217d",
+      "errors": 0,
+      "warnings": 320,
+      "arcLength": {
+        "contract": "g2-arc-length-1",
+        "route": "full",
+        "sMin": 0,
+        "sMax": 8821.601574565528,
+        "rows": 13042,
+        "horizontalLengthM": 8821.602,
+        "maxAbsDeltaSMinusHorizontalM": 9.072187445724467e-13,
+        "gapViolations": 0,
+        "nonMonotonicSteps": 0,
+        "zeroLengthSteps": 1633,
+        "cellsChecked": 66,
+        "collisionRowsChecked": 11725,
+        "collisionViolations": 0
+      }
+    },
+    "boundaryEvidence": {
+      "path": "evidence/b1-arc-reparam-boundaries.json",
+      "sha256": "c63ff409eb5576f9a4a0ba9ce995679c5b3a497c3b9ca25414e8651cf7978cab",
+      "generatedAt": "2026-12-19T10:46:26.126Z",
+      "mappings": 66,
+      "previousSha256": "a0fd998d9fca51b1e7f80fec9c051ee7f132ba4621e6f4c93bb80184cd787169"
+    }
+  },
+  "afterBypass": {
+    "flaggedPoints": 0,
+    "flagged": 0,
+    "zones": 0,
+    "probes": [
+      -0.75,
+      -0.32,
+      0,
+      0.32,
+      0.75
+    ],
+    "geometry": {
+      "rows": 13042,
+      "sMax": 8821.601574565528,
+      "maxSlopeDeg": 90,
+      "badSlopeCount": 1633,
+      "badAnglesCount": 3266,
+      "tinyStepsSampleCount": 50
+    },
+    "note": "raw badSlopeCount/badAnglesCount include zero-length riser pseudo-angles (1633); effective G2 metrics use the gate (maxStep 29.59 / maxSlope 36.49). Audit is identical to the pre-refreeze S4 audit except generatedAt.",
+    "generatedAt": "2026-12-19T10:45:58.250Z"
+  },
+  "geometryAfter": {
+    "rows": 13042,
+    "sMax": 8821.601574565528,
+    "maxStepDeg": 29.59,
+    "maxStepRow": 11690,
+    "maxStepAtArcS": 7985.399,
+    "stepsOver30": 0,
+    "maxSlopeDeg": 36.49,
+    "maxSlopeAtArcS": 5038.78,
+    "maxSlopeRow": 5803,
+    "stepsOver50Slope": 0,
+    "zeroLengthSteps": 1633,
+    "note": "From the fresh gate run on S4 (same thresholds as before: 30 deg step provisional, 50 deg slope controller design value). g2.stepAngle PASS, g2.maxSlope PASS; g2.minTurnRadius still FAIL (1.61 m < 4 m provisional threshold) -- see residual."
+  },
+  "walk": {
+    "forward": {
+      "startS": 1,
+      "endS": 8821.5,
+      "reachedStopAt": true,
+      "stuck": false,
+      "stuckAtS": null,
+      "simulatedTicks": 241150,
+      "groundedTicks": 238596,
+      "ungroundedTicks": 2554,
+      "fallRespawns": 0
+    },
+    "reverse": {
+      "startS": 8821.5,
+      "endS": 0,
+      "reachedStopAt": true,
+      "stuck": false,
+      "stuckAtS": null,
+      "simulatedTicks": 228916,
+      "groundedTicks": 89071,
+      "ungroundedTicks": 139845,
+      "fallRespawns": 0
+    },
+    "consoleErrors": 0,
+    "pageErrors": 0,
+    "elapsedMs": 53353,
+    "generatedAt": "2026-12-19T10:47:28.962Z",
+    "stopAt": {
+      "forward": 8820.901574565527,
+      "reverse": 1,
+      "forwardBackoffS": 0.7
+    },
+    "bindingOk": true,
+    "probeFileSha256": "bc75daa7bd143c4ddd511fbfe858003302706fc96143824eca5399170b32326c",
+    "repeatRun2": {
+      "generatedAt": "2026-12-19T10:48:27.593Z",
+      "elapsedMs": 53425,
+      "fileSha256": "dc9305bdad1b92b67cffd76ad29b0faf8c230dfa3d6bbe8e81b1d00449e0ea9f",
+      "identicalTicks": true,
+      "forwardTicks": 241150,
+      "reverseTicks": 228916
+    },
+    "bi": {
+      "path": "evidence/b-full-route-probe-bi.json",
+      "sha256": "2b0d8c6917de1056ecf448d07ed62063bfca12c97d9268b57d138b2a0fee8536",
+      "repeatRun2IdenticalTicks": true,
+      "repeatRun2GeneratedAt": "2026-12-19T10:48:27.593Z"
+    }
+  },
+  "validation": {
+    "generatedAt": "2026-12-19T10:46:03.734Z",
+    "sha256": "102ca2a1f8a0a941a99247a6413d376f852da27699fb15863c312c64f889cf10",
+    "contentHash": "a61a04952840217d",
+    "errors": 0,
+    "warnings": 320,
+    "routes": 3,
+    "cells": 80,
+    "arcLength": {
+      "contract": "g2-arc-length-1",
+      "route": "full",
+      "sMin": 0,
+      "sMax": 8821.601574565528,
+      "rows": 13042,
+      "horizontalLengthM": 8821.602,
+      "maxAbsDeltaSMinusHorizontalM": 9.072187445724467e-13,
+      "gapViolations": 0,
+      "nonMonotonicSteps": 0,
+      "zeroLengthSteps": 1633,
+      "cellsChecked": 66,
+      "collisionRowsChecked": 11725,
+      "collisionViolations": 0
+    }
+  },
+  "residual": {
+    "note": "After this re-freeze the gate has 2 FAIL and 13 NOT_DONE blocking items left; none was altered by this task.",
+    "fail": [
+      "g2.minTurnRadius",
+      "stations.reachability"
+    ],
+    "g2minTurnRadius": {
+      "status": "FAIL",
+      "minRadiusM": 1.61,
+      "minRadiusAtArcS": 93,
+      "thresholdM": 4,
+      "stepsOver30": 14
+    },
+    "stationsReachability": {
+      "status": "FAIL",
+      "detail": "7 stations are >20 m off the current guide (low confidence): jingshiyu, wangrensong, chaoyangdong, tianjie, bixiaci, wuyueduzun, yuhuangding; max offset 200.26 m (jingshiyu). No source-level disposition/waiver yet."
+    },
+    "notDone": [
+      "g2.thresholdsSigned",
+      "g2.selfIntersectionEndpoints",
+      "afterbypass.visualTopmost",
+      "afterbypass.dispositionRegister",
+      "walk.perTickTrace",
+      "walk.continuousRoundTrip",
+      "walk.robustness",
+      "walk.ciWired",
+      "stations.wired",
+      "portals.coverage",
+      "g1.fullRouteProvenance",
+      "g4.visualSource",
+      "g7.gateWired"
+    ],
+    "advisory": [
+      "stations.sNearestCurrentMonotonic"
+    ]
+  },
+  "assertions": [
+    {
+      "id": "A1",
+      "claim": "sMax equals horizontal polyline length (and profile.arcLength.sMax)",
+      "ok": true,
+      "value": 8821.601574565528
+    },
+    {
+      "id": "A2",
+      "claim": "each step |ds - horizontal| <= 1e-6 (0 gap violations)",
+      "ok": true,
+      "value": 9.072187445724467e-13
+    },
+    {
+      "id": "A3",
+      "claim": "s non-decreasing; 1633 zero-length riser steps preserved (not gaps)",
+      "ok": true,
+      "value": {
+        "nonMonotonicSteps": 0,
+        "zeroLengthSteps": 1633
+      }
+    },
+    {
+      "id": "A4",
+      "claim": "66 full-route cell s ranges contiguous; boundary evidence from/to equals current cell.s",
+      "ok": true,
+      "value": 66
+    },
+    {
+      "id": "A5",
+      "claim": "collision cell ranges match cell s; 11725 collision rows checked / 0 violations",
+      "ok": true,
+      "value": {
+        "collisionRowsChecked": 11725,
+        "collisionViolations": 0
+      }
+    },
+    {
+      "id": "A6",
+      "claim": "after-bypass re-scan on S4 geometry: 0 flagged / 0 zones; probes [-0.75,-0.32,0,0.32,0.75]; rows 13042 / sMax match",
+      "ok": true,
+      "value": {
+        "flaggedPoints": 0,
+        "zones": 0,
+        "rows": 13042,
+        "sMax": 8821.601574565528
+      }
+    },
+    {
+      "id": "A7",
+      "claim": "after-bypass audit is byte-identical to both evidence copies (final/arc) and its sha is ledger-bound and newer than world.generatedAt",
+      "ok": true,
+      "value": {
+        "liveSha256": "64ad6a4947c4d544c5370baaa007f4691dfe0e416453ca86a22ade52f189dcbd",
+        "generatedAt": "2026-12-19T10:45:58.250Z"
+      }
+    },
+    {
+      "id": "A8",
+      "claim": "G2 geometry checks PASS: max stepAngle 29.59 deg / 0 >30 deg; max slope 36.49 deg / 0 >50 deg; arc-length contract PASS",
+      "ok": true,
+      "value": {
+        "maxStepDeg": 29.59,
+        "stepsOver30": 0,
+        "maxSlopeDeg": 36.49,
+        "stepsOver50Slope": 0
+      }
+    },
+    {
+      "id": "A9",
+      "claim": "bidirectional S4 walk passes: F 1->8821.5 / R 8821.5->0; reachedStopAt, not stuck, fallRespawns 0, console/page errors 0/0",
+      "ok": true,
+      "value": {
+        "forwardTicks": 241150,
+        "reverseTicks": 228916,
+        "groundedTicks": [
+          238596,
+          89071
+        ],
+        "consoleErrors": 0,
+        "pageErrors": 0
+      }
+    },
+    {
+      "id": "A10",
+      "claim": "two independent probe runs have identical ticks/traceTail/errors; run2 stored and hash-bound (repeatRun2IdenticalTicks=true)",
+      "ok": true,
+      "value": {
+        "run1GeneratedAt": "2026-12-19T10:47:28.962Z",
+        "run2GeneratedAt": "2026-12-19T10:48:27.593Z",
+        "forwardTicks": 241150,
+        "reverseTicks": 228916,
+        "repeatSha256": "dc9305bdad1b92b67cffd76ad29b0faf8c230dfa3d6bbe8e81b1d00449e0ea9f"
+      }
+    },
+    {
+      "id": "A11",
+      "claim": "world:validate PASS on S4: 0 errors / 320 warnings, 3 routes / 80 cells (full 66)",
+      "ok": true,
+      "value": {
+        "errors": 0,
+        "warnings": 320,
+        "routes": 3,
+        "cells": 80,
+        "fullCells": 66
+      }
+    },
+    {
+      "id": "A12",
+      "claim": "stairs QA PASS on S4: 1633/1633 steps, lost 0, partial 0, contaminated 0",
+      "ok": true,
+      "value": {
+        "rawSteps": 1633,
+        "fullSteps": 1633,
+        "lostSteps": 0,
+        "partialSteps": 0,
+        "contaminatedStepRows": 0
+      }
+    },
+    {
+      "id": "A13",
+      "claim": "b1-evidence-check --json --require-walk-pass PASS 26/26 and probe is bound (bindingOk=true, served==disk)",
+      "ok": true,
+      "value": {
+        "checks": "26/26",
+        "bindingOk": true
+      }
+    },
+    {
+      "id": "A14",
+      "claim": "S4 geometry snapshot unchanged by the evidence re-freeze (full 4e013c96..., world contentHash a61a04952840217d, world sha b1188e55...)",
+      "ok": true,
+      "value": {
+        "fullProfileSha256": "4e013c96c7c8668b",
+        "worldContentHash": "a61a04952840217d",
+        "worldV2Sha256": "b1188e556559d499"
+      }
+    },
+    {
+      "id": "A15",
+      "claim": "all 12 required inputs.final file hashes equal current files + contentHash/generatedAt/bytes metadata",
+      "ok": true,
+      "value": {
+        "hashesMatched": 12,
+        "hashesTotal": 12
+      }
+    }
+  ]
+}

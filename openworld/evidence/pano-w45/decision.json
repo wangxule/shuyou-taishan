@@ -1,0 +1,25 @@
+{
+ "schemaVersion": "w45-decision-1",
+ "date": "2026-12-21",
+ "question": "Should all static models (terrain + route deck + stairs + landmark LOD0 + street) be merged into one model?",
+ "decision": "NO for a single global runtime mesh. The seam problem is a collision-source problem, not a missing-merge problem: W44 13-col wide ramp (+ shoulder band) fixes it while keeping the current streaming/LOD architecture. Chunked static merge (66 s-cells) is technically feasible as a prototype/offline artifact but is not adopted as the runtime path: it is 9.9x union tris before W44 (5.1x after), needs texture/material rebake, kills LOD0 distance LOD, and the nearest-s terrain partition yields huge chunk bounding boxes and patchwork holes when chunks are partially loaded.",
+ "evidence": [
+  "inventory.json",
+  "lateral-analysis.json",
+  "transition-analysis.json",
+  "viewer-stats.json",
+  "runtime-baseline-settled.json"
+ ],
+ "recommendedNext": [
+  "Keep W44 13-col wide ramp + 65-chunk road-shoulder band (landed, d38126de).",
+  "If a single-source ground layer is still wanted: build a GROUND-ONLY per-chunk fused layer (terrain corridor near route + 13-col deck + stairs + landmark ground) and use it for both visual and collision; do not merge buildings/LOD0 into it.",
+  "Fix the remaining 4.15% shoulder gap rows / 1.34% coverage voids only if W44 acceptance demands it (needs terrain rebake or merged-mesh infill).",
+  "If a whole-world static view is wanted for overview/cinematic: use the 66 merged chunks as one loaded set (2.67 s local geometry-only load) or spatial terrain tiles; not as the main walk-mode scene."
+ ],
+ "rejectedAlternatives": [
+  {
+   "id": "single-global-glb",
+   "why": "420MB geometry-only (no textures) for 4.65M tris; +150MB embedded landmark images +187MB external route textures => ~700MB+ download; whole-world active tris 4.65M = 17.9x baseline median enTri; 432MB JS heap; loses landmark LOD0/LOD1/HLOD and route streaming; bbox for terrain s-chunks spans the whole map -> culling useless."
+  }
+ ]
+}

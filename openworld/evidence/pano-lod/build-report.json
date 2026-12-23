@@ -1,0 +1,536 @@
+{
+  "schemaVersion": "pano-lod-hlod-report-1",
+  "task": "task-101",
+  "generatedAt": "2026-12-20T05:42:10.576Z",
+  "generator": "scripts/pano-lod-hlod.mjs",
+  "plan": {
+    "smallPrimMaxTris": 500,
+    "vegetationBark": 0.15,
+    "vegetationLeaf": 0.23,
+    "structureSolid": 0.35,
+    "connectedTextured": 0.55,
+    "roofYellow": 0.75,
+    "roofGrey": 0.7,
+    "hlodCellM": 7.3
+  },
+  "budget": {
+    "lod0TrisMax": 200000,
+    "lod1TrisMax": 30000,
+    "hlodTrisMax": 2000,
+    "textureMaxDim": 2048
+  },
+  "original": {
+    "path": "world-src/landmarks/daimiao/backup/lod0.original.glb",
+    "sha256": "a8bd698a5d8846c7e7b6db31aaec0347dc87517982eb0e3d721630e3ce6671c7",
+    "bytes": 31321916,
+    "triangles": 467081,
+    "verifiedUnchanged": true
+  },
+  "lod0": {
+    "file": {
+      "path": "public/data/landmarks/daimiao/lod0.glb",
+      "bytes": 17650296,
+      "sha256": "2f684815ac2da58c",
+      "sha256Full": "2f684815ac2da58c1fefbaa33b46db2e9f1a60622551e6cba42f2a80c7b603f1"
+    },
+    "triangles": 198135,
+    "vertices": 280607,
+    "prims": 252,
+    "weldedPrims": 42,
+    "protectedPrims": 162,
+    "protectedTris": 57160,
+    "meshes": 20,
+    "nodes": 20,
+    "materials": 68,
+    "textures": 112,
+    "bbox": {
+      "min": [
+        -142.8406,
+        153.5614,
+        -216.0837
+      ],
+      "max": [
+        157.9495,
+        178.2025,
+        335.6831
+      ]
+    },
+    "perNode": {
+      "Corridors_环廊": {
+        "trisIn": 7678,
+        "trisOut": 4312,
+        "ratio": 0.5616
+      },
+      "Ground_岱庙": {
+        "trisIn": 146,
+        "trisOut": 146,
+        "ratio": 1
+      },
+      "Interior_天贶殿": {
+        "trisIn": 14134,
+        "trisOut": 8809,
+        "ratio": 0.6232
+      },
+      "Props_碑刻香炉石狮": {
+        "trisIn": 1800,
+        "trisOut": 1238,
+        "ratio": 0.6878
+      },
+      "Structure_CityWall": {
+        "trisIn": 9812,
+        "trisOut": 9812,
+        "ratio": 1
+      },
+      "Structure_东御座": {
+        "trisIn": 19392,
+        "trisOut": 10418,
+        "ratio": 0.5372
+      },
+      "Structure_仁安门": {
+        "trisIn": 11852,
+        "trisOut": 7352,
+        "ratio": 0.6203
+      },
+      "Structure_厚载门_望岳阁": {
+        "trisIn": 13090,
+        "trisOut": 7516,
+        "ratio": 0.5742
+      },
+      "Structure_后寝宫": {
+        "trisIn": 25770,
+        "trisOut": 14198,
+        "ratio": 0.551
+      },
+      "Structure_后花园_金阙铁塔": {
+        "trisIn": 2578,
+        "trisOut": 2054,
+        "ratio": 0.7967
+      },
+      "Structure_唐槐院": {
+        "trisIn": 13909,
+        "trisOut": 8145,
+        "ratio": 0.5856
+      },
+      "Structure_天贶殿_Exterior": {
+        "trisIn": 40708,
+        "trisOut": 25565,
+        "ratio": 0.628
+      },
+      "Structure_岱庙坊": {
+        "trisIn": 2404,
+        "trisOut": 2404,
+        "ratio": 1
+      },
+      "Structure_正阳门_五凤楼": {
+        "trisIn": 13398,
+        "trisOut": 8960,
+        "ratio": 0.6688
+      },
+      "Structure_汉柏院": {
+        "trisIn": 16268,
+        "trisOut": 9903,
+        "ratio": 0.6087
+      },
+      "Structure_角楼": {
+        "trisIn": 15536,
+        "trisOut": 8560,
+        "ratio": 0.551
+      },
+      "Structure_遥参亭": {
+        "trisIn": 36954,
+        "trisOut": 20347,
+        "ratio": 0.5506
+      },
+      "Structure_配天门": {
+        "trisIn": 11716,
+        "trisOut": 6865,
+        "ratio": 0.586
+      },
+      "Structure_雨花道院": {
+        "trisIn": 18264,
+        "trisOut": 10798,
+        "ratio": 0.5912
+      },
+      "Vegetation_古柏古槐": {
+        "trisIn": 191672,
+        "trisOut": 30733,
+        "ratio": 0.1603
+      }
+    },
+    "perMaterial": {
+      "stone_plain": {
+        "in": 32156,
+        "out": 21060
+      },
+      "wood_red": {
+        "in": 17626,
+        "out": 9790
+      },
+      "caihua": {
+        "in": 254,
+        "out": 254
+      },
+      "roof_grey": {
+        "in": 14408,
+        "out": 10162
+      },
+      "ridge_grey": {
+        "in": 5712,
+        "out": 2520
+      },
+      "brick_ground": {
+        "in": 2,
+        "out": 2
+      },
+      "stone_paving": {
+        "in": 38,
+        "out": 38
+      },
+      "grass": {
+        "in": 132,
+        "out": 132
+      },
+      "stone_floor": {
+        "in": 4,
+        "out": 4
+      },
+      "robe_red": {
+        "in": 2216,
+        "out": 1599
+      },
+      "mural": {
+        "in": 6,
+        "out": 6
+      },
+      "gold": {
+        "in": 14252,
+        "out": 13672
+      },
+      "ceiling": {
+        "in": 2,
+        "out": 2
+      },
+      "paint_teal": {
+        "in": 44928,
+        "out": 15744
+      },
+      "paint_blue": {
+        "in": 33708,
+        "out": 11818
+      },
+      "wood_dark": {
+        "in": 9624,
+        "out": 9416
+      },
+      "fx_halo": {
+        "in": 2,
+        "out": 2
+      },
+      "fx_aura": {
+        "in": 2,
+        "out": 2
+      },
+      "robe_gold": {
+        "in": 2816,
+        "out": 1920
+      },
+      "skin": {
+        "in": 3220,
+        "out": 1126
+      },
+      "jade_white": {
+        "in": 64,
+        "out": 64
+      },
+      "white": {
+        "in": 216,
+        "out": 216
+      },
+      "black": {
+        "in": 440,
+        "out": 440
+      },
+      "jade_green": {
+        "in": 480,
+        "out": 480
+      },
+      "bronze": {
+        "in": 2244,
+        "out": 1414
+      },
+      "flame_glow": {
+        "in": 40,
+        "out": 40
+      },
+      "plaque_dadeyuesheng": {
+        "in": 2,
+        "out": 2
+      },
+      "plaque_peitianzuozhen": {
+        "in": 2,
+        "out": 2
+      },
+      "mote_glow": {
+        "in": 960,
+        "out": 336
+      },
+      "fx_smoke": {
+        "in": 6,
+        "out": 6
+      },
+      "stone_dark": {
+        "in": 2264,
+        "out": 1332
+      },
+      "stele_xuanhe": {
+        "in": 2,
+        "out": 2
+      },
+      "stele_weathered": {
+        "in": 114,
+        "out": 114
+      },
+      "brick_grey": {
+        "in": 11432,
+        "out": 11432
+      },
+      "wall_red": {
+        "in": 1830,
+        "out": 1830
+      },
+      "lattice": {
+        "in": 226,
+        "out": 226
+      },
+      "door_red": {
+        "in": 76,
+        "out": 76
+      },
+      "plaque_dongyuzuo": {
+        "in": 2,
+        "out": 2
+      },
+      "stele_qin": {
+        "in": 2,
+        "out": 2
+      },
+      "marble": {
+        "in": 5876,
+        "out": 5876
+      },
+      "roof_yellow": {
+        "in": 32328,
+        "out": 24246
+      },
+      "ridge_yellow": {
+        "in": 8232,
+        "out": 2864
+      },
+      "plaque_renan": {
+        "in": 2,
+        "out": 2
+      },
+      "plaque_tianxiaguiren": {
+        "in": 2,
+        "out": 2
+      },
+      "plaque_houzai": {
+        "in": 2,
+        "out": 2
+      },
+      "plaque_houqin": {
+        "in": 2,
+        "out": 2
+      },
+      "iron": {
+        "in": 1636,
+        "out": 1344
+      },
+      "bark": {
+        "in": 186525,
+        "out": 36651
+      },
+      "leaf_huai": {
+        "in": 386,
+        "out": 386
+      },
+      "leaf_cypress": {
+        "in": 28346,
+        "out": 8915
+      },
+      "plaque_tiankuang": {
+        "in": 2,
+        "out": 2
+      },
+      "water": {
+        "in": 24,
+        "out": 24
+      },
+      "stele_fengsi": {
+        "in": 2,
+        "out": 2
+      },
+      "relief_dragon": {
+        "in": 4,
+        "out": 4
+      },
+      "couplet_south_b": {
+        "in": 2,
+        "out": 2
+      },
+      "couplet_south_a": {
+        "in": 2,
+        "out": 2
+      },
+      "couplet_north_a": {
+        "in": 2,
+        "out": 2
+      },
+      "couplet_north_b": {
+        "in": 2,
+        "out": 2
+      },
+      "plaque_daimiao": {
+        "in": 2,
+        "out": 2
+      },
+      "plaque_zhengyang": {
+        "in": 2,
+        "out": 2
+      },
+      "plaque_bingling": {
+        "in": 2,
+        "out": 2
+      },
+      "plaque_taishanxinggong": {
+        "in": 2,
+        "out": 2
+      },
+      "couplet_yaocan_a": {
+        "in": 2,
+        "out": 2
+      },
+      "couplet_yaocan_b": {
+        "in": 2,
+        "out": 2
+      },
+      "plaque_zishengpurun": {
+        "in": 2,
+        "out": 2
+      },
+      "plaque_yaocan": {
+        "in": 4,
+        "out": 4
+      },
+      "plaque_peitian": {
+        "in": 2,
+        "out": 2
+      },
+      "leaf_pine": {
+        "in": 2174,
+        "out": 500
+      }
+    },
+    "trisIn": 467081,
+    "trisOut": 198135,
+    "originalTriangles": 467081,
+    "triangleReduction": 0.5758,
+    "byteReduction": 0.4365
+  },
+  "hlod": {
+    "file": {
+      "path": "public/data/landmarks/daimiao/hlod.glb",
+      "bytes": 96840,
+      "sha256": "da0289486234b75a",
+      "sha256Full": "da0289486234b75ad5dbc8f1fd5e788d6b9ec38d73c95663ad282bdf74c2e029"
+    },
+    "kind": "hlod-vertex-cluster-massing",
+    "cellM": 7.3,
+    "clusters": 1375,
+    "triangles": 1837,
+    "vertices": 1842,
+    "materials": 1,
+    "textures": 0,
+    "vertexColors": true,
+    "bbox": {
+      "min": [
+        -142.8406,
+        153.98,
+        -209.5174
+      ],
+      "max": [
+        136.4424,
+        173.4224,
+        317.786
+      ]
+    },
+    "bboxIn": {
+      "min": [
+        -142.8406,
+        153.5614,
+        -216.0837
+      ],
+      "max": [
+        157.9495,
+        178.2025,
+        335.6831
+      ]
+    },
+    "bboxDelta": [
+      21.5071,
+      4.7801,
+      17.8971
+    ]
+  },
+  "manifest": {
+    "manifest": "world-src/landmarks/daimiao/manifest.json",
+    "previousStatus": "partial",
+    "status": "ready",
+    "budgetViolations": [
+      "textureMaxDimension 4096 > 2048"
+    ]
+  },
+  "checks": {
+    "lod0WithinBudget": true,
+    "hlodWithinBudget": true,
+    "lod0Triangles": 198135,
+    "hlodTriangles": 1837,
+    "lod0NodesPreserved": 20,
+    "lod0MaterialsPreserved": 68,
+    "lod0TexturesPreserved": 112,
+    "lod0BboxDelta": [
+      0,
+      0,
+      0
+    ],
+    "origBbox": {
+      "min": [
+        -142.8406,
+        153.5614,
+        -216.0837
+      ],
+      "max": [
+        157.9495,
+        178.2025,
+        335.6831
+      ]
+    },
+    "lod0Bbox": {
+      "min": [
+        -142.8406,
+        153.5614,
+        -216.0837
+      ],
+      "max": [
+        157.9495,
+        178.2025,
+        335.6831
+      ]
+    },
+    "hlodBboxDelta": [
+      21.5071,
+      4.7801,
+      17.8971
+    ]
+  }
+}

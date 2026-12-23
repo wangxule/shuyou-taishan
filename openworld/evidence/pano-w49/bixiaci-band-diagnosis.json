@@ -1,0 +1,56 @@
+{
+  "schemaVersion": "w49-bixiaci-bands-1",
+  "source": "pre-W47 backup-lod0/bixiaci.glb (original)",
+  "note": "structure tris by 50m s-band; blocking = |lat|<=2.4 & dy in [-0.05,2.2]",
+  "bands": {
+    "9000": {
+      "n": 12570,
+      "lat": [
+        -30.3,
+        -4.6
+      ],
+      "blocking": 0
+    },
+    "9050": {
+      "n": 14734,
+      "lat": [
+        -12.5,
+        10.4
+      ],
+      "blocking": 0
+    },
+    "9100": {
+      "n": 16734,
+      "lat": [
+        -10.5,
+        7.6
+      ],
+      "blocking": 253
+    },
+    "9150": {
+      "n": 115813,
+      "lat": [
+        -29.7,
+        8
+      ],
+      "blocking": 2021
+    },
+    "9200": {
+      "n": 2151,
+      "lat": [
+        -3.25,
+        4.5
+      ],
+      "blocking": 0
+    },
+    "9350": {
+      "n": 11466,
+      "lat": [
+        -30.4,
+        -11.9
+      ],
+      "blocking": 0
+    }
+  },
+  "conclusion": "blocking concentrated in s 9100-9200 (2274 of 2268); s bands on either side already clear. Split by s-band: 9100-9200 needs its own Δlat (~-10.5), other bands stay; ensure seam continuity (smooth Δ(s) blend across ±10-20m) and no overlap with band 9000 (lat -30..-4.6)."
+}

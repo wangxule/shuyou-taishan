@@ -1,0 +1,123 @@
+{
+  "schemaVersion": "w23-single-model-audit-1",
+  "task": "task-141",
+  "generatedAt": "2026-12-21T01:12:44.495Z",
+  "pass": true,
+  "checks": [
+    {
+      "id": "S01 full cells use only w23 visuals (0 old W16/man18arc/paving refs)",
+      "ok": true,
+      "detail": "records 89 old 0 other 0"
+    },
+    {
+      "id": "S02 no duplicate record per cell; 40 man18 + 49 paving unique",
+      "ok": true,
+      "detail": "records 89 unique 89 dupCells 0"
+    },
+    {
+      "id": "S03 all 89 w23 visual files exist with declared bytes",
+      "ok": true,
+      "detail": "shaBad 0"
+    },
+    {
+      "id": "S04 visualSource -> w23 manifest; w16 metadata marked superseded only",
+      "ok": true,
+      "detail": "visualSource generated/w23-full-visual-manifest.json superseded w23StairsVisual"
+    },
+    {
+      "id": "S05 legacy files remain on disk but are unreferenced by full (documented)",
+      "ok": true,
+      "detail": "{\"man18arc\":17,\"fullVisualPaving\":66,\"w16Trims\":2}"
+    },
+    {
+      "id": "S06 arc coverage starts at courtyard cut s=284.3, then continuous (seam gaps <=1mm)",
+      "ok": true,
+      "detail": "starts 284.302 (old W16 284.302; courtyard 0→284.3 suppressed); seam gaps [0.000305,0.000308,0.000488,0.000205,0.000326,0.000458,0.000357,0.000128]"
+    },
+    {
+      "id": "S07 no same-cell duplicate-surface overlaps beyond boundary seams (one range exception = rest-gap trim)",
+      "ok": true,
+      "detail": "[{\"a\":\"full-038\",\"b\":\"full-038\",\"from\":7269.7,\"to\":7307.6,\"len\":37.86},{\"a\":\"full-057\",\"b\":\"full-057\",\"from\":8523.4,\"to\":8523.8,\"len\":0.37}]"
+    },
+    {
+      "id": "S08 full-038 rest gap: 0 walking-height man18 top tris (cross-gap riser fixed)",
+      "ok": true,
+      "detail": "walking-height top tris in gap 0"
+    },
+    {
+      "id": "S09 terrain/bench rebuilt for W23: no terrain above path (afterOver05=0)",
+      "ok": true,
+      "detail": "afterOver05 0 afterWorstOver -1.143 beforeOver05 3912 (terrain-high b5ae555d9cd7042d)"
+    },
+    {
+      "id": "S10 guide/collision/stairs coplanar (man18 top dev 0.018-0.030; collision+paving center 0.035)",
+      "ok": true,
+      "detail": "man18 top y=profile.y+0.018..0.03; collision/paving centre y=profile.y+0.035; collider above stair top by 0.005..0.017 m (<=1.7cm, collision owns foot; no z-fight)"
+    },
+    {
+      "id": "S11 no w16/man18arc/paving old network requests (e2e)",
+      "ok": true,
+      "detail": "e2e pass true"
+    }
+  ],
+  "counts": {
+    "records": 89,
+    "unique": 89,
+    "man18": 40,
+    "paving": 49,
+    "oldFiles": {
+      "man18arc": 17,
+      "fullVisualPaving": 66,
+      "w16Trims": 2
+    }
+  },
+  "coverage": {
+    "gaps": [
+      284.301902,
+      0.000305,
+      0.000308,
+      0.000488,
+      0.000205,
+      0.000326,
+      0.000458,
+      0.000357,
+      0.000128
+    ],
+    "maxGap": 284.3019019694059,
+    "overlays": [
+      {
+        "a": "full-038",
+        "b": "full-038",
+        "from": 7269.7,
+        "to": 7307.6,
+        "len": 37.86
+      },
+      {
+        "a": "full-057",
+        "b": "full-057",
+        "from": 8523.4,
+        "to": 8523.8,
+        "len": 0.37
+      }
+    ]
+  },
+  "terrain": {
+    "beforeOver05": 3912,
+    "afterOver05": 0,
+    "afterWorstOver": -1.143,
+    "terrainHighSha16": "b5ae555d9cd7042d"
+  },
+  "coplanarity": {
+    "man18CenterTopDev": {
+      "minM": 0.018,
+      "maxM": 0.03,
+      "meanM": 0.024
+    },
+    "collisionCenterDy": 0.035,
+    "pavingCenterDy": 0.035,
+    "colliderAboveStairTopM": [
+      0.0050000000000000044,
+      0.017000000000000005
+    ]
+  }
+}

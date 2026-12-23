@@ -1,0 +1,237 @@
+{
+  "generatedAt": "2026-12-19T15:50:14.272Z",
+  "base": "http://127.0.0.1:4180",
+  "stagedContentHash": "42aded411afd8f0d",
+  "wallReadyMs": 1069,
+  "servedWorld": 2,
+  "checks": [
+    {
+      "name": "full/staged world boot ready",
+      "pass": true,
+      "detail": {
+        "wallReadyMs": 1069,
+        "servedWorld": 1
+      }
+    },
+    {
+      "name": "served world is staged contentHash",
+      "pass": true,
+      "detail": "42aded411afd8f0d"
+    },
+    {
+      "name": "streamer v2 mode, full-000 loaded, no failures",
+      "pass": true,
+      "detail": {
+        "loaded": [
+          "full-000",
+          "full-001"
+        ],
+        "pending": [],
+        "failed": []
+      }
+    },
+    {
+      "name": "full-000 cell.loaded requiredLayers includes navigation",
+      "pass": true,
+      "detail": [
+        [
+          "collision",
+          "navigation"
+        ]
+      ]
+    },
+    {
+      "name": "navigation layer.ready events observed",
+      "pass": true,
+      "detail": [
+        "full-000",
+        "full-001"
+      ]
+    },
+    {
+      "name": "stats notes disclose B4 navigation gate",
+      "pass": true,
+      "detail": [
+        "B3: WorldStreamer v2 route runtime (default for all routes) — anchor-window prefetch, gate-first layer order, maxConcurrent=2, abort/retry/backoff, byte budgets.",
+        "B3/B4: route.streaming.requiredLayers = [\"collision\",\"navigation\"]; navigation is a required gate layer (nav-cell-v1 blocks, loader registered).",
+        "B4: navigation gate = verified nav-cell-v1 per-cell blocks (bytes/sha256 checked); cross-cell portal edges live in route.navigation.manifest (loadNavigationManifest).",
+        "B2: collision is instantiated from collider-proxy-v1 documents (one static Havok shape per proxy, filter masks applied); guide is navigation only."
+      ]
+    },
+    {
+      "name": "simulate crosses into full-001 with 0 falls and no stuck",
+      "pass": true,
+      "detail": {
+        "endS": 210.63,
+        "ticks": 5351,
+        "fall": 0
+      }
+    },
+    {
+      "name": "after walk: full-001 gate loaded via navigation; no failures",
+      "pass": true,
+      "detail": {
+        "loaded": [
+          "full-000",
+          "full-001",
+          "full-002"
+        ],
+        "failed": [],
+        "pending": [],
+        "navReadyCells": [
+          "full-000",
+          "full-001",
+          "full-002"
+        ],
+        "loadedEvents": [
+          "full-000",
+          "full-001",
+          "full-002"
+        ],
+        "counters": {
+          "attempts": 9,
+          "retries": 0,
+          "cancels": 0,
+          "evictions": 0,
+          "stalls": 0,
+          "dedupeHits": 2,
+          "budgetSkips": 0,
+          "preemptions": 0,
+          "acquires": 0,
+          "releases": 0,
+          "timeouts": 0,
+          "budgetOverruns": 0,
+          "listenerErrors": 0,
+          "staleDiscards": 0
+        }
+      }
+    },
+    {
+      "name": "0 console/page errors on staged full-route boot+walk",
+      "pass": true,
+      "detail": {
+        "console": [],
+        "page": []
+      }
+    }
+  ],
+  "boot": {
+    "loaded": [
+      "full-000",
+      "full-001"
+    ],
+    "events": [
+      {
+        "type": "layer.ready",
+        "cellId": "full-000",
+        "layer": "collision",
+        "at": 144
+      },
+      {
+        "type": "layer.ready",
+        "cellId": "full-000",
+        "layer": "navigation",
+        "at": 160
+      },
+      {
+        "type": "cell.loaded",
+        "cellId": "full-000",
+        "requiredLayers": [
+          "collision",
+          "navigation"
+        ],
+        "at": 160
+      },
+      {
+        "type": "layer.ready",
+        "cellId": "full-001",
+        "layer": "collision",
+        "at": 234.19999998807907
+      },
+      {
+        "type": "layer.ready",
+        "cellId": "full-001",
+        "layer": "navigation",
+        "at": 234.19999998807907
+      },
+      {
+        "type": "cell.loaded",
+        "cellId": "full-001",
+        "requiredLayers": [
+          "collision",
+          "navigation"
+        ],
+        "at": 234.19999998807907
+      }
+    ],
+    "counters": {
+      "attempts": 6,
+      "retries": 0,
+      "cancels": 0,
+      "evictions": 0,
+      "stalls": 0,
+      "dedupeHits": 2,
+      "budgetSkips": 0,
+      "preemptions": 0,
+      "acquires": 0,
+      "releases": 0,
+      "timeouts": 0,
+      "budgetOverruns": 0,
+      "listenerErrors": 0,
+      "staleDiscards": 0
+    },
+    "notes": [
+      "B3: WorldStreamer v2 route runtime (default for all routes) — anchor-window prefetch, gate-first layer order, maxConcurrent=2, abort/retry/backoff, byte budgets.",
+      "B3/B4: route.streaming.requiredLayers = [\"collision\",\"navigation\"]; navigation is a required gate layer (nav-cell-v1 blocks, loader registered).",
+      "B4: navigation gate = verified nav-cell-v1 per-cell blocks (bytes/sha256 checked); cross-cell portal edges live in route.navigation.manifest (loadNavigationManifest).",
+      "B2: collision is instantiated from collider-proxy-v1 documents (one static Havok shape per proxy, filter masks applied); guide is navigation only."
+    ]
+  },
+  "sim": {
+    "ok": true,
+    "reachedStopAt": true,
+    "endS": 210.63,
+    "simulatedTicks": 5351,
+    "fallRespawns": 0,
+    "stuck": false
+  },
+  "after": {
+    "loaded": [
+      "full-000",
+      "full-001",
+      "full-002"
+    ],
+    "failed": [],
+    "pending": [],
+    "navReadyCells": [
+      "full-000",
+      "full-001",
+      "full-002"
+    ],
+    "loadedEvents": [
+      "full-000",
+      "full-001",
+      "full-002"
+    ],
+    "counters": {
+      "attempts": 9,
+      "retries": 0,
+      "cancels": 0,
+      "evictions": 0,
+      "stalls": 0,
+      "dedupeHits": 2,
+      "budgetSkips": 0,
+      "preemptions": 0,
+      "acquires": 0,
+      "releases": 0,
+      "timeouts": 0,
+      "budgetOverruns": 0,
+      "listenerErrors": 0,
+      "staleDiscards": 0
+    }
+  },
+  "errors": {
+    "console": [],
+    "page": []
+  }
+}

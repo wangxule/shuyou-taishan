@@ -1,0 +1,102 @@
+{
+ "schemaVersion": "w45-static-inventory-1",
+ "snapshots": {
+  "start": "b96bf9bae2acf55e",
+  "prototypeBuild": "1bfe2e56f93e0734",
+  "afterW44": "d38126de356a2a8b"
+ },
+ "method": "GLB header walk (accessors/bufferViews) for all 89 full-route visual records and 26 landmark LOD0 GLBs; terrain counted from terrain-standard.json builders (main after zone holes + zones + benches + rims).",
+ "core": {
+  "routeVisual": {
+   "files": 89,
+   "records": 65,
+   "tris": 2220372,
+   "verts": 4187960,
+   "glbBytes": 211278856,
+   "externalTextureBytes": 186765576,
+   "note": "v4/corridor 40 files 201MB/2.01M tris + generated/full-visual-w33 6 files 4.59MB/63,864 tris + full-visual-w23 43 files 5.31MB/145,320 tris"
+  },
+  "landmarkLod0": {
+   "files": 26,
+   "tris": 1963697,
+   "verts": 3448646,
+   "bytes": 276438000,
+   "embeddedImageBytes": 150151261,
+   "bytesAfterW44": 276420608,
+   "note": "b96 bytes; after W43 guandimiao re-shift = 276,420,608 (same tris)"
+  },
+  "terrainStandard": {
+   "tris": 215402,
+   "verts": 151587,
+   "mainTris": 80732,
+   "zoneTris": 71536,
+   "benchTris": 57046,
+   "rimTris": 6088,
+   "sourceBytes": 1158898,
+   "note": "terrain-standard.json 879,700 + landscape.json 8,194 + satellite-1024.jpg 271,004"
+  },
+  "cityStreet": {
+   "files": 3,
+   "tris": 185870,
+   "verts": 372820,
+   "bytes": 22641740
+  },
+  "streetCMainline": {
+   "files": 3,
+   "tris": 67790,
+   "verts": 135990,
+   "bytes": 10815424
+  }
+ },
+ "coreTotals": {
+  "tris": 4653131,
+  "verts": 8271883,
+  "sourceBytes": 522332918,
+  "sourceBytesInclRouteTextures": 709098494
+ },
+ "excludedStaticCandidates": {
+  "ancientPinesStd": {
+   "placements": 15,
+   "tris": 132513,
+   "bytes": 6371644
+  },
+  "ancientPinesHigh": {
+   "tris": 780472,
+   "bytes": 17103640
+  },
+  "interiors": {
+   "files": 6,
+   "tris": 4698,
+   "bytes": 632440
+  },
+  "hlod": {
+   "cells": 66,
+   "tris": 49775,
+   "bytes": 6525640,
+   "note": "fallback massing only, not near-field static"
+  },
+  "roadsideVegetationEstimated": {
+   "instances": 7051,
+   "tris": 207680,
+   "note": "instanced per s-zone (8 zones); estimate from runtime per-kind tri counts × manifest kind counts"
+  }
+ },
+ "dynamicExcluded": [
+  "avatar (10.66MB glb)",
+  "NPC population (~120 visible instances at spawn, 9,480 tris)",
+  "livingTaishanFx (37 meshes, ~148 tris at spawn)",
+  "sceneryFx / weather / fog / clouds / birds",
+  "banners / cloth sims",
+  "UI / audio"
+ ],
+ "afterW44": {
+  "routeVisualTris": 2382936,
+  "routeVisualBytes": 215913184,
+  "shoulderTris": 162564,
+  "shoulderGlbBytes": 4634328,
+  "unionTris": 943166,
+  "unionProxies": 2818,
+  "unionBytes": 24181485,
+  "note": "W43/W44 landed after the prototype build; the merged prototype is pre-shoulder (world 1bfe2e56 intermediate). Adding shoulder GLBs to the merged core would give 4,815,695 tris / ~424.5MB."
+ }
+}

@@ -1,0 +1,648 @@
+{
+  "schemaVersion": "pano-gate-exit-connect-e2e-1",
+  "generatedAt": "2026-12-21T02:08:53.764Z",
+  "base": "http://127.0.0.1:4180",
+  "routeSha256": "3f2b63eb3613079ae7e28e130396124def50b98e3d8900f2a371fe147139ba87",
+  "checks": [
+    {
+      "id": "boot.ready",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "route.schema",
+      "ok": true,
+      "detail": "{\"entryCount\":5,\"courtyardCount\":1020,\"guideCount\":54}"
+    },
+    {
+      "id": "route.guideJoinMatchesLiveGuide",
+      "ok": true,
+      "detail": "max |baked-live| = 0.006 m"
+    },
+    {
+      "id": "route.noWorldDataChanges",
+      "ok": true,
+      "detail": "Collision-grounded courtyard waypoint route (not the old s<284 guide). No world/guide/collision data change."
+    },
+    {
+      "id": "start.atEntryVistaSpawn",
+      "ok": true,
+      "detail": "{\"x\":30.3,\"z\":240,\"s\":0}"
+    },
+    {
+      "id": "walk.continuousCompleted",
+      "ok": true,
+      "detail": "start s=0 → end s=330.76 at tick 16770"
+    },
+    {
+      "id": "walk.continuousTicksOver1700",
+      "ok": true,
+      "detail": "16770 ticks (one fixedTick loop, reset only at start)"
+    },
+    {
+      "id": "walk.grounded100pct",
+      "ok": true,
+      "detail": "16770/16770 grounded; ungrounded=0"
+    },
+    {
+      "id": "walk.noFallNoReset",
+      "ok": true,
+      "detail": "fallDelta=0 fallRespawns=0"
+    },
+    {
+      "id": "walk.notStuck",
+      "ok": true,
+      "detail": "maxStall=1 ticks; end.s=330.76"
+    },
+    {
+      "id": "walk.noTeleportJump",
+      "ok": true,
+      "detail": "max per-tick position step = 0.037 m (brisk 2.2 m/s ⇒ ~0.037 m/tick); no teleport"
+    },
+    {
+      "id": "walk.fromSpawnAllTheWay",
+      "ok": true,
+      "detail": "{\"x\":30.3,\"z\":240,\"s\":0} → {\"x\":29.9,\"y\":157.7,\"z\":-261.8,\"s\":330.76,\"grounded\":true,\"screen\":\"playing\",\"zone\":\"full\",\"cell\":\"full-001\"}"
+    },
+    {
+      "id": "walk.crossedGateSouthAndCentre",
+      "ok": true,
+      "detail": "{\"gateSouth\":965,\"gateCentre\":1264,\"inside\":1774}"
+    },
+    {
+      "id": "walk.crossedNorthExitToConnector",
+      "ok": true,
+      "detail": "{\"northExit\":14526,\"s284\":15487,\"full001\":15487}"
+    },
+    {
+      "id": "walk.noGuardRecoveries",
+      "ok": true,
+      "detail": "{\"edgeStops\":0,\"edgeBlockedTicks\":0,\"recoveries\":0}"
+    },
+    {
+      "id": "walk.reachedS330AsLastMilestone",
+      "ok": true,
+      "detail": "s330@16770 full001@15487"
+    },
+    {
+      "id": "walk.ySpan",
+      "ok": true,
+      "detail": "y 153.99..157.72"
+    },
+    {
+      "id": "walk.noApiErrors",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "id": "walk.noConsolePageErrors",
+      "ok": true,
+      "detail": "{\"console\":[],\"page\":[]}"
+    }
+  ],
+  "passed": 19,
+  "failed": 0,
+  "samples": {
+    "shots": [
+      "evidence/pano-polish-travel/shots/07-gate-exit-start-spawn.png",
+      "evidence/pano-polish-travel/shots/08-gate-exit-arrived-s330.png",
+      "evidence/pano-polish-travel/shots/09-gate-exit-courtyard-east-corridor.png",
+      "evidence/pano-polish-travel/shots/10-gate-exit-houzaimen-north-exit.png",
+      "evidence/pano-polish-travel/shots/11-gate-exit-connector-s284.png"
+    ],
+    "route": {
+      "sha256": "3f2b63eb3613079ae7e28e130396124def50b98e3d8900f2a371fe147139ba87",
+      "stats": {
+        "entryCount": 5,
+        "courtyardCount": 1020,
+        "guideCount": 54
+      },
+      "method": {
+        "gridStepM": 0.5,
+        "clearanceM": 0.78,
+        "floorStepMaxM": 0.3,
+        "clearanceDirections": 16,
+        "bounds": [
+          -40,
+          64,
+          -216,
+          200
+        ],
+        "start": [
+          21,
+          168
+        ],
+        "end": [
+          24.5,
+          -213
+        ],
+        "gridMs": 7343
+      }
+    },
+    "walk": {
+      "ok": true,
+      "ticks": 16770,
+      "wi": 1076,
+      "wps": 1079,
+      "groundedTicks": 16770,
+      "ungrounded": 0,
+      "fallRespawns": 0,
+      "fallDelta": 0,
+      "end": {
+        "x": 29.9,
+        "y": 157.7,
+        "z": -261.8,
+        "s": 330.76,
+        "grounded": true,
+        "screen": "playing",
+        "zone": "full",
+        "cell": "full-001"
+      },
+      "start": {
+        "x": 30.3,
+        "z": 240,
+        "s": 0
+      },
+      "ms": {
+        "gateSouth": 965,
+        "gateCentre": 1264,
+        "insideDaimiao": 1774,
+        "courtyardSample": 4202,
+        "northExit": 14526,
+        "s284": 15487,
+        "full001": 15487,
+        "s330": 16770
+      },
+      "maxStall": 1,
+      "maxStepM": 0.037,
+      "maxDeltaS": 2.91,
+      "minY": 153.99,
+      "maxY": 157.72,
+      "guard": {
+        "edgeStops": 0,
+        "edgeBlockedTicks": 0,
+        "recoveries": 0
+      },
+      "shotPoints": {
+        "courtyard": {
+          "x": 38.00000000553708,
+          "y": 154.09311451086,
+          "z": 102.82157731248324
+        },
+        "exit": {
+          "x": 24.49907508070575,
+          "y": 154.07000122070312,
+          "z": -212.03534867956014
+        }
+      }
+    },
+    "trail": [
+      [
+        300,
+        28.5,
+        154,
+        229.3,
+        0,
+        1
+      ],
+      [
+        600,
+        26.7,
+        154,
+        218.5,
+        0,
+        1
+      ],
+      [
+        900,
+        24.7,
+        154,
+        207.6,
+        0,
+        1
+      ],
+      [
+        1200,
+        24.4,
+        154,
+        196.7,
+        0,
+        2
+      ],
+      [
+        1500,
+        22.8,
+        154,
+        185.9,
+        0,
+        3
+      ],
+      [
+        1800,
+        21.2,
+        154.1,
+        175,
+        0,
+        4
+      ],
+      [
+        2100,
+        25.2,
+        154.1,
+        168,
+        0,
+        15
+      ],
+      [
+        2400,
+        36.2,
+        154.1,
+        168,
+        0,
+        37
+      ],
+      [
+        2700,
+        37,
+        154.1,
+        157.5,
+        0,
+        59
+      ],
+      [
+        3000,
+        37,
+        154.1,
+        146.5,
+        0,
+        81
+      ],
+      [
+        3300,
+        37,
+        154.1,
+        135.5,
+        0,
+        103
+      ],
+      [
+        3600,
+        37,
+        154.1,
+        124.5,
+        0,
+        125
+      ],
+      [
+        3900,
+        37,
+        154.1,
+        113.5,
+        0,
+        147
+      ],
+      [
+        4200,
+        38,
+        154.1,
+        102.9,
+        0,
+        171
+      ],
+      [
+        4500,
+        38,
+        154.1,
+        91.9,
+        0,
+        193
+      ],
+      [
+        4800,
+        38,
+        154.1,
+        80.9,
+        0,
+        215
+      ],
+      [
+        5100,
+        38,
+        154.1,
+        70,
+        0,
+        237
+      ],
+      [
+        5400,
+        38,
+        154.1,
+        59,
+        0,
+        259
+      ],
+      [
+        5700,
+        38,
+        154.1,
+        48,
+        0,
+        281
+      ],
+      [
+        6000,
+        38,
+        154.1,
+        37,
+        0,
+        303
+      ],
+      [
+        6300,
+        38,
+        154.1,
+        26,
+        0,
+        325
+      ],
+      [
+        6600,
+        36.6,
+        154.1,
+        15.3,
+        0,
+        349
+      ],
+      [
+        6900,
+        35.3,
+        154.1,
+        4.7,
+        0,
+        373
+      ],
+      [
+        7200,
+        34,
+        154.1,
+        -6,
+        1,
+        396
+      ],
+      [
+        7500,
+        32.5,
+        154.1,
+        -16.7,
+        11,
+        421
+      ],
+      [
+        7800,
+        31.3,
+        154.1,
+        -27.3,
+        22,
+        445
+      ],
+      [
+        8100,
+        30,
+        154.1,
+        -38,
+        35.6,
+        468
+      ],
+      [
+        8400,
+        28.5,
+        154.1,
+        -48.6,
+        44.6,
+        493
+      ],
+      [
+        8700,
+        27.1,
+        154.1,
+        -59.3,
+        56,
+        517
+      ],
+      [
+        9000,
+        26,
+        154.1,
+        -70,
+        66.2,
+        540
+      ],
+      [
+        9300,
+        24.5,
+        154.1,
+        -80.6,
+        77.6,
+        565
+      ],
+      [
+        9600,
+        23.2,
+        154.1,
+        -91.3,
+        87.8,
+        589
+      ],
+      [
+        9900,
+        22,
+        154.1,
+        -102,
+        99.1,
+        612
+      ],
+      [
+        10200,
+        20.5,
+        154.1,
+        -112.6,
+        109.3,
+        637
+      ],
+      [
+        10500,
+        14.1,
+        154.1,
+        -118.5,
+        114.3,
+        661
+      ],
+      [
+        10800,
+        13.1,
+        154.1,
+        -128.5,
+        116.3,
+        683
+      ],
+      [
+        11100,
+        10.4,
+        154.1,
+        -137,
+        117.3,
+        706
+      ],
+      [
+        11400,
+        -0.6,
+        154.1,
+        -137,
+        125.2,
+        728
+      ],
+      [
+        11700,
+        -11.5,
+        154.1,
+        -137.5,
+        163.6,
+        750
+      ],
+      [
+        12000,
+        -22.5,
+        154.1,
+        -137.5,
+        164.7,
+        772
+      ],
+      [
+        12300,
+        -24.5,
+        154.1,
+        -146.8,
+        173.8,
+        795
+      ],
+      [
+        12600,
+        -24.5,
+        154.1,
+        -157.8,
+        185.2,
+        817
+      ],
+      [
+        12900,
+        -24.5,
+        154.1,
+        -168.8,
+        196.5,
+        839
+      ],
+      [
+        13200,
+        -24.5,
+        154.1,
+        -179.8,
+        206.7,
+        861
+      ],
+      [
+        13500,
+        -24.5,
+        154.1,
+        -190.8,
+        218.1,
+        883
+      ],
+      [
+        13800,
+        -24.5,
+        154.1,
+        -201.8,
+        228.9,
+        905
+      ],
+      [
+        14100,
+        -14.9,
+        154.1,
+        -204.5,
+        237.8,
+        930
+      ],
+      [
+        14400,
+        -3.9,
+        154.1,
+        -204.5,
+        249.1,
+        952
+      ],
+      [
+        14700,
+        6.7,
+        154.1,
+        -206,
+        259.3,
+        976
+      ],
+      [
+        15000,
+        17.3,
+        154.1,
+        -207.4,
+        269.6,
+        1000
+      ],
+      [
+        15300,
+        24.5,
+        154.1,
+        -212,
+        278.6,
+        1023
+      ],
+      [
+        15600,
+        31.2,
+        156.4,
+        -219.6,
+        287.7,
+        1034
+      ],
+      [
+        15900,
+        32.3,
+        157.3,
+        -230,
+        298.7,
+        1045
+      ],
+      [
+        16200,
+        31.5,
+        157.4,
+        -241,
+        309.7,
+        1056
+      ],
+      [
+        16500,
+        30.7,
+        157.6,
+        -251.9,
+        320.8,
+        1067
+      ]
+    ],
+    "guideSArtifact": {
+      "maxDeltaS": 2.91,
+      "note": "guide.nearest(s) jumps where the old courtyard guide passes close to itself; position is continuous (maxStepM above)"
+    }
+  },
+  "consoleErrors": [],
+  "pageErrors": []
+}

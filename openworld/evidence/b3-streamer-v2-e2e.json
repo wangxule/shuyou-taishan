@@ -1,0 +1,642 @@
+{
+  "generatedAt": "2026-12-22T11:25:39.538Z",
+  "base": "http://127.0.0.1:4195",
+  "worldContentHash": "4997064cd74b8e0d",
+  "checks": [
+    {
+      "name": "street/boot ready",
+      "pass": true,
+      "detail": {
+        "wallReadyMs": 988
+      }
+    },
+    {
+      "name": "street/v2 mode + no errors at boot",
+      "pass": true,
+      "detail": {
+        "loaded": [
+          "street-a",
+          "street-b"
+        ],
+        "visual": [
+          "street-a",
+          "street-b"
+        ]
+      }
+    },
+    {
+      "name": "street/maxConcurrent <= 2 observed",
+      "pass": true,
+      "detail": {
+        "maxActive": 2
+      }
+    },
+    {
+      "name": "street/gate-first event order (cell.loaded before first visual start)",
+      "pass": true,
+      "detail": {
+        "loadedIdx": [
+          [
+            "street-a",
+            10
+          ],
+          [
+            "street-b",
+            15
+          ]
+        ],
+        "visualCells": [
+          "street-a",
+          "street-b"
+        ]
+      }
+    },
+    {
+      "name": "street/simulate(3) ok",
+      "pass": true,
+      "detail": {
+        "endS": 1660.6,
+        "ticks": 180
+      }
+    },
+    {
+      "name": "street/walk to end ok (0 falls)",
+      "pass": true,
+      "detail": {
+        "startS": 1660.6,
+        "endS": 1896.6,
+        "ticks": 6039
+      }
+    },
+    {
+      "name": "street/after walk: street-c gate loaded, no failures, 0 retries",
+      "pass": true,
+      "detail": {
+        "loaded": [
+          "street-a",
+          "street-b",
+          "street-c",
+          "w37-hongmen-tea"
+        ],
+        "visual": [
+          "street-a",
+          "street-b"
+        ],
+        "pending": [
+          "street-c"
+        ],
+        "loadedBytes": 11516122,
+        "counters": {
+          "attempts": 22,
+          "retries": 0,
+          "cancels": 5,
+          "evictions": 0,
+          "stalls": 0,
+          "dedupeHits": 6,
+          "budgetSkips": 0,
+          "preemptions": 1,
+          "acquires": 1,
+          "releases": 1,
+          "timeouts": 0,
+          "budgetOverruns": 0,
+          "listenerErrors": 0,
+          "staleDiscards": 0
+        },
+        "failed": [],
+        "evicted": []
+      }
+    },
+    {
+      "name": "street/reset eventually evicts old street-c (teleport hold + grace)",
+      "pass": true,
+      "detail": {
+        "s": 1654.6,
+        "loaded": [
+          "street-a",
+          "street-b"
+        ],
+        "visual": [
+          "street-a",
+          "street-b"
+        ],
+        "loadedBytes": 11407542,
+        "evicted": [
+          "street-a:behind",
+          "street-b:behind",
+          "w37-hongmen-tea:behind",
+          "street-c:teleport"
+        ]
+      }
+    },
+    {
+      "name": "street/walk after reset ok",
+      "pass": true,
+      "detail": {
+        "ticks": 6220,
+        "endS": 1896.6
+      }
+    },
+    {
+      "name": "street/0 console+page errors (normal path)",
+      "pass": true,
+      "detail": {
+        "console": [],
+        "page": []
+      }
+    },
+    {
+      "name": "stairs/boot ready",
+      "pass": true,
+      "detail": {
+        "wallReadyMs": 987
+      }
+    },
+    {
+      "name": "stairs/simulate(3) + walk 8340 ok (0 falls)",
+      "pass": true,
+      "detail": {
+        "ticks": 2433,
+        "endS": 8340.43
+      }
+    },
+    {
+      "name": "stairs/v2 state sane after walk",
+      "pass": true,
+      "detail": {
+        "loaded": [
+          "stairs-00",
+          "stairs-01"
+        ],
+        "visual": [
+          "stairs-00",
+          "stairs-01"
+        ],
+        "pending": [
+          "stairs-01",
+          "stairs-02"
+        ],
+        "loadedBytes": 7346470,
+        "counters": {
+          "attempts": 13,
+          "retries": 0,
+          "cancels": 0,
+          "evictions": 0,
+          "stalls": 0,
+          "dedupeHits": 3,
+          "budgetSkips": 0,
+          "preemptions": 0,
+          "acquires": 0,
+          "releases": 0,
+          "timeouts": 0,
+          "budgetOverruns": 0,
+          "listenerErrors": 0,
+          "staleDiscards": 0
+        },
+        "failed": []
+      }
+    },
+    {
+      "name": "stairs/0 console+page errors (normal path)",
+      "pass": true,
+      "detail": {
+        "console": [],
+        "page": []
+      }
+    },
+    {
+      "name": "failure/boot ready despite street-b collision 500",
+      "pass": true,
+      "detail": {
+        "blocked": 1
+      }
+    },
+    {
+      "name": "failure/street-b collision failed after exactly 3 attempts (no 60Hz retry storm)",
+      "pass": true,
+      "detail": {
+        "hit": {
+          "cellId": "street-b",
+          "layer": "collision",
+          "code": "loader",
+          "attempts": 3
+        },
+        "blocked": 3,
+        "counters": {
+          "attempts": 8,
+          "retries": 2,
+          "cancels": 2,
+          "evictions": 0,
+          "stalls": 0,
+          "dedupeHits": 3,
+          "budgetSkips": 0,
+          "preemptions": 0,
+          "acquires": 0,
+          "releases": 0,
+          "timeouts": 0,
+          "budgetOverruns": 0,
+          "listenerErrors": 0,
+          "staleDiscards": 0
+        }
+      }
+    },
+    {
+      "name": "failure/terminal cell.failed emitted + retry backoff observed",
+      "pass": true,
+      "detail": [
+        {
+          "type": "layer.failed",
+          "cellId": "street-b",
+          "layer": "collision",
+          "attempt": 1,
+          "code": "loader",
+          "terminal": false
+        },
+        {
+          "type": "layer.failed",
+          "cellId": "street-b",
+          "layer": "collision",
+          "attempt": 2,
+          "code": "loader",
+          "terminal": false
+        },
+        {
+          "type": "layer.failed",
+          "cellId": "street-b",
+          "layer": "collision",
+          "attempt": 3,
+          "code": "loader",
+          "terminal": true
+        },
+        {
+          "type": "cell.failed",
+          "cellId": "street-b",
+          "layer": "collision",
+          "attempts": 3,
+          "code": "loader"
+        }
+      ]
+    },
+    {
+      "name": "failure/simulate rejects at the gate and freezes without fallRespawn",
+      "pass": true,
+      "detail": {
+        "frozen": {
+          "threw": true,
+          "message": "HTTP 500 fetching collision document ./data/spatial/union/street-b.collider-proxy.json",
+          "name": "StreamError"
+        },
+        "state": {
+          "s": 1733.6,
+          "fallRespawns": 0,
+          "loaded": [
+            "street-a"
+          ],
+          "failed": [
+            {
+              "cellId": "street-b",
+              "layer": "collision",
+              "code": "loader",
+              "attempts": 3
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "failure/retryStreaming clears failure and loads street-b",
+      "pass": true,
+      "detail": {
+        "loaded": [
+          "street-a",
+          "street-b"
+        ],
+        "failed": [],
+        "visualLoaded": []
+      }
+    },
+    {
+      "name": "failure/simulate resumes after retry and reaches the end",
+      "pass": true,
+      "detail": {
+        "ok": true,
+        "reached": true,
+        "endS": 1896.6,
+        "ticks": 4062,
+        "fall": 0
+      }
+    },
+    {
+      "name": "failure/0 page errors",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "realtime/boot ready",
+      "pass": true
+    },
+    {
+      "name": "realtime/keyboard pointer lock + crossed the street-c boundary",
+      "pass": true,
+      "detail": {
+        "locked": true,
+        "s": 1790.6
+      }
+    },
+    {
+      "name": "realtime/street-c gate loaded BEFORE its boundary (prefetch lead > 40 m)",
+      "pass": true,
+      "detail": {
+        "firstC": {
+          "t": 5203,
+          "s": 1761.6
+        },
+        "leadM": 84.55
+      }
+    },
+    {
+      "name": "realtime/street-c visual ready while walking, no fallRespawn, old street-a evicted",
+      "pass": true,
+      "detail": {
+        "after": {
+          "s": 1790.6,
+          "loaded": [
+            "street-b",
+            "street-c"
+          ],
+          "visual": [
+            "street-b",
+            "street-c"
+          ],
+          "fall": 0,
+          "evicted": [
+            "street-a:teleport"
+          ],
+          "loadedEvents": [
+            "cell.loaded:street-a",
+            "cell.loaded:street-b",
+            "cell.visualReady:street-a",
+            "cell.visualReady:street-b",
+            "cell.loaded:street-c",
+            "cell.visualReady:street-c"
+          ],
+          "counters": {
+            "attempts": 17,
+            "retries": 0,
+            "cancels": 0,
+            "evictions": 1,
+            "stalls": 0,
+            "dedupeHits": 3,
+            "budgetSkips": 0,
+            "preemptions": 0,
+            "acquires": 0,
+            "releases": 0,
+            "timeouts": 0,
+            "budgetOverruns": 0,
+            "listenerErrors": 0,
+            "staleDiscards": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "realtime/0 console+page errors",
+      "pass": true,
+      "detail": {
+        "console": [],
+        "page": []
+      }
+    }
+  ],
+  "street": {
+    "wallReadyMs": 988,
+    "maxActive": 2,
+    "short": {
+      "ok": true,
+      "endS": 1660.6,
+      "ticks": 180
+    },
+    "walk": {
+      "ok": true,
+      "startS": 1660.6,
+      "endS": 1896.6,
+      "ticks": 6039,
+      "fallRespawns": 0
+    },
+    "afterWalk": {
+      "loaded": [
+        "street-a",
+        "street-b",
+        "street-c",
+        "w37-hongmen-tea"
+      ],
+      "visual": [
+        "street-a",
+        "street-b"
+      ],
+      "pending": [
+        "street-c"
+      ],
+      "loadedBytes": 11516122,
+      "counters": {
+        "attempts": 22,
+        "retries": 0,
+        "cancels": 5,
+        "evictions": 0,
+        "stalls": 0,
+        "dedupeHits": 6,
+        "budgetSkips": 0,
+        "preemptions": 1,
+        "acquires": 1,
+        "releases": 1,
+        "timeouts": 0,
+        "budgetOverruns": 0,
+        "listenerErrors": 0,
+        "staleDiscards": 0
+      },
+      "failed": [],
+      "evicted": []
+    },
+    "reset": {
+      "evictedC": true,
+      "snap": {
+        "s": 1654.6,
+        "loaded": [
+          "street-a",
+          "street-b"
+        ],
+        "visual": [
+          "street-a",
+          "street-b"
+        ],
+        "loadedBytes": 11407542,
+        "evicted": [
+          "street-a:behind",
+          "street-b:behind",
+          "w37-hongmen-tea:behind",
+          "street-c:teleport"
+        ]
+      },
+      "walk2": {
+        "ok": true,
+        "ticks": 6220,
+        "endS": 1896.6
+      }
+    },
+    "errors": {
+      "console": [],
+      "page": []
+    }
+  },
+  "stairs": {
+    "wallReadyMs": 987,
+    "short": {
+      "ok": true,
+      "endS": 8258.21
+    },
+    "walk": {
+      "ok": true,
+      "startS": 8258.77,
+      "endS": 8340.43,
+      "ticks": 2433,
+      "fallRespawns": 0
+    },
+    "afterWalk": {
+      "loaded": [
+        "stairs-00",
+        "stairs-01"
+      ],
+      "visual": [
+        "stairs-00",
+        "stairs-01"
+      ],
+      "pending": [
+        "stairs-01",
+        "stairs-02"
+      ],
+      "loadedBytes": 7346470,
+      "counters": {
+        "attempts": 13,
+        "retries": 0,
+        "cancels": 0,
+        "evictions": 0,
+        "stalls": 0,
+        "dedupeHits": 3,
+        "budgetSkips": 0,
+        "preemptions": 0,
+        "acquires": 0,
+        "releases": 0,
+        "timeouts": 0,
+        "budgetOverruns": 0,
+        "listenerErrors": 0,
+        "staleDiscards": 0
+      },
+      "failed": []
+    },
+    "errors": {
+      "console": [],
+      "page": []
+    }
+  },
+  "failure": {
+    "blocked": 3,
+    "hit": {
+      "cellId": "street-b",
+      "layer": "collision",
+      "code": "loader",
+      "attempts": 3
+    },
+    "frozen": {
+      "threw": true,
+      "message": "HTTP 500 fetching collision document ./data/spatial/union/street-b.collider-proxy.json",
+      "name": "StreamError"
+    },
+    "frozenState": {
+      "s": 1733.6,
+      "fallRespawns": 0,
+      "loaded": [
+        "street-a"
+      ],
+      "failed": [
+        {
+          "cellId": "street-b",
+          "layer": "collision",
+          "code": "loader",
+          "attempts": 3
+        }
+      ]
+    },
+    "retried": true,
+    "recoveredSnap": {
+      "loaded": [
+        "street-a",
+        "street-b"
+      ],
+      "failed": [],
+      "visualLoaded": []
+    },
+    "resumed": {
+      "ok": true,
+      "reached": true,
+      "endS": 1896.6,
+      "ticks": 4062,
+      "fall": 0
+    },
+    "pageErrors": []
+  },
+  "realtime": {
+    "locked": true,
+    "samples": 170,
+    "firstC": {
+      "t": 5203,
+      "s": 1761.6
+    },
+    "leadM": 84.55,
+    "after": {
+      "s": 1790.6,
+      "loaded": [
+        "street-b",
+        "street-c"
+      ],
+      "visual": [
+        "street-b",
+        "street-c"
+      ],
+      "fall": 0,
+      "evicted": [
+        "street-a:teleport"
+      ],
+      "loadedEvents": [
+        "cell.loaded:street-a",
+        "cell.loaded:street-b",
+        "cell.visualReady:street-a",
+        "cell.visualReady:street-b",
+        "cell.loaded:street-c",
+        "cell.visualReady:street-c"
+      ],
+      "counters": {
+        "attempts": 17,
+        "retries": 0,
+        "cancels": 0,
+        "evictions": 1,
+        "stalls": 0,
+        "dedupeHits": 3,
+        "budgetSkips": 0,
+        "preemptions": 0,
+        "acquires": 0,
+        "releases": 0,
+        "timeouts": 0,
+        "budgetOverruns": 0,
+        "listenerErrors": 0,
+        "staleDiscards": 0
+      }
+    },
+    "boundaryS": 1846.15,
+    "errors": {
+      "console": [],
+      "page": []
+    }
+  },
+  "passed": 26,
+  "failed": 0,
+  "ok": true
+}

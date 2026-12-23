@@ -1,0 +1,434 @@
+{
+ "schemaVersion": "b1-g2-radius-1",
+ "task": "task-25",
+ "author": "b1-g2-radius",
+ "generatedAt": "2026-12-19T10:42:47.280Z",
+ "status": "ATTEMPT LANDED — g2.minTurnRadius still FAIL at 1 m resample; waiver requested (unsigned); B1 gate unchanged 10 PASS / 5 FAIL / 13 NOT_DONE / 1 advisory (18 blockers)",
+ "snapshot": {
+  "baseline": {
+   "key": "S3",
+   "fullProfileSha256": "8bf1613c7a7286c0cabbf1d0a819bcd1021eda629ced7d96128fab63ec3d41e0",
+   "worldContentHash": "53e67fd5acc0c8bf",
+   "sMax": 8857.009334686632,
+   "rows": 13042
+  },
+  "after": {
+   "key": "S4",
+   "fullProfileSha256": "4e013c96c7c8668b518e7b4f55b1d2116587d8eaa3a62770abbf1ad302797896",
+   "fullProfileBytes": 1925013,
+   "worldV2Sha256": "b1188e556559d499e4bda668264ece725c3cb8f21f51de990b824ea844214d2c",
+   "worldContentHash": "a61a04952840217d",
+   "sMax": 8821.601574565528,
+   "rows": 13042,
+   "decisionsSha256": "dbc7022259bb4bce3dcf8a8d90d243c47c7aed2acbbe6b0e237ddbca0bf5ed64",
+   "decisionsBytes": 67476
+  }
+ },
+ "metrics": {
+  "baseline": {
+   "minR": 1.259,
+   "minAt": 7362,
+   "minDeg": 44.8,
+   "maxDeg": 44.8,
+   "samples": 8858,
+   "sMax": 8857.009334686632,
+   "over30": 22,
+   "totalOff": 170,
+   "clusterCount": 75
+  },
+  "after": {
+   "minR": 1.609,
+   "minAt": 93,
+   "minDeg": 35.36,
+   "maxDeg": 35.36,
+   "samples": 8822,
+   "sMax": 8821.601574565528,
+   "over30": 14,
+   "totalOff": 109,
+   "clusterCount": 53
+  },
+  "delta": {
+   "minR": "1.259 -> 1.609",
+   "minAt": "7362 -> 93",
+   "resampledOver30": "22 -> 14",
+   "maxResampledStepDeg": "44.8 -> 35.36",
+   "totalOff": "170 -> 109 (-61, -35.9%)",
+   "clusters": "75 -> 53 (-22)",
+   "sMax": "8857.009 -> 8821.602 (-35.408)",
+   "stairOffenders": "13 -> 6",
+   "stairClusters": "3 -> 3"
+  }
+ },
+ "changes": {
+  "fullCurvesAdded": [
+   {
+    "id": "b1-g2-radius-01",
+    "fromS": 9850.1,
+    "toS": 9873.1,
+    "pull": 3,
+    "numOffBefore": 170,
+    "numOffAfter": 165,
+    "devM": 3.41,
+    "targetS0": 8560,
+    "targetMinR": 1.31
+   },
+   {
+    "id": "b1-g2-radius-02",
+    "fromS": 1873,
+    "toS": 1914.8,
+    "pull": 6,
+    "numOffBefore": 165,
+    "numOffAfter": 138,
+    "devM": 4.29,
+    "targetS0": 1867,
+    "targetMinR": 1.32
+   },
+   {
+    "id": "b1-g2-radius-03",
+    "fromS": 9887.1,
+    "toS": 9901.1,
+    "pull": 4,
+    "numOffBefore": 138,
+    "numOffAfter": 132,
+    "devM": 0.61,
+    "targetS0": 8578,
+    "targetMinR": 1.21
+   },
+   {
+    "id": "b1-g2-radius-04",
+    "fromS": 7281,
+    "toS": 7325,
+    "pull": 4,
+    "numOffBefore": 132,
+    "numOffAfter": 127,
+    "devM": 1.62,
+    "targetS0": 6430,
+    "targetMinR": 1.44
+   },
+   {
+    "id": "b1-g2-radius-05",
+    "fromS": 6547,
+    "toS": 6570,
+    "pull": 2,
+    "numOffBefore": 127,
+    "numOffAfter": 126,
+    "devM": 3.44,
+    "targetS0": 5727,
+    "targetMinR": 1.45
+   },
+   {
+    "id": "b1-g2-radius-06",
+    "fromS": 7004,
+    "toS": 7019,
+    "pull": 3,
+    "numOffBefore": 126,
+    "numOffAfter": 125,
+    "devM": 1.23,
+    "targetS0": 6146,
+    "targetMinR": 1.51
+   },
+   {
+    "id": "b1-g2-radius-07",
+    "fromS": 9012.1,
+    "toS": 9025.1,
+    "pull": 2,
+    "numOffBefore": 125,
+    "numOffAfter": 121,
+    "devM": 1.49,
+    "targetS0": 7960,
+    "targetMinR": 1.52
+   },
+   {
+    "id": "b1-g2-radius-08",
+    "fromS": 5584,
+    "toS": 5630,
+    "pull": 5,
+    "numOffBefore": 121,
+    "numOffAfter": 116,
+    "devM": 8.49,
+    "targetS0": 4900,
+    "targetMinR": 1.53
+   },
+   {
+    "id": "b1-g2-radius-09",
+    "fromS": 6443,
+    "toS": 6487,
+    "pull": 2,
+    "numOffBefore": 116,
+    "numOffAfter": 110,
+    "devM": 3.53,
+    "targetS0": 5621,
+    "targetMinR": 1.53
+   }
+  ],
+  "fullStairSmoothsAdded": [
+   {
+    "id": "b1-8356-stairs-centerline-smooth-wide",
+    "fromS": 8335,
+    "toS": 8375,
+    "lambda": 0.5,
+    "iterations": 40,
+    "note": "replaces nothing; applied after b1-8356-stairs-centerline-smooth, x/z only, stair rows kept"
+   }
+  ],
+  "scriptsTouched": [
+   "scripts/update-route-stations.mjs (exclude active fullStairSmooth source-s windows from the outside-reference geometry check; task-25)",
+   "scripts/audit-g2-corners.mjs (S4 golden registration only)"
+  ],
+  "decisionsCounts": {
+   "fullCurves": 63,
+   "fullStairSmooths": 2
+  }
+ },
+ "verification": {
+  "afterBypass": {
+   "flaggedPoints": 0,
+   "zones": 0,
+   "note": "0 flagged / 0 zones"
+  },
+  "probe": {
+   "forward": {
+    "ticks": 241150,
+    "endS": 8821.5,
+    "reachedStopAt": true,
+    "stuck": false,
+    "fallRespawns": 0
+   },
+   "reverse": {
+    "ticks": 228916,
+    "endS": 0,
+    "reachedStopAt": true,
+    "stuck": false,
+    "fallRespawns": 0
+   },
+   "consoleErrors": 0,
+   "pageErrors": 0,
+   "bindingStable": true
+  },
+  "stairs": {
+   "verdict": "PASS",
+   "checks": "7/7"
+  },
+  "validation": {
+   "errors": 0,
+   "warnings": 320
+  },
+  "g2corners": {
+   "overThreshold": 0,
+   "maxStepDeg": 29.59,
+   "threshold": 30,
+   "golden": "S4"
+  },
+  "gate": {
+   "pass": 10,
+   "fail": 5,
+   "notDone": 13,
+   "advisory": 1,
+   "blockers": 18,
+   "g2minTurnRadius": "FAIL",
+   "g2stepAngle": "PASS"
+  }
+ },
+ "residual": {
+  "minR": 1.609,
+  "minAt": 93,
+  "totalOff": 109,
+  "clusters": 53,
+  "resampledOver30": 14,
+  "top15": [
+   {
+    "s0": 92,
+    "s1": 94,
+    "n": 3,
+    "minR": 1.609,
+    "minR_s": 93,
+    "minAngle": 35.36,
+    "wins": [
+     "fullCurve:b1-g2-fillet-t2-f11-c02"
+    ]
+   },
+   {
+    "s0": 5982,
+    "s1": 5991,
+    "n": 4,
+    "minR": 1.686,
+    "minR_s": 5982,
+    "minAngle": 33.87,
+    "wins": [
+     "fullCurve:b1-g2-fillet-t2-f22-c19"
+    ]
+   },
+   {
+    "s0": 29,
+    "s1": 41,
+    "n": 6,
+    "minR": 1.693,
+    "minR_s": 40,
+    "minAngle": 33.81,
+    "wins": [
+     "fullCurve:b1-g2-fillet-t2-f10-c01"
+    ]
+   },
+   {
+    "s0": 8019,
+    "s1": 8028,
+    "n": 3,
+    "minR": 1.707,
+    "minR_s": 8020,
+    "minAngle": 33.5,
+    "wins": [
+     "fullCurve:b1-g2-fillet-t1-f05-c28-9095"
+    ]
+   },
+   {
+    "s0": 5676,
+    "s1": 5685,
+    "n": 2,
+    "minR": 1.716,
+    "minR_s": 5685,
+    "minAngle": 33.77,
+    "wins": []
+   },
+   {
+    "s0": 8296,
+    "s1": 8309,
+    "n": 4,
+    "minR": 1.732,
+    "minR_s": 8309,
+    "minAngle": 32.84,
+    "wins": [
+     "fullCurve:b1-g2-fillet-t2-f28-c29"
+    ]
+   },
+   {
+    "s0": 129,
+    "s1": 131,
+    "n": 3,
+    "minR": 1.759,
+    "minR_s": 130,
+    "minAngle": 32.43,
+    "wins": [
+     "fullCurve:b1-g2-fillet-t2-f12-c03"
+    ]
+   },
+   {
+    "s0": 6173,
+    "s1": 6174,
+    "n": 2,
+    "minR": 1.764,
+    "minR_s": 6174,
+    "minAngle": 31.94,
+    "wins": []
+   },
+   {
+    "s0": 7260,
+    "s1": 7266,
+    "n": 2,
+    "minR": 1.786,
+    "minR_s": 7260,
+    "minAngle": 32.37,
+    "wins": []
+   },
+   {
+    "s0": 8376,
+    "s1": 8377,
+    "n": 2,
+    "minR": 1.801,
+    "minR_s": 8377,
+    "minAngle": 31.99,
+    "wins": [
+     "fullCurve:b1-g2-fillet-t1-f06-c30-9582"
+    ]
+   },
+   {
+    "s0": 5948,
+    "s1": 5954,
+    "n": 2,
+    "minR": 1.83,
+    "minR_s": 5948,
+    "minAngle": 31.51,
+    "wins": [
+     "fullCurve:b1-g2-fillet-t2-f21-c18"
+    ]
+   },
+   {
+    "s0": 5766,
+    "s1": 5767,
+    "n": 2,
+    "minR": 1.861,
+    "minR_s": 5766,
+    "minAngle": 30.78,
+    "wins": [
+     "fullCurve:b1-g2-fillet-t2-f19-c16"
+    ]
+   },
+   {
+    "s0": 5879,
+    "s1": 5881,
+    "n": 3,
+    "minR": 1.867,
+    "minR_s": 5880,
+    "minAngle": 30.42,
+    "wins": [
+     "fullCurve:b1-g2-fillet-t2-f20-c17"
+    ]
+   },
+   {
+    "s0": 8439,
+    "s1": 8440,
+    "n": 2,
+    "minR": 1.955,
+    "minR_s": 8440,
+    "minAngle": 29.32,
+    "wins": [
+     "fullCurve:b1-g2-fillet-t1-f07-c31-9758"
+    ]
+   },
+   {
+    "s0": 7866,
+    "s1": 7883,
+    "n": 5,
+    "minR": 1.969,
+    "minR_s": 7883,
+    "minAngle": 29.04,
+    "wins": [
+     "fullStairBypass:b1-8871-stairs-requantize",
+     "fullCurve:b1-g2-fillet-t2-f26-c26"
+    ]
+   }
+  ],
+  "stairClusters": [
+   {
+    "s0": 7260,
+    "s1": 7266,
+    "n": 2,
+    "minR": 1.786
+   },
+   {
+    "s0": 7409,
+    "s1": 7421,
+    "n": 3,
+    "minR": 2.618
+   },
+   {
+    "s0": 7546,
+    "s1": 7546,
+    "n": 1,
+    "minR": 3.366
+   }
+  ],
+  "byWindow": {
+   "fullCurve": 22,
+   "raw": 29,
+   "fullStairBypass+fullCurve": 1,
+   "fullBypass+fullCurve": 1
+  }
+ },
+ "noSolutionEvidence": [
+  "stair-zone top offender 7362 (1.259 m) cannot be fullCurve-filleted without losing stairs QA (b1-8356-stairs-corner-fillet superseded: 34 stair rows -> 10 ramp rows); stair-preserving Laplacian sweep (windows 8335-8375..8300-8410, iters 40-300, lambda 0.5-1.0) converges to local minR 3.58 m < 4 m; after S4 6 offenders / 3 stair clusters remain (min 1.786 @7260)",
+  "T4 wide fillets (3.1-4.28 m displacement) reach only local minR 3.45 / 3.78 / 2.16 m",
+  "4 m min radius on 1 m resample is equivalent to ~14.4 deg per step (1/(2 sin(d/2))): far stricter than the 30 deg stepAngle threshold; raw has 239 >30 deg corners (max 179.43 deg)",
+  "greedy numOff trajectory 170->165->138->132->127->126->125->121->116->110 (9 fillets, in-memory) then 105 after stair smooth; build S4 = 109; 53 clusters remain; each search step only clears 1-5 offenders locally",
+  "to zero would need >=50 more fillets/wide re-alignments; several would need >4 m displacement; route-level re-alignment out of scope (after-bypass/walk/stairs risk)"
+ ]
+}

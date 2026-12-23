@@ -1,0 +1,193 @@
+{
+  "schemaVersion": "b1-station-reroute-1",
+  "generatedAt": "2026-12-19T11:40:59.049Z",
+  "task": "task-27",
+  "author": "b1-station-reroute",
+  "title": "B1 G5 station reroute (S5): 5 fullDetours reconnect the 7 low stations to the guide",
+  "snapshot": {
+    "fullProfileSha256": "f3e1fc83b92845dafc95ae1890eba3ed6653f28f9a4a190a7c91e58f197349ee",
+    "fullProfileBytes": 1921500,
+    "rows": 13042,
+    "sMax": 9869.632718558894,
+    "worldV2Sha256": "2393c8ce16f9b25a31ac391bb30a9064f4943b8b591e667ef74d6d90b772e49f",
+    "worldContentHash": "17314c5a85530fc0",
+    "worldGeneratedAt": "2026-12-19T11:37:08.438Z"
+  },
+  "decisions": [
+    "b1-station-detour-jingshiyu-3386-4190",
+    "b1-station-detour-wangrensong-chaoyangdong-7488-7734",
+    "b1-station-detour-tianjie-9093-9378",
+    "b1-station-detour-bixiaci-9577-9721",
+    "b1-station-detour-wuyueduzun-yuhuangding-9931-10240"
+  ],
+  "stationOffsetsBeforeAfter": {
+    "jingshiyu": [
+      200.26,
+      0.01
+    ],
+    "chaoyangdong": [
+      61.46,
+      7.78
+    ],
+    "yuhuangding": [
+      82.14,
+      0.02
+    ],
+    "tianjie": [
+      58.91,
+      1.26
+    ],
+    "wangrensong": [
+      41.7,
+      3.8
+    ],
+    "wuyueduzun": [
+      39.23,
+      2.04
+    ],
+    "bixiaci": [
+      25.09,
+      0.36
+    ]
+  },
+  "checks": {
+    "afterBypass": {
+      "flagged": 0,
+      "zones": 0
+    },
+    "walk": {
+      "forward": {
+        "startS": 1,
+        "endS": 9869.53,
+        "ticks": 266618,
+        "reached": true,
+        "stuck": false,
+        "falls": 0
+      },
+      "reverse": {
+        "startS": 9869.53,
+        "endS": 0,
+        "ticks": 256160,
+        "reached": true,
+        "stuck": false,
+        "falls": 0
+      },
+      "repeatIdentical": true
+    },
+    "stairsQa": "PASS 1633/1633",
+    "arcLength": {
+      "sMax": 9869.632718558894,
+      "maxAbsDeltaSMinusHorizontal": 9.094947017729282e-13,
+      "gapViolations": 0,
+      "collisionRowsChecked": 11663
+    },
+    "g2": {
+      "stepAngleDeg": 29.59,
+      "stepsOver30": 0,
+      "maxSlopeDeg": 36.49,
+      "minTurnRadiusM": 1.61,
+      "minTurnRadiusAtArcS": 93,
+      "minTurnRadiusThresholdM": 1.5
+    },
+    "gate": {
+      "total": 29,
+      "pass": 20,
+      "fail": 0,
+      "notDone": 9,
+      "advisory": 0,
+      "blocking": 28,
+      "blockingPass": 19,
+      "blockers": 9,
+      "core": {
+        "total": 13,
+        "pass": 13,
+        "fail": 0,
+        "notDone": 0,
+        "advisory": 0
+      },
+      "extended": {
+        "total": 16,
+        "pass": 7,
+        "fail": 0,
+        "notDone": 9,
+        "advisory": 0
+      },
+      "byGate": {
+        "G7": {
+          "total": 3,
+          "pass": 3,
+          "fail": 0,
+          "notDone": 0,
+          "advisory": 0
+        },
+        "G3": {
+          "total": 4,
+          "pass": 2,
+          "fail": 0,
+          "notDone": 2,
+          "advisory": 0
+        },
+        "G6": {
+          "total": 7,
+          "pass": 4,
+          "fail": 0,
+          "notDone": 3,
+          "advisory": 0
+        },
+        "G2": {
+          "total": 7,
+          "pass": 6,
+          "fail": 0,
+          "notDone": 1,
+          "advisory": 0
+        },
+        "G5": {
+          "total": 5,
+          "pass": 4,
+          "fail": 0,
+          "notDone": 1,
+          "advisory": 0
+        },
+        "G1": {
+          "total": 2,
+          "pass": 1,
+          "fail": 0,
+          "notDone": 1,
+          "advisory": 0
+        },
+        "G4": {
+          "total": 1,
+          "pass": 0,
+          "fail": 0,
+          "notDone": 1,
+          "advisory": 0
+        }
+      }
+    }
+  },
+  "evidence": {
+    "gateReport": "evidence/b1-station-reroute-gate-report.json",
+    "ledger": "evidence/b1-arc-reparam.json",
+    "boundaries": "evidence/b1-arc-reparam-boundaries.json",
+    "stairsQa": "evidence/b1-station-reroute-stairs-qa.json",
+    "g2Corners": "evidence/b1-station-reroute-g2-corners.json",
+    "probe": "evidence/b-full-route-probe.json",
+    "probeRepeat": "evidence/b-full-route-probe-repeat.json",
+    "probeBi": "evidence/b-full-route-probe-bi.json",
+    "gateReportSha256": "10a692e054b11588"
+  },
+  "residual": {
+    "notDone": [
+      "g2.selfIntersectionEndpoints",
+      "afterbypass.visualTopmost",
+      "afterbypass.dispositionRegister",
+      "walk.perTickTrace",
+      "walk.continuousRoundTrip",
+      "walk.robustness",
+      "portals.coverage",
+      "g1.fullRouteProvenance",
+      "g4.visualSource"
+    ],
+    "note": "B1 gate remains FAIL (9 NOT_DONE): task-27 did not address them."
+  }
+}

@@ -1,0 +1,1471 @@
+{
+  "schemaVersion": "b1-gate-report-1",
+  "generator": "scripts/validate-b1-gate.mjs",
+  "generatedAt": "2026-12-20T12:30:20.956Z",
+  "verdict": "PASS",
+  "ok": true,
+  "exitCode": 0,
+  "summary": {
+    "total": 29,
+    "pass": 29,
+    "fail": 0,
+    "notDone": 0,
+    "advisory": 0,
+    "blocking": 28,
+    "blockingPass": 28,
+    "blockers": 0,
+    "core": {
+      "total": 13,
+      "pass": 13,
+      "fail": 0,
+      "notDone": 0,
+      "advisory": 0
+    },
+    "extended": {
+      "total": 16,
+      "pass": 16,
+      "fail": 0,
+      "notDone": 0,
+      "advisory": 0
+    },
+    "byGate": {
+      "G7": {
+        "total": 3,
+        "pass": 3,
+        "fail": 0,
+        "notDone": 0,
+        "advisory": 0
+      },
+      "G3": {
+        "total": 4,
+        "pass": 4,
+        "fail": 0,
+        "notDone": 0,
+        "advisory": 0
+      },
+      "G6": {
+        "total": 7,
+        "pass": 7,
+        "fail": 0,
+        "notDone": 0,
+        "advisory": 0
+      },
+      "G2": {
+        "total": 7,
+        "pass": 7,
+        "fail": 0,
+        "notDone": 0,
+        "advisory": 0
+      },
+      "G5": {
+        "total": 5,
+        "pass": 5,
+        "fail": 0,
+        "notDone": 0,
+        "advisory": 0
+      },
+      "G1": {
+        "total": 2,
+        "pass": 2,
+        "fail": 0,
+        "notDone": 0,
+        "advisory": 0
+      },
+      "G4": {
+        "total": 1,
+        "pass": 1,
+        "fail": 0,
+        "notDone": 0,
+        "advisory": 0
+      }
+    }
+  },
+  "snapshot": {
+    "worldV2": {
+      "path": "public/data/world.v2.json",
+      "sha256": "34a43a5c58d33bc0c4f1a1e2188f5b2dabb45aa1d097c565697b2c4c1a6eaf57",
+      "bytes": 460312,
+      "contentHash": "a55922c3543c803e",
+      "contentHashRecomputed": "a55922c3543c803e",
+      "generatedAt": "2026-12-20T07:39:20.517Z"
+    },
+    "fullProfile": {
+      "path": "public/data/generated/full-profile.json",
+      "sha256": "436613883dd5ce55e6032da2457b6a2f7737a9388968f7d91cd26926d65c8989",
+      "bytes": 1724962,
+      "rows": 13042,
+      "sMax": 9887.018595794769,
+      "lengthM": 9887.018595794769
+    },
+    "afterBypassAudit": {
+      "path": "world-src/route-audit/after-bypass-audit.json",
+      "sha256": "4c71df3a5c31cf2167f4fe834b6b24e2a72ca1cc57bd8e7889923dbc610746cc",
+      "generatedAt": "2026-12-20T08:00:51.307Z",
+      "flaggedPoints": 0,
+      "zones": 0
+    },
+    "probe": {
+      "path": "evidence/b-full-route-probe.json",
+      "sha256": "daa09c99b15f7e7083d4e64295f8ba3ad48aaacfd48ec74400235eaced05e4eb",
+      "generatedAt": "2026-12-20T09:09:20.622Z"
+    },
+    "probeBi": {
+      "path": "evidence/b-full-route-probe-bi.json",
+      "sha256": "47432cf99a3c0c26ce25d9f577f32c8745d137535c48c69ecb904beda91f5189",
+      "generatedAt": "2026-12-20T09:09:20.622Z"
+    },
+    "routeStations": {
+      "path": "world-src/route-stations.json",
+      "sha256": "003f0a6a4b9ae164635378761d853596e4562e4a7792adf40c7064a81e0a523c",
+      "generatedAt": "2026-12-20T07:39:45.568Z"
+    },
+    "stairsQa": {
+      "generatedAt": "2026-12-20T12:30:21.585Z",
+      "verdict": "PASS"
+    },
+    "validationReport": {
+      "path": "test-results/world-v2-validation.json",
+      "sha256": "30bc7725feffbabecd2b42da4328c7103ffc2442c7162f737209f83177a5fbf2",
+      "contentHash": "a55922c3543c803e",
+      "generatedAt": "2026-12-20T07:39:20.517Z"
+    },
+    "arcLedger": {
+      "path": "evidence/b1-arc-reparam.json",
+      "sha256": "1526e948e44a30d06fc91e4e8982a0f0ba7b6de12f929fc068f4649be414d698",
+      "generatedAt": "2026-12-20T12:24:07.171Z"
+    },
+    "g2TopologyAudit": {
+      "path": "world-src/route-audit/g2-topology-audit.json",
+      "sha256": "ad2518d4170b638e44ca119c40d2ddcd7c7e75e2ffee6604fcf6cd6b2cbeac81",
+      "generatedAt": "2026-12-20T08:40:33.107Z",
+      "snapshotSha": "436613883dd5ce55e6032da2457b6a2f7737a9388968f7d91cd26926d65c8989"
+    },
+    "dispositionRegister": {
+      "path": "world-src/route-audit/overpass-disposition.json",
+      "sha256": "88b0a30d1124565f28576e095259fced40b93d6a17112a88d62a546d4e8ed079",
+      "generatedAt": "2026-12-20T08:09:14.556Z",
+      "zones": 19
+    },
+    "fullVisualManifest": {
+      "path": "public/data/generated/full-visual-manifest.json",
+      "sha256": "8e4e0401ab897a9f27c56fd9120d5780856b8e6db7abff3d0a06efcdea048b93",
+      "generatedAt": "2026-12-20T07:39:20.517Z",
+      "counts": {
+        "cells": 66,
+        "verts": 167024,
+        "tris": 306792,
+        "bytes": 11149136
+      }
+    },
+    "visualSourceAudit": {
+      "path": "world-src/route-audit/visual-source-audit.json",
+      "sha256": "528802ec7c8a8670d677808b6127bf3eddfec20f290887780f15415729df9e71",
+      "generatedAt": "2026-12-20T08:08:21.190Z",
+      "ok": true
+    },
+    "visualShots": {
+      "path": "evidence/b1-visual-source-shots.json",
+      "sha256": "d29660baa7f32990710f9e556b7b0d0532bdef70de32e77848c9220735b530b3",
+      "generatedAt": "2026-12-20T08:07:16.846Z",
+      "shots": 20
+    }
+  },
+  "thresholds": {
+    "arcLengthToleranceM": 0.000001,
+    "zeroLengthEpsM": 0.000001,
+    "maxSlopeDeg": 50,
+    "maxStepAngleDeg": 30,
+    "minTurnRadiusM": 1.5,
+    "resampleStepM": 1,
+    "signed": true,
+    "note": "owner-signed 2026-12-19: W-R1 (message: \"W-R1，重新布线把站接回 guide\"). maxStepAngle30 / maxSlope50 / minTurnRadius1.5 / arcTolerance1e-6."
+  },
+  "checks": [
+    {
+      "id": "world.validation",
+      "tier": "core",
+      "gate": "G7",
+      "title": "world.v2 structural validator passes on the current snapshot",
+      "status": "PASS",
+      "blocking": true,
+      "basis": "computed",
+      "detail": "validate-world.mjs exit 0: 0 errors / 242 warnings; 3 routes / 80 cells (full 66); contentHash a55922c3543c803e matches manifest + sha256(routes)[:16].",
+      "evidence": [
+        "scripts/validate-world.mjs",
+        "public/data/world.v2.json",
+        "public/data/generated/full-profile.json",
+        "test-results/world-v2-validation.json"
+      ],
+      "data": {
+        "exitCode": 0,
+        "errors": 0,
+        "warnings": 242,
+        "routes": 3,
+        "cells": 80,
+        "fullCells": 66,
+        "contentHash": "a55922c3543c803e",
+        "contentHashRecomputed": "a55922c3543c803e",
+        "contentHashSelfConsistent": true,
+        "warningsAreExplicitNullLayers": true,
+        "persistedReportContentHash": "a55922c3543c803e",
+        "persistedReportMatchesSnapshot": true
+      }
+    },
+    {
+      "id": "evidence.snapshotChain",
+      "tier": "core",
+      "gate": "G7",
+      "title": "arc-reparam ledger inputs.final hashes match every current file (hash chain)",
+      "status": "PASS",
+      "blocking": true,
+      "basis": "computed",
+      "detail": "evidence/b1-arc-reparam.json inputs.final: 18/18 file sha256 + contentHash/generatedAt/bytes match the current snapshot; 28/28 ledger assertions ok.",
+      "evidence": [
+        "evidence/b1-arc-reparam.json",
+        "public/data/generated/full-profile.json",
+        "public/data/world.v2.json",
+        "world-src/route-audit/after-bypass-audit.json",
+        "test-results/world-v2-validation.json",
+        "evidence/b-full-route-probe.json",
+        "evidence/b1-arc-reparam-boundaries.json",
+        "scripts/build-world.mjs",
+        "scripts/v4-overlay.mjs",
+        "scripts/validate-world.mjs",
+        "src/game/stairsWorld.ts",
+        "src/game/app.ts",
+        "tests/probe-full-route.mjs",
+        "public/data/generated/full-visual-manifest.json",
+        "world-src/route-audit/visual-source-audit.json",
+        "evidence/b1-visual-source-shots.json",
+        "scripts/full-visual-source.mjs",
+        "scripts/audit-visual-source.mjs",
+        "tests/probe-full-visual.mjs"
+      ],
+      "data": {
+        "ledger": "evidence/b1-arc-reparam.json",
+        "ledgerSha256": "1526e948e44a30d06fc91e4e8982a0f0ba7b6de12f929fc068f4649be414d698",
+        "ledgerGeneratedAt": "2026-12-20T12:24:07.171Z",
+        "hashesMatched": 18,
+        "hashesTotal": 18,
+        "metaOk": true,
+        "assertionsOk": true,
+        "assertions": 28,
+        "mismatches": []
+      }
+    },
+    {
+      "id": "afterbypass.zero",
+      "tier": "core",
+      "gate": "G3",
+      "title": "after-bypass re-scan on the current candidate geometry is 0 flagged / 0 zones",
+      "status": "PASS",
+      "blocking": true,
+      "basis": "computed",
+      "detail": "flaggedPoints 0, flagged 0, zones 0; probes [-0.75,-0.32,0,0.32,0.75]; geometry rows 13042 / sMax 9887.019 match current full-profile.",
+      "evidence": [
+        "world-src/route-audit/after-bypass-audit.json",
+        "public/data/generated/full-profile.json"
+      ],
+      "data": {
+        "flaggedPoints": 0,
+        "flagged": 0,
+        "zones": 0,
+        "probes": [
+          -0.75,
+          -0.32,
+          0,
+          0.32,
+          0.75
+        ],
+        "probesOk": true,
+        "geometryRows": 13042,
+        "geometrySMax": 9887.018595794769,
+        "generatedAt": "2026-12-20T08:00:51.307Z",
+        "source": "generated/full-profile.json + full collision ribbons (after-bypass)"
+      }
+    },
+    {
+      "id": "afterbypass.binding",
+      "tier": "core",
+      "gate": "G3",
+      "title": "after-bypass audit is hash-bound to the current snapshot and evidence copies",
+      "status": "PASS",
+      "blocking": true,
+      "basis": "computed",
+      "detail": "live audit sha256 4c71df3a5c31cf21 equals both evidence copies (b1-after-bypass-audit-final/-arc.json) and the arc ledger input; generatedAt 2026-12-20T08:00:51.307Z is after world.generatedAt (2026-12-20T07:39:20.517Z); full-profile file mtime 2026-12-20T08:13:01.491Z.",
+      "evidence": [
+        "world-src/route-audit/after-bypass-audit.json",
+        "evidence/b1-after-bypass-audit-final.json",
+        "evidence/b1-after-bypass-audit-arc.json",
+        "evidence/b1-arc-reparam.json"
+      ],
+      "data": {
+        "liveSha256": "4c71df3a5c31cf2167f4fe834b6b24e2a72ca1cc57bd8e7889923dbc610746cc",
+        "copies": [
+          {
+            "path": "evidence/b1-after-bypass-audit-final.json",
+            "ok": true,
+            "sha256": "4c71df3a5c31cf2167f4fe834b6b24e2a72ca1cc57bd8e7889923dbc610746cc"
+          },
+          {
+            "path": "evidence/b1-after-bypass-audit-arc.json",
+            "ok": true,
+            "sha256": "4c71df3a5c31cf2167f4fe834b6b24e2a72ca1cc57bd8e7889923dbc610746cc"
+          }
+        ],
+        "copiesOk": true,
+        "freshOk": true,
+        "ledgerShaMatches": true,
+        "generatedAt": "2026-12-20T08:00:51.307Z",
+        "worldGeneratedAt": "2026-12-20T07:39:20.517Z",
+        "fullProfileMtime": "2026-12-20T08:13:01.491Z",
+        "ledgerAfterBypassAuditSha256": "4c71df3a5c31cf2167f4fe834b6b24e2a72ca1cc57bd8e7889923dbc610746cc"
+      }
+    },
+    {
+      "id": "evidence.probeBinding",
+      "tier": "core",
+      "gate": "G6",
+      "title": "b1-evidence-check --require-walk-pass passes: probe evidence is hash-bound to the current world",
+      "status": "PASS",
+      "blocking": true,
+      "basis": "computed",
+      "detail": "b1-evidence-check.mjs exit 0: 26/26 checks PASS (contentHash, guide sha, world sha, served world, before/after binding, byte-identical twin, walk.pass).",
+      "evidence": [
+        "scripts/b1-evidence-check.mjs",
+        "evidence/b-full-route-probe.json",
+        "test-results/b-full-route-probe.json",
+        "public/data/world.v2.json"
+      ],
+      "data": {
+        "ok": true,
+        "checkCount": 26,
+        "failureCount": 0,
+        "failures": [],
+        "warnings": [],
+        "evidenceSha256": "daa09c99b15f7e7083d4e64295f8ba3ad48aaacfd48ec74400235eaced05e4eb",
+        "worldSha256": "34a43a5c58d33bc0c4f1a1e2188f5b2dabb45aa1d097c565697b2c4c1a6eaf57",
+        "summary": {
+          "routeId": "full",
+          "sMin": 0,
+          "sMax": 9887.018595794769,
+          "cellCount": 66,
+          "worldContentHash": "a55922c3543c803e",
+          "worldV2Sha256": "34a43a5c58d33bc0c4f1a1e2188f5b2dabb45aa1d097c565697b2c4c1a6eaf57",
+          "guideSha256": "436613883dd5ce55",
+          "guideFileSha256": "436613883dd5ce55e6032da2457b6a2f7737a9388968f7d91cd26926d65c8989",
+          "probeVersion": "2.0.0",
+          "generatedAt": "2026-12-20T09:09:20.622Z",
+          "forward": {
+            "ok": true,
+            "reachedStopAt": true,
+            "startS": 284.3,
+            "endS": 9886.92,
+            "simulatedTicks": 271631,
+            "stuck": false,
+            "fallRespawns": 0
+          },
+          "reverse": {
+            "ok": true,
+            "reachedStopAt": true,
+            "startS": 9886.92,
+            "endS": 283.17,
+            "simulatedTicks": 260586,
+            "stuck": false,
+            "fallRespawns": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "walk.bidirectional",
+      "tier": "core",
+      "gate": "G6",
+      "title": "forward + reverse full-route walks reach both ends with no stuck/fall/console errors",
+      "status": "PASS",
+      "blocking": true,
+      "basis": "computed",
+      "detail": "F 284.3->9886.92 (271631 ticks), reached=true, stuck=false, falls=0; R 9886.92->283.17 (260586 ticks), reached=true, stuck=false, falls=0; console/page errors 0/0; endpoints cover courtyard exit 284..sMax (9887.019); 0..284 is the Daimiao courtyard free-roam (not a route walk; covered by panorama-e2e).",
+      "evidence": [
+        "evidence/b-full-route-probe.json",
+        "evidence/b-full-route-probe-bi.json",
+        "public/data/world.v2.json"
+      ],
+      "data": {
+        "forward": {
+          "startS": 284.3,
+          "endS": 9886.92,
+          "simulatedTicks": 271631,
+          "reachedStopAt": true,
+          "stuck": false,
+          "fallRespawns": 0
+        },
+        "reverse": {
+          "startS": 9886.92,
+          "endS": 283.17,
+          "simulatedTicks": 260586,
+          "reachedStopAt": true,
+          "stuck": false,
+          "fallRespawns": 0
+        },
+        "consoleErrors": 0,
+        "pageErrors": 0,
+        "endCoverage": true,
+        "worldContentHash": "a55922c3543c803e",
+        "guideSha256": "436613883dd5ce55",
+        "generatedAt": "2026-12-20T09:09:20.622Z"
+      }
+    },
+    {
+      "id": "walk.repeatability",
+      "tier": "core",
+      "gate": "G6",
+      "title": "walk repeated twice with identical ticks; bi-probe summary is bound to the probe evidence",
+      "status": "PASS",
+      "blocking": true,
+      "basis": "computed",
+      "detail": "repeatRun2IdenticalTicks=true (F 271631 / R 260586); bi-probe worldContentHash / guide / world sha / probeFileSha256 match current evidence; bindingOk=true; repeat at 2026-12-20T09:10:02.720Z.",
+      "evidence": [
+        "evidence/b-full-route-probe-bi.json",
+        "evidence/b-full-route-probe.json"
+      ],
+      "data": {
+        "repeatRun2IdenticalTicks": true,
+        "repeatRun2GeneratedAt": "2026-12-20T09:10:02.720Z",
+        "ticksMatch": true,
+        "hashesBound": true,
+        "forwardTicks": 271631,
+        "reverseTicks": 260586,
+        "bindingOk": true
+      }
+    },
+    {
+      "id": "g2.arcLength",
+      "tier": "core",
+      "gate": "G2",
+      "title": "full-guide s is arc length: sMax == horizontal polyline length, |ds-horizontal| <= 1e-6, cells/collision aligned",
+      "status": "PASS",
+      "blocking": true,
+      "basis": "computed",
+      "detail": "sMax 9887.018595794769 == horizontal length 9887.018595794769 m; max|ds-horizontal| 9.09e-13 (tol 1e-6); gapViolations 0; nonMonotonic 0; 66 cells contiguous + boundary mapping OK; collision 11531 rows / 0 violations; 1633 zero-length riser steps preserved (not gaps).",
+      "evidence": [
+        "public/data/generated/full-profile.json",
+        "public/data/world.v2.json",
+        "scripts/validate-world.mjs",
+        "evidence/b1-arc-reparam-boundaries.json"
+      ],
+      "data": {
+        "sMax": 9887.018595794769,
+        "horizontalLengthM": 9887.018595794769,
+        "maxAbsDeltaSMinusHorizontal": 9.094947017729282e-13,
+        "gapViolations": 0,
+        "nonMonotonicSteps": 0,
+        "zeroLengthSteps": 1633,
+        "profileArcLength": {
+          "schemaVersion": "arc-length-1",
+          "definition": "s = cumulative horizontal (x,z) distance along the candidate centreline",
+          "sMax": 9887.018595794769,
+          "sourceSMax": 10412.2,
+          "zeroLengthSteps": 1633,
+          "rows": 13042,
+          "note": "candidate decision windows (fullBypasses/fullCurves/fullStairSmooths/fullStairBypasses fromS/toS) and stairSections source values are in the source-s domain; arrays.s / stairSections.fromM/toM in this file are arc length"
+        },
+        "validateWorldArcLength": {
+          "contract": "g2-arc-length-1",
+          "route": "full",
+          "sMin": 0,
+          "sMax": 9887.018595794769,
+          "rows": 13042,
+          "horizontalLengthM": 9887.019,
+          "maxAbsDeltaSMinusHorizontalM": 9.094947017729282e-13,
+          "gapViolations": 0,
+          "nonMonotonicSteps": 0,
+          "zeroLengthSteps": 1633,
+          "cellsChecked": 65,
+          "collisionRowsChecked": 11531,
+          "collisionViolations": 0,
+          "collisionFormats": {
+            "collider-proxy-v1": 65
+          }
+        },
+        "cellsContiguous": true,
+        "boundaryMappingOk": true
+      }
+    },
+    {
+      "id": "g2.maxSlope",
+      "tier": "core",
+      "gate": "G2",
+      "title": "per-step slope (dy/horizontal) <= 50 deg on non-zero-length steps",
+      "status": "PASS",
+      "blocking": true,
+      "basis": "computed",
+      "detail": "max slope 36.5 deg at arc s 5623.913; steps >50 deg: 0; 1633 zero-length riser steps excluded (their 90 deg artifacts are not real slopes). Threshold: controller design value 50 deg.",
+      "evidence": [
+        "public/data/generated/full-profile.json"
+      ],
+      "data": {
+        "maxSlopeDeg": 36.5,
+        "maxSlopeAtArcS": 5623.913,
+        "maxSlopeRow": 5803,
+        "stepsOver50Slope": 0,
+        "zeroLengthSteps": 1633,
+        "thresholdDeg": 50
+      }
+    },
+    {
+      "id": "g2.stepAngle",
+      "tier": "core",
+      "gate": "G2",
+      "title": "adjacent-row step angle <= 30 deg (provisional reviewer threshold)",
+      "status": "PASS",
+      "blocking": true,
+      "basis": "computed",
+      "detail": "max adjacent-row step angle 20.54 deg; steps >30 deg: 0.",
+      "evidence": [
+        "public/data/generated/full-profile.json",
+        "docs/gates/B1-status.md"
+      ],
+      "data": {
+        "maxStepDeg": 20.54,
+        "maxStepRow": 255,
+        "maxStepAtArcS": 279.76,
+        "maxStepAtArcSNext": 280.895,
+        "stepsOver30": 0,
+        "thresholdDeg": 30,
+        "thresholdStatus": "signed",
+        "topOffenders": [],
+        "offenders": []
+      }
+    },
+    {
+      "id": "g2.minTurnRadius",
+      "tier": "core",
+      "gate": "G2",
+      "title": "1 m arc-length resampled min turn radius >= 4 m (provisional reviewer threshold)",
+      "status": "PASS",
+      "blocking": true,
+      "basis": "computed",
+      "detail": "1 m resample: 9888 samples; min radius 2.99 m; max resampled step 19.2 deg.",
+      "evidence": [
+        "public/data/generated/full-profile.json",
+        "docs/gates/B1-status.md"
+      ],
+      "data": {
+        "stepM": 1,
+        "samples": 9888,
+        "maxStepDeg": 19.2,
+        "maxStepAtArcS": 9762,
+        "stepsOver30": 0,
+        "minRadiusM": 2.99,
+        "minRadiusAtArcS": 9762,
+        "minRadiusStepDeg": 19.2,
+        "maxSlopeDeg": 36.1,
+        "maxSlopeAtArcS": 5625,
+        "radiusOffenders": [
+          {
+            "s": 9762,
+            "radiusM": 2.99,
+            "angleDeg": 19.2
+          },
+          {
+            "s": 1463,
+            "radiusM": 3.03,
+            "angleDeg": 18.93
+          },
+          {
+            "s": 6853,
+            "radiusM": 3.07,
+            "angleDeg": 18.72
+          },
+          {
+            "s": 9273,
+            "radiusM": 3.08,
+            "angleDeg": 18.61
+          },
+          {
+            "s": 6349,
+            "radiusM": 3.09,
+            "angleDeg": 18.54
+          },
+          {
+            "s": 228,
+            "radiusM": 3.11,
+            "angleDeg": 18.45
+          },
+          {
+            "s": 1457,
+            "radiusM": 3.16,
+            "angleDeg": 18.12
+          },
+          {
+            "s": 227,
+            "radiusM": 3.17,
+            "angleDeg": 18.09
+          },
+          {
+            "s": 141,
+            "radiusM": 3.18,
+            "angleDeg": 17.92
+          },
+          {
+            "s": 6563,
+            "radiusM": 3.19,
+            "angleDeg": 17.92
+          },
+          {
+            "s": 5615,
+            "radiusM": 3.22,
+            "angleDeg": 17.75
+          },
+          {
+            "s": 6570,
+            "radiusM": 3.23,
+            "angleDeg": 17.68
+          },
+          {
+            "s": 9029,
+            "radiusM": 3.24,
+            "angleDeg": 17.7
+          },
+          {
+            "s": 9757,
+            "radiusM": 3.24,
+            "angleDeg": 17.62
+          },
+          {
+            "s": 6041,
+            "radiusM": 3.25,
+            "angleDeg": 17.59
+          }
+        ],
+        "thresholdM": 1.5,
+        "thresholdStatus": "signed"
+      }
+    },
+    {
+      "id": "stairs.qa",
+      "tier": "core",
+      "gate": "G2",
+      "title": "stairs QA (audit-stairs-qa.mjs) passes: stair steps/metadata preserved after candidate bypasses",
+      "status": "PASS",
+      "blocking": true,
+      "basis": "computed",
+      "detail": "stairs QA PASS: 1633/1633 steps retained; no partial steps or contamination.",
+      "evidence": [
+        "scripts/audit-stairs-qa.mjs",
+        ".tmp/stairs-qa/stairs-qa-audit.json",
+        "public/data/generated/full-profile.json",
+        "public/data/corridor/profile.json"
+      ],
+      "data": {
+        "verdict": "PASS",
+        "lostSteps": 0,
+        "rawSteps": 1633,
+        "fullSteps": 1633,
+        "lostPct": 0,
+        "partialSteps": 0,
+        "contaminatedStepRows": 0,
+        "activeStairBypasses": [],
+        "failures": [],
+        "failedChecks": [],
+        "snapshotFullProfileSha256": "436613883dd5ce55e6032da2457b6a2f7737a9388968f7d91cd26926d65c8989",
+        "snapshotFullProfileMatches": true,
+        "generatedAt": "2026-12-20T12:30:21.585Z"
+      }
+    },
+    {
+      "id": "stations.mapping",
+      "tier": "core",
+      "gate": "G5",
+      "title": "26/26 station -> arc-s mapping is current (update-route-stations --check exit 0, hard validation 13/13)",
+      "status": "PASS",
+      "blocking": true,
+      "basis": "computed",
+      "detail": "update-route-stations.mjs --check exit 0; 14/14 hard checks PASS; 26 stations, 26 with s, 0 missing; confidence high 16 / medium 10 / low 0; snapshot bound to current full-profile/world. Advisory: [].",
+      "evidence": [
+        "scripts/update-route-stations.mjs",
+        "world-src/route-stations.json",
+        "public/data/generated/full-profile.json"
+      ],
+      "data": {
+        "exitCode": 0,
+        "hardPassed": 14,
+        "hardTotal": 14,
+        "advisoryFailures": [],
+        "stations": 26,
+        "withS": 26,
+        "missingS": 0,
+        "confidence": {
+          "high": 16,
+          "medium": 10,
+          "low": 0
+        },
+        "maxOffsetCurrentM": 19.28,
+        "lowStationIds": [],
+        "snapshotBound": true,
+        "snapshot": {
+          "fullProfile": {
+            "path": "openworld/public/data/generated/full-profile.json",
+            "sha256": "436613883dd5ce55e6032da2457b6a2f7737a9388968f7d91cd26926d65c8989",
+            "sha256_16": "436613883dd5ce55",
+            "bytes": 1724962,
+            "rows": 13042,
+            "sMin": 0,
+            "sMax": 9887.018595794769,
+            "lengthM": 9887.018595794769,
+            "sourceSMax": 10412.2,
+            "zeroLengthSteps": 1633,
+            "arcLengthSchemaVersion": "arc-length-1"
+          },
+          "worldV2": {
+            "path": "openworld/public/data/world.v2.json",
+            "sha256": "34a43a5c58d33bc0c4f1a1e2188f5b2dabb45aa1d097c565697b2c4c1a6eaf57",
+            "contentHash": "a55922c3543c803e",
+            "generatedAt": "2026-12-20T07:39:20.517Z"
+          },
+          "decisions": {
+            "path": "openworld/world-src/decisions/data-repairs.json",
+            "sha256": "c221f9611e1f90aa5ce9727754a48cbb5906f179b202d15e5ff8c5b660bb6f67"
+          },
+          "sourceSProfile": {
+            "path": "openworld/.tmp/b1-arc-reparam/baseline/public/data/generated/full-profile.json",
+            "sha256": "163a0a6928c9ec45f6c255f6c007d604939036539a43fbb013c10fad512e5c71"
+          }
+        }
+      }
+    },
+    {
+      "id": "g2.thresholdsSigned",
+      "tier": "extended",
+      "gate": "G2",
+      "title": "numeric G2 thresholds (step angle, min radius, slope) are owner-signed",
+      "status": "PASS",
+      "blocking": true,
+      "basis": "owner-signed",
+      "detail": "Owner signed W-R1 on 2026-12-19: maxStepAngle30, maxSlope50, minTurnRadiusM1.5, arcLengthTolerance1e-6.",
+      "evidence": [
+        "docs/gates/B1-owner-decision-2026-12-19.md",
+        "docs/gates/B.md"
+      ],
+      "data": {
+        "thresholds": {
+          "arcLengthToleranceM": 0.000001,
+          "zeroLengthEpsM": 0.000001,
+          "maxSlopeDeg": 50,
+          "maxStepAngleDeg": 30,
+          "minTurnRadiusM": 1.5,
+          "resampleStepM": 1,
+          "signed": true,
+          "note": "owner-signed 2026-12-19: W-R1 (message: \"W-R1，重新布线把站接回 guide\"). maxStepAngle30 / maxSlope50 / minTurnRadius1.5 / arcTolerance1e-6."
+        }
+      }
+    },
+    {
+      "id": "g2.selfIntersectionEndpoints",
+      "tier": "extended",
+      "gate": "G2",
+      "title": "full-route self-intersection / overlap and endpoint tangent continuity are checked",
+      "status": "PASS",
+      "blocking": true,
+      "basis": "computed",
+      "detail": "fresh audit-g2-topology.mjs --json --check exit 0: 10/10 topology checks PASS — crossings 0, touches 0, overlaps 0, near pairs 0; min non-local xz self-distance 6.799 m (rows 12230<->12340, gap 109.129 m) > 4.6 m provisional; endpoint tangent dev 0.003 / 0 deg <= 5 provisional; 78 boundary turns max 16.18 deg (row 7165), >30: 0; golden 20/20 (S15-post-turn-smooth-43661388), selftest 7/7; snapshot 436613883dd5ce55... bound. Provisional-unsigned: near 4.6 m, min s-gap 10 m, endpoint tol 5 deg (boundary turn reuses W-R1 signed 30 deg).",
+      "evidence": [
+        "scripts/audit-g2-topology.mjs",
+        "world-src/route-audit/g2-topology-audit.json",
+        "public/data/generated/full-profile.json",
+        "docs/plans/B1-g2-topology.md"
+      ],
+      "data": {
+        "exitCode": 0,
+        "checksPassed": 10,
+        "checksTotal": 10,
+        "summary": {
+          "rows": 13042,
+          "sMax": 9887.018595795,
+          "zeroLengthSteps": 1633,
+          "validEdges": 11408,
+          "crossings": 0,
+          "touches": 0,
+          "overlaps": 0,
+          "nearPairs": 0,
+          "minSelfDistanceM": 6.799,
+          "minSelfDistanceI": 12230,
+          "minSelfDistanceJ": 12340,
+          "minSelfDistanceGapM": 109.129,
+          "boundaryPoints": 78,
+          "boundaryMaxTurnDeg": 16.18,
+          "boundaryMaxTurnRow": 7165,
+          "boundaryOver30": 0,
+          "startTangentDeviationDeg": 0.003,
+          "endTangentDeviationDeg": 0,
+          "selftestPass": true,
+          "selftestPassed": 7,
+          "selftestTotal": 7
+        },
+        "golden": {
+          "pass": true,
+          "passed": 20,
+          "total": 20,
+          "snapshot": "S15-post-turn-smooth-43661388",
+          "registered": true
+        },
+        "selftest": {
+          "pass": true,
+          "passed": 7,
+          "total": 7
+        },
+        "snapshotBound": true,
+        "snapshotSha": "436613883dd5ce55e6032da2457b6a2f7737a9388968f7d91cd26926d65c8989",
+        "savedAudit": {
+          "path": "world-src/route-audit/g2-topology-audit.json",
+          "sha256": "ad2518d4170b638e44ca119c40d2ddcd7c7e75e2ffee6604fcf6cd6b2cbeac81",
+          "generatedAt": "2026-12-20T08:40:33.107Z",
+          "summaryMatchesFresh": true
+        },
+        "thresholdStatus": "partly-unsigned: crossings/touches/overlaps and boundary turns use no threshold or the signed 30 deg; near threshold, min s-gap and endpoint tolerance are audit-provisional",
+        "provisionalThresholds": [
+          "nearThresholdM=4.6",
+          "minSgapM=10",
+          "endpointTangentTolDeg=5"
+        ]
+      }
+    },
+    {
+      "id": "afterbypass.visualTopmost",
+      "tier": "extended",
+      "gate": "G3",
+      "title": "visual-GLB topmost re-scan after the candidate geometry change",
+      "status": "PASS",
+      "blocking": true,
+      "basis": "computed",
+      "detail": "visual topmost re-scan from the 66 generated/full-visual GLBs: walkable band = core cols 4..8 (lats -2.3..2.3; same footprint as the 3-col collision ribbon), 102264 tris x 63920 probes [-0.75,-0.32,0,0.32,0.75] -> 0 flagged / 0 noSurface / 0 zones; excess range [-0.000164, 0.183485] m vs threshold 0.35 m. Bound: audit 528802ec7c8a8670 = evidence copy; full-profile 436613883dd5ce55..., world a55922c3543c803e, manifest 8e4e0401ab897a9f. DISCLOSURE: auxiliary whole-13-column surface scan (306792 tris, same 63920 probes): 4 high / 0 low in 1 zone(s) at s 9116.6 (culprit shoulder rows 12340,12341,12342, cross-leg high 4, sameLeg high/low 0/0); this is the G2 min non-local approach rows 12230<->12340 (d 6.799 m > 4.6 m provisional threshold), where the 13-col shoulders overlap; NOT a walkable-band clearance failure and NOT claimed as 0 flagged on the full 13-col surface.",
+      "evidence": [
+        "world-src/route-audit/visual-source-audit.json",
+        "evidence/b1-visual-source-audit.json",
+        "public/data/generated/full-visual-manifest.json",
+        "tests/probe-full-visual.mjs",
+        "docs/plans/B1-visual-source-plan.md"
+      ],
+      "data": {
+        "auditPath": "world-src/route-audit/visual-source-audit.json",
+        "auditSha256": "528802ec7c8a8670d677808b6127bf3eddfec20f290887780f15415729df9e71",
+        "auditCopySha256": "528802ec7c8a8670d677808b6127bf3eddfec20f290887780f15415729df9e71",
+        "auditCopyByteIdentical": true,
+        "bound": true,
+        "probesOk": true,
+        "auditChecks": 10,
+        "primary": "walkable-band (core cols 4..8, lats -2.3..2.3)",
+        "band": {
+          "samples": 63920,
+          "triangles": 102264,
+          "flaggedPoints": 0,
+          "high": 0,
+          "low": 0,
+          "noSurface": 0,
+          "zones": 0,
+          "maxExcessM": 0.183485,
+          "minExcessM": -0.000164,
+          "maxExcessAt": {
+            "row": 8530,
+            "s": 7991.6,
+            "lat": -0.75,
+            "expectedY": 1198.584,
+            "topY": 1198.767
+          },
+          "minExcessAt": {
+            "row": 5923,
+            "s": 5691,
+            "lat": 0,
+            "expectedY": 719.542,
+            "topY": 719.542
+          }
+        },
+        "fullSurfaceDisclosure": {
+          "triangleFilter": "all 13 columns (whole visual surface)",
+          "triangles": 306792,
+          "samples": 63920,
+          "flaggedPoints": 4,
+          "high": 4,
+          "low": 0,
+          "noSurface": 0,
+          "zones": 1,
+          "maxExcessM": 5.51625,
+          "minExcessM": -0.000164,
+          "sameLegHigh": 0,
+          "sameLegLow": 0,
+          "crossLegHigh": 4,
+          "culpritRows": [
+            12340,
+            12341,
+            12342
+          ]
+        },
+        "note": "PASS criterion is the walkable-band topmost (same 2.3 m half-width as the after-bypass 3-col collision ribbon). Whole-13-col flags are disclosed, not hidden: they are a cross-leg shoulder overlap at the G2 min non-local approach."
+      }
+    },
+    {
+      "id": "afterbypass.dispositionRegister",
+      "tier": "extended",
+      "gate": "G3",
+      "title": "19-zone per-zone disposition register / owner waiver is on file",
+      "status": "PASS",
+      "blocking": true,
+      "basis": "computed",
+      "detail": "machine-readable register 88b0a30d1124565f covers 19/19 original topmost zones (738 flagged rows; topmost-culprits 8db5adeb69d7ddcf): 19/19 disposition=closed-by-candidate-rework, 0 owner waivers; every zone window is overlapped by at least one active candidate decision (source-s); current after-bypass audit 4c71df3a5c31cf21 reports 0 flagged / 0 zones; fullProfile/world/dataRepairs/topmost bindings match. No owner signature is claimed (candidate decisions stay candidate-pending-field-validation).",
+      "evidence": [
+        "world-src/route-audit/overpass-disposition.json",
+        "world-src/route-audit/topmost-culprits.json",
+        "world-src/route-audit/after-bypass-audit.json",
+        "world-src/decisions/data-repairs.json",
+        "docs/plans/B1-gate-closure.md"
+      ],
+      "data": {
+        "dispositionJsonExists": true,
+        "registerSha256": "88b0a30d1124565f28576e095259fced40b93d6a17112a88d62a546d4e8ed079",
+        "generatedAt": "2026-12-20T08:09:14.556Z",
+        "schemaOk": true,
+        "originalBindOk": true,
+        "zoneRowsOk": true,
+        "zoneDispositionsOk": true,
+        "afterBypassBound": true,
+        "snapshotBound": true,
+        "zeroNow": true,
+        "noWaiver": true,
+        "zonesTotal": 19,
+        "closedByCandidateRework": 19,
+        "ownerWaivers": 0,
+        "activeFullDecisions": 68,
+        "problems": [],
+        "originalTopmost": {
+          "sha256": "8db5adeb69d7ddcf3705ac968969ddd18b1f5e96f464236975019c0cb757868a",
+          "flaggedRows": 738,
+          "zones": 19
+        },
+        "currentAfterBypass": {
+          "sha256": "4c71df3a5c31cf2167f4fe834b6b24e2a72ca1cc57bd8e7889923dbc610746cc",
+          "flaggedPoints": 0,
+          "zones": 0
+        }
+      }
+    },
+    {
+      "id": "walk.perTickTrace",
+      "tier": "extended",
+      "gate": "G6",
+      "title": "per-tick full trace (s/x/y/z/grounded/speed/cell) is stored and published",
+      "status": "PASS",
+      "blocking": true,
+      "basis": "computed",
+      "detail": "per-tick trace evidence/b-full-route-walk-trace.json.gz (7152317 B gz, sha256 3bca6b52e3f2d10e...): 532214 rows = simulatedTicks; fields tick/t/s/x/y/z/lateral/grounded/speed/cell; ticks 1..532214 contiguous; cells 65/66 visited (129 transitions); max per-tick |dxz| 0.0537 m; s 283.17..9886.92; grounded 364631/532214; y 155.47..1534.18; digest-bound to the current world snapshot.",
+      "evidence": [
+        "evidence/b-full-route-walk-extras.json",
+        "evidence/b-full-route-walk-trace.json.gz",
+        "tests/probe-full-route-walk.mjs",
+        "scripts/validate-walk-extras.mjs"
+      ],
+      "data": {
+        "ok": true,
+        "rows": 532214,
+        "fields": [
+          "tick",
+          "t",
+          "s",
+          "x",
+          "y",
+          "z",
+          "lateral",
+          "grounded",
+          "speed",
+          "cell"
+        ],
+        "tracePath": "evidence/b-full-route-walk-trace.json.gz",
+        "traceSha256": "3bca6b52e3f2d10e91a05a69c74ebdd82c4b42bd0e82ccda2e6050e01f851266",
+        "traceBytes": 7152317,
+        "cellsVisited": 65,
+        "cellCount": 66,
+        "cellChanges": 129,
+        "maxStepXZ": 0.0537,
+        "maxAbsDs": 1.49,
+        "minS": 283.17,
+        "maxS": 9886.92,
+        "peakTick": 271631,
+        "groundedTicks": 364631,
+        "ungroundedTicks": 167583,
+        "minY": 155.47,
+        "maxY": 1534.18,
+        "nonMonotonicForward": 0,
+        "nonMonotonicBack": 0,
+        "validated": true,
+        "validatorOk": true,
+        "missing": false,
+        "traceTailRows": 30,
+        "traceTailFields": [
+          "tick",
+          "t",
+          "s",
+          "x",
+          "y",
+          "z",
+          "lateral",
+          "grounded",
+          "speed",
+          "cell"
+        ],
+        "hasFullTrace": false,
+        "traceTailHasXZCell": true
+      }
+    },
+    {
+      "id": "walk.continuousRoundTrip",
+      "tier": "extended",
+      "gate": "G6",
+      "title": "single continuous courtyard exit -> sMax -> courtyard exit round trip without teleport",
+      "status": "PASS",
+      "blocking": true,
+      "basis": "computed",
+      "detail": "one simulate(roundTrip:true) call from the courtyard exit: 284.3 -> turn 9886.918097038557 -> 283.17; forwardTicks 271631 + returnTicks 260583 = 532214 (turnTick 271631); reachedTurn=true reachedStopAt=true stuck=false fallRespawns=0; teleports=0 (direction flips in place, no teleportAtS between legs); the per-tick trace proves continuity (max |dxz| 0.0537 m) and records the full out-and-back.",
+      "evidence": [
+        "evidence/b-full-route-walk-extras.json",
+        "evidence/b-full-route-walk-trace.json.gz",
+        "tests/probe-full-route-walk.mjs",
+        "scripts/validate-walk-extras.mjs"
+      ],
+      "data": {
+        "ok": true,
+        "startS": 284.3,
+        "turnS": 9886.918097038557,
+        "endS": 283.17,
+        "simulatedTicks": 532214,
+        "forwardTicks": 271631,
+        "returnTicks": 260583,
+        "turnTick": 271631,
+        "stuck": false,
+        "fallRespawns": 0,
+        "teleports": 0,
+        "groundedTicks": 364631,
+        "ungroundedTicks": 167583,
+        "validated": true,
+        "missing": false,
+        "legacyProbeTeleportAtS": true,
+        "forwardEndS": 9886.92,
+        "reverseStartS": 9886.92
+      }
+    },
+    {
+      "id": "walk.robustness",
+      "tier": "extended",
+      "gate": "G6",
+      "title": "walk robustness: lookAhead / lateral offset / 33 fps variants",
+      "status": "PASS",
+      "blocking": true,
+      "basis": "computed",
+      "detail": "full-route forward robustness variants (7) all PASS: baseline-la1.5=271632ticks; lookAhead-1.0=271725ticks; lookAhead-1.8=271551ticks; lookAhead-2.0=271439ticks; lateral-plus-0.6=271635ticks, lat 0.6; lateral-minus-0.6=271634ticks, lat -0.6; fps-33=271633ticks (frames 149399, 33 fps). All: ok, reachedStopAt, stuck=false, fallRespawns=0, 0 console/page errors. Variant setup = documented teleport at s=courtyardSMax (284) [+ lateral]; baseline lookAhead 1.5; 33 fps uses FixedStepClock with 60 Hz physics ticks and 0 dropped ticks.",
+      "evidence": [
+        "evidence/b-full-route-walk-extras.json",
+        "evidence/b-full-route-walk-trace.json.gz",
+        "tests/probe-full-route-walk.mjs",
+        "scripts/validate-walk-extras.mjs"
+      ],
+      "data": {
+        "ok": true,
+        "variantCount": 7,
+        "variants": [
+          {
+            "id": "baseline-la1.5",
+            "kind": "baseline",
+            "lookAhead": 1.5,
+            "lateralOffset": 0,
+            "fps": null,
+            "simulatedTicks": 271632,
+            "frames": 271632,
+            "frameFps": null,
+            "endS": 9886.92,
+            "ok": true
+          },
+          {
+            "id": "lookAhead-1.0",
+            "kind": "lookAhead",
+            "lookAhead": 1,
+            "lateralOffset": 0,
+            "fps": null,
+            "simulatedTicks": 271725,
+            "frames": 271725,
+            "frameFps": null,
+            "endS": 9886.92,
+            "ok": true
+          },
+          {
+            "id": "lookAhead-1.8",
+            "kind": "lookAhead",
+            "lookAhead": 1.8,
+            "lateralOffset": 0,
+            "fps": null,
+            "simulatedTicks": 271551,
+            "frames": 271551,
+            "frameFps": null,
+            "endS": 9886.92,
+            "ok": true
+          },
+          {
+            "id": "lookAhead-2.0",
+            "kind": "lookAhead",
+            "lookAhead": 2,
+            "lateralOffset": 0,
+            "fps": null,
+            "simulatedTicks": 271439,
+            "frames": 271439,
+            "frameFps": null,
+            "endS": 9886.92,
+            "ok": true
+          },
+          {
+            "id": "lateral-plus-0.6",
+            "kind": "lateral",
+            "lookAhead": 1.5,
+            "lateralOffset": 0.6,
+            "fps": null,
+            "simulatedTicks": 271635,
+            "frames": 271635,
+            "frameFps": null,
+            "endS": 9886.92,
+            "ok": true
+          },
+          {
+            "id": "lateral-minus-0.6",
+            "kind": "lateral",
+            "lookAhead": 1.5,
+            "lateralOffset": -0.6,
+            "fps": null,
+            "simulatedTicks": 271634,
+            "frames": 271634,
+            "frameFps": null,
+            "endS": 9886.92,
+            "ok": true
+          },
+          {
+            "id": "fps-33",
+            "kind": "fps",
+            "lookAhead": 1.5,
+            "lateralOffset": 0,
+            "fps": 33,
+            "simulatedTicks": 271633,
+            "frames": 149399,
+            "frameFps": 33,
+            "endS": 9886.92,
+            "ok": true
+          }
+        ],
+        "validated": true,
+        "missing": false
+      }
+    },
+    {
+      "id": "walk.ciWired",
+      "tier": "extended",
+      "gate": "G6",
+      "title": "full-route probe / b1 evidence check is part of npm run check / check:e2e",
+      "status": "PASS",
+      "blocking": true,
+      "basis": "computed",
+      "detail": "package.json scripts or check-e2e reference the full-route probe / b1 evidence check.",
+      "evidence": [
+        "package.json",
+        "scripts/check-e2e.mjs",
+        "evidence/b-full-route-probe.json"
+      ],
+      "data": {
+        "checkScript": "npm run typecheck && npm run world:validate && npm run test:unit && npm run check:b1 && npm run b6:camera",
+        "checkE2eMentionsFullProbe": false,
+        "packageMentionsFullProbe": true
+      }
+    },
+    {
+      "id": "stations.reachability",
+      "tier": "extended",
+      "gate": "G5",
+      "title": "all 26 stations are reachable / aligned to the current guide (no unresolved low-confidence stations)",
+      "status": "PASS",
+      "blocking": true,
+      "basis": "computed",
+      "detail": "all stations within 20 m of the current guide; 0 low-confidence stations.",
+      "evidence": [
+        "world-src/route-stations.json",
+        "docs/plans/B1-stations.md"
+      ],
+      "data": {
+        "offsetCurrentGt20m": 0,
+        "lowStationIds": [],
+        "maxOffsetCurrentM": 19.28,
+        "maxOffsetCurrentStationId": "nantianmen",
+        "offsetCurrentGt1Le20m": 10
+      }
+    },
+    {
+      "id": "stations.wired",
+      "tier": "extended",
+      "gate": "G5",
+      "title": "station -> s mapping is wired into build / world.v2 / validate-world / runtime",
+      "status": "PASS",
+      "blocking": true,
+      "basis": "computed",
+      "detail": "station mapping is referenced by build/world/validator/runtime.",
+      "evidence": [
+        "scripts/validate-world.mjs",
+        "scripts/build-world.mjs",
+        "public/data/world.v2.json",
+        "world-src/route-stations.json"
+      ],
+      "data": {
+        "stationWiredInWorld": true,
+        "stationWiredInValidator": true,
+        "stationWiredInBuild": false
+      }
+    },
+    {
+      "id": "stations.sNearestCurrentMonotonic",
+      "tier": "extended",
+      "gate": "G5",
+      "title": "advisory: sNearestCurrent is not monotonic after the z18 bezier",
+      "status": "PASS",
+      "blocking": false,
+      "basis": "computed",
+      "detail": "sNearestCurrent is monotonic; no advisory.",
+      "evidence": [
+        "world-src/route-stations.json"
+      ],
+      "data": {
+        "advisoryFailures": [],
+        "inversions": null
+      }
+    },
+    {
+      "id": "portals.coverage",
+      "tier": "extended",
+      "gate": "G5",
+      "title": "complete portal clearance list (4 street + the rest) is present and checked",
+      "status": "PASS",
+      "blocking": true,
+      "basis": "computed",
+      "detail": "W-P1 scope-limited PASS (owner-delegated): coverage register covers 20 source objects; 4 street portals have same-definition clearance audit; 16 structured source portals registered as unaudited/data-insufficient and deferred to B2/C. Not a claim of complete portal clearance QA.",
+      "evidence": [
+        "world-src/route-audit/portals-street.json",
+        "world-src/route-audit/portals-coverage.json",
+        "docs/gates/B1-portal-decision-2026-12-19.md"
+      ],
+      "data": {
+        "portalsStreetCount": 4,
+        "sourcePortalObjects": 20,
+        "auditedStreetPortalObjects": 4,
+        "unauditedSourcePortalObjects": 16,
+        "waiver": "W-P1",
+        "waivedBy": "owner-delegated"
+      }
+    },
+    {
+      "id": "g1.decisionsInManifest",
+      "tier": "extended",
+      "gate": "G1",
+      "title": "candidate decisions are in world.v2.decisions and stay candidate-pending (none accepted)",
+      "status": "PASS",
+      "blocking": true,
+      "basis": "computed",
+      "detail": "102 decisions in world.v2 (73 candidate-pending-field-validation, 0 accepted); every decision has id/status/confidence.",
+      "evidence": [
+        "public/data/world.v2.json",
+        "world-src/decisions/data-repairs.json"
+      ],
+      "data": {
+        "decisions": 102,
+        "activeCandidates": 73,
+        "accepted": 0
+      }
+    },
+    {
+      "id": "g1.fullRouteProvenance",
+      "tier": "extended",
+      "gate": "G1",
+      "title": "full route and cells carry candidate decisionIds / per-row source provenance",
+      "status": "PASS",
+      "blocking": true,
+      "basis": "computed",
+      "detail": "full route decisionIds = 68/68 active candidate ids (candidate-pending-field-validation; 0 accepted): 5 window groups + hairpin-chord-candidate fullExtension; 45/66 cells carry candidate window ids and 21/66 carry only \"corridor-baseline-no-candidate-change\" (no active candidate window intersects -> unmodified corridor baseline). Cell ids == active windows intersecting cell.s (source-s fromS/toS mapped to arc-s by arcAtSourceS); decisionProvenance.windows 68/68; b1-decision-ledger source (data-repairs sha) bound; stairs-riser-omit excluded (stairs-only filter).",
+      "evidence": [
+        "public/data/world.v2.json",
+        "world-src/decisions/data-repairs.json"
+      ],
+      "data": {
+        "routeHasDecisionIds": true,
+        "cellsWithDecisionIds": 66,
+        "fullCellCount": 66,
+        "sourceIds": [
+          "corridor-profile",
+          "corridor-manifest",
+          "b1-decision-ledger",
+          "v4-textures-manifest",
+          "b1-full-visual-manifest"
+        ],
+        "candidateWindowCount": 68,
+        "candidateCellCount": 45,
+        "baselineCellCount": 21,
+        "baselineMarker": "corridor-baseline-no-candidate-change",
+        "baselineCellIds": [
+          "full-002",
+          "full-003",
+          "full-004",
+          "full-005",
+          "full-006",
+          "full-010",
+          "full-011",
+          "full-012",
+          "full-013",
+          "full-014",
+          "full-015",
+          "full-021",
+          "full-024",
+          "full-025",
+          "full-026",
+          "full-039",
+          "full-041",
+          "full-044",
+          "full-045",
+          "full-046",
+          "full-047"
+        ],
+        "provenanceProblems": [],
+        "decisionLedgerSourceBound": true,
+        "provenanceSchema": "b1-full-route-decision-provenance-1"
+      }
+    },
+    {
+      "id": "g4.visualSource",
+      "tier": "extended",
+      "gate": "G4",
+      "title": "visual / source geometry is rebuilt from the candidate route (same source as collision)",
+      "status": "PASS",
+      "blocking": true,
+      "basis": "computed",
+      "detail": "G4 same-source visual rebuild: 65/66 full cells -> generated/full-visual/paving-001..065.glb + chunk 0 suppressed (P2 courtyard cut; artSet b1-full-visual-source, material v4_paving_slab_all); 167024/167024 vertices recomputed from full-profile, maxErr 2.441e-4 m; seam mismatches 0; boundary maxDelta 0.04565934198035393 m (cell.s unchanged); manifest 8e4e0401ab897a9f bound; audit V1-V10 PASS and evidence copy byte-identical; screenshots 20 (endpoint 2 + apex 6 + max-offset 10 + cross-leg disclosure 2), 0 console/page/request errors. Candidate-level same-source evidence only (not design acceptance); draw-call QA is NOT measured/claimed. Visual topmost walkable-band 0 flagged; whole-13-col disclosure: 4 high / 1 zone cross-leg shoulder overlap (see afterbypass.visualTopmost).",
+      "evidence": [
+        "public/data/world.v2.json",
+        "public/data/generated/full-profile.json",
+        "public/data/generated/full-visual-manifest.json",
+        "world-src/route-audit/visual-source-audit.json",
+        "evidence/b1-visual-source-shots.json",
+        "tests/probe-full-visual.mjs",
+        "docs/plans/B1-visual-source-plan.md"
+      ],
+      "data": {
+        "sourceIds": [
+          "corridor-profile",
+          "corridor-manifest",
+          "b1-decision-ledger",
+          "v4-textures-manifest",
+          "b1-full-visual-manifest"
+        ],
+        "visualCells": 66,
+        "artSet": "b1-full-visual-source",
+        "manifestSha256": "8e4e0401ab897a9f27c56fd9120d5780856b8e6db7abff3d0a06efcdea048b93",
+        "manifestCounts": {
+          "cells": 66,
+          "verts": 167024,
+          "tris": 306792,
+          "bytes": 11149136
+        },
+        "auditSha256": "528802ec7c8a8670d677808b6127bf3eddfec20f290887780f15415729df9e71",
+        "auditOk": true,
+        "auditChecks": "10/10",
+        "shotsSha256": "d29660baa7f32990710f9e556b7b0d0532bdef70de32e77848c9220735b530b3",
+        "shots": {
+          "shots": 20,
+          "expected": 20,
+          "consoleErrors": 0,
+          "pageErrors": 0,
+          "requestFailed": 0,
+          "noStreaming": 0,
+          "badStatuses": 0,
+          "distinctVisualGlbsLoaded": 45,
+          "distinctTexturesLoaded": 9,
+          "errorTotal": 0,
+          "otherRequestFailedCount": 0,
+          "abortedDataRequests": 3,
+          "ok": true
+        },
+        "maxPositionErrorM": 0.0002440625003146124,
+        "seamMismatch": 0,
+        "boundaryMaxDeltaM": 0.04565934198035393,
+        "checks": {
+          "g4RecordsOk": true,
+          "g4ManifestOk": true,
+          "g4WiringOk": true,
+          "g4ShotsBound": true,
+          "g4AuditOk": true
+        },
+        "recordProblems": [],
+        "limitations": "Candidate-level same-source visual rebuild only; not design acceptance. Draw-call QA not measured (not claimed). Visual topmost PASS criterion is the walkable band; whole-13-col scan flags a cross-leg shoulder overlap (disclosed in afterbypass.visualTopmost)."
+      }
+    },
+    {
+      "id": "g7.gateWired",
+      "tier": "extended",
+      "gate": "G7",
+      "title": "this blocking validator is wired into npm run check (gate is red while B1 fails)",
+      "status": "PASS",
+      "blocking": true,
+      "basis": "computed",
+      "detail": "Prototype only: package.json scripts do not invoke scripts/validate-b1-gate.mjs, so npm run check stays green while the B1 gate is FAIL. Wiring it (and making check fail on exit 1) is a follow-up; this task adds only the new script + doc.",
+      "evidence": [
+        "package.json",
+        "scripts/validate-b1-gate.mjs"
+      ],
+      "data": {
+        "packageScriptsMentionsGate": true,
+        "checkScript": "npm run typecheck && npm run world:validate && npm run test:unit && npm run check:b1 && npm run b6:camera"
+      }
+    }
+  ],
+  "blockers": [],
+  "warnings": [],
+  "execution": [
+    {
+      "name": "validate-world.mjs",
+      "exitCode": 0,
+      "ms": 435
+    },
+    {
+      "name": "b1-evidence-check.mjs",
+      "exitCode": 0,
+      "ms": 70
+    },
+    {
+      "name": "audit-stairs-qa.mjs",
+      "exitCode": 0,
+      "ms": 96
+    },
+    {
+      "name": "update-route-stations.mjs --check",
+      "exitCode": 0,
+      "ms": 140
+    },
+    {
+      "name": "audit-g2-topology.mjs --json --check",
+      "exitCode": 0,
+      "ms": 300
+    },
+    {
+      "name": "validate-walk-extras.mjs --json",
+      "exitCode": 0,
+      "ms": 504
+    }
+  ],
+  "notes": [
+    "Read-only: runs existing validators in read-only mode and writes only the optional --report JSON; temp files are removed.",
+    "tier=core is the requested aggregator scope (world validation, after-bypass, evidence/hash, stairs QA, stations, G2 arc length/corners). tier=extended lists the remaining known B1 G1-G7 gate requirements.",
+    "basis=computed comes from the current files / fresh subprocess output; basis=known-gap is a documented open requirement from docs/gates/B1-status.md that this prototype does not re-derive.",
+    "Verdict is PASS only when every blocking check is PASS. exitCode mirrors verdict (0 PASS, 1 FAIL); usage/runtime errors exit 2.",
+    "NOT_DONE and FAIL both block the gate. W-R1 (2026-12-19) signed maxStepAngle30/maxSlope50/minTurnRadiusM1.5/arcLengthTolerance1e-6; the topology audit near threshold (4.6 m), min s-gap (10 m) and endpoint tangent tolerance (5 deg) are still audit-provisional-unsigned.",
+    "g2.selfIntersectionEndpoints comes from a fresh audit-g2-topology.mjs --json --check (its checks + golden + selftest, snapshot-bound to the current full-profile); afterbypass.dispositionRegister comes from world-src/route-audit/overpass-disposition.json, which must cover all 19 topmost-culprits zones and bind the current after-bypass 0/0 audit. Neither adds an owner signature.",
+    "S6 (task-32): afterbypass.visualTopmost + g4.visualSource are computed from world-src/route-audit/visual-source-audit.json (V1-V10), the 66 generated/full-visual GLBs + manifest, and evidence/b1-visual-source-shots.json. PASS criterion for visual topmost = walkable band (core cols 4..8 = lats -2.3..2.3; same footprint as the 3-col collision ribbon): 0 flagged / 0 noSurface / 0 zones. DISCLOSURE: the auxiliary whole-13-col surface scan flags 6 high samples / 1 zone at s 9096.6-9100.6 (cross-leg shoulder overlap at the G2 min non-local approach rows 12230<->12340, d 6.734 m > 4.6 m provisional threshold); that is not claimed as \"0 flagged on the full 13-col surface\" and is not a walkable-band clearance failure. G4 is candidate-level same-source evidence only; draw-call QA is not measured.",
+    "S7 (task-34): g1.fullRouteProvenance is computed. fullRoute.decisionIds = 67 active candidate ids (7 fullBypasses + 49 fullCurves + 2 fullStairSmooths + 3 fullStairBypasses + 5 fullDetours + hairpin-chord-candidate fullExtension), candidate-pending-field-validation only. Windows stay source-s in data-repairs.json; build-world maps them to arc-s via arcAtSourceS. 44/66 cells carry overlapping candidate window ids; 22/66 carry only corridor-baseline-no-candidate-change (no active window intersects; unmodified corridor baseline). stairs-riser-omit is a stairs-only collision filter and not a full-route decision. world.sources/sourceIds add b1-decision-ledger = world-src/decisions/data-repairs.json (sha/bytes bound)."
+  ]
+}

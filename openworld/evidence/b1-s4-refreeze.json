@@ -1,0 +1,275 @@
+{
+  "schemaVersion": "b1-s4-refreeze-1",
+  "generatedAt": "2026-12-19T10:50:46.416Z",
+  "by": "b1-s4-refreeze",
+  "task": "task-26",
+  "objective": "Re-measure S4 evidence and re-freeze the hash chain / audit copies / repeatability / boundary mapping so that evidence.snapshotChain, afterbypass.binding and walk.repeatability turn PASS. Do not change route/build/decisions/world or the waiver.",
+  "snapshot": {
+    "stage": "S4",
+    "fullProfileSha256": "4e013c96c7c8668b518e7b4f55b1d2116587d8eaa3a62770abbf1ad302797896",
+    "fullProfileBytes": 1925013,
+    "worldV2Sha256": "b1188e556559d499e4bda668264ece725c3cb8f21f51de990b824ea844214d2c",
+    "worldV2ContentHash": "a61a04952840217d",
+    "worldV2GeneratedAt": "2026-12-19T10:39:50.588Z",
+    "sMax": 8821.601574565528,
+    "rows": 13042,
+    "decisionsSha256": "dbc7022259bb4bce3dcf8a8d90d243c47c7aed2acbbe6b0e237ddbca0bf5ed64",
+    "unchangedSinceS4Build": true,
+    "note": "No build was run; world.v2.json / full-profile.json mtime (10:39:50Z) and sha256 are the S4 snapshot from task-25. Only evidence, test-results and docs changed."
+  },
+  "trigger": {
+    "gateBefore": {
+      "pass": 10,
+      "fail": 5,
+      "notDone": 13,
+      "advisory": 1,
+      "blockers": 18,
+      "warnings": 1
+    },
+    "failing": {
+      "evidence.snapshotChain": "FAIL: 6/12 hashes match; metaOk=false; ledger inputs.final still S1",
+      "afterbypass.binding": "FAIL: evidenceCopiesMatch=false, freshAfterSnapshot=true, ledgerShaMatches=false",
+      "walk.repeatability": "FAIL: repeatRun2IdenticalTicks=true, ticksMatch=false, hashesBound=false (bi from S1)"
+    },
+    "warning": "evidence/b1-arc-reparam-boundaries.json did not match current 66 cell boundaries (stale after snapshot change)"
+  },
+  "actions": [
+    {
+      "step": "after-bypass audit re-run",
+      "command": "node scripts/audit-after-bypass.mjs",
+      "result": "exit 0: flagged 0 zones 0 maxEx 0 badSlope 1633 badAngles 3266 tiny 1633; generatedAt 2026-12-19T10:45:58.250Z",
+      "artifact": "world-src/route-audit/after-bypass-audit.json",
+      "sha256": "64ad6a4947c4d544c5370baaa007f4691dfe0e416453ca86a22ade52f189dcbd"
+    },
+    {
+      "step": "after-bypass evidence copies",
+      "command": "copy live audit byte-identically to evidence/b1-after-bypass-audit-final.json and -arc.json",
+      "result": "both sha256 == live 64ad6a4947c4d544..."
+    },
+    {
+      "step": "validate-world re-run",
+      "command": "node scripts/validate-world.mjs --report test-results/world-v2-validation.json",
+      "result": "exit 0: 0 errors / 320 warnings; 3 routes, 80 cells; contentHash a61a04952840217d; arc contract PASS",
+      "artifact": "test-results/world-v2-validation.json",
+      "sha256": "102ca2a1f8a0a941a99247a6413d376f852da27699fb15863c312c64f889cf10"
+    },
+    {
+      "step": "boundary mapping rebuild",
+      "command": "node .tmp/b1-s4-refreeze/refreeze-boundaries.mjs",
+      "result": "66 mappings from/to = current world.v2 full.cells[i].s; contiguous; previous S1 file archived; prevFrom/prevTo kept",
+      "artifact": "evidence/b1-arc-reparam-boundaries.json"
+    },
+    {
+      "step": "probe run 1 (canonical)",
+      "command": "node tests/probe-full-route.mjs",
+      "result": "exit 0; F 1->8821.5: 241150 ticks; R 8821.5->0: 228916 ticks; reached=true; stuck=false; fallRespawns=0; console/page errors 0/0; binding.ok=true; B1-EVIDENCE-CHECK PASS 25/25; generatedAt 2026-12-19T10:47:28.962Z; elapsedMs 53353",
+      "artifact": "evidence/b-full-route-probe.json (twin test-results/b-full-route-probe.json)",
+      "sha256": "bc75daa7bd143c4ddd511fbfe858003302706fc96143824eca5399170b32326c"
+    },
+    {
+      "step": "probe run 2 (repeat)",
+      "command": "B1_PROBE_OUT=.tmp/b1-s4-refreeze/probe-repeat.json node tests/probe-full-route.mjs",
+      "result": "exit 0; identical ticks/grounded/ungrounded/fall/reached/stuck and identical traceTail to run1; generatedAt 2026-12-19T10:48:27.593Z; elapsedMs 53425",
+      "artifact": "evidence/b-full-route-probe-repeat.json",
+      "sha256": "dc9305bdad1b92b67cffd76ad29b0faf8c230dfa3d6bbe8e81b1d00449e0ea9f"
+    },
+    {
+      "step": "bi summary rebuild",
+      "command": "node .tmp/b1-s4-refreeze/write-bi.mjs",
+      "result": "repeatRun2IdenticalTicks=true; probeFileSha256=bc75daa7bd143c4d...; repeatRun2GeneratedAt=2026-12-19T10:48:27.593Z",
+      "artifact": "evidence/b-full-route-probe-bi.json",
+      "sha256": "2b0d8c6917de1056ecf448d07ed62063bfca12c97d9268b57d138b2a0fee8536"
+    },
+    {
+      "step": "ledger re-freeze",
+      "command": "node .tmp/b1-s4-refreeze/build-ledger.mjs",
+      "result": "S4 ledger: 12/12 required inputs.final sha256 match current files; 15/15 assertions ok; S1 ledger archived at evidence/b1-arc-reparam.s1-archive.json",
+      "artifact": "evidence/b1-arc-reparam.json",
+      "sha256": "6cef16a0e470d87f379a424dfb76ccbd53899fead3e91b12d32b30897b248473"
+    },
+    {
+      "step": "gate re-run",
+      "command": "node scripts/validate-b1-gate.mjs --report evidence/b1-s4-refreeze-gate-report.json",
+      "result": "13 PASS / 2 FAIL / 13 NOT_DONE / 1 ADVISORY (blockers 15, warnings 0); the 3 target checks PASS; report copied to test-results/b1-gate-report.json",
+      "artifact": "evidence/b1-s4-refreeze-gate-report.json",
+      "sha256": "fd3e0f9fe13ee941b8e76f30914920fad1b41325cc3d128be776b6283f31c42a"
+    }
+  ],
+  "beforeAfter": [
+    {
+      "path": "evidence/b1-arc-reparam.json",
+      "role": "S4 snapshot hash-chain ledger (replaces S1 arc-reparam ledger; S1 narrative archived)",
+      "beforeSha256": "e3aefcc5e4b5ed67e00032dec2e4964a9096b084f2151defd810b330a831091b",
+      "afterSha256": "6cef16a0e470d87f379a424dfb76ccbd53899fead3e91b12d32b30897b248473",
+      "beforeBytes": 18737,
+      "afterBytes": 20350
+    },
+    {
+      "path": "evidence/b1-arc-reparam-boundaries.json",
+      "role": "66 cell boundary mapping rebuilt from current world.v2 full cells",
+      "beforeSha256": "a0fd998d9fca51b1e7f80fec9c051ee7f132ba4621e6f4c93bb80184cd787169",
+      "afterSha256": "c63ff409eb5576f9a4a0ba9ce995679c5b3a497c3b9ca25414e8651cf7978cab",
+      "beforeBytes": 18408,
+      "afterBytes": 23536
+    },
+    {
+      "path": "world-src/route-audit/after-bypass-audit.json",
+      "role": "fresh after-bypass re-scan (generatedAt 10:45:58.250Z)",
+      "beforeSha256": "451b92e04bbaff46231cea4fe7c69b63d2a764fe4d73449cd7ebc6b8b8af7096",
+      "afterSha256": "64ad6a4947c4d544c5370baaa007f4691dfe0e416453ca86a22ade52f189dcbd",
+      "beforeBytes": 449998,
+      "afterBytes": 449998
+    },
+    {
+      "path": "evidence/b1-after-bypass-audit-final.json",
+      "role": "byte copy of fresh audit",
+      "beforeSha256": "54241e3b28853ef17ae69132a2c2da9d2a25003877052b629bb2f65b9ff63137",
+      "afterSha256": "64ad6a4947c4d544c5370baaa007f4691dfe0e416453ca86a22ade52f189dcbd",
+      "beforeBytes": 456758,
+      "afterBytes": 449998
+    },
+    {
+      "path": "evidence/b1-after-bypass-audit-arc.json",
+      "role": "byte copy of fresh audit",
+      "beforeSha256": "3a4dc2d164132f1e5150567315f250f445de2304203b0c95dc884329c5988b13",
+      "afterSha256": "64ad6a4947c4d544c5370baaa007f4691dfe0e416453ca86a22ade52f189dcbd",
+      "beforeBytes": 236178,
+      "afterBytes": 449998
+    },
+    {
+      "path": "test-results/world-v2-validation.json",
+      "role": "fresh validate-world report",
+      "beforeSha256": "d521e60c55e37e15d85d238390b9951bacbec49e31df3c6210d9a0bb0911153b",
+      "afterSha256": "102ca2a1f8a0a941a99247a6413d376f852da27699fb15863c312c64f889cf10",
+      "beforeBytes": 27124,
+      "afterBytes": 27124
+    },
+    {
+      "path": "evidence/b-full-route-probe.json",
+      "role": "fresh probe run 1 (canonical)",
+      "beforeSha256": "5062e9ad2a91ca3abcb6b04411fc44310730f0145a7410a5a6005d6c948f5dbb",
+      "afterSha256": "bc75daa7bd143c4ddd511fbfe858003302706fc96143824eca5399170b32326c",
+      "beforeBytes": 36379,
+      "afterBytes": 36378
+    },
+    {
+      "path": "test-results/b-full-route-probe.json",
+      "role": "byte-identical probe twin",
+      "beforeSha256": "5062e9ad2a91ca3abcb6b04411fc44310730f0145a7410a5a6005d6c948f5dbb",
+      "afterSha256": "bc75daa7bd143c4ddd511fbfe858003302706fc96143824eca5399170b32326c",
+      "beforeBytes": 36379,
+      "afterBytes": 36378
+    },
+    {
+      "path": "evidence/b-full-route-probe-bi.json",
+      "role": "bi summary rebuilt from run1 + run2",
+      "beforeSha256": "ea8d75a8234c961d475a4052c051b1123209751277d855edc0c0d3927455d1b7",
+      "afterSha256": "2b0d8c6917de1056ecf448d07ed62063bfca12c97d9268b57d138b2a0fee8536",
+      "beforeBytes": 1458,
+      "afterBytes": 2170
+    }
+  ],
+  "newFiles": [
+    {
+      "path": "evidence/b-full-route-probe-repeat.json",
+      "role": "probe run 2 (repeat evidence), full JSON",
+      "sha256": "dc9305bdad1b92b67cffd76ad29b0faf8c230dfa3d6bbe8e81b1d00449e0ea9f",
+      "bytes": 36380
+    },
+    {
+      "path": "evidence/b1-arc-reparam.s1-archive.json",
+      "role": "verbatim S1 arc-reparam ledger (sha == old b1-arc-reparam.json)",
+      "sha256": "e3aefcc5e4b5ed67e00032dec2e4964a9096b084f2151defd810b330a831091b",
+      "bytes": 18737
+    },
+    {
+      "path": "evidence/b1-arc-reparam-boundaries.s1-archive.json",
+      "role": "verbatim S1 boundary mapping",
+      "sha256": "a0fd998d9fca51b1e7f80fec9c051ee7f132ba4621e6f4c93bb80184cd787169",
+      "bytes": 18408
+    },
+    {
+      "path": "evidence/b1-s4-refreeze-gate-report.json",
+      "role": "gate report after re-freeze (13 PASS / 2 FAIL / 13 NOT_DONE / 1 ADVISORY)",
+      "sha256": "fd3e0f9fe13ee941b8e76f30914920fad1b41325cc3d128be776b6283f31c42a",
+      "bytes": 43628
+    },
+    {
+      "path": "test-results/b1-gate-report.json",
+      "role": "byte-identical copy of the same gate report",
+      "sha256": "fd3e0f9fe13ee941b8e76f30914920fad1b41325cc3d128be776b6283f31c42a",
+      "bytes": 43628
+    },
+    {
+      "path": "evidence/b1-s4-refreeze.json",
+      "role": "this refreeze summary (not self-hashed)"
+    }
+  ],
+  "gate": {
+    "report": "evidence/b1-s4-refreeze-gate-report.json",
+    "reportSha256": "fd3e0f9fe13ee941b8e76f30914920fad1b41325cc3d128be776b6283f31c42a",
+    "reportGeneratedAt": "2026-12-19T10:50:04.380Z",
+    "before": {
+      "pass": 10,
+      "fail": 5,
+      "notDone": 13,
+      "advisory": 1,
+      "blockers": 18,
+      "warnings": 1
+    },
+    "after": {
+      "pass": 13,
+      "fail": 2,
+      "notDone": 13,
+      "advisory": 1,
+      "blockers": 15,
+      "warnings": 0
+    },
+    "flippedToPass": [
+      "evidence.snapshotChain",
+      "afterbypass.binding",
+      "walk.repeatability"
+    ],
+    "remainingFail": [
+      {
+        "id": "g2.minTurnRadius",
+        "detail": "1 m arc-length resample (8822 samples): min turn radius 1.61 m at arc s 93 (turn 35.36 deg); max resampled step 35.36 deg at 93; 14 resampled steps >30 deg. Reviewer-suggested threshold, not owner-signed."
+      },
+      {
+        "id": "stations.reachability",
+        "detail": "7 stations are >20 m off the current guide (low confidence): jingshiyu, wangrensong, chaoyangdong, tianjie, bixiaci, wuyueduzun, yuhuangding; max offset 200.26 m (jingshiyu). No source-level disposition/waiver yet."
+      }
+    ],
+    "remainingNotDone": [
+      "g2.thresholdsSigned",
+      "g2.selfIntersectionEndpoints",
+      "afterbypass.visualTopmost",
+      "afterbypass.dispositionRegister",
+      "walk.perTickTrace",
+      "walk.continuousRoundTrip",
+      "walk.robustness",
+      "walk.ciWired",
+      "stations.wired",
+      "portals.coverage",
+      "g1.fullRouteProvenance",
+      "g4.visualSource",
+      "g7.gateWired"
+    ],
+    "advisory": [
+      "stations.sNearestCurrentMonotonic"
+    ]
+  },
+  "notChanged": [
+    "public/data/generated/full-profile.json",
+    "public/data/world.v2.json",
+    "public/data/generated/full/* collision files",
+    "world-src/decisions/data-repairs.json",
+    "scripts/build-world.mjs",
+    "scripts/validate-world.mjs",
+    "src/game/stairsWorld.ts",
+    "src/game/app.ts",
+    "tests/probe-full-route.mjs",
+    "docs/gates/B1-waiver-request.md"
+  ],
+  "verdict": "B1 gate still FAIL (2 FAIL + 13 NOT_DONE, 15 blockers): g2.minTurnRadius (1.61 m < 4 m provisional threshold, waiver request pending owner signature) and stations.reachability (7 low stations). B1 NOT PASSED. This task fixed only the 3 evidence-chain FAILs; it did not touch the waiver or the remaining failures."
+}

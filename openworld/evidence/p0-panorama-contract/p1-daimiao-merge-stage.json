@@ -1,0 +1,97 @@
+{
+  "schemaVersion": "p0-panorama-world-v3-stage-1",
+  "generatedAt": "2026-12-20T03:56:25.590Z",
+  "stage": "panorama P0 world.v3 staged from canonical world.v2 (additive only; canonical untouched)",
+  "canonical": {
+    "path": "public/data/world.v2.json",
+    "sha256": "fc28790c7c7573de90b5b729831849bebe4f266263a181c0d785154e8fff376a",
+    "bytes": 459131,
+    "contentHash": "deb17775e7544583",
+    "generatedAt": "2026-12-20T03:45:30.689Z",
+    "untouched": true
+  },
+  "staged": {
+    "path": "public/data/world.v3.json",
+    "sha256": "5102791e838b5ebb18b66f24ea1494bbbbb0aa3d803d2a390b6761bdc0ee3c5d",
+    "bytes": 601450,
+    "contentHash": "deb17775e7544583",
+    "attractionsHash": "b60b33aab8487092",
+    "schemaVersion": "world.v3"
+  },
+  "attached": {
+    "attractions": 26,
+    "attractionsHash": "b60b33aab8487092",
+    "contentHash": "deb17775e7544583",
+    "sourceSha256": "549fd5c50c09a8e632ca9b83f336771538b922909334744d70d05484ce764aee",
+    "inventorySha256": "887032dc1622b34cc88516a476ec23e5c82de77de00b7809cb8d2c39f031c997",
+    "anchorPriorSha256": "adb8df5bc70522fc14faabdd3595f5de71ca79f9d04b880b2474f33c72dd41f0",
+    "stationSourceSha256": "b50c52646cfd68c64be86bfd9f2938c0436f5d3f5e8636489d9b87d571495659"
+  },
+  "panorama": {
+    "contract": "panorama-attractions-1",
+    "schema": "world-src/schema/world.v3.schema.json",
+    "source": "world-src/panorama/attractions.json",
+    "sourceSha256": "549fd5c50c09a8e632ca9b83f336771538b922909334744d70d05484ce764aee",
+    "sourceBytes": 145357,
+    "generatedAt": "2026-12-20T03:55:06.432Z",
+    "generatedBy": "scripts/build-attractions.mjs",
+    "stagedBy": "scripts/stage-world-v3.mjs",
+    "stationSource": "world-src/route-stations.json",
+    "stationSourceSha256": "b50c52646cfd68c64be86bfd9f2938c0436f5d3f5e8636489d9b87d571495659",
+    "stationSourceBytes": 90029,
+    "anchorPrior": "world-src/panorama/attraction-anchor-prior.json",
+    "anchorPriorSha256": "adb8df5bc70522fc14faabdd3595f5de71ca79f9d04b880b2474f33c72dd41f0",
+    "inventory": "world-src/panorama/landmark-inventory.json",
+    "inventorySha256": "887032dc1622b34cc88516a476ec23e5c82de77de00b7809cb8d2c39f031c997"
+  },
+  "counts": {
+    "contract": "panorama-attractions-1",
+    "count": 26,
+    "stationCount": 26,
+    "byStatus": {
+      "partial": 1,
+      "contract-only": 25
+    },
+    "lodStates": {
+      "lod0": {
+        "ready": 1,
+        "missing": 25
+      },
+      "lod1": {
+        "ready": 1,
+        "missing": 25
+      },
+      "hlod": {
+        "missing": 26
+      }
+    },
+    "collisionStates": {
+      "missing": 26
+    },
+    "views": {
+      "total": 2,
+      "arrival": 1,
+      "hero": 1
+    },
+    "audioZones": 26,
+    "navigation": {
+      "entries": 26,
+      "maxEntryNodeDistanceM": 0.6
+    },
+    "anchorGap": {
+      "maxM": 87.1
+    }
+  },
+  "validation": {
+    "report": "evidence/p0-panorama-contract/world-v3-validation.json",
+    "errors": 0,
+    "warnings": 240
+  },
+  "contractGate": {
+    "report": "evidence/p0-panorama-contract/panorama-gate-contract-only.json",
+    "pass": true,
+    "checks": 19,
+    "totalChecks": 19
+  },
+  "next": "run node scripts/validate-panorama-gate.mjs for the full P0 gate (incl. landmark-inventory 26/26, 0 unknown)"
+}

@@ -1,0 +1,1116 @@
+{
+  "schemaVersion": "pano-hike-merge-e2e-1",
+  "task": "W35 task-152",
+  "generatedAt": "2026-12-22T11:05:39.529Z",
+  "base": "http://127.0.0.1:4180",
+  "legacyBase": "http://127.0.0.1:4174",
+  "world": {
+    "contentHash": "4997064cd74b8e0d",
+    "sha256": "e3bb50e0d4cd00361419b9d9ebe7bcccb50e6115d10815655b8cf6140a5846a3",
+    "sMax": 9887.018595794769,
+    "schemaVersion": "world.v2",
+    "walkableUnionActive": true,
+    "unionHash": "0a86a610cf984450",
+    "unionChunks": 80,
+    "routeIds": [
+      "street",
+      "stairs",
+      "full"
+    ]
+  },
+  "passed": 81,
+  "failed": 0,
+  "verdict": "PASS",
+  "checks": [
+    {
+      "id": "legacy.untouched",
+      "ok": true,
+      "detail": "{\"src/pages/HikePage.tsx\":{\"sha256\":\"44f461638ca5147da9c823be8e8a24a58872e5f991be1ccc6564085f81e06273\",\"bytes\":34214,\"mtime\":\"2026-12-19T03:50:59.930Z\"},\"src/pages/HikePhysicsShell.tsx\":{\"sha256\":\"3266c54f6442ad450b63d1f30661af8c409a3381a0a30170f59b51048d9be416\",\"bytes\":25316,\"mtime\":\"2026-12-19T03:56:28.180Z\"},\"src/pages/HikePhysicsPage.tsx\":{\"sha256\":\"4766c6e0aafb8313f319fdb4be3d98fabe879a8a7a03e357f738a9995a3fe139\",\"bytes\":61768,\"mtime\":\"2026-12-19T05:44:00.010Z\"}}"
+    },
+    {
+      "id": "legacy.ownHikeEntryRestoredSource",
+      "ok": true,
+      "detail": "{\"src/components/SiteHeader.tsx\":{\"exists\":true,\"sha256\":\"a9f85bb45c10c822dbc407ff99601bbed312a6926c1c8442980107610011ad81\",\"bytes\":4884,\"mtime\":\"2026-12-21T05:50:43.636Z\"},\"src/components/SiteFooter.tsx\":{\"exists\":true,\"sha256\":\"f2005d6bd4172a1d40fdf7cbd8d5f363350e899815d912007aa5c7a3dc730af0\",\"bytes\":2707,\"mtime\":\"2026-12-21T05:50:35.541Z\"},\"src/lib/entry.ts\":{\"exists\":false}}"
+    },
+    {
+      "id": "server.openworldDev4180Script",
+      "ok": true,
+      "detail": "vite --host 127.0.0.1 --port 4180 --strictPort"
+    },
+    {
+      "id": "server.noDev4174TakeoverScript",
+      "ok": true,
+      "detail": "dev:4174 removed — 4174 belongs to the restored legacy site"
+    },
+    {
+      "id": "server.openworld4180IsOpenworld",
+      "ok": true,
+      "detail": "{\"base\":\"http://127.0.0.1:4180\",\"status\":200,\"hasOpenworldEntry\":true,\"title\":\"数游泰山 · 泰山御道 · 一日登顶\",\"bytes\":696}"
+    },
+    {
+      "id": "server.legacy4174Restored",
+      "ok": true,
+      "detail": "{\"base\":\"http://127.0.0.1:4174\",\"status\":200,\"looksLikeLegacy\":true,\"title\":\"数游泰山 · 三维漫游登泰山\",\"bytes\":924}"
+    },
+    {
+      "id": "home.ready",
+      "ok": true,
+      "detail": "ready=true"
+    },
+    {
+      "id": "home.4180HomeNoHikeAutoJump",
+      "ok": true,
+      "detail": "{\"screen\":\"title\",\"hikeActive\":false,\"hash\":\"\"}"
+    },
+    {
+      "id": "home.hikeLinkOpensLegacyHikeNewWindow",
+      "ok": true,
+      "detail": "{\"id\":\"hike-link\",\"hrefAttr\":\"http://127.0.0.1:4174/#/hike\",\"href\":\"http://127.0.0.1:4174/#/hike\",\"target\":\"_blank\",\"rel\":\"noopener noreferrer\",\"text\":\"键盘徒步 ↗\",\"visible\":true}"
+    },
+    {
+      "id": "home.officialSiteLinkNewWindow",
+      "ok": true,
+      "detail": "{\"id\":\"official-site-link\",\"hrefAttr\":\"http://127.0.0.1:4174/\",\"href\":\"http://127.0.0.1:4174/\",\"target\":\"_blank\",\"rel\":\"noopener noreferrer\",\"text\":\"回官网 ↗\",\"visible\":true}"
+    },
+    {
+      "id": "home.noUiLinkToOpenworldHike",
+      "ok": true,
+      "detail": "{\"sameOriginHike\":[],\"startLinks\":[\"quality-switch=?zone=full&mainline=1&quality=high\",\"merged-preview-link=?merged=1&quality=standard\",\"hike-link=http://127.0.0.1:4174/#/hike\",\"official-site-link=http://127.0.0.1:4174/\",\"zone-link-street=?zone=street&quality=standard\",\"zone-link-stairs=?zone=stairs&quality=standard\",\"zone-link-mainline=?zone=full&mainline=1&quality=standard\",\"zone-link-panorama=?panorama=1&quality=standard\"]}"
+    },
+    {
+      "id": "home.hikeLinkOpensLegacyOwnHikeInNewWindow",
+      "ok": true,
+      "detail": "{\"href\":\"http://127.0.0.1:4174/#/hike\",\"title\":\"数游泰山 · 三维漫游登泰山\",\"hasOldHike\":true,\"mode\":\"physics\",\"hasOpenworld\":false}"
+    },
+    {
+      "id": "home.hikeLinkDoesNotNavigate4180",
+      "ok": true,
+      "detail": "{\"href\":\"http://127.0.0.1:4180/?quality=standard&overview=0&hikee2e=home-1797937383217\",\"hash\":\"\",\"hikeActive\":false}"
+    },
+    {
+      "id": "home.officialSiteLinkOpensLegacyHomeNewWindow",
+      "ok": true,
+      "detail": "{\"href\":\"http://127.0.0.1:4174/\",\"title\":\"数游泰山 · 三维漫游登泰山\",\"hasRoot\":true,\"hasOpenworld\":false}"
+    },
+    {
+      "id": "desktop.bootReady",
+      "ok": true,
+      "detail": "ready=true"
+    },
+    {
+      "id": "boot.worldContentHashMatches",
+      "ok": true,
+      "detail": "{\"loaded\":{\"contentHash\":\"4997064cd74b8e0d\",\"schemaVersion\":\"world.v2\",\"walkableUnionActive\":true},\"file\":{\"contentHash\":\"4997064cd74b8e0d\",\"sha256\":\"e3bb50e0d4cd00361419b9d9ebe7bcccb50e6115d10815655b8cf6140a5846a3\",\"sMax\":9887.018595794769,\"schemaVersion\":\"world.v2\",\"walkableUnionActive\":true,\"unionHash\":\"0a86a610cf984450\",\"unionChunks\":80,\"routeIds\":[\"street\",\"stairs\",\"full\"]}}"
+    },
+    {
+      "id": "boot.walkableUnionIsDefault",
+      "ok": true,
+      "detail": "{\"contentHash\":\"4997064cd74b8e0d\",\"schemaVersion\":\"world.v2\",\"walkableUnionActive\":true}"
+    },
+    {
+      "id": "boot.hikeRouteActive",
+      "ok": true,
+      "detail": "{\"stopId\":null,\"source\":null,\"invalidStop\":null,\"invalidArea\":null,\"sMeters\":null,\"legacyRoute\":false}"
+    },
+    {
+      "id": "boot.worldIsSameFullRoute",
+      "ok": true,
+      "detail": "{\"zone\":\"full\",\"routeMaxS\":9887.018595794769,\"S_MAX\":9887.018595794769}"
+    },
+    {
+      "id": "boot.titleIntroShown",
+      "ok": true,
+      "detail": "{\"screen\":\"title\",\"intro\":true,\"startHidden\":true,\"hudHidden\":true}"
+    },
+    {
+      "id": "boot.introCopy",
+      "ok": true,
+      "detail": "数游泰山 · 泰山物理自由行走 · 第一人称\n\n泰山，走进去。\n\n同一个泰山，同一条御道，同一份行囊。岱庙、红门、十八盘、南天门、日观峰——26 站，9.9 公里。WASD 自由行走，Shift 奔跑"
+    },
+    {
+      "id": "boot.dataAttrs",
+      "ok": true,
+      "detail": "{\"hikeMode\":\"hike\",\"hikeStarted\":\"0\",\"hikeHud\":\"1\",\"hikeMenu\":\"0\",\"hikeLocked\":\"0\",\"hikeFullscreen\":\"0\",\"hikeView\":\"first\",\"hikeFov\":\"68\",\"hikeSensitivity\":\"1.00\",\"hikeBob\":\"1\",\"hikeHeading\":\"351\",\"hikeReady\":\"1\",\"hikeSpeed\":\"0.0\",\"hikeS\":\"0.00\",\"hikeStop\":\"\"}"
+    },
+    {
+      "id": "boot.entryVistaSuppressed",
+      "ok": true,
+      "detail": "{\"enabled\":false,\"phase\":\"off\"}"
+    },
+    {
+      "id": "boot.autoOverviewSuppressed",
+      "ok": true,
+      "detail": "overview-cine-active=false"
+    },
+    {
+      "id": "boot.stationCount26",
+      "ok": true,
+      "detail": "{\"count\":26,\"s\":0}"
+    },
+    {
+      "id": "start.enterStartsHike",
+      "ok": true,
+      "detail": "{\"screen\":\"playing\",\"started\":true,\"locked\":true}"
+    },
+    {
+      "id": "start.pointerLocked",
+      "ok": true,
+      "detail": "locked=true"
+    },
+    {
+      "id": "pointerlock.mouseLookChangesYaw",
+      "ok": true,
+      "detail": "{\"yaw0\":-2.981408835835836,\"yaw1\":-4.356408835835836,\"delta\":-1.375}"
+    },
+    {
+      "id": "hud.tabHides",
+      "ok": true,
+      "detail": "{\"d\":\"0\",\"topOpacity\":\"0\",\"peek\":true}"
+    },
+    {
+      "id": "hud.tabShowsAgain",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "id": "keys.wWalksForward",
+      "ok": true,
+      "detail": "{\"s0\":0,\"s1\":2.0056919005669847,\"speed\":2.2000000000000015,\"grounded\":true,\"fall\":0}"
+    },
+    {
+      "id": "keys.shiftRunsFaster",
+      "ok": true,
+      "detail": "{\"walkMax\":2.2000000000000015,\"runMax\":4.999999999999997,\"runTier\":\"run\"}"
+    },
+    {
+      "id": "keys.spaceJumps",
+      "ok": true,
+      "detail": "{\"jump0\":0,\"jump1\":1,\"airSeen\":true,\"landedAfterJump\":true,\"groundedAfter\":true,\"landingCount\":1}"
+    },
+    {
+      "id": "keys.arrowLeftTurns",
+      "ok": true,
+      "detail": "{\"yawA\":-2.981408835835836,\"yawB\":-2.081408835835842,\"delta\":0.8999999999999941}"
+    },
+    {
+      "id": "keys.arrowUpWalks",
+      "ok": true,
+      "detail": "{\"before\":0,\"after\":1.0028459502834923}"
+    },
+    {
+      "id": "keys.cTogglesThirdPerson",
+      "ok": true,
+      "detail": "{\"mode\":\"third\",\"d\":\"third\",\"h\":\"third\"}"
+    },
+    {
+      "id": "keys.cTogglesBackFirstPerson",
+      "ok": true,
+      "detail": "{\"mode\":\"first\",\"d\":\"first\"}"
+    },
+    {
+      "id": "keys.vAlsoTogglesView",
+      "ok": true,
+      "detail": "third"
+    },
+    {
+      "id": "keys.rResetsToStart",
+      "ok": true,
+      "detail": "{\"beforeR\":2.0056919005669847,\"afterR\":0,\"resetOk\":true}"
+    },
+    {
+      "id": "pause.escOpensHikeMenu",
+      "ok": true,
+      "detail": "{\"screen\":\"paused\",\"menu\":\"1\",\"locked\":false,\"menuVisible\":true,\"fov\":\"68\",\"sens\":\"1\",\"bob\":true,\"options\":27,\"hud\":\"1\",\"pauseTitle\":\"PAUSED · 暂停\\n\\n山间小憩\\n✕\\n\\n第 01 站 · 岱庙 · 海拔 154 m · 0.0 km/h · 落地 · 第一人称 · 最近 岱庙 0 m\\n\\n\"}"
+    },
+    {
+      "id": "pause.controlsMatchSettings",
+      "ok": true,
+      "detail": "{\"fov\":\"68\",\"sens\":\"1\",\"bob\":true,\"options\":27}"
+    },
+    {
+      "id": "settings.fovSliderLive",
+      "ok": true,
+      "detail": "{\"hike\":80,\"camera\":1.3962634015954636,\"settings\":1.3962634015954636,\"stored\":1.3962634015954636,\"data\":\"80\",\"out\":\"80°\"}"
+    },
+    {
+      "id": "settings.sensitivitySliderLive",
+      "ok": true,
+      "detail": "{\"hike\":1.5,\"input\":0.0033,\"settings\":1.5,\"stored\":1.5,\"data\":\"1.50\",\"out\":\"1.50×\"}"
+    },
+    {
+      "id": "settings.headbobTogglePersists",
+      "ok": true,
+      "detail": "{\"hike\":false,\"data\":\"0\",\"prefs\":{\"headBob\":false},\"out\":\"关\"}"
+    },
+    {
+      "id": "pause.escapeResumesAndRelocks",
+      "ok": true,
+      "detail": "{\"screen\":\"playing\",\"locked\":true,\"look\":true}"
+    },
+    {
+      "id": "headbob.offMeansNoCameraOffset",
+      "ok": true,
+      "detail": "maxAbs=0.00000"
+    },
+    {
+      "id": "headbob.onMovesEyeWithLegacyAmplitude",
+      "ok": true,
+      "detail": "maxAbs=0.02808"
+    },
+    {
+      "id": "fullscreen.fEnters",
+      "ok": true,
+      "detail": "{\"mode\":\"native\",\"on\":{\"d\":\"1\",\"label\":[\"退出全屏\",\"退出全屏\"],\"elem\":true}}"
+    },
+    {
+      "id": "fullscreen.fExits",
+      "ok": true,
+      "detail": "{\"d\":\"0\",\"elem\":false,\"exit\":null}"
+    },
+    {
+      "id": "deepLink.pickerJumpsToShibapan",
+      "ok": true,
+      "detail": "{\"s\":8090.665323508177,\"stopId\":\"shibapan\",\"hash\":\"#/hike?stop=shibapan\",\"name\":\"十八盘\",\"screen\":\"playing\"}"
+    },
+    {
+      "id": "deepLink.arrivedGroundedNoFall",
+      "ok": true,
+      "detail": "{\"grounded\":true,\"fall\":0,\"screen\":\"playing\"}"
+    },
+    {
+      "id": "deepLink.hashchangeJumpsToNantianmen",
+      "ok": true,
+      "detail": "{\"beforeNavS\":8090.665323508177,\"s\":8523.388048157478,\"stopId\":\"nantianmen\",\"name\":\"南天门\",\"screen\":\"playing\"}"
+    },
+    {
+      "id": "deepLink.invalidStopShowsNoticeNoTeleport",
+      "ok": true,
+      "detail": "{\"sBeforeBad\":8523.388048157478,\"s\":8523.388048157478,\"route\":{\"stopId\":null,\"source\":null,\"invalidStop\":\"no-such-station\",\"invalidArea\":null,\"sMeters\":null,\"legacyRoute\":false},\"toast\":\"未找到站点：no-such-station · 已留在当前位置\",\"screen\":\"playing\"}"
+    },
+    {
+      "id": "deepLink.legacyAreaAlias",
+      "ok": true,
+      "detail": "{\"s\":1677.7146716235395,\"stopId\":\"guandimiao\",\"source\":\"area\"}"
+    },
+    {
+      "id": "deepLink.legacySLink",
+      "ok": true,
+      "detail": "{\"s\":8090.103896754272,\"source\":\"s\",\"sMeters\":8090}"
+    },
+    {
+      "id": "hash.leaveRestoresNormalHud",
+      "ok": true,
+      "detail": "{\"sBefore\":8090.103896754272,\"sAfter\":8090.103896754272,\"screen\":\"playing\"}"
+    },
+    {
+      "id": "hash.reenterWhilePlayingResumesHikeHud",
+      "ok": true,
+      "detail": "{\"screen\":\"playing\",\"started\":true,\"introVisible\":false,\"topVisible\":true,\"s\":8090.103896754272,\"hudRootVisible\":false}"
+    },
+    {
+      "id": "save.hikePauseWritesSameAutoSlot",
+      "ok": true,
+      "detail": "{\"has\":true,\"saveVersion\":2,\"s\":8090.103896754272,\"routeId\":\"full\",\"savedReason\":\"pause\",\"stateS\":8090.103896754272}"
+    },
+    {
+      "id": "same.reloadNormalSeesHikeSettings",
+      "ok": true,
+      "detail": "{\"hikeActive\":false,\"zone\":\"full\",\"fov\":1.3962634015954636,\"sensitivity\":1.5,\"saveS\":8090.103896754272,\"screen\":\"title\",\"hash\":\"\"}"
+    },
+    {
+      "id": "same.saveSlotShared",
+      "ok": true,
+      "detail": "saved=8090.103896754272 hikeSaved=8090.103896754272"
+    },
+    {
+      "id": "overview.fabAvailableInHike",
+      "ok": true,
+      "detail": "{\"visible\":true,\"z\":\"48\",\"overview\":false}"
+    },
+    {
+      "id": "legacy.homeRestored4174",
+      "ok": true,
+      "detail": "{\"title\":\"数游泰山 · 三维漫游登泰山\",\"url\":\"http://127.0.0.1:4174/\",\"hasRoot\":true,\"hasOpenworldBoot\":false}"
+    },
+    {
+      "id": "legacy.allSixNavEntries",
+      "ok": true,
+      "detail": "[\"01全景\",\"02红门朝圣\",\"03键盘徒步\",\"04全山路线\",\"05景点志\",\"06影像志\"]"
+    },
+    {
+      "id": "legacy.openworldEntryLinkOnLegacyHeader",
+      "ok": true,
+      "detail": "{\"href\":\"http://127.0.0.1:4180/\",\"hrefResolved\":\"http://127.0.0.1:4180/\",\"target\":\"_blank\",\"text\":\"进入数游泰山游览\"}"
+    },
+    {
+      "id": "legacy.headerHikeButtonCount",
+      "ok": true,
+      "detail": "count=1"
+    },
+    {
+      "id": "legacy.headerHikeOpensLegacyOwnHike",
+      "ok": true,
+      "detail": "{\"href\":\"http://127.0.0.1:4174/#/hike\",\"title\":\"数游泰山 · 三维漫游登泰山\",\"mode\":\"physics\",\"ready\":\"1\",\"hasHikePage\":true,\"intro\":true,\"hasOpenworld\":false,\"bodyHikeImmersive\":true}"
+    },
+    {
+      "id": "legacy.footerHikeButtonPresent",
+      "ok": true,
+      "detail": "count=1"
+    },
+    {
+      "id": "legacy.footerHikeOpensLegacyOwnHike",
+      "ok": true,
+      "detail": "{\"href\":\"http://127.0.0.1:4174/#/hike\",\"hasHikePage\":true,\"ready\":\"1\",\"hasOpenworld\":false}"
+    },
+    {
+      "id": "mobile.bootReady",
+      "ok": true,
+      "detail": "ready=true"
+    },
+    {
+      "id": "mobile.introShownBeforeStart",
+      "ok": true,
+      "detail": "{\"active\":true,\"stopId\":\"daimiao\",\"touchDisplayAtIntro\":\"none\",\"introVisible\":true,\"coarse\":true}"
+    },
+    {
+      "id": "mobile.tapStartEntersPlaying",
+      "ok": true,
+      "detail": "{\"locked\":false,\"screen\":\"playing\",\"touchDisplay\":\"flex\",\"hints\":\"none\"}"
+    },
+    {
+      "id": "mobile.joystickWalks",
+      "ok": true,
+      "detail": "{\"sBeforeStick\":0,\"held\":{\"s\":2.0056919005669847,\"speed\":2.2000000000000015,\"touch\":{\"stickActive\":true,\"runLock\":false},\"active\":true},\"after\":{\"speed\":0,\"touch\":{\"stickActive\":false,\"runLock\":false}}}"
+    },
+    {
+      "id": "mobile.touchDragLookChangesYaw",
+      "ok": true,
+      "detail": "{\"yaw0\":-2.981408835835836,\"yaw1\":-2.825408835835836,\"delta\":0.15600000000000014}"
+    },
+    {
+      "id": "mobile.jumpButtonJumps",
+      "ok": true,
+      "detail": "{\"before\":0,\"after\":1,\"grounded\":false}"
+    },
+    {
+      "id": "mobile.viewButtonTogglesThirdPerson",
+      "ok": true,
+      "detail": "third"
+    },
+    {
+      "id": "mobile.runButtonTogglesRun",
+      "ok": true,
+      "detail": "{\"pressed\":\"true\",\"touch\":{\"stickActive\":false,\"runLock\":true}}"
+    },
+    {
+      "id": "mobile.pauseButtonOpensMenu",
+      "ok": true,
+      "detail": "{\"screen\":\"paused\",\"menu\":\"1\",\"visible\":true}"
+    },
+    {
+      "id": "mobile.resumeButtonResumes",
+      "ok": true,
+      "detail": "playing"
+    },
+    {
+      "id": "global.noConsoleErrors",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "id": "global.noPageErrors",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "id": "global.noApiErrors",
+      "ok": true,
+      "detail": "[]"
+    }
+  ],
+  "samples": {
+    "desktop": {
+      "homeLinks": {
+        "screen": "title",
+        "hikeActive": false,
+        "hash": "",
+        "title": "数游泰山 · 泰山御道 · 一日登顶",
+        "startVisible": true,
+        "hikeLink": {
+          "id": "hike-link",
+          "hrefAttr": "http://127.0.0.1:4174/#/hike",
+          "href": "http://127.0.0.1:4174/#/hike",
+          "target": "_blank",
+          "rel": "noopener noreferrer",
+          "text": "键盘徒步 ↗",
+          "visible": true
+        },
+        "officialLink": {
+          "id": "official-site-link",
+          "hrefAttr": "http://127.0.0.1:4174/",
+          "href": "http://127.0.0.1:4174/",
+          "target": "_blank",
+          "rel": "noopener noreferrer",
+          "text": "回官网 ↗",
+          "visible": true
+        },
+        "sameOriginHike": [],
+        "startLinks": [
+          "quality-switch=?zone=full&mainline=1&quality=high",
+          "merged-preview-link=?merged=1&quality=standard",
+          "hike-link=http://127.0.0.1:4174/#/hike",
+          "official-site-link=http://127.0.0.1:4174/",
+          "zone-link-street=?zone=street&quality=standard",
+          "zone-link-stairs=?zone=stairs&quality=standard",
+          "zone-link-mainline=?zone=full&mainline=1&quality=standard",
+          "zone-link-panorama=?panorama=1&quality=standard"
+        ]
+      },
+      "hikeLinkPopup": {
+        "href": "http://127.0.0.1:4174/#/hike",
+        "title": "数游泰山 · 三维漫游登泰山",
+        "hasOldHike": true,
+        "mode": "physics",
+        "hasOpenworld": false
+      },
+      "afterHikeLinkPopup": {
+        "href": "http://127.0.0.1:4180/?quality=standard&overview=0&hikee2e=home-1797937383217",
+        "hash": "",
+        "hikeActive": false
+      },
+      "officialLinkPopup": {
+        "href": "http://127.0.0.1:4174/",
+        "title": "数游泰山 · 三维漫游登泰山",
+        "hasRoot": true,
+        "hasOpenworld": false
+      },
+      "boot": {
+        "hike": {
+          "active": true,
+          "hash": "#/hike",
+          "route": {
+            "stopId": null,
+            "source": null,
+            "invalidStop": null,
+            "invalidArea": null,
+            "sMeters": null,
+            "legacyRoute": false
+          },
+          "screen": "title",
+          "started": false,
+          "hudVisible": true,
+          "locked": false,
+          "fullscreen": false,
+          "view": "first",
+          "fovDeg": 68,
+          "sensitivity": 1,
+          "headBob": true,
+          "bobOffset": 0,
+          "heading": 350.82214329640556,
+          "cardinal": "北",
+          "speedKmh": 0,
+          "grounded": true,
+          "s": 0,
+          "sMax": 9887.018595794769,
+          "stopId": null,
+          "nextStop": {
+            "id": "daimiao",
+            "name": "岱庙",
+            "order": 1,
+            "s": 0,
+            "remainingM": 0,
+            "atStop": true
+          },
+          "nearestStation": {
+            "id": "daimiao",
+            "name": "岱庙",
+            "distanceM": 0
+          },
+          "touch": {
+            "stickActive": false,
+            "runLock": false
+          },
+          "overviewActive": false,
+          "notice": null,
+          "stationCount": 26
+        },
+        "state": {
+          "zone": "full",
+          "ready": true,
+          "started": false,
+          "locked": false,
+          "x": 26.56,
+          "y": 154.08,
+          "z": -4.3,
+          "s": 0,
+          "lateral": 0,
+          "speed": 0,
+          "grounded": true,
+          "yaw": -2.981408835835836,
+          "pitch": -0.02,
+          "tick": 77,
+          "fallRespawns": 0,
+          "quality": {
+            "requested": "standard",
+            "tier": "standard",
+            "backend": "webgl2",
+            "devicePixelRatio": 1,
+            "basePixelRatio": 1,
+            "renderScale": 1,
+            "effectivePixelRatio": 1,
+            "hardwareScaling": 1,
+            "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36"
+          },
+          "stats": {
+            "zone": "full",
+            "startedAt": "2026-12-22T11:03:30.061Z",
+            "fetchMs": 934,
+            "glbLoadMs": 0,
+            "physicsMs": 1487,
+            "totalMs": 2423.9,
+            "glbBytes": 0,
+            "colliderBytes": 4652074,
+            "glbTriangles": 0,
+            "glbMeshes": 0,
+            "colliderBodies": 116,
+            "groundTriangles": 0,
+            "colliderProxies": 116,
+            "collisionDocBytes": 4652074,
+            "notes": [
+              "B3: WorldStreamer v2 route runtime (default for all routes) — anchor-window prefetch, gate-first layer order, maxConcurrent=2, abort/retry/backoff, byte budgets.",
+              "B3/B4: route.streaming.requiredLayers = [\"gameplay\",\"collision\",\"navigation\"]; navigation is a required gate layer (nav-cell-v1 blocks, loader registered).",
+              "B4: navigation gate = verified nav-cell-v1 per-cell blocks (bytes/sha256 checked); cross-cell portal edges live in route.navigation.manifest (loadNavigationManifest).",
+              "B2: collision is instantiated from collider-proxy-v1 documents (one static Havok shape per proxy, filter masks applied); guide is navigation only."
+            ]
+          },
+          "timeToReadyMs": 15113.7,
+          "timeToFirstInteractiveMs": null,
+          "routeMaxS": 9887.018595794769,
+          "streaming": {
+            "current": "full-000",
+            "loaded": [
+              "full-000",
+              "full-001"
+            ],
+            "pending": [],
+            "loadedBytes": 5669668,
+            "cells": 66,
+            "events": [
+              {
+                "t": 0,
+                "kind": "load-start",
+                "cell": "full-000",
+                "s": 0
+              },
+              {
+                "t": 0,
+                "kind": "load-start",
+                "cell": "full-000",
+                "s": 0
+              },
+              {
+                "t": 73,
+                "kind": "load-start",
+                "cell": "full-000",
+                "s": 0
+              },
+              {
+                "t": 186,
+                "kind": "load-start",
+                "cell": "full-001",
+                "s": 0
+              },
+              {
+                "t": 245,
+                "kind": "load-start",
+                "cell": "full-001",
+                "s": 0
+              },
+              {
+                "t": 470,
+                "kind": "load-start",
+                "cell": "full-001",
+                "s": 0
+              },
+              {
+                "t": 542,
+                "kind": "load-end",
+                "cell": "full-001",
+                "s": 0
+              },
+              {
+                "t": 1181,
+                "kind": "load-end",
+                "cell": "full-000",
+                "s": 0
+              },
+              {
+                "t": 1181,
+                "kind": "load-start",
+                "cell": "full-000",
+                "s": 0
+              },
+              {
+                "t": 1181,
+                "kind": "load-start",
+                "cell": "full-001",
+                "s": 0
+              },
+              {
+                "t": 1181,
+                "kind": "visual-ready",
+                "cell": "full-001",
+                "s": 0
+              },
+              {
+                "t": 1181,
+                "kind": "cancel",
+                "cell": "full-001",
+                "s": 0
+              },
+              {
+                "t": 1181,
+                "kind": "load-start",
+                "cell": "full-000",
+                "s": 0
+              }
+            ],
+            "mode": "v2",
+            "visualLoaded": [
+              "full-001"
+            ],
+            "desired": [
+              "full-000"
+            ],
+            "active": 0,
+            "peakBytes": 5669668,
+            "budgetBytes": 201326592,
+            "failed": [],
+            "counters": {
+              "attempts": 9,
+              "retries": 0,
+              "cancels": 1,
+              "evictions": 0,
+              "stalls": 0,
+              "dedupeHits": 3,
+              "budgetSkips": 0,
+              "preemptions": 0,
+              "acquires": 0,
+              "releases": 0,
+              "timeouts": 0,
+              "budgetOverruns": 0,
+              "listenerErrors": 0,
+              "staleDiscards": 0
+            }
+          },
+          "screen": "title",
+          "inputContext": "title",
+          "speedTier": "brisk",
+          "tierMode": true,
+          "cameraMode": "first",
+          "jumpCount": 0,
+          "landed": false,
+          "landingCount": 0
+        },
+        "root": {
+          "hikeMode": "hike",
+          "hikeStarted": "0",
+          "hikeHud": "1",
+          "hikeMenu": "0",
+          "hikeLocked": "0",
+          "hikeFullscreen": "0",
+          "hikeView": "first",
+          "hikeFov": "68",
+          "hikeSensitivity": "1.00",
+          "hikeBob": "1",
+          "hikeHeading": "351",
+          "hikeReady": "1",
+          "hikeSpeed": "0.0",
+          "hikeS": "0.00",
+          "hikeStop": ""
+        },
+        "introVisible": true,
+        "startLayerHidden": true,
+        "hudRootHidden": true,
+        "introText": "数游泰山 · 泰山物理自由行走 · 第一人称\n\n泰山，走进去。\n\n同一个泰山，同一条御道，同一份行囊。岱庙、红门、十八盘、南天门、日观峰——26 站，9.9 公里。WASD 自由行走，Shift 奔跑，Space 跃起，C 切换第三人称。\n\n▶\n按 Enter 开始自由行走\nW\nA\nS\nD\n行走\nShift\n奔跑\nSpace\n跳跃\n鼠标\n点击画面锁定环视\nC\n第一 / 第三人称\nR\n回到起点\nEsc\n暂停与设置\n\n开始后点击画面锁定鼠标 · Tab 隐藏界面 · F 全屏 · Esc 打开暂停 / 设置\n触屏：左下摇杆行走，拖动画面环视，右下按钮奔跑 / 跳跃 / 视角 / 暂停。\n\n回全山\n直达十八盘\n直达日观峰",
+        "startDisabled": false,
+        "bodyHike": true,
+        "entryVista": {
+          "enabled": false,
+          "phase": "off"
+        },
+        "overviewActive": false
+      },
+      "loadedWorld": {
+        "contentHash": "4997064cd74b8e0d",
+        "schemaVersion": "world.v2",
+        "walkableUnionActive": true
+      },
+      "started": {
+        "screen": "playing",
+        "locked": true,
+        "hike": {
+          "active": true,
+          "hash": "#/hike",
+          "route": {
+            "stopId": null,
+            "source": null,
+            "invalidStop": null,
+            "invalidArea": null,
+            "sMeters": null,
+            "legacyRoute": false
+          },
+          "screen": "playing",
+          "started": true,
+          "hudVisible": true,
+          "locked": true,
+          "fullscreen": false,
+          "view": "first",
+          "fovDeg": 68,
+          "sensitivity": 1,
+          "headBob": true,
+          "bobOffset": 0,
+          "heading": 350.82214329640556,
+          "cardinal": "北",
+          "speedKmh": 0,
+          "grounded": true,
+          "s": 0,
+          "sMax": 9887.018595794769,
+          "stopId": null,
+          "nextStop": {
+            "id": "daimiao",
+            "name": "岱庙",
+            "order": 1,
+            "s": 0,
+            "remainingM": 0,
+            "atStop": true
+          },
+          "nearestStation": {
+            "id": "daimiao",
+            "name": "岱庙",
+            "distanceM": 0
+          },
+          "touch": {
+            "stickActive": false,
+            "runLock": false
+          },
+          "overviewActive": false,
+          "notice": null,
+          "stationCount": 26
+        }
+      },
+      "pointerLook": {
+        "yaw0": -2.981408835835836,
+        "yaw1": -4.356408835835836,
+        "delta": -1.375
+      },
+      "walk": {
+        "s0": 0,
+        "s1": 2.0056919005669847,
+        "speed": 2.2000000000000015,
+        "grounded": true,
+        "fall": 0
+      },
+      "run": {
+        "walkMax": 2.2000000000000015,
+        "runMax": 4.999999999999997,
+        "runTier": "run"
+      },
+      "jump": {
+        "jump0": 0,
+        "jump1": 1,
+        "airSeen": true,
+        "landedAfterJump": true,
+        "groundedAfter": true,
+        "landingCount": 1
+      },
+      "arrows": {
+        "yawA": -2.981408835835836,
+        "yawB": -2.081408835835842,
+        "delta": 0.8999999999999941
+      },
+      "reset": {
+        "beforeR": 2.0056919005669847,
+        "afterR": 0,
+        "resetOk": true
+      },
+      "pause": {
+        "screen": "paused",
+        "menu": "1",
+        "locked": false,
+        "menuVisible": true,
+        "fov": "68",
+        "sens": "1",
+        "bob": true,
+        "options": 27,
+        "hud": "1",
+        "pauseTitle": "PAUSED · 暂停\n\n山间小憩\n✕\n\n第 01 站 · 岱庙 · 海拔 154 m · 0.0 km/h · 落地 · 第一人称 · 最近 岱庙 0 m\n\n"
+      },
+      "fov": {
+        "hike": 80,
+        "camera": 1.3962634015954636,
+        "settings": 1.3962634015954636,
+        "stored": 1.3962634015954636,
+        "data": "80",
+        "out": "80°"
+      },
+      "sensitivity": {
+        "hike": 1.5,
+        "input": 0.0033,
+        "settings": 1.5,
+        "stored": 1.5,
+        "data": "1.50",
+        "out": "1.50×"
+      },
+      "headBobPrefs": {
+        "hike": false,
+        "data": "0",
+        "prefs": {
+          "headBob": false
+        },
+        "out": "关"
+      },
+      "bobOff": {
+        "offMaxBob": 0
+      },
+      "bobOn": {
+        "onMaxBob": 0.02807595053230381,
+        "maxDy": 0.02807595053229761,
+        "samples": [
+          {
+            "off": -0.02807595053230381,
+            "dy": -0.02807595053229761,
+            "speed": 1.0499999999999574
+          },
+          {
+            "off": -0.02807595053230381,
+            "dy": -0.02807595053229761,
+            "speed": 2.2000000000000015
+          },
+          {
+            "off": 0.0011115900717598899,
+            "dy": 0.0011115900717584282,
+            "speed": 2.2000000000000015
+          },
+          {
+            "off": 0.0011115900717598899,
+            "dy": 0.0011115900717584282,
+            "speed": 2.2000000000000015
+          },
+          {
+            "off": 0.0011115900717598899,
+            "dy": 0.0011115900717584282,
+            "speed": 2.2000000000000015
+          }
+        ]
+      },
+      "fullscreen": {
+        "mode": "native",
+        "on": {
+          "d": "1",
+          "label": [
+            "退出全屏",
+            "退出全屏"
+          ],
+          "elem": true
+        }
+      },
+      "stopPicker": {
+        "s": 8090.665323508177,
+        "stopId": "shibapan",
+        "hash": "#/hike?stop=shibapan",
+        "name": "十八盘",
+        "screen": "playing"
+      },
+      "hashStop": {
+        "beforeNavS": 8090.665323508177,
+        "s": 8523.388048157478,
+        "stopId": "nantianmen",
+        "name": "南天门",
+        "screen": "playing"
+      },
+      "invalidStop": {
+        "sBeforeBad": 8523.388048157478,
+        "s": 8523.388048157478,
+        "route": {
+          "stopId": null,
+          "source": null,
+          "invalidStop": "no-such-station",
+          "invalidArea": null,
+          "sMeters": null,
+          "legacyRoute": false
+        },
+        "toast": "未找到站点：no-such-station · 已留在当前位置",
+        "screen": "playing"
+      },
+      "leave": {
+        "sBefore": 8090.103896754272,
+        "sAfter": 8090.103896754272,
+        "screen": "playing"
+      },
+      "save": {
+        "has": true,
+        "saveVersion": 2,
+        "s": 8090.103896754272,
+        "routeId": "full",
+        "savedReason": "pause",
+        "stateS": 8090.103896754272
+      },
+      "sameWorldSaveSettings": {
+        "hikeActive": false,
+        "zone": "full",
+        "fov": 1.3962634015954636,
+        "sensitivity": 1.5,
+        "saveS": 8090.103896754272,
+        "screen": "title",
+        "hash": ""
+      },
+      "overviewFab": {
+        "visible": true,
+        "z": "48",
+        "overview": false
+      }
+    },
+    "mobile": {
+      "boot": {
+        "active": true,
+        "stopId": "daimiao",
+        "touchDisplayAtIntro": "none",
+        "introVisible": true,
+        "coarse": true
+      },
+      "stick": {
+        "sBeforeStick": 0,
+        "held": {
+          "s": 2.0056919005669847,
+          "speed": 2.2000000000000015,
+          "touch": {
+            "stickActive": true,
+            "runLock": false
+          },
+          "active": true
+        },
+        "after": {
+          "speed": 0,
+          "touch": {
+            "stickActive": false,
+            "runLock": false
+          }
+        }
+      },
+      "dragLook": {
+        "yaw0": -2.981408835835836,
+        "yaw1": -2.825408835835836,
+        "delta": 0.15600000000000014
+      }
+    },
+    "legacy": {
+      "src/pages/HikePage.tsx": {
+        "sha256": "44f461638ca5147da9c823be8e8a24a58872e5f991be1ccc6564085f81e06273",
+        "bytes": 34214,
+        "mtime": "2026-12-19T03:50:59.930Z"
+      },
+      "src/pages/HikePhysicsShell.tsx": {
+        "sha256": "3266c54f6442ad450b63d1f30661af8c409a3381a0a30170f59b51048d9be416",
+        "bytes": 25316,
+        "mtime": "2026-12-19T03:56:28.180Z"
+      },
+      "src/pages/HikePhysicsPage.tsx": {
+        "sha256": "4766c6e0aafb8313f319fdb4be3d98fabe879a8a7a03e357f738a9995a3fe139",
+        "bytes": 61768,
+        "mtime": "2026-12-19T05:44:00.010Z"
+      }
+    },
+    "server": {
+      "openworld": {
+        "base": "http://127.0.0.1:4180",
+        "status": 200,
+        "hasOpenworldEntry": true,
+        "title": "数游泰山 · 泰山御道 · 一日登顶",
+        "bytes": 696
+      },
+      "legacy": {
+        "base": "http://127.0.0.1:4174",
+        "status": 200,
+        "looksLikeLegacy": true,
+        "title": "数游泰山 · 三维漫游登泰山",
+        "bytes": 924
+      }
+    },
+    "legacyEntryState": {
+      "src/components/SiteHeader.tsx": {
+        "exists": true,
+        "sha256": "a9f85bb45c10c822dbc407ff99601bbed312a6926c1c8442980107610011ad81",
+        "bytes": 4884,
+        "mtime": "2026-12-21T05:50:43.636Z"
+      },
+      "src/components/SiteFooter.tsx": {
+        "exists": true,
+        "sha256": "f2005d6bd4172a1d40fdf7cbd8d5f363350e899815d912007aa5c7a3dc730af0",
+        "bytes": 2707,
+        "mtime": "2026-12-21T05:50:35.541Z"
+      },
+      "src/lib/entry.ts": {
+        "exists": false
+      }
+    },
+    "legacyHome": {
+      "title": "数游泰山 · 三维漫游登泰山",
+      "url": "http://127.0.0.1:4174/",
+      "nav": [
+        "01全景",
+        "02红门朝圣",
+        "03键盘徒步",
+        "04全山路线",
+        "05景点志",
+        "06影像志"
+      ],
+      "h1": "数游泰山",
+      "hasRoot": true,
+      "hasOpenworldBoot": false,
+      "owEntry": {
+        "href": "http://127.0.0.1:4180/",
+        "hrefResolved": "http://127.0.0.1:4180/",
+        "target": "_blank",
+        "text": "进入数游泰山游览"
+      }
+    },
+    "legacyOwnHike": {
+      "href": "http://127.0.0.1:4174/#/hike",
+      "title": "数游泰山 · 三维漫游登泰山",
+      "mode": "physics",
+      "ready": "1",
+      "hasHikePage": true,
+      "intro": true,
+      "hasOpenworld": false,
+      "bodyHikeImmersive": true
+    },
+    "legacyFooterHikeCount": 1,
+    "legacyFooterToHike": {
+      "href": "http://127.0.0.1:4174/#/hike",
+      "hasHikePage": true,
+      "ready": "1",
+      "hasOpenworld": false
+    }
+  },
+  "shots": [
+    "evidence/pano-w35/shots/00-openworld-home-links.png",
+    "evidence/pano-w35/shots/15-legacy-own-hike-new-window.png",
+    "evidence/pano-w35/shots/01-hike-intro.png",
+    "evidence/pano-w35/shots/02-hike-playing.png",
+    "evidence/pano-w35/shots/03-hike-hud-hidden.png",
+    "evidence/pano-w35/shots/04-hike-walking.png",
+    "evidence/pano-w35/shots/05-hike-third-person.png",
+    "evidence/pano-w35/shots/06-hike-pause-menu.png",
+    "evidence/pano-w35/shots/07-hike-fullscreen.png",
+    "evidence/pano-w35/shots/08-hike-shibapan.png",
+    "evidence/pano-w35/shots/09-back-to-normal.png",
+    "evidence/pano-w35/shots/13-legacy-home-restored.png",
+    "evidence/pano-w35/shots/14-legacy-own-hike-restored.png",
+    "evidence/pano-w35/shots/10-mobile-intro.png",
+    "evidence/pano-w35/shots/11-mobile-playing.png",
+    "evidence/pano-w35/shots/12-mobile-pause.png"
+  ],
+  "consoleErrors": [],
+  "pageErrors": []
+}

@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "b2-w1-determinism-3-w16",
+  "generatedAt": "2026-12-20T14:18:38.631Z",
+  "task": "task-107 / W16 rev",
+  "command": "B2_COLLISION_ROUTES=all B2_COLLISION_STAGE=1 B4_NAV=1 node scripts/build-world.mjs (W8 state, e18aeadfd14da843) + W16 post-build stairs-visual patch (w16-stairs-visual.mjs --write → w16-sync-derived.mjs)",
+  "docsCompared": 80,
+  "docsEqualRun1VsRun2": true,
+  "differingDocs": [],
+  "contentHashRun1": "e18aeadfd14da843",
+  "contentHashRun2": "e18aeadfd14da843",
+  "contentHashEqual": true,
+  "stagedShaRun1": "06796ef0cdefb65be025cb72908ffd87445ab10c4a8f1a800bf0b21427c1f63c",
+  "stagedShaRun2": "06796ef0cdefb65be025cb72908ffd87445ab10c4a8f1a800bf0b21427c1f63c",
+  "stagedByteEqualRun1VsRun2": true,
+  "canonicalShaBefore": "c214814abe65aaa734c130c483e2de5c9e20e7a69167157298b67a3fed3cbdb8",
+  "canonicalShaAfter": "c214814abe65aaa734c130c483e2de5c9e20e7a69167157298b67a3fed3cbdb8",
+  "canonicalUnchanged": true,
+  "postBuildVisualPatch": {
+    "baseContentHash": "e18aeadfd14da843",
+    "canonicalContentHash": "7e4c5242ed684f3a",
+    "canonicalSha256": "c214814abe65aaa734c130c483e2de5c9e20e7a69167157298b67a3fed3cbdb8",
+    "collisionDocsUnchanged": true,
+    "scripts": [
+      "scripts/w16-stairs-visual.mjs --write",
+      "scripts/w16-sync-derived.mjs",
+      "scripts/pwa-chapters.mjs"
+    ],
+    "evidence": "evidence/pano-w16/w16-derived-sync.json"
+  },
+  "note": "W-round re-bind: W8 canonical bake (e18aeadf, sha 06796ef0) and the W12 stage re-bake (same inputs) give 80/80 identical collision docs and contentHash e18aeadfd14da843. W16 (task-125) then swaps full-041..057 visuals ONLY (w16-man18-arc) and re-syncs navigation/derived hashes -> canonical contentHash 7e4c5242ed684f3a (sha c214814a). Collision docs are byte-identical before/after W16 (verified: all 79 collider-proxy docs unchanged), so the Q-10 determinism evidence is bound to the current docs; only the world contentHash moved by a visual-only post-build patch.",
+  "sourceEvidence": "evidence/pano-w16/w16-derived-sync.json"
+}
